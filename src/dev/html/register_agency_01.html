@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스포이음</title>
+    <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  </head>
+
+  <body>
+    <div class="wrap form_page register_page">
+      @@include('./_include/header.html')
+      <div class="content_area">
+        <div class="bgWrap rg002_bgWrap">
+          <div class="container register002 registerPro002" id="rgPro002Container" style="display: block">
+            <p class="form_topTitle">회원가입</p>
+            <div class="card">
+              <div class="card-body">
+                <div class="rg002_inputBox">
+                  <label for="rg002_corName" class="form-label cmb-10">* 법인명(단체명)</label>
+                  <div class="d-flex">
+                    <input type="checkbox" class="d-none" />
+                    <input type="text" id="rg002_corName" name="corName" class="form-control underbarInput" placeholder="법인명을 입력해 주세요." onkeyup="validationFunc(this)" required="" />
+                  </div>
+                </div>
+                <div class="rg002_inputBox cmb-30">
+                  <label class="form-label underline me-2 cmb-10">* 사업자 등록증</label>
+
+                  <button type="button" class="btn btn-light rgPro002_addCBPR" id="rgPro002_addCBPR" data-bs-toggle="modal" data-bs-target="#addSBPRModal">등록하기</button>
+
+                  <input type="hidden" id="tochange-blicense" name="rgPro002_file_SBPR" />
+                  <input type="text" class="form-control underbarInput w-100" id="rgPro002_ceoName" name="ceoName" placeholder="대표자 이름을 입력해 주세요." onkeyup="validationFunc(this)" />
+                </div>
+
+                <div class="rg002_inputBox">
+                  <!-- comRegNumber 관련 db에 컬럼 생성 아직 안한상태 -->
+                  <label for="rg002_comRegNumber" class="form-label cmb-10">* 사업자 등록번호</label>
+                  <div class="d-flex w-100">
+                    <input type="text" name="comRegNumber" class="form-control underbarInput" id="rg002_comRegNumber" placeholder="사업자 등록번호를 입력해 주세요." onkeyup="validationFunc(this)" required="" />
+                  </div>
+                </div>
+                <div class="rg002_inputBox">
+                  <label for="rg002_taxEmail" class="form-label cmb-10">* 세금계산서 발행 이메일</label>
+                  <div class="d-flex w-100">
+                    <input type="text" name="taxEmail" class="form-control underbarInput" id="rg002_taxEmail" placeholder="세금계산서 이메일을 입력해 주세요." onkeyup="validationFunc(this)" required="" />
+                  </div>
+                </div>
+                <div class="rg002_inputBox">
+                  <label for="rg002_agency" class="form-label cmb-20">* 소속 프로 관리</label>
+                  <div class="row align-items-center w-100 cmb-30">
+                    <div class="col-auto pe-3"><span>프로추가</span></div>
+                    <div class="col-auto" style="padding-top: 3px">
+                      <select class="rgAgen001_memberAddSelect" id="tourType" name="tourType">
+                        <!-- onchange="changeStyleColor(this, 'var(--greyish-brown');" -->
+                        <option value="KPGA" class="text-greyish-brown" selected="">KPGA</option>
+                        <option value="KLPGA" class="text-greyish-brown">KLPGA</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-7">
+                      <div class="d-flex">
+                        <input type="text" name="name" id="name" class="form-control underbarInput rgAgen001_name me-2" placeholder="이름" />
+                        <input type="text" name="memNum" id="memNum" class="form-control underbarInput rgAgen001_memNum me-2" onkeyup="checkNumber(this)" placeholder="정회원 번호" />
+                        <input type="button" class="btn btn-dark rgAgen001_memberAddBtn" value="추가" id="memberAddBtn" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex w-100">
+                    <table class="table table-hover text-center rgAgen001_table" id="memberTable">
+                      <thead>
+                        <tr>
+                          <th>투어</th>
+                          <th>이름</th>
+                          <th>정회원번호</th>
+                          <th>관리</th>
+                        </tr>
+                      </thead>
+                      <tbody class="proTbody">
+                        <tr class="tableRow">
+                          <td name="tourArr[]">KPGA</td>
+                          <td name="nameArr[]">양지호</td>
+                          <td name="memnumArr[]">0809</td>
+                          <td><button type="button" class="btn" onclick="delMemberFunc(this)">X</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-dark registerNextButton" id="registerNextButton">회원가입</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      @@include('./_include/footer.html')
+    </div>
+    <!-- bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <!-- jquery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+    <!-- customize -->
+    <script src="../js/ui.js"></script>
+    <script src="../js/regi_agency.js"></script>
+  </body>
+</html>

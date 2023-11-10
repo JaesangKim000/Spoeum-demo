@@ -1,0 +1,87 @@
+export const RegisterAgencyView = ({ cdnEndpoint, ...props }) => {
+    return (
+        <div className="wrap form_page register_page">)
+            <div className="content_area">
+                <div className="bgWrap rg002_bgWrap">
+                    <div className="container register002 registerPro002" id="rgPro002Container" style="display: block">
+                        <p className="form_topTitle">회원가입</p>
+                        <div className="card">
+                            <div className="card-body">
+                                <div className="rg002_inputBox">
+                                    <label htmlFor="rg002_corName" className="form-label cmb-10">* 법인명(단체명)</label>
+                                    <div className="d-flex">
+                                        <input type="checkbox" className="d-none" />
+                                        <input type="text" id="rg002_corName" name="corName" className="form-control underbarInput" placeholder="법인명을 입력해 주세요." onKeyUp="validationFunc(this)" required="" />
+                                    </div>
+                                </div>
+                                <div className="rg002_inputBox cmb-30">
+                                    <label className="form-label underline me-2 cmb-10">* 사업자 등록증</label>
+
+                                    <button type="button" className="btn btn-light rgPro002_addCBPR" id="rgPro002_addCBPR" data-bs-toggle="modal" data-bs-target="#addSBPRModal">등록하기</button>
+
+                                    <input type="hidden" id="tochange-blicense" name="rgPro002_file_SBPR" />
+                                    <input type="text" className="form-control underbarInput w-100" id="rgPro002_ceoName" name="ceoName" placeholder="대표자 이름을 입력해 주세요." onKeyUp="validationFunc(this)" />
+                                </div>
+
+                                <div className="rg002_inputBox">
+                                    {/*comRegNumber 관련 db에 컬럼 생성 아직 안한상태*/}
+                                    <label htmlFor="rg002_comRegNumber" className="form-label cmb-10">* 사업자 등록번호</label>
+                                    <div className="d-flex w-100">
+                                        <input type="text" name="comRegNumber" className="form-control underbarInput" id="rg002_comRegNumber" placeholder="사업자 등록번호를 입력해 주세요." onKeyUp="validationFunc(this)" required="" />
+                                    </div>
+                                </div>
+                                <div className="rg002_inputBox">
+                                    <label htmlFor="rg002_taxEmail" className="form-label cmb-10">* 세금계산서 발행 이메일</label>
+                                    <div className="d-flex w-100">
+                                        <input type="text" name="taxEmail" className="form-control underbarInput" id="rg002_taxEmail" placeholder="세금계산서 이메일을 입력해 주세요." onKeyUp="validationFunc(this)" required="" />
+                                    </div>
+                                </div>
+                                <div className="rg002_inputBox">
+                                    <label htmlFor="rg002_agency" className="form-label cmb-20">* 소속 프로 관리</label>
+                                    <div className="row align-items-center w-100 cmb-30">
+                                        <div className="col-auto pe-3"><span>프로추가</span></div>
+                                        <div className="col-auto" style="padding-top: 3px">
+                                            <select className="rgAgen001_memberAddSelect" id="tourType" name="tourType">
+                                                {/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
+                                                <option value="KPGA" className="text-greyish-brown" selected="">KPGA</option>
+                                                <option value="KLPGA" className="text-greyish-brown">KLPGA</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-12 col-md-7">
+                                            <div className="d-flex">
+                                                <input type="text" name="name" id="name" className="form-control underbarInput rgAgen001_name me-2" placeholder="이름" />
+                                                <input type="text" name="memNum" id="memNum" className="form-control underbarInput rgAgen001_memNum me-2" onKeyUp="checkNumber(this)" placeholder="정회원 번호" />
+                                                <input type="button" className="btn btn-dark rgAgen001_memberAddBtn" value="추가" id="memberAddBtn" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex w-100">
+                                        <table className="table table-hover text-center rgAgen001_table" id="memberTable">
+                                            <thead>
+                                            <tr>
+                                                <th>투어</th>
+                                                <th>이름</th>
+                                                <th>정회원번호</th>
+                                                <th>관리</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody className="proTbody">
+                                            <tr className="tableRow">
+                                                <td name="tourArr[]">KPGA</td>
+                                                <td name="nameArr[]">양지호</td>
+                                                <td name="memnumArr[]">0809</td>
+                                                <td><button type="button" className="btn" onclick="delMemberFunc(this)">X</button></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <button type="button" className="btn btn-dark registerNextButton" id="registerNextButton">회원가입</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

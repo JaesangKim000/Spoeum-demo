@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스포이음</title>
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+  <!-- fontawesome -->
+  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+  <!-- style -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body>
+  <div class="wrap form_page">
+    @@include('./_include/header.html')
+    <div class="content_area">
+      <div class="container mainWrap">
+        <div class="cmb-10" style="font-size:3rem;">슈퍼이음</div>
+        <p class="fontSize-25 font-L00 color-greyish-brown">베태랑 캐디들을 만날 수 있는 가장 빠른 방법, 슈퍼이음을 이용해보세요.</p>
+        <p class="fontSize-25 font-L00 color-greyish-brown cmb-30">업계 최고 경력의 캐디들과의 계약을 스포이음 매니저가 직접 중개해드립니다.</p>
+        <div class="row cmb-30">
+          <div class="col-12">
+            <div class="card py-0">
+              <div class="card-body" style="padding:1rem">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <input type="text" name="" id="pm001_input_searchcaddie" class="border-0 p-0 w-100"
+                      placeholder="검색어를 입력해 주세요.">
+                  </div>
+                  <div class="col-auto">
+                    <i class="fas fa-search color-white-three" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row cmb-30">
+          <div class="col-auto cmb-10">
+            <select class="form-select rounded-pill" style="width:7rem;" aria-label="Default select example"
+              id="filter1" onchange="getCaddieList();">
+              <option selected="">전체</option>
+              <option value="1">경력순</option>
+              <option value="2">성적순</option>
+              <option value="3">주급순</option>
+            </select>
+          </div>
+          <input type="hidden" id="filterHref" value="ß">
+
+          <!-- <div class="col-auto cmb-10">
+                <select class="form-select rounded-pill" style="width:7rem;" aria-label="Default select example" id="filter2" onChange='getCaddieList();'>
+                    <option value='0' selected>캐디전체</option>
+                    <option value="1">하우스 캐디</option>
+                    <option value="2">투어 캐디</option>
+                </select>
+            </div> -->
+
+          <div class="col-auto cmb-10">
+            <input type="checkbox" class="btn-check" name="contract" id="contractcheck" onchange="getSCaddieList()"
+              checked="">
+            <label class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+              style="width:7rem; height:38px; align-items:center; padding:unset" for="contractcheck">계약중</label>
+          </div>
+        </div>
+
+        <div class="row align-items-center cmb-30" id="scaddieList">
+          <div class="col-12 col-md-6 cmb-10 onlyPc">
+            <div class="card" data-id="owen7025@naver.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+                <div class="cardImage_caddie">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">정윤환</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('owen7025@naver.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">7년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span class="color-greyish-brown ms-2">없음</span>
+                  </p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 cmb-10 onlyMobile">
+            <div class="card" data-id="owen7025@naver.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+
+                <div class="cardImage_caddie_mb">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">정윤환</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('owen7025@naver.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">7년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span class="color-greyish-brown ms-2">없음</span>
+                  </p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                  <!--  -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="col-12 col-md-6 cmb-10 onlyPc">
+            <div class="card" data-id="leehs0421@nate.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+                <div class="cardImage_caddie">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">이윤상</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('leehs0421@nate.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">13년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span
+                      class="color-greyish-brown ms-2">보이스캐디</span></p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 cmb-10 onlyMobile">
+            <div class="card" data-id="leehs0421@nate.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+
+                <div class="cardImage_caddie_mb">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">이윤상</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('leehs0421@nate.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">13년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span
+                      class="color-greyish-brown ms-2">보이스캐디</span></p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                  <!--  -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="col-12 col-md-6 cmb-10 onlyPc">
+            <div class="card" data-id="danny01kim@gmail.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+                <div class="cardImage_caddie">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">김동환</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('danny01kim@gmail.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">8년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span class="color-greyish-brown ms-2">없음</span>
+                  </p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 cmb-10 onlyMobile">
+            <div class="card" data-id="danny01kim@gmail.com" onclick="location.href = 'matching_caddie_detail.html'"
+              style="cursor: pointer;">
+              <div class="d-flex">
+
+                <div class="cardImage_caddie_mb">
+                  <img src="../images/noImg02.png" alt="profileImage">
+                </div>
+                <div class="card-body mobile-card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">김동환</p>
+                    </div>
+                    <div class="">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup"
+                        onclick="toggleLike('danny01kim@gmail.com');">
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span
+                      class="color-greyish-brown ms-2 me-3">8년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">구단<span class="color-greyish-brown ms-2">없음</span>
+                  </p>
+                  <!-- <p class="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span class="color-greyish-brown">95%</span></p> -->
+                  <!--  -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    @@include('./_include/footer.html')
+  </div>
+  <!-- bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <!-- jquery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+  <!-- customize -->
+  <script src="../js/ui.js"></script>
+</body>
+
+</html>

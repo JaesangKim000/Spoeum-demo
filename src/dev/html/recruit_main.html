@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스포이음</title>
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+  <!-- fontawesome -->
+  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+  <!-- style -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body>
+  <div class="wrap form_page">
+    @@include('./_include/header.html')
+    <div class="content_area">
+      <div class="bgWrap">
+        <div class="container">
+          <div class="row cmb-20">
+            <div class="col-auto col-md-6">
+              <div class="col-auto display-5 cmb-10 contract_topTitleText">구인공고 전체 목록</div>
+              <div class="col-auto contract_topSubTitleText">0건의 공고가 당신을 찾고 있습니다.</div>
+            </div>
+            <div class="col-12 col-md-6 align-self-end cmb-10"><a
+                class="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4" href="./recruit_request_01.html">공고 등록 바로가기
+                &gt;</a></div>
+          </div>
+          <div class="col-auto cmb-30">
+            <select class="form-select rounded-pill" style="width: 7rem; height: 45px"
+              aria-label="Default select example">
+              <option selected="">전체</option>
+              <option value="1">단기 대회</option>
+              <option value="2">장기 대회</option>
+            </select>
+          </div>
+          <!-- [D] 공고가 없는 경우-->
+          <div class="card">
+            <div class="card-body">
+              <div>공고가 없습니다.</div>
+            </div>
+          </div>
+          <!-- [D] 공고가 있는 경우-->
+          <div class="card">
+            <div class="card-body">
+              <a href="./post_apply.html">
+                <div class="row cmb-10">
+                  <div class="col-12 col-md-8 cmb-10">
+                    <p class="fontSize-14 font-R00 color-greyish-two">2023-10-08 김진성</p>
+                    <p class="fontSize-16 font-M00">re_test_01</p>
+                    <p class="fontSize-14 font-R00 color-greyish-two">골프존 - 도레이 오픈</p>
+                  </div>
+                  <div class="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
+                    <p class="fontSize-20 font-M00 color-greyish-two">경기당 <span
+                        class="fontSize-20 font-SB00 color-warm-pink">900,000</span></p>
+                  </div>
+                  <!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
+
+                  <div class="w-100 border-bottom cmb-10"></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @@include('./_include/footer.html')
+  </div>
+  <!-- bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
+    crossorigin="anonymous"></script>
+  <!-- jquery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+  <!-- customize -->
+  <script src="../js/ui.js"></script>
+</body>
+
+</html>
