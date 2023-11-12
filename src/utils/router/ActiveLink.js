@@ -1,23 +1,23 @@
-import * as React from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
-import { useRouter } from 'next/router'
-import Link from 'next/link'
 
 import { isActive } from './helpers'
 
 const ActiveLink = ({ children, href, as, activePath, text }) => {
-	const router = useRouter()
-	const currentPath = router?.pathname || ''
+	const location = useLocation()
+	const currentPath = location.pathname
 
 	return (
-		<Link href={href} as={as} passHref shallow={true}>
-			<a
-				className={classNames({
-					active: isActive(currentPath, activePath),
-				})}>
-				{text}
-			</a>
+		<Link
+			to={href}
+			as={as}
+			passHref
+			shallow={true}
+			className={classNames({
+				active: isActive(currentPath, activePath),
+			})}>
+			{children}
 		</Link>
 	)
 }

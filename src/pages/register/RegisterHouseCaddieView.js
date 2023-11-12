@@ -1,18 +1,87 @@
-export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
+import React from 'react'
+import { useForm } from 'react-hook-form'
+
+export const RegisterHouseCaddieView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+	const {
+		register,
+		watch,
+		getValues,
+		setValue,
+		resetField,
+		setError,
+		handleSubmit,
+		formState: { isSubmitting, isSubmitted, errors },
+	} = useForm({
+		mode: 'onBlur',
+	})
+	watch()
+	console.log(getValues())
+
+	const onSubmit = async (data) => {
+		// input format
+		// {
+		// 	"name": "string",
+		// 	"firstName": "string",
+		// 	"lastName": "string",
+		// 	"email": "string",
+		// 	"password": "string",
+		// 	"phone": "string",
+		// 	"notification": true,
+		// 	"userType": "tourPro",
+		// 	"preferredMeetingTime": "string",
+		// 	"preferredMeetingPlace": "string",
+		// 	"club": "string",
+		// 	"employmentYear": "string",
+		// 	"currentContractEndedAt": "2023-11-09T14:39:55.455Z",
+		// 	"dailySalaryPerOfficialMatch": 0,
+		// 	"dailySalaryPerPracticeMatch": 0
+		// }
+		console.log(data)
+
+		const basicInfo = JSON.parse(localStorage.getItem('basicInfo'))
+		const input = { userType: 'houseCaddie', ...basicInfo }
+
+		// TODO: create player
+		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
+			method: 'POST',
+			headers: {
+				contentType: 'application/json',
+			},
+			body: JSON.stringify(input),
+		})
+			.then((response) => {})
+			.catch((errors) => {})
+	}
+
+	const rangeYears = () => {
+		const currentYear = new Date().getFullYear()
+		const result = []
+
+		for (let i = currentYear; i > currentYear - 51; --i) {
+			result.push(i)
+		}
+
+		return result
+	}
+
+	const years = rangeYears()
+
 	return (
 		<div className="wrap form_page re_form">
 			<div className="content_area">
 				<div className="bgWrap">
 					<div className="container form_mw-662">
 						<form
-							action=""
-							method="post"
 							className="needs-validation"
 							id="form_registorTour"
-							novalidate="">
+							noValidate
+							onSubmit={handleSubmit(onSubmit)}>
 							<p className="form_topTitle">회원가입</p>
 
-							<div className="card" id="register_house2_card" style="display: flex">
+							<div
+								className="card"
+								id="register_house2_card"
+								style={{ display: 'flex' }}>
 								<div className="card-body">
 									<span className="regInfoText">
 										※ 매칭 서비스 이용에 필요한 부가 정보입니다.
@@ -42,10 +111,11 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 															type="text"
 															className="form_inputText text-center border-0 pe-0"
 															id="reg_house_official_compPay"
-															name="paymentDaily"
-															onkeyup="getNumber(this)"
 															value="300,000"
-															readonly=""
+															readOnly
+															{...register(
+																'dailySalaryPerOfficialMatch',
+															)}
 														/>
 														<p className="form_inputTextLabel">원</p>
 													</div>
@@ -67,10 +137,11 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 															type="text"
 															className="form_inputText text-center border-0 pe-0"
 															id="reg_house_official_pracPay"
-															name="paymentTraining"
-															onkeyup="getNumber(this)"
 															value="200,000"
-															readonly=""
+															readOnly
+															{...register(
+																'dailySalaryPerPracticeMatch',
+															)}
 														/>
 														<p className="form_inputTextLabel">원</p>
 													</div>
@@ -93,13 +164,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="radioTax2"
 												id="rgPro003_radioTax2_1"
-												autocomplete="off"
+												autoComplete="off"
 												value="세전"
-												disabled=""
+												disabled
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="rgPro003_radioTax2_1">
+												htmlFor="rgPro003_radioTax2_1">
 												세전
 												<p>(상금 표시액)</p>
 											</label>
@@ -110,13 +181,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="radioTax2"
 												id="rgPro003_radioTax2_2"
-												autocomplete="off"
+												autoComplete="off"
 												value="세후"
-												checked=""
+												checked
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="rgPro003_radioTax2_2">
+												htmlFor="rgPro003_radioTax2_2">
 												세후
 												<p>(실 수령액)</p>
 											</label>
@@ -128,23 +199,10 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-12 col-md-12 cmb-10">
 											<div className="row align-items-center">
 												<div className="col-auto form_subTitle text-end">
-													<input
-														type="hidden"
-														name="incentiveType_[]"
-														value="우승"
-													/>
 													우승
 												</div>
 												<div className="col">
 													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="hidden"
-															name="incentive_[]"
-															className="border-0 w-100 form-control no-focus form_inputText text-end bg-white"
-															id="mPro_incentive_1"
-															onkeyup="getNumber(this); input_validation(this, `closest('.border-bottom')`);"
-															value="7"
-														/>
 														7 %
 													</div>
 												</div>
@@ -153,23 +211,10 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-12 col-md-12 cmb-10">
 											<div className="row align-items-center">
 												<div className="col-auto form_subTitle text-end">
-													<input
-														type="hidden"
-														name="incentiveType_[]"
-														value="TOP 2~5"
-													/>
 													TOP 2~5
 												</div>
 												<div className="col">
 													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="hidden"
-															name="incentive_[]"
-															className="border-0 w-100 form-control no-focus form_inputText text-end bg-white"
-															id="mPro_incentive_2"
-															onkeyup="getNumber(this); input_validation(this, `closest('.border-bottom')`);"
-															value="5"
-														/>
 														5 %
 													</div>
 												</div>
@@ -178,106 +223,16 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-12 col-md-12 cmb-10">
 											<div className="row align-items-center">
 												<div className="col-auto form_subTitle text-end">
-													<input
-														type="hidden"
-														name="incentiveType_[]"
-														value="TOP 6~10"
-													/>
 													TOP 6~10
 												</div>
 												<div className="col">
 													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="hidden"
-															name="incentive_[]"
-															className="border-0 w-100 form-control no-focus form_inputText text-end bg-white"
-															id="mPro_incentive_3"
-															onkeyup="getNumber(this); input_validation(this, `closest('.border-bottom')`);"
-															value="3"
-														/>
 														3 %
 													</div>
 												</div>
 											</div>
 										</div>
 									</div>
-
-									{/*제플린 이미지대로 수정한 폼. 아직 확정되지 않아 일단 주석처리 <p className="form_title">인센티브</p>*/}
-									{/*        <div className="row cmb-20">*/}
-									{/*            <div className="col-12 cmb-10">*/}
-									{/*                <div className="row align-items-center">*/}
-									{/*                    <div className="col-auto form_subTitle text-end">*/}
-									{/*                        <input type="hidden" name="incentiveType_[]" value="우승">*/}
-									{/*                        <label className="rgHouse_002_incentiveType" form="rgPro003_incentive_1">*/}
-									{/*                            우승*/}
-									{/*                        </label>*/}
-									{/*                    </div>*/}
-									{/*                    <div className="col">*/}
-									{/*                        <div className="d-flex justify-content-end align-items-center border-bottom">*/}
-									{/*                            <input type="text" id="rgPro003_incentive_1" name="incentive_[]" className="rgPro003_incentiveInput border-0 w-100 form-control no-focus form_inputText text-end  bg-white" onkeyup="getNumber(this)" value="7" disabled>*/}
-									{/*                            %*/}
-									{/*                        </div>*/}
-									{/*                    </div>*/}
-									{/*                </div>*/}
-									{/*            </div>*/}
-									{/*            <div className="col-12 cmb-10">*/}
-									{/*                <div className="row align-items-center">*/}
-									{/*                    <div className="col-auto form_subTitle text-end">*/}
-									{/*                        <input type="hidden" name="incentiveType_[]" value="TOP 2~5">*/}
-									{/*                        <label className="rgHouse_002_incentiveType">2 ~ 5위*/}
-									{/*                        </label>*/}
-
-									{/*                    </div>*/}
-									{/*                    <div className="col">*/}
-									{/*                        <div className="d-flex justify-content-end align-items-center border-bottom">*/}
-									{/*                            <input type="text" name="incentive_[]" className="rgPro003_incentiveInput border-0 w-100 form-control no-focus form_inputText text-end" id="rgPro003_incentive_2" onkeyup="getNumber(this)" value="5" disabled>*/}
-									{/*                            %*/}
-									{/*                        </div>*/}
-									{/*                    </div>*/}
-									{/*                </div>*/}
-									{/*            </div>*/}
-									{/*            <div className="col-12 cmb-10">*/}
-									{/*                <div className="row align-items-center">*/}
-									{/*                    <div className="col-auto form_subTitle text-end">*/}
-									{/*                        <input type="hidden" name="incentiveType_[]" value="TOP 6~10">*/}
-									{/*                        <label className="rgHouse_002_incentiveType">6 ~ 10위*/}
-									{/*                        </label>*/}
-
-									{/*                    </div>*/}
-									{/*                    <div className="col">*/}
-									{/*                        <div className="d-flex justify-content-end align-items-center border-bottom">*/}
-									{/*                            <input type="text" id="rgPro003_incentive_3" name="incentive_[]" className="rgPro003_incentiveInput border-0 w-100 form-control no-focus form_inputText text-end" onkeyup="getNumber(this)" value="3" disabled>*/}
-									{/*                            %*/}
-									{/*                        </div>*/}
-									{/*                    </div>*/}
-									{/*                </div>*/}
-									{/*            </div>*/}
-									{/*             CUT통과 후 임금은 고정값이므로 value 값을 하드코딩으로 입력*/}
-									{/*            <div className="col-12 cmb-10">*/}
-									{/*                <div className="row align-items-center">*/}
-									{/*                    <div className="col-auto form_subTitle text-end">*/}
-									{/*                        <input type="hidden" name="incentiveType_[]" value="CUT 통과">*/}
-									{/*                        <label className="rgHouse_002_incentiveType">CUT통과*/}
-									{/*                        </label>*/}
-
-									{/*                    </div>*/}
-									{/*                    <div className="col incenCutBox">*/}
-									{/*                        <div className="row justify-content-between">*/}
-									{/*                            <div className="col-12 col-md-6 text-end rgHouse_002_incenCut border-bottom pe-0 ps-0" id="rgPro003_incentive_4">*/}
-									{/*                                <input type="hidden" name="incentive_[]" value="300,000">*/}
-									{/*                                <span>1일 임금</span><span> 300,000원</span>*/}
-									{/*                            </div>*/}
-
-									{/*                            <div className="col-12 col-md-5 text-end rgHouse_002_incenCut border-bottom pe-0 me-2" id="rgPro003_incentive_5">*/}
-									{/*                                <input type="hidden" name="incentive_[]" value="600,000">*/}
-									{/*                                <span>2일 임금</span><span> 600,000원</span>*/}
-									{/*                            </div>*/}
-
-									{/*                        </div>*/}
-									{/*                    </div>*/}
-									{/*                </div>*/}
-									{/*            </div>*/}
-									{/*        </div>*/}
 
 									<p className="form_title">
 										미팅 희망 시간{' '}
@@ -290,12 +245,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingTime"
 												id="reg_house_meetingTime_30"
-												autocomplete="off"
+												autoComplete="off"
 												value="30"
+												{...register('preferredMeetingTime')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingTime_30">
+												htmlFor="reg_house_meetingTime_30">
 												30분
 											</label>
 										</div>
@@ -305,12 +261,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingTime"
 												id="reg_house_meetingTime_60"
-												autocomplete="off"
+												autoComplete="off"
 												value="60"
+												{...register('preferredMeetingTime')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingTime_60">
+												htmlFor="reg_house_meetingTime_60">
 												60분
 											</label>
 										</div>
@@ -320,12 +277,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingTime"
 												id="reg_house_meetingTime_90"
-												autocomplete="off"
+												autoComplete="off"
 												value="90"
+												{...register('preferredMeetingTime')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingTime_90">
+												htmlFor="reg_house_meetingTime_90">
 												90분
 											</label>
 										</div>
@@ -339,12 +297,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingPlace"
 												id="reg_house_meetingPlace_clubhouse"
-												autocomplete="off"
+												autoComplete="off"
 												value="클럽하우스"
+												{...register('preferredMeetingPlace')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingPlace_clubhouse">
+												htmlFor="reg_house_meetingPlace_clubhouse">
 												클럽하우스
 											</label>
 										</div>
@@ -354,12 +313,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingPlace"
 												id="reg_house_meetingPlace_exgreen"
-												autocomplete="off"
+												autoComplete="off"
 												value="연습그린"
+												{...register('preferredMeetingPlace')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingPlace_exgreen">
+												htmlFor="reg_house_meetingPlace_exgreen">
 												연습그린
 											</label>
 										</div>
@@ -369,12 +329,13 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="btn-check"
 												name="meetingPlace"
 												id="reg_house_meetingPlace_ex"
-												autocomplete="off"
+												autoComplete="off"
 												value="골프연습장"
+												{...register('preferredMeetingPlace')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												for="reg_house_meetingPlace_ex">
+												htmlFor="reg_house_meetingPlace_ex">
 												골프연습장
 											</label>
 										</div>
@@ -387,8 +348,10 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="rgHouse_001_selectBox border-0 form-control select2-hidden-accessible"
 												id="golfzone"
 												data-select2-id="golfzone"
-												tabindex="-1"
-												aria-hidden="true">
+												tabIndex="-1"
+												style={{ width: '100%' }}
+												aria-hidden="true"
+												{...register('club')}>
 												<option
 													value="경기 용인시 기흥구 석성로521번길 169 (청덕동, 88컨트리클럽)"
 													className="text-greyish-brown"
@@ -2309,40 +2272,40 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 													(화전리)
 												</option>
 											</select>
-											<span
-												className="select2 select2-container select2-container--default"
-												dir="ltr"
-												data-select2-id="1"
-												style="width: 100%">
-												<span className="selection">
-													<span
-														className="select2-selection select2-selection--single"
-														role="combobox"
-														aria-haspopup="true"
-														aria-expanded="false"
-														tabindex="0"
-														aria-disabled="false"
-														aria-labelledby="select2-golfzone-container">
-														<span
-															className="select2-selection__rendered"
-															id="select2-golfzone-container"
-															role="textbox"
-															aria-readonly="true"
-															title="[88]경기 용인시 기흥구 석성로521번길 169 (청덕동, 88컨트리클럽)">
-															[88]경기 용인시 기흥구 석성로521번길 169
-															(청덕동, 88컨트리클럽)
-														</span>
-														<span
-															className="select2-selection__arrow"
-															role="presentation">
-															<b role="presentation"></b>
-														</span>
-													</span>
-												</span>
-												<span
-													className="dropdown-wrapper"
-													aria-hidden="true"></span>
-											</span>
+											{/*<span*/}
+											{/*	className="select2 select2-container select2-container--default"*/}
+											{/*	dir="ltr"*/}
+											{/*	data-select2-id="1"*/}
+											{/*	style={{ width: '100%' }}>*/}
+											{/*	<span className="selection">*/}
+											{/*		<span*/}
+											{/*			className="select2-selection select2-selection--single"*/}
+											{/*			role="combobox"*/}
+											{/*			aria-haspopup="true"*/}
+											{/*			aria-expanded="false"*/}
+											{/*			tabindex="0"*/}
+											{/*			aria-disabled="false"*/}
+											{/*			aria-labelledby="select2-golfzone-container">*/}
+											{/*			<span*/}
+											{/*				className="select2-selection__rendered"*/}
+											{/*				id="select2-golfzone-container"*/}
+											{/*				role="textbox"*/}
+											{/*				aria-readonly="true"*/}
+											{/*				title="[88]경기 용인시 기흥구 석성로521번길 169 (청덕동, 88컨트리클럽)">*/}
+											{/*				[88]경기 용인시 기흥구 석성로521번길 169*/}
+											{/*				(청덕동, 88컨트리클럽)*/}
+											{/*			</span>*/}
+											{/*			<span*/}
+											{/*				className="select2-selection__arrow"*/}
+											{/*				role="presentation">*/}
+											{/*				<b role="presentation"></b>*/}
+											{/*			</span>*/}
+											{/*		</span>*/}
+											{/*	</span>*/}
+											{/*	<span*/}
+											{/*		className="dropdown-wrapper"*/}
+											{/*		aria-hidden="true"></span>*/}
+											{/*</span>*/}
 										</div>
 										<div>
 											<div className="d-flex justify-content-between align-items-center border-bottom cmb-10">
@@ -2353,7 +2316,7 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 													className="form-control border-0 bg-transparent no-focus cursor-auto"
 													placeholder="선택안됨"
 													value="선택안함"
-													readonly=""
+													readOnly
 													required=""
 												/>
 												<i
@@ -2365,65 +2328,18 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 									</div>
 
 									<div className="row align-items-center cmb-30">
-										<div className="col-auto w-100" style="height: 35px">
+										<div className="col-auto w-100" style={{ height: '35px' }}>
 											<span className="form_title">근무 시작 년도</span>
 										</div>
 										<select
 											name="year"
 											id="reg_house_yearStartWork"
 											className="form-control underbarInput"
-											style="padding-top: 11px">
-											<option selected="">2023</option>
-											<option>2022</option>
-											<option>2021</option>
-											<option>2020</option>
-											<option>2019</option>
-											<option>2018</option>
-											<option>2017</option>
-											<option>2016</option>
-											<option>2015</option>
-											<option>2014</option>
-											<option>2013</option>
-											<option>2012</option>
-											<option>2011</option>
-											<option>2010</option>
-											<option>2009</option>
-											<option>2008</option>
-											<option>2007</option>
-											<option>2006</option>
-											<option>2005</option>
-											<option>2004</option>
-											<option>2003</option>
-											<option>2002</option>
-											<option>2001</option>
-											<option>2000</option>
-											<option>1999</option>
-											<option>1998</option>
-											<option>1997</option>
-											<option>1996</option>
-											<option>1995</option>
-											<option>1994</option>
-											<option>1993</option>
-											<option>1992</option>
-											<option>1991</option>
-											<option>1990</option>
-											<option>1989</option>
-											<option>1988</option>
-											<option>1987</option>
-											<option>1986</option>
-											<option>1985</option>
-											<option>1984</option>
-											<option>1983</option>
-											<option>1982</option>
-											<option>1981</option>
-											<option>1980</option>
-											<option>1979</option>
-											<option>1978</option>
-											<option>1977</option>
-											<option>1976</option>
-											<option>1975</option>
-											<option>1974</option>
-											<option>1973</option>
+											style={{ paddingTop: '11px' }}
+											{...register('employmentYear')}>
+											{years.map((year) => (
+												<option value={year.toString()}>{year}</option>
+											))}
 										</select>
 									</div>
 
@@ -2443,7 +2359,7 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 												className="cmb-10"
 												id="career"
 												name="career"
-												style="font-size: 0.875rem; color: #aeaeae">
+												style={{ fontSize: '0.875rem', color: '#aeaeae' }}>
 												※경력은 최근 3년의 캐디 경력을 입력해주시고, 그
 												외에는 본인의 우승경력을 입력해주세요.
 											</p>
@@ -2472,57 +2388,11 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 														name="house_year"
 														id="house_year"
 														className="form-control underbarInput rgAgen001_name me-2">
-														<option selected="">2023</option>
-														<option>2022</option>
-														<option>2021</option>
-														<option>2020</option>
-														<option>2019</option>
-														<option>2018</option>
-														<option>2017</option>
-														<option>2016</option>
-														<option>2015</option>
-														<option>2014</option>
-														<option>2013</option>
-														<option>2012</option>
-														<option>2011</option>
-														<option>2010</option>
-														<option>2009</option>
-														<option>2008</option>
-														<option>2007</option>
-														<option>2006</option>
-														<option>2005</option>
-														<option>2004</option>
-														<option>2003</option>
-														<option>2002</option>
-														<option>2001</option>
-														<option>2000</option>
-														<option>1999</option>
-														<option>1998</option>
-														<option>1997</option>
-														<option>1996</option>
-														<option>1995</option>
-														<option>1994</option>
-														<option>1993</option>
-														<option>1992</option>
-														<option>1991</option>
-														<option>1990</option>
-														<option>1989</option>
-														<option>1988</option>
-														<option>1987</option>
-														<option>1986</option>
-														<option>1985</option>
-														<option>1984</option>
-														<option>1983</option>
-														<option>1982</option>
-														<option>1981</option>
-														<option>1980</option>
-														<option>1979</option>
-														<option>1978</option>
-														<option>1977</option>
-														<option>1976</option>
-														<option>1975</option>
-														<option>1974</option>
-														<option>1973</option>
+														{years.map((year) => (
+															<option value={year.toString()}>
+																{year}
+															</option>
+														))}
 													</select>
 													<input
 														type="text"
@@ -2584,10 +2454,9 @@ export const RegisterHouseCaddieView = ({ cdnEndpoint, ...props }) => {
 										</div>
 									</div>
 									<button
-										type="button"
+										type="submit"
 										className="btn btn-dark nextPageButton"
-										id="reg_house_submitBtn"
-										onclick="updateInfo(this)">
+										id="reg_house_submitBtn">
 										회원가입
 									</button>
 								</div>

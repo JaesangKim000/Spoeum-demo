@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import { Calendar } from '../../components'
 
 export const HomeView = ({ cdnEndpoint, ...props }) => {
@@ -144,7 +144,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 											<img
 												className="up"
 												alt="down icon"
-												src={`${cdnEndpoint}/static/images/down.png`}
+												src={`/images/down.png`}
 											/>
 										</button>
 									</div>
@@ -166,7 +166,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 											<img
 												className="up"
 												alt="down icon"
-												src={`${cdnEndpoint}/static/images/down.png`}
+												src={`/images/down.png`}
 											/>
 										</button>
 									</div>
@@ -188,7 +188,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 											<img
 												className="up"
 												alt="down icon"
-												src={`${cdnEndpoint}/static/images/down.png`}
+												src={`/images/down.png`}
 											/>
 										</button>
 									</div>
@@ -210,7 +210,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 											<img
 												className="up"
 												alt="down icon"
-												src={`${cdnEndpoint}/static/images/down.png`}
+												src={`/images/down.png`}
 											/>
 										</button>
 									</div>
@@ -235,7 +235,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 											<img
 												className="up"
 												alt="down icon"
-												src={`${cdnEndpoint}/static/images/down.png`}
+												src={`/images/down.png`}
 											/>
 										</button>
 									</div>
@@ -265,14 +265,14 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 						<div className="carousel-inner">
 							<div className="carousel-item">
 								<img
-									src={`${cdnEndpoint}/static/images/ti.png`}
+									src={`/images/ti.png`}
 									className="d-block w-100"
 									alt="img01"
 								/>
 							</div>
 							<div className="carousel-item active">
 								<img
-									src={`${cdnEndpoint}/static/images/ti02.jpg`}
+									src={`/images/ti02.jpg`}
 									className="d-block w-100"
 									style={{ height: '162px' }}
 									alt="img02"
@@ -288,7 +288,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 						<div className="carousel-inner">
 							<div className="carousel-item active">
 								<img
-									src={`${cdnEndpoint}/static/images/ti.png`}
+									src={`/images/ti.png`}
 									className="d-block w-100"
 									style={{ height: '110px' }}
 									alt="img01"
@@ -296,7 +296,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 							</div>
 							<div className="carousel-item">
 								<img
-									src={`${cdnEndpoint}/static/images/ti02.jpg`}
+									src={`/images/ti02.jpg`}
 									className="d-block w-100"
 									style={{ height: '110px' }}
 									alt="img02"
@@ -312,7 +312,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
 									<img
-										src={`${cdnEndpoint}/static/images/comp_info01.png`}
+										src={`/images/comp_info01.png`}
 										alt="comp_info01"
 									/>
 								</div>
@@ -320,7 +320,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
 									<img
-										src={`${cdnEndpoint}/static/images/comp_info02.png`}
+										src={`/images/comp_info02.png`}
 										alt="comp_info02"
 									/>
 								</div>
@@ -328,7 +328,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
 									<img
-										src={`${cdnEndpoint}/static/images/comp_info03.png`}
+										src={`/images/comp_info03.png`}
 										alt="comp_info03"
 									/>
 								</div>
@@ -341,7 +341,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 						<div className="row">
 							<div className="col-12 col-md-6 order-md-2">
 								<img
-									src={`${cdnEndpoint}/static/images/main_mockup_01.png`}
+									src={`/images/main_mockup_01.png`}
 									alt="img"
 									className="indexAppStoreMockupImg"
 								/>
@@ -355,7 +355,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 													href="https://apps.apple.com/kr/app/%EC%8A%A4%ED%8F%AC%EC%9D%B4%EC%9D%8C/id1570740626"
 													className="btn btn-light indexDownloadButton">
 													<img
-														src={`${cdnEndpoint}/static/images/main_001_appstore.png`}
+														src={`/images/main_001_appstore.png`}
 														alt="appstore"
 													/>
 												</a>
@@ -365,7 +365,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 													href="https://play.google.com/store/apps/details?id=kr.app.lits21&amp;hl=ko"
 													className="btn btn-light indexDownloadButton">
 													<img
-														src={`${cdnEndpoint}/static/images/main_001_googleplay.png`}
+														src={`/images/main_001_googleplay.png`}
 														alt="googleplay"
 													/>
 												</a>

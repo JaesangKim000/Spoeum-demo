@@ -1,4 +1,4 @@
-export const AgencyManagementView = ({ cndEndpoint, ...props }) => {
+export const PointChargeView = ({ cndEndpoint, ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">

@@ -590,7 +590,7 @@ export const ScheduleCheckView = ({ cdnEndpoint, ...props }) => {
 																														className="fc-daygrid-event fc-daygrid-block-event fc-h-event fc-event fc-event-start fc-event-end fc-event-future"
 																														style={{
 																															borderColor:
-																																black,
+																																'black',
 																															backgroundColor:
 																																'rgb(100, 149, 237)',
 																														}}>

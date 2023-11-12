@@ -1,4 +1,94 @@
+import { useState, useEffect, useRef } from 'react'
+
 export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
+	const userTypeRadioRef = useRef()
+
+	const [selectedUserType, setSelectedUserType] = useState(null)
+
+	useEffect(() => {
+		const userTypeRadioGroup = userTypeRadioRef.current
+
+		const radioItems = userTypeRadioGroup.querySelectorAll('input[name=userType]')
+
+		!!radioItems &&
+			radioItems?.forEach((_radio) => {
+				_radio.addEventListener('click', () => {
+					radioItems.forEach((element) => {
+						let radioBox = element.closest('.rg001_radioBox'),
+							label = element.nextElementSibling,
+							label_p = label.querySelector('p'),
+							img = label.querySelector('img'),
+							imgSrc = img.getAttribute('src')
+
+						if (element === _radio) {
+							if (element.checked) {
+								radioBox.style.borderColor = 'var(--camel)'
+								label_p.style.color = 'var(--camel)'
+								if (imgSrc.substr(-6) != '-1.png') {
+									img.setAttribute('src', imgSrc.replace('.png', '-1.png'))
+								}
+
+								setSelectedUserType(radioBox.querySelector('input').value)
+							} else {
+								radioBox.style.borderColor = 'var(--white-four)'
+								label_p.style.color = 'var(--greyish-two)'
+								imgSrc = imgSrc.replace('-1', '')
+								img.setAttribute('src', imgSrc)
+							}
+						} else {
+							radioBox.style.borderColor = 'var(--white-four)'
+							label_p.style.color = 'var(--greyish-two)'
+							imgSrc = imgSrc.replace('-1', '')
+							img.setAttribute('src', imgSrc)
+						}
+					})
+				})
+			})
+
+		return (
+			!!radioItems &&
+			radioItems?.forEach((_radio) => {
+				_radio.removeEventListener('click', () => {
+					radioItems.forEach((element) => {
+						let radioBox = element.closest('.rg001_radioBox'),
+							label = element.nextElementSibling,
+							label_p = label.querySelector('p'),
+							img = label.querySelector('img'),
+							imgSrc = img.getAttribute('src')
+
+						if (element === _radio) {
+							if (element.checked) {
+								radioBox.style.borderColor = 'var(--camel)'
+								label_p.style.color = 'var(--camel)'
+								if (imgSrc.substr(-6) != '-1.png') {
+									img.setAttribute('src', imgSrc.replace('.png', '-1.png'))
+								}
+
+								setSelectedUserType(radioBox.querySelector('input').value)
+							} else {
+								radioBox.style.borderColor = 'var(--white-four)'
+								label_p.style.color = 'var(--greyish-two)'
+								imgSrc = imgSrc.replace('-1', '')
+								img.setAttribute('src', imgSrc)
+							}
+						} else {
+							radioBox.style.borderColor = 'var(--white-four)'
+							label_p.style.color = 'var(--greyish-two)'
+							imgSrc = imgSrc.replace('-1', '')
+							img.setAttribute('src', imgSrc)
+						}
+					})
+				})
+			})
+		)
+	}, [])
+
+	const onSubmit = () => {
+		localStorage.setItem('userType', `${selectedUserType}`)
+
+		// router.push(`/register/main`)
+	}
+
 	return (
 		<div className="wrap register_page">
 			<div className="content_area">
@@ -6,7 +96,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 					<div className="container">
 						<div className="loginLogoBox">
 							<img
-								src={`${cdnEndpoint}/static/images/splash_001_logo.png`}
+								src={`/images/splash_001_logo.png`}
 								alt="SPOEUM"
 							/>
 						</div>
@@ -15,7 +105,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 							골퍼를 위한 플랫폼, <strong>스포이음</strong> 입니다.
 						</p>
 						<p className="rg001_radioTitle">회원 분류를 선택해 주세요.</p>
-						<div className="row">
+						<div className="row" ref={userTypeRadioRef}>
 							<div className="col-6">
 								<div className="rg001_radioBox">
 									<input
@@ -28,7 +118,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 									<label className="form-check-label" htmlFor="userType1">
 										<div className="rg001_labelBox">
 											<img
-												src={`${cdnEndpoint}/static/images/register_001_icn01.png`}
+												src={`/images/register_001_icn01.png`}
 												alt="tourPro"
 											/>
 											<p>투어 프로</p>
@@ -48,7 +138,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 									<label className="form-check-label" htmlFor="userType3">
 										<div className="rg001_labelBox">
 											<img
-												src={`${cdnEndpoint}/static/images/register_001_icn03.png`}
+												src={`/images/register_001_icn03.png`}
 												alt="tourcaddie"
 											/>
 											<p>투어 캐디</p>
@@ -68,7 +158,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 									<label className="form-check-label" htmlFor="userType4">
 										<div className="rg001_labelBox">
 											<img
-												src={`${cdnEndpoint}/static/images/register_001_icn04.png`}
+												src={`/images/register_001_icn04.png`}
 												alt="housecaddie"
 											/>
 											<p>하우스 캐디</p>
@@ -85,10 +175,10 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 										id="userType5"
 										value="agency"
 									/>
-									<label className="form-check-label" for="userType5">
+									<label className="form-check-label" htmlFor="userType5">
 										<div className="rg001_labelBox">
 											<img
-												src={`${cdnEndpoint}/static/images/register_001_icn05.png`}
+												src={`/images/register_001_icn05.png`}
 												alt="agency"
 											/>
 											<p>에이전시</p>
@@ -99,8 +189,9 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 							<div className="col-12">
 								<button
 									type="button"
+									id="rg001_nextButton"
 									className="btn btn-dark registerNextButton"
-									id="rg001_nextButton">
+									onClick={onSubmit}>
 									다음 단계로
 								</button>
 							</div>

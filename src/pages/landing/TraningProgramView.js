@@ -76,42 +76,42 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 							<div className="row curriculumBox">
 								<div className="col-6 col-md-4">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_001.png`}
+										src={`/images/curriculum_001.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
 								</div>
 								<div className="col-6 col-md-4 text-center">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_002.png`}
+										src={`/images/curriculum_002.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
 								</div>
 								<div className="col-6 col-md-4 text-end">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_003.png`}
+										src={`/images/curriculum_003.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
 								</div>
 								<div className="col-6 col-md-4">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_004.png`}
+										src={`/images/curriculum_004.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
 								</div>
 								<div className="col-6 col-md-4 text-center">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_005.png`}
+										src={`/images/curriculum_005.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
 								</div>
 								<div className="col-6 col-md-4 text-end">
 									<img
-										src={`${cdnEndpoint}/static/images/curriculum_006.png`}
+										src={`/images/curriculum_006.png`}
 										alt="img"
 										className="curriculumImg"
 									/>
@@ -201,12 +201,12 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 								<span className="text-nowrap">지원자분들을 기다립니다.</span>
 							</p>
 							<img
-								src={`${cdnEndpoint}/static/images/applyAducation.png`}
+								src={`/images/applyAducation.png`}
 								alt="img"
 								className="w-100 mb-5rem onlyPc"
 							/>
 							<img
-								src={`${cdnEndpoint}/static/images/applyAducation2.png`}
+								src={`/images/applyAducation2.png`}
 								alt="img"
 								className="w-75 mb-5rem onlyMobile mx-auto"
 							/>
@@ -232,7 +232,7 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 							aria-labelledby="tpTab004-tab">
 							<p className="tabTitle mb-5rem">문의사항</p>
 							<img
-								src={`${cdnEndpoint}/static/images/wifi.png`}
+								src={`/images/wifi.png`}
 								alt="img"
 								className="mb-5rem mx-auto"
 							/>
@@ -257,7 +257,7 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 							<a href="http://pf.kakao.com/_vAAxiK/chat">
 								<button type="button" className="btn btn-lg btn-kakao btnDownload">
 									<img
-										src={`${cdnEndpoint}/static/images/kakaoIcon.png`}
+										src={`/images/kakaoIcon.png`}
 										alt="img"
 										className="kakaoIcon"
 									/>{' '}

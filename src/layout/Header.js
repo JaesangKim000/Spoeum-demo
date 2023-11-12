@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { CDN_ENDPOINT } from '@env'
 
-import { useRouter } from 'next/router'
-import Link from 'next/link'
-import classNames from 'classnames'
+import { Link } from 'react-router-dom'
 
 export const Header = ({ auth, ...props }) => {
-	const router = useRouter()
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
 	const [mobileSideMenuOuter, setMobileSideMenuOuter] = useState(null)
@@ -45,14 +41,12 @@ export const Header = ({ auth, ...props }) => {
 			{/*TOP menu*/}
 			<nav className="navbar navbar-expand-lg navbar-light bg-light">
 				<div className="container-fluid">
-					<Link href="/" as="/">
-						<a className="navbar-brand">
-							<img
-								src={`${CDN_ENDPOINT}/static/images/main_001_toplogo.png`}
-								alt="SPOEUM"
-								className="main_001_toplogo"
-							/>
-						</a>
+					<Link to="/" as="/" className="navbar-brand">
+						<img
+							src={`/images/main_001_toplogo.png`}
+							alt="SPOEUM"
+							className="main_001_toplogo"
+						/>
 					</Link>
 
 					{/*<button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">*/}
@@ -62,35 +56,36 @@ export const Header = ({ auth, ...props }) => {
 					<div className="collapse navbar-collapse" id="navbarNavAltMarkup">
 						<div className="navbar-nav">
 							{/*<a className="nav-link active" aria-current="page" href="#">회사소개</a>*/}
-							<Link href="/about" as="/about">
-								<a className="nav-link">스포이음 소개</a>
+							<Link to="/about" as="/about" className="nav-link">
+								스포이음 소개
 							</Link>
-							<Link href="/matching-agency" as="/matching-agency">
+							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
 								<a className="nav-link">매칭 서비스</a>
 							</Link>
-							<Link href="/traniing-program" as="/traning-program">
-								<a className="nav-link">
-									투어캐디
-									<br />
-									아카데미
-								</a>
+							<Link to="/training-program" as="/traning-program" className="nav-link">
+								투어캐디
+								<br />
+								아카데미
 							</Link>
-							<Link href="/matching-agency" as="/matching-agency">
-								<a className="nav-link">구인/구인 공고</a>
+							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
+								구인/구인 공고
 							</Link>
-							<Link href="/faq" as="/faq">
-								<a className="nav-link">자주 묻는 질문</a>
+							<Link to="/faq" as="/faq" className="nav-link">
+								자주 묻는 질문
 							</Link>
-							<Link href="/notice" as="/notice">
-								<a className="nav-link">공지사항</a>
+							<Link to="/notice" as="/notice" className="nav-link">
+								공지사항
 							</Link>
 						</div>
 						<div className="nav-buttonBox">
-							<Link href="/register" as="/register">
-								<a className="btn btn-lg btn-outline-warning">회원가입</a>
+							<Link
+								to="/register"
+								as="/register"
+								className="btn btn-lg btn-outline-warning">
+								회원가입
 							</Link>
-							<Link href="/login" as="/login">
-								<a className="btn btn-lg btn-warning">로그인</a>
+							<Link to="/login" as="/login" className="btn btn-lg btn-warning">
+								로그인
 							</Link>
 						</div>
 					</div>
@@ -109,7 +104,7 @@ export const Header = ({ auth, ...props }) => {
 						</div>
 					</a>
 					<img
-						src={`${CDN_ENDPOINT}/static/images/esc_white.png`}
+						src={`/images/esc_white.png`}
 						alt="esc"
 						id="topAlertEscButton"
 						onClick={onClickTopAlertEsc}
@@ -130,7 +125,7 @@ export const Header = ({ auth, ...props }) => {
 								</div>
 								<div className="rfm_topWelcomingBox">
 									<img
-										src={`${CDN_ENDPOINT}/static/images/login-welcomeimg.png`}
+										src={`/images/login-welcomeimg.png`}
 										alt="welcoming"
 									/>
 
@@ -146,31 +141,31 @@ export const Header = ({ auth, ...props }) => {
 									<div className="rfm_menuItem">
 										<p>내 정보</p>
 										<div className="rfm_subMenu">
-											<Link href={'/mypages/info'}>
+											<Link to={'/mypages/info'}>
 												<div className="rfm_subMenuItem">
 													<p>정보 수정</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/contract'}>
+											<Link to={'/mypages/contract'}>
 												<div className="rfm_subMenuItem">
 													<p>계약 정보 수정</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/account'}>
+											<Link to={'/mypages/account'}>
 												<div className="rfm_subMenuItem">
 													<p>계좌 관리</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/payment'}>
+											<Link to={'/mypages/payment'}>
 												<div className="rfm_subMenuItem">
 													<p>결제 내역</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/human-resource'}>
+											<Link to={'/mypages/human-resource'}>
 												<div className="rfm_subMenuItem">
 													<p className="border-0">관심 인재</p>
 												</div>
@@ -186,13 +181,13 @@ export const Header = ({ auth, ...props }) => {
 												</div>
 											</a>
 
-											<Link href={'/mypages/proposals'}>
+											<Link to={'/mypages/proposals'}>
 												<div className="rfm_subMenuItem">
 													<p>내 제안 / 회신 내역</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/offers'}>
+											<Link to={'/mypages/offers'}>
 												<div className="rfm_subMenuItem">
 													<p>내 구인 / 신청 내역</p>
 												</div>
@@ -238,15 +233,11 @@ export const Header = ({ auth, ...props }) => {
 								</div>
 								<div className="rfm_topWelcomingBox">
 									<img
-										src={`${CDN_ENDPOINT}/static/images/login-welcomeimg.png`}
+										src={`/images/login-welcomeimg.png`}
 										alt="welcoming"
 									/>
-									<Link href={'/login'}>
-										<a>
-											<p className="rfm_welcomingText">
-												로그인이 필요 합니다
-											</p>
-										</a>
+									<Link to={'/login'}>
+										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
 									</Link>
 								</div>
 							</div>
@@ -259,15 +250,12 @@ export const Header = ({ auth, ...props }) => {
 					{!!auth ? (
 						<div ref={mobileSideMenuRef} className="mobileSideMenu">
 							<div className="msm_closedButton" onClick={closeMSM}>
-								<img
-									src={`${CDN_ENDPOINT}/static/images/esc_white.png`}
-									alt="esc"
-								/>
+								<img src={`/images/esc_white.png`} alt="esc" />
 							</div>
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
 									<img
-										src={`${CDN_ENDPOINT}/static/images/login-welcomeimg.png`}
+										src={`/images/login-welcomeimg.png`}
 										alt="welcoming"
 									/>
 									<p className="msm_welcomingText">
@@ -298,31 +286,31 @@ export const Header = ({ auth, ...props }) => {
 											내 정보
 										</a>
 										<div className="msm_subMenu collapse" id="msm_subMenu_001">
-											<Link href={'/mypages/info'}>
+											<Link to={'/mypages/info'}>
 												<div className="msm_subMenuItem">
 													<p>정보 수정</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/contract'}>
+											<Link to={'/mypages/contract'}>
 												<div className="msm_subMenuItem">
 													<p>계약 정보 수정</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/account'}>
+											<Link to={'/mypages/account'}>
 												<div className="msm_subMenuItem">
 													<p>계좌 관리</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/payment'}>
+											<Link to={'/mypages/payment'}>
 												<div className="msm_subMenuItem">
 													<p>결제 내역</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/human-resource'}>
+											<Link to={'/mypages/human-resource'}>
 												<div className="msm_subMenuItem">
 													<p>관심 인재</p>
 												</div>
@@ -345,13 +333,13 @@ export const Header = ({ auth, ...props }) => {
 												</div>
 											</a>
 
-											<Link href={'/mypages/proposals'}>
+											<Link to={'/mypages/proposals'}>
 												<div className="msm_subMenuItem">
 													<p>내 제안 / 회신 내역</p>
 												</div>
 											</Link>
 
-											<Link href={'/mypages/offers'}>
+											<Link to={'/mypages/offers'}>
 												<div className="msm_subMenuItem">
 													<p>내 구인 / 신청 내역</p>
 												</div>
@@ -390,23 +378,16 @@ export const Header = ({ auth, ...props }) => {
 					) : (
 						<div ref={mobileSideMenuRef} className="mobileSideMenu">
 							<div className="msm_closedButton" onClick={closeMSM}>
-								<img
-									src={`${CDN_ENDPOINT}/static/images/esc_white.png`}
-									alt="esc"
-								/>
+								<img src={`/images/esc_white.png`} alt="esc" />
 							</div>
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
 									<img
-										src={`${CDN_ENDPOINT}/static/images/login-welcomeimg.png`}
+										src={`/images/login-welcomeimg.png`}
 										alt="welcoming"
 									/>
-									<Link href={'/login'}>
-										<a>
-											<p className="rfm_welcomingText">
-												로그인이 필요 합니다
-											</p>
-										</a>
+									<Link to={'/login'}>
+										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
 									</Link>
 								</div>
 							</div>

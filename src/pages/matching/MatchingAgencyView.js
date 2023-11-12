@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 
 export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 	return (
@@ -1733,29 +1733,25 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 
 					<div className="row cmb-30">
 						<div className="col-12 col-md-6 cmb-10">
-							<Link href={'/about'}>
-								<a>
-									<div className="bannerWrap cmb-10">
-										<img
-											className="w-100"
-											src={`${cdnEndpoint}/static/images/pro_main_001_banner01.png`}
-											alt="pro_main_001_banner01"
-										/>
-									</div>
-								</a>
+							<Link to={'/about'}>
+								<div className="bannerWrap cmb-10">
+									<img
+										className="w-100"
+										src={`${cdnEndpoint}/static/images/pro_main_001_banner01.png`}
+										alt="pro_main_001_banner01"
+									/>
+								</div>
 							</Link>
 						</div>
 						<div className="col-12 col-md-6 cmb-10">
-							<Link href={'/about'}>
-								<a>
-									<div className="bannerWrap cmb-10">
-										<img
-											className="w-100"
-											src={`${cdnEndpoint}/static/images/pro_main_001_banner02.png`}
-											alt="pro_main_001_banner02"
-										/>
-									</div>
-								</a>
+							<Link to={'/about'}>
+								<div className="bannerWrap cmb-10">
+									<img
+										className="w-100"
+										src={`${cdnEndpoint}/static/images/pro_main_001_banner02.png`}
+										alt="pro_main_001_banner02"
+									/>
+								</div>
 							</Link>
 						</div>
 					</div>

@@ -95,7 +95,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie">
 										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -111,7 +111,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cndEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('owen7025@naver.com');"
@@ -143,7 +143,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
 										<img
-											src={`${cdnEndpoint}/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -159,7 +159,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cndEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('owen7025@naver.com');"
@@ -191,7 +191,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie">
 										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -207,7 +207,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cndEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('leehs0421@nate.com');"
@@ -241,7 +241,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
 										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -257,7 +257,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cndEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('leehs0421@nate.com');"
@@ -291,7 +291,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie">
 										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -307,7 +307,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cndEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('danny01kim@gmail.com');"
@@ -339,7 +339,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
 										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -355,7 +355,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													onClick="toggleLike('danny01kim@gmail.com');"
