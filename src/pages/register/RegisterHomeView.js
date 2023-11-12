@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export const RegisterHomeView = ({ ...props }) => {
+	const navigate = useNavigate()
 	const userTypeRadioRef = useRef()
 
 	const [selectedUserType, setSelectedUserType] = useState(null)
@@ -86,7 +88,7 @@ export const RegisterHomeView = ({ ...props }) => {
 	const onSubmit = () => {
 		localStorage.setItem('userType', `${selectedUserType}`)
 
-		// router.push(`/register/main`)
+		navigate(`/register/main`)
 	}
 
 	return (
@@ -136,7 +138,7 @@ export const RegisterHomeView = ({ ...props }) => {
 										<div className="rg001_labelBox">
 											<img
 												src={`/images/register_001_icn03.png`}
-												alt="tourcaddie"
+												alt="tourCaddie"
 											/>
 											<p>투어 캐디</p>
 										</div>
@@ -150,7 +152,7 @@ export const RegisterHomeView = ({ ...props }) => {
 										type="radio"
 										name="userType"
 										id="userType4"
-										value="housecaddie"
+										value="houseCaddie"
 									/>
 									<label className="form-check-label" htmlFor="userType4">
 										<div className="rg001_labelBox">

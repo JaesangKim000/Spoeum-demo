@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { REG_EMAIL, REG_PASSWORD } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 
 export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
 	const {
 		register,
 		watch,
@@ -29,16 +31,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 
 		localStorage.setItem('basicInfo', JSON.stringify(basicInfo))
 
-		// TODO: move pages
-		// if (userType === 'tourPro') {
-		// 	router.push('/register/tour-pro')
-		// } else if (userType === 'tourcaddie') {
-		// 	router.push('/register/tourcaddie')
-		// } else if (userType === 'housecaddie') {
-		// 	router.push('/register/housecaddie')
-		// } else if (userType === 'agency') {
-		// 	router.push('/register/agency')
-		// }
+		if (userType === 'tourPro') {
+			navigate('/register/tour-pro')
+		} else if (userType === 'tourCaddie') {
+			navigate('/register/tour-caddie')
+		} else if (userType === 'house-caddie') {
+			navigate('/register/houseCaddie')
+		} else if (userType === 'agency') {
+			navigate('/register/agency')
+		}
 	}
 	console.log(errors)
 
