@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스포이음</title>
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+  <!-- fontawesome -->
+  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+  <!-- style -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
+
+<body>
+  <div class="wrap form_page">
+    @@include('./_include/header.html')
+    <div class="content_area">
+      <div class="container mainWrap">
+        <div class="row cmb-30">
+          <div class="col-12 col-md-6 cmb-10">
+            <div class="card">
+              <div class="d-flex">
+                <div class="cardImage_caddie">
+                  <img src="../images/noImg02.png" alt="profileImage" />
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="font-R00 fontSize-13 color-greyish-two mb-1">프로</p>
+                      <p class="font-SB00 fontSize-17 color-black mb-2">김진성</p>
+                    </div>
+                    <div class="pe-none">
+                      <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup" />
+                    </div>
+                  </div>
+                  <p class="font-L00 fontSize-15 color-greyish-two">경력<span class="color-greyish-brown ms-2 me-3">16
+                      년차</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">메인스폰서<span
+                      class="color-greyish-brown ms-2">없음</span></p>
+                  <p class="font-L00 fontSize-15 color-greyish-two">에이전시<span class="color-greyish-brown ms-2">없음</span>
+                  </p>
+                  <div>
+                    <p class="font-L00 fontSize-15 color-greyish-two">
+                      TOP10 <span class="color-greyish-brown">준비 중</span>
+                      <span class="font-L00 fontSize-15 color-greyish-two mb-2"><span
+                          class="color-greyish-brown">/</span> CUT통과 <span class="color-greyish-brown">준비
+                          중</span></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <a href="javascript:void(0)" class="stretched-link"></a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 cmb-10">
+            <div class="row h-100 align-items-end"></div>
+          </div>
+        </div>
+
+        <p class="form_title cmt-10">기본정보</p>
+        <div class="card cmb-30">
+          <div class="card-body">
+            <div class="row cmt-10">
+              <div class="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">계약유형</div>
+              <div class="col-12 col-md-auto fontSize-18 font-R00">단기계약</div>
+            </div>
+            <div class="row cmt-10">
+              <div class="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">계약기간</div>
+              <div class="col-12 col-md-auto fontSize-18 font-R00 me-2">2023-11-02 ~ 2023-11-05(총 1경기) <button
+                  type="button" class="btn btn-light form_titleSubButton" data-bs-toggle="modal"
+                  data-bs-target="#challengeListModal">목록보기</button></div>
+            </div>
+            <div class="row cmt-10">
+              <div class="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">본문</div>
+              <div class="col-12 col-md-auto fontSize-18 font-R00"></div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
+          <li class="nav-item w-50" role="presentation">
+            <a class="nav-link cumbw-100 tab-camel" id="contract-tab" data-bs-toggle="tab" href="#contract" role="tab"
+              aria-controls="contract" aria-selected="false">제안한 계약 조건</a>
+          </li>
+          <li class="nav-item w-50" role="presentation">
+            <a class="nav-link cumbw-100 tab-camel active" id="grade-tab" data-bs-toggle="tab" href="#grade" role="tab"
+              aria-controls="grade" aria-selected="true">회신받은 제안</a>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade py-3" id="contract" role="tabpanel" aria-labelledby="contract-tab">
+            <p class="form_title">계약정보</p>
+
+            <div class="card cmb-30" style="position: relative">
+              <div class="non-div">보낸 제안이 없습니다.</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        임금 세금포함 여부 <span style="font-size: 0.875rem">원천징수3.3%</span></div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        세후</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        주급</div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 color-spruce text-lg-end text-sm-left">
+                        900,000원</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        임금 지급 방식</div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        경기당</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        인센티브 세금포함 여부 <span style="font-size: 0.875rem">원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)</span></div>
+                      <div
+                        class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        세후</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        인센티브</div>
+                      <div
+                        class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        우승: 10%, TOP2~10: 5%, CUT 통과: 0%</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        업무 외 비용</div>
+                      <div
+                        class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        제주 대회 출전시: 300,000원, 해외 출전시: 항공료,숙박비</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade py-3 active show" id="grade" role="tabpanel" aria-labelledby="grade-tab">
+            <p class="form_title">계약정보</p>
+
+            <div class="card cmb-30" style="position: relative">
+              <div class="non-div d-none">회신받은 제안이 없습니다.</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        임금 세금포함 여부 <span style="font-size: 0.875rem">원천징수3.3%</span></div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        세후</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        주급</div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 color-spruce text-lg-end text-sm-left">
+                        900,000원</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        임금 지급 방식</div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        경기당</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        인센티브 세금포함 여부 <span style="font-size: 0.875rem">원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)</span></div>
+                      <div
+                        class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        세후</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div
+                        class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        인센티브</div>
+                      <div
+                        class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        우승: 10%, TOP2~10: 5%, CUT 통과: 0%</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div
+                        class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
+                        업무 외 비용</div>
+                      <div
+                        class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
+                        제주 대회 출전시: 300,000원, 해외 출전시: 항공료,숙박비</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="row">
+                              <div class="col-12 col-md-6 ">
+                                  <div class="row mbcmb-10 cm-border-right">
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">임금 세금포함 여부 <span style="font-size:0.875rem">원천징수3.3%</span></div>
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">세후</div>
+                                  </div>
+                              </div>
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10">
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">주급</div>
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 color-spruce text-lg-end text-sm-left">900,000원</div>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10 cm-border-right">
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">임금 지급 방식</div>
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">경기당</div>
+                                  </div>
+                              </div>
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10">
+                                      <div class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">인센티브 세금포함 여부 <span style="font-size:0.875rem">원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)</span></div>
+                                      <div class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">세후</div>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10 cm-border-right">
+                                      <div class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">인센티브</div>
+                                      <div class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">우승: %, TOP3~5: %, TOP6~10: %, CUT통과: %</div>
+                                  </div>
+                              </div>
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10">
+                                      <div class="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">업무 외 비용</div>
+                                      <div class="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">제주 대회 출전시: 300,000원, 해외 출전시: 항공료,숙박비</div>
+                                  </div>
+                              </div>
+                          </div> -->
+                <!-- <div class="row">
+                              <div class="col-12 col-md-6 cm-border-right">
+                                  <div class="row mbcmb-10">
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">미팅 희망 시간 <span style="font-size:0.875rem">티타임 전 기준</span></div>
+                                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">90분</div>
+                                  </div>
+                              </div>
+                              <div class="col-12 col-md-6">
+                                  <div class="row mbcmb-10">
+                                      <div class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">미팅 장소</div>
+                                      <div class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left"></div>
+                                  </div>
+                              </div>
+                          </div> -->
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6"><button class="btn pb-4 pt-4 btn-danger w-100 cmb-10" data-bs-toggle="modal"
+                data-bs-target="#refusalModal">거절하기</button></div>
+            <div class="col-12 col-md-6"><a href="./negotiation_detail.html"
+                class="btn pb-4 pt-4 btn-spruce w-100 cmb-10">협상시도</a></div>
+          </div>
+          <a class="btn pb-4 pt-4 btn-dark w-100 cmb-30" href="./matching_complete.html">수락하기</a>
+        </div>
+      </div>
+    </div>
+    @@include('./_include/footer.html')
+  </div>
+  <!-- bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <!-- jquery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+  <!-- customize -->
+  <script src="../js/ui.js"></script>
+</body>
+
+</html>
