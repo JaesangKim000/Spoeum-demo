@@ -1,4 +1,3 @@
-import { CDN_ENDPOINT } from '@env'
 
 export const Footer = ({ ...props }) => {
 	return (
@@ -9,7 +8,7 @@ export const Footer = ({ ...props }) => {
 						<div className="d-flex align-items-center">
 							<div className="footerLogoBox">
 								<img
-									src={`${CDN_ENDPOINT}/static/images/main_001_bottomlogo.png`}
+									src={`/images/main_001_bottomlogo.png`}
 									alt="SPOEUM"
 								/>
 							</div>
@@ -36,7 +35,7 @@ export const Footer = ({ ...props }) => {
 						<div className="d-flex align-items-center">
 							<div className="footerLogoBox">
 								<img
-									src={`${CDN_ENDPOINT}/static/images/main_001_bottomlogo.png`}
+									src={`/images/main_001_bottomlogo.png`}
 									alt="SPOEUM"
 								/>
 							</div>
@@ -66,7 +65,7 @@ export const Footer = ({ ...props }) => {
 						<div className="footerIconBox">
 							<a target="_blank" href="https://www.instagram.com/spoeum_official/">
 								<img
-									src={`${CDN_ENDPOINT}/static/images/instagram_icn_1.png`}
+									src={`/images/instagram_icn_1.png`}
 									alt="instagram"
 									className="footerIconInstagram"
 								/>
@@ -75,7 +74,7 @@ export const Footer = ({ ...props }) => {
 								target="_blank"
 								href="https://www.facebook.com/Spoeum-103402884963555">
 								<img
-									src={`${CDN_ENDPOINT}/static/images/facebook_icn_1.png`}
+									src={`/images/facebook_icn_1.png`}
 									alt="facebook"
 									className="footerIconFacebook"
 								/>
