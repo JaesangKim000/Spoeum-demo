@@ -6,7 +6,7 @@
     "start": "env-cmd -f .env.development react-scripts start",
     "build:local": "env-cmd -f .env.development react-scripts build",
     "build": "env-cmd -f .env.production react-scripts build",
-    "serve": "serve -l 3000 -s build"
+    "serve": "serve -l tcp://ip-172-31-9-230.ap-northeast-2.compute.internal:3000 -s build -p 3000"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
