@@ -6,7 +6,6 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		handleSubmit,
-		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {

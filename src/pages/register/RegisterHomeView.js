@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 
 export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 	const userTypeRadioRef = useRef()
@@ -11,7 +11,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 		const radioItems = userTypeRadioGroup.querySelectorAll('input[name=userType]')
 
 		!!radioItems &&
-			radioItems?.forEach((_radio) => {
+			radioItems.forEach((_radio) => {
 				_radio.addEventListener('click', () => {
 					radioItems.forEach((element) => {
 						let radioBox = element.closest('.rg001_radioBox'),

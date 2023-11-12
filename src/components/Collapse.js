@@ -23,7 +23,7 @@ export const Collapse = ({ isLogin, dataSource, ...props }) => {
 				<div className="pboard-subitem">
 					<p>
 						<Link to={'/login'}>
-							<a>상세 내용확인은 로그인이 필요합니다</a>
+							상세 내용확인은 로그인이 필요합니다
 						</Link>
 					</p>
 				</div>
@@ -41,7 +41,7 @@ export const Collapse = ({ isLogin, dataSource, ...props }) => {
 				<div className="pboard-subitem">
 					<p>
 						<Link to={'/login'}>
-							<a>상세 내용확인은 로그인이 필요합니다</a>
+							상세 내용확인은 로그인이 필요합니다
 						</Link>
 					</p>
 				</div>
@@ -59,7 +59,7 @@ export const Collapse = ({ isLogin, dataSource, ...props }) => {
 				<div className="pboard-subitem">
 					<p>
 						<Link to={'/login'}>
-							<a>상세 내용확인은 로그인이 필요합니다</a>
+							상세 내용확인은 로그인이 필요합니다
 						</Link>
 					</p>
 				</div>
@@ -79,7 +79,7 @@ export const Collapse = ({ isLogin, dataSource, ...props }) => {
 				<div className="pboard-subitem">
 					<p>
 						<Link to={'/login'}>
-							<a>상세 내용확인은 로그인이 필요합니다</a>
+							상세 내용확인은 로그인이 필요합니다
 						</Link>
 					</p>
 				</div>
@@ -120,7 +120,7 @@ const CollapseItem = ({ isLogin, data, ...props }) => {
 				<p>
 					{!isLogin ? (
 						<Link to={'/login'}>
-							<a>상세 내용확인은 로그인이 필요합니다</a>
+							상세 내용확인은 로그인이 필요합니다
 						</Link>
 					) : (
 						data?.content

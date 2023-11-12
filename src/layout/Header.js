@@ -60,7 +60,7 @@ export const Header = ({ auth, ...props }) => {
 								스포이음 소개
 							</Link>
 							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
-								<a className="nav-link">매칭 서비스</a>
+								매칭 서비스
 							</Link>
 							<Link to="/training-program" as="/traning-program" className="nav-link">
 								투어캐디
@@ -124,10 +124,7 @@ export const Header = ({ auth, ...props }) => {
 									</p>
 								</div>
 								<div className="rfm_topWelcomingBox">
-									<img
-										src={`/images/login-welcomeimg.png`}
-										alt="welcoming"
-									/>
+									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
 
 									<p className="rfm_welcomingText">
 										안녕하세요.
@@ -232,10 +229,7 @@ export const Header = ({ auth, ...props }) => {
 									</p>
 								</div>
 								<div className="rfm_topWelcomingBox">
-									<img
-										src={`/images/login-welcomeimg.png`}
-										alt="welcoming"
-									/>
+									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
 									<Link to={'/login'}>
 										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
 									</Link>
@@ -254,10 +248,7 @@ export const Header = ({ auth, ...props }) => {
 							</div>
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
-									<img
-										src={`/images/login-welcomeimg.png`}
-										alt="welcoming"
-									/>
+									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
 									<p className="msm_welcomingText">
 										안녕하세요.
 										<br />
@@ -382,10 +373,7 @@ export const Header = ({ auth, ...props }) => {
 							</div>
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
-									<img
-										src={`/images/login-welcomeimg.png`}
-										alt="welcoming"
-									/>
+									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
 									<Link to={'/login'}>
 										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
 									</Link>

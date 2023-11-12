@@ -1,4 +1,3 @@
-
 export const Footer = ({ ...props }) => {
 	return (
 		<footer className="footer">
@@ -7,10 +6,7 @@ export const Footer = ({ ...props }) => {
 					<div className="col-12 col-md-10 order-2 order-md-2 onlyPc">
 						<div className="d-flex align-items-center">
 							<div className="footerLogoBox">
-								<img
-									src={`/images/main_001_bottomlogo.png`}
-									alt="SPOEUM"
-								/>
+								<img src={`/images/main_001_bottomlogo.png`} alt="SPOEUM" />
 							</div>
 							<div>
 								<p>
@@ -34,10 +30,7 @@ export const Footer = ({ ...props }) => {
 					<div className="col-12 col-md-6 order-2 order-md-2 onlyMobile">
 						<div className="d-flex align-items-center">
 							<div className="footerLogoBox">
-								<img
-									src={`/images/main_001_bottomlogo.png`}
-									alt="SPOEUM"
-								/>
+								<img src={`/images/main_001_bottomlogo.png`} alt="SPOEUM" />
 							</div>
 							<div>
 								<p className="fontSize-12">
@@ -63,7 +56,10 @@ export const Footer = ({ ...props }) => {
 					</div>
 					<div className="col-12 col-md-2 order-1 order-md-2 mb-4">
 						<div className="footerIconBox">
-							<a target="_blank" href="https://www.instagram.com/spoeum_official/">
+							<a
+								target="_blank"
+								rel="noreferrer"
+								href="https://www.instagram.com/spoeum_official/">
 								<img
 									src={`/images/instagram_icn_1.png`}
 									alt="instagram"
@@ -72,6 +68,7 @@ export const Footer = ({ ...props }) => {
 							</a>
 							<a
 								target="_blank"
+								rel="noreferrer"
 								href="https://www.facebook.com/Spoeum-103402884963555">
 								<img
 									src={`/images/facebook_icn_1.png`}
