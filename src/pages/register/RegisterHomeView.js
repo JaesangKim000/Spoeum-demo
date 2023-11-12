@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
+export const RegisterHomeView = ({ ...props }) => {
+	const navigate = useNavigate()
 	const userTypeRadioRef = useRef()
 
 	const [selectedUserType, setSelectedUserType] = useState(null)
@@ -86,7 +88,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 	const onSubmit = () => {
 		localStorage.setItem('userType', `${selectedUserType}`)
 
-		// router.push(`/register/main`)
+		navigate(`/register/main`)
 	}
 
 	return (
@@ -95,10 +97,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 				<div className="bgWrap">
 					<div className="container">
 						<div className="loginLogoBox">
-							<img
-								src={`/images/splash_001_logo.png`}
-								alt="SPOEUM"
-							/>
+							<img src={`/images/splash_001_logo.png`} alt="SPOEUM" />
 						</div>
 						<p className="rg001_title_1">국내 유일 매칭 서비스</p>
 						<p className="rg001_title_2">
@@ -139,7 +138,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 										<div className="rg001_labelBox">
 											<img
 												src={`/images/register_001_icn03.png`}
-												alt="tourcaddie"
+												alt="tourCaddie"
 											/>
 											<p>투어 캐디</p>
 										</div>
@@ -153,7 +152,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 										type="radio"
 										name="userType"
 										id="userType4"
-										value="housecaddie"
+										value="houseCaddie"
 									/>
 									<label className="form-check-label" htmlFor="userType4">
 										<div className="rg001_labelBox">

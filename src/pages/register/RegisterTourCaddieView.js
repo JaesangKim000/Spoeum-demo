@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { changeStyleColor } from '../../utils'
 
-export const RegisterTourCaddieView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		watch,

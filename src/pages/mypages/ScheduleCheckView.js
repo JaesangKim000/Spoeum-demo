@@ -1,4 +1,4 @@
-export const ScheduleCheckView = ({ cdnEndpoint, ...props }) => {
+export const ScheduleCheckView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -801,7 +801,7 @@ export const ScheduleCheckView = ({ cdnEndpoint, ...props }) => {
 												<div className="d-flex">
 													<div className="cardImage_caddie">
 														<img
-															src={`${cdnEndpoint}/static/images/noImg02.png`}
+															src={`/images/noImg02.png`}
 															alt="profileImage"
 														/>
 													</div>
@@ -831,7 +831,7 @@ export const ScheduleCheckView = ({ cdnEndpoint, ...props }) => {
 															href="tel:"
 															className="btn btn-spruce form_titleSubButton radius-5">
 															<img
-																src={`${cdnEndpoint}/static/images/calendar_002_call_icn.png`}
+																src={`/images/calendar_002_call_icn.png`}
 															/>
 															통화
 														</a>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
 
-export const RegisterHouseCaddieView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		watch,

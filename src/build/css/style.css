@@ -2,47 +2,47 @@
 
 @font-face {
 	font-family: AppleSDGothicNeoB00;
-  src: url("../fonts/AppleSDGothicNeoB.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoB.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoEB00;
-  src: url("../fonts/AppleSDGothicNeoEB.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoEB.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoH00;
-  src: url("../fonts/AppleSDGothicNeoH.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoH.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoL00;
-  src: url("../fonts/AppleSDGothicNeoL.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoL.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoM00;
-  src: url("../fonts/AppleSDGothicNeoM.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoM.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoR00;
-  src: url("../fonts/AppleSDGothicNeoR.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoR.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoSB00;
-  src: url("../fonts/AppleSDGothicNeoSB.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoSB.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoT00;
-  src: url("../fonts/AppleSDGothicNeoT.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoT.ttf') format('truetype');
 }
 
 @font-face {
 	font-family: AppleSDGothicNeoUL00;
-  src: url("../fonts/AppleSDGothicNeoUL.ttf") format("truetype");
+	src: url('../fonts/AppleSDGothicNeoUL.ttf') format('truetype');
 }
 
 .navbar-toggler:focus {
@@ -238,12 +238,12 @@
 	}
 
 	.nav-link:nth-child(2),
-  .nav-link:nth-child(5) {
+	.nav-link:nth-child(5) {
 		text-align: center;
 	}
 
 	.nav-link:nth-child(3),
-  .nav-link:nth-child(6) {
+	.nav-link:nth-child(6) {
 		text-align: right;
 	}
 }
@@ -928,7 +928,8 @@ body.stopScrolling {
 }
 
 body {
-	font-family: AppleSDGothicNeoR00, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+	font-family: AppleSDGothicNeoR00, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+		Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	color: var(--greyish-brown);
 }
 
@@ -1588,11 +1589,11 @@ input:focus {
 	outline: none;
 }
 
-input[type=date] {
+input[type='date'] {
 	position: relative;
 }
 
-input[type=date]::-webkit-calendar-picker-indicator {
+input[type='date']::-webkit-calendar-picker-indicator {
 	position: absolute;
 	top: 0;
 	left: -2rem;
@@ -1785,7 +1786,7 @@ input::placeholder {
 	}
 
 	.mobile-card-body {
-    /* flex: unset; */;
+		/* flex: unset; */
 	}
 }
 /******************************
@@ -1826,28 +1827,28 @@ input::placeholder {
 }
 
 #carousel_1 #carousel_1_1 {
-	background-image: url("../images/main_001_bg001.png");
+	background-image: url('../images/main_001_bg001.png');
 	background-position: center;
 	-moz-background-size: cover;
 	background-size: cover;
 }
 
 #carousel_1 #carousel_1_2 {
-	background-image: url("../images/main_001_bg002.png");
+	background-image: url('../images/main_001_bg002.png');
 	background-position: center;
 	-moz-background-size: cover;
 	background-size: cover;
 }
 
 #carousel_1 #carousel_1_3 {
-	background-image: url("../images/main_001_bg003.png");
+	background-image: url('../images/main_001_bg003.png');
 	background-position: center;
 	-moz-background-size: cover;
 	background-size: cover;
 }
 
 #carousel_1 #carousel_1_4 {
-	background-image: url("../images/main_001_bg004.png");
+	background-image: url('../images/main_001_bg004.png');
 	background-position: center;
 	-moz-background-size: cover;
 	background-size: cover;
@@ -1986,28 +1987,28 @@ input::placeholder {
 
 @media (max-width: 768px) {
 	#carousel_1 #carousel_1_1 {
-		background-image: url("../images/main_001_bg001.png");
+		background-image: url('../images/main_001_bg001.png');
 		background-position: right;
 		-moz-background-size: cover;
 		background-size: cover;
 	}
 
 	#carousel_1 #carousel_1_2 {
-		background-image: url("../images/main_001_bg002.png");
+		background-image: url('../images/main_001_bg002.png');
 		background-position: right;
 		-moz-background-size: cover;
 		background-size: cover;
 	}
 
 	#carousel_1 #carousel_1_3 {
-		background-image: url("../images/main_001_bg003.png");
+		background-image: url('../images/main_001_bg003.png');
 		background-position: right;
 		-moz-background-size: cover;
 		background-size: cover;
 	}
 
 	#carousel_1 #carousel_1_4 {
-		background-image: url("../images/main_001_bg004.png");
+		background-image: url('../images/main_001_bg004.png');
 		background-position: right;
 		-moz-background-size: cover;
 		background-size: cover;
@@ -2059,7 +2060,7 @@ input::placeholder {
 .bgWrap {
 	min-height: -moz-calc(100vh - var(--navHeight));
 	min-height: calc(100vh - var(--navHeight));
-	background-image: url("../images/login_001_bg001.png");
+	background-image: url('../images/login_001_bg001.png');
 	background-position: bottom;
 	background-repeat: no-repeat;
 	-moz-background-size: 100% auto;
@@ -2083,7 +2084,7 @@ input::placeholder {
 .bgWrap2 {
 	min-height: -moz-calc(100vh - var(--navHeight));
 	min-height: calc(100vh - var(--navHeight));
-	background-image: url("../images/pro-matching-001-bg-001-big.png");
+	background-image: url('../images/pro-matching-001-bg-001-big.png');
 	background-position: top;
 	background-repeat: no-repeat;
 	-moz-background-size: 100% auto;
@@ -2230,7 +2231,7 @@ input::placeholder {
 
 .cardImage_caddie_mb {
 	width: 35%;
-  /* height: 203px; */
+	/* height: 203px; */
 	-moz-border-radius: 5px;
 	border-radius: 5px;
 	display: -webkit-box;
@@ -2319,7 +2320,7 @@ input::placeholder {
 }
 
 .challengecheckedBox.originDisable::before {
-	content: "";
+	content: '';
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -2329,7 +2330,7 @@ input::placeholder {
 }
 
 .challengecheckedBox.originDisable::after {
-	content: "계약중인 대회";
+	content: '계약중인 대회';
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -2475,7 +2476,7 @@ input::placeholder {
 
 #calendar table thead tr td {
 	border-right: none;
-  /* border-bottom: 1px solid #D6D6D6; */;
+	/* border-bottom: 1px solid #D6D6D6; */
 }
 
 #calendar table tbody tr td {
@@ -2707,7 +2708,7 @@ input::placeholder {
 }
 
 .notice_page {
-  /* outer card box */;
+	/* outer card box */
 }
 
 .notice_page .tcwbg_outer {
@@ -2715,7 +2716,7 @@ input::placeholder {
 }
 
 .notice_page .tcwbg_bgBox.washRequest_topBg {
-	background-image: url("../images/web_cu_wash_request_002_001_bg.png");
+	background-image: url('../images/web_cu_wash_request_002_001_bg.png');
 	background-position: center 24%;
 	-moz-background-size: cover;
 	background-size: cover;
@@ -3328,7 +3329,7 @@ input::placeholder {
 	cursor: pointer;
 }
 
-.form_page .partner_radioBox .form-check-input[type=radio] {
+.form_page .partner_radioBox .form-check-input[type='radio'] {
 	margin-right: 1rem;
 }
 
@@ -3414,7 +3415,7 @@ input::placeholder {
 
 .form_page input:not(:checked) + label.checkCustom::after {
 	font-family: FontAwesome;
-	content: "\f111";
+	content: '\f111';
 	font-size: 1.4rem;
 	position: absolute;
 	top: 0;
@@ -3423,7 +3424,7 @@ input::placeholder {
 
 .form_page input:checked + label.checkCustom::after {
 	font-family: FontAwesome;
-	content: "\f058";
+	content: '\f058';
 	font-size: 1.4rem;
 	position: absolute;
 	top: 0;
@@ -3437,7 +3438,7 @@ input::placeholder {
 .form_page .request_checkbox_img {
 	width: 32px;
 	height: 32px;
-	background-image: url("../images/register-pro-001-checkbox-gray.png");
+	background-image: url('../images/register-pro-001-checkbox-gray.png');
 	background-position: center;
 	background-repeat: no-repeat;
 	-moz-background-size: contain;
@@ -3445,7 +3446,7 @@ input::placeholder {
 }
 
 .form_page .request_checkbox:checked + label .request_checkbox_img {
-	background-image: url("../images/register-pro-001-checkbox-bk.png");
+	background-image: url('../images/register-pro-001-checkbox-bk.png');
 }
 
 .form_page .request_checkbox_outer {
@@ -3457,7 +3458,7 @@ input::placeholder {
 	overflow-y: auto;
 }
 
-.form_page input[type=text-right] {
+.form_page input[type='text-right'] {
 	text-align: right;
 }
 
@@ -3509,7 +3510,7 @@ input::placeholder {
 		padding: 0.7rem;
 	}
 
-	.form_page .partner_radioBox .form-check-input[type=radio] {
+	.form_page .partner_radioBox .form-check-input[type='radio'] {
 		display: none;
 	}
 
@@ -3562,7 +3563,7 @@ input::placeholder {
 }
 
 .pro_form {
-  /* ì´ë¯¸ì§€ ë°•ìŠ¤ css ë¶€ë¶„ */;
+	/* ì´ë¯¸ì§€ ë°•ìŠ¤ css ë¶€ë¶„ */
 }
 
 .pro_form .padding-top > td {
@@ -3801,7 +3802,7 @@ input::placeholder {
 	letter-spacing: -1.25px;
 	text-align: left;
 	color: var(--greyish-brown);
-  /* line-height: 2.4; */;
+	/* line-height: 2.4; */
 }
 
 .pro_form .contract_subtime {
@@ -3939,7 +3940,7 @@ input::placeholder {
 	cursor: pointer;
 }
 
-.register_page .rg001_radioBox .form-check-input[type=radio] {
+.register_page .rg001_radioBox .form-check-input[type='radio'] {
 	margin-right: 1rem;
 }
 
@@ -4632,7 +4633,7 @@ input::placeholder {
 	letter-spacing: normal;
 	text-align: left;
 	color: var(--greyish-brown);
-  /* /* margin-top: -2px; */;
+	/* /* margin-top: -2px; */
 }
 
 .register_page .rgAgen001_table {
@@ -5025,7 +5026,7 @@ input::placeholder {
 .register_page .inner-left {
 	width: 187px;
 	height: 187px;
-  /* margin-top: 45px; */
+	/* margin-top: 45px; */
 	position: relative;
 }
 
@@ -5069,7 +5070,7 @@ input::placeholder {
 		-webkit-box-direction: reverse;
 	}
 
-	.register_page .rg001_radioBox .form-check-input[type=radio] {
+	.register_page .rg001_radioBox .form-check-input[type='radio'] {
 		display: none;
 	}
 
@@ -5096,8 +5097,8 @@ input::placeholder {
 	}
 
 	.register_page #checkUserNumberModal .modal-title,
-  .register_page #addSBPRModal .modal-title,
-  .register_page #checkCareerModal .modal-title {
+	.register_page #addSBPRModal .modal-title,
+	.register_page #checkCareerModal .modal-title {
 		padding-top: 0;
 		padding-bottom: 0;
 	}
@@ -5640,7 +5641,7 @@ input::placeholder {
 	height: 37px;
 	margin: 0 12px 0 0;
 	padding-top: 9px;
-  /* padding-right: 36.5px; */
+	/* padding-right: 36.5px; */
 	padding-bottom: 9px;
 	-moz-border-radius: 50px;
 	border-radius: 50px;
@@ -5783,15 +5784,15 @@ input::placeholder {
 }
 
 .find_info {
-  /* 신입 복사용 */
-  /*
+	/* 신입 복사용 */
+	/*
   .bgWrap .container {
     margin-bottom: 15.1rem;
     margin-top: 11rem;
   } */
-  /* .item {
+	/* .item {
 
-  } */;
+  } */
 }
 
 .find_info .certificationText {
@@ -5834,7 +5835,7 @@ input::placeholder {
 }
 
 .find_info .findId_certButtonSend {
-  /* width: 8.125rem; */
+	/* width: 8.125rem; */
 	background-color: var(--greyish-brown);
 	font-family: AppleSDGothicNeoL00;
 	font-size: 1rem;
@@ -5847,8 +5848,8 @@ input::placeholder {
 }
 
 .find_info .findId_certButton {
-  /* width: 8.125rem; */
-  /* padding-bottom: 5px;
+	/* width: 8.125rem; */
+	/* padding-bottom: 5px;
 
   margin-left: 1px;
   margin-top: 1px; */
@@ -5912,9 +5913,9 @@ input::placeholder {
 	padding-right: 2.25rem;
 	padding-top: 5.12rem;
 	padding-bottom: 1.25rem;
-  /* margin-bottom: -47px;
+	/* margin-bottom: -47px;
   modal footer의 영역이 커서 저 수치를 빼주면
-  버튼 밑에 하단 영역이 딱 붙음*/;
+  버튼 밑에 하단 영역이 딱 붙음*/
 }
 
 .find_info #findIdModal .modal-title {
@@ -5977,16 +5978,16 @@ input::placeholder {
 
 @media (max-width: 556px) {
 	.find_info {
-    /* .item {
+		/* .item {
         flex-basis: 65%;
     } */
-    /* .findIdTextFix {
+		/* .findIdTextFix {
         font-size: 1rem;
     }
 
     #findId_certification {
         font-size: 1rem;
-    } */;
+    } */
 	}
 }
 

@@ -1,129 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- fontawesome -->
+		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스포이음</title>
-  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-  <!-- fontawesome -->
-  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-  <!-- style -->
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
-</head>
+	<body>
+		<div class="wrap form_page">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="container mainWrap">
+					<div class="row cmb-20">
+						<div class="col-auto col-md-6">
+							<div class="col-auto fontSize-30 fw-bold cmb-10">내 구인/신청 내역</div>
+							<div class="col-auto fontSize-20 cmb-10">
+								작성한 구인 공고의 신청을 확인해보세요
+							</div>
+						</div>
+						<div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
+							<a
+								class="btn btn-white-three pb-4 pt-4"
+								style="width: 80%"
+								href="recruit_main.html"
+								>구인공고 바로가기 &gt;</a
+							>
+						</div>
+						<!-- <div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><a class="btn btn-white-three pb-4 pt-4" style="width:80%;" href="<$path?>_request_001.php">구인공고 바로가기 ></a></div> 트렐로 검수사항으로 인해 변경-->
+						<ul class="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
+							<li class="nav-item w-50" role="presentation">
+								<a
+									class="nav-link cumbw-100 tab-camel active"
+									id="tab1-tab"
+									data-bs-toggle="tab"
+									href="#tab1"
+									role="tab"
+									aria-controls="tab1"
+									aria-selected="true"
+									>내 구인내역</a
+								>
+							</li>
+							<li class="nav-item w-50" role="presentation">
+								<a
+									class="nav-link cumbw-100 tab-camel"
+									id="tab2-tab"
+									data-bs-toggle="tab"
+									href="#tab2"
+									role="tab"
+									aria-controls="tab2"
+									aria-selected="false"
+									>내 신청내역</a
+								>
+							</li>
+						</ul>
 
-<body>
-  <div class="wrap form_page">
-    @@include('./_include/header.html')
-    <div class="content_area">
-      <div class="container mainWrap">
-        <div class="row cmb-20">
-          <div class="col-auto col-md-6">
-            <div class="col-auto fontSize-30 fw-bold cmb-10">내 구인/신청 내역</div>
-            <div class="col-auto fontSize-20 cmb-10">작성한 구인 공고의 신청을 확인해보세요</div>
-          </div>
-          <div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><a
-              class="btn btn-white-three pb-4 pt-4" style="width: 80%" href="recruit_main.html">구인공고 바로가기 &gt;</a></div>
-          <!-- <div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><a class="btn btn-white-three pb-4 pt-4" style="width:80%;" href="<$path?>_request_001.php">구인공고 바로가기 ></a></div> 트렐로 검수사항으로 인해 변경-->
-          <ul class="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
-            <li class="nav-item w-50" role="presentation">
-              <a class="nav-link cumbw-100 tab-camel active" id="tab1-tab" data-bs-toggle="tab" href="#tab1" role="tab"
-                aria-controls="tab1" aria-selected="true">내 구인내역</a>
-            </li>
-            <li class="nav-item w-50" role="presentation">
-              <a class="nav-link cumbw-100 tab-camel" id="tab2-tab" data-bs-toggle="tab" href="#tab2" role="tab"
-                aria-controls="tab2" aria-selected="false">내 신청내역</a>
-            </li>
-          </ul>
+						<div class="tab-content" id="myTabContent">
+							<div
+								class="tab-pane fade show active py-3"
+								id="tab1"
+								role="tabpanel"
+								aria-labelledby="tab1-tab"
+							>
+								<div class="row cmb-20 position-relative">
+									<div class="col-12">
+										<div class="border bg-white-two">
+											<div
+												class="text-center pt-3 fontSize-16 color-greyish-two"
+											>
+												2023.10.06
+											</div>
+											<div class="row align-items-center">
+												<div class="col-auto w-100 text-center">
+													<span class="fontSize-20 mb-1 mt-1"
+														>testset</span
+													>
+													<button
+														type="button"
+														class="btn btn-secondary rounded-pill"
+														style="width: 3rem"
+													>
+														0
+													</button>
+												</div>
+											</div>
+											<div class="text-center fontSize-18 pb-3 color-spruce">
+												#캐디 #단일계약
+											</div>
+										</div>
+									</div>
+									<!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
+									<a href="./my_offer_detail.html" class="stretched-link"></a>
+								</div>
 
-          <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active py-3" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
-              <div class="row cmb-20 position-relative">
-                <div class="col-12">
-                  <div class="border bg-white-two">
-                    <div class="text-center pt-3 fontSize-16 color-greyish-two">2023.10.06</div>
-                    <div class="row align-items-center">
-                      <div class="col-auto w-100 text-center">
-                        <span class="fontSize-20 mb-1 mt-1">testset</span>
-                        <button type="button" class="btn btn-secondary rounded-pill" style="width: 3rem">0</button>
-                      </div>
-                    </div>
-                    <div class="text-center fontSize-18 pb-3 color-spruce">#캐디 #단일계약</div>
-                  </div>
-                </div>
-                <!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
-                <a href="./my_offer_detail.html" class="stretched-link"></a>
-              </div>
+								<div class="row cmb-20 position-relative">
+									<div class="col-12">
+										<div class="border bg-white-two">
+											<div
+												class="text-center pt-3 fontSize-16 color-greyish-two"
+											>
+												2023.10.06
+											</div>
+											<div class="row align-items-center">
+												<div class="col-auto w-100 text-center">
+													<span class="fontSize-20 mb-1 mt-1"
+														>test_list_02</span
+													>
+													<button
+														type="button"
+														class="btn btn-secondary rounded-pill"
+														style="width: 3rem"
+													>
+														0
+													</button>
+												</div>
+											</div>
+											<div class="text-center fontSize-18 pb-3 color-spruce">
+												#캐디 #단일계약
+											</div>
+										</div>
+									</div>
+									<!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
+									<a href="./my_offer_detail.html" class="stretched-link"></a>
+								</div>
+							</div>
 
-              <div class="row cmb-20 position-relative">
-                <div class="col-12">
-                  <div class="border bg-white-two">
-                    <div class="text-center pt-3 fontSize-16 color-greyish-two">2023.10.06</div>
-                    <div class="row align-items-center">
-                      <div class="col-auto w-100 text-center">
-                        <span class="fontSize-20 mb-1 mt-1">test_list_02</span>
-                        <button type="button" class="btn btn-secondary rounded-pill" style="width: 3rem">0</button>
-                      </div>
-                    </div>
-                    <div class="text-center fontSize-18 pb-3 color-spruce">#캐디 #단일계약</div>
-                  </div>
-                </div>
-                <!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
-                <a href="./my_offer_detail.html" class="stretched-link"></a>
-              </div>
-            </div>
+							<div
+								class="tab-pane fade py-3 active show"
+								id="tab2"
+								role="tabpanel"
+								aria-labelledby="tab2-tab"
+							>
+								<div class="row cmb-20 position-relative">
+									<div class="col-12">
+										<div class="border bg-white-two">
+											<div
+												class="text-center pt-3 fontSize-16 color-greyish-two"
+											>
+												2023.10.06
+											</div>
+											<div class="row align-items-center">
+												<div class="col-auto w-100 text-center">
+													<span class="fontSize-20 mb-1 mt-1"
+														>testset</span
+													>
+													<button
+														type="button"
+														class="btn btn-danger rounded-pill"
+														style="width: 3rem"
+													>
+														1
+													</button>
+												</div>
+											</div>
+											<div class="text-center fontSize-18 pb-3 color-spruce">
+												#캐디 #단일계약
+											</div>
+										</div>
+									</div>
+									<!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
+									<a href="./my_offer_detail.html" class="stretched-link"></a>
+								</div>
 
-            <div class="tab-pane fade py-3 active show" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
-              <div class="row cmb-20 position-relative">
-                <div class="col-12">
-                  <div class="border bg-white-two">
-                    <div class="text-center pt-3 fontSize-16 color-greyish-two">2023.10.06</div>
-                    <div class="row align-items-center">
-                      <div class="col-auto w-100 text-center">
-                        <span class="fontSize-20 mb-1 mt-1">testset</span>
-                        <button type="button" class="btn btn-danger rounded-pill" style="width: 3rem">1</button>
-                      </div>
-                    </div>
-                    <div class="text-center fontSize-18 pb-3 color-spruce">#캐디 #단일계약</div>
-                  </div>
-                </div>
-                <!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
-                <a href="./my_offer_detail.html" class="stretched-link"></a>
-              </div>
-
-              <div class="row cmb-20 position-relative">
-                <div class="col-12">
-                  <div class="border bg-white-two">
-                    <div class="text-center pt-3 fontSize-16 color-greyish-two">2023.10.06</div>
-                    <div class="row align-items-center">
-                      <div class="col-auto w-100 text-center">
-                        <span class="fontSize-20 mb-1 mt-1">test_list_02</span>
-                        <button type="button" class="btn btn-danger rounded-pill" style="width: 3rem">1</button>
-                      </div>
-                    </div>
-                    <div class="text-center fontSize-18 pb-3 color-spruce">#캐디 #단일계약</div>
-                  </div>
-                </div>
-                <!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
-                <a href="./my_offer_detail.html" class="stretched-link"></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    @@include('./_include/footer.html')
-  </div>
-  <!-- bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-    crossorigin="anonymous"></script>
-  <!-- jquery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <!-- customize -->
-  <script src="../js/ui.js"></script>
-</body>
-
+								<div class="row cmb-20 position-relative">
+									<div class="col-12">
+										<div class="border bg-white-two">
+											<div
+												class="text-center pt-3 fontSize-16 color-greyish-two"
+											>
+												2023.10.06
+											</div>
+											<div class="row align-items-center">
+												<div class="col-auto w-100 text-center">
+													<span class="fontSize-20 mb-1 mt-1"
+														>test_list_02</span
+													>
+													<button
+														type="button"
+														class="btn btn-danger rounded-pill"
+														style="width: 3rem"
+													>
+														1
+													</button>
+												</div>
+											</div>
+											<div class="text-center fontSize-18 pb-3 color-spruce">
+												#캐디 #단일계약
+											</div>
+										</div>
+									</div>
+									<!-- <a href="javascript:void(0)" class="stretched-link"></a> -->
+									<a href="./my_offer_detail.html" class="stretched-link"></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- bootstrap -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+			crossorigin="anonymous"
+		></script>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+	</body>
 </html>

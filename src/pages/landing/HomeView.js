@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Calendar } from '../../components'
 
-export const HomeView = ({ cdnEndpoint, ...props }) => {
+export const HomeView = ({ ...props }) => {
 	return (
 		<div className="wrap index_page notice_page">
 			<div className="visual_area">
@@ -264,11 +264,7 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 						data-bs-ride="carousel">
 						<div className="carousel-inner">
 							<div className="carousel-item">
-								<img
-									src={`/images/ti.png`}
-									className="d-block w-100"
-									alt="img01"
-								/>
+								<img src={`/images/ti.png`} className="d-block w-100" alt="img01" />
 							</div>
 							<div className="carousel-item active">
 								<img
@@ -311,26 +307,17 @@ export const HomeView = ({ cdnEndpoint, ...props }) => {
 						<div className="d-flex justify-content-between flex-wrap">
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
-									<img
-										src={`/images/comp_info01.png`}
-										alt="comp_info01"
-									/>
+									<img src={`/images/comp_info01.png`} alt="comp_info01" />
 								</div>
 							</div>
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
-									<img
-										src={`/images/comp_info02.png`}
-										alt="comp_info02"
-									/>
+									<img src={`/images/comp_info02.png`} alt="comp_info02" />
 								</div>
 							</div>
 							<div className="indexBannerItemBox">
 								<div className="indexBannerItem">
-									<img
-										src={`/images/comp_info03.png`}
-										alt="comp_info03"
-									/>
+									<img src={`/images/comp_info03.png`} alt="comp_info03" />
 								</div>
 							</div>
 						</div>

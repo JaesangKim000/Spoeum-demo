@@ -1,4 +1,4 @@
-export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
+export const InterestedHumanResourcesView = ({ ...props }) => {
 	return (
 		<div className="wrap pro_form form_page">
 			<div className="content_area">
@@ -78,7 +78,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-02.png`}
+													src={`/images/pro-main-001-like-02.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-6"
@@ -137,7 +137,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											<div className="">
 												<img
 													src={`
-														'${cdnEndpoint}/static/images/pro-main-001-like-02.png'
+														'/images/pro-main-001-like-02.png'
 													`}
 													alt="thumbup"
 													className="button_thumup"
@@ -197,7 +197,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											<div className="">
 												<img
 													src={`
-														'${cdnEndpoint}/static/images/pro-main-001-like-02.png'
+														'/images/pro-main-001-like-02.png'
 													`}
 													alt="thumbup"
 													className="button_thumup"
@@ -256,7 +256,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div>
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-02.png`}
+													src={`/images/pro-main-001-like-02.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-6"
@@ -314,7 +314,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-02.png`}
+													src={`/images/pro-main-001-like-02.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-6"
@@ -372,7 +372,7 @@ export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-02.png`}
+													src={`/images/pro-main-001-like-02.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-6"

@@ -1,4 +1,4 @@
-export const MyContractView = ({ cdnEndpoint, ...props }) => {
+export const MyContractView = ({ ...props }) => {
 	return (
 		<div className="wrap register_page re_form form_page">
 			<div className="content_area">

@@ -1,429 +1,858 @@
 <!DOCTYPE html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- fontawesome -->
+		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스포이음</title>
-  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-  <!-- fontawesome -->
-  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-  <!-- style -->
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
-</head>
+	<body>
+		<div class="wrap register_page form_page re_form">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="bgWrap">
+					<div class="container form_mw-662">
+						<form
+							action="./register_home.html"
+							method="post"
+							class="needs-validation"
+							id="form_registorTour"
+							enctype="multipart/form-data"
+							novalidate=""
+						>
+							<p class="form_topTitle">회원가입</p>
 
-<body>
-  <div class="wrap register_page form_page re_form">
-    @@include('./_include/header.html')
-    <div class="content_area">
-      <div class="bgWrap">
-        <div class="container form_mw-662">
-          <form action="./register_home.html" method="post" class="needs-validation" id="form_registorTour"
-            enctype="multipart/form-data" novalidate="">
-            <p class="form_topTitle">회원가입</p>
+							<div class="card" id="registerTour2_card" style="display: flex">
+								<!-- <div class="card"> -->
+								<div class="card-body">
+									<p class="regInfoText cmb-30">
+										※ 매칭 서비스 이용에 필요한 부가 정보입니다.<br />
+										바로 회원가입 버튼을 누르시면 생략 가능하며, 서비스 이용 때
+										다시 입력할 수 있습니다.
+									</p>
+									<span class="form_title pe-1">임금 세금포함 여부</span
+									><span class="regTaxText">원천징수 3.3%</span>
+									<div class="row cmt-20 cmb-20">
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="radioTax"
+												id="rgTour_paymentTax_1"
+												autocomplete="off"
+												value="세전"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_paymentTax_1"
+												>세전</label
+											>
+										</div>
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="radioTax"
+												id="rgTour_paymentTax_2"
+												autocomplete="off"
+												value="세후"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_paymentTax_2"
+												>세후</label
+											>
+										</div>
+									</div>
 
-            <div class="card" id="registerTour2_card" style="display: flex">
-              <!-- <div class="card"> -->
-              <div class="card-body">
-                <p class="regInfoText cmb-30">
-                  ※ 매칭 서비스 이용에 필요한 부가 정보입니다.<br />
-                  바로 회원가입 버튼을 누르시면 생략 가능하며, 서비스 이용 때 다시 입력할 수 있습니다.
-                </p>
-                <span class="form_title pe-1">임금 세금포함 여부</span><span class="regTaxText">원천징수 3.3%</span>
-                <div class="row cmt-20 cmb-20">
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="radioTax" id="rgTour_paymentTax_1" autocomplete="off"
-                      value="세전" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_paymentTax_1">세전</label>
-                  </div>
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="radioTax" id="rgTour_paymentTax_2" autocomplete="off"
-                      value="세후" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_paymentTax_2">세후</label>
-                  </div>
-                </div>
+									<p class="form_title">주급</p>
+									<div class="row align-items-end cmb-30">
+										<div class="col-12 col-md-6 cmb-10">
+											<div class="row align-items-center">
+												<div class="col-auto reg_subTitle text-end">
+													<input
+														type="hidden"
+														name="weekIncentiveType_[]"
+														value="KPGA"
+													/>
+													KPGA
+												</div>
+												<div class="col">
+													<div
+														class="d-flex justify-content-end align-items-center underbarInput"
+													>
+														<input
+															type="text"
+															id="weekIncenKPGA"
+															name="weekIncentive_[]"
+															class="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															placeholder="금액을 입력해 주세요."
+															required=""
+														/>
+														원
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-12 col-md-6 cmb-10">
+											<div class="row align-items-center">
+												<div class="col-auto reg_subTitle text-end">
+													<input
+														type="hidden"
+														name="weekIncentiveType_[]"
+														value="KLPGA"
+													/>
+													KLPGA
+												</div>
+												<div class="col">
+													<div
+														class="d-flex justify-content-end align-items-center underbarInput"
+													>
+														<input
+															type="text"
+															id="weekIncenKLPGA"
+															name="weekIncentive_[]"
+															class="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															placeholder="금액을 입력해 주세요."
+															required=""
+														/>
+														원
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
 
-                <p class="form_title">주급</p>
-                <div class="row align-items-end cmb-30">
-                  <div class="col-12 col-md-6 cmb-10">
-                    <div class="row align-items-center">
-                      <div class="col-auto reg_subTitle text-end">
-                        <input type="hidden" name="weekIncentiveType_[]" value="KPGA" />
-                        KPGA
-                      </div>
-                      <div class="col">
-                        <div class="d-flex justify-content-end align-items-center underbarInput">
-                          <input type="text" id="weekIncenKPGA" name="weekIncentive_[]"
-                            class="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-                            onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-                            placeholder="금액을 입력해 주세요." required="" />
-                          원
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6 cmb-10">
-                    <div class="row align-items-center">
-                      <div class="col-auto reg_subTitle text-end">
-                        <input type="hidden" name="weekIncentiveType_[]" value="KLPGA" />
-                        KLPGA
-                      </div>
-                      <div class="col">
-                        <div class="d-flex justify-content-end align-items-center underbarInput">
-                          <input type="text" id="weekIncenKLPGA" name="weekIncentive_[]"
-                            class="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-                            onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-                            placeholder="금액을 입력해 주세요." required="" />
-                          원
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+									<p class="form_title">임금 지급 주기</p>
+									<div class="row">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check rgPro003_radio"
+												id="rgTour_paymentTypeWeekly"
+												name="radioPayment"
+												autocomplete="off"
+												value="주급"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_paymentTypeWeekly"
+												>주급</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check rgPro003_radio"
+												id="rgTour_paymentTypeYear"
+												name="radioPayment"
+												autocomplete="off"
+												value="연봉"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_paymentTypeYear"
+												>연봉</label
+											>
+										</div>
+										<div class="col" id="rgTour_paymentTypeGamesDiv">
+											<input
+												type="radio"
+												class="btn-check text-end rgPro003_radio"
+												id="rgTour_paymentTypeGames"
+												name="radioPayment"
+												autocomplete="off"
+												value="경기당"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_paymentTypeGames"
+												>경기당</label
+											>
+										</div>
+									</div>
+									<div class="row justify-content-end cmb-30 mt-2">
+										<div class="col"></div>
+										<div class="col"></div>
+										<div class="col-12 col-md text-end">
+											<div class="underbarInput" id="regTourGameCountDiv">
+												<input
+													type="text"
+													class="border-0 w-100 text-end placeholderRFix pe-2"
+													id="rgTour_gameCount"
+													name="paymentGame"
+													placeholder="경기수를 입력하세요."
+													onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+												/>
+												<div class="col-auto ps-0">경기</div>
+											</div>
+										</div>
+									</div>
+									<p class="form_title">
+										인센티브 세금포함 여부
+										<span class="regTaxText"
+											>원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA :
+											6.7%)</span
+										>
+									</p>
+									<div class="row cmb-30">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="radioTax2"
+												id="rgTour_incentiveTax_1"
+												autocomplete="off"
+												value="세전"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_incentiveTax_1"
+												>세전
+												<p>(상금 표시액)</p>
+											</label>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="radioTax2"
+												id="rgTour_incentiveTax_2"
+												autocomplete="off"
+												value="세후"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_incentiveTax_2"
+												>세후
+												<p>(실 수령액)</p>
+											</label>
+										</div>
+									</div>
+									<p class="form_title">인센티브</p>
 
-                <p class="form_title">임금 지급 주기</p>
-                <div class="row">
-                  <div class="col">
-                    <input type="radio" class="btn-check rgPro003_radio" id="rgTour_paymentTypeWeekly"
-                      name="radioPayment" autocomplete="off" value="주급" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_paymentTypeWeekly">주급</label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check rgPro003_radio" id="rgTour_paymentTypeYear" name="radioPayment"
-                      autocomplete="off" value="연봉" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_paymentTypeYear">연봉</label>
-                  </div>
-                  <div class="col" id="rgTour_paymentTypeGamesDiv">
-                    <input type="radio" class="btn-check text-end rgPro003_radio" id="rgTour_paymentTypeGames"
-                      name="radioPayment" autocomplete="off" value="경기당" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_paymentTypeGames">경기당</label>
-                  </div>
-                </div>
-                <div class="row justify-content-end cmb-30 mt-2">
-                  <div class="col"></div>
-                  <div class="col"></div>
-                  <div class="col-12 col-md text-end">
-                    <div class="underbarInput" id="regTourGameCountDiv">
-                      <input type="text" class="border-0 w-100 text-end placeholderRFix pe-2" id="rgTour_gameCount"
-                        name="paymentGame" placeholder="경기수를 입력하세요."
-                        onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);" />
-                      <div class="col-auto ps-0">경기</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="form_title">
-                  인센티브 세금포함 여부
-                  <span class="regTaxText">원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA : 6.7%)</span>
-                </p>
-                <div class="row cmb-30">
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="radioTax2" id="rgTour_incentiveTax_1" autocomplete="off"
-                      value="세전" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_incentiveTax_1">세전
-                      <p>(상금 표시액)</p>
-                    </label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="radioTax2" id="rgTour_incentiveTax_2" autocomplete="off"
-                      value="세후" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_incentiveTax_2">세후
-                      <p>(실 수령액)</p>
-                    </label>
-                  </div>
-                </div>
-                <p class="form_title">인센티브</p>
+									<div class="row" id="incenBox">
+										<div class="col-12 cmb-10">
+											<div class="row flex-nowrap align-items-center">
+												<div
+													class="col-1 fontSize-16 font-SB00 text-end incenNum"
+												>
+													1
+												</div>
+												<div class="col fontSize-16 font-SB00 text-end">
+													<input
+														type="hidden"
+														name="incentiveType_[]"
+														value="우승"
+													/>
+													우승
+												</div>
+												<div class="col-md-4 col-3 d-flex">
+													<div class="incentiveItemInput underbarInput">
+														<input
+															type="text"
+															maxlength="2"
+															id="incen_win"
+															name="incentive_[]"
+															class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+															placeholder="0"
+															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															required=""
+														/>%
+													</div>
+												</div>
 
-                <div class="row" id="incenBox">
-                  <div class="col-12 cmb-10">
-                    <div class="row flex-nowrap align-items-center">
-                      <div class="col-1 fontSize-16 font-SB00 text-end incenNum">1</div>
-                      <div class="col fontSize-16 font-SB00 text-end">
-                        <input type="hidden" name="incentiveType_[]" value="우승" />
-                        우승
-                      </div>
-                      <div class="col-md-4 col-3 d-flex">
-                        <div class="incentiveItemInput underbarInput"><input type="text" maxlength="2" id="incen_win"
-                            name="incentive_[]" class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-                            placeholder="0"
-                            onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-                            required="" />%</div>
-                      </div>
+												<div class="col-auto ps-0">
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyPc"
+														style="visibility: hidden"
+													>
+														삭제
+													</button>
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyMobile"
+														style="
+															padding: 0.4rem;
+															line-height: 0.8;
+															visibility: hidden;
+														"
+													>
+														X
+													</button>
+												</div>
+											</div>
+										</div>
 
-                      <div class="col-auto ps-0">
-                        <button type="button" class="btn btn-danger mb-2 onlyPc" style="visibility: hidden">삭제</button>
-                        <button type="button" class="btn btn-danger mb-2 onlyMobile"
-                          style="padding: 0.4rem; line-height: 0.8; visibility: hidden">X</button>
-                      </div>
-                    </div>
-                  </div>
+										<div class="col-12 cmb-10 newincebox">
+											<div
+												class="row align-items-center"
+												style="flex-wrap: nowrap"
+											>
+												<div
+													class="col-1 fontSize-16 font-SB00 text-end incenNum"
+												>
+													2
+												</div>
+												<div class="col fontSize-16 font-SB00 text-end">
+													<div
+														class="row justify-content-end pb-2"
+														style="flex-wrap: nowrap"
+													>
+														<input
+															maxlength="2"
+															type="text"
+															name="incen_first[]"
+															class="border-0 border-bottom no-focus text-end p-0"
+															placeholder="등수"
+															style="width: 40px"
+															onkeyup="getNumber(this)"
+															onchange="fistchange(this)"
+															readonly=""
+															required=""
+														/>
+														~
+														<input
+															maxlength="2"
+															type="text"
+															name="incen_last[]"
+															class="border-0 border-bottom no-focus text-end p-0"
+															placeholder="등수"
+															style="width: 40px"
+															onkeyup="getNumber(this)"
+															onchange="lastchange(this)"
+															required=""
+														/>
+													</div>
+												</div>
+												<div class="col-md-4 col-3 d-flex">
+													<div class="incentiveItemInput underbarInput">
+														<input
+															type="text"
+															maxlength="2"
+															name="incentive_[]"
+															class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+															placeholder="0"
+															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															required=""
+														/>%
+													</div>
+												</div>
+												<div
+													class="col-auto ps-0"
+													style="visibility: visible"
+												>
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyPc"
+														onclick="numdel(this)"
+													>
+														삭제
+													</button>
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyMobile"
+														style="padding: 0.4rem; line-height: 0.8"
+														onclick="numdel(this)"
+													>
+														X
+													</button>
+												</div>
+											</div>
+										</div>
 
-                  <div class="col-12 cmb-10 newincebox">
-                    <div class="row align-items-center" style="flex-wrap: nowrap">
-                      <div class="col-1 fontSize-16 font-SB00 text-end incenNum">2</div>
-                      <div class="col fontSize-16 font-SB00 text-end">
-                        <div class="row justify-content-end pb-2" style="flex-wrap: nowrap">
-                          <input maxlength="2" type="text" name="incen_first[]"
-                            class="border-0 border-bottom no-focus text-end p-0" placeholder="등수" style="width: 40px"
-                            onkeyup="getNumber(this)" onchange="fistchange(this)" readonly="" required="" />
-                          ~
-                          <input maxlength="2" type="text" name="incen_last[]"
-                            class="border-0 border-bottom no-focus text-end p-0" placeholder="등수" style="width: 40px"
-                            onkeyup="getNumber(this)" onchange="lastchange(this)" required="" />
-                        </div>
-                      </div>
-                      <div class="col-md-4 col-3 d-flex">
-                        <div class="incentiveItemInput underbarInput"><input type="text" maxlength="2"
-                            name="incentive_[]" class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-                            placeholder="0"
-                            onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-                            required="" />%</div>
-                      </div>
-                      <div class="col-auto ps-0" style="visibility: visible">
-                        <button type="button" class="btn btn-danger mb-2 onlyPc" onclick="numdel(this)">삭제</button>
-                        <button type="button" class="btn btn-danger mb-2 onlyMobile"
-                          style="padding: 0.4rem; line-height: 0.8" onclick="numdel(this)">X</button>
-                      </div>
-                    </div>
-                  </div>
+										<div class="col-12 cmb-10" id="incencutBox">
+											<div class="row flex-nowrap align-items-center">
+												<div
+													class="col-1 fontSize-16 font-SB00 text-end incenNum"
+												>
+													2
+												</div>
+												<div class="col fontSize-16 font-SB00 text-end">
+													<input
+														type="hidden"
+														name="incentiveType_[]"
+														value="CUT 통과"
+													/>
+													CUT통과
+												</div>
+												<div class="col-md-4 col-3 d-flex">
+													<div class="incentiveItemInput underbarInput">
+														<input
+															type="text"
+															maxlength="2"
+															id="incen_cut"
+															name="incentive_[]"
+															class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+															placeholder="0"
+															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															required=""
+														/>%
+													</div>
+												</div>
+												<div class="col-auto ps-0">
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyPc"
+														style="visibility: hidden"
+													>
+														삭제
+													</button>
+													<button
+														type="button"
+														class="btn btn-danger mb-2 onlyMobile"
+														style="
+															padding: 0.4rem;
+															line-height: 0.8;
+															visibility: hidden;
+														"
+													>
+														X
+													</button>
+												</div>
+											</div>
+										</div>
+									</div>
+									<button
+										type="button"
+										class="btn btn-light rgPro003_addIncentive"
+										onclick="incenPlus()"
+									>
+										+ 추가하기
+									</button>
 
-                  <div class="col-12 cmb-10" id="incencutBox">
-                    <div class="row flex-nowrap align-items-center">
-                      <div class="col-1 fontSize-16 font-SB00 text-end incenNum">2</div>
-                      <div class="col fontSize-16 font-SB00 text-end">
-                        <input type="hidden" name="incentiveType_[]" value="CUT 통과" />
-                        CUT통과
-                      </div>
-                      <div class="col-md-4 col-3 d-flex">
-                        <div class="incentiveItemInput underbarInput"><input type="text" maxlength="2" id="incen_cut"
-                            name="incentive_[]" class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-                            placeholder="0"
-                            onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-                            required="" />%</div>
-                      </div>
-                      <div class="col-auto ps-0">
-                        <button type="button" class="btn btn-danger mb-2 onlyPc" style="visibility: hidden">삭제</button>
-                        <button type="button" class="btn btn-danger mb-2 onlyMobile"
-                          style="padding: 0.4rem; line-height: 0.8; visibility: hidden">X</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <button type="button" class="btn btn-light rgPro003_addIncentive" onclick="incenPlus()">+ 추가하기</button>
+									<p class="form_title">업무 외 비용</p>
+									<div class="row align-items-center cmb-10">
+										<div class="col-auto regNWExpensesText text-end">
+											제주대회 출전 시
+										</div>
+										<div class="col">
+											<div class="d-flex justify-content-end">
+												<div
+													class="col justify-content-end regUnderbarInput"
+													id="hopePriceDiv"
+												>
+													<input
+														type="text"
+														class="border-0 no-focus text-end"
+														id="hopePrice"
+														name="hopePrice"
+														placeholder="희망 금액을 입력해 주세요."
+														onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);"
+													/>원
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row cmb-30">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="takeCap"
+												id="rgTour_takeCap_1"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_takeCap_1"
+												>지원</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="takeCap"
+												id="rgTour_takeCap_2"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_takeCap_2"
+												>미지원</label
+											>
+										</div>
+									</div>
 
-                <p class="form_title">업무 외 비용</p>
-                <div class="row align-items-center cmb-10">
-                  <div class="col-auto regNWExpensesText text-end">제주대회 출전 시</div>
-                  <div class="col">
-                    <div class="d-flex justify-content-end">
-                      <div class="col justify-content-end regUnderbarInput" id="hopePriceDiv"><input type="text"
-                          class="border-0 no-focus text-end" id="hopePrice" name="hopePrice"
-                          placeholder="희망 금액을 입력해 주세요."
-                          onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);" />원</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row cmb-30">
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="takeCap" id="rgTour_takeCap_1" autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_takeCap_1">지원</label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="takeCap" id="rgTour_takeCap_2" autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_takeCap_2">미지원</label>
-                  </div>
-                </div>
+									<p class="regNWExpensesText cmb-10">
+										해외 출전 시
+										<span class="form_titleInfo">복수선택가능</span>
+									</p>
 
-                <p class="regNWExpensesText cmb-10">해외 출전 시 <span class="form_titleInfo">복수선택가능</span></p>
+									<div class="row align-items-center cmb-30">
+										<div class="col">
+											<input
+												type="checkbox"
+												class="btn-check"
+												id="rgTour_airfare"
+												name="airfare"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_airfare"
+												>항공료</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="checkbox"
+												class="btn-check"
+												id="rgTour_roomCharge"
+												name="roomCharge"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_roomCharge"
+												>숙박비</label
+											>
+										</div>
+									</div>
 
-                <div class="row align-items-center cmb-30">
-                  <div class="col">
-                    <input type="checkbox" class="btn-check" id="rgTour_airfare" name="airfare" autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_airfare">항공료</label>
-                  </div>
-                  <div class="col">
-                    <input type="checkbox" class="btn-check" id="rgTour_roomCharge" name="roomCharge"
-                      autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_roomCharge">숙박비</label>
-                  </div>
-                </div>
+									<p class="form_title">
+										미팅 희망 시간
+										<span class="form_titleInfo">티타임 전 기준</span>
+									</p>
+									<div class="row cmb-30">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="rgTour_meetingTime_30"
+												autocomplete="off"
+												value="30"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_meetingTime_30"
+												>30분</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="rgTour_meetingTime_60"
+												autocomplete="off"
+												value="60"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_meetingTime_60"
+												>60분</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="rgTour_meetingTime_90"
+												autocomplete="off"
+												value="90"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_meetingTime_90"
+												>90분</label
+											>
+										</div>
+									</div>
 
-                <p class="form_title">미팅 희망 시간 <span class="form_titleInfo">티타임 전 기준</span></p>
-                <div class="row cmb-30">
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="meetingTime" id="rgTour_meetingTime_30"
-                      autocomplete="off" value="30" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_meetingTime_30">30분</label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="meetingTime" id="rgTour_meetingTime_60"
-                      autocomplete="off" value="60" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_meetingTime_60">60분</label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="meetingTime" id="rgTour_meetingTime_90"
-                      autocomplete="off" value="90" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_meetingTime_90">90분</label>
-                  </div>
-                </div>
+									<p class="form_title">미팅 희망 장소</p>
+									<!-- id 수정필요 -->
+									<div class="row align-items-stretch cmb-30">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												id="rgTour_clubHouse"
+												name="meetingPlace"
+												autocomplete="off"
+												value="클럽하우스"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow h-100"
+												for="rgTour_clubHouse"
+											>
+												<div
+													class="d-flex justify-content-center align-items-center h-100"
+													style="word-break: keep-all"
+												>
+													클럽 하우스
+												</div>
+											</label>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												id="rgTour_practiceGreen"
+												name="meetingPlace"
+												autocomplete="off"
+												value="연습그린"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow h-100"
+												for="rgTour_practiceGreen"
+											>
+												<div
+													class="d-flex justify-content-center align-items-center h-100"
+													style="word-break: keep-all"
+												>
+													연습그린
+												</div>
+											</label>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check text-end"
+												id="rgTour_golfDrivingRange"
+												name="meetingPlace"
+												autocomplete="off"
+												value="골프연습장"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow h-100"
+												for="rgTour_golfDrivingRange"
+											>
+												<div
+													class="d-flex justify-content-center align-items-center h-100"
+													style="word-break: keep-all"
+												>
+													골프 연습장
+												</div>
+											</label>
+										</div>
+									</div>
+									<p class="form_title">구단</p>
+									<div class="row cmb-30">
+										<div class="col">
+											<div
+												class="d-flex justify-content-between align-items-center border-bottom"
+											>
+												<select
+													class="form-select underbarSelect"
+													id="rgTour_clubName"
+													name="clubName"
+													onchange="changeStyleColor(this, 'var(--greyish-brown');"
+												>
+													<option value="0" selected="" disabled="">
+														구단에 가입되어 있으면 추가해 주세요.
+													</option>
+													<option value="6" class="text-greyish-brown">
+														스포이음
+													</option>
+													<option value="7" class="text-greyish-brown">
+														보이스캐디
+													</option>
+													<option value="8" class="text-greyish-brown">
+														브리지스톤
+													</option>
+													<option value="9" class="text-greyish-brown">
+														에스코
+													</option>
+													<option value="11" class="text-greyish-brown">
+														없음
+													</option>
+													<option value="12" class="text-greyish-brown">
+														캐디톡
+													</option>
+													<option value="13" class="text-greyish-brown">
+														팜스플랜
+													</option>
+													<option value="14" class="text-greyish-brown">
+														BHC
+													</option>
+												</select>
+											</div>
+										</div>
+									</div>
 
-                <p class="form_title">미팅 희망 장소</p>
-                <!-- id 수정필요 -->
-                <div class="row align-items-stretch cmb-30">
-                  <div class="col">
-                    <input type="radio" class="btn-check" id="rgTour_clubHouse" name="meetingPlace" autocomplete="off"
-                      value="클럽하우스" />
-                    <label class="btn btn-light btn-whiteShadow h-100" for="rgTour_clubHouse">
-                      <div class="d-flex justify-content-center align-items-center h-100" style="word-break: keep-all">
-                        클럽 하우스</div>
-                    </label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" id="rgTour_practiceGreen" name="meetingPlace"
-                      autocomplete="off" value="연습그린" />
-                    <label class="btn btn-light btn-whiteShadow h-100" for="rgTour_practiceGreen">
-                      <div class="d-flex justify-content-center align-items-center h-100" style="word-break: keep-all">
-                        연습그린</div>
-                    </label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check text-end" id="rgTour_golfDrivingRange" name="meetingPlace"
-                      autocomplete="off" value="골프연습장" />
-                    <label class="btn btn-light btn-whiteShadow h-100" for="rgTour_golfDrivingRange">
-                      <div class="d-flex justify-content-center align-items-center h-100" style="word-break: keep-all">
-                        골프 연습장</div>
-                    </label>
-                  </div>
-                </div>
-                <p class="form_title">구단</p>
-                <div class="row cmb-30">
-                  <div class="col">
-                    <div class="d-flex justify-content-between align-items-center border-bottom">
-                      <select class="form-select underbarSelect" id="rgTour_clubName" name="clubName"
-                        onchange="changeStyleColor(this, 'var(--greyish-brown');">
-                        <option value="0" selected="" disabled="">구단에 가입되어 있으면 추가해 주세요.</option>
-                        <option value="6" class="text-greyish-brown">스포이음</option>
-                        <option value="7" class="text-greyish-brown">보이스캐디</option>
-                        <option value="8" class="text-greyish-brown">브리지스톤</option>
-                        <option value="9" class="text-greyish-brown">에스코</option>
-                        <option value="11" class="text-greyish-brown">없음</option>
-                        <option value="12" class="text-greyish-brown">캐디톡</option>
-                        <option value="13" class="text-greyish-brown">팜스플랜</option>
-                        <option value="14" class="text-greyish-brown">BHC</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
+									<p class="form_title">
+										근무 희망 투어<span class="regTaxText">복수선택가능</span>
+									</p>
+									<div class="row align-items-center cmb-30">
+										<div class="col">
+											<input
+												type="checkbox"
+												class="btn-check"
+												id="rgTour_kpgaChk"
+												name="kpgaChk"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_kpgaChk"
+												>KPGA</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="checkbox"
+												class="btn-check"
+												id="rgTour_klpgaChk"
+												name="klpgaChk"
+												autocomplete="off"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_klpgaChk"
+												>KLPGA</label
+											>
+										</div>
+									</div>
 
-                <p class="form_title">근무 희망 투어<span class="regTaxText">복수선택가능</span></p>
-                <div class="row align-items-center cmb-30">
-                  <div class="col">
-                    <input type="checkbox" class="btn-check" id="rgTour_kpgaChk" name="kpgaChk" autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_kpgaChk">KPGA</label>
-                  </div>
-                  <div class="col">
-                    <input type="checkbox" class="btn-check" id="rgTour_klpgaChk" name="klpgaChk" autocomplete="off" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_klpgaChk">KLPGA</label>
-                  </div>
-                </div>
+									<p class="form_title">선수 스폰서 모자 착용 가능 여부</p>
+									<div class="row cmb-30">
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="wearStatus"
+												id="rgTour_wearing"
+												autocomplete="off"
+												value="착용"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_wearing"
+												>착용</label
+											>
+										</div>
+										<div class="col">
+											<input
+												type="radio"
+												class="btn-check"
+												name="wearStatus"
+												id="rgTour_notWorn"
+												autocomplete="off"
+												value="미착용"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="rgTour_notWorn"
+												>미착용</label
+											>
+										</div>
+									</div>
 
-                <p class="form_title">선수 스폰서 모자 착용 가능 여부</p>
-                <div class="row cmb-30">
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="wearStatus" id="rgTour_wearing" autocomplete="off"
-                      value="착용" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_wearing">착용</label>
-                  </div>
-                  <div class="col">
-                    <input type="radio" class="btn-check" name="wearStatus" id="rgTour_notWorn" autocomplete="off"
-                      value="미착용" />
-                    <label class="btn btn-light btn-whiteShadow" for="rgTour_notWorn">미착용</label>
-                  </div>
-                </div>
-
-                <div class="row align-items-center cmb-30">
-                  <div class="col-auto w-100" style="height: 35px">
-                    <span class="form_title">근무 시작 년도</span>
-                  </div>
-                  <select name="year" id="yearStartWork" class="form-control underbarInput" style="padding-top: 11px">
-                    <option selected="">2023</option>
-                    <option>2022</option>
-                    <option>2021</option>
-                    <option>2020</option>
-                    <option>2019</option>
-                    <option>2018</option>
-                    <option>2017</option>
-                    <option>2016</option>
-                    <option>2015</option>
-                    <option>2014</option>
-                    <option>2013</option>
-                    <option>2012</option>
-                    <option>2011</option>
-                    <option>2010</option>
-                    <option>2009</option>
-                    <option>2008</option>
-                    <option>2007</option>
-                    <option>2006</option>
-                    <option>2005</option>
-                    <option>2004</option>
-                    <option>2003</option>
-                    <option>2002</option>
-                    <option>2001</option>
-                    <option>2000</option>
-                    <option>1999</option>
-                    <option>1998</option>
-                    <option>1997</option>
-                    <option>1996</option>
-                    <option>1995</option>
-                    <option>1994</option>
-                    <option>1993</option>
-                    <option>1992</option>
-                    <option>1991</option>
-                    <option>1990</option>
-                    <option>1989</option>
-                    <option>1988</option>
-                    <option>1987</option>
-                    <option>1986</option>
-                    <option>1985</option>
-                    <option>1984</option>
-                    <option>1983</option>
-                    <option>1982</option>
-                    <option>1981</option>
-                    <option>1980</option>
-                    <option>1979</option>
-                    <option>1978</option>
-                    <option>1977</option>
-                    <option>1976</option>
-                    <option>1975</option>
-                    <option>1974</option>
-                    <option>1973</option>
-                  </select>
-                  <!-- <div class="col">
+									<div class="row align-items-center cmb-30">
+										<div class="col-auto w-100" style="height: 35px">
+											<span class="form_title">근무 시작 년도</span>
+										</div>
+										<select
+											name="year"
+											id="yearStartWork"
+											class="form-control underbarInput"
+											style="padding-top: 11px"
+										>
+											<option selected="">2023</option>
+											<option>2022</option>
+											<option>2021</option>
+											<option>2020</option>
+											<option>2019</option>
+											<option>2018</option>
+											<option>2017</option>
+											<option>2016</option>
+											<option>2015</option>
+											<option>2014</option>
+											<option>2013</option>
+											<option>2012</option>
+											<option>2011</option>
+											<option>2010</option>
+											<option>2009</option>
+											<option>2008</option>
+											<option>2007</option>
+											<option>2006</option>
+											<option>2005</option>
+											<option>2004</option>
+											<option>2003</option>
+											<option>2002</option>
+											<option>2001</option>
+											<option>2000</option>
+											<option>1999</option>
+											<option>1998</option>
+											<option>1997</option>
+											<option>1996</option>
+											<option>1995</option>
+											<option>1994</option>
+											<option>1993</option>
+											<option>1992</option>
+											<option>1991</option>
+											<option>1990</option>
+											<option>1989</option>
+											<option>1988</option>
+											<option>1987</option>
+											<option>1986</option>
+											<option>1985</option>
+											<option>1984</option>
+											<option>1983</option>
+											<option>1982</option>
+											<option>1981</option>
+											<option>1980</option>
+											<option>1979</option>
+											<option>1978</option>
+											<option>1977</option>
+											<option>1976</option>
+											<option>1975</option>
+											<option>1974</option>
+											<option>1973</option>
+										</select>
+										<!-- <div class="col">
                                   <input type="number" id="yearStartWork" name="year" class="form-control underbarInput" style="padding-top:11px;" placeholder="숫자만 입력해주세요" required>
                               </div> -->
-                </div>
+									</div>
 
-                <button type="button" class="btn btn-dark nextPageButton" id="rgTour_submitBtn"
-                  onclick="updateInfo(this)">회원가입</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-    @@include('./_include/footer.html')
-  </div>
-  <!-- bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-    crossorigin="anonymous"></script>
-  <!-- jquery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <!-- customize -->
-  <script src="../js/ui.js"></script>
-  <script src="../js/regi_tour.js"></script>
-  <script src="../js/incen_form.js"></script>
-</body>
-
+									<button
+										type="button"
+										class="btn btn-dark nextPageButton"
+										id="rgTour_submitBtn"
+										onclick="updateInfo(this)"
+									>
+										회원가입
+									</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- bootstrap -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+			crossorigin="anonymous"
+		></script>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+		<script src="../js/regi_tour.js"></script>
+		<script src="../js/incen_form.js"></script>
+	</body>
 </html>

@@ -3,10 +3,7 @@ import { Link } from 'react-router-dom'
 import { REG_EMAIL, REG_PASSWORD } from '../../utils'
 
 export const LoginView = ({ API_ENDPOINT, ...props }) => {
-	const {
-		register,
-		handleSubmit,
-	} = useForm({ mode: 'onBlur' })
+	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
 		console.log(data)

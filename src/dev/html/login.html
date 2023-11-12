@@ -1,60 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- fontawesome -->
+		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스포이음</title>
-  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-  <!-- fontawesome -->
-  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-  <!-- style -->
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
-</head>
-
-<body>
-  <div class="wrap login_page">
-    @@include('./_include/header.html')
-    <div class="content_area">
-      <div class="bgWrap">
-        <div class="container">
-          <div class="loginLogoBox">
-            <img src="../images/splash_001_logo.png" alt="SPOEUM" />
-          </div>
-          <form action="" method="POST">
-            <input type="hidden" name="myToken" id="myToken" />
-            <div class="row justify-content-center">
-              <div class="col-12">
-                <label for="login_id" class="form-label">아이디</label>
-                <input type="text" class="form-control underbarInput" id="login_id" name="login_id"
-                  placeholder="아이디를 입력해 주세요." />
-              </div>
-              <div class="col-12">
-                <label for="login_password" class="form-label">비밀번호</label>
-                <input type="password" class="form-control underbarInput" id="login_password" name="login_password"
-                  placeholder="비밀번호를 입력해 주세요." />
-              </div>
-            </div>
-            <div class="d-flex justify-content-center">
-              <!-- <a href="./find_id.html" class="findLink"><u>아이디 찾기</u></a> -->
-              <a href="./find_id.html" class="findLink"><u>아이디 / 비밀번호 찾기</u></a>
-            </div>
-            <button class="btn btn-dark loginButton" id="loginBtn">스포이음 로그인</button>
-            <div class="d-flex justify-content-center">
-              <a href="./register_home.html" class="makeAccountLink"><u>계정이 없으신가요?</u></a>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-    @@include('./_include/footer.html')
-  </div>
-  <!-- jquery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <!-- customize -->
-  <script src="../js/ui.js"></script>
-</body>
-
+	<body>
+		<div class="wrap login_page">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="bgWrap">
+					<div class="container">
+						<div class="loginLogoBox">
+							<img src="../images/splash_001_logo.png" alt="SPOEUM" />
+						</div>
+						<form action="" method="POST">
+							<input type="hidden" name="myToken" id="myToken" />
+							<div class="row justify-content-center">
+								<div class="col-12">
+									<label for="login_id" class="form-label">아이디</label>
+									<input
+										type="text"
+										class="form-control underbarInput"
+										id="login_id"
+										name="login_id"
+										placeholder="아이디를 입력해 주세요."
+									/>
+								</div>
+								<div class="col-12">
+									<label for="login_password" class="form-label">비밀번호</label>
+									<input
+										type="password"
+										class="form-control underbarInput"
+										id="login_password"
+										name="login_password"
+										placeholder="비밀번호를 입력해 주세요."
+									/>
+								</div>
+							</div>
+							<div class="d-flex justify-content-center">
+								<!-- <a href="./find_id.html" class="findLink"><u>아이디 찾기</u></a> -->
+								<a href="./find_id.html" class="findLink"
+									><u>아이디 / 비밀번호 찾기</u></a
+								>
+							</div>
+							<button class="btn btn-dark loginButton" id="loginBtn">
+								스포이음 로그인
+							</button>
+							<div class="d-flex justify-content-center">
+								<a href="./register_home.html" class="makeAccountLink"
+									><u>계정이 없으신가요?</u></a
+								>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+	</body>
 </html>

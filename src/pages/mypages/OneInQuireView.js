@@ -1,4 +1,4 @@
-export const OneInQuireView = ({ cdnEndpoint, ...props }) => {
+export const OneInQuireView = ({ ...props }) => {
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
@@ -380,7 +380,7 @@ export const OneInQuireView = ({ cdnEndpoint, ...props }) => {
 													<button className="updownbtn">
 														<img
 															className="up"
-															src={`${cdnEndpoint}/static/images/down.png`}
+															src={`/images/down.png`}
 															alt="down-icon"
 														/>
 													</button>
@@ -409,7 +409,7 @@ export const OneInQuireView = ({ cdnEndpoint, ...props }) => {
 													<button className="updownbtn">
 														<img
 															className="up"
-															src={`${cdnEndpoint}/static/images/down.png`}
+															src={`/images/down.png`}
 															alt="down-icon"
 														/>
 													</button>

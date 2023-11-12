@@ -1,46 +1,52 @@
 <header>
-  <!--TOP menu -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="../html/index.html">
-        <img src="../../images/main_001_toplogo.png" alt="SPOEUM" class="main_001_toplogo" />
-      </a>
-      <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation"> -->
-      <button class="navbar-toggler" type="button" onclick="showMSM()">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          <!-- <a class="nav-link active" aria-current="page" href="#">회사소개</a> -->
-          <a class="nav-link" href="../html/about.html">스포이음 소개</a>
-          <a class="nav-link" href="../html/matching_agency.html">매칭 서비스</a>
-          <a class="nav-link" href="../html/traning_program.html">양성 프로그램</a>
-          <a class="nav-link" href="../html/matching_agency.html">구인/구인 공고</a>
-          <a class="nav-link" href="../html/faq.html">자주 묻는 질문</a>
-          <a class="nav-link" href="../html/notice.html">공지사항</a>
-        </div>
-        <div class="nav-buttonBox">
-          <a href="../html/register_home.html" class="btn btn-lg btn-outline-warning">회원가입</a>
-          <a href="../html/login.html" class="btn btn-lg btn-warning">로그인</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-  <!-- top alert -->
-  <div class="topAlert">
-    <a href="contract_001.php">
-      <div class="topAlertTextBox">
-        <p class="text-white">미확인 계약 일정이 있습니다.</p>
-        <div class="btn btn-light rounded-pill" id="topAlertCount">1</div>
-      </div>
-    </a>
-    <img src="../images/esc_white.png" alt="esc" id="topAlertEscButton" />
-  </div>
-  <!-- right gnb -->
-  <div class="menu_area">
-    <div class="pc_menu">
-      <!-- [D] 로그인 안되었을 경우 -->
-      <!-- <div class="rightFloatingMenu">
+	<!--TOP menu -->
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="../html/index.html">
+				<img
+					src="../../images/main_001_toplogo.png"
+					alt="SPOEUM"
+					class="main_001_toplogo"
+				/>
+			</a>
+			<!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation"> -->
+			<button class="navbar-toggler" type="button" onclick="showMSM()">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+				<div class="navbar-nav">
+					<!-- <a class="nav-link active" aria-current="page" href="#">회사소개</a> -->
+					<a class="nav-link" href="../html/about.html">스포이음 소개</a>
+					<a class="nav-link" href="../html/matching_agency.html">매칭 서비스</a>
+					<a class="nav-link" href="../html/traning_program.html">양성 프로그램</a>
+					<a class="nav-link" href="../html/matching_agency.html">구인/구인 공고</a>
+					<a class="nav-link" href="../html/faq.html">자주 묻는 질문</a>
+					<a class="nav-link" href="../html/notice.html">공지사항</a>
+				</div>
+				<div class="nav-buttonBox">
+					<a href="../html/register_home.html" class="btn btn-lg btn-outline-warning"
+						>회원가입</a
+					>
+					<a href="../html/login.html" class="btn btn-lg btn-warning">로그인</a>
+				</div>
+			</div>
+		</div>
+	</nav>
+	<!-- top alert -->
+	<div class="topAlert">
+		<a href="contract_001.php">
+			<div class="topAlertTextBox">
+				<p class="text-white">미확인 계약 일정이 있습니다.</p>
+				<div class="btn btn-light rounded-pill" id="topAlertCount">1</div>
+			</div>
+		</a>
+		<img src="../images/esc_white.png" alt="esc" id="topAlertEscButton" />
+	</div>
+	<!-- right gnb -->
+	<div class="menu_area">
+		<div class="pc_menu">
+			<!-- [D] 로그인 안되었을 경우 -->
+			<!-- <div class="rightFloatingMenu">
         <div class="rfm_topBox">
           <div class="rfm_topMenuBox">
             <p class="text-center">M<br />E<br />N<br />U</p>
@@ -54,103 +60,105 @@
         </div>
         <div class="rfm_menuBox"></div>
       </div> -->
-      <!-- [D] 로그인 됬을 경우 -->
-      <div class="rightFloatingMenu">
-        <div class="rfm_topBox">
-          <div class="rfm_topMenuBox">
-            <p class="text-center">M<br />E<br />N<br />U</p>
-          </div>
-          <div class="rfm_topWelcomingBox">
-            <img src="../images/login-welcomeimg.png" alt="welcoming" />
+			<!-- [D] 로그인 됬을 경우 -->
+			<div class="rightFloatingMenu">
+				<div class="rfm_topBox">
+					<div class="rfm_topMenuBox">
+						<p class="text-center">M<br />E<br />N<br />U</p>
+					</div>
+					<div class="rfm_topWelcomingBox">
+						<img src="../images/login-welcomeimg.png" alt="welcoming" />
 
-            <p class="rfm_welcomingText">안녕하세요.<br /><span class="rfm_userName">스포이음</span> 고객님!</p>
-          </div>
-        </div>
-        <div class="rfm_menuBox">
-          <div class="rfm_mainMenuBox">
-            <div class="rfm_menuItem">
-              <p>내 정보</p>
-              <div class="rfm_subMenu">
-                <a href="agency_my_001.php">
-                  <div class="rfm_subMenuItem">
-                    <p>정보 수정</p>
-                  </div>
-                </a>
+						<p class="rfm_welcomingText">
+							안녕하세요.<br /><span class="rfm_userName">스포이음</span> 고객님!
+						</p>
+					</div>
+				</div>
+				<div class="rfm_menuBox">
+					<div class="rfm_mainMenuBox">
+						<div class="rfm_menuItem">
+							<p>내 정보</p>
+							<div class="rfm_subMenu">
+								<a href="agency_my_001.php">
+									<div class="rfm_subMenuItem">
+										<p>정보 수정</p>
+									</div>
+								</a>
 
-                <div class="rfm_subMenuItem">
-                  <p>계약 정보 수정</p>
-                </div>
+								<div class="rfm_subMenuItem">
+									<p>계약 정보 수정</p>
+								</div>
 
-                <a href="paymanage.php">
-                  <div class="rfm_subMenuItem">
-                    <p>계좌 관리</p>
-                  </div>
-                </a>
+								<a href="paymanage.php">
+									<div class="rfm_subMenuItem">
+										<p>계좌 관리</p>
+									</div>
+								</a>
 
-                <a href="paymentDetail.php">
-                  <div class="rfm_subMenuItem">
-                    <p>결제 내역</p>
-                  </div>
-                </a>
-                <div class="rfm_subMenuItem">
-                  <p class="border-0">관심 인재</p>
-                </div>
-              </div>
-            </div>
-            <div class="rfm_menuItem">
-              <p>계약 관리</p>
-              <div class="rfm_subMenu">
-                <a href="contract_001.php">
-                  <div class="rfm_subMenuItem">
-                    <p>계약 알림</p>
-                  </div>
-                </a>
-                <a href="agency_matching_list_001.php">
-                  <div class="rfm_subMenuItem">
-                    <p>내 제안 / 회신 내역</p>
-                  </div>
-                </a>
+								<a href="paymentDetail.php">
+									<div class="rfm_subMenuItem">
+										<p>결제 내역</p>
+									</div>
+								</a>
+								<div class="rfm_subMenuItem">
+									<p class="border-0">관심 인재</p>
+								</div>
+							</div>
+						</div>
+						<div class="rfm_menuItem">
+							<p>계약 관리</p>
+							<div class="rfm_subMenu">
+								<a href="contract_001.php">
+									<div class="rfm_subMenuItem">
+										<p>계약 알림</p>
+									</div>
+								</a>
+								<a href="agency_matching_list_001.php">
+									<div class="rfm_subMenuItem">
+										<p>내 제안 / 회신 내역</p>
+									</div>
+								</a>
 
-                <a href="myofferlist.php">
-                  <div class="rfm_subMenuItem">
-                    <p>내 구인 / 신청 내역</p>
-                  </div>
-                </a>
-                <a href="agency_edit.php">
-                  <div class="rfm_subMenuItem">
-                    <p>소속 프로 관리</p>
-                  </div>
-                </a>
-                <a href="agency_edit.php">
-                  <div class="rfm_subMenuItem">
-                    <p>에이전시 계약관리</p>
-                  </div>
-                </a>
-                <a href="contracting_001.php">
-                  <div class="rfm_subMenuItem">
-                    <p class="border-0">계약 진행 상황</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <a href="calendar_001.php">
-              <div class="rfm_menuItem">
-                <p>일정 관리</p>
-              </div>
-            </a>
-            <a href="javascript:void(0);">
-              <div class="rfm_menuItem">
-                <p>1:1 문의</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="m_menu">
-      <div class="mobileSideMenuOuter"></div>
-      <!-- [D] 로그인 안되었을 경우 -->
-      <!-- <div class="mobileSideMenu">
+								<a href="myofferlist.php">
+									<div class="rfm_subMenuItem">
+										<p>내 구인 / 신청 내역</p>
+									</div>
+								</a>
+								<a href="agency_edit.php">
+									<div class="rfm_subMenuItem">
+										<p>소속 프로 관리</p>
+									</div>
+								</a>
+								<a href="agency_edit.php">
+									<div class="rfm_subMenuItem">
+										<p>에이전시 계약관리</p>
+									</div>
+								</a>
+								<a href="contracting_001.php">
+									<div class="rfm_subMenuItem">
+										<p class="border-0">계약 진행 상황</p>
+									</div>
+								</a>
+							</div>
+						</div>
+						<a href="calendar_001.php">
+							<div class="rfm_menuItem">
+								<p>일정 관리</p>
+							</div>
+						</a>
+						<a href="javascript:void(0);">
+							<div class="rfm_menuItem">
+								<p>1:1 문의</p>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="m_menu">
+			<div class="mobileSideMenuOuter"></div>
+			<!-- [D] 로그인 안되었을 경우 -->
+			<!-- <div class="mobileSideMenu">
         <div class="msm_closedButton" onclick="closeMSM()">
           <img src="../images/esc_white.png" alt="esc" />
         </div>
@@ -164,108 +172,126 @@
         </div>
         <div class="msm_menuBox"></div>
       </div> -->
-      <!-- [D] 로그인 됬을 경우 -->
-      <div class="mobileSideMenu">
-        <div class="msm_closedButton" onclick="closeMSM()">
-          <img src="../images/esc_white.png" alt="esc" />
-        </div>
-        <div class="msm_topBox">
-          <div class="msm_topWelcomingBox">
-            <img src="../images/login-welcomeimg.png" alt="welcoming" />
-            <p class="msm_welcomingText">안녕하세요.<br /><span class="msm_userName"></span> 고객님!</p>
-            <a href="pointCharge.php">
-              <p class="onlyMobile msm_alertText text-nowrap mb-2"><span>나의 잔여 포인트 :</span> <span>0 P</span></p>
-            </a>
+			<!-- [D] 로그인 됬을 경우 -->
+			<div class="mobileSideMenu">
+				<div class="msm_closedButton" onclick="closeMSM()">
+					<img src="../images/esc_white.png" alt="esc" />
+				</div>
+				<div class="msm_topBox">
+					<div class="msm_topWelcomingBox">
+						<img src="../images/login-welcomeimg.png" alt="welcoming" />
+						<p class="msm_welcomingText">
+							안녕하세요.<br /><span class="msm_userName"></span> 고객님!
+						</p>
+						<a href="pointCharge.php">
+							<p class="onlyMobile msm_alertText text-nowrap mb-2">
+								<span>나의 잔여 포인트 :</span> <span>0 P</span>
+							</p>
+						</a>
 
-            <a href="./common/auth/logout.php">
-              <p class="onlyMobile mblogoutF">로그아웃</p>
-            </a>
-          </div>
-        </div>
-        <div class="msm_menuBox">
-          <div class="msm_mainMenuBox">
-            <div class="msm_menuItem">
-              <a href="#msm_subMenu_001" data-bs-toggle="collapse" role="button" aria-expanded="false" aria_controls="msm_subMenu_001">내 정보</a>
-              <div class="msm_subMenu collapse" id="msm_subMenu_001">
-                <a href="agency_my_001.php">
-                  <div class="msm_subMenuItem">
-                    <p>정보 수정</p>
-                  </div>
-                </a>
+						<a href="./common/auth/logout.php">
+							<p class="onlyMobile mblogoutF">로그아웃</p>
+						</a>
+					</div>
+				</div>
+				<div class="msm_menuBox">
+					<div class="msm_mainMenuBox">
+						<div class="msm_menuItem">
+							<a
+								href="#msm_subMenu_001"
+								data-bs-toggle="collapse"
+								role="button"
+								aria-expanded="false"
+								aria_controls="msm_subMenu_001"
+								>내 정보</a
+							>
+							<div class="msm_subMenu collapse" id="msm_subMenu_001">
+								<a href="agency_my_001.php">
+									<div class="msm_subMenuItem">
+										<p>정보 수정</p>
+									</div>
+								</a>
 
-                <a href="">
-                  <div class="msm_subMenuItem">
-                    <p>계약 정보 수정</p>
-                  </div>
-                </a>
-                <a href="paymanage.php">
-                  <div class="msm_subMenuItem">
-                    <p>계좌 관리</p>
-                  </div>
-                </a>
+								<a href="">
+									<div class="msm_subMenuItem">
+										<p>계약 정보 수정</p>
+									</div>
+								</a>
+								<a href="paymanage.php">
+									<div class="msm_subMenuItem">
+										<p>계좌 관리</p>
+									</div>
+								</a>
 
-                <a href="paymentDetail.php">
-                  <div class="msm_subMenuItem">
-                    <p>결제 내역</p>
-                  </div>
-                </a>
-                <a href="">
-                  <div class="msm_subMenuItem">
-                    <p>관심 인재</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div class="msm_menuItem">
-              <a href="#msm_subMenu_003" data-bs-toggle="collapse" role="button" aria-expanded="false" aria_controls="msm_subMenu_003">계약 관리</a>
-              <div class="msm_subMenu collapse" id="msm_subMenu_003">
-                <a href="contract_001.php">
-                  <div class="msm_subMenuItem">
-                    <p>계약 알림</p>
-                  </div>
-                </a>
+								<a href="paymentDetail.php">
+									<div class="msm_subMenuItem">
+										<p>결제 내역</p>
+									</div>
+								</a>
+								<a href="">
+									<div class="msm_subMenuItem">
+										<p>관심 인재</p>
+									</div>
+								</a>
+							</div>
+						</div>
+						<div class="msm_menuItem">
+							<a
+								href="#msm_subMenu_003"
+								data-bs-toggle="collapse"
+								role="button"
+								aria-expanded="false"
+								aria_controls="msm_subMenu_003"
+								>계약 관리</a
+							>
+							<div class="msm_subMenu collapse" id="msm_subMenu_003">
+								<a href="contract_001.php">
+									<div class="msm_subMenuItem">
+										<p>계약 알림</p>
+									</div>
+								</a>
 
-                <a href="agency_matching_list_001.php">
-                  <div class="msm_subMenuItem">
-                    <p>내 제안 / 회신 내역</p>
-                  </div>
-                </a>
+								<a href="agency_matching_list_001.php">
+									<div class="msm_subMenuItem">
+										<p>내 제안 / 회신 내역</p>
+									</div>
+								</a>
 
-                <a href="myofferlist.php">
-                  <div class="msm_subMenuItem">
-                    <p>내 구인 / 신청 내역</p>
-                  </div>
-                </a>
-                <a href="agency_edit.php">
-                  <div class="msm_subMenuItem">
-                    <p>소속 프로 관리</p>
-                  </div>
-                </a>
-                <a href="agency_edit.php">
-                  <div class="msm_subMenuItem">
-                    <p>에이전시 계약관리</p>
-                  </div>
-                </a>
-                <a href="contracting_001.php">
-                  <div class="msm_subMenuItem">
-                    <p>계약 진행 상황</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <a href="calendar_001.php">
-              <div class="msm_menuItem">
-                <p>일정 관리</p>
-              </div>
-            </a>
-            <a href="calendar_001.php">
-              <div class="msm_menuItem">
-                <p>1:1 문의</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+								<a href="myofferlist.php">
+									<div class="msm_subMenuItem">
+										<p>내 구인 / 신청 내역</p>
+									</div>
+								</a>
+								<a href="agency_edit.php">
+									<div class="msm_subMenuItem">
+										<p>소속 프로 관리</p>
+									</div>
+								</a>
+								<a href="agency_edit.php">
+									<div class="msm_subMenuItem">
+										<p>에이전시 계약관리</p>
+									</div>
+								</a>
+								<a href="contracting_001.php">
+									<div class="msm_subMenuItem">
+										<p>계약 진행 상황</p>
+									</div>
+								</a>
+							</div>
+						</div>
+						<a href="calendar_001.php">
+							<div class="msm_menuItem">
+								<p>일정 관리</p>
+							</div>
+						</a>
+						<a href="calendar_001.php">
+							<div class="msm_menuItem">
+								<p>1:1 문의</p>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </header>

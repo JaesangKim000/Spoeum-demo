@@ -1,4 +1,4 @@
-export const MyInfoView = ({ cdnEndpoint, ...props }) => {
+export const MyInfoView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page pro_form register_page">
 			<div className="content_area">
@@ -16,7 +16,7 @@ export const MyInfoView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-30 cmt-10">
 										<div className="inner-left">
 											<img
-												src={`${cdnEndpoint}/static/images/register-pro-001-nopictur.png`}
+												src={`/images/register-pro-001-nopictur.png`}
 												alt="register-pro-001-nopictur"
 												id="userProfileIMG"
 											/>
@@ -24,7 +24,7 @@ export const MyInfoView = ({ cdnEndpoint, ...props }) => {
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
 												<img
-													src={`${cdnEndpoint}/static/images/register-pro-001-editicn.png`}
+													src={`/images/register-pro-001-editicn.png`}
 													alt="register-pro-001-editicn"
 												/>
 												<input
@@ -257,7 +257,7 @@ export const MyInfoView = ({ cdnEndpoint, ...props }) => {
 											/>
 											<img
 												src={`
-													'${cdnEndpoint}/static/images/register-pro-001-checkbox-bk.png'
+													'/images/register-pro-001-checkbox-bk.png'
 												`}
 												alt="checkAgree"
 												id="rg002_checkServiceAgreeImg"

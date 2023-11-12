@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { REG_EMAIL, REG_PASSWORD } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 
-export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
 	const {
 		register,
 		watch,
@@ -29,16 +31,15 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 
 		localStorage.setItem('basicInfo', JSON.stringify(basicInfo))
 
-		// TODO: move pages
-		// if (userType === 'tourPro') {
-		// 	router.push('/register/tour-pro')
-		// } else if (userType === 'tourcaddie') {
-		// 	router.push('/register/tourcaddie')
-		// } else if (userType === 'housecaddie') {
-		// 	router.push('/register/housecaddie')
-		// } else if (userType === 'agency') {
-		// 	router.push('/register/agency')
-		// }
+		if (userType === 'tourPro') {
+			navigate('/register/tour-pro')
+		} else if (userType === 'tourCaddie') {
+			navigate('/register/tour-caddie')
+		} else if (userType === 'house-caddie') {
+			navigate('/register/houseCaddie')
+		} else if (userType === 'agency') {
+			navigate('/register/agency')
+		}
 	}
 	console.log(errors)
 
@@ -92,15 +93,13 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 									<div className="d-flex justify-content-center cmb-30 cmt-10">
 										<div className="inner-left">
 											<img
-												src={`${CDN_ENDPOINT}/static/images/register-pro-001-nopictur.png`}
+												src={`/images/register-pro-001-nopictur.png`}
 												id="userProfileIMG"
 											/>
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
-												<img
-													src={`${CDN_ENDPOINT}/static/images/register-pro-001-editicn.png`}
-												/>
+												<img src={`/images/register-pro-001-editicn.png`} />
 												<input
 													id="userProfileImageChange"
 													type="file"
@@ -339,7 +338,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 															</div>
 															<div className="rg002_certificationText">
 																<img
-																	src={`${CDN_ENDPOINT}/static/images/id_find_001_exicn01.png`}
+																	src={`/images/id_find_001_exicn01.png`}
 																	alt="img"
 																/>
 																인증번호를 다시 입력해 주세요.
@@ -426,7 +425,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 												})}
 											/>
 											<img
-												src={`${CDN_ENDPOINT}/static/images/${
+												src={`/images/${
 													watch('notification')
 														? 'register-pro-001-checkbox-bk.png'
 														: 'register-pro-001-checkbox-gray.png'
@@ -459,7 +458,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 											})}
 										/>
 										<img
-											src={`${CDN_ENDPOINT}/static/images/${
+											src={`/images/${
 												watch('checkAgree')
 													? 'register-pro-001-checkbox-bk.png'
 													: 'register-pro-001-checkbox-gray.png'

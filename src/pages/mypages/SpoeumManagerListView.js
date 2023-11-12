@@ -94,10 +94,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -142,10 +139,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -190,10 +184,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -240,10 +231,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -290,10 +278,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -338,10 +323,7 @@ export const SpoeumManagerListView = ({ cndEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">

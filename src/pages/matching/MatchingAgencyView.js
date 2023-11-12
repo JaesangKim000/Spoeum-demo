@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
+export const MatchingAgencyView = ({ ...props }) => {
 	return (
 		<div className="wrap matching form_page">
 			<div className="content_area">
@@ -13,10 +13,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-auto cmb-30">
 											<div className="pfBox_imageOuter">
 												<div className="pfBox_imageSquare mb-3">
-													<img
-														src={`${cdnEndpoint}/static/images/noImg.png`}
-														alt="pfImage"
-													/>
+													<img src={`/images/noImg.png`} alt="pfImage" />
 												</div>
 											</div>
 											<a
@@ -80,7 +77,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											{/*    <div className="col-12 col-md-auto cmb-10" onClick="modalOpen(this,'mycaddie')">*/}
 											{/*        <div className="pfBox_imageOuter">*/}
 											{/*            <div className="pfBox_imageCircle">*/}
-											{/*                <img src="${cdnEndpoint}/static/images/noImg.png" alt="pfImage">*/}
+											{/*                <img src="/images/noImg.png" alt="pfImage">*/}
 											{/*            </div>*/}
 											{/*        </div>*/}
 											{/*    </div>*/}
@@ -847,7 +844,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-auto">
 											<div className="iconBox_circle">
 												<img
-													src={`${cdnEndpoint}/static/images/pro_main_001_bticn01.png`}
+													src={`/images/pro_main_001_bticn01.png`}
 													alt="인재검색"
 												/>
 											</div>
@@ -880,7 +877,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-auto">
 											<div className="iconBox_circle">
 												<img
-													src={`${cdnEndpoint}/static/images/pro_main_001_bticn02.png`}
+													src={`/images/pro_main_001_bticn02.png`}
 													alt="구인공고"
 												/>
 											</div>
@@ -912,7 +909,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-auto">
 											<div className="iconBox_circle">
 												<img
-													src={`${cdnEndpoint}/static/images/pro_main_001_bticn03.png`}
+													src={`/images/pro_main_001_bticn03.png`}
 													alt="슈퍼이음"
 												/>
 											</div>
@@ -1010,15 +1007,11 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 						data-bs-ride="carousel">
 						<div className="carousel-inner">
 							<div className="carousel-item">
-								<img
-									src={`${cdnEndpoint}/static/images/ti.png`}
-									className="d-block w-100"
-									alt="img01"
-								/>
+								<img src={`/images/ti.png`} className="d-block w-100" alt="img01" />
 							</div>
 							<div className="carousel-item active">
 								<img
-									src={`${cdnEndpoint}/static/images/ti02.jpg`}
+									src={`/images/ti02.jpg`}
 									className="d-block w-100"
 									style={{ height: '162px' }}
 									alt="img02"
@@ -1034,7 +1027,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 						<div className="carousel-inner">
 							<div className="carousel-item active">
 								<img
-									src={`${cdnEndpoint}/static/images/ti.png`}
+									src={`/images/ti.png`}
 									className="d-block w-100"
 									style={{ height: '110px' }}
 									alt="img01"
@@ -1042,7 +1035,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 							</div>
 							<div className="carousel-item">
 								<img
-									src={`${cdnEndpoint}/static/images/ti02.jpg`}
+									src={`/images/ti02.jpg`}
 									className="d-block w-100"
 									style={{ height: '110px' }}
 									alt="img02"
@@ -1101,7 +1094,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-130"
@@ -1175,7 +1168,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-130"
@@ -1234,10 +1227,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`${cdnEndpoint}/static/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -1251,7 +1241,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-184"
@@ -1306,10 +1296,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
-										<img
-											src={`${cdnEndpoint}/static/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -1323,7 +1310,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-184"
@@ -1393,7 +1380,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-313"
@@ -1467,7 +1454,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-313"
@@ -1540,7 +1527,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-319"
@@ -1614,7 +1601,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-319"
@@ -1737,7 +1724,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								<div className="bannerWrap cmb-10">
 									<img
 										className="w-100"
-										src={`${cdnEndpoint}/static/images/pro_main_001_banner01.png`}
+										src={`/images/pro_main_001_banner01.png`}
 										alt="pro_main_001_banner01"
 									/>
 								</div>
@@ -1748,7 +1735,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								<div className="bannerWrap cmb-10">
 									<img
 										className="w-100"
-										src={`${cdnEndpoint}/static/images/pro_main_001_banner02.png`}
+										src={`/images/pro_main_001_banner02.png`}
 										alt="pro_main_001_banner02"
 									/>
 								</div>

@@ -1,150 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- fontawesome -->
+		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스포이음</title>
-  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-  <!-- fontawesome -->
-  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-  <!-- style -->
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
-</head>
+	<body>
+		<div class="wrap form_page register_page">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="bgWrap">
+					<div class="container form_mw-662">
+						<!--  -->
+						<form
+							action="./matching_complete.html"
+							method="post"
+							class="needs-validation"
+							id="form_matchingPro"
+						>
+							<input
+								type="text"
+								class="d-none"
+								name="contractTotal"
+								value=""
+								required=""
+							/>
+							<input
+								type="hidden"
+								class="d-none"
+								name="contract"
+								id="contract"
+								value=""
+							/>
+							<input type="hidden" name="status" value="5" />
+							<input type="hidden" name="caddieId" value="tahgon@naver.com" />
+							<input type="hidden" name="proId" value="" />
+							<input type="hidden" name="agencyId" value="gamma02@naver.com" />
 
-<body>
-  <div class="wrap form_page register_page">
-    @@include('./_include/header.html')
-    <div class="content_area">
-      <div class="bgWrap">
-        <div class="container form_mw-662">
-          <!--  -->
-          <form action="./matching_complete.html" method="post" class="needs-validation" id="form_matchingPro">
-            <input type="text" class="d-none" name="contractTotal" value="" required="" />
-            <input type="hidden" class="d-none" name="contract" id="contract" value="" />
-            <input type="hidden" name="status" value="5" />
-            <input type="hidden" name="caddieId" value="tahgon@naver.com" />
-            <input type="hidden" name="proId" value="" />
-            <input type="hidden" name="agencyId" value="gamma02@naver.com" />
+							<p class="form_topTitle fontSize-25 font-M00 color-greyish-brown">
+								제안 내용을 입력해주세요.
+							</p>
 
-            <p class="form_topTitle fontSize-25 font-M00 color-greyish-brown">제안 내용을 입력해주세요.</p>
+							<div class="card">
+								<div class="card-body">
+									<p class="form_title cmb-10">소속 프로 선택</p>
+									<div class="d-flex w-100 cmb-20">
+										<table
+											class="table table-hover text-center rgAgen001_table"
+											id="memberTable"
+										>
+											<thead>
+												<tr>
+													<th>투어</th>
+													<th>이름</th>
+													<th>경력</th>
+													<th>CUT통과</th>
+													<th>정회원번호</th>
+													<th>회원선택</th>
+												</tr>
+											</thead>
+											<tbody class="fontSize-16 font-M00 color-black"></tbody>
+										</table>
+									</div>
 
-            <div class="card">
-              <div class="card-body">
-                <p class="form_title cmb-10">소속 프로 선택</p>
-                <div class="d-flex w-100 cmb-20">
-                  <table class="table table-hover text-center rgAgen001_table" id="memberTable">
-                    <thead>
-                      <tr>
-                        <th>투어</th>
-                        <th>이름</th>
-                        <th>경력</th>
-                        <th>CUT통과</th>
-                        <th>정회원번호</th>
-                        <th>회원선택</th>
-                      </tr>
-                    </thead>
-                    <tbody class="fontSize-16 font-M00 color-black"></tbody>
-                  </table>
-                </div>
+									<p class="form_title cmb-10">계약 기간*</p>
+									<div
+										class="d-flex justify-content-between align-items-end cmb-30 w-100"
+									>
+										<div class="border-bottom w-100 me-2">
+											<div
+												class="d-flex align-items-center form_inputText pe-0"
+												id="contractTotal"
+											></div>
+										</div>
+										<button
+											class="btn btn-light form_titleSubButton text-nowrap"
+											type="button"
+											data-bs-toggle="modal"
+											data-bs-target="#challengeListModal"
+										>
+											목록보기
+										</button>
+									</div>
+									<div>
+										<p class="form_title cmb-20">
+											임금 세금 포함 여부*
+											<span
+												style="
+													margin-left: 0.625rem;
+													font-size: 0.75rem;
+													color: #aeaeae;
+												"
+												>원천징수 3.3%</span
+											>
+										</p>
+										<div class="row cmb-30">
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													name="paymentTax"
+													id="mPro_paymentTax_1"
+													autocomplete="off"
+													value="세전"
+													required=""
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_paymentTax_1"
+													>세전</label
+												>
+											</div>
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													name="paymentTax"
+													id="mPro_paymentTax_2"
+													autocomplete="off"
+													value="세후"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_paymentTax_2"
+													>세후</label
+												>
+											</div>
+										</div>
 
-                <p class="form_title cmb-10">계약 기간*</p>
-                <div class="d-flex justify-content-between align-items-end cmb-30 w-100">
-                  <div class="border-bottom w-100 me-2">
-                    <div class="d-flex align-items-center form_inputText pe-0" id="contractTotal"></div>
-                  </div>
-                  <button class="btn btn-light form_titleSubButton text-nowrap" type="button" data-bs-toggle="modal"
-                    data-bs-target="#challengeListModal">목록보기</button>
-                </div>
-                <div>
-                  <p class="form_title cmb-20">임금 세금 포함 여부* <span
-                      style="margin-left: 0.625rem; font-size: 0.75rem; color: #aeaeae">원천징수 3.3%</span></p>
-                  <div class="row cmb-30">
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" name="paymentTax" id="mPro_paymentTax_1" autocomplete="off"
-                        value="세전" required="" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_paymentTax_1">세전</label>
-                    </div>
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" name="paymentTax" id="mPro_paymentTax_2" autocomplete="off"
-                        value="세후" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_paymentTax_2">세후</label>
-                    </div>
-                  </div>
+										<p class="form_title cmb-20">
+											임금 지급 방식* <span class="form_titleInfo"></span>
+										</p>
+										<div class="row cmb-20">
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													id="mPro_paymentTypeWeekly"
+													name="paymentType"
+													autocomplete="off"
+													value="주급"
+													required=""
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_paymentTypeWeekly"
+													>주급</label
+												>
+											</div>
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													id="mPro_paymentTypeYear"
+													name="paymentType"
+													autocomplete="off"
+													value="연봉"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_paymentTypeYear"
+													>연봉</label
+												>
+											</div>
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													id="mPro_paymentTypeGames"
+													name="paymentType"
+													autocomplete="off"
+													value="경기당"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_paymentTypeGames"
+													>경기당</label
+												>
+											</div>
+										</div>
+										<div
+											class="row justify-content-end cmb-30"
+											id="paymentTypeGameBox"
+											style="display: "
+										>
+											<div class="col"></div>
+											<div class="col"></div>
+											<div class="col-12 col-md text-end">
+												<div class="underbarInput">
+													<div class="row">
+														<div class="col">
+															<input
+																type="text"
+																name="paymentTypeGame"
+																id="paymentTypeGame"
+																class="border-0 w-100 text-end"
+																value=""
+																placeholder="경기수를 입력하세요."
+																onkeyup="getNumber(this)"
+															/>
+														</div>
+														<div class="col-auto ps-0">경기</div>
+													</div>
+												</div>
+											</div>
+										</div>
 
-                  <p class="form_title cmb-20">임금 지급 방식* <span class="form_titleInfo"></span></p>
-                  <div class="row cmb-20">
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" id="mPro_paymentTypeWeekly" name="paymentType"
-                        autocomplete="off" value="주급" required="" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_paymentTypeWeekly">주급</label>
-                    </div>
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" id="mPro_paymentTypeYear" name="paymentType"
-                        autocomplete="off" value="연봉" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_paymentTypeYear">연봉</label>
-                    </div>
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" id="mPro_paymentTypeGames" name="paymentType"
-                        autocomplete="off" value="경기당" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_paymentTypeGames">경기당</label>
-                    </div>
-                  </div>
-                  <div class="row justify-content-end cmb-30" id="paymentTypeGameBox" style="display: ">
-                    <div class="col"></div>
-                    <div class="col"></div>
-                    <div class="col-12 col-md text-end">
-                      <div class="underbarInput">
-                        <div class="row">
-                          <div class="col">
-                            <input type="text" name="paymentTypeGame" id="paymentTypeGame"
-                              class="border-0 w-100 text-end" value="" placeholder="경기수를 입력하세요."
-                              onkeyup="getNumber(this)" />
-                          </div>
-                          <div class="col-auto ps-0">경기</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+										<p class="form_title">주급*</p>
+										<div class="row align-items-end cmb-30">
+											<div class="col-auto">
+												<p></p>
+											</div>
+											<div class="col">
+												<div class="d-flex border-bottom">
+													<input
+														type="text"
+														class="form_inputText text-end border-0"
+														id="mPro_paymentWeekly"
+														name="paymentWeekly"
+														onkeyup="getNumber(this)"
+														value="0"
+														required=""
+													/>
+													<p class="form_inputTextLabel">원</p>
+												</div>
+											</div>
+										</div>
 
-                  <p class="form_title">주급*</p>
-                  <div class="row align-items-end cmb-30">
-                    <div class="col-auto">
-                      <p></p>
-                    </div>
-                    <div class="col">
-                      <div class="d-flex border-bottom">
-                        <input type="text" class="form_inputText text-end border-0" id="mPro_paymentWeekly"
-                          name="paymentWeekly" onkeyup="getNumber(this)" value="0" required="" />
-                        <p class="form_inputTextLabel">원</p>
-                      </div>
-                    </div>
-                  </div>
+										<p class="form_title">
+											인센티브 세금포함 여부*
+											<span
+												style="
+													margin-left: 0.625rem;
+													font-size: 0.875rem;
+													color: #aeaeae;
+												"
+												>원천징수 3.3%, 협회별 특별회비
+												(KLPGA:6%,KPGA:6.7%)</span
+											>
+										</p>
+										<div class="row cmb-20">
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													name="incentiveTax"
+													id="mPro_incentiveTax_1"
+													autocomplete="off"
+													value="세전"
+													required=""
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_incentiveTax_1"
+													>세전
+													<p>(상금 표시액)</p>
+												</label>
+											</div>
+											<div class="col cmb-10">
+												<input
+													type="radio"
+													class="btn-check"
+													name="incentiveTax"
+													id="mPro_incentiveTax_2"
+													autocomplete="off"
+													value="세후"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="mPro_incentiveTax_2"
+													>세후
+													<p>(실 수령액)</p>
+												</label>
+											</div>
+										</div>
 
-                  <p class="form_title">인센티브 세금포함 여부* <span
-                      style="margin-left: 0.625rem; font-size: 0.875rem; color: #aeaeae">원천징수 3.3%, 협회별 특별회비
-                      (KLPGA:6%,KPGA:6.7%)</span></p>
-                  <div class="row cmb-20">
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" name="incentiveTax" id="mPro_incentiveTax_1"
-                        autocomplete="off" value="세전" required="" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_incentiveTax_1">세전
-                        <p>(상금 표시액)</p>
-                      </label>
-                    </div>
-                    <div class="col cmb-10">
-                      <input type="radio" class="btn-check" name="incentiveTax" id="mPro_incentiveTax_2"
-                        autocomplete="off" value="세후" />
-                      <label class="btn btn-light btn-whiteShadow" for="mPro_incentiveTax_2">세후
-                        <p>(실 수령액)</p>
-                      </label>
-                    </div>
-                  </div>
-
-                  <p class="form_title">인센티브</p>
-                  <!-- <div class="row cmb-20">
+										<p class="form_title">인센티브</p>
+										<!-- <div class="row cmb-20">
                                   <div class="col-12 col-md-6 cmb-10">
                                       <div class="row align-items-center">
                                           <div class="col-auto form_subTitle text-end">
@@ -202,125 +346,280 @@
                                       </div>
                                   </div> -->
 
-                  <div class="row" id="incenBox">
-                    <!-- 우승표기 -->
-                    <div class="col-12 cmb-10">
-                      <div class="row flex-nowrap align-items-center">
-                        <div class="col-1 fontSize-16 font-SB00 text-end incenNum">1</div>
-                        <div class="col fontSize-16 font-SB00 text-end">
-                          <input type="hidden" name="incentiveType_[]" value="우승" />
-                          우승
-                        </div>
-                        <div class="col-md-4 col-3 d-flex">
-                          <div class="incentiveItemInput underbarInput"><input type="text" maxlength="2"
-                              name="incentive_[]" class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-                              placeholder="0"
-                              onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);" value=""
-                              required="" />%</div>
-                        </div>
+										<div class="row" id="incenBox">
+											<!-- 우승표기 -->
+											<div class="col-12 cmb-10">
+												<div class="row flex-nowrap align-items-center">
+													<div
+														class="col-1 fontSize-16 font-SB00 text-end incenNum"
+													>
+														1
+													</div>
+													<div class="col fontSize-16 font-SB00 text-end">
+														<input
+															type="hidden"
+															name="incentiveType_[]"
+															value="우승"
+														/>
+														우승
+													</div>
+													<div class="col-md-4 col-3 d-flex">
+														<div
+															class="incentiveItemInput underbarInput"
+														>
+															<input
+																type="text"
+																maxlength="2"
+																name="incentive_[]"
+																class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+																placeholder="0"
+																onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+																value=""
+																required=""
+															/>%
+														</div>
+													</div>
 
-                        <div class="col-auto ps-0">
-                          <button type="button" class="btn btn-danger mb-2 onlyPc"
-                            style="visibility: hidden">삭제</button>
-                          <button type="button" class="btn btn-danger mb-2 onlyMobile"
-                            style="padding: 0.4rem; line-height: 0.8; visibility: hidden">X</button>
-                        </div>
-                      </div>
-                    </div>
+													<div class="col-auto ps-0">
+														<button
+															type="button"
+															class="btn btn-danger mb-2 onlyPc"
+															style="visibility: hidden"
+														>
+															삭제
+														</button>
+														<button
+															type="button"
+															class="btn btn-danger mb-2 onlyMobile"
+															style="
+																padding: 0.4rem;
+																line-height: 0.8;
+																visibility: hidden;
+															"
+														>
+															X
+														</button>
+													</div>
+												</div>
+											</div>
 
-                    <!-- 컷통과 -->
+											<!-- 컷통과 -->
 
-                    <div class="col-12 cmb-10" id="incencutBox">
-                      <div class="row flex-nowrap align-items-center">
-                        <div class="col-1 fontSize-16 font-SB00 text-end incenNum">
-                          2
-                          <!-- 마지막으로 한번 더 더해줌-->
-                        </div>
-                        <div class="col fontSize-16 font-SB00 text-end">
-                          <input type="hidden" name="incentiveType_[]" value="CUT 통과" />
-                          CUT통과
-                        </div>
-                        <div class="col-md-4 col-3 d-flex">
-                          <div class="incentiveItemInput underbarInput"><input type="text" maxlength="2"
-                              name="incentive_[]" class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-                              placeholder="0"
-                              onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);" value=""
-                              required="" />%</div>
-                        </div>
-                        <div class="col-auto ps-0">
-                          <button type="button" class="btn btn-danger mb-2 onlyPc"
-                            style="visibility: hidden">삭제</button>
-                          <button type="button" class="btn btn-danger mb-2 onlyMobile"
-                            style="padding: 0.4rem; line-height: 0.8; visibility: hidden">X</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <button type="button" class="btn btn-light rgPro003_addIncentive" onclick="incenPlus()">+
-                    추가하기</button>
+											<div class="col-12 cmb-10" id="incencutBox">
+												<div class="row flex-nowrap align-items-center">
+													<div
+														class="col-1 fontSize-16 font-SB00 text-end incenNum"
+													>
+														2
+														<!-- 마지막으로 한번 더 더해줌-->
+													</div>
+													<div class="col fontSize-16 font-SB00 text-end">
+														<input
+															type="hidden"
+															name="incentiveType_[]"
+															value="CUT 통과"
+														/>
+														CUT통과
+													</div>
+													<div class="col-md-4 col-3 d-flex">
+														<div
+															class="incentiveItemInput underbarInput"
+														>
+															<input
+																type="text"
+																maxlength="2"
+																name="incentive_[]"
+																class="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+																placeholder="0"
+																onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+																value=""
+																required=""
+															/>%
+														</div>
+													</div>
+													<div class="col-auto ps-0">
+														<button
+															type="button"
+															class="btn btn-danger mb-2 onlyPc"
+															style="visibility: hidden"
+														>
+															삭제
+														</button>
+														<button
+															type="button"
+															class="btn btn-danger mb-2 onlyMobile"
+															style="
+																padding: 0.4rem;
+																line-height: 0.8;
+																visibility: hidden;
+															"
+														>
+															X
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+										<button
+											type="button"
+											class="btn btn-light rgPro003_addIncentive"
+											onclick="incenPlus()"
+										>
+											+ 추가하기
+										</button>
 
-                  <p class="form_title">업무 외 비용</p>
-                  <div class="row align-items-center cmb-10">
-                    <div class="col-auto form_subTitle text-end">제주대회 출전 시</div>
-                    <div class="col" id="asdf" style="display: none">
-                      <div class="d-flex justify-content-end">
-                        <div class="col justify-content-end regUnderbarInput"><input type="text" value=""
-                            name="jeju_price" id="mPro_jeju" class="border-0 no-focus text-end"
-                            placeholder="희망 금액을 입력해 주세요."
-                            onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);" />원</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row cmb-30">
-                    <div class="col">
-                      <input type="radio" class="btn-check" name="airjeju" id="rgPro003_airjeju_1" autocomplete="off"
-                        value="지원" onclick="showjejuCostDiv(this)" />
-                      <label class="btn btn-light btn-whiteShadow"
-                        for="rgPro003_airjeju_1">지원</label><!-- validation 추가 필요 -->
-                    </div>
-                    <div class="col">
-                      <input type="radio" class="btn-check" name="airjeju" id="rgPro003_airjeju_2" autocomplete="off"
-                        value="미지원" checked="" onclick="showjejuCostDiv(this)" />
-                      <label class="btn btn-light btn-whiteShadow" for="rgPro003_airjeju_2">미지원</label>
-                    </div>
-                  </div>
-                  <div class="row align-items-center cmb-10">
-                    <div class="col-auto form_subTitle text-end">해외 출전 시</div>
-                  </div>
-                  <div class="row cmb-20">
-                    <div class="col cmb-10">
-                      <input type="checkbox" class="btn-check" name="airfare" id="rgPro003_airfare" autocomplete="off"
-                        value="항공료" onclick="checkboxRequired(this)" />
-                      <label class="btn btn-light btn-whiteShadow" for="rgPro003_airfare">항공료</label>
-                    </div>
-                    <div class="col cmb-10">
-                      <input type="checkbox" class="btn-check" name="roomCharge" id="rgPro003_roomCharge"
-                        autocomplete="off" value="숙박비" onclick="checkboxRequired(this)" />
-                      <label class="btn btn-light btn-whiteShadow" for="rgPro003_roomCharge">숙박비</label>
-                    </div>
-                  </div>
-                </div>
+										<p class="form_title">업무 외 비용</p>
+										<div class="row align-items-center cmb-10">
+											<div class="col-auto form_subTitle text-end">
+												제주대회 출전 시
+											</div>
+											<div class="col" id="asdf" style="display: none">
+												<div class="d-flex justify-content-end">
+													<div
+														class="col justify-content-end regUnderbarInput"
+													>
+														<input
+															type="text"
+															value=""
+															name="jeju_price"
+															id="mPro_jeju"
+															class="border-0 no-focus text-end"
+															placeholder="희망 금액을 입력해 주세요."
+															onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);"
+														/>원
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row cmb-30">
+											<div class="col">
+												<input
+													type="radio"
+													class="btn-check"
+													name="airjeju"
+													id="rgPro003_airjeju_1"
+													autocomplete="off"
+													value="지원"
+													onclick="showjejuCostDiv(this)"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="rgPro003_airjeju_1"
+													>지원</label
+												><!-- validation 추가 필요 -->
+											</div>
+											<div class="col">
+												<input
+													type="radio"
+													class="btn-check"
+													name="airjeju"
+													id="rgPro003_airjeju_2"
+													autocomplete="off"
+													value="미지원"
+													checked=""
+													onclick="showjejuCostDiv(this)"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="rgPro003_airjeju_2"
+													>미지원</label
+												>
+											</div>
+										</div>
+										<div class="row align-items-center cmb-10">
+											<div class="col-auto form_subTitle text-end">
+												해외 출전 시
+											</div>
+										</div>
+										<div class="row cmb-20">
+											<div class="col cmb-10">
+												<input
+													type="checkbox"
+													class="btn-check"
+													name="airfare"
+													id="rgPro003_airfare"
+													autocomplete="off"
+													value="항공료"
+													onclick="checkboxRequired(this)"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="rgPro003_airfare"
+													>항공료</label
+												>
+											</div>
+											<div class="col cmb-10">
+												<input
+													type="checkbox"
+													class="btn-check"
+													name="roomCharge"
+													id="rgPro003_roomCharge"
+													autocomplete="off"
+													value="숙박비"
+													onclick="checkboxRequired(this)"
+												/>
+												<label
+													class="btn btn-light btn-whiteShadow"
+													for="rgPro003_roomCharge"
+													>숙박비</label
+												>
+											</div>
+										</div>
+									</div>
 
-                <p class="form_title">미팅 희망 시간 <span class="form_titleInfo">티타임 전 기준</span></p>
-                <div class="row cmb-20">
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="meetingTime" id="mPro_meetintTime_30" autocomplete="off"
-                      value="30" />
-                    <label class="btn btn-light btn-whiteShadow" for="mPro_meetintTime_30">30분</label>
-                  </div>
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="meetingTime" id="mPro_meetintTime_60" autocomplete="off"
-                      value="60" />
-                    <label class="btn btn-light btn-whiteShadow" for="mPro_meetintTime_60">60분</label>
-                  </div>
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="meetingTime" id="mPro_meetintTime_90" autocomplete="off"
-                      value="90" />
-                    <label class="btn btn-light btn-whiteShadow" for="mPro_meetintTime_90">90분</label>
-                  </div>
-                </div>
+									<p class="form_title">
+										미팅 희망 시간
+										<span class="form_titleInfo">티타임 전 기준</span>
+									</p>
+									<div class="row cmb-20">
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="mPro_meetintTime_30"
+												autocomplete="off"
+												value="30"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="mPro_meetintTime_30"
+												>30분</label
+											>
+										</div>
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="mPro_meetintTime_60"
+												autocomplete="off"
+												value="60"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="mPro_meetintTime_60"
+												>60분</label
+											>
+										</div>
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="meetingTime"
+												id="mPro_meetintTime_90"
+												autocomplete="off"
+												value="90"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="mPro_meetintTime_90"
+												>90분</label
+											>
+										</div>
+									</div>
 
-                <!-- <div class="row">
+									<!-- <div class="row">
                                   <div class="col-auto">
                                       <div class="form_title cmb-30">미팅 장소 <button class="btn btn-light ms-2 form_titleSubButton" type="button" id='searchBtn'>
                                               <i class="fas fa-search"></i>
@@ -336,44 +635,79 @@
                                   </div>
                               </div> -->
 
-                <p class="form_title">선수 스폰서 모자 착용 가능 여부</p>
-                <div class="row cmb-20">
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="takeCap" id="mPro_takeCap_1" autocomplete="off"
-                      value="착용" />
-                    <label class="btn btn-light btn-whiteShadow" for="mPro_takeCap_1">착용</label>
-                  </div>
-                  <div class="col cmb-10">
-                    <input type="radio" class="btn-check" name="takeCap" id="mPro_takeCap_2" autocomplete="off"
-                      value="미착용" />
-                    <label class="btn btn-light btn-whiteShadow" for="mPro_takeCap_2">미착용</label>
-                  </div>
-                </div>
+									<p class="form_title">선수 스폰서 모자 착용 가능 여부</p>
+									<div class="row cmb-20">
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="takeCap"
+												id="mPro_takeCap_1"
+												autocomplete="off"
+												value="착용"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="mPro_takeCap_1"
+												>착용</label
+											>
+										</div>
+										<div class="col cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="takeCap"
+												id="mPro_takeCap_2"
+												autocomplete="off"
+												value="미착용"
+											/>
+											<label
+												class="btn btn-light btn-whiteShadow"
+												for="mPro_takeCap_2"
+												>미착용</label
+											>
+										</div>
+									</div>
 
-                <p class="form_title">기타 사항</p>
-                <textarea name="etcMemo" id="mPro_etcMemo" class="border w-100 cmb-30" rows="5"
-                  placeholder="기타 내용을 입력해주세요"></textarea>
+									<p class="form_title">기타 사항</p>
+									<textarea
+										name="etcMemo"
+										id="mPro_etcMemo"
+										class="border w-100 cmb-30"
+										rows="5"
+										placeholder="기타 내용을 입력해주세요"
+									></textarea>
 
-                <button type="button" class="btn btn-dark nextPageButton" onclick="offerOpen()">제안서 발송하기</button>
-              </div>
-            </div>
-            <input type="hidden" name="schedule" id="schedule" value="" />
-          </form>
-        </div>
-      </div>
-    </div>
-    @@include('./_include/footer.html')
-  </div>
-  <!-- bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-    crossorigin="anonymous"></script>
-  <!-- jquery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <!-- customize -->
-  <script src="../js/ui.js"></script>
-  <script src="../js/matching_detail.js"></script>
-  <script src="../js/incen_form.js"></script>
-</body>
-
+									<button
+										type="button"
+										class="btn btn-dark nextPageButton"
+										onclick="offerOpen()"
+									>
+										제안서 발송하기
+									</button>
+								</div>
+							</div>
+							<input type="hidden" name="schedule" id="schedule" value="" />
+						</form>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- bootstrap -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+			crossorigin="anonymous"
+		></script>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+		<script src="../js/matching_detail.js"></script>
+		<script src="../js/incen_form.js"></script>
+	</body>
 </html>
