@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { SpoeumLayout } from './layout'
 import {
 	HomeView,
@@ -21,6 +21,7 @@ import {
 
 function APP() {
 	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
+
 	return (
 		<SpoeumLayout>
 			<Routes>
@@ -39,10 +40,10 @@ function APP() {
 				<Route path="/register/house-caddie" element={<RegisterHouseCaddieView />}></Route>
 				<Route path="/register/agency" element={<RegisterAgencyView />}></Route>
 
-				{/*<Route path="/mypages/info" element={<MyInfoView />}></Route>*/}
-				{/*<Route path="/mypages/account" element={<MyAccountView />}></Route>*/}
-				{/*<Route path="/mypages/payment" element={<MyPaymentView />}></Route>*/}
-				{/*<Route path="/mypages/contract" element={<MyContractView />}></Route>*/}
+				<Route path="/mypages/info" element={<MyInfoView />}></Route>
+				<Route path="/mypages/account" element={<MyAccountView />}></Route>
+				<Route path="/mypages/payment" element={<MyPaymentView />}></Route>
+				<Route path="/mypages/contract" element={<MyContractView />}></Route>
 				{/*<Route path="/reset-password" element={<RegisterHouseCaddieView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterHomeView />}></Route>*/}

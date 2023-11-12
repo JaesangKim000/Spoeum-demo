@@ -2,11 +2,19 @@
   "name": "spoeum_front",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "start": "env-cmd -f .env.development react-scripts start",
+    "build:local": "env-cmd -f .env.development react-scripts build",
+    "build": "env-cmd -f .env.production react-scripts build",
+    "serve": "serve -l 3000 -s build"
+  },
   "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "prettier": "^2.5.1"
   },
   "dependencies": {
     "@fullcalendar/bootstrap5": "^6.1.9",
+    "@fullcalendar/core": "^6.1.9",
     "@fullcalendar/daygrid": "^6.1.9",
     "@fullcalendar/interaction": "^6.1.9",
     "@fullcalendar/react": "^6.1.9",
@@ -23,12 +31,6 @@
     "react-router-dom": "^6.18.0",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
-  },
-  "scripts": {
-    "start": "env-cmd -f .env.development react-scripts start",
-    "build": "env-cmd -f .env.production react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
