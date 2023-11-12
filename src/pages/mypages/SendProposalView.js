@@ -9,7 +9,7 @@ export const SendProposalView = ({ cdnEndpoint, ...props }) => {
 								<div className="d-flex">
 									<div className="cardImage_caddie">
 										<img
-											src={`${cdnEndpoint}/static/images/noImg02.png`}
+											src={`/images/noImg02.png`}
 											alt="profileImage"
 										/>
 									</div>
@@ -25,7 +25,7 @@ export const SendProposalView = ({ cdnEndpoint, ...props }) => {
 											</div>
 											<div className="">
 												<img
-													src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`}
+													src={`/images/pro-main-001-like-01.png`}
 													alt="thumbup"
 													className="button_thumup"
 													id="thumb-"

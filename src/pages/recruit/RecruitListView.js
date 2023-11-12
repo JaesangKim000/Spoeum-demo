@@ -22,14 +22,14 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-30 cmt-10">
 										<div className="inner-left">
 											<img
-												src={`${cdnEndpoint}/static/images/register-pro-001-nopictur.png`}
+												src={`/images/register-pro-001-nopictur.png`}
 												id="userProfileIMG"
 											/>
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
 												<img
-													src={`${cdnEndpoint}/static/images/register-pro-001-editicn.png`}
+													src={`/images/register-pro-001-editicn.png`}
 												/>
 												<input
 													type="file"
@@ -179,7 +179,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 												<div className="rg002_certificationTime">3:00</div>
 												<div className="rg002_certificationText">
 													<img
-														src={`${cdnEndpoint}/static/images/id_find_001_exicn01.png`}
+														src={`/images/id_find_001_exicn01.png`}
 														alt="img"
 													/>
 													인증번호를 다시 입력해 주세요.
@@ -242,7 +242,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 												value="Y"
 											/>
 											<img
-												src={`${cdnEndpoint}/static/images/register-pro-001-checkbox-gray.png`}
+												src={`/images/register-pro-001-checkbox-gray.png`}
 												alt="checkAgree"
 												id="rg002_checkServiceAgreeImg"
 											/>
@@ -307,7 +307,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 												data-bs-toggle="modal"
 												data-bs-target="#checkUserNumberModal">
 												<img
-													src={`${cdnEndpoint}/static/images/register-pro-002-kpgalogo.png`}
+													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
 												/>
 											</label>
@@ -328,7 +328,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 												data-bs-toggle="modal"
 												data-bs-target="#checkUserNumberModal">
 												<img
-													src={`${cdnEndpoint}/static/images/register-pro-002-klpgalogo.png`}
+													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
 												/>
 											</label>

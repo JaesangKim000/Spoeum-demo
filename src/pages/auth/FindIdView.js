@@ -86,7 +86,7 @@ export const FindIdView = ({ cdnEndpoint, ...props }) => {
 										<div className="certificationText col-auto">
 											<span className="findIdTextFix">
 												<img
-													src={`${cdnEndpoint}/static/images/id_find_001_exicn01.png`}
+													src={`/images/id_find_001_exicn01.png`}
 													alt="img"
 												/>
 												인증번호를 다시 입력해 주세요.

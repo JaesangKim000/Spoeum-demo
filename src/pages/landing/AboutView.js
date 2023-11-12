@@ -16,7 +16,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn001.png`}
+											src={`/images/aboutus_icn001.png`}
 											alt="SPOEUMAbout1"
 										/>
 									</div>
@@ -43,7 +43,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn002.png`}
+											src={`/images/aboutus_icn002.png`}
 											alt="SPOEUMAbout2"
 										/>
 									</div>
@@ -69,7 +69,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn003.png`}
+											src={`/images/aboutus_icn003.png`}
 											alt="SPOEUMAbout3"
 										/>
 									</div>
@@ -101,7 +101,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn004.png`}
+											src={`/images/aboutus_icn004.png`}
 											alt="SPOEUMAbout4"
 										/>
 									</div>
@@ -127,7 +127,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn005.png`}
+											src={`/images/aboutus_icn005.png`}
 											alt="SPOEUMAbout5"
 										/>
 									</div>
@@ -153,7 +153,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
-											src={`${cdnEndpoint}/static/images/aboutus_icn006.png`}
+											src={`/images/aboutus_icn006.png`}
 											alt="SPOEUMAbout6"
 										/>
 									</div>

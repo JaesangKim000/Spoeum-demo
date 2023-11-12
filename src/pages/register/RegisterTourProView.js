@@ -89,7 +89,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) =>
 															: 'var(--white-four)',
 												}}>
 												<img
-													src={`${CDN_ENDPOINT}/static/images/register-pro-002-kpgalogo.png`}
+													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
 												/>
 											</label>
@@ -119,7 +119,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) =>
 															: 'var(--white-four)',
 												}}>
 												<img
-													src={`${CDN_ENDPOINT}/static/images/register-pro-002-klpgalogo.png`}
+													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
 												/>
 											</label>

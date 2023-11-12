@@ -76,7 +76,7 @@ export const ProposalListView = ({ cdnEndpoint, ...props }) => {
 											<div className="d-flex">
 												<div className="cardImage_caddie">
 													<img
-														src={`${cdnEndpoint}/static/images/noImg02.png`}
+														src={`/images/noImg02.png`}
 														alt="profileIma"
 													/>
 												</div>
@@ -91,7 +91,7 @@ export const ProposalListView = ({ cdnEndpoint, ...props }) => {
 															</p>
 														</div>
 														<div className="pe-none">
-															{/*<img src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*/}
+															{/*<img src={`/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*/}
 														</div>
 													</div>
 													<div className="d-flex justify-content-between">
@@ -158,7 +158,7 @@ export const ProposalListView = ({ cdnEndpoint, ...props }) => {
 												<div className="onlyPc">
 													<div className="cardImage_caddie">
 														<img
-															src={`${cdnEndpoint}/static/images/noImg.png`}
+															src={`/images/noImg.png`}
 															alt="profileImage"
 														/>
 													</div>
@@ -175,7 +175,7 @@ export const ProposalListView = ({ cdnEndpoint, ...props }) => {
 															</p>
 														</div>
 														<div className="pe-none">
-															{/*<img src={`${cdnEndpoint}/static/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*/}
+															{/*<img src={`/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*/}
 														</div>
 													</div>
 													<div className="d-flex justify-content-between">

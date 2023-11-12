@@ -161,7 +161,7 @@ export const FaqListView = ({cdnEndpoint, ...props}) => {
 							</div>
 							<div className="item-right">
 								<button className="updownbtn">
-									<img className="up" src={`${cdnEndpoint}/static/images/down.png`} />
+									<img className="up" src={`/images/down.png`} />
 								</button>
 							</div>
 							<div className="pboard-subitem">
@@ -213,7 +213,7 @@ export const FaqListView = ({cdnEndpoint, ...props}) => {
 							</div>
 							<div className="item-right">
 								<button className="updownbtn">
-									<img className="up" src={`${cdnEndpoint}/static/images/down.png`} />
+									<img className="up" src={`/images/down.png`} />
 								</button>
 							</div>
 							<div className="pboard-subitem">
