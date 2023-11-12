@@ -1,4 +1,4 @@
-export const ProposalListView = ({ cdnEndpoint, ...props }) => {
+export const ProposalListView = ({ ...props }) => {
 	return (
 		<div className="wrap pro_form form_page">
 			<div className="content_area">

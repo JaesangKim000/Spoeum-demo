@@ -1,4 +1,4 @@
-export const MyInfoView = ({ cdnEndpoint, ...props }) => {
+export const MyInfoView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page pro_form register_page">
 			<div className="content_area">

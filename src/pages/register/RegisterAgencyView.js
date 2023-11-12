@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
-export const RegisterAgencyView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		watch,
@@ -19,7 +19,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => 
 	console.log(getValues())
 
 	const onSubmit = async (data) => {
-        // TODO: Input이랑 field랑 매칭 X
+		// TODO: Input이랑 field랑 매칭 X
 		// input format
 		// {
 		//     "name": "string",

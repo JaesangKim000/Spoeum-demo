@@ -1,4 +1,4 @@
-export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
+export const TraningProgramView = ({ ...props }) => {
 	return (
 		<div className="wrap traning_page">
 			<div className="content_area">
@@ -6,7 +6,8 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 					<p className="topTitleText">투어캐디 아카데미</p>
 					<p className="topSubTitleText">
 						KPGA 및 KLPGA 투어전문 캐디 양성으로 수급 불균형 해소 및 대한민국 골프투어의
-						질적 향상을 도모함과 더불어 세계로 뻗어나갈 수 있는 투어캐디 양성을 위한 국내 유일의 아카데미 입니다.
+						질적 향상을 도모함과 더불어 세계로 뻗어나갈 수 있는 투어캐디 양성을 위한
+						국내 유일의 아카데미 입니다.
 					</p>
 
 					<ul className="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
@@ -231,11 +232,7 @@ export const TraningProgramView = ({ cdnEndpoint, ...props }) => {
 							role="tabpanel"
 							aria-labelledby="tpTab004-tab">
 							<p className="tabTitle mb-5rem">문의사항</p>
-							<img
-								src={`/images/wifi.png`}
-								alt="img"
-								className="mb-5rem mx-auto"
-							/>
+							<img src={`/images/wifi.png`} alt="img" className="mb-5rem mx-auto" />
 							<p className="tabContentText color-greyish-brown text-center mb-5rem">
 								<span className="text-nowrap">커리큘럼 및 교육에 대해</span>{' '}
 								<span className="text-nowrap">문의사항이 있는 경우</span>{' '}

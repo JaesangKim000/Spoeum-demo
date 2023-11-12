@@ -1,88 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>스포이음</title>
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-    <!-- fontawesome -->
-    <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-    <!-- style -->
-    <link rel="stylesheet" type="text/css" href="../css/style.css" />
-  </head>
-  <body>
-    <div class="wrap find_info form_page">
-      @@include('./_include/header.html')
-      <div class="content_area">
-        <div class="bgWrap">
-          <div class="container">
-            <p class="form_topTitle">아이디 / 비밀번호 찾기</p>
-            <div class="card">
-              <div class="card-body">
-                <input type="hidden" name="userType" value="" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- fontawesome -->
+		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
+	<body>
+		<div class="wrap find_info form_page">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="bgWrap">
+					<div class="container">
+						<p class="form_topTitle">아이디 / 비밀번호 찾기</p>
+						<div class="card">
+							<div class="card-body">
+								<input type="hidden" name="userType" value="" />
 
-                <div class="row">
-                  <div class="col cmt-30">
-                    <div class="findId_inputBox cmb-30">
-                      <label for="rg002_name" class="form-label cmb-10">이름</label>
+								<div class="row">
+									<div class="col cmt-30">
+										<div class="findId_inputBox cmb-30">
+											<label for="rg002_name" class="form-label cmb-10"
+												>이름</label
+											>
 
-                      <input type="text" name="name" class="form-control underbarInput" id="rg002_name" placeholder="이름을 입력해 주세요." required="" />
-                    </div>
-                  </div>
-                </div>
+											<input
+												type="text"
+												name="name"
+												class="form-control underbarInput"
+												id="rg002_name"
+												placeholder="이름을 입력해 주세요."
+												required=""
+											/>
+										</div>
+									</div>
+								</div>
 
-                <div class="findId_inputBox cmb-20">
-                  <label for="findId_phoneNumber" class="form-label cmb-10">전화번호</label>
-                  <div class="d-flex justify-content-between cmb-10 w-100">
-                    <div class="w-100 me-2">
-                      <div class="d-flex align-items-start pe-0">
-                        <input type="hidden" id="cNum2" />
-                        <input type="tel" name="phoneNumber" class="form-control underbarInput px-2" id="phoneNumber" placeholder="휴대폰 번호를 입력해 주세요." required="" />
-                      </div>
-                    </div>
-                    <button type="button" name="sendCerificationNumber" class="btn btn-outline-dark findId_certButton text-nowrap" id="sendCerificationNumber">인증번호 전송</button>
-                  </div>
+								<div class="findId_inputBox cmb-20">
+									<label for="findId_phoneNumber" class="form-label cmb-10"
+										>전화번호</label
+									>
+									<div class="d-flex justify-content-between cmb-10 w-100">
+										<div class="w-100 me-2">
+											<div class="d-flex align-items-start pe-0">
+												<input type="hidden" id="cNum2" />
+												<input
+													type="tel"
+													name="phoneNumber"
+													class="form-control underbarInput px-2"
+													id="phoneNumber"
+													placeholder="휴대폰 번호를 입력해 주세요."
+													required=""
+												/>
+											</div>
+										</div>
+										<button
+											type="button"
+											name="sendCerificationNumber"
+											class="btn btn-outline-dark findId_certButton text-nowrap"
+											id="sendCerificationNumber"
+										>
+											인증번호 전송
+										</button>
+									</div>
 
-                  <div class="d-flex justify-content-between cmb-10 w-100">
-                    <div class="w-100 me-2">
-                      <div class="d-flex align-items-start pe-0">
-                        <input type="text" name="certificationNum" class="form-control underbarInput px-2" id="certification" placeholder="인증번호를 입력해 주세요." required="" />
-                      </div>
-                    </div>
-                    <button type="button" name="checkCertification" class="btn btn-outline-dark findId_certButton text-nowrap" id="checkCertification">인증번호 확인</button>
-                  </div>
+									<div class="d-flex justify-content-between cmb-10 w-100">
+										<div class="w-100 me-2">
+											<div class="d-flex align-items-start pe-0">
+												<input
+													type="text"
+													name="certificationNum"
+													class="form-control underbarInput px-2"
+													id="certification"
+													placeholder="인증번호를 입력해 주세요."
+													required=""
+												/>
+											</div>
+										</div>
+										<button
+											type="button"
+											name="checkCertification"
+											class="btn btn-outline-dark findId_certButton text-nowrap"
+											id="checkCertification"
+										>
+											인증번호 확인
+										</button>
+									</div>
 
-                  <div class="d-flex mt-2 justify-content-between certificationCheckBox">
-                    <div class="certificationTime col-auto">3:00</div>
-                    <div class="certificationText col-auto">
-                      <span class="findIdTextFix"> <img src="../images/id_find_001_exicn01.png" alt="img" />인증번호를 다시 입력해 주세요.</span>
-                    </div>
-                  </div>
-                </div>
-                <!-- <div>
+									<div
+										class="d-flex mt-2 justify-content-between certificationCheckBox"
+									>
+										<div class="certificationTime col-auto">3:00</div>
+										<div class="certificationText col-auto">
+											<span class="findIdTextFix">
+												<img
+													src="../images/id_find_001_exicn01.png"
+													alt="img"
+												/>인증번호를 다시 입력해 주세요.</span
+											>
+										</div>
+									</div>
+								</div>
+								<!-- <div>
                           <form id="changePw" onsubmit="return false" class="needs-validation" novalidate>
                               <input type="checkbox" style="display: none" name="certSuccess" id="certSuccess">
                               <input class="btn btn-dark findAccountButton" type="submit" value="비밀번호 재설정"></input>
                           </form>
                       </div> -->
-                <div>
-                  <button type="button" name="changepwBtn" class="btn btn-dark findAccountButton" id="changePw_nextButton" style="margin-bottom: 2.19rem">본인 확인</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      @@include('./_include/footer.html')
-    </div>
-    <!-- bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <!-- jquery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-    <!-- customize -->
-    <script src="../js/ui.js"></script>
-    <script src="../js/login.js"></script>
-    <script src="../js/register.js"></script>
-  </body>
+								<div>
+									<button
+										type="button"
+										name="changepwBtn"
+										class="btn btn-dark findAccountButton"
+										id="changePw_nextButton"
+										style="margin-bottom: 2.19rem"
+									>
+										본인 확인
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- bootstrap -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+			crossorigin="anonymous"
+		></script>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+		<script src="../js/login.js"></script>
+		<script src="../js/register.js"></script>
+	</body>
 </html>

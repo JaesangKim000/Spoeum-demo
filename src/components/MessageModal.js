@@ -1,7 +1,7 @@
-export const MessageModal = ({isModalVisible, content, ...props}) => {
+export const MessageModal = ({ isModalVisible, content, ...props }) => {
 	return (
 		<div
-			className={`modal ${isModalVisible ? 'show':'fade'} messageModal`}
+			className={`modal ${isModalVisible ? 'show' : 'fade'} messageModal`}
 			id="messageModal"
 			data-bs-backdrop="static"
 			tabIndex="-1"

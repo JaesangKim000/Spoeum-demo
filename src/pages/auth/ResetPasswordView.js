@@ -1,4 +1,4 @@
-export const ResetPasswordView = ({ cdnEndpoint, ...props }) => {
+export const ResetPasswordView = ({ ...props }) => {
 	return (
 		<div className="wrap find_info form_page">
 			<div className="content_area">

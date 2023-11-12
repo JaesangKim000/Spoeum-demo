@@ -1,4 +1,4 @@
-export const RecruitRegisterView = ({ cdnEndpoint, ...props }) => {
+export const RecruitRegisterView = ({ ...props }) => {
 	return (
 		<div className="wrap register_page form_page">
 			<div className="content_area">

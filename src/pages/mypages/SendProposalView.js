@@ -1,4 +1,4 @@
-export const SendProposalView = ({ cdnEndpoint, ...props }) => {
+export const SendProposalView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -8,10 +8,7 @@ export const SendProposalView = ({ cdnEndpoint, ...props }) => {
 							<div className="card">
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body">
 										<div className="d-flex justify-content-between">

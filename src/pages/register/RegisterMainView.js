@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { REG_EMAIL, REG_PASSWORD } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 
-export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		watch,
@@ -98,9 +98,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
-												<img
-													src={`/images/register-pro-001-editicn.png`}
-												/>
+												<img src={`/images/register-pro-001-editicn.png`} />
 												<input
 													id="userProfileImageChange"
 													type="file"

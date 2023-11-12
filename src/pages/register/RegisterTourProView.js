@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { changeStyleColor } from '../../utils'
 
-export const RegisterTourProView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
 		watch,

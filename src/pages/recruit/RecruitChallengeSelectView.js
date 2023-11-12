@@ -1,4 +1,4 @@
-export const RecruitChallengeSelectView = ({ cdnEndpoint, ...props }) => {
+export const RecruitChallengeSelectView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">

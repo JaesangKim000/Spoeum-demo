@@ -1,4 +1,4 @@
-export const MyAccountView = ({ cdnEndpoint, ...props }) => {
+export const MyAccountView = ({ ...props }) => {
 	return (
 		<div className="wrap">
 			<div className="content_area">

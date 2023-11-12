@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
+export const MatchingAgencyView = ({ ...props }) => {
 	return (
 		<div className="wrap matching form_page">
 			<div className="content_area">
@@ -13,10 +13,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 										<div className="col-auto cmb-30">
 											<div className="pfBox_imageOuter">
 												<div className="pfBox_imageSquare mb-3">
-													<img
-														src={`/images/noImg.png`}
-														alt="pfImage"
-													/>
+													<img src={`/images/noImg.png`} alt="pfImage" />
 												</div>
 											</div>
 											<a
@@ -1010,11 +1007,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 						data-bs-ride="carousel">
 						<div className="carousel-inner">
 							<div className="carousel-item">
-								<img
-									src={`/images/ti.png`}
-									className="d-block w-100"
-									alt="img01"
-								/>
+								<img src={`/images/ti.png`} className="d-block w-100" alt="img01" />
 							</div>
 							<div className="carousel-item active">
 								<img
@@ -1234,10 +1227,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">
@@ -1306,10 +1296,7 @@ export const MatchingAgencyView = ({ cdnEndpoint, ...props }) => {
 								style={{ cursor: 'pointer' }}>
 								<div className="d-flex">
 									<div className="cardImage_caddie_mb">
-										<img
-											src={`/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body mobile-card-body">
 										<div className="d-flex justify-content-between">

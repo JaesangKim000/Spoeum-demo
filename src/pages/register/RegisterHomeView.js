@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 
-export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
+export const RegisterHomeView = ({ ...props }) => {
 	const userTypeRadioRef = useRef()
 
 	const [selectedUserType, setSelectedUserType] = useState(null)
@@ -95,10 +95,7 @@ export const RegisterHomeView = ({ cdnEndpoint, ...props }) => {
 				<div className="bgWrap">
 					<div className="container">
 						<div className="loginLogoBox">
-							<img
-								src={`/images/splash_001_logo.png`}
-								alt="SPOEUM"
-							/>
+							<img src={`/images/splash_001_logo.png`} alt="SPOEUM" />
 						</div>
 						<p className="rg001_title_1">국내 유일 매칭 서비스</p>
 						<p className="rg001_title_2">

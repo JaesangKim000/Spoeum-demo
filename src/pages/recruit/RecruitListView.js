@@ -1,4 +1,4 @@
-export const RecruitListView = ({ cdnEndpoint, ...props }) => {
+export const RecruitListView = ({ ...props }) => {
 	return (
 		<div className="wrap register_page form_page">
 			<div className="content_area">
@@ -28,9 +28,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
-												<img
-													src={`/images/register-pro-001-editicn.png`}
-												/>
+												<img src={`/images/register-pro-001-editicn.png`} />
 												<input
 													type="file"
 													name="profileImg"
@@ -266,7 +264,7 @@ export const RecruitListView = ({ cdnEndpoint, ...props }) => {
 											className="d-none"
 										/>
 										<img
-											src={`${cdnEndpoint}/images/register-pro-001-checkbox-gray.png`}
+											src={`/images/register-pro-001-checkbox-gray.png`}
 											alt="checkAgree"
 											id="rg002_checkAgreeImg"
 										/>

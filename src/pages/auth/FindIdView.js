@@ -1,4 +1,4 @@
-export const FindIdView = ({ cdnEndpoint, ...props }) => {
+export const FindIdView = ({ ...props }) => {
 	return (
 		<div className="wrap find_info form_page">
 			<div className="content_area">

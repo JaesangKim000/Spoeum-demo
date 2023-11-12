@@ -1,4 +1,4 @@
-export const InterestedHumanResourcesView = ({ cdnEndpoint, ...props }) => {
+export const InterestedHumanResourcesView = ({ ...props }) => {
 	return (
 		<div className="wrap pro_form form_page">
 			<div className="content_area">

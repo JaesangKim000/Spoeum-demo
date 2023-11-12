@@ -1,4 +1,4 @@
-export const MatchingCompleteView = ({ cdnEndpoint, ...props }) => {
+export const MatchingCompleteView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">

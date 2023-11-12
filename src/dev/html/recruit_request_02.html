@@ -1,287 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>스포이음</title>
+		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
+			crossorigin="anonymous"
+		/>
+		<!-- full calendar -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/fullcalendar@5.3.2/main.min.css"
+			rel="stylesheet"
+		/>
+		<!-- style -->
+		<link rel="stylesheet" type="text/css" href="../css/style.css" />
+	</head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스포이음</title>
-  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
-  <!-- full calendar -->
-  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.3.2/main.min.css" rel="stylesheet" />
-  <!-- style -->
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
-</head>
+	<body>
+		<div class="wrap form_page">
+			@@include('./_include/header.html')
+			<div class="content_area">
+				<div class="bgWrap">
+					<div class="container">
+						<p class="form_topTitle fw-bold">
+							계약할 대회(기간)를
+							<span class="text-nowrap" style="font-weight: normal"
+								>선택해 주세요.</span
+							>
+						</p>
+						<div class="card">
+							<div class="card-body">
+								<form
+									action="recruit_request_03.html"
+									class="needs-validation form_mw-662 mx-auto"
+									id="form_recruit"
+									novalidate=""
+								>
+									<input type="hidden" name="cookieName" value="agency_request" />
+									<input type="hidden" name="cookieSub" value="003" />
+									<p class="form_progressTitle cmt-30">
+										항목을 선택하시면 제안서가 작성됩니다. 2/3
+									</p>
+									<div class="progress">
+										<div
+											class="progress-bar"
+											role="progressbar"
+											style="width: 66.6666%"
+											aria-valuenow="66.6666"
+											aria-valuemin="0"
+											aria-valuemax="100"
+										></div>
+									</div>
 
-<body>
-  <div class="wrap form_page">
-    @@include('./_include/header.html')
-    <div class="content_area">
-      <div class="bgWrap">
-        <div class="container">
-          <p class="form_topTitle fw-bold">계약할 대회(기간)를 <span class="text-nowrap" style="font-weight: normal">선택해
-              주세요.</span></p>
-          <div class="card">
-            <div class="card-body">
-              <form action="recruit_request_03.html" class="needs-validation form_mw-662 mx-auto" id="form_recruit"
-                novalidate="">
-                <input type="hidden" name="cookieName" value="agency_request" />
-                <input type="hidden" name="cookieSub" value="003" />
-                <p class="form_progressTitle cmt-30">항목을 선택하시면 제안서가 작성됩니다. 2/3</p>
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" style="width: 66.6666%" aria-valuenow="66.6666"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
+									<div class="col-12 col-md-12 cmb-40">
+										<div class="card card-boxShadow h-100">
+											<div class="card-body">
+												<div id="scheduleCalendar"></div>
+											</div>
+										</div>
+									</div>
 
-                <div class="col-12 col-md-12 cmb-40">
-                  <div class="card card-boxShadow h-100">
-                    <div class="card-body">
-                      <div id="scheduleCalendar"></div>
-                    </div>
-                  </div>
-                </div>
+									<div class="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-                <div class="border-bottom border-d8d8d8 w-100 cmb-30"></div>
+									<div class="row cmb-20">
+										<div class="col-auto cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="challenge"
+												id="challengecheck1"
+												value="all"
+												autocomplete="off"
+												onchange="getSchedule()"
+												checked=""
+											/>
+											<label
+												class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+												style="
+													width: 7rem;
+													height: 38px;
+													align-items: center;
+													padding: unset;
+												"
+												for="challengecheck1"
+												>전체선택</label
+											>
+										</div>
+										<div class="col-auto cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="challenge"
+												id="challengecheck2"
+												value="KPGA"
+												autocomplete="off"
+												onchange="getSchedule()"
+											/>
+											<label
+												class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+												style="
+													width: 7rem;
+													height: 38px;
+													align-items: center;
+													padding: unset;
+												"
+												for="challengecheck2"
+												>KPGA</label
+											>
+										</div>
+										<div class="col-auto cmb-10">
+											<input
+												type="radio"
+												class="btn-check"
+												name="challenge"
+												id="challengecheck3"
+												value="KLPGA"
+												autocomplete="off"
+												onchange="getSchedule()"
+											/>
+											<label
+												class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+												style="
+													width: 7rem;
+													height: 38px;
+													align-items: center;
+													padding: unset;
+												"
+												for="challengecheck3"
+												>KLPGA</label
+											>
+										</div>
+									</div>
+									<div
+										class="card card-boxShadow indexScheduleBoardBox cmb-30 input-group-box"
+									>
+										<div
+											class="card-body input-group-target"
+											id="scheduleList"
+											data-checktype="only"
+										>
+											<div class="row cmb-10 challengecheckedBox kind_KPGA">
+												<div class="col-auto">
+													<div class="form-check">
+														<input
+															class="form-check-input challengechecked"
+															type="checkbox"
+															id="ccheck_154"
+															data-seq="154"
+															data-sdt="2023-10-12"
+															data-edt="2023-10-15"
+														/>
+													</div>
+												</div>
+												<div class="col">
+													<label for="ccheck_154">
+														<div class="indexScheduleBoard">
+															<div class="d-flex">
+																<div
+																	class="indexScheduleBoardDateLeftBar"
+																></div>
+																<p class="indexScheduleBoardDate">
+																	2023-10-12 ~ 2023-10-15
+																</p>
+															</div>
+															<p class="indexScheduleBoardTitle">
+																제네시스 챔피언십
+															</p>
+															<p class="indexScheduleSubtitle">
+																총상금 1,500,000,000 원
+															</p>
+														</div>
+													</label>
+												</div>
+											</div>
 
-                <div class="row cmb-20">
-                  <div class="col-auto cmb-10">
-                    <input type="radio" class="btn-check" name="challenge" id="challengecheck1" value="all"
-                      autocomplete="off" onchange="getSchedule()" checked="" />
-                    <label class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-                      style="width: 7rem; height: 38px; align-items: center; padding: unset"
-                      for="challengecheck1">전체선택</label>
-                  </div>
-                  <div class="col-auto cmb-10">
-                    <input type="radio" class="btn-check" name="challenge" id="challengecheck2" value="KPGA"
-                      autocomplete="off" onchange="getSchedule()" />
-                    <label class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-                      style="width: 7rem; height: 38px; align-items: center; padding: unset"
-                      for="challengecheck2">KPGA</label>
-                  </div>
-                  <div class="col-auto cmb-10">
-                    <input type="radio" class="btn-check" name="challenge" id="challengecheck3" value="KLPGA"
-                      autocomplete="off" onchange="getSchedule()" />
-                    <label class="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-                      style="width: 7rem; height: 38px; align-items: center; padding: unset"
-                      for="challengecheck3">KLPGA</label>
-                  </div>
-                </div>
-                <div class="card card-boxShadow indexScheduleBoardBox cmb-30 input-group-box">
-                  <div class="card-body input-group-target" id="scheduleList" data-checktype="only">
-                    <div class="row cmb-10 challengecheckedBox kind_KPGA">
-                      <div class="col-auto">
-                        <div class="form-check">
-                          <input class="form-check-input challengechecked" type="checkbox" id="ccheck_154"
-                            data-seq="154" data-sdt="2023-10-12" data-edt="2023-10-15" />
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="ccheck_154">
-                          <div class="indexScheduleBoard">
-                            <div class="d-flex">
-                              <div class="indexScheduleBoardDateLeftBar"></div>
-                              <p class="indexScheduleBoardDate">2023-10-12 ~ 2023-10-15</p>
-                            </div>
-                            <p class="indexScheduleBoardTitle">제네시스 챔피언십</p>
-                            <p class="indexScheduleSubtitle">총상금 1,500,000,000 원</p>
-                          </div>
-                        </label>
-                      </div>
-                    </div>
+											<div class="row cmb-10 challengecheckedBox kind_KPGA">
+												<div class="col-auto">
+													<div class="form-check">
+														<input
+															class="form-check-input challengechecked"
+															type="checkbox"
+															id="ccheck_155"
+															data-seq="155"
+															data-sdt="2023-10-19"
+															data-edt="2023-10-22"
+														/>
+													</div>
+												</div>
+												<div class="col">
+													<label for="ccheck_155">
+														<div class="indexScheduleBoard">
+															<div class="d-flex">
+																<div
+																	class="indexScheduleBoardDateLeftBar"
+																></div>
+																<p class="indexScheduleBoardDate">
+																	2023-10-19 ~ 2023-10-22
+																</p>
+															</div>
+															<p class="indexScheduleBoardTitle">
+																메뉴톡 KPGA 오픈
+															</p>
+															<p class="indexScheduleSubtitle">
+																총상금 500,000,000 원
+															</p>
+														</div>
+													</label>
+												</div>
+											</div>
 
-                    <div class="row cmb-10 challengecheckedBox kind_KPGA">
-                      <div class="col-auto">
-                        <div class="form-check">
-                          <input class="form-check-input challengechecked" type="checkbox" id="ccheck_155"
-                            data-seq="155" data-sdt="2023-10-19" data-edt="2023-10-22" />
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="ccheck_155">
-                          <div class="indexScheduleBoard">
-                            <div class="d-flex">
-                              <div class="indexScheduleBoardDateLeftBar"></div>
-                              <p class="indexScheduleBoardDate">2023-10-19 ~ 2023-10-22</p>
-                            </div>
-                            <p class="indexScheduleBoardTitle">메뉴톡 KPGA 오픈</p>
-                            <p class="indexScheduleSubtitle">총상금 500,000,000 원</p>
-                          </div>
-                        </label>
-                      </div>
-                    </div>
+											<div class="row cmb-10 challengecheckedBox kind_KPGA">
+												<div class="col-auto">
+													<div class="form-check">
+														<input
+															class="form-check-input challengechecked"
+															type="checkbox"
+															id="ccheck_156"
+															data-seq="156"
+															data-sdt="2023-10-26"
+															data-edt="2023-10-29"
+														/>
+													</div>
+												</div>
+												<div class="col">
+													<label for="ccheck_156">
+														<div class="indexScheduleBoard">
+															<div class="d-flex">
+																<div
+																	class="indexScheduleBoardDateLeftBar"
+																></div>
+																<p class="indexScheduleBoardDate">
+																	2023-10-26 ~ 2023-10-29
+																</p>
+															</div>
+															<p class="indexScheduleBoardTitle">
+																백송홀딩스-아시아드CC 부산오픈
+															</p>
+															<p class="indexScheduleSubtitle">
+																총상금 1,200,000,000 원
+															</p>
+														</div>
+													</label>
+												</div>
+											</div>
 
-                    <div class="row cmb-10 challengecheckedBox kind_KPGA">
-                      <div class="col-auto">
-                        <div class="form-check">
-                          <input class="form-check-input challengechecked" type="checkbox" id="ccheck_156"
-                            data-seq="156" data-sdt="2023-10-26" data-edt="2023-10-29" />
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="ccheck_156">
-                          <div class="indexScheduleBoard">
-                            <div class="d-flex">
-                              <div class="indexScheduleBoardDateLeftBar"></div>
-                              <p class="indexScheduleBoardDate">2023-10-26 ~ 2023-10-29</p>
-                            </div>
-                            <p class="indexScheduleBoardTitle">백송홀딩스-아시아드CC 부산오픈</p>
-                            <p class="indexScheduleSubtitle">총상금 1,200,000,000 원</p>
-                          </div>
-                        </label>
-                      </div>
-                    </div>
+											<div class="row cmb-10 challengecheckedBox kind_KPGA">
+												<div class="col-auto">
+													<div class="form-check">
+														<input
+															class="form-check-input challengechecked"
+															type="checkbox"
+															id="ccheck_157"
+															data-seq="157"
+															data-sdt="2023-11-02"
+															data-edt="2023-11-05"
+														/>
+													</div>
+												</div>
+												<div class="col">
+													<label for="ccheck_157">
+														<div class="indexScheduleBoard">
+															<div class="d-flex">
+																<div
+																	class="indexScheduleBoardDateLeftBar"
+																></div>
+																<p class="indexScheduleBoardDate">
+																	2023-11-02 ~ 2023-11-05
+																</p>
+															</div>
+															<p class="indexScheduleBoardTitle">
+																골프존 - 도레이 오픈
+															</p>
+															<p class="indexScheduleSubtitle">
+																총상금 원
+															</p>
+														</div>
+													</label>
+												</div>
+											</div>
 
-                    <div class="row cmb-10 challengecheckedBox kind_KPGA">
-                      <div class="col-auto">
-                        <div class="form-check">
-                          <input class="form-check-input challengechecked" type="checkbox" id="ccheck_157"
-                            data-seq="157" data-sdt="2023-11-02" data-edt="2023-11-05" />
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="ccheck_157">
-                          <div class="indexScheduleBoard">
-                            <div class="d-flex">
-                              <div class="indexScheduleBoardDateLeftBar"></div>
-                              <p class="indexScheduleBoardDate">2023-11-02 ~ 2023-11-05</p>
-                            </div>
-                            <p class="indexScheduleBoardTitle">골프존 - 도레이 오픈</p>
-                            <p class="indexScheduleSubtitle">총상금 원</p>
-                          </div>
-                        </label>
-                      </div>
-                    </div>
+											<div class="row cmb-10 challengecheckedBox kind_KPGA">
+												<div class="col-auto">
+													<div class="form-check">
+														<input
+															class="form-check-input challengechecked"
+															type="checkbox"
+															id="ccheck_158"
+															data-seq="158"
+															data-sdt="2023-11-09"
+															data-edt="2023-11-12"
+														/>
+													</div>
+												</div>
+												<div class="col">
+													<label for="ccheck_158">
+														<div class="indexScheduleBoard">
+															<div class="d-flex">
+																<div
+																	class="indexScheduleBoardDateLeftBar"
+																></div>
+																<p class="indexScheduleBoardDate">
+																	2023-11-09 ~ 2023-11-12
+																</p>
+															</div>
+															<p class="indexScheduleBoardTitle">
+																LG SIGNATURE 플레이어스 챔피언십
+															</p>
+															<p class="indexScheduleSubtitle">
+																총상금 1,300,000,000 원
+															</p>
+														</div>
+													</label>
+												</div>
+											</div>
+										</div>
+										<input
+											type="text"
+											class="d-none"
+											name="challengechecked"
+											id="challengechecked"
+											required=""
+										/>
+									</div>
 
-                    <div class="row cmb-10 challengecheckedBox kind_KPGA">
-                      <div class="col-auto">
-                        <div class="form-check">
-                          <input class="form-check-input challengechecked" type="checkbox" id="ccheck_158"
-                            data-seq="158" data-sdt="2023-11-09" data-edt="2023-11-12" />
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="ccheck_158">
-                          <div class="indexScheduleBoard">
-                            <div class="d-flex">
-                              <div class="indexScheduleBoardDateLeftBar"></div>
-                              <p class="indexScheduleBoardDate">2023-11-09 ~ 2023-11-12</p>
-                            </div>
-                            <p class="indexScheduleBoardTitle">LG SIGNATURE 플레이어스 챔피언십</p>
-                            <p class="indexScheduleSubtitle">총상금 1,300,000,000 원</p>
-                          </div>
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                  <input type="text" class="d-none" name="challengechecked" id="challengechecked" required="" />
-                </div>
+									<button
+										type="button"
+										class="btn btn-dark nextPageButton"
+										onclick="nextRecruit(this)"
+									>
+										다음 단계로
+									</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			@@include('./_include/footer.html')
+		</div>
+		<!-- bootstrap -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
+			crossorigin="anonymous"
+		></script>
+		<!-- jquery -->
+		<script
+			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- full calendar -->
+		<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.3.2/main.min.js"></script>
+		<!-- customize -->
+		<script src="../js/ui.js"></script>
+		<script src="../js/register.js"></script>
+		<script src="../js/recruit.js"></script>
+		<script>
+			var events = [
+				{
+					title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+					start: '2023-10-12',
+					end: '2023-10-16',
+					seq: '154',
+					color: '#6495ed',
+				},
+				{
+					title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508',
+					start: '2023-10-19',
+					end: '2023-10-23',
+					seq: '155',
+					color: '#6495ed',
+				},
+				{
+					title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508',
+					start: '2023-10-26',
+					end: '2023-10-30',
+					seq: '156',
+					color: '#6495ed',
+				},
+				{
+					title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508',
+					start: '2023-11-02',
+					end: '2023-11-06',
+					seq: '157',
+					color: '#6495ed',
+				},
+				{
+					title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+					start: '2023-11-09',
+					end: '2023-11-13',
+					seq: '158',
+					color: '#6495ed',
+				},
+			]
 
-                <button type="button" class="btn btn-dark nextPageButton" onclick="nextRecruit(this)">다음 단계로</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    @@include('./_include/footer.html')
-  </div>
-  <!-- bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
-    crossorigin="anonymous"></script>
-  <!-- jquery -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <!-- full calendar -->
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.3.2/main.min.js"></script>
-  <!-- customize -->
-  <script src="../js/ui.js"></script>
-  <script src="../js/register.js"></script>
-  <script src="../js/recruit.js"></script>
-  <script>
-    var events = [
-      { title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-10-12', end: '2023-10-16', seq: '154', color: '#6495ed' },
-      { title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508', start: '2023-10-19', end: '2023-10-23', seq: '155', color: '#6495ed' },
-      { title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508', start: '2023-10-26', end: '2023-10-30', seq: '156', color: '#6495ed' },
-      { title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508', start: '2023-11-02', end: '2023-11-06', seq: '157', color: '#6495ed' },
-      { title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-11-09', end: '2023-11-13', seq: '158', color: '#6495ed' },
-    ];
+			console.log([
+				{
+					title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+					start: '2023-10-12',
+					end: '2023-10-16',
+					seq: '154',
+					color: '#6495ed',
+				},
+				{
+					title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508',
+					start: '2023-10-19',
+					end: '2023-10-23',
+					seq: '155',
+					color: '#6495ed',
+				},
+				{
+					title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508',
+					start: '2023-10-26',
+					end: '2023-10-30',
+					seq: '156',
+					color: '#6495ed',
+				},
+				{
+					title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508',
+					start: '2023-11-02',
+					end: '2023-11-06',
+					seq: '157',
+					color: '#6495ed',
+				},
+				{
+					title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+					start: '2023-11-09',
+					end: '2023-11-13',
+					seq: '158',
+					color: '#6495ed',
+				},
+			])
+			var myc = [
+				'84',
+				'87',
+				'92',
+				'94',
+				'95',
+				'96',
+				'97',
+				'136',
+				'137',
+				'138',
+				'120',
+				'',
+				'156',
+				'154',
+			]
 
-    console.log([
-      { title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-10-12', end: '2023-10-16', seq: '154', color: '#6495ed' },
-      { title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508', start: '2023-10-19', end: '2023-10-23', seq: '155', color: '#6495ed' },
-      { title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508', start: '2023-10-26', end: '2023-10-30', seq: '156', color: '#6495ed' },
-      { title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508', start: '2023-11-02', end: '2023-11-06', seq: '157', color: '#6495ed' },
-      { title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-11-09', end: '2023-11-13', seq: '158', color: '#6495ed' },
-    ]);
-    var myc = ['84', '87', '92', '94', '95', '96', '97', '136', '137', '138', '120', '', '156', '154'];
+			let fullcalendarVal
+			var calendarEl = document.getElementById('scheduleCalendar')
+			if (calendarEl) {
+				fullcalendarVal = new FullCalendar.Calendar(calendarEl, {
+					firstDay: 1,
+					initialDate: events[0].start,
+					locale: 'en',
+					initialView: 'dayGridMonth',
+					themeSystem: 'bootstrap',
+					headerToolbar: {
+						start: 'prev',
+						center: 'title',
+						end: 'next',
+					},
+					aspectRatio: 5,
+					height: 'auto',
+					contentHeight: 'auto',
+					events: [
+						{
+							title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+							start: '2023-10-12',
+							end: '2023-10-16',
+							seq: '154',
+							color: '#6495ed',
+						},
+						{
+							title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508',
+							start: '2023-10-19',
+							end: '2023-10-23',
+							seq: '155',
+							color: '#6495ed',
+						},
+						{
+							title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508',
+							start: '2023-10-26',
+							end: '2023-10-30',
+							seq: '156',
+							color: '#6495ed',
+						},
+						{
+							title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508',
+							start: '2023-11-02',
+							end: '2023-11-06',
+							seq: '157',
+							color: '#6495ed',
+						},
+						{
+							title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed',
+							start: '2023-11-09',
+							end: '2023-11-13',
+							seq: '158',
+							color: '#6495ed',
+						},
+					],
+					dateClick: (info) => {
+						document
+							.getElementById('scheduleCalendar')
+							.querySelectorAll('.fc-daygrid-day')
+							.forEach((t) => {
+								t.style.backgroundColor = 'transparent'
+							})
+						info.dayEl.style.backgroundColor = '#FFC3C3AA'
+					},
+					eventClick: function (info) {
+						var seq = info.event.extendedProps.seq
+						// change the border color just for fun
+						// 체크연동
+						if (!myc.find((ele) => ele == seq)) {
+							chkboxctrl()
+							$('#ccheck_' + seq).click()
+							if (!$('#ccheck_' + seq).is(':checked')) {
+								info.el.classList.remove('selectedEvt')
+								info.el.removeAttribute('style')
+							} else {
+								info.el.classList.add('selectedEvt')
+								info.el.style.borderColor = 'black'
+								info.el.style.backgroundColor = 'red'
+							}
+						}
+					},
+				})
 
-    let fullcalendarVal;
-    var calendarEl = document.getElementById('scheduleCalendar');
-    if (calendarEl) {
-      fullcalendarVal = new FullCalendar.Calendar(calendarEl, {
-        firstDay: 1,
-        initialDate: events[0].start,
-        locale: 'en',
-        initialView: 'dayGridMonth',
-        themeSystem: 'bootstrap',
-        headerToolbar: {
-          start: 'prev',
-          center: 'title',
-          end: 'next',
-        },
-        aspectRatio: 5,
-        height: 'auto',
-        contentHeight: 'auto',
-        events: [
-          { title: '\uc81c\ub124\uc2dc\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-10-12', end: '2023-10-16', seq: '154', color: '#6495ed' },
-          { title: '\uba54\ub274\ud1a1 KPGA \uc624\ud508', start: '2023-10-19', end: '2023-10-23', seq: '155', color: '#6495ed' },
-          { title: '\ubc31\uc1a1\ud640\ub529\uc2a4-\uc544\uc2dc\uc544\ub4dcCC \ubd80\uc0b0\uc624\ud508', start: '2023-10-26', end: '2023-10-30', seq: '156', color: '#6495ed' },
-          { title: '\uace8\ud504\uc874 - \ub3c4\ub808\uc774 \uc624\ud508', start: '2023-11-02', end: '2023-11-06', seq: '157', color: '#6495ed' },
-          { title: 'LG SIGNATURE \ud50c\ub808\uc774\uc5b4\uc2a4 \ucc54\ud53c\uc5b8\uc2ed', start: '2023-11-09', end: '2023-11-13', seq: '158', color: '#6495ed' },
-        ],
-        dateClick: (info) => {
-          document
-            .getElementById('scheduleCalendar')
-            .querySelectorAll('.fc-daygrid-day')
-            .forEach((t) => {
-              t.style.backgroundColor = 'transparent';
-            });
-          info.dayEl.style.backgroundColor = '#FFC3C3AA';
-        },
-        eventClick: function (info) {
-          var seq = info.event.extendedProps.seq;
-          // change the border color just for fun
-          // 체크연동
-          if (!myc.find((ele) => ele == seq)) {
-            chkboxctrl();
-            $('#ccheck_' + seq).click();
-            if (!$('#ccheck_' + seq).is(':checked')) {
-              info.el.classList.remove('selectedEvt');
-              info.el.removeAttribute('style');
-            } else {
-              info.el.classList.add('selectedEvt');
-              info.el.style.borderColor = 'black';
-              info.el.style.backgroundColor = 'red';
-            }
-          }
-        },
-      });
+				fullcalendarVal.render()
+			}
 
-      fullcalendarVal.render();
-    }
-
-    function chkboxctrl() {
-      if ($('#checktype').val() == 'only') {
-        $('#scheduleCalendar')
-          .find('.selectedEvt')
-          .each((i, e) => {
-            e.removeAttribute('style');
-            e.classList.remove('selectedEvt');
-          });
-      }
-    }
-  </script>
-</body>
-
+			function chkboxctrl() {
+				if ($('#checktype').val() == 'only') {
+					$('#scheduleCalendar')
+						.find('.selectedEvt')
+						.each((i, e) => {
+							e.removeAttribute('style')
+							e.classList.remove('selectedEvt')
+						})
+				}
+			}
+		</script>
+	</body>
 </html>

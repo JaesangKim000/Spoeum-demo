@@ -1,4 +1,4 @@
-export const OfferDetailView = ({ cdnEndpoint, ...props }) => {
+export const OfferDetailView = ({ ...props }) => {
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">

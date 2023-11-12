@@ -1,5 +1,5 @@
-export const FaqListView = ({cdnEndpoint, ...props}) => {
-    return (
+export const FaqListView = ({ ...props }) => {
+	return (
 		<div className="wrap notice_page">
 			<div className="content_area">
 				<div className="container mainWrap">
@@ -64,10 +64,10 @@ export const FaqListView = ({cdnEndpoint, ...props}) => {
 								</p>
 								<p>
 									2. 인센티브 수수료 : 계약이 이루어진 후
-									<span style={{fontSize: '0.875rem'}}>
+									<span style={{ fontSize: '0.875rem' }}>
 										&nbsp;성적에 따라 홈페이지상에서 인센티브 수수료 결제
 									</span>
-									<span style={{fontSize: '0.875rem'}}>&nbsp;</span>
+									<span style={{ fontSize: '0.875rem' }}>&nbsp;</span>
 								</p>
 								<p>
 									<br />
@@ -79,7 +79,7 @@ export const FaqListView = ({cdnEndpoint, ...props}) => {
 								</p>
 								<p>
 									2. 인센티브 :&nbsp; 캐
-									<span style={{fontSize: '0.875rem'}}>
+									<span style={{ fontSize: '0.875rem' }}>
 										디와의 계약 조건에 따라 시합 종료 후 캐디에게 직접 지급
 									</span>
 								</p>

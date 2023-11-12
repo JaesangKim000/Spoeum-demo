@@ -1,4 +1,4 @@
-export const AboutView = ({ cdnEndpoint, ...props }) => {
+export const AboutView = ({ ...props }) => {
 	return (
 		<div className="wrap">
 			<div className="content_area">
@@ -39,7 +39,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 
 						<div className="col-12 col-md-4 cmb-20">
 							<div className="card h-100">
-								<div style={{padding: '3.5rem 0'}}>
+								<div style={{ padding: '3.5rem 0' }}>
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
@@ -65,7 +65,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 
 						<div className="col-12 col-md-4 cmb-20">
 							<div className="card h-100">
-								<div style={{padding: '3.5rem 0'}}>
+								<div style={{ padding: '3.5rem 0' }}>
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
@@ -97,7 +97,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 
 						<div className="col-12 col-md-4 cmb-20">
 							<div className="card h-100">
-								<div style={{padding: '3.5rem 0'}}>
+								<div style={{ padding: '3.5rem 0' }}>
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
@@ -123,7 +123,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 
 						<div className="col-12 col-md-4 cmb-20">
 							<div className="card h-100">
-								<div style={{padding: '3.5rem 0'}}>
+								<div style={{ padding: '3.5rem 0' }}>
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}
@@ -149,7 +149,7 @@ export const AboutView = ({ cdnEndpoint, ...props }) => {
 
 						<div className="col-12 col-md-4 cmb-20">
 							<div className="card h-100">
-								<div style={{padding: '3.5rem 0'}}>
+								<div style={{ padding: '3.5rem 0' }}>
 									<div className="d-flex justify-content-center cmb-10">
 										<img
 											style={{ width: '58px', justifyContent: 'center' }}

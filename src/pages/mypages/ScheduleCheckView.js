@@ -1,4 +1,4 @@
-export const ScheduleCheckView = ({ cdnEndpoint, ...props }) => {
+export const ScheduleCheckView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">

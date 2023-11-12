@@ -1,4 +1,4 @@
-export const OneInQuireView = ({ cdnEndpoint, ...props }) => {
+export const OneInQuireView = ({ ...props }) => {
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
