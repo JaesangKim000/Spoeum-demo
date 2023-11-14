@@ -183,46 +183,16 @@ export const TraningProgramView = ({ ...props }) => {
 							role="tabpanel"
 							aria-labelledby="tpTab003-tab">
 							<p className="tabTitle mb-5rem">교육 신청</p>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								교육신청 안내
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-3">
-								<span className="text-nowrap">하단 이력서를 다운 받은 후</span>{' '}
-								<span className="text-nowrap">이메일을 보내주시면</span>{' '}
-								<span className="text-nowrap">
-									순차적으로 교육 관련 안내 연락을
-								</span>{' '}
-								<span className="text-nowrap">드릴 예정입니다.</span>
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								스포이음과 함께{' '}
-								<span className="text-nowrap">
-									전문 KPGA, KLPGA 투어캐디로 성장할
-								</span>{' '}
-								<span className="text-nowrap">지원자분들을 기다립니다.</span>
-							</p>
 							<img
-								src={`/images/applyAducation.png`}
+								src={`/images/applyAducation.jpeg`}
 								alt="img"
 								className="w-100 mb-5rem onlyPc"
 							/>
-							<img
-								src={`/images/applyAducation2.png`}
-								alt="img"
-								className="w-75 mb-5rem onlyMobile mx-auto"
-							/>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								제출 이메일
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								master@spoeum.com
-							</p>
-							{/*<button type="button" className="btn btn-lg btn-secondary btnDownload">참가 신청서 다운받기</button>*/}
 							<a
-								href="./upload/20210826_참가신청서.docx"
-								download=""
+								href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
+								target="_blank"
 								className="btn btn-lg btn-secondary btnDownload">
-								참가 신청서 다운받기
+								참가 신청하기
 							</a>
 						</div>
 
