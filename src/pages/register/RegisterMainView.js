@@ -46,13 +46,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		const email = getValues('email')
 		if (!!email && email.length > 0) {
 			// TODO : checkEmail api
-			await fetch(`${API_ENDPOINT}/api/users/duplicatecheck`, { method: 'POST', body: email })
-				.then((response) => {
-					if(response.body.success) {
-						setValue('checkId', true)
-					} else {
-						setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
-					}
+			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, { method: 'POST', body: email })
+				.then(async (response) => {
+					const result = await response.json()
+					console.log(result)
+					// if(result.success) {
+					// 	setValue('checkId', true)
+					// } else {
+					// 	setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
+					// }
 				})
 				.catch((errors) => {
 					console.log(errors)
