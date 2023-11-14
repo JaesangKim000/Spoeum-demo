@@ -3,6 +3,7 @@ import { Collapse } from '../../components'
 
 export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 	const [faqList, setFaqList] = useState([])
+	const [searchKeyword, setSearchKeyword] = useState('')
 
 	// useEffect(() => {
 	// 	fetchFaqs()
@@ -14,13 +15,20 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 		})
 	}
 
-	const searchFaq = async (event) => {
-		const keyword = event.target.value
-		console.log(keyword)
+	const onChangeSearchKeyword = (event) => {
+		setSearchKeyword(event.target.value)
+	}
 
-		await fetch(`${API_ENDPOINT}/boards/faq/search?keyword=${keyword}`).then(async (response) => {
-			console.log(response)
-		})
+	const searchFaq = async (event) => {
+		await fetch(`${API_ENDPOINT}/boards/faq/search?keyword=${searchKeyword}`).then(
+			async (response) => {
+				const result = await response.json()
+
+				if (result.success) {
+					setFaqList(result.data || [])
+				}
+			},
+		)
 	}
 
 	return (
@@ -43,10 +51,10 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 												id="pm001_input_searchcaddie"
 												className="border-0 p-0 w-100"
 												placeholder="검색어를 입력해 주세요."
-												onChange={searchFaq}
+												onChange={onChangeSearchKeyword}
 											/>
 										</div>
-										<div className="col-auto" onClick="getBoardPc(1);">
+										<div className="col-auto" onClick={searchFaq}>
 											<i
 												className="fas fa-search color-white-three"
 												aria-hidden="true"></i>
