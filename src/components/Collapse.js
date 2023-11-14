@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 export const Collapse = ({ isLogin, dataSource, ...props }) => {
@@ -6,109 +6,66 @@ export const Collapse = ({ isLogin, dataSource, ...props }) => {
 		<div className="pboard" id="pboard">
 			<CollapseItem
 				data={{
+					id: 1,
 					title: '회원 가입시 핸드폰 번호 입력',
 					createdAt: '2021. 06. 01',
 				}}
 			/>
-			<div className="pboard-item" onClick="updown(this)">
-				<div className="item-left">
-					<p className="title">회원 가입</p>
-					<p className="subtitle">2021. 05. 25</p>
-				</div>
-				<div className="item-right">
-					<button className="updownbtn">
-						<img className="up" alt="down icon" src={`/images/down.png`} />
-					</button>
-				</div>
-				<div className="pboard-subitem">
-					<p>
-						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
-					</p>
-				</div>
-			</div>
-			<div className="pboard-item" onClick="updown(this)">
-				<div className="item-left">
-					<p className="title">구인 / 구직 공고 리스트</p>
-					<p className="subtitle">2021. 05. 13</p>
-				</div>
-				<div className="item-right">
-					<button className="updownbtn">
-						<img className="up" alt="down icon" src={`/images/down.png`} />
-					</button>
-				</div>
-				<div className="pboard-subitem">
-					<p>
-						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
-					</p>
-				</div>
-			</div>
-			<div className="pboard-item" onClick="updown(this)">
-				<div className="item-left">
-					<p className="title">계약 파기에 따른 취소 정책</p>
-					<p className="subtitle">2021. 05. 13</p>
-				</div>
-				<div className="item-right">
-					<button className="updownbtn">
-						<img className="up" alt="down icon" src={`/images/down.png`} />
-					</button>
-				</div>
-				<div className="pboard-subitem">
-					<p>
-						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
-					</p>
-				</div>
-			</div>
-			<div className="pboard-item" onClick="updown(this)">
-				<div className="item-left">
-					<p className="title">
-						회원 가입 시 계약이 되어 있는 투어프로 및 투어캐디 설정 방법
-					</p>
-					<p className="subtitle">2021. 04. 28</p>
-				</div>
-				<div className="item-right">
-					<button className="updownbtn">
-						<img className="up" alt="down icon" src={`/images/down.png`} />
-					</button>
-				</div>
-				<div className="pboard-subitem">
-					<p>
-						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
-					</p>
-				</div>
-			</div>
+			<CollapseItem
+				data={{
+					id: 2,
+					title: '회원 가입',
+					createdAt: '2021. 05. 25',
+				}}
+			/>
+			<CollapseItem
+				data={{
+					id: 3,
+					title: '구인 / 구직 공고 리스트',
+					createdAt: '2021. 05. 13',
+				}}
+			/>
+			<CollapseItem
+				data={{
+					id: 4,
+					title: '계약 파기에 따른 취소 정책',
+					createdAt: '2021. 05. 13',
+				}}
+			/>
+			<CollapseItem
+				data={{
+					id: 5,
+					title: '회원 가입 시 계약이 되어 있는 투어프로 및 투어캐디 설정 방법',
+					createdAt: '2021. 04. 28',
+				}}
+			/>
 		</div>
 	)
 }
 
 const CollapseItem = ({ isLogin, data, ...props }) => {
-	useEffect(() => {
-		const onClickPboardItem = (event) => {
-			const img = event.target.querySelector('img')
+	const [toggle, setToggle] = useState(false)
 
-			img.classList.toggle('up')
-			img.classList.toggle('down')
-			event.target.querySelector('.pboard-subitem').classList.toggle('itemnone')
-		}
-
-		window.addEventListener('click', onClickPboardItem)
-
-		return () => {
-			window.removeEventListener('click', onClickPboardItem)
-		}
-	}, [])
+	const handleToggle = (event) => {
+		setToggle(!toggle)
+	}
 
 	return (
-		<div className="pboard-item">
+		<div className="pboard-item" onClick={handleToggle}>
 			<div className="item-left">
 				<p className="title">{data?.title}</p>
-				<p className="subtitle">{data?.info}</p>
+				<p className="subtitle">{data?.createdAt}</p>
 			</div>
 			<div className="item-right">
 				<button className="updownbtn">
-					<img className="up" alt="down icon" src={`/images/down.png`} />
+					<img
+						className={toggle ? 'down' : 'up'}
+						alt="down icon"
+						src={`/images/down.png`}
+					/>
 				</button>
 			</div>
-			<div className="pboard-subitem">
+			<div className={toggle ? `pboard-subitem itemnone` : `pboard-subitem`}>
 				<p>
 					{!isLogin ? (
 						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
