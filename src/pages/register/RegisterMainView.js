@@ -41,7 +41,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/register/agency')
 		}
 	}
-	console.log(errors)
 
 	const checkEmail = () => {
 		const email = getValues('email')
@@ -307,13 +306,13 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 															required: true,
 														})}
 													/>
-													<button
-														type="button"
-														id="rg002_sendCerificationNumber"
-														className="btn btn-outline-dark rg002_buttons"
-														onClick={onClickCertification}>
-														인증번호 전송
-													</button>
+													{/*<button*/}
+													{/*	type="button"*/}
+													{/*	id="rg002_sendCerificationNumber"*/}
+													{/*	className="btn btn-outline-dark rg002_buttons"*/}
+													{/*	onClick={onClickCertification}>*/}
+													{/*	인증번호 전송*/}
+													{/*</button>*/}
 												</div>
 												{certificationVisible && (
 													<React.Fragment>

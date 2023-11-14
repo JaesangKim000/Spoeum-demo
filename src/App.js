@@ -21,6 +21,7 @@ import {
 
 function APP() {
 	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	return (
 		<SpoeumLayout>
@@ -34,11 +35,21 @@ function APP() {
 				<Route path="/reset-password" element={<ResetPasswordView />}></Route>
 
 				<Route path="/register" element={<RegisterHomeView />}></Route>
-				<Route path="/register/main" element={<RegisterMainView />}></Route>
-				<Route path="/register/tour-pro" element={<RegisterTourProView />}></Route>
-				<Route path="/register/tour-caddie" element={<RegisterTourCaddieView />}></Route>
-				<Route path="/register/house-caddie" element={<RegisterHouseCaddieView />}></Route>
-				<Route path="/register/agency" element={<RegisterAgencyView />}></Route>
+				<Route
+					path="/register/main"
+					element={<RegisterMainView API_ENDPOINT={API_ENDPOINT} />}></Route>
+				<Route
+					path="/register/tour-pro"
+					element={<RegisterTourProView API_ENDPOINT={API_ENDPOINT} />}></Route>
+				<Route
+					path="/register/tour-caddie"
+					element={<RegisterTourCaddieView API_ENDPOINT={API_ENDPOINT} />}></Route>
+				<Route
+					path="/register/house-caddie"
+					element={<RegisterHouseCaddieView API_ENDPOINT={API_ENDPOINT} />}></Route>
+				<Route
+					path="/register/agency"
+					element={<RegisterAgencyView API_ENDPOINT={API_ENDPOINT} />}></Route>
 
 				<Route path="/mypages/info" element={<MyInfoView />}></Route>
 				<Route path="/mypages/account" element={<MyAccountView />}></Route>
