@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { ModalServiceAlert } from '../../components/modal'
+import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
@@ -12,10 +13,12 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({ mode: 'onBlur' })
 
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
 	const onSubmit = async (data) => {
-		const input = {...data}
+		const input = { ...data }
 		// TODO : updateUserInfo
-		await fetch(`${API_ENDPOINT}/api/my-page/`, { method: 'POST', body: input })
+		await fetch(`${API_ENDPOINT}/api/my-page/${user.id}`, { method: 'POST', body: input })
 			.then((response) => {
 				const userInfo = response.body
 			})
@@ -230,6 +233,8 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			</div>
 
 			<ModalServiceAlert />
+
+			<ModalWithDrawMember API_ENDPOINT={API_ENDPOINT} userId={user.id} />
 		</div>
 	)
 }
