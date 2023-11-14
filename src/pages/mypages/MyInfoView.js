@@ -5,8 +5,6 @@ import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
 
-	const fetchUserInfo = a
-
 	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
 	const onSubmit = async (data) => {
