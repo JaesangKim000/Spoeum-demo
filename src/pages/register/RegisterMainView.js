@@ -42,22 +42,25 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const checkEmail = () => {
+	const checkEmail = async () => {
 		const email = getValues('email')
-		setValue('checkId', true)
-
-		// if (!!email && email.length > 0) {
-		// 	// TODO : checkEmail api
-		// 	await fetch(`${API_ENDPOINT}/api/users/duplicatecheck`, { method: 'POST', body: email })
-		// 		.then((response) => {
-		// 			setValue('checkId', true)
-		// 		})
-		// 		.catch((errors) => {
-		// 			setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
-		// 		})
-		// } else {
-		// 	setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
-		// }
+		if (!!email && email.length > 0) {
+			// TODO : checkEmail api
+			await fetch(`${API_ENDPOINT}/api/users/duplicatecheck`, { method: 'POST', body: email })
+				.then((response) => {
+					if(response.body.success) {
+						setValue('checkId', true)
+					} else {
+						setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
+					}
+				})
+				.catch((errors) => {
+					console.log(errors)
+					// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+				})
+		} else {
+			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
+		}
 	}
 
 	const onChangeLastName = (event) => {
@@ -147,11 +150,11 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												type="button"
 												className="btn btn-outline-dark rg002_buttons"
 												id="rg002_checkIdButton"
-												disabled={
-													(!!!getValues('email') &&
-														getValues('email')?.length === 0) ||
-													!!errors['email']
-												}
+												// disabled={
+												// 	(!!!getValues('email') &&
+												// 		getValues('email')?.length === 0) ||
+												// 	!!errors['email']
+												// }
 												onClick={checkEmail}>
 												중복확인
 											</button>
@@ -470,6 +473,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 									<div className="col-12">
 										<button
 											type="submit"
+											// disabled={!!errors}
 											className="btn btn-dark registerNextButton"
 											id="rg002_nextButton">
 											다음 단계로
