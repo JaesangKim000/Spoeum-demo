@@ -13,8 +13,9 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	} = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
+		const input = {...data}
 		// TODO : updateUserInfo
-		await fetch(`${API_ENDPOINT}/api/my-page/`, { method: 'POST', body: email })
+		await fetch(`${API_ENDPOINT}/api/my-page/`, { method: 'POST', body: input })
 			.then((response) => {
 				const userInfo = response.body
 			})
