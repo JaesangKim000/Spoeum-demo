@@ -3,22 +3,16 @@ import { useForm } from 'react-hook-form'
 import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
-	const {
-		register,
-		watch,
-		getValues,
-		setValue,
-		setError,
-		handleSubmit,
-		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({ mode: 'onBlur' })
+	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const fetchUserInfo = a
 
 	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
 	const onSubmit = async (data) => {
 		const input = { ...data }
 		// TODO : updateUserInfo
-		await fetch(`${API_ENDPOINT}/api/my-page/${user.id}`, { method: 'POST', body: input })
+		await fetch(`${API_ENDPOINT}/api/users/${user.id}`, { method: 'PATCH', body: input })
 			.then((response) => {
 				const userInfo = response.body
 			})

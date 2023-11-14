@@ -1,14 +1,14 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie } from "../../utils";
+import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie } from '../../utils'
 
 export const ModalWithDrawMember = ({ API_ENDPOINT, userId, ...props }) => {
-    const navigate = useNavigate()
+	const navigate = useNavigate()
 	const destroyUser = async (event) => {
-		await fetch(`${API_ENDPOINT}/users/${userId}`)
+		await fetch(`${API_ENDPOINT}/users/${userId}`, { method: 'DELETE' })
 			.then((response) => {
 				removeCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
-                navigate('/')
+				navigate('/')
 			})
 			.catch((errors) => {})
 	}
