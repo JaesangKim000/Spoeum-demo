@@ -1,15 +1,47 @@
-export const MyInfoView = ({ ...props }) => {
+import React, { useState, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
+export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
+	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+	const onSubmit = async (data) => {
+		const input = { ...data }
+		// TODO : updateUserInfo
+		await fetch(`${API_ENDPOINT}/api/users/${user.id}`, { method: 'PATCH', body: input })
+			.then((response) => {
+				const userInfo = response.body
+			})
+			.catch((errors) => {
+				console.log(errors)
+				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+			})
+	}
+
+	const onChangeLastName = (event) => {
+		const lastName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+
+		setValue('lastName', lastName)
+	}
+
+	const onCheckboxClick = (fieldName) => (event) => {
+		const checked = getValues(fieldName)
+
+		setValue(fieldName, !checked)
+	}
+
 	return (
 		<div className="wrap form_page pro_form register_page">
 			<div className="content_area">
 				<div className="bgWrap">
 					<div className="form_mw-662">
 						<form
-							action=""
-							method="post"
 							encType="multipart/form-data"
 							className="needs-validation"
-							id="form_matchingPro">
+							id="form_matchingPro"
+							onSubmit={handleSubmit(onSubmit)}>
 							<p className="form_topTitle">정보수정</p>
 							<div className="card">
 								<div className="card-body">
@@ -33,6 +65,7 @@ export const MyInfoView = ({ ...props }) => {
 													accept=".jpeg, .jpg, .png, .gif"
 													id="userProfileImageChange"
 													style={{ display: 'none' }}
+													{...register('profileImg')}
 												/>
 											</label>
 										</div>
@@ -72,13 +105,14 @@ export const MyInfoView = ({ ...props }) => {
 												<div className="d-flex">
 													<input
 														type="text"
-														name="name"
 														className="form-control underbarInput"
 														id="rg002_name"
 														placeholder="이름을 입력해 주세요."
 														data-message="이름을 입력해 주세요."
 														value="김진성"
-														required=""
+														{...register('name', {
+															required: true,
+														})}
 													/>
 												</div>
 											</div>
@@ -91,23 +125,32 @@ export const MyInfoView = ({ ...props }) => {
 												<div className="d-flex">
 													<input
 														type="text"
-														name="lastName"
 														className="form-control underbarInput me-2"
 														id="rg_pro_lastName"
 														placeholder="성"
 														data-message="영문 성을 입력해 주세요."
 														value="Kim"
-														required=""
+														{...register('lastName', {
+															required: true,
+															pattern: {
+																value: /^[A-Za-z+]*$/,
+															},
+															onChange: onChangeLastName,
+														})}
 													/>
 													<input
 														type="text"
-														name="firstName"
 														className="form-control underbarInput ms-2"
 														id="rg_pro_firstName"
 														placeholder="이름"
 														data-message="영문 이름을 입력해 주세요."
 														value="Jinsund"
-														required=""
+														{...register('firstName', {
+															required: true,
+															pattern: {
+																value: /^[A-Za-z+]*$/,
+															},
+														})}
 													/>
 												</div>
 											</div>
@@ -127,116 +170,6 @@ export const MyInfoView = ({ ...props }) => {
 										</button>
 									</div>
 
-									{/*[s/D] 프로 계정일 경우만 보임*/}
-									<div className="row cmb-20">
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													* 투어
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="text"
-															name="tour"
-															className="border-0 w-100 form-control no-focus inputText text-end bg-white"
-															id="tour_type"
-															onKeyUp="input_validation(this, `closest('.border-bottom')`);"
-															value="KPGA"
-															readOnly=""
-														/>
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													* 정회원 번호
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="text"
-															name="userNumber"
-															className="border-0 w-100 form-control no-focus inputText text-end bg-white"
-															id="userNumber"
-															onKeyUp="input_validation(this, `closest('.border-bottom')`);"
-															value="0875"
-															readOnly=""
-														/>
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													메인 스폰서
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="text"
-															name="mainSponsor"
-															className="border-0 w-100 form-control no-focus inputText text-end"
-															id="main_spon"
-															value=""
-														/>
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													에이전시
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														<input
-															type="text"
-															name="agency"
-															className="border-0 w-100 form-control no-focus inputText text-end"
-															id="agen"
-															value=""
-														/>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div className="form-group custom-from-group2">
-										<label
-											className="form_title underline"
-											style={{ marginRight: '10px' }}>
-											* 사업자 등록증
-										</label>
-										<button type="button" data-bs-target="#addSBPRModal">
-											수정하기
-										</button>
-										<input
-											type="hidden"
-											id="tochange-blicense"
-											name="rgPro002_file_SBPR"
-										/>
-									</div>
-									<div className="d-flex justify-content-between align-items-end cmb-30 w-100">
-										<div className="border-bottom w-100 me-2">
-											<div className="d-flex align-items-center pe-0">
-												<p>
-													<input
-														type="text"
-														className="form-control border-0"
-														id="rgPro002_ceoName"
-														name="ceoName"
-														value=""
-													/>
-												</p>
-											</div>
-										</div>
-									</div>
 									{/*[e/D] 프로 계정일 경우만 보임*/}
 									<div className="rg002_agreeBox">
 										<button
@@ -250,15 +183,18 @@ export const MyInfoView = ({ ...props }) => {
 											<input
 												type="checkbox"
 												id="rg002_checkServiceAgreeInput"
-												name="service_agreement"
 												className="d-none"
 												value="Y"
-												checked=""
+												{...register('notification', {
+													required: true,
+												})}
 											/>
 											<img
-												src={`
-													'/images/register-pro-001-checkbox-bk.png'
-												`}
+												src={`/images/${
+													watch('notification')
+														? 'register-pro-001-checkbox-bk.png'
+														: 'register-pro-001-checkbox-gray.png'
+												}`}
 												alt="checkAgree"
 												id="rg002_checkServiceAgreeImg"
 											/>
@@ -278,19 +214,19 @@ export const MyInfoView = ({ ...props }) => {
 										<input type="hidden" id="withdraw" name="withdraw" />
 									</div>
 
-									<button
-										type="button"
-										className="btn btn-dark nextPageButton"
-										onClick="updateInfo(this)">
+									<button type="submit" className="btn btn-dark nextPageButton">
 										저장하기
 									</button>
-									{/*this를 주고 함수에서 매개변수로 받아서 사용*/}
 								</div>
 							</div>
 						</form>
 					</div>
 				</div>
 			</div>
+
+			<ModalServiceAlert />
+
+			<ModalWithDrawMember API_ENDPOINT={API_ENDPOINT} userId={user.id} />
 		</div>
 	)
 }

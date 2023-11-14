@@ -1,5 +1,6 @@
+import React from 'react'
 import { Link } from 'react-router-dom'
-import { Calendar } from '../../components'
+import { Calendar, Collapse } from '../../components'
 
 export const HomeView = ({ ...props }) => {
 	return (
@@ -33,10 +34,10 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												프로골프 투어에 필요한 전문인력 매칭 플랫폼입니다.
 											</p>
-											<Link href="/register" as="/register">
-												<a className="btn btn-dark goToRegister">
+											<Link to="/register">
+												<button className="btn btn-dark goToRegister">
 													스포이음 가입 바로가기
-												</a>
+												</button>
 											</Link>
 										</div>
 									</div>
@@ -54,10 +55,10 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												서비스를 제공합니다.
 											</p>
-											<Link href="/register" as="/register">
-												<a className="btn btn-dark goToRegister">
+											<Link to="/register">
+												<button className="btn btn-dark goToRegister">
 													스포이음 가입 바로가기
-												</a>
+												</button>
 											</Link>
 										</div>
 									</div>
@@ -70,10 +71,10 @@ export const HomeView = ({ ...props }) => {
 												국내 유일 투어 캐디
 											</p>
 											<p className="carousel_1Caption_2">양성 프로그램</p>
-											<Link href="/register" as="/register">
-												<a className="btn btn-dark goToRegister">
+											<Link to="/register">
+												<button className="btn btn-dark goToRegister">
 													스포이음 가입 바로가기
-												</a>
+												</button>
 											</Link>
 										</div>
 									</div>
@@ -86,10 +87,10 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												스포이음 1기 신입생 모집
 											</p>
-											<Link href="/register" as="/register">
-												<a className="btn btn-dark goToRegister">
+											<Link to="/register">
+												<button className="btn btn-dark goToRegister">
 													스포이음 가입 바로가기
-												</a>
+												</button>
 											</Link>
 										</div>
 									</div>
@@ -133,121 +134,8 @@ export const HomeView = ({ ...props }) => {
 								공지사항 <span id="noticecnt">5</span>개
 							</p>
 
-							<div className="pboard" id="pboard">
-								<div className="pboard-item" onClick="updown(this)">
-									<div className="item-left">
-										<p className="title">회원 가입시 핸드폰 번호 입력</p>
-										<p className="subtitle">2021. 06. 01</p>
-									</div>
-									<div className="item-right">
-										<button className="updownbtn">
-											<img
-												className="up"
-												alt="down icon"
-												src={`/images/down.png`}
-											/>
-										</button>
-									</div>
-									<div className="pboard-subitem">
-										<p>
-											<Link href={'/login'}>
-												<a>상세 내용확인은 로그인이 필요합니다</a>
-											</Link>
-										</p>
-									</div>
-								</div>
-								<div className="pboard-item" onClick="updown(this)">
-									<div className="item-left">
-										<p className="title">회원 가입</p>
-										<p className="subtitle">2021. 05. 25</p>
-									</div>
-									<div className="item-right">
-										<button className="updownbtn">
-											<img
-												className="up"
-												alt="down icon"
-												src={`/images/down.png`}
-											/>
-										</button>
-									</div>
-									<div className="pboard-subitem">
-										<p>
-											<Link href={'/login'}>
-												<a>상세 내용확인은 로그인이 필요합니다</a>
-											</Link>
-										</p>
-									</div>
-								</div>
-								<div className="pboard-item" onClick="updown(this)">
-									<div className="item-left">
-										<p className="title">구인 / 구직 공고 리스트</p>
-										<p className="subtitle">2021. 05. 13</p>
-									</div>
-									<div className="item-right">
-										<button className="updownbtn">
-											<img
-												className="up"
-												alt="down icon"
-												src={`/images/down.png`}
-											/>
-										</button>
-									</div>
-									<div className="pboard-subitem">
-										<p>
-											<Link href={'/login'}>
-												<a>상세 내용확인은 로그인이 필요합니다</a>
-											</Link>
-										</p>
-									</div>
-								</div>
-								<div className="pboard-item" onClick="updown(this)">
-									<div className="item-left">
-										<p className="title">계약 파기에 따른 취소 정책</p>
-										<p className="subtitle">2021. 05. 13</p>
-									</div>
-									<div className="item-right">
-										<button className="updownbtn">
-											<img
-												className="up"
-												alt="down icon"
-												src={`/images/down.png`}
-											/>
-										</button>
-									</div>
-									<div className="pboard-subitem">
-										<p>
-											<Link href={'/login'}>
-												<a>상세 내용확인은 로그인이 필요합니다</a>
-											</Link>
-										</p>
-									</div>
-								</div>
-								<div className="pboard-item" onClick="updown(this)">
-									<div className="item-left">
-										<p className="title">
-											회원 가입 시 계약이 되어 있는 투어프로 및 투어캐디 설정
-											방법
-										</p>
-										<p className="subtitle">2021. 04. 28</p>
-									</div>
-									<div className="item-right">
-										<button className="updownbtn">
-											<img
-												className="up"
-												alt="down icon"
-												src={`/images/down.png`}
-											/>
-										</button>
-									</div>
-									<div className="pboard-subitem">
-										<p>
-											<Link href={'/login'}>
-												<a>상세 내용확인은 로그인이 필요합니다</a>
-											</Link>
-										</p>
-									</div>
-								</div>
-							</div>
+							<Collapse />
+
 							<div className="pboardcount" id="pboardcount">
 								<a href="javascript: void(0)" className="selected">
 									1

@@ -16,34 +16,50 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView,
-} from './pages'
+	MyContractView, FaqListView, NoticeListView
+} from "./pages";
 
 function APP() {
 	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	return (
 		<SpoeumLayout>
 			<Routes>
-				<Route path="/" element={<HomeView />}></Route>
-				<Route path="/about" element={<AboutView />}></Route>
-				<Route path="/training-program" element={<TraningProgramView />}></Route>
+				<Route path="/" element={<HomeView />} />
+				<Route path="/about" element={<AboutView />} />
+				<Route path="/training-program" element={<TraningProgramView />} />
 
-				<Route path="/login" element={<LoginView />}></Route>
-				<Route path="/find-id" element={<FindIdView />}></Route>
-				<Route path="/reset-password" element={<ResetPasswordView />}></Route>
+				<Route path="/login" element={<LoginView />} />
+				<Route path="/find-id" element={<FindIdView />} />
+				<Route path="/reset-password" element={<ResetPasswordView />} />
 
-				<Route path="/register" element={<RegisterHomeView />}></Route>
-				<Route path="/register/main" element={<RegisterMainView />}></Route>
-				<Route path="/register/tour-pro" element={<RegisterTourProView />}></Route>
-				<Route path="/register/tour-caddie" element={<RegisterTourCaddieView />}></Route>
-				<Route path="/register/house-caddie" element={<RegisterHouseCaddieView />}></Route>
-				<Route path="/register/agency" element={<RegisterAgencyView />}></Route>
+				<Route path="/register" element={<RegisterHomeView />} />
+				<Route
+					path="/register/main"
+					element={<RegisterMainView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/register/tour-pro"
+					element={<RegisterTourProView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/register/tour-caddie"
+					element={<RegisterTourCaddieView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/register/house-caddie"
+					element={<RegisterHouseCaddieView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/register/agency"
+					element={<RegisterAgencyView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
-				<Route path="/mypages/info" element={<MyInfoView />}></Route>
-				<Route path="/mypages/account" element={<MyAccountView />}></Route>
-				<Route path="/mypages/payment" element={<MyPaymentView />}></Route>
-				<Route path="/mypages/contract" element={<MyContractView />}></Route>
+				<Route path="/mypages/info" element={<MyInfoView />} />
+				<Route path="/mypages/account" element={<MyAccountView />} />
+				<Route path="/mypages/payment" element={<MyPaymentView />} />
+				<Route path="/mypages/contract" element={<MyContractView />} />
 				{/*<Route path="/reset-password" element={<RegisterHouseCaddieView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterHomeView />}></Route>*/}
@@ -52,6 +68,9 @@ function APP() {
 				{/*<Route path="/reset-password" element={<RegisterTourCaddieView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterHouseCaddieView />}></Route>*/}
 				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
+
+				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
 			</Routes>
 		</SpoeumLayout>
 	)

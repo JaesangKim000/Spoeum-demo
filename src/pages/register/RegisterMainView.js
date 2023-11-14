@@ -41,24 +41,28 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/register/agency')
 		}
 	}
-	console.log(errors)
 
-	const checkEmail = () => {
+	const checkEmail = async () => {
 		const email = getValues('email')
-		setValue('checkId', true)
-
-		// if (!!email && email.length > 0) {
-		// 	// TODO : checkEmail api
-		// 	await fetch(`${API_ENDPOINT}/api/users/duplicatecheck`, { method: 'POST', body: email })
-		// 		.then((response) => {
-		// 			setValue('checkId', true)
-		// 		})
-		// 		.catch((errors) => {
-		// 			setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
-		// 		})
-		// } else {
-		// 	setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
-		// }
+		if (!!email && email.length > 0) {
+			// TODO : checkEmail api
+			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, { method: 'POST', body: email })
+				.then(async (response) => {
+					const result = await response.json()
+					console.log(result)
+					// if(result.success) {
+					// 	setValue('checkId', true)
+					// } else {
+					// 	setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
+					// }
+				})
+				.catch((errors) => {
+					console.log(errors)
+					// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+				})
+		} else {
+			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
+		}
 	}
 
 	const onChangeLastName = (event) => {
@@ -94,6 +98,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 										<div className="inner-left">
 											<img
 												src={`/images/register-pro-001-nopictur.png`}
+												alt="userProfileIMG"
 												id="userProfileIMG"
 											/>
 											<label
@@ -148,11 +153,11 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												type="button"
 												className="btn btn-outline-dark rg002_buttons"
 												id="rg002_checkIdButton"
-												disabled={
-													(!!!getValues('email') &&
-														getValues('email')?.length === 0) ||
-													!!errors['email']
-												}
+												// disabled={
+												// 	(!!!getValues('email') &&
+												// 		getValues('email')?.length === 0) ||
+												// 	!!errors['email']
+												// }
 												onClick={checkEmail}>
 												중복확인
 											</button>
@@ -307,13 +312,13 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 															required: true,
 														})}
 													/>
-													<button
-														type="button"
-														id="rg002_sendCerificationNumber"
-														className="btn btn-outline-dark rg002_buttons"
-														onClick={onClickCertification}>
-														인증번호 전송
-													</button>
+													{/*<button*/}
+													{/*	type="button"*/}
+													{/*	id="rg002_sendCerificationNumber"*/}
+													{/*	className="btn btn-outline-dark rg002_buttons"*/}
+													{/*	onClick={onClickCertification}>*/}
+													{/*	인증번호 전송*/}
+													{/*</button>*/}
 												</div>
 												{certificationVisible && (
 													<React.Fragment>
@@ -471,6 +476,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 									<div className="col-12">
 										<button
 											type="submit"
+											// disabled={!!errors}
 											className="btn btn-dark registerNextButton"
 											id="rg002_nextButton">
 											다음 단계로
