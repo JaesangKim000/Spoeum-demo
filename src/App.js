@@ -16,7 +16,7 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView, FaqListView
+	MyContractView, FaqListView, NoticeListView
 } from "./pages";
 
 function APP() {
@@ -70,7 +70,7 @@ function APP() {
 				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
 
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
-
+				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
 			</Routes>
 		</SpoeumLayout>
 	)
