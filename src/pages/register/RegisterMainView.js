@@ -96,6 +96,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 										<div className="inner-left">
 											<img
 												src={`/images/register-pro-001-nopictur.png`}
+												alt="userProfileIMG"
 												id="userProfileIMG"
 											/>
 											<label
