@@ -5,9 +5,9 @@ export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
 	const [noticeList, setNoticeList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')
 
-	// useEffect(() => {
-	// 	fetchNotices()
-	// }, [])
+	useEffect(() => {
+		fetchNotices()
+	}, [])
 
 	const fetchNotices = async () => {
 		await fetch(`${API_ENDPOINT}/boards/notice`).then((response) => {

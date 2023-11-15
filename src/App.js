@@ -16,8 +16,31 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView, FaqListView, NoticeListView
-} from "./pages";
+	MyContractView,
+	FaqListView,
+	NoticeListView,
+	ScheduleCheckView,
+	SpoeumManagerListView,
+	RequesterDetailView,
+	OfferListView,
+	OfferDetailView,
+	ProposalListView,
+	ProManagementView,
+	OneInQuireView,
+	InterestedHumanResourcesView,
+	AgencyManagementView,
+	ContractProcessingDetailView,
+	ContractProcessingView,
+	RecruitRegisterView,
+	RecruitChallengeSelectView,
+	RecruitContractSelectView,
+	RecruitListView,
+	MatchingAgencyView,
+	MatchingCompleteView,
+} from './pages'
+import { SendProposalView } from './pages/mypages/SendProposalView'
+import { ReceiveProposalView } from './pages/mypages/ReceiveProposalView'
+import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 
 function APP() {
 	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -30,9 +53,12 @@ function APP() {
 				<Route path="/about" element={<AboutView />} />
 				<Route path="/training-program" element={<TraningProgramView />} />
 
-				<Route path="/login" element={<LoginView />} />
-				<Route path="/find-id" element={<FindIdView />} />
-				<Route path="/reset-password" element={<ResetPasswordView />} />
+				<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/reset-password"
+					element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route path="/register" element={<RegisterHomeView />} />
 				<Route
@@ -56,18 +82,78 @@ function APP() {
 					element={<RegisterAgencyView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path="/mypages/info" element={<MyInfoView />} />
-				<Route path="/mypages/account" element={<MyAccountView />} />
-				<Route path="/mypages/payment" element={<MyPaymentView />} />
-				<Route path="/mypages/contract" element={<MyContractView />} />
-				{/*<Route path="/reset-password" element={<RegisterHouseCaddieView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterHomeView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterMainView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterTourProView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterTourCaddieView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterHouseCaddieView />}></Route>*/}
-				{/*<Route path="/reset-password" element={<RegisterAgencyView />}></Route>*/}
+				<Route path="/mypages/info" element={<MyInfoView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/mypages/contract"
+					element={<MyContractView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/mypages/account"
+					element={<MyAccountView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/mypages/payment"
+					element={<MyPaymentView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route path={'/mypages/interested-hr'} element={<InterestedHumanResourcesView />} />
+
+				<Route path={'/mypages/offers'} element={<OfferListView />} />
+				<Route path={'/mypages/offers/'} element={<OfferDetailView />} />
+				<Route path={'/mypages/offers/'} element={<RequesterDetailView />} />
+
+				<Route path={'/mypages/'} element={<ProposalListView />} />
+				<Route path={'/mypages/'} element={<ReceiveProposalView />} />
+				<Route path={'/mypages/'} element={<SendProposalView />} />
+				<Route path={'/mypages/'} element={<NegotiationDetailView />} />
+
+				<Route path={'/mypages/agency'} element={<AgencyManagementView />} />
+				<Route path={'/mypages/pro'} element={<ProManagementView />} />
+				<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />
+
+				<Route
+					path={'/mypages/contract-processings'}
+					element={<ContractProcessingView />}
+				/>
+				<Route
+					path={'/mypages/contract-processings/'}
+					element={<ContractProcessingDetailView />}
+				/>
+
+				<Route path={'/mypages/schedule'} element={<ScheduleCheckView />} />
+
+				<Route path={'/mypages/one-in-quire'} element={<OneInQuireView />} />
+
+				<Route
+					path="/matching-agency"
+					element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
+				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
+				<Route
+					path="/matching/completed"
+					element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+
+				<Route
+					path="/recruits/list"
+					element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/recruits/contract-type"
+					element={<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/recruits/challenge"
+					element={<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path="/recruits/basic-info"
+					element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				{/*<Route*/}
+				{/*	path="/recruits/apply"*/}
+				{/*	element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}*/}
+				{/*/>*/}
 
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />

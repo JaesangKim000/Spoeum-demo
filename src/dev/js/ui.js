@@ -88,7 +88,7 @@ function openMessageModal(_size, _message, _focusTarget) {
 
 	let modal = new bootstrap.Modal(messageModal)
 
-	modal.show()
+	moodal.show()
 
 	if (_focusTarget) {
 		messageModal.dataset.focus_target = _focusTarget
