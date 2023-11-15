@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import sanitizeHtml from 'sanitize-html'
 
 export const Collapse = ({ isLogin, dataSource, ...props }) => {
 	return (
@@ -53,7 +54,7 @@ const CollapseItem = ({ isLogin, data, ...props }) => {
 	return (
 		<div className="pboard-item" onClick={handleToggle}>
 			<div className="item-left">
-				<p className="title">{data?.title}</p>
+				<p className="title">{data?.subject}</p>
 				<p className="subtitle">{data?.createdAt}</p>
 			</div>
 			<div className="item-right">
@@ -70,7 +71,7 @@ const CollapseItem = ({ isLogin, data, ...props }) => {
 					{!isLogin ? (
 						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
 					) : (
-						data?.content
+						<div dangerouslySetInnerHTML={{ __html: sanitizeHtml(data?.content) }} />
 					)}
 				</p>
 			</div>

@@ -9,11 +9,10 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 		fetchFaqs()
 	}, [])
 
-	const fetchFaqs = async () => {
+	const fetchFaqs = async () =>
 		await fetch(`${API_ENDPOINT}/boards/faq`).then((response) => {
 			setFaqList(response.body)
 		})
-	}
 
 	const onChangeSearchKeyword = (event) => {
 		setSearchKeyword(event.target.value)
@@ -69,7 +68,7 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 						FAQ <span id="faqcnt">{faqList?.length || 0}</span>개
 					</p>
 
-					<Collapse />
+					<Collapse dataSource={faqList} />
 
 					<div className="pboardcount" id="pboardcount">
 						<a href="javascript: void(0)" className="selected">
