@@ -26,7 +26,7 @@ export const RegisterHomeView = ({ ...props }) => {
 							if (element.checked) {
 								radioBox.style.borderColor = 'var(--camel)'
 								label_p.style.color = 'var(--camel)'
-								if (imgSrc.substr(-6) != '-1.png') {
+								if (imgSrc.substr(-6) !== '-1.png') {
 									img.setAttribute('src', imgSrc.replace('.png', '-1.png'))
 								}
 
@@ -62,7 +62,7 @@ export const RegisterHomeView = ({ ...props }) => {
 							if (element.checked) {
 								radioBox.style.borderColor = 'var(--camel)'
 								label_p.style.color = 'var(--camel)'
-								if (imgSrc.substr(-6) != '-1.png') {
+								if (imgSrc.substr(-6) !== '-1.png') {
 									img.setAttribute('src', imgSrc.replace('.png', '-1.png'))
 								}
 
@@ -132,7 +132,7 @@ export const RegisterHomeView = ({ ...props }) => {
 										type="radio"
 										name="userType"
 										id="userType3"
-										value="tourcaddie"
+										value="tourCaddie"
 									/>
 									<label className="form-check-label" htmlFor="userType3">
 										<div className="rg001_labelBox">

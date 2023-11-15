@@ -2,20 +2,9 @@ import React from 'react'
 import { useForm } from 'react-hook-form'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
-	const {
-		register,
-		watch,
-		getValues,
-		setValue,
-		resetField,
-		setError,
-		handleSubmit,
-		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({
+	const { register, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
-	watch()
-	console.log(getValues())
 
 	const onSubmit = async (data) => {
 		// input format
@@ -36,10 +25,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"dailySalaryPerOfficialMatch": 0,
 		// 	"dailySalaryPerPracticeMatch": 0
 		// }
-		console.log(data)
 
-		const basicInfo = JSON.parse(localStorage.getItem('basicInfo'))
-		const input = { userType: 'houseCaddie', ...basicInfo }
+		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
+		const { ...additionalFields } = data
+
+		const input = { userType: 'houseCaddie', ...basicFields, ...additionalFields }
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
@@ -49,7 +39,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			},
 			body: JSON.stringify(input),
 		})
-			.then((response) => {})
+			.then(async (response) => {
+				const result = await response.json()
+
+				console.log(result)
+			})
 			.catch((errors) => {})
 	}
 
