@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { changeStyleColor } from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
@@ -64,6 +67,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				console.log(result)
+
+				if (result.success) {
+					localStorage.clear()
+					navigate('/login')
+				}
 			})
 			.catch((errors) => {})
 	}

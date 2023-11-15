@@ -1,7 +1,11 @@
-import { useForm, useWatch } from 'react-hook-form'
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { changeStyleColor } from '../../utils'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const { register, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
@@ -38,6 +42,11 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				console.log(result)
+
+				if (result.success) {
+					localStorage.clear()
+					navigate('/login')
+				}
 			})
 			.catch((errors) => {})
 	}
