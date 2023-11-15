@@ -25,8 +25,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setUserType(userType)
 	}, [])
 
-	console.log(errors)
-
 	const onSubmit = (data) => {
 		const { checkId, checkedPassword, checkAgree, ...basicInfo } = data
 
