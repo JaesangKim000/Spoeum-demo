@@ -26,7 +26,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success) {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, '')
 				} else {
-					openMessageModal(_, '아이디와 패스워드를 확인해주세요.')
+					openMessageModal(_sm, '아이디와 패스워드를 확인해주세요.')
 				}
 			})
 			.catch((errors) => {})
