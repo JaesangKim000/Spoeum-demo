@@ -1,18 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { changeStyleColor } from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
-	const {
-		register,
-		watch,
-		getValues,
-		setValue,
-		resetField,
-		setError,
-		handleSubmit,
-		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({
+	const { register, watch, setValue, resetField, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -20,9 +11,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		},
 		mode: 'onBlur',
 	})
-
-	watch()
-	console.log(getValues())
 
 	const [preferredIncentiveVisible, setPreferredIncentiveVisible] = useState(false)
 
@@ -58,10 +46,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"preferredTour": "KPGA",
 		// 	"wearSponsoredHat": true
 		// }
-		console.log(data)
 
-		const basicInfo = JSON.parse(localStorage.getItem('basicInfo'))
-		const input = { userType: 'tourCaddie', ...basicInfo }
+		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
+		const { ...additionalFields } = data
+
+		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields }
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
@@ -71,7 +60,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			},
 			body: JSON.stringify(input),
 		})
-			.then((response) => {})
+			.then(async (response) => {
+				const result = await response.json()
+
+				console.log(result)
+			})
 			.catch((errors) => {})
 	}
 
@@ -881,10 +874,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 
 									<button
-										type="button"
+										type="submit"
 										className="btn btn-dark nextPageButton"
-										id="rgTour_submitBtn"
-										onclick="updateInfo(this)">
+										id="rgTour_submitBtn">
 										회원가입
 									</button>
 								</div>

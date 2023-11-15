@@ -4,19 +4,18 @@ import { useForm } from 'react-hook-form'
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		register,
-		watch,
-		getValues,
-		setValue,
-		resetField,
-		setError,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({
 		mode: 'onBlur',
 	})
 
-	watch()
-	console.log(getValues())
+	const [agencyPlayers, setAgencyPlayers] = useState([])
+	const [playerField, setPlayerField] = useState({
+		tourType: 'KPGA',
+		name: '',
+		fullMembershipNumber: '',
+	})
 
 	const onSubmit = async (data) => {
 		// TODO: Input이랑 field랑 매칭 X
@@ -36,10 +35,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		//     "corporationRepresentativeName": "string",
 		//     "palyerMembershipNumber": "string"
 		// }
-		console.log(data)
 
-		const basicInfo = JSON.parse(localStorage.getItem('basicInfo'))
-		const input = { userType: 'agency', ...basicInfo }
+		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
+		const { ...additionalFields } = data
+
+		const input = { userType: 'agency', ...basicFields, ...additionalFields }
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/agency`, {
@@ -49,8 +49,33 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			},
 			body: JSON.stringify(input),
 		})
-			.then((response) => {})
+			.then(async (response) => {
+				const result = await response.json()
+
+				console.log(result)
+			})
 			.catch((errors) => {})
+	}
+
+	const onChangePlayerAddForm = (fieldKey) => (event) => {
+		const fieldValue = event.target.value
+
+		setPlayerField({ ...playerField, [fieldKey]: fieldValue })
+	}
+
+	const addAgencyPlayer = () => {
+		setAgencyPlayers([...agencyPlayers, playerField])
+		setPlayerField({
+			tourType: 'KPGA',
+			name: '',
+			fullMembershipNumber: '',
+		})
+	}
+
+	const destroyPlayer = (index) => (event) => {
+		const players = [...agencyPlayers]
+
+		setAgencyPlayers(players)
 	}
 
 	return (
@@ -74,10 +99,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 										<input
 											type="text"
 											id="rg002_corName"
-											name="corName"
 											className="form-control underbarInput"
 											placeholder="법인명을 입력해 주세요."
-											onKeyUp="validationFunc(this)"
+											{...register('corporateName', {
+												required: true,
+											})}
 										/>
 									</div>
 								</div>
@@ -98,7 +124,9 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 									<input
 										type="hidden"
 										id="tochange-blicense"
-										name="rgPro002_file_SBPR"
+										{...register('businessLicense', {
+											required: true,
+										})}
 									/>
 									<input
 										type="text"
@@ -106,7 +134,9 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 										id="rgPro002_ceoName"
 										name="ceoName"
 										placeholder="대표자 이름을 입력해 주세요."
-										onKeyUp="validationFunc(this)"
+										{...register('corporationRepresentativeName', {
+											required: true,
+										})}
 									/>
 								</div>
 
@@ -124,8 +154,9 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 											className="form-control underbarInput"
 											id="rg002_comRegNumber"
 											placeholder="사업자 등록번호를 입력해 주세요."
-											onKeyUp="validationFunc(this)"
-											required=""
+											{...register('businessLicenseNumber', {
+												required: true,
+											})}
 										/>
 									</div>
 								</div>
@@ -157,12 +188,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 											<select
 												className="rgAgen001_memberAddSelect"
 												id="tourType"
-												name="tourType">
+												name="tourType"
+												value={playerField?.tourType}
+												onChange={onChangePlayerAddForm('tourType')}>
 												{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
-												<option
-													value="KPGA"
-													className="text-greyish-brown"
-													selected="">
+												<option value="KPGA" className="text-greyish-brown">
 													KPGA
 												</option>
 												<option
@@ -178,22 +208,28 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 													type="text"
 													name="name"
 													id="name"
+													value={playerField?.name}
 													className="form-control underbarInput rgAgen001_name me-2"
 													placeholder="이름"
+													onChange={onChangePlayerAddForm('name')}
 												/>
 												<input
 													type="text"
 													name="memNum"
 													id="memNum"
+													value={playerField?.fullMembershipNumber}
 													className="form-control underbarInput rgAgen001_memNum me-2"
-													onKeyUp="checkNumber(this)"
 													placeholder="정회원 번호"
+													onChange={onChangePlayerAddForm(
+														'fullMembershipNumber',
+													)}
 												/>
 												<input
 													type="button"
 													className="btn btn-dark rgAgen001_memberAddBtn"
 													value="추가"
 													id="memberAddBtn"
+													onClick={addAgencyPlayer}
 												/>
 											</div>
 										</div>
@@ -211,19 +247,29 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 												</tr>
 											</thead>
 											<tbody className="proTbody">
-												<tr className="tableRow">
-													<td name="tourArr[]">KPGA</td>
-													<td name="nameArr[]">양지호</td>
-													<td name="memnumArr[]">0809</td>
-													<td>
-														<button
-															type="button"
-															className="btn"
-															onclick="delMemberFunc(this)">
-															X
-														</button>
-													</td>
-												</tr>
+												{agencyPlayers.map((player, index) => (
+													<tr
+														key={`${index}-player`}
+														className="tableRow">
+														<td key={`${index}-toueType`}>
+															{player?.tourType}
+														</td>
+														<td key={`${index}-name`}>
+															{player?.name}
+														</td>
+														<td key={`${index}-fullMembershipNumber`}>
+															{player?.fullMembershipNumber}
+														</td>
+														<td key={`${index}-action`}>
+															<button
+																type="button"
+																className="btn"
+																onClick={destroyPlayer(index)}>
+																X
+															</button>
+														</td>
+													</tr>
+												))}
 											</tbody>
 										</table>
 									</div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { REG_EMAIL, REG_PASSWORD, DEFAULT_USER_SESSION_COOKIE_NAME, setCookie } from '../../utils'
@@ -25,6 +25,8 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success) {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, '')
+
+					navigate('/')
 				}
 			})
 			.catch((errors) => {})

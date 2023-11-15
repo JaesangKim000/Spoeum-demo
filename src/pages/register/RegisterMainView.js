@@ -25,8 +25,9 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setUserType(userType)
 	}, [])
 
+	console.log(errors)
+
 	const onSubmit = (data) => {
-		console.log(data)
 		const { checkId, checkedPassword, checkAgree, ...basicInfo } = data
 
 		localStorage.setItem('basicInfo', JSON.stringify(basicInfo))
@@ -46,15 +47,18 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		const email = getValues('email')
 		if (!!email && email.length > 0) {
 			// TODO : checkEmail api
-			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, { method: 'POST', body: email })
+			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
+				method: 'POST',
+				body: JSON.stringify({ email }),
+			})
 				.then(async (response) => {
 					const result = await response.json()
 					console.log(result)
-					// if(result.success) {
-					// 	setValue('checkId', true)
-					// } else {
-					// 	setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
-					// }
+					if (result.success) {
+						setValue('checkId', true)
+					} else {
+						setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
+					}
 				})
 				.catch((errors) => {
 					console.log(errors)
@@ -110,9 +114,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													type="file"
 													accept=".jpeg, .jpg, .png, .gif"
 													style={{ display: 'none' }}
-													{...register('profileImg', {
-														required: true,
-													})}
+													{...register('profileImg', {})}
 												/>
 											</label>
 										</div>
@@ -122,14 +124,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											* 아이디 (이메일)
 										</label>
 										<div className="d-flex">
-											<input
-												id="rg002_checkId"
-												type="checkbox"
-												className="d-none"
-												{...register('checkId', {
-													required: true,
-												})}
-											/>
+											{/*<input*/}
+											{/*	id="rg002_checkId"*/}
+											{/*	type="checkbox"*/}
+											{/*	className="d-none"*/}
+											{/*	{...register('checkId', {*/}
+											{/*		required: true,*/}
+											{/*	})}*/}
+											{/*/>*/}
 											<input
 												id="rg002_id"
 												type="email"
@@ -149,18 +151,18 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													},
 												})}
 											/>
-											<button
-												type="button"
-												className="btn btn-outline-dark rg002_buttons"
-												id="rg002_checkIdButton"
-												// disabled={
-												// 	(!!!getValues('email') &&
-												// 		getValues('email')?.length === 0) ||
-												// 	!!errors['email']
-												// }
-												onClick={checkEmail}>
-												중복확인
-											</button>
+											{/*<button*/}
+											{/*	type="button"*/}
+											{/*	className="btn btn-outline-dark rg002_buttons"*/}
+											{/*	id="rg002_checkIdButton"*/}
+											{/*	// disabled={*/}
+											{/*	// 	(!!!getValues('email') &&*/}
+											{/*	// 		getValues('email')?.length === 0) ||*/}
+											{/*	// 	!!errors['email']*/}
+											{/*	// }*/}
+											{/*	onClick={checkEmail}>*/}
+											{/*	중복확인*/}
+											{/*</button>*/}
 										</div>
 									</div>
 									<div className="rg002_inputBox">
