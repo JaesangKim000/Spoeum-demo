@@ -6064,6 +6064,12 @@ input::placeholder {
 	letter-spacing: -1.25px;
 }
 
+/* 모집요강 중앙정렬 */
+.traning_page .tabContentText.text-left {
+	max-width: 600px;
+	margin: 0 auto;
+}
+
 .traning_page .curriculumImg {
 	width: 100%;
 	max-width: 320px;
