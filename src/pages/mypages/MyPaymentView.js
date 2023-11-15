@@ -5,24 +5,6 @@ export const MyPaymentView = ({ cndEndPoint, ...props }) => {
 				<div className="container mainWrap">
 					<div className="cmb-30 pro_my_title_text">결제/포인트 이용 내역</div>
 
-					{/*검색 기능*/}
-					{/*<div className="row cmb-30">*/}
-					{/*    <div className="col-12">*/}
-					{/*        <div className="card py-0">*/}
-					{/*            <div className="card-body" style="padding:1rem">*/}
-					{/*                <div className="row align-items-center">*/}
-					{/*                    <div className="col">*/}
-					{/*                        <input type="text" name="" id="pm001_input_searchcaddie" className="border-0 p-0 w-100" placeholder="검색어를 넣어주세요.">*/}
-					{/*                    </div>*/}
-					{/*                    <div className="col-auto" onClick='getPoint();'>*/}
-					{/*                        <i className="fas fa-search color-white-three"></i>*/}
-					{/*                    </div>*/}
-					{/*                </div>*/}
-					{/*            </div>*/}
-					{/*        </div>*/}
-					{/*    </div>*/}
-					{/*</div>*/}
-
 					<div className="row cmb-30 align-items-end">
 						<div className="col-auto cmb-10">
 							<select

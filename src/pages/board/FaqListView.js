@@ -5,9 +5,9 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 	const [faqList, setFaqList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')
 
-	// useEffect(() => {
-	// 	fetchFaqs()
-	// }, [])
+	useEffect(() => {
+		fetchFaqs()
+	}, [])
 
 	const fetchFaqs = async () => {
 		await fetch(`${API_ENDPOINT}/boards/faq`).then((response) => {
