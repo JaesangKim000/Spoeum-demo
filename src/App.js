@@ -16,8 +16,10 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView, FaqListView, NoticeListView
-} from "./pages";
+	MyContractView,
+	FaqListView,
+	NoticeListView,
+} from './pages'
 
 function APP() {
 	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -30,9 +32,12 @@ function APP() {
 				<Route path="/about" element={<AboutView />} />
 				<Route path="/training-program" element={<TraningProgramView />} />
 
-				<Route path="/login" element={<LoginView />} />
-				<Route path="/find-id" element={<FindIdView />} />
-				<Route path="/reset-password" element={<ResetPasswordView />} />
+				<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/reset-password"
+					element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route path="/register" element={<RegisterHomeView />} />
 				<Route

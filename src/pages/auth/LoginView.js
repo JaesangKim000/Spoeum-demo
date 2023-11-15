@@ -1,8 +1,10 @@
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router-dom'
-import { REG_EMAIL, REG_PASSWORD } from '../../utils'
+import { Link, useNavigate } from 'react-router-dom'
+import { REG_EMAIL, REG_PASSWORD, DEFAULT_USER_SESSION_COOKIE_NAME, setCookie } from '../../utils'
 
 export const LoginView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
@@ -18,7 +20,15 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 			},
 			body: JSON.stringify(input),
 		})
-			.then((response) => {})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success) {
+					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, '')
+				} else {
+					openMessageModal(_, '아이디와 패스워드를 확인해주세요.')
+				}
+			})
 			.catch((errors) => {})
 	}
 
@@ -46,7 +56,6 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 											required: true,
 											pattern: {
 												value: REG_EMAIL,
-												message: '이메일 형식에 맞지 않습니다.',
 											},
 										})}
 									/>
