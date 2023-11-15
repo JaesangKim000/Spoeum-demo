@@ -1,7 +1,10 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const { register, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
@@ -43,6 +46,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				console.log(result)
+
+				if (result.success) {
+					localStorage.clear()
+					navigate('/login')
+				}
 			})
 			.catch((errors) => {})
 	}

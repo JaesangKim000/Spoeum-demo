@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const {
 		register,
 		handleSubmit,
@@ -53,6 +56,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				console.log(result)
+
+				if (result.success) {
+					localStorage.clear()
+					navigate('/login')
+				}
 			})
 			.catch((errors) => {})
 	}
