@@ -1,4 +1,63 @@
-export const MyPaymentView = ({ cndEndPoint, ...props }) => {
+import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
+import { changeStyleColor } from '../../utils'
+import { type } from '@testing-library/user-event/dist/type'
+
+export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
+	const { register, watch, setValue, resetField, handleSubmit } = useForm({
+		defaultValues: {
+			type: '0',
+			payrollCycles: 'weekly',
+			isIncentiveTaxIncluded: 'true',
+		},
+		mode: 'onBlur',
+	})
+
+	const [points, setPoints] = useState()
+
+	useEffect(() => {
+		fetchPoints()
+	}, [])
+
+	const fetchPoints = async () => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${userId}/point`).then(async (response) => {
+			const result = await response.json()
+
+			setPoints(result)
+		})
+	}
+
+	const searchPoints = () => {}
+
+	const downloadExcel = () => {
+		// TODO: excel 추출
+	}
+
+	// TODO: response 내역 확인 후 테이블 렌더링
+	// Point DTO{
+	// 	id: string
+	// 	type: $Enums.PointChangeType
+	// 	created_at: Date
+	// 	point: number
+	// 	status: boolean
+	// 	contract_id: string
+	// 	user_id: string | null
+	// }
+
+	const pointTypes = [
+		{ label: '', value: 'recharging' },
+		{ label: '공고수수료', value: 'redeem' },
+		{ label: '포인트구매', value: 'admin_add' },
+		{ label: '포인트소모', value: 'admin_subtract' },
+	]
+
+	const getMatchLabel = (type) => {
+		const index = pointTypes.indexOf((item) => item.value === type)
+
+		return index > -1 ? pointTypes[index].label : '-'
+	}
+
 	return (
 		<div className="wrap pro_form form_page">
 			<div className="content_area">
@@ -12,10 +71,8 @@ export const MyPaymentView = ({ cndEndPoint, ...props }) => {
 								style={{ width: '7rem', textAlignLast: 'center' }}
 								aria-label="Default select example"
 								id="filter1"
-								onChange="getList();">
-								<option value="0" selected="">
-									전체
-								</option>
+								{...register('type')}>
+								<option value="0">전체</option>
 								<option value="1">공고수수료</option>
 								<option value="2">포인트구매</option>
 								<option value="3">포인트소모</option>
@@ -39,22 +96,26 @@ export const MyPaymentView = ({ cndEndPoint, ...props }) => {
 						</div>
 						<div className="col-auto cmb-10" style={{ paddingBottom: '0.3rem' }}>
 							<input
+								id="start"
 								type="date"
 								className="underbarInput"
-								id="start"
-								min=" 2021-01-01"
+								min="2021-01-01"
+								{...register('startAt')}
 							/>
 							<span>~</span>
 							<input
+								id="end"
 								type="date"
 								className="underbarInput"
-								id="end"
 								min="2021-01-01"
+								{...register('endAt')}
 							/>
 						</div>
 
 						<div className="col-auto cmb-10">
 							<button
+								id="exceldownload"
+								name="exceldownload"
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
 								style={{
 									width: '7rem',
@@ -62,9 +123,7 @@ export const MyPaymentView = ({ cndEndPoint, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								name="exceldownload"
-								id="exceldownload"
-								onClick="downExcel()">
+								onClick={downloadExcel}>
 								엑셀 다운로드
 							</button>
 						</div>
@@ -84,95 +143,16 @@ export const MyPaymentView = ({ cndEndPoint, ...props }) => {
 								</tr>
 							</thead>
 							<tbody id="pointTableBody">
-								<tr>
-									<td>공고 수수료</td>
-									<td>2023-10-06 18:42:55</td>
-									<td>공고작성 수수료</td>
-									<td>33 포인트 소모</td>
-									<td>스포이음</td>
-									<td>33 P</td>
-								</tr>
-
-								<tr>
-									<td>공고 수수료</td>
-									<td>2023-10-06 16:39:00</td>
-									<td>공고작성 수수료</td>
-									<td>33 포인트 소모</td>
-									<td>스포이음</td>
-									<td>33 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2023-10-04 11:54:21</td>
-									<td>관리자에게 확인요청</td>
-									<td>110 포인트 소모</td>
-									<td>없음</td>
-									<td>110 P</td>
-								</tr>
-
-								<tr>
-									<td>공고 수수료</td>
-									<td>2023-10-02 16:11:39</td>
-									<td>공고작성 수수료</td>
-									<td>33 포인트 소모</td>
-									<td>스포이음</td>
-									<td>33 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2023-04-04 11:20:54</td>
-									<td>이진영님과 장기계약체결</td>
-									<td>403 포인트 소모</td>
-									<td>이진영</td>
-									<td>403 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2022-08-10 18:10:32</td>
-									<td>서길용님과 장기계약체결</td>
-									<td>297 포인트 소모</td>
-									<td>서길용</td>
-									<td>297 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2022-07-08 12:05:51</td>
-									<td>서길용님과 단일계약체결</td>
-									<td>99 포인트 소모</td>
-									<td>서길용</td>
-									<td>99 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2022-06-15 18:12:38</td>
-									<td>서길용님과 단일계약체결</td>
-									<td>99 포인트 소모</td>
-									<td>서길용</td>
-									<td>99 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2022-05-18 18:32:45</td>
-									<td>강정훈님과 단일계약체결</td>
-									<td>99 포인트 소모</td>
-									<td>강정훈</td>
-									<td>99 P</td>
-								</tr>
-
-								<tr>
-									<td>스포이음 계약수수료</td>
-									<td>2022-04-07 21:20:04</td>
-									<td>님과 단일계약체결</td>
-									<td>99 포인트 소모</td>
-									<td></td>
-									<td>99 P</td>
-								</tr>
+								{points?.map((item) => (
+									<tr>
+										<th>{getMatchLabel(item?.type)}</th>
+										<th>{item?.created_at}</th>
+										<th>{`${item?.contract?.name}님과 ...`}</th>
+										<th>{`${item?.point}포인트 사용`}</th>
+										<th>{item?.contract?.name}</th>
+										<th>{item?.point}</th>
+									</tr>
+								))}
 							</tbody>
 						</table>
 					</div>
