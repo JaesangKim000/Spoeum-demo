@@ -1,9 +1,11 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, REG_PASSWORD, setCookie } from '../../utils'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, REG_PASSWORD, setCookie } from '../../utils'
 
 export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
 	const onSubmit = async (data) => {
 		console.log(data)
@@ -11,7 +13,7 @@ export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 		const input = { ...data }
 
 		// TODO
-		await fetch(`${API_ENDPOINT}/users/my-page/${userId}/bank-account`, {
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/bank-account`, {
 			method: 'PATCH',
 			headers: {
 				contentType: 'application/json',
@@ -57,9 +59,7 @@ export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 											required: true,
 											validate: (bankName) => bankName !== '0',
 										})}>
-										<option value="0">
-											은행 선택
-										</option>
+										<option value="0">은행 선택</option>
 										<option value="35">경남은행</option>
 
 										<option value="29">광주은행</option>

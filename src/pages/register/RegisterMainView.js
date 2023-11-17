@@ -47,11 +47,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			// TODO : checkEmail api
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
 				body: JSON.stringify({ email }),
 			})
 				.then(async (response) => {
 					const result = await response.json()
-					console.log(result)
+
 					if (result.success) {
 						setValue('checkId', true)
 					} else {
@@ -122,14 +125,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											* 아이디 (이메일)
 										</label>
 										<div className="d-flex">
-											{/*<input*/}
-											{/*	id="rg002_checkId"*/}
-											{/*	type="checkbox"*/}
-											{/*	className="d-none"*/}
-											{/*	{...register('checkId', {*/}
-											{/*		required: true,*/}
-											{/*	})}*/}
-											{/*/>*/}
+											<input
+												id="rg002_checkId"
+												type="checkbox"
+												className="d-none"
+												{...register('checkId', {
+													required: true,
+												})}
+											/>
 											<input
 												id="rg002_id"
 												type="email"
@@ -149,18 +152,18 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													},
 												})}
 											/>
-											{/*<button*/}
-											{/*	type="button"*/}
-											{/*	className="btn btn-outline-dark rg002_buttons"*/}
-											{/*	id="rg002_checkIdButton"*/}
-											{/*	// disabled={*/}
-											{/*	// 	(!!!getValues('email') &&*/}
-											{/*	// 		getValues('email')?.length === 0) ||*/}
-											{/*	// 	!!errors['email']*/}
-											{/*	// }*/}
-											{/*	onClick={checkEmail}>*/}
-											{/*	중복확인*/}
-											{/*</button>*/}
+											<button
+												type="button"
+												className="btn btn-outline-dark rg002_buttons"
+												id="rg002_checkIdButton"
+												// disabled={
+												// 	(!!!getValues('email') &&
+												// 		getValues('email')?.length === 0) ||
+												// 	!!errors['email']
+												// }
+												onClick={checkEmail}>
+												중복확인
+											</button>
 										</div>
 									</div>
 									<div className="rg002_inputBox">

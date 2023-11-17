@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor } from '../../utils'
+import { changeStyleColor, DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
 import { type } from '@testing-library/user-event/dist/type'
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
@@ -16,12 +16,16 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 
 	const [points, setPoints] = useState()
 
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
 	useEffect(() => {
 		fetchPoints()
 	}, [])
 
 	const fetchPoints = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${userId}/point`).then(async (response) => {
+		const userId = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME).id
+
+		await fetch(`${API_ENDPOINT}/users/my-page/${user?.id}/point`).then(async (response) => {
 			const result = await response.json()
 
 			setPoints(result)

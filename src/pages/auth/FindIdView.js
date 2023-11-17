@@ -15,7 +15,7 @@ export const FindIdView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/auth/findmyid`, {
 			method: 'POST',
 			headers: {
-				contentType: 'application/json',
+				'Content-Type': 'application/json',
 			},
 		})
 			.then(async (response) => {

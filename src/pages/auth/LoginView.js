@@ -16,7 +16,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/auth/signin`, {
 			method: 'POST',
 			headers: {
-				contentType: 'application/json',
+				'Content-Type': 'application/json',
 			},
 			body: JSON.stringify(input),
 		})

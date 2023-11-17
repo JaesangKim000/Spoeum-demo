@@ -19,9 +19,9 @@ export const ResetPasswordView = ({ ...props }) => {
 		// TODO: resat password
 		// await fetch(`${API_ENDPOINT}/auth/`, {
 		// 	method: 'POST',
-		// 	headers: {
-		// 		contentType: 'application/json',
-		// 	},
+		// headers: {
+		// 	'Content-Type': 'application/json',
+		// },
 		// 	body: JSON.stringify(input),
 		// })
 		// 	.then(async (response) => {

@@ -34,7 +34,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
 			headers: {
-				contentType: 'application/json',
+				'Content-Type': 'application/json',
 			},
 			body: JSON.stringify(input),
 		})

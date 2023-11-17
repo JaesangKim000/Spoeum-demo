@@ -48,7 +48,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/users/agency`, {
 			method: 'POST',
 			headers: {
-				contentType: 'application/json',
+				'Content-Type': 'application/json',
 			},
 			body: JSON.stringify(input),
 		})
