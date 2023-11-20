@@ -66,7 +66,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						handleMessageModalOpen(true)
 						clearErrors('email')
 					} else {
-						setMessageModalContent(result.message)
+						setMessageModalContent('사용할 수 없는 아이디 입니다.')
 						handleMessageModalOpen(true)
 						setError('email', {
 							type: 'custom',
