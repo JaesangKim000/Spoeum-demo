@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
+import Button from 'react-bootstrap/Button'
 
 export const MessageModal = ({ modalVisible, content, onClose, ...props }) => {
 	return (
@@ -11,17 +12,16 @@ export const MessageModal = ({ modalVisible, content, onClose, ...props }) => {
 			aria-labelledby="messageModalLabel"
 			aria-hidden="true"
 			show={modalVisible}
-			onHide={onClose}>
-			<div className="modal-dialog modal-dialog-centered">
-				<div className="modal-content">
-					<div className="modal-body">{content}</div>
-					<div className="modal-footer py-1">
-						<button type="button" className="btn btn-warning btn-sm" onClick={onClose}>
-							확인
-						</button>
-					</div>
-				</div>
-			</div>
+			onHide={onClose}
+			size="sm"
+			centered>
+			{/* <Modal.Body>텍스트가 들어오는 부분 테스트</Modal.Body> */}
+			<Modal.Body>{content}</Modal.Body>
+			<Modal.Footer className="py-1">
+				<Button variant="warning" size="sm" onClick={onClose}>
+					확인
+				</Button>
+			</Modal.Footer>
 		</Modal>
 	)
 }
