@@ -63,20 +63,17 @@ export const Header = ({ auth, ...props }) => {
 					</button>
 					<div className="collapse navbar-collapse" id="navbarNavAltMarkup">
 						<div className="navbar-nav">
-							{/*<a className="nav-link active" aria-current="page" href="#">회사소개</a>*/}
 							<Link to="/about" as="/about" className="nav-link">
-								스포이음 소개
+								회사소개
 							</Link>
 							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
-								매칭 서비스
+								매칭서비스
 							</Link>
 							<Link to="/training-program" as="/traning-program" className="nav-link">
-								투어캐디
-								<br />
-								아카데미
+								투어캐디어 아카데미
 							</Link>
 							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
-								구인/구인 공고
+								구인 / 구직
 							</Link>
 							<Link to="/faq" as="/faq" className="nav-link">
 								자주 묻는 질문
