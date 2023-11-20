@@ -13,6 +13,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		getValues,
 		setValue,
 		setError,
+		clearErrors,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({ mode: 'onBlur' })
@@ -62,6 +63,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					if (result.success) {
 						setMessageModalContent(result.message)
 						handleMessageModalOpen(true)
+						clearErrors('email')
 					} else {
 						setMessageModalContent(result.message)
 						handleMessageModalOpen(true)
