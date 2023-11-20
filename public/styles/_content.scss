@@ -162,13 +162,6 @@
 		position: relative;
 	}
 
-	.tcwbg_bgBox.washRequest_topBg {
-		background-image: url('/images/web_cu_wash_request_002_001_bg.png');
-		background-position: center 24%;
-		background-size: cover;
-		background-repeat: no-repeat;
-	}
-
 	.tcwbg_title .bg_linearGradient_01 {
 		font-weight: normal;
 	}
@@ -726,14 +719,14 @@
 	.request_checkbox_img {
 		width: 32px;
 		height: 32px;
-		background-image: url('/images/register-pro-001-checkbox-gray.png');
+		background-image: url('../images/register-pro-001-checkbox-gray.png');
 		background-position: center;
 		background-repeat: no-repeat;
 		background-size: contain;
 	}
 
 	.request_checkbox:checked + label .request_checkbox_img {
-		background-image: url('/images/register-pro-001-checkbox-bk.png');
+		background-image: url('../images/register-pro-001-checkbox-bk.png');
 	}
 
 	.request_checkbox_outer {
@@ -2861,10 +2854,6 @@
 		font-style: normal;
 		line-height: 1.2;
 		letter-spacing: -1.25px;
-		&.text-left {
-			max-width: 600px;
-			margin: 0 auto;
-		}
 	}
 
 	.curriculumImg {
@@ -2937,5 +2926,79 @@
 		.curriculumBox img {
 			max-width: 100%;
 		}
+	}
+}
+
+.contract_page {
+	.container {
+		max-width: 1000px;
+		margin-top: 3rem;
+		margin-bottom: 3rem;
+		padding: 3rem;
+	}
+
+	.mainTitle {
+		font-size: 2rem;
+		font-weight: bold;
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.title {
+		font-size: 1.25rem;
+		font-weight: bold;
+		margin-bottom: 1rem;
+	}
+
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		counter-reset: olNumber;
+	}
+
+	ol > li {
+		counter-increment: olNumber;
+		padding-left: 1rem;
+		margin-bottom: 1rem;
+		margin-left: 0.5rem;
+		text-indent: -0.5rem;
+	}
+
+	ol > li:before {
+		content: counter(olNumber) '.';
+		padding-right: 0.5rem;
+		font-weight: bold;
+	}
+
+	ol > ul {
+		margin-left: 1rem;
+	}
+
+	.liTable {
+		width: calc(100% - 1.5rem);
+		margin-left: 3rem;
+		vertical-align: middle;
+		text-align: center;
+	}
+
+	.float-btn {
+		position: fixed;
+		bottom: 1rem;
+		right: 20%;
+	}
+	@media screen and (max-width: 768px) {
+		.float-btn {
+			right: 2rem;
+		}
+	}
+	.float-btn button {
+		font-size: 1.5rem;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		border: none;
+		background-color: #11a322;
+		color: #fff;
 	}
 }
