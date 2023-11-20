@@ -53,6 +53,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
 				headers: {
+					Accept: '*/*',
 					'Content-Type': 'application/json',
 				},
 				body: JSON.stringify({ email }),
