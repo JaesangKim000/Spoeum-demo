@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { REG_EMAIL, REG_PASSWORD } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
+import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -12,12 +13,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		getValues,
 		setValue,
 		setError,
+		clearErrors,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({ mode: 'onBlur' })
-
 	const [userType, setUserType] = useState('')
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
+
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
 
 	useEffect(() => {
 		const userType = localStorage.getItem('userType')
@@ -47,20 +52,30 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			// TODO : checkEmail api
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
 				body: JSON.stringify({ email }),
 			})
 				.then(async (response) => {
 					const result = await response.json()
-					console.log(result)
+
 					if (result.success) {
-						setValue('checkId', true)
+						setMessageModalContent(result.message)
+						handleMessageModalOpen(true)
+						clearErrors('email')
 					} else {
-						setError('email', { type: 'custom', message: '사용중인 이메일 입니다.' })
+						setMessageModalContent(result.message)
+						handleMessageModalOpen(true)
+						setError('email', {
+							type: 'custom',
+							message: '사용할 수 없는 이메일 입니다.',
+						})
 					}
 				})
 				.catch((errors) => {
 					console.log(errors)
-					// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+					setError('email', { type: 'custom', message: '사용할 수 없는 이메일 입니다.' })
 				})
 		} else {
 			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
@@ -82,6 +97,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 
 		setValue(fieldName, !checked)
 	}
+
+	// modal
+	const handleMessageModalClose = () => setMessageModalVisible(false)
+	const handleMessageModalOpen = () => setMessageModalVisible(true)
 
 	return (
 		<div className="wrap register_page form_page">
@@ -122,14 +141,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											* 아이디 (이메일)
 										</label>
 										<div className="d-flex">
-											{/*<input*/}
-											{/*	id="rg002_checkId"*/}
-											{/*	type="checkbox"*/}
-											{/*	className="d-none"*/}
-											{/*	{...register('checkId', {*/}
-											{/*		required: true,*/}
-											{/*	})}*/}
-											{/*/>*/}
 											<input
 												id="rg002_id"
 												type="email"
@@ -149,18 +160,18 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													},
 												})}
 											/>
-											{/*<button*/}
-											{/*	type="button"*/}
-											{/*	className="btn btn-outline-dark rg002_buttons"*/}
-											{/*	id="rg002_checkIdButton"*/}
-											{/*	// disabled={*/}
-											{/*	// 	(!!!getValues('email') &&*/}
-											{/*	// 		getValues('email')?.length === 0) ||*/}
-											{/*	// 	!!errors['email']*/}
-											{/*	// }*/}
-											{/*	onClick={checkEmail}>*/}
-											{/*	중복확인*/}
-											{/*</button>*/}
+											<button
+												type="button"
+												className="btn btn-outline-dark rg002_buttons"
+												id="rg002_checkIdButton"
+												// disabled={
+												// 	(!!!getValues('email') &&
+												// 		getValues('email')?.length === 0) ||
+												// 	!!errors['email']
+												// }
+												onClick={checkEmail}>
+												중복확인
+											</button>
 										</div>
 									</div>
 									<div className="rg002_inputBox">
@@ -492,6 +503,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			<ModalServiceAlert />
 			<ModalTerm />
 			<ModalPP />
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

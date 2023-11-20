@@ -1,4 +1,34 @@
-export const MyAccountView = ({ ...props }) => {
+import React from 'react'
+import { useForm } from 'react-hook-form'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, REG_PASSWORD, setCookie } from '../../utils'
+
+export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
+	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+	const onSubmit = async (data) => {
+		console.log(data)
+
+		const input = { ...data }
+
+		// TODO
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/bank-account`, {
+			method: 'PATCH',
+			headers: {
+				contentType: 'application/json',
+			},
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success) {
+				}
+			})
+			.catch((errors) => {})
+	}
+
 	return (
 		<div className="wrap">
 			<div className="content_area">
@@ -20,16 +50,17 @@ export const MyAccountView = ({ ...props }) => {
 							<div className="row align-items-end">
 								<div className="col-auto cmb-10">
 									<select
+										id="bankSelect"
+										defaultValue={'0'}
+										aria-label="Default select example"
 										className="form-select rounded-pill"
 										style={{ width: '7rem' }}
-										aria-label="Default select example"
-										id="bankSelect">
-										<option selected="" value="">
-											은행 선택
-										</option>
-										<option value="35" selected="">
-											경남은행
-										</option>
+										{...register('bankName', {
+											required: true,
+											validate: (bankName) => bankName !== '0',
+										})}>
+										<option value="0">은행 선택</option>
+										<option value="35">경남은행</option>
 
 										<option value="29">광주은행</option>
 
@@ -91,7 +122,9 @@ export const MyAccountView = ({ ...props }) => {
 										className="underbarInput"
 										id="reg_bank_onername"
 										placeholder="예금주 입력"
-										value="예금주"
+										{...register('name', {
+											required: true,
+										})}
 									/>
 								</div>
 
@@ -102,7 +135,9 @@ export const MyAccountView = ({ ...props }) => {
 										style={{ width: '80%' }}
 										id="reg_bank_num"
 										placeholder="계좌번호 -없이 숫자만 입력해 주세요"
-										value="1231231234"
+										{...register('accountNumber', {
+											required: true,
+										})}
 									/>
 								</div>
 

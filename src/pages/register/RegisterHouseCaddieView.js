@@ -38,7 +38,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
 			method: 'POST',
 			headers: {
-				contentType: 'application/json',
+				'Content-Type': 'application/json',
 			},
 			body: JSON.stringify(input),
 		})

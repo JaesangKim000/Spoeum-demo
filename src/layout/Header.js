@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie } from '../utils'
 
 export const Header = ({ auth, ...props }) => {
+	const navigate = useNavigate()
+
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
 	const [mobileSideMenuOuter, setMobileSideMenuOuter] = useState(null)
@@ -35,6 +38,11 @@ export const Header = ({ auth, ...props }) => {
 	}
 
 	const onClickTopAlertEsc = () => setTopAlertEsc(true)
+
+	const onClickLogout = () => {
+		removeCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+		navigate('/')
+	}
 
 	return (
 		<header>
@@ -260,7 +268,7 @@ export const Header = ({ auth, ...props }) => {
 										</p>
 									</a>
 
-									<a href="./common/auth/logout.php">
+									<a onClick={onClickLogout}>
 										<p className="onlyMobile mblogoutF">로그아웃</p>
 									</a>
 								</div>

@@ -9,11 +9,10 @@ export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
 		fetchNotices()
 	}, [])
 
-	const fetchNotices = async () => {
+	const fetchNotices = async () =>
 		await fetch(`${API_ENDPOINT}/boards/notice`).then((response) => {
 			setNoticeList(response.body)
 		})
-	}
 
 	const onChangeSearchKeyword = (event) => {
 		setSearchKeyword(event.target.value)
@@ -69,7 +68,7 @@ export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
 						공지사항 <span id="noticecnt">{noticeList?.length || 0}</span>개
 					</p>
 
-					<Collapse />
+					<Collapse dataSource={noticeList} />
 
 					<div className="pboardcount" id="pboardcount">
 						<a href="javascript: void(0)" className="selected">
