@@ -62,7 +62,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					const result = await response.json()
 
 					if (result.success) {
-						setMessageModalContent(result.message)
+						setMessageModalContent('사용할 수 있는 아이디 입니다.')
 						handleMessageModalOpen(true)
 						clearErrors('email')
 					} else {
@@ -70,13 +70,13 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						handleMessageModalOpen(true)
 						setError('email', {
 							type: 'custom',
-							message: '사용할 수 없는 이메일 입니다.',
+							message: '사용할 수 없는 아이디 입니다.',
 						})
 					}
 				})
 				.catch((errors) => {
 					console.log(errors)
-					setError('email', { type: 'custom', message: '사용할 수 없는 이메일 입니다.' })
+					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
 				})
 		} else {
 			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
