@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { REG_EMAIL, REG_PASSWORD } from '../../utils'
+import { REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
@@ -46,22 +46,23 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const checkEmail = async () => {
+	const checkEmail = async (event) => {
+		event.preventDefault()
+		event.stopPropagation()
+
 		const email = getValues('email')
 		if (!!email && email.length > 0) {
 			// TODO : checkEmail api
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-				},
+				headers: FETCH_HEADER_OPTIONS,
 				body: JSON.stringify({ email }),
 			})
 				.then(async (response) => {
 					const result = await response.json()
 
 					if (result.success) {
-						setMessageModalContent(result.message)
+						setMessageModalContent('사용할 수 있는 아이디 입니다.')
 						handleMessageModalOpen(true)
 						clearErrors('email')
 					} else {
@@ -69,13 +70,13 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						handleMessageModalOpen(true)
 						setError('email', {
 							type: 'custom',
-							message: '사용할 수 없는 이메일 입니다.',
+							message: '사용할 수 없는 아이디 입니다.',
 						})
 					}
 				})
 				.catch((errors) => {
 					console.log(errors)
-					setError('email', { type: 'custom', message: '사용할 수 없는 이메일 입니다.' })
+					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
 				})
 		} else {
 			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
