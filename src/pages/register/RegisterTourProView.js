@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import Button from 'react-bootstrap/Button'
 
-import { changeStyleColor } from '../../utils'
+import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
 import { ModalHeader } from 'react-bootstrap'
 import { MessageModal } from '../../components/MessageModal'
 import { getValue } from '@testing-library/user-event/dist/utils'
@@ -39,9 +39,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
+			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
