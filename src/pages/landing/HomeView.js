@@ -1,8 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, Collapse } from '../../components'
 
+import Modal from 'react-bootstrap/Modal'
+import Button from 'react-bootstrap/Button'
+
 export const HomeView = ({ ...props }) => {
+	const [popUpVisible, setPopUpVisible] = useState(true)
+
+	const handleClosePopup = () => setPopUpVisible(false)
+
 	return (
 		<div className="wrap index_page notice_page">
 			<div className="visual_area">
@@ -261,6 +268,47 @@ export const HomeView = ({ ...props }) => {
 					</section>
 				</section>
 			</div>
+
+			<ModalPopup modalVisible={popUpVisible} onClose={handleClosePopup} />
 		</div>
+	)
+}
+
+const ModalPopup = ({ modalVisible, onClose, ...props }) => {
+	return (
+		<Modal
+			id="messageModal"
+			className="messageModal"
+			backdrop="static"
+			tabIndex="-1"
+			show={modalVisible}
+			onHide={onClose}
+			size="md"
+			centered>
+			<Modal.Body>
+				<div style={{ marginBottom: '16px', textAlign: 'right' }}>
+					<button
+						type="button"
+						className="btn-close"
+						aria-label="Close"
+						onClick={onClose}
+					/>
+				</div>
+				<div style={{ textAlign: 'center' }}>
+					<img
+						src={`/images/applyAducation.jpeg`}
+						alt="img"
+						className="w-100 mb-5rem onlyPc"
+					/>
+					<a
+						href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
+						target="_blank"
+						className="btn btn-lg btn-secondary btnDownload"
+						style={{ marginTop: '16px' }}>
+						참가 신청하기
+					</a>
+				</div>
+			</Modal.Body>
+		</Modal>
 	)
 }
