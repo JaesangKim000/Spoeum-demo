@@ -43,14 +43,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const checkEmail = async (event) => {
-		if (!!errors['email']) {
-			console.log(errors['email'])
-			handleMessageModalOpen(errors['email'].message)
-		}
-
-		const email = getValues('email')
-		if (!!email && email.length > 0) {
+		if (!!!errors['email']) {
 			// TODO : checkEmail api
+			const email = getValues('email')
+
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
 				headers: FETCH_HEADER_OPTIONS,
@@ -60,16 +56,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					const result = await response.json()
 
 					if (result.success) {
-						setMessageModalContent('사용할 수 있는 아이디 입니다.')
-						handleMessageModalOpen(true)
-						clearErrors('email')
+						setValue('checkEmail', true)
+						handleMessageModalOpen('사용할 수 있는 아이디 입니다.')
+						clearErrors(['email', 'checkEmail'])
 					} else {
-						setMessageModalContent('사용할 수 없는 아이디 입니다.')
-						handleMessageModalOpen(true)
-						setError('email', {
+						setError('checkEmail', {
 							type: 'custom',
 							message: '사용할 수 없는 아이디 입니다.',
 						})
+						handleMessageModalOpen('사용할 수 없는 아이디 입니다.')
 					}
 				})
 				.catch((errors) => {
@@ -77,7 +72,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
 				})
 		} else {
-			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
+			setError('email', { type: 'custom', message: '이메일을 정확히 입력하세요.' })
+			handleMessageModalOpen('이메일을 정확히 입력하세요.')
 		}
 	}
 
@@ -133,7 +129,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
-												<img src={`/images/register-pro-001-editicn.png`} />
+												<img
+													src={`/images/register-pro-001-editicn.png`}
+													alt="userProfileImage"
+												/>
 												<input
 													id="userProfileImageChange"
 													type="file"
@@ -149,6 +148,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											* 아이디 (이메일)
 										</label>
 										<div className="d-flex">
+											<input
+												id="rg002_checkId"
+												type="checkbox"
+												className="d-none"
+												{...register('checkEmail', {
+													required: true,
+													validate: (checkEmail) => checkEmail,
+												})}
+											/>
 											<input
 												id="rg002_id"
 												type="email"
