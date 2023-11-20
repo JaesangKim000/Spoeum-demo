@@ -20,10 +20,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	const [userType, setUserType] = useState('')
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
 
-	// modal
-	const [messageModalVisible, setMessageModalVisible] = useState(false)
-	const [messageModalContent, setMessageModalContent] = useState('')
-
 	useEffect(() => {
 		const userType = localStorage.getItem('userType')
 
@@ -47,8 +43,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const checkEmail = async (event) => {
-		event.preventDefault()
-		event.stopPropagation()
+		if (!!errors['email']) {
+			console.log(errors['email'])
+			handleMessageModalOpen(errors['email'].message)
+		}
 
 		const email = getValues('email')
 		if (!!email && email.length > 0) {
@@ -100,8 +98,17 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	// modal
-	const handleMessageModalClose = () => setMessageModalVisible(false)
-	const handleMessageModalOpen = () => setMessageModalVisible(true)
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
 
 	return (
 		<div className="wrap register_page form_page">
@@ -157,7 +164,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													required: true,
 													pattern: {
 														value: REG_EMAIL,
-														message: '이메일 형식에 맞지 않습니다.',
+														message: '이메일을 정확히 입력하세요.',
 													},
 												})}
 											/>
