@@ -52,6 +52,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			// TODO : checkEmail api
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
+				mode: 'cors',
 				headers: {
 					Accept: '*/*',
 					'Content-Type': 'application/json',
