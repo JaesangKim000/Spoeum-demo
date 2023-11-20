@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { REG_EMAIL, REG_PASSWORD } from '../../utils'
+import { REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
@@ -46,17 +46,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const checkEmail = async () => {
+	const checkEmail = async (event) => {
+		event.preventDefault()
+		event.stopPropagation()
+
 		const email = getValues('email')
 		if (!!email && email.length > 0) {
 			// TODO : checkEmail api
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
-				mode: 'cors',
-				headers: {
-					Accept: '*/*',
-					'Content-Type': 'application/json',
-				},
+				headers: FETCH_HEADER_OPTIONS,
 				body: JSON.stringify({ email }),
 			})
 				.then(async (response) => {
