@@ -5,6 +5,7 @@
   "scripts": {
     "start:dev": "env-cmd -f .env.development react-scripts start",
     "start:prod": "env-cmd -f .env.production react-scripts start",
+    "start:pm2": "NODE_ENV=production pm2 start ecosystem.config.js --only spoeum_client_fe --env NODE_ENV",
     "build:dev": "env-cmd -f .env.development react-scripts build",
     "build:prod": "env-cmd -f .env.production react-scripts build",
     "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000"
