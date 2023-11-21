@@ -16,7 +16,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		clearErrors,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({ mode: 'onBlur' })
+	} = useForm({
+		defaultValues: {
+			checkEmail: false,
+		},
+		mode: 'onBlur',
+	})
 	const [userType, setUserType] = useState('')
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
 
@@ -42,9 +47,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
+	const onInvalidForm = (errors) => {}
+
 	const checkEmail = async (event) => {
 		if (!!!errors['email']) {
-			// TODO : checkEmail api
 			const email = getValues('email')
 
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
@@ -87,7 +93,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setIsCertificationVisible(true)
 	}
 
-	const onCheckboxClick = (fieldName) => (event) => {
+	const onAgreeCheckboxClick = (fieldName) => (event) => {
 		const checked = getValues(fieldName)
 
 		setValue(fieldName, !checked)
@@ -114,7 +120,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
+						onSubmit={handleSubmit(onSubmit, onInvalidForm)}>
 						<div className="container register002" id="rg002Container">
 							<p className="form_topTitle">회원가입</p>
 							<div className="card">
@@ -154,7 +160,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												className="d-none"
 												{...register('checkEmail', {
 													required: true,
-													validate: (checkEmail) => checkEmail,
+													validate: {
+														checkDuplicate: (checkEmail) => checkEmail,
+														message: '중복확인을 해주세요.',
+													},
 												})}
 											/>
 											<input
@@ -169,7 +178,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														: ''
 												}`}
 												{...register('email', {
-													required: true,
+													required: '이메일을 정확히 입력하세요.',
 													pattern: {
 														value: REG_EMAIL,
 														message: '이메일을 정확히 입력하세요.',
@@ -206,9 +215,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('password', {
-												required: true,
+												required: '비밀번호는 6~16글자로 입력해 주세요.',
 												pattern: {
 													value: REG_PASSWORD,
+													message: '비밀번호는 6~16글자로 입력해 주세요.',
 												},
 											})}
 										/>
@@ -224,12 +234,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('checkedPassword', {
-												required: true,
+												required: '비밀번호를 확인해 주세요.',
 												pattern: {
 													value: REG_PASSWORD,
+													message: '비밀번호는 6~16글자로 입력해 주세요.',
 												},
-												validate: (checkedPassword) =>
-													getValues('password') === checkedPassword,
+												validate: {
+													checkPassword: (checkedPassword) =>
+														getValues('password') === checkedPassword,
+													message: '비밀번호를 확인해 주세요.',
+												},
 											})}
 										/>
 									</div>
@@ -257,7 +271,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('name', {
-																	required: true,
+																	required:
+																		'이름을 입력해 주세요.',
 																})}
 															/>
 														</div>
@@ -284,7 +299,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('lastName', {
-																	required: true,
+																	required:
+																		'영문 성을 입력해 주세요.',
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
@@ -305,7 +321,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('firstName', {
-																	required: true,
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
@@ -464,7 +479,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												}`}
 												alt="serviceAgreement"
 												id="rg002_checkServiceAgreeImg"
-												onClick={onCheckboxClick('notification')}
+												onClick={onAgreeCheckboxClick('notification')}
 											/>
 										</div>
 									</div>
@@ -497,7 +512,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											}`}
 											alt="checkAgree"
 											id="rg002_checkAgreeImg"
-											onClick={onCheckboxClick('checkAgree')}
+											onClick={onAgreeCheckboxClick('checkAgree')}
 										/>
 									</div>
 									<div className="col-12">
