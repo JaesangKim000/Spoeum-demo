@@ -49,7 +49,7 @@ export const Header = ({ auth, ...props }) => {
 			{/*TOP menu*/}
 			<nav className="navbar navbar-expand-lg navbar-light bg-light">
 				<div className="container-fluid">
-					<Link to="/" as="/" className="navbar-brand">
+					<Link to="/" className="navbar-brand">
 						<img
 							src={`/images/main_001_toplogo.png`}
 							alt="SPOEUM"
@@ -63,33 +63,32 @@ export const Header = ({ auth, ...props }) => {
 					</button>
 					<div className="collapse navbar-collapse" id="navbarNavAltMarkup">
 						<div className="navbar-nav">
-							<Link to="/about" as="/about" className="nav-link">
+							<Link to="/about" className="nav-link">
 								회사소개
 							</Link>
-							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
+							<Link to="/matching-agency" className="nav-link">
 								매칭서비스
 							</Link>
-							<Link to="/training-program" as="/traning-program" className="nav-link">
+							<Link to="/training-program" className="nav-link">
 								투어캐디 아카데미
 							</Link>
-							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
+							<Link to="/matching-agency" className="nav-link">
 								구인 / 구직
 							</Link>
-							<Link to="/faq" as="/faq" className="nav-link">
+							<Link to="/faq" className="nav-link">
 								자주 묻는 질문
 							</Link>
-							<Link to="/notice" as="/notice" className="nav-link">
+							<Link to="/notice" className="nav-link">
 								공지사항
 							</Link>
 						</div>
 						<div className="nav-buttonBox">
 							<Link
 								to="/register"
-								as="/register"
 								className="btn btn-lg btn-outline-warning">
 								회원가입
 							</Link>
-							<Link to="/login" as="/login" className="btn btn-lg btn-warning">
+							<Link to="/login" className="btn btn-lg btn-warning">
 								로그인
 							</Link>
 						</div>

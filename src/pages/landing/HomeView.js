@@ -1,14 +1,19 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
-import Button from 'react-bootstrap/Button'
 
 export const HomeView = ({ ...props }) => {
+	const navigate = useNavigate()
+
 	const [popUpVisible, setPopUpVisible] = useState(true)
 
 	const handleClosePopup = () => setPopUpVisible(false)
+
+	const handleCarouselBtn = () => {
+		navigate('/register')
+	}
 
 	return (
 		<div className="wrap index_page notice_page">
@@ -37,11 +42,11 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												프로골프 투어에 필요한 전문인력 매칭 플랫폼입니다.
 											</p>
-											<Link to="/register">
-												<button className="btn btn-dark goToRegister">
-													스포이음 가입 바로가기
-												</button>
-											</Link>
+											<button
+												className="btn btn-dark"
+												onClick={handleCarouselBtn}>
+												스포이음 가입 바로가기
+											</button>
 										</div>
 									</div>
 									<div
@@ -58,11 +63,11 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												서비스를 제공합니다.
 											</p>
-											<Link to="/register">
-												<button className="btn btn-dark goToRegister">
-													스포이음 가입 바로가기
-												</button>
-											</Link>
+											<button
+												className="btn btn-dark"
+												onClick={handleCarouselBtn}>
+												스포이음 가입 바로가기
+											</button>
 										</div>
 									</div>
 									<div data-bs-target="#carousel_1" data-bs-slide-to="2">
@@ -74,11 +79,11 @@ export const HomeView = ({ ...props }) => {
 												국내 유일 투어 캐디
 											</p>
 											<p className="carousel_1Caption_2">양성 프로그램</p>
-											<Link to="/register">
-												<button className="btn btn-dark goToRegister">
-													스포이음 가입 바로가기
-												</button>
-											</Link>
+											<button
+												className="btn btn-dark"
+												onClick={handleCarouselBtn}>
+												스포이음 가입 바로가기
+											</button>
 										</div>
 									</div>
 								</ol>
