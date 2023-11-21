@@ -70,7 +70,7 @@ export const Header = ({ auth, ...props }) => {
 								매칭서비스
 							</Link>
 							<Link to="/training-program" as="/traning-program" className="nav-link">
-								투어캐디어 아카데미
+								투어캐디 아카데미
 							</Link>
 							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
 								구인 / 구직
