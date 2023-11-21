@@ -21,16 +21,12 @@ export const HomeView = ({ ...props }) => {
 						<div className="carousel-item" id="carousel_1_1"></div>
 						<div className="carousel-item active" id="carousel_1_2"></div>
 						<div className="carousel-item" id="carousel_1_3"></div>
-						<div className="carousel-item" id="carousel_1_4"></div>
 					</div>
 					<div className="carousel_1Container">
 						<div className="container">
 							<div>
 								<ol className="carousel-indicators">
-									<div
-										data-bs-target="#carousel_1"
-										data-bs-slide-to="0"
-										className="">
+									<div data-bs-target="#carousel_1" data-bs-slide-to="0">
 										<div
 											className="carousel-caption"
 											data-bs-target="#carousel_1"
@@ -78,22 +74,6 @@ export const HomeView = ({ ...props }) => {
 												국내 유일 투어 캐디
 											</p>
 											<p className="carousel_1Caption_2">양성 프로그램</p>
-											<Link to="/register">
-												<button className="btn btn-dark goToRegister">
-													스포이음 가입 바로가기
-												</button>
-											</Link>
-										</div>
-									</div>
-									<div data-bs-target="#carousel_1" data-bs-slide-to="3">
-										<div
-											className="carousel-caption"
-											data-bs-target="#carousel_1"
-											data-bs-slide-to="3">
-											<p className="carousel_1Caption_1">2021년 투어 캐디</p>
-											<p className="carousel_1Caption_2">
-												스포이음 1기 신입생 모집
-											</p>
 											<Link to="/register">
 												<button className="btn btn-dark goToRegister">
 													스포이음 가입 바로가기
