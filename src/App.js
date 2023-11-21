@@ -95,7 +95,10 @@ function APP() {
 					path="/mypages/payment"
 					element={<MyPaymentView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-				<Route path={'/mypages/interested-hr'} element={<InterestedHumanResourcesView />} />
+				<Route
+					path={'/mypages/interested-hr'}
+					element={<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route path={'/mypages/offers'} element={<OfferListView />} />
 				<Route path={'/mypages/offers/'} element={<OfferDetailView />} />

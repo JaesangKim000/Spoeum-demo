@@ -1,4 +1,32 @@
-export const InterestedHumanResourcesView = ({ ...props }) => {
+import React, { useEffect, useState } from 'react'
+import {
+	DEFAULT_USER_SESSION_COOKIE_NAME,
+	getCookie,
+	getMatchTypeOptions,
+	userTypes,
+} from '../../utils'
+
+export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
+	const [hrList, setHrList] = useState()
+
+	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+	useEffect(() => {
+		fetchHRList()
+	}, [])
+
+	const fetchHRList = async () => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`).then(async (response) => {
+			const result = await response.json
+
+			if (result.success) {
+				setHrList(result)
+			}
+		})
+	}
+
+	const currentYear = new Date().getFullYear()
+
 	return (
 		<div className="wrap pro_form form_page">
 			<div className="content_area">
@@ -52,357 +80,69 @@ export const InterestedHumanResourcesView = ({ ...props }) => {
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						<div className="col-12 col-md-6 cmb-10 onlyPc">
-							{/*<div className="card" data-id="tahgon@naver.com" onClick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="tahgon@naver.com"
-								onClick="location.href = 'matching_caddie_detail.html'"
-								style={{ cursor: 'pointer' }}>
-								<div className="d-flex">
-									<div className="cardImage_caddie">
-										<img
-											src="upload/userImage/tahgon_naver.com/profileImg_2021-03-20_223217.jpeg"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													정재곤
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`/images/pro-main-001-like-02.png`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onClick="toggleLike('6','tahgon@naver.com');"
-												/>
-											</div>
+						{hrList?.map((caddie) => (
+							<div className={`col-12 col-md-6 cmb-10 onlyPc`}>
+								{/*<div className="col-12 col-md-6 cmb-10 onlyMobile">*/}
+								<div
+									className="card"
+									data-id={caddie.id}
+									onClick="location.href = 'matching_caddie_detail.html'"
+									style={{ cursor: 'pointer' }}>
+									<div className="d-flex">
+										<div className="cardImage_caddie">
+											<img src={caddie.profileImg} alt="profileImage" />
 										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												3 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,500,000 원
-										</button>
+										<div className="card-body mobile-card-body">
+											<div className="d-flex justify-content-between">
+												<div>
+													<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+														{getMatchTypeOptions(
+															userTypes,
+															caddie.userType,
+														)}
+													</p>
+													<p className="font-SB00 fontSize-17 color-black mb-2">
+														{caddie.name}
+													</p>
+												</div>
+												<div>
+													<img
+														src={`/images/pro-main-001-like-02.png`}
+														alt="thumbup"
+														className="button_thumup"
+														id="thumb-6"
+														onClick="toggleLike('6','tahgon@naver.com');"
+													/>
+												</div>
+											</div>
+											<p className="font-L00 fontSize-15 color-greyish-two">
+												경력
+												<span className="color-greyish-brown ms-2 me-3">
+													{currentYear - caddie.employmentYear + 1} 년차
+												</span>
+											</p>
+											<p className="font-L00 fontSize-15 color-greyish-two">
+												구단
+												<span className="color-greyish-brown ms-2">
+													{caddie.club}
+												</span>
+											</p>
+											<br />
+											{!!caddie.weeklySalaryForKPGA && (
+												<button className="btn btn-light form_titleSubButton radius-5">
+													KPGA / {caddie.weeklySalaryForKPGA} 원
+												</button>
+											)}
+											{!!caddie.weeklySalaryForKLPGA && (
+												<button className="btn btn-light form_titleSubButton radius-5">
+													KLPGA / {caddie.weeklySalaryForKLPGA} 원
+												</button>
+											)}
+										</div>
 									</div>
 								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
 							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10 onlyMobile">
-							{/*<div className="card" data-id="tahgon@naver.com" onclick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="tahgon@naver.com"
-								onClick="location.href = 'matching_caddie_detail.html'"
-								style={{ cursor: 'pointer' }}>
-								<div className="d-flex">
-									<div className="cardImage_caddie_mb">
-										<img
-											src="upload/userImage/tahgon_naver.com/profileImg_2021-03-20_223217.jpeg"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													정재곤
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`
-														'/images/pro-main-001-like-02.png'
-													`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onClick="toggleLike('6','tahgon@naver.com');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												3 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,500,000 원
-										</button>
-									</div>
-								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
-							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10 onlyPc">
-							{/*<div className="card" data-id="yoonsuk0415@naver.com" onclick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="yoonsuk0415@naver.com"
-								onClick="location.href = 'matching_caddie_detail.html'"
-								style="cursor: pointer">
-								<div className="d-flex">
-									<div className="cardImage_caddie">
-										<img
-											src="upload/userImage/yoonsuk0415_naver.com/profileImg_2022-03-15_154624.png"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													장윤석
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`
-														'/images/pro-main-001-like-02.png'
-													`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onClick="toggleLike('6','yoonsuk0415@naver.com');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												2 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,200,000 원
-										</button>
-									</div>
-								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=yoonsuk0415@naver.com" className="stretched-link"></a>*/}
-							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10 onlyMobile">
-							{/*<div className="card" data-id="yoonsuk0415@naver.com" onclick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="yoonsuk0415@naver.com"
-								onClick="location.href = 'matching_caddie_detail.html'"
-								style="cursor: pointer">
-								<div className="d-flex">
-									<div className="cardImage_caddie_mb">
-										<img
-											src="upload/userImage/yoonsuk0415_naver.com/profileImg_2022-03-15_154624.png"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													장윤석
-												</p>
-											</div>
-											<div>
-												<img
-													src={`/images/pro-main-001-like-02.png`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onClick="toggleLike('6','yoonsuk0415@naver.com');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												2 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,200,000 원
-										</button>
-									</div>
-								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=yoonsuk0415@naver.com" className="stretched-link"></a>*/}
-							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10 onlyPc">
-							{/*<div className="card" data-id="zosel6259@naver.com" onClick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="zosel6259@naver.com"
-								onClick="location.href = 'matching_caddie_detail.html'"
-								style="cursor: pointer">
-								<div className="d-flex">
-									<div className="cardImage_caddie">
-										<img
-											src="upload/userImage/zosel6259_naver.com/profileImg_2022-03-15_130540.jpg"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													서길용
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`/images/pro-main-001-like-02.png`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onClick="toggleLike('6','zosel6259@naver.com');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												2 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,332,000 원
-										</button>
-									</div>
-								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=zosel6259@naver.com" className="stretched-link"></a>*/}
-							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10 onlyMobile">
-							{/*<div className="card" data-id="zosel6259@naver.com" onClick="modalOpen(this,'suggest')">*/}
-							<div
-								className="card"
-								data-id="zosel6259@naver.com"
-								onclick="location.href = 'matching_caddie_detail.html'"
-								style="cursor: pointer">
-								<div className="d-flex">
-									<div className="cardImage_caddie_mb">
-										<img
-											src="upload/userImage/zosel6259_naver.com/profileImg_2022-03-15_130540.jpg"
-											alt="profileImage"
-										/>
-									</div>
-									<div className="card-body mobile-card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													서길용
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`/images/pro-main-001-like-02.png`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-6"
-													onclick="toggleLike('6','zosel6259@naver.com');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												2 년차
-											</span>
-										</p>
-										{/*<p className="font-L00 fontSize-15 color-greyish-two">소속<span className="color-greyish-brown ms-2">없음</span></p>*/}
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">
-												스포이음
-											</span>
-										</p>
-										<br />
-										{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,332,000 원
-										</button>
-									</div>
-								</div>
-								{/*<a href="caddie_request_detail_001_01.php?id=zosel6259@naver.com" className="stretched-link"></a>*/}
-							</div>
-						</div>
+						))}
 					</div>
 				</div>
 			</div>
