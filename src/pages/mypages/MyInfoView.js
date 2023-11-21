@@ -83,6 +83,12 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 		setValue(fieldName, !checked)
 	}
 
+	// moodal
+	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
+
+	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
+	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
+
 	return (
 		<div className="wrap form_page pro_form register_page">
 			<div className="content_area">
@@ -254,16 +260,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 									)}
 
 									<div className="row justify-content-between align-items-center cmb-30 ms-0 me-0">
-										<label className="col-auto del_label p-0">회원 탈퇴</label>
-										<button
-											type="button"
-											className="btn btn-light form_titleSubButton"
-											style={{ width: '4.5rem' }}
-											data-bs-toggle="modal"
-											data-bs-target="#withdrawBtnModal">
-											탈퇴하기
-										</button>
-										<input type="hidden" id="withdraw" name="withdraw" />
+										<label
+											className="col-auto del_label p-0"
+											onClick={handleWithDrawModalOpen}>
+											회원 탈퇴
+										</label>
 									</div>
 
 									<button type="submit" className="btn btn-dark nextPageButton">
@@ -278,7 +279,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 
 			<ModalServiceAlert />
 
-			<ModalWithDrawMember API_ENDPOINT={API_ENDPOINT} userId={user.id} />
+			<ModalWithDrawMember
+				modalVisible={withDrawModalVisible}
+				destroyUser={destroyUser}
+				onClose={handleWithDrawModalClose}
+			/>
 		</div>
 	)
 }
