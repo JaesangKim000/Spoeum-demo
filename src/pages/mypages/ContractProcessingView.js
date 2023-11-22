@@ -359,6 +359,7 @@ const ModalInfo = ({ modalVisible, onClose, ...props }) => {
 		<Modal
 			id="infoModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="refusalModalLabel"
 			aria-hidden="true"

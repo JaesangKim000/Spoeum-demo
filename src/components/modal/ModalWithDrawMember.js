@@ -11,6 +11,7 @@ export const ModalWithDrawMember = ({ modalVisible, destroyUser, onClose, ...pro
 		<Modal
 			id="withdrawBtnModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="withdrawBtnModalLabel"
 			aria-hidden="true"

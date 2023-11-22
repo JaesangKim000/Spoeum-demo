@@ -7,6 +7,7 @@ export const MessageModal = ({ modalVisible, content, onClose, ...props }) => {
 			id="messageModal"
 			className="messageModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="messageModalLabel"
 			aria-hidden="true"

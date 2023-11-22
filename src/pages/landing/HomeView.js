@@ -265,6 +265,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 			id="messageModal"
 			className="messageModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			show={modalVisible}
 			onHide={onClose}

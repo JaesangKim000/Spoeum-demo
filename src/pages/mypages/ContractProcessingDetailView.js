@@ -244,6 +244,7 @@ const ModalChallengeList = ({ modalVisible, onClose, ...props }) => {
 		<Modal
 			id="challengeListModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="refusalModalLabel"
 			aria-hidden="true"

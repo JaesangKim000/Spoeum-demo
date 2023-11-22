@@ -358,6 +358,7 @@ const CancelProposalModal = ({ modalVisible, cancelProposal, onClose, ...props }
 		<Modal
 			id="cancelModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="cancelModalLabel"
 			aria-hidden="true"
@@ -413,6 +414,7 @@ const RefusalProposalModal = ({ modalVisible, refusalProposal, onClose, ...props
 		<Modal
 			id="refusalModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="refusalModalLabel"
 			aria-hidden="true"

@@ -289,6 +289,7 @@ const ModalDestroyOffer = ({ modalVisible, destroyOffer, onClose, ...props }) =>
 		<Modal
 			id="destroyModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="destroyModalLabel"
 			aria-hidden="true"
