@@ -1,4 +1,12 @@
-export const ContractProcessingView = ({ cndEndpoint, ...props }) => {
+import React, { useState } from 'react'
+import Modal from 'react-bootstrap/Modal'
+
+export const ContractProcessingView = ({API_ENDPOINT, ...props }) => {
+	const [infoModalVisible, setInfoModalVisible] = useState(false)
+
+	const handleInfoModalOpen = () => setInfoModalVisible(true)
+	const handleInfoModalClose = () => setInfoModalVisible(false)
+
 	return (
 		<div className="wrap form_page pro_form">
 			<div className="content_area">
@@ -18,11 +26,10 @@ export const ContractProcessingView = ({ cndEndpoint, ...props }) => {
 								<div className="form_termText">
 									임의 계약기간 지정 서비스
 									<img
-										src={`${cndEndpoint}/static/images/contracting_001.png`}
+										src={`/images/contracting_001.png`}
 										alt="contracting_001"
 										className="contracting_001_qes"
-										data-bs-toggle="modal"
-										data-bs-target="#infoModal"
+										onClick={handleInfoModalOpen}
 									/>
 								</div>
 
@@ -41,7 +48,7 @@ export const ContractProcessingView = ({ cndEndpoint, ...props }) => {
 								<div className="col-auto pe-2">
 									<button
 										type="button"
-										onClick="ss()"
+										// onClick="ss()"
 										className="form_settingBtn form_settingBtnText">
 										날짜설정
 									</button>
@@ -341,6 +348,46 @@ export const ContractProcessingView = ({ cndEndpoint, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<ModalInfo modalVisible={infoModalVisible} onClose={handleInfoModalClose} />
 		</div>
+	)
+}
+
+const ModalInfo = ({ modalVisible, onClose, ...props }) => {
+	return (
+		<Modal
+			id="infoModal"
+			backdrop="static"
+			centered={true}
+			tabIndex="-1"
+			aria-labelledby="refusalModalLabel"
+			aria-hidden="true"
+			show={modalVisible}
+			onHide={onClose}>
+			<Modal.Header className="border-0">
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<p class="fontSize-25 font-M00 color-greyish-brown text-center cmb-30">
+					임의 계약기간 지정이란?
+				</p>
+				<p class="fontSize-20 font-R00 color-greyish-brown text-center cmb-10">
+					외부 계약이 있으실 경우 사용하여,
+				</p>
+				<p class="fontSize-20 font-R00 color-greyish-brown text-center cmb-10">
+					지정 기간 동안 스포이음 매칭 서비스에서도
+				</p>
+				<p class="fontSize-20 font-R00 color-greyish-brown text-center cmb-30">
+					계약중으로 나타나 혼선을 막습니다
+				</p>
+				<button
+					type="button"
+					className="btn btn-dark pb-4 pt-4 registerNextButton w-100"
+					onClick={onClose}>
+					확인
+				</button>
+			</Modal.Body>
+		</Modal>
 	)
 }

@@ -20,7 +20,6 @@ import {
 	FaqListView,
 	NoticeListView,
 	ScheduleCheckView,
-	SpoeumManagerListView,
 	RequesterDetailView,
 	OfferListView,
 	OfferDetailView,
@@ -131,22 +130,34 @@ function APP() {
 					element={<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/pro-management'} element={<ProManagementView />} />
-				<Route path={'/mypages/agency-management'} element={<AgencyManagementView />} />
+				<Route
+					path={'/mypages/pro-management'}
+					element={<ProManagementView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/agency-management'}
+					element={<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				{/*<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />*/}
 
 				<Route
 					path={'/mypages/contract-process'}
-					element={<ContractProcessingView />}
+					element={<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
 					path={'/mypages/contract-process/detail'}
-					element={<ContractProcessingDetailView />}
+					element={<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/schedule'} element={<ScheduleCheckView />} />
+				<Route
+					path={'/mypages/schedule'}
+					element={<ScheduleCheckView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
-				<Route path={'/mypages/one-in-quire'} element={<OneInQuireView />} />
+				<Route
+					path={'/mypages/one-in-quire'}
+					element={<OneInQuireView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route
 					path="/matching-agency"

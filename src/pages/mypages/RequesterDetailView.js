@@ -271,6 +271,7 @@ const ModalSelectRequester = ({ modalVisible, selectRequester, onClose, ...props
 		<Modal
 			id="selectModal"
 			backdrop="static"
+			centered={true}
 			tabIndex="-1"
 			aria-labelledby="selectModalLabel"
 			aria-hidden="true"
