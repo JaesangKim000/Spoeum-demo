@@ -20,7 +20,6 @@ import {
 	FaqListView,
 	NoticeListView,
 	ScheduleCheckView,
-	SpoeumManagerListView,
 	RequesterDetailView,
 	OfferListView,
 	OfferDetailView,
@@ -137,11 +136,11 @@ function APP() {
 
 				<Route
 					path={'/mypages/contract-process'}
-					element={<ContractProcessingView />}
+					element={<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
 					path={'/mypages/contract-process/detail'}
-					element={<ContractProcessingDetailView />}
+					element={<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
 				<Route path={'/mypages/schedule'} element={<ScheduleCheckView />} />

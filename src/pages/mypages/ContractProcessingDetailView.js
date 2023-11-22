@@ -1,4 +1,13 @@
+import React, { useState } from 'react'
+import Modal from 'react-bootstrap/Modal'
+import { Calendar } from '../../components'
+
 export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
+	const [challengeListModalVisible, setChallengeListModalVisible] = useState(false)
+
+	const handleChallengeListModalOpen = () => setChallengeListModalVisible(true)
+
+	const handleChallengeListModalClose = () => setChallengeListModalVisible(false)
 	return (
 		<div className="wrap">
 			<div className="content_area">
@@ -8,10 +17,7 @@ export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
 							<div className="card">
 								<div className="d-flex">
 									<div className="cardImage_caddie">
-										<img
-											src={`${cndEndpoint}/static/images/noImg02.png`}
-											alt="profileImage"
-										/>
+										<img src={`/images/noImg02.png`} alt="profileImage" />
 									</div>
 									<div className="card-body">
 										<div className="d-flex justify-content-between">
@@ -80,18 +86,9 @@ export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
 									<button
 										type="button"
 										className="btn btn-light form_titleSubButton"
-										data-bs-toggle="modal"
-										data-bs-target="#challengeListModal">
+										onClick={handleChallengeListModalOpen}>
 										목록보기
 									</button>
-								</div>
-							</div>
-							<div className="row cmt-10">
-								<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
-									본문
-								</div>
-								<div className="col-12 col-md-auto fontSize-18 font-R00">
-									개발 테스트 중입니다.
 								</div>
 							</div>
 						</div>
@@ -225,6 +222,291 @@ export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<ModalChallengeList
+				modalVisible={challengeListModalVisible}
+				onClose={handleChallengeListModalClose}
+			/>
 		</div>
+	)
+}
+
+const ModalChallengeList = ({ modalVisible, onClose, ...props }) => {
+	const [challengeType, setChallengeType] = useState('ALL')
+	const onChangeChallengeTypes = (key) => (event) => {
+		// TODO : challenge list 조회
+
+		setChallengeType(key)
+	}
+
+	// TODO : 대회 정보 calendar에 전달
+	return (
+		<Modal
+			id="challengeListModal"
+			backdrop="static"
+			tabIndex="-1"
+			aria-labelledby="refusalModalLabel"
+			aria-hidden="true"
+			show={modalVisible}
+			onHide={onClose}>
+			<Modal.Header className="border-0">
+				<h5 className="modal-title w-100 text-center">계약 기간을 선택해 주세요</h5>
+				<button type="button" className="btn-close" onClick={onClose}></button>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="col-12 col-md-12 cmb-40">
+					<div className="card card-boxShadow h-100">
+						<div className="card-body">
+							<Calendar id="scheduleCalendar" />
+						</div>
+					</div>
+				</div>
+
+				<div className="border-bottom border-707070 w-100 cmb-30"></div>
+
+				<div className="row cmb-20">
+					<div className="col-auto cmb-10">
+						<input
+							type="radio"
+							id="challengeALL"
+							className="btn-check"
+							name="challenge"
+							value="ALL"
+							checked={challengeType === 'ALL'}
+							autoComplete="off"
+							onChange={onChangeChallengeTypes('ALL')}
+						/>
+						<label
+							className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+							style={{
+								width: '7rem',
+								height: '38px',
+								alignItems: 'center',
+								padding: 'unset',
+							}}
+							htmlFor="challengeALL">
+							전체선택
+						</label>
+					</div>
+					<div className="col-auto cmb-10">
+						<input
+							type="radio"
+							id="challengeKPGA"
+							className="btn-check"
+							name="challenge"
+							value="KPGA"
+							checked={challengeType === 'KPGA'}
+							autoComplete="off"
+							onChange={onChangeChallengeTypes('KPGA')}
+						/>
+						<label
+							className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+							style={{
+								width: '7rem',
+								height: '38px',
+								alignItems: 'center',
+								padding: 'unset',
+							}}
+							htmlFor="challengeKPGA">
+							KPGA
+						</label>
+					</div>
+					<div className="col-auto cmb-10">
+						<input
+							type="radio"
+							id="challengeKLPGA"
+							className="btn-check"
+							name="challenge"
+							value="KLPGA"
+							checked={challengeType === 'KLPGA'}
+							autoComplete="off"
+							onChange={onChangeChallengeTypes('KLPGA')}
+						/>
+						<label
+							className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+							style={{
+								width: '7rem',
+								height: '38px',
+								alignItems: 'center',
+								padding: 'unset',
+							}}
+							htmlFor="challengeKLPGA">
+							KLPGA
+						</label>
+					</div>
+				</div>
+
+				<div className="card card-boxShadow indexScheduleBoardBox cmb-30">
+					<div className="card-body modal_overflow_y" id="scheduleList">
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col-auto">
+								<div className="form-check">
+									<input
+										className="form-check-input challengechecked"
+										type="checkbox"
+										id="ccheck_154"
+										data-seq="154"
+										data-sdt="2023-10-12"
+										data-edt="2023-10-15"
+									/>
+								</div>
+							</div>
+							<div className="col">
+								<label htmlFor="ccheck_154">
+									<div className="indexScheduleBoard">
+										<div className="d-flex">
+											<div className="indexScheduleBoardDateLeftBar"></div>
+											<p className="indexScheduleBoardDate">
+												2023-10-12 ~ 2023-10-15
+											</p>
+										</div>
+										<p className="indexScheduleBoardTitle">제네시스 챔피언십</p>
+										<p className="indexScheduleSubtitle">
+											총상금 1,500,000,000 원
+										</p>
+									</div>
+								</label>
+							</div>
+						</div>
+
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col-auto">
+								<div className="form-check">
+									<input
+										className="form-check-input challengechecked"
+										type="checkbox"
+										id="ccheck_155"
+										data-seq="155"
+										data-sdt="2023-10-19"
+										data-edt="2023-10-22"
+									/>
+								</div>
+							</div>
+							<div className="col">
+								<label htmlFor="ccheck_155">
+									<div className="indexScheduleBoard">
+										<div className="d-flex">
+											<div className="indexScheduleBoardDateLeftBar"></div>
+											<p className="indexScheduleBoardDate">
+												2023-10-19 ~ 2023-10-22
+											</p>
+										</div>
+										<p className="indexScheduleBoardTitle">메뉴톡 KPGA 오픈</p>
+										<p className="indexScheduleSubtitle">
+											총상금 500,000,000 원
+										</p>
+									</div>
+								</label>
+							</div>
+						</div>
+
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col-auto">
+								<div className="form-check">
+									<input
+										className="form-check-input challengechecked"
+										type="checkbox"
+										id="ccheck_156"
+										data-seq="156"
+										data-sdt="2023-10-26"
+										data-edt="2023-10-29"
+									/>
+								</div>
+							</div>
+							<div className="col">
+								<label htmlFor="ccheck_156">
+									<div className="indexScheduleBoard">
+										<div className="d-flex">
+											<div className="indexScheduleBoardDateLeftBar"></div>
+											<p className="indexScheduleBoardDate">
+												2023-10-26 ~ 2023-10-29
+											</p>
+										</div>
+										<p className="indexScheduleBoardTitle">
+											백송홀딩스-아시아드CC 부산오픈
+										</p>
+										<p className="indexScheduleSubtitle">
+											총상금 1,200,000,000 원
+										</p>
+									</div>
+								</label>
+							</div>
+						</div>
+
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col-auto">
+								<div className="form-check">
+									<input
+										className="form-check-input challengechecked"
+										type="checkbox"
+										id="ccheck_157"
+										data-seq="157"
+										data-sdt="2023-11-02"
+										data-edt="2023-11-05"
+									/>
+								</div>
+							</div>
+							<div className="col">
+								<label htmlFor="ccheck_157">
+									<div className="indexScheduleBoard">
+										<div className="d-flex">
+											<div className="indexScheduleBoardDateLeftBar"></div>
+											<p className="indexScheduleBoardDate">
+												2023-11-02 ~ 2023-11-05
+											</p>
+										</div>
+										<p className="indexScheduleBoardTitle">
+											골프존 - 도레이 오픈
+										</p>
+										<p className="indexScheduleSubtitle">총상금 원</p>
+									</div>
+								</label>
+							</div>
+						</div>
+
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col-auto">
+								<div className="form-check">
+									<input
+										className="form-check-input challengechecked"
+										type="checkbox"
+										id="ccheck_158"
+										data-seq="158"
+										data-sdt="2023-11-09"
+										data-edt="2023-11-12"
+									/>
+								</div>
+							</div>
+							<div className="col">
+								<label htmlFor="ccheck_158">
+									<div className="indexScheduleBoard">
+										<div className="d-flex">
+											<div className="indexScheduleBoardDateLeftBar"></div>
+											<p className="indexScheduleBoardDate">
+												2023-11-09 ~ 2023-11-12
+											</p>
+										</div>
+										<p className="indexScheduleBoardTitle">
+											LG SIGNATURE 플레이어스 챔피언십
+										</p>
+										<p className="indexScheduleSubtitle">
+											총상금 1,300,000,000 원
+										</p>
+									</div>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<button
+					type="button"
+					className="btn btn-dark pt-4 pb-4 registerNextButton w-100"
+					onclick="confirm();"
+					data-bs-dismiss="modal">
+					계약 기간 선택
+				</button>
+			</Modal.Body>
+		</Modal>
 	)
 }
