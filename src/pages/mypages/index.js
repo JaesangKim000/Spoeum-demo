@@ -7,6 +7,7 @@ export * from './InterestedHumanResourcesView'
 export * from './ContractAlarmListView'
 
 export * from './ProposalListView'
+export * from './ProposalDetailView'
 
 export * from './AgencyManagementView'
 export * from './ProManagementView'

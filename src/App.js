@@ -25,6 +25,7 @@ import {
 	OfferListView,
 	OfferDetailView,
 	ProposalListView,
+	ProposalDetailView,
 	ProManagementView,
 	OneInQuireView,
 	InterestedHumanResourcesView,
@@ -39,8 +40,6 @@ import {
 	MatchingCompleteView,
 	ContractAlarmListView,
 } from './pages'
-import { SendProposalView } from './pages/mypages/SendProposalView'
-import { ReceiveProposalView } from './pages/mypages/ReceiveProposalView'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 
 function APP() {
@@ -106,12 +105,20 @@ function APP() {
 					element={<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/proposals'} element={<ProposalListView />} />
-				<Route path={'/mypages/'} element={<ReceiveProposalView />} />
-				<Route path={'/mypages/'} element={<SendProposalView />} />
+				<Route
+					path={'/mypages/proposals'}
+					element={<ProposalListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/proposals/detail'}
+					element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				<Route path={'/mypages/'} element={<NegotiationDetailView />} />
 
-				<Route path={'/mypages/offers'} element={<OfferListView />} />
+				<Route
+					path={'/mypages/offers'}
+					element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				<Route path={'/mypages/offers/detail'} element={<OfferDetailView />} />
 				<Route path={'/mypages/offers/request'} element={<RequesterDetailView />} />
 

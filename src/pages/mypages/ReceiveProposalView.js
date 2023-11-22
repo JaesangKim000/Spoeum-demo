@@ -1,4 +1,14 @@
+import React, { useState } from 'react'
+import Tab from 'react-bootstrap/Tab'
+import Nav from 'react-bootstrap/Nav'
+
 export const ReceiveProposalView = ({ ...props }) => {
+	const [tabKey, setTabKey] = useState('SENT')
+
+	const handleProposalTabSelect = (key) => {
+		setTabKey(key)
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -100,6 +110,22 @@ export const ReceiveProposalView = ({ ...props }) => {
 							</div>
 						</div>
 					</div>
+
+					<Tab.Container defaultActiveKey={tabKey} onSelect={handleProposalTabSelect}>
+						<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
+							<Nav.Item className="w-50" role="presentation">
+								<Nav.Link eventKey={'SENT'} className="cumbw-100 tab-camel">
+									제안한 계약 조건
+								</Nav.Link>
+							</Nav.Item>
+
+							<Nav.Item className="w-50" role="presentation">
+								<Nav.Link eventKey={'RECEIVED'} className="cumbw-100 tab-camel">
+									회신받은 제안
+								</Nav.Link>
+							</Nav.Item>
+						</Nav>
+					</Tab.Container>
 
 					<ul className="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
 						<li className="nav-item w-50" role="presentation">
