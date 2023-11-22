@@ -1,4 +1,19 @@
+import React, { useState } from 'react'
+import Tab from 'react-bootstrap/Tab'
+import Nav from 'react-bootstrap/Nav'
+
 export const OfferListView = ({ ...props }) => {
+	const [tabKey, setTabKey] = useState('JOB_POST')
+
+	const handleOfferTabSelect = (key) => {
+		if(key === 'JOB_POST') {
+			// TODO: 구인 공고 목록
+		} else if(key === 'JOB_MATCH') {
+			// TODO: 구인 신청 목록
+		}
+		setTabKey(key)
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -21,158 +36,151 @@ export const OfferListView = ({ ...props }) => {
 							</a>
 						</div>
 						{/*<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><a className="btn btn-white-three pb-4 pt-4" style="width:80%;" href="<$path?>_request_001.php">구인공고 바로가기 ></a></div> 트렐로 검수사항으로 인해 변경*/}
-						<ul className="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
-							<li className="nav-item w-50" role="presentation">
-								<a
-									className="nav-link cumbw-100 tab-camel active"
-									id="tab1-tab"
-									data-bs-toggle="tab"
-									href="#tab1"
-									role="tab"
-									aria-controls="tab1"
-									aria-selected="true">
-									내 구인내역
-								</a>
-							</li>
-							<li className="nav-item w-50" role="presentation">
-								<a
-									className="nav-link cumbw-100 tab-camel"
-									id="tab2-tab"
-									data-bs-toggle="tab"
-									href="#tab2"
-									role="tab"
-									aria-controls="tab2"
-									aria-selected="false">
-									내 신청내역
-								</a>
-							</li>
-						</ul>
 
-						<div className="tab-content" id="myTabContent">
-							<div
-								className="tab-pane fade show active py-3"
-								id="tab1"
-								role="tabpanel"
-								aria-labelledby="tab1-tab">
-								<div className="row cmb-20 position-relative">
-									<div className="col-12">
-										<div className="border bg-white-two">
-											<div className="text-center pt-3 fontSize-16 color-greyish-two">
-												2023.10.06
-											</div>
-											<div className="row align-items-center">
-												<div className="col-auto w-100 text-center">
-													<span className="fontSize-20 mb-1 mt-1">
-														testset
-													</span>
-													<button
-														type="button"
-														className="btn btn-secondary rounded-pill"
-														style={{ width: '3rem' }}>
-														0
-													</button>
+						<Tab.Container defaultActiveKey={tabKey} onSelect={handleOfferTabSelect}>
+							<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
+								<Nav.Item className="w-50" role="presentation">
+									<Nav.Link
+										eventKey={'JOB_POST'}
+										className=" cumbw-100 tab-camel">
+										내 구인내역
+									</Nav.Link>
+								</Nav.Item>
+								<Nav.Item className="w-50" role="presentation">
+									<Nav.Link
+										eventKey={'JOB_MATCH'}
+										className=" cumbw-100 tab-camel">
+										내 신청내역
+									</Nav.Link>
+								</Nav.Item>
+							</Nav>
+
+							<Tab.Content className="tab-content" id="myTabContent">
+								<Tab.Pane eventKey={'JOB_POST'} className="py-3">
+									<div className="row cmb-20 position-relative">
+										<div className="col-12">
+											<div className="border bg-white-two">
+												<div className="text-center pt-3 fontSize-16 color-greyish-two">
+													2023.10.06
+												</div>
+												<div className="row align-items-center">
+													<div className="col-auto w-100 text-center">
+														<span className="fontSize-20 mb-1 mt-1">
+															testset
+														</span>
+														<button
+															type="button"
+															className="btn btn-secondary rounded-pill"
+															style={{ width: '3rem' }}>
+															0
+														</button>
+													</div>
+												</div>
+												<div className="text-center fontSize-18 pb-3 color-spruce">
+													#캐디 #단일계약
 												</div>
 											</div>
-											<div className="text-center fontSize-18 pb-3 color-spruce">
-												#캐디 #단일계약
-											</div>
 										</div>
+										{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
+										<a
+											href="./my_offer_detail.html"
+											className="stretched-link"></a>
 									</div>
-									{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
-									<a href="./my_offer_detail.html" className="stretched-link"></a>
-								</div>
 
-								<div className="row cmb-20 position-relative">
-									<div className="col-12">
-										<div className="border bg-white-two">
-											<div className="text-center pt-3 fontSize-16 color-greyish-two">
-												2023.10.06
-											</div>
-											<div className="row align-items-center">
-												<div className="col-auto w-100 text-center">
-													<span className="fontSize-20 mb-1 mt-1">
-														test_list_02
-													</span>
-													<button
-														type="button"
-														className="btn btn-secondary rounded-pill"
-														style={{ width: '3rem' }}>
-														0
-													</button>
+									<div className="row cmb-20 position-relative">
+										<div className="col-12">
+											<div className="border bg-white-two">
+												<div className="text-center pt-3 fontSize-16 color-greyish-two">
+													2023.10.06
+												</div>
+												<div className="row align-items-center">
+													<div className="col-auto w-100 text-center">
+														<span className="fontSize-20 mb-1 mt-1">
+															test_list_02
+														</span>
+														<button
+															type="button"
+															className="btn btn-secondary rounded-pill"
+															style={{ width: '3rem' }}>
+															0
+														</button>
+													</div>
+												</div>
+												<div className="text-center fontSize-18 pb-3 color-spruce">
+													#캐디 #단일계약
 												</div>
 											</div>
-											<div className="text-center fontSize-18 pb-3 color-spruce">
-												#캐디 #단일계약
-											</div>
 										</div>
+										{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
+										<a
+											href="./my_offer_detail.html"
+											className="stretched-link"></a>
 									</div>
-									{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
-									<a href="./my_offer_detail.html" className="stretched-link"></a>
-								</div>
-							</div>
+								</Tab.Pane>
 
-							<div
-								className="tab-pane fade py-3 active show"
-								id="tab2"
-								role="tabpanel"
-								aria-labelledby="tab2-tab">
-								<div className="row cmb-20 position-relative">
-									<div className="col-12">
-										<div className="border bg-white-two">
-											<div className="text-center pt-3 fontSize-16 color-greyish-two">
-												2023.10.06
-											</div>
-											<div className="row align-items-center">
-												<div className="col-auto w-100 text-center">
-													<span className="fontSize-20 mb-1 mt-1">
-														testset
-													</span>
-													<button
-														type="button"
-														className="btn btn-danger rounded-pill"
-														style={{ width: '3rem' }}>
-														1
-													</button>
+								<Tab.Pane eventKey={'JOB_MATCH'} className="py-3">
+									<div className="row cmb-20 position-relative">
+										<div className="col-12">
+											<div className="border bg-white-two">
+												<div className="text-center pt-3 fontSize-16 color-greyish-two">
+													2023.10.06
+												</div>
+												<div className="row align-items-center">
+													<div className="col-auto w-100 text-center">
+														<span className="fontSize-20 mb-1 mt-1">
+															testset
+														</span>
+														<button
+															type="button"
+															className="btn btn-danger rounded-pill"
+															style={{ width: '3rem' }}>
+															1
+														</button>
+													</div>
+												</div>
+												<div className="text-center fontSize-18 pb-3 color-spruce">
+													#캐디 #단일계약
 												</div>
 											</div>
-											<div className="text-center fontSize-18 pb-3 color-spruce">
-												#캐디 #단일계약
-											</div>
 										</div>
+										{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
+										<a
+											href="./my_offer_detail.html"
+											className="stretched-link"></a>
 									</div>
-									{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
-									<a href="./my_offer_detail.html" className="stretched-link"></a>
-								</div>
 
-								<div className="row cmb-20 position-relative">
-									<div className="col-12">
-										<div className="border bg-white-two">
-											<div className="text-center pt-3 fontSize-16 color-greyish-two">
-												2023.10.06
-											</div>
-											<div className="row align-items-center">
-												<div className="col-auto w-100 text-center">
-													<span className="fontSize-20 mb-1 mt-1">
-														test_list_02
-													</span>
-													<button
-														type="button"
-														className="btn btn-danger rounded-pill"
-														style={{ width: '3rem' }}>
-														1
-													</button>
+									<div className="row cmb-20 position-relative">
+										<div className="col-12">
+											<div className="border bg-white-two">
+												<div className="text-center pt-3 fontSize-16 color-greyish-two">
+													2023.10.06
+												</div>
+												<div className="row align-items-center">
+													<div className="col-auto w-100 text-center">
+														<span className="fontSize-20 mb-1 mt-1">
+															test_list_02
+														</span>
+														<button
+															type="button"
+															className="btn btn-danger rounded-pill"
+															style={{ width: '3rem' }}>
+															1
+														</button>
+													</div>
+												</div>
+												<div className="text-center fontSize-18 pb-3 color-spruce">
+													#캐디 #단일계약
 												</div>
 											</div>
-											<div className="text-center fontSize-18 pb-3 color-spruce">
-												#캐디 #단일계약
-											</div>
 										</div>
+										{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
+										<a
+											href="./my_offer_detail.html"
+											className="stretched-link"></a>
 									</div>
-									{/*<a href="javascript:void(0)" className="stretched-link"></a>*/}
-									<a href="./my_offer_detail.html" className="stretched-link"></a>
-								</div>
-							</div>
-						</div>
+								</Tab.Pane>
+							</Tab.Content>
+						</Tab.Container>
 					</div>
 				</div>
 			</div>
