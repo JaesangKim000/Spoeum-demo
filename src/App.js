@@ -134,7 +134,10 @@ function APP() {
 					path={'/mypages/pro-management'}
 					element={<ProManagementView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-				<Route path={'/mypages/agency-management'} element={<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path={'/mypages/agency-management'}
+					element={<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				{/*<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />*/}
 
 				<Route
@@ -146,9 +149,15 @@ function APP() {
 					element={<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/schedule'} element={<ScheduleCheckView API_ENDPOINT={API_ENDPOINT}/>} />
+				<Route
+					path={'/mypages/schedule'}
+					element={<ScheduleCheckView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
-				<Route path={'/mypages/one-in-quire'} element={<OneInQuireView />} />
+				<Route
+					path={'/mypages/one-in-quire'}
+					element={<OneInQuireView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route
 					path="/matching-agency"
