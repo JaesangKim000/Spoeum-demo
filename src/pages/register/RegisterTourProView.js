@@ -1,7 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor } from '../../utils'
+import Modal from 'react-bootstrap/Modal'
+import Button from 'react-bootstrap/Button'
+
+import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
+import { ModalHeader } from 'react-bootstrap'
+import { MessageModal } from '../../components/MessageModal'
+import { getValue } from '@testing-library/user-event/dist/utils'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -33,9 +39,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
+			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
@@ -50,6 +54,25 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			})
 			.catch((errors) => {})
 	}
+
+	const onChangeTourType = (type) => {
+		setValue('tourType', type)
+		handleFullMembershipNumberModalOpen()
+	}
+
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+	const [fullMembershipNumberModalVisible, setFullMembershipNumberModalVisible] = useState(false)
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = () => setMessageModalVisible(true)
+
+	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
+	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
 
 	return (
 		<div className="wrap register_page form_page">
@@ -83,15 +106,13 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="rgPro002_radio"
 												htmlFor="rgPro002_radio1"
-												// data-bs-toggle="modal"
-												// data-bs-target="#checkUserNumberModal"
 												style={{
 													borderColor:
 														watch('tourType') === 'KPGA'
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => setValue('tourType', 'KPGA')}>
+												onClick={() => onChangeTourType('KPGA')}>
 												<img
 													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
@@ -112,15 +133,13 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="rgPro002_radio"
 												htmlFor="rgPro002_radio2"
-												// data-bs-toggle="modal"
-												// data-bs-target="#checkUserNumberModal"
 												style={{
 													borderColor:
 														watch('tourType') === 'KLPGA'
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => setValue('tourType', 'KPGA')}>
+												onClick={() => onChangeTourType('KLPGA')}>
 												<img
 													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
@@ -130,13 +149,12 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 									<p className="rgPro002_title">*정회원 번호</p>
 									<input
+										id="rgPro002_userNumber"
 										type="text"
 										className="form-control underbarInput mb-4"
-										id="rgPro002_userNumber"
-										name="userNumber"
 										placeholder="정회원 번호를 입력해주세요."
-										// readOnly
-										required
+										value={getValue('fullMembershipNumber')}
+										readOnly
 										{...register('fullMembershipNumber', { required: true })}
 									/>
 
@@ -490,102 +508,123 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				</div>
 			</div>
 
-			<ModalCheckUserNumber API_ENDPOINT={API_ENDPOINT} setUserNumber={setValue} />
+			<ModalCheckUserNumber
+				API_ENDPOINT={API_ENDPOINT}
+				modalVisible={fullMembershipNumberModalVisible}
+				setUserNumber={setValue}
+				onClose={handleFullMembershipNumberModalClose}
+			/>
 
 			<ModalAddSBPR API_ENDPOINT={API_ENDPOINT} setSBPR={setValue} />
 		</div>
 	)
 }
 
-const ModalCheckUserNumber = ({ API_ENDPOINT, setUserNumber, ...props }) => {
+const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClose, ...props }) => {
 	const {
 		register,
-		watch,
 		getValues,
-		setValue,
 		setError,
+		clearErrors,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({ mode: 'onBlur' })
 
 	const onSubmit = (data) => {
-		setUserNumber('rgPro002_file_SBPR', data.userNumber)
+		setUserNumber('fullMembershipNumber', data.fullMembershipNumber)
 
-		// TODO: closeModal
+		onClose()
 	}
 
 	const checkUserNumber = async () => {
-		const userNumber = getValues('userNumber')
+		const fullMembershipNumber = getValues('fullMembershipNumber')
 
 		// TODO: check user number api
-		await fetch(`${API_ENDPOINT}/users/player/${userNumber}`, { method: 'GET' })
-			.then((response) => {
-				console.log(response)
-				setValue('checkUserNumber', true)
+		await fetch(`${API_ENDPOINT}/users/player/${fullMembershipNumber}`, { method: 'GET' })
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success) {
+					clearErrors('fullMembershipNumber')
+				} else {
+					setError('fullMembershipNumber', {
+						type: 'custom',
+						message: '해당하는 회원의 정보가 없습니다.',
+					})
+					setMessageModalContent('해당하는 회원의 정보가 없습니다.')
+					handleMessageModalOpen()
+				}
 			})
 			.catch((errors) => console.log('errors', errors))
 	}
 
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = () => setMessageModalVisible(true)
+
 	return (
-		<div
-			id="checkUserNumberModal"
-			data-bs-backdrop="static"
-			tabIndex={-1}
-			aria-labelledby="checkUserNumberModalLabel"
-			className="modal fade"
-			style={{ display: 'none' }}
-			aria-hidden="true">
-			<div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-				<div className="modal-content">
-					<div className="modal-header border-0">
-						<p className="modal-title w-100" id="staticBackdropLabel">
-							정회원 번호 확인
-						</p>
-						<button
-							type="button"
-							className="btn-close"
-							data-bs-dismiss="modal"
-							aria-label="Close"></button>
-					</div>
-					<div className="modal-body">
-						<form onSubmit={handleSubmit(onSubmit)}>
-							<p className="rgPro002_addSBPRLabel">정회원 번호</p>
-							<div className="d-flex justify-content-between align-items-center mb-5">
-								<input
-									id="rgPro002_checkUserNumber"
-									type="checkbox"
-									className="d-none"
-									{...register('checkUserNumber', {
-										required: true,
-									})}
-								/>
-								<input
-									id="rgPro002_userNumberInput"
-									type="text"
-									className="form-control underbarInput"
-									placeholder="정회원 번호를 입력해 주세요."
-									{...register('userNumber', {
-										required: true,
-									})}
-								/>
-								<button
-									className="btn btn-outline-dark rgPro002_checkUserNumberButton"
-									type="button"
-									onClick={checkUserNumber}>
-									확인
-								</button>
-							</div>
+		<React.Fragment>
+			<Modal
+				id="checkUserNumberModal"
+				backdrop="static"
+				tabIndex={-1}
+				aria-labelledby="checkUserNumberModalLabel"
+				aria-hidden="true">
+				<Modal.Header className="modal-header border-0">
+					<p className="modal-title w-100" id="staticBackdropLabel">
+						정회원 번호 확인
+					</p>
+					<button
+						type="button"
+						className="btn-close"
+						data-bs-dismiss="modal"
+						aria-label="Close"
+						onClick={onClose}>
+						>
+					</button>
+				</Modal.Header>
+				<Modal.Body className="modal-body">
+					<form onSubmit={handleSubmit(onSubmit)}>
+						<p className="rgPro002_addSBPRLabel">정회원 번호</p>
+						<div className="d-flex justify-content-between align-items-center mb-5">
+							<input
+								id="rgPro002_userNumberInput"
+								type="text"
+								className="form-control underbarInput"
+								placeholder="정회원 번호를 입력해 주세요."
+								{...register('fullMembershipNumber', {
+									required: true,
+								})}
+							/>
 							<button
-								id="rgPro002_doneUserNumberButton"
-								type="submit"
-								className="btn btn-dark registerNextButton">
-								적용하기
+								className="btn btn-outline-dark rgPro002_checkUserNumberButton"
+								type="button"
+								onClick={checkUserNumber}>
+								확인
 							</button>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
+						</div>
+						<button
+							id="rgPro002_doneUserNumberButton"
+							type="submit"
+							className="btn btn-dark registerNextButton">
+							적용하기
+						</button>
+					</form>
+				</Modal.Body>
+			</Modal>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
+		</React.Fragment>
 	)
 }
 
@@ -601,7 +640,7 @@ const ModalAddSBPR = ({ API_ENDPOINT, setSBPR, ...props }) => {
 	} = useForm({ mode: 'onBlur' })
 
 	const onSubmit = (data) => {
-		setSBPR('businessLicense', data.userNumber)
+		setSBPR('businessLicense', data.palyerMembershipNumber)
 
 		// TODO: closeModal
 	}

@@ -16,7 +16,7 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView,
+	MyContractInfoView,
 	FaqListView,
 	NoticeListView,
 	ScheduleCheckView,
@@ -25,6 +25,7 @@ import {
 	OfferListView,
 	OfferDetailView,
 	ProposalListView,
+	ProposalDetailView,
 	ProManagementView,
 	OneInQuireView,
 	InterestedHumanResourcesView,
@@ -37,9 +38,8 @@ import {
 	RecruitListView,
 	MatchingAgencyView,
 	MatchingCompleteView,
+	ContractAlarmListView,
 } from './pages'
-import { SendProposalView } from './pages/mypages/SendProposalView'
-import { ReceiveProposalView } from './pages/mypages/ReceiveProposalView'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 
 function APP() {
@@ -85,7 +85,7 @@ function APP() {
 				<Route path="/mypages/info" element={<MyInfoView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route
 					path="/mypages/contract"
-					element={<MyContractView API_ENDPOINT={API_ENDPOINT} />}
+					element={<MyContractInfoView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
 					path="/mypages/account"
@@ -95,27 +95,52 @@ function APP() {
 					path="/mypages/payment"
 					element={<MyPaymentView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-				<Route path={'/mypages/interested-hr'} element={<InterestedHumanResourcesView />} />
-
-				<Route path={'/mypages/offers'} element={<OfferListView />} />
-				<Route path={'/mypages/offers/'} element={<OfferDetailView />} />
-				<Route path={'/mypages/offers/'} element={<RequesterDetailView />} />
-
-				<Route path={'/mypages/'} element={<ProposalListView />} />
-				<Route path={'/mypages/'} element={<ReceiveProposalView />} />
-				<Route path={'/mypages/'} element={<SendProposalView />} />
-				<Route path={'/mypages/'} element={<NegotiationDetailView />} />
-
-				<Route path={'/mypages/agency'} element={<AgencyManagementView />} />
-				<Route path={'/mypages/pro'} element={<ProManagementView />} />
-				<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />
+				<Route
+					path={'/mypages/interested-hr'}
+					element={<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route
-					path={'/mypages/contract-processings'}
+					path={'/mypages/contract-alarm'}
+					element={<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+
+				<Route
+					path={'/mypages/proposals'}
+					element={<ProposalListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/proposals/detail'}
+					element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/proposals/negotiation'}
+					element={<NegotiationDetailView />}
+				/>
+
+				<Route
+					path={'/mypages/offers'}
+					element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/offers/detail'}
+					element={<OfferDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/offers/requester'}
+					element={<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+
+				<Route path={'/mypages/pro-management'} element={<ProManagementView />} />
+				<Route path={'/mypages/agency-management'} element={<AgencyManagementView />} />
+				{/*<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />*/}
+
+				<Route
+					path={'/mypages/contract-process'}
 					element={<ContractProcessingView />}
 				/>
 				<Route
-					path={'/mypages/contract-processings/'}
+					path={'/mypages/contract-process/detail'}
 					element={<ContractProcessingDetailView />}
 				/>
 

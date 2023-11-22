@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor } from '../../utils'
+import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -58,9 +58,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
+			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
@@ -77,8 +75,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const addPreferredIncentive = () => {
-		resetField('preferredIncentive2')
-
 		setPreferredIncentiveVisible(true)
 	}
 	const destroyPreferredIncentive = () => {
@@ -416,13 +412,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 																placeholder="0"
 																{...register(
-																	'preferredIncentive2',
+																	'preferredIncentive3',
 																	{
 																		required: true,
-																		onChange:
-																			onChangeNumber(
-																				'preferredIncentive2',
-																			),
 																	},
 																)}
 															/>
@@ -469,19 +461,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															id="incen_cut"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
-															{...register(
-																preferredIncentiveVisible
-																	? 'preferredIncentive3'
-																	: 'preferredIncentive2',
-																{
-																	required: true,
-																	onChange: onChangeNumber(
-																		preferredIncentiveVisible
-																			? 'preferredIncentive3'
-																			: 'preferredIncentive2',
-																	),
-																},
-															)}
+															{...register('preferredIncentive2', {
+																required: true,
+															})}
 														/>
 														%
 													</div>

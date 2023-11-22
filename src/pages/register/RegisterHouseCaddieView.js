@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
+import { FETCH_HEADER_OPTIONS } from "../../utils";
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -37,9 +38,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
+			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {

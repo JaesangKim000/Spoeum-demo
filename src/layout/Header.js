@@ -49,7 +49,7 @@ export const Header = ({ auth, ...props }) => {
 			{/*TOP menu*/}
 			<nav className="navbar navbar-expand-lg navbar-light bg-light">
 				<div className="container-fluid">
-					<Link to="/" as="/" className="navbar-brand">
+					<Link to="/" className="navbar-brand">
 						<img
 							src={`/images/main_001_toplogo.png`}
 							alt="SPOEUM"
@@ -63,33 +63,30 @@ export const Header = ({ auth, ...props }) => {
 					</button>
 					<div className="collapse navbar-collapse" id="navbarNavAltMarkup">
 						<div className="navbar-nav">
-							<Link to="/about" as="/about" className="nav-link">
+							<Link to="/about" className="nav-link">
 								회사소개
 							</Link>
-							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
+							<Link to="/matching-agency" className="nav-link">
 								매칭서비스
 							</Link>
-							<Link to="/training-program" as="/traning-program" className="nav-link">
+							<Link to="/training-program" className="nav-link">
 								투어캐디 아카데미
 							</Link>
-							<Link to="/matching-agency" as="/matching-agency" className="nav-link">
+							<Link to="/matching-agency" className="nav-link">
 								구인 / 구직
 							</Link>
-							<Link to="/faq" as="/faq" className="nav-link">
+							<Link to="/faq" className="nav-link">
 								자주 묻는 질문
 							</Link>
-							<Link to="/notice" as="/notice" className="nav-link">
+							<Link to="/notice" className="nav-link">
 								공지사항
 							</Link>
 						</div>
 						<div className="nav-buttonBox">
-							<Link
-								to="/register"
-								as="/register"
-								className="btn btn-lg btn-outline-warning">
+							<Link to="/register" className="btn btn-lg btn-outline-warning">
 								회원가입
 							</Link>
-							<Link to="/login" as="/login" className="btn btn-lg btn-warning">
+							<Link to="/login" className="btn btn-lg btn-warning">
 								로그인
 							</Link>
 						</div>
@@ -177,11 +174,11 @@ export const Header = ({ auth, ...props }) => {
 									<div className="rfm_menuItem">
 										<p>계약 관리</p>
 										<div className="rfm_subMenu">
-											<a href="contract_001.php">
+											<Link to={'/mypages/contract-alarm'}>
 												<div className="rfm_subMenuItem">
 													<p>계약 알림</p>
 												</div>
-											</a>
+											</Link>
 
 											<Link to={'/mypages/proposals'}>
 												<div className="rfm_subMenuItem">
@@ -195,33 +192,37 @@ export const Header = ({ auth, ...props }) => {
 												</div>
 											</Link>
 
-											<a href="agency_edit.php">
+											<Link to={'/mypages/pro-management'}>
 												<div className="rfm_subMenuItem">
 													<p>소속 프로 관리</p>
 												</div>
-											</a>
-											<a href="agency_edit.php">
+											</Link>
+
+											<Link to={'/mypages/agency-management'}>
 												<div className="rfm_subMenuItem">
 													<p>에이전시 계약관리</p>
 												</div>
-											</a>
-											<a href="contracting_001.php">
+											</Link>
+
+											<Link to={'/mypages/contract-process'}>
 												<div className="rfm_subMenuItem">
 													<p className="border-0">계약 진행 상황</p>
 												</div>
-											</a>
+											</Link>
 										</div>
 									</div>
-									<a href="calendar_001.php">
+
+									<Link to={'/mypages/schedule'}>
 										<div className="rfm_menuItem">
 											<p>일정 관리</p>
 										</div>
-									</a>
-									<a href="javascript:void(0);">
+									</Link>
+
+									<Link to={'/mypages/one-in-quire'}>
 										<div className="rfm_menuItem">
 											<p>1:1 문의</p>
 										</div>
-									</a>
+									</Link>
 								</div>
 							</div>
 						</div>

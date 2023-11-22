@@ -16,13 +16,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		clearErrors,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({ mode: 'onBlur' })
+	} = useForm({
+		defaultValues: {
+			checkEmail: false,
+		},
+		mode: 'onBlur',
+	})
 	const [userType, setUserType] = useState('')
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
-
-	// modal
-	const [messageModalVisible, setMessageModalVisible] = useState(false)
-	const [messageModalContent, setMessageModalContent] = useState('')
 
 	useEffect(() => {
 		const userType = localStorage.getItem('userType')
@@ -46,13 +47,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const checkEmail = async (event) => {
-		event.preventDefault()
-		event.stopPropagation()
+	const onInvalidForm = (errors) => {}
 
-		const email = getValues('email')
-		if (!!email && email.length > 0) {
-			// TODO : checkEmail api
+	const checkEmail = async (event) => {
+		if (!!!errors['email']) {
+			const email = getValues('email')
+
 			await fetch(`${API_ENDPOINT}/users/duplicatecheck`, {
 				method: 'POST',
 				headers: FETCH_HEADER_OPTIONS,
@@ -62,16 +62,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					const result = await response.json()
 
 					if (result.success) {
-						setMessageModalContent('사용할 수 있는 아이디 입니다.')
-						handleMessageModalOpen(true)
-						clearErrors('email')
+						setValue('checkEmail', true)
+						handleMessageModalOpen('사용할 수 있는 아이디 입니다.')
+						clearErrors(['email', 'checkEmail'])
 					} else {
-						setMessageModalContent(result.message)
-						handleMessageModalOpen(true)
-						setError('email', {
+						setError('checkEmail', {
 							type: 'custom',
 							message: '사용할 수 없는 아이디 입니다.',
 						})
+						handleMessageModalOpen('사용할 수 없는 아이디 입니다.')
 					}
 				})
 				.catch((errors) => {
@@ -79,7 +78,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
 				})
 		} else {
-			setError('email', { type: 'custom', message: '이메일을 입력해주세요.' })
+			setError('email', { type: 'custom', message: '이메일을 정확히 입력하세요.' })
+			handleMessageModalOpen('이메일을 정확히 입력하세요.')
 		}
 	}
 
@@ -93,15 +93,24 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setIsCertificationVisible(true)
 	}
 
-	const onCheckboxClick = (fieldName) => (event) => {
+	const onAgreeCheckboxClick = (fieldName) => (event) => {
 		const checked = getValues(fieldName)
 
 		setValue(fieldName, !checked)
 	}
 
 	// modal
-	const handleMessageModalClose = () => setMessageModalVisible(false)
-	const handleMessageModalOpen = () => setMessageModalVisible(true)
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
 
 	return (
 		<div className="wrap register_page form_page">
@@ -111,7 +120,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
+						onSubmit={handleSubmit(onSubmit, onInvalidForm)}>
 						<div className="container register002" id="rg002Container">
 							<p className="form_topTitle">회원가입</p>
 							<div className="card">
@@ -126,7 +135,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="floatbtn"
 												htmlFor="userProfileImageChange">
-												<img src={`/images/register-pro-001-editicn.png`} />
+												<img
+													src={`/images/register-pro-001-editicn.png`}
+													alt="userProfileImage"
+												/>
 												<input
 													id="userProfileImageChange"
 													type="file"
@@ -143,6 +155,18 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 										</label>
 										<div className="d-flex">
 											<input
+												id="rg002_checkId"
+												type="checkbox"
+												className="d-none"
+												{...register('checkEmail', {
+													required: true,
+													validate: {
+														checkDuplicate: (checkEmail) => checkEmail,
+														message: '중복확인을 해주세요.',
+													},
+												})}
+											/>
+											<input
 												id="rg002_id"
 												type="email"
 												placeholder="아이디를 입력해 주세요."
@@ -154,10 +178,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														: ''
 												}`}
 												{...register('email', {
-													required: true,
+													required: '이메일을 정확히 입력하세요.',
 													pattern: {
 														value: REG_EMAIL,
-														message: '이메일 형식에 맞지 않습니다.',
+														message: '이메일을 정확히 입력하세요.',
 													},
 												})}
 											/>
@@ -191,9 +215,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('password', {
-												required: true,
+												required: '비밀번호는 6~16글자로 입력해 주세요.',
 												pattern: {
 													value: REG_PASSWORD,
+													message: '비밀번호는 6~16글자로 입력해 주세요.',
 												},
 											})}
 										/>
@@ -209,12 +234,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('checkedPassword', {
-												required: true,
+												required: '비밀번호를 확인해 주세요.',
 												pattern: {
 													value: REG_PASSWORD,
+													message: '비밀번호는 6~16글자로 입력해 주세요.',
 												},
-												validate: (checkedPassword) =>
-													getValues('password') === checkedPassword,
+												validate: {
+													checkPassword: (checkedPassword) =>
+														getValues('password') === checkedPassword,
+													message: '비밀번호를 확인해 주세요.',
+												},
 											})}
 										/>
 									</div>
@@ -242,7 +271,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('name', {
-																	required: true,
+																	required:
+																		'이름을 입력해 주세요.',
 																})}
 															/>
 														</div>
@@ -269,7 +299,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('lastName', {
-																	required: true,
+																	required:
+																		'영문 성을 입력해 주세요.',
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
@@ -290,7 +321,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('firstName', {
-																	required: true,
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
@@ -449,7 +479,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												}`}
 												alt="serviceAgreement"
 												id="rg002_checkServiceAgreeImg"
-												onClick={onCheckboxClick('notification')}
+												onClick={onAgreeCheckboxClick('notification')}
 											/>
 										</div>
 									</div>
@@ -482,7 +512,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											}`}
 											alt="checkAgree"
 											id="rg002_checkAgreeImg"
-											onClick={onCheckboxClick('checkAgree')}
+											onClick={onAgreeCheckboxClick('checkAgree')}
 										/>
 									</div>
 									<div className="col-12">

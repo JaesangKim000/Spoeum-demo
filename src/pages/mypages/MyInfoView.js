@@ -1,22 +1,73 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
+import {
+	DEFAULT_USER_SESSION_COOKIE_NAME,
+	FETCH_HEADER_OPTIONS,
+	getCookie,
+	removeCookie,
+} from '../../utils'
+
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
+	const [user, setUser] = useState('')
 
-	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+	useEffect(() => {
+		const cookieInfo = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
-	const onSubmit = async (data) => {
-		const input = { ...data }
-		// TODO : updateUserInfo
-		await fetch(`${API_ENDPOINT}/api/users/${user.id}`, { method: 'PATCH', body: input })
-			.then((response) => {
-				const userInfo = response.body
+		const user = fetchUserInfo()
+
+		setValue('profileImg', user.profileImg)
+		setValue('name', user.name)
+		setValue('lastName', user.lastName)
+		setValue('firstName', user.firstName)
+		setValue('phone', user.phone)
+	}, [])
+
+	const fetchUserInfo = async (id) => {
+		return await fetch(`${API_ENDPOINT}/users/${id}`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+		})
+			.then(async (response) => {
+				return await response.json()
 			})
 			.catch((errors) => {
 				console.log(errors)
 				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+			})
+	}
+
+	const onSubmit = async (data) => {
+		const input = { ...data }
+		// TODO : updateUserInfo
+		await fetch(`${API_ENDPOINT}/users/${user.id}`, {
+			method: 'PATCH',
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const userInfo = await response.json()
+			})
+			.catch((errors) => {
+				console.log(errors)
+				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+			})
+	}
+
+	const destroyUser = async () => {
+		await fetch(`${API_ENDPOINT}/users/${user.id}`, { method: 'DELETE' })
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success) {
+					removeCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+					navigate('/')
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
 			})
 	}
 
@@ -31,6 +82,12 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 
 		setValue(fieldName, !checked)
 	}
+
+	// moodal
+	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
+
+	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
+	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
 
 	return (
 		<div className="wrap form_page pro_form register_page">
@@ -171,47 +228,43 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 
 									{/*[e/D] 프로 계정일 경우만 보임*/}
-									<div className="rg002_agreeBox">
-										<button
-											className="btn btn-link"
-											type="button"
-											data-bs-toggle="modal"
-											data-bs-target="#serviceAlertModal">
-											서비스 알림 동의
-										</button>
-										<div className="form-check form-switch d-flex align-items-center">
-											<input
-												type="checkbox"
-												id="rg002_checkServiceAgreeInput"
-												className="d-none"
-												value="Y"
-												{...register('notification', {
-													required: true,
-												})}
-											/>
-											<img
-												src={`/images/${
-													watch('notification')
-														? 'register-pro-001-checkbox-bk.png'
-														: 'register-pro-001-checkbox-gray.png'
-												}`}
-												alt="checkAgree"
-												id="rg002_checkServiceAgreeImg"
-											/>
+									{user.type === 'tourPro' && (
+										<div className="rg002_agreeBox">
+											<button
+												className="btn btn-link"
+												type="button"
+												data-bs-toggle="modal"
+												data-bs-target="#serviceAlertModal">
+												서비스 알림 동의
+											</button>
+											<div className="form-check form-switch d-flex align-items-center">
+												<input
+													type="checkbox"
+													id="rg002_checkServiceAgreeInput"
+													className="d-none"
+													{...register('notification', {
+														required: true,
+													})}
+												/>
+												<img
+													src={`/images/${
+														watch('notification')
+															? 'register-pro-001-checkbox-bk.png'
+															: 'register-pro-001-checkbox-gray.png'
+													}`}
+													alt="checkAgree"
+													id="rg002_checkServiceAgreeImg"
+												/>
+											</div>
 										</div>
-									</div>
+									)}
 
 									<div className="row justify-content-between align-items-center cmb-30 ms-0 me-0">
-										<label className="col-auto del_label p-0">회원 탈퇴</label>
-										<button
-											type="button"
-											className="btn btn-light form_titleSubButton"
-											style={{ width: '4.5rem' }}
-											data-bs-toggle="modal"
-											data-bs-target="#withdrawBtnModal">
-											탈퇴하기
-										</button>
-										<input type="hidden" id="withdraw" name="withdraw" />
+										<label
+											className="col-auto del_label p-0"
+											onClick={handleWithDrawModalOpen}>
+											회원 탈퇴
+										</label>
 									</div>
 
 									<button type="submit" className="btn btn-dark nextPageButton">
@@ -226,7 +279,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 
 			<ModalServiceAlert />
 
-			<ModalWithDrawMember API_ENDPOINT={API_ENDPOINT} userId={user.id} />
+			<ModalWithDrawMember
+				modalVisible={withDrawModalVisible}
+				destroyUser={destroyUser}
+				onClose={handleWithDrawModalClose}
+			/>
 		</div>
 	)
 }
