@@ -146,7 +146,7 @@ function APP() {
 					element={<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/schedule'} element={<ScheduleCheckView />} />
+				<Route path={'/mypages/schedule'} element={<ScheduleCheckView API_ENDPOINT={API_ENDPOINT}/>} />
 
 				<Route path={'/mypages/one-in-quire'} element={<OneInQuireView />} />
 
