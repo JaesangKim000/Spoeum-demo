@@ -130,8 +130,11 @@ function APP() {
 					element={<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/pro-management'} element={<ProManagementView />} />
-				<Route path={'/mypages/agency-management'} element={<AgencyManagementView />} />
+				<Route
+					path={'/mypages/pro-management'}
+					element={<ProManagementView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route path={'/mypages/agency-management'} element={<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />} />
 				{/*<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />*/}
 
 				<Route

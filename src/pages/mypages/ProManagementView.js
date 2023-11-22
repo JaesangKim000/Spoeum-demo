@@ -1,4 +1,14 @@
+import React from 'react'
+import { useForm } from 'react-hook-form'
+
 export const ProManagementView = ({ cndEndpoint, ...props }) => {
+	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const onSubmit = (data) => {}
+
+	const cancelContract = (id) => (event) => {}
+	const destroyPlayer = (id) => (event) => {}
+
 	return (
 		<div className="wrap form_page register_page">
 			<div className="content_area">
@@ -12,49 +22,56 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 					</div>
 
 					<div className="row align-items-center w-100 cmb-30">
-						<div className="col-auto pe-3">
-							<span>프로추가</span>
-						</div>
-						<div className="col-auto" style={{ paddingTop: '3px' }}>
-							<select
-								className="rgAgen001_memberAddSelect"
-								id="tourType"
-								name="tourType">
-								{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
-								<option value="KPGA" className="text-greyish-brown" selected="">
-									KPGA
-								</option>
-								<option value="KLPGA" className="text-greyish-brown">
-									KLPGA
-								</option>
-							</select>
-						</div>
-						<div className="col-12 col-md-7">
-							<div className="d-flex">
-								<input
-									type="text"
-									name="name"
-									id="name"
-									className="form-control underbarInput rgAgen001_name me-2"
-									placeholder="이름"
-								/>
-								<input
-									type="text"
-									name="memNum"
-									id="memNum"
-									className="form-control underbarInput rgAgen001_memNum me-2"
-									onKeyUp="checkNumber(this)"
-									placeholder="정회원 번호"
-								/>
-								<input
-									type="button"
-									className="btn btn-dark rgAgen001_memberAddBtn"
-									value="제안서 발송"
-									id="memberAddButton"
-									onClick="add_proMemberFunc()"
-								/>
+						<form noValidate onSubmit={handleSubmit(onSubmit)}>
+							<div className="col-auto pe-3">
+								<span>프로추가</span>
 							</div>
-						</div>
+							<div className="col-auto" style={{ paddingTop: '3px' }}>
+								<select
+									className="rgAgen001_memberAddSelect"
+									id="tourType"
+									{...register('tourType', {
+										required: true,
+									})}>
+									{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
+									<option value="KPGA" className="text-greyish-brown" selected>
+										KPGA
+									</option>
+									<option value="KLPGA" className="text-greyish-brown">
+										KLPGA
+									</option>
+								</select>
+							</div>
+							<div className="col-12 col-md-7">
+								<div className="d-flex">
+									<input
+										type="text"
+										id="name"
+										className="form-control underbarInput rgAgen001_name me-2"
+										placeholder="이름"
+										{...register('name', {
+											required: true,
+										})}
+									/>
+									<input
+										type="text"
+										id="memNum"
+										className="form-control underbarInput rgAgen001_memNum me-2"
+										onKeyUp="checkNumber(this)"
+										placeholder="정회원 번호"
+										{...register('name', {
+											required: true,
+										})}
+									/>
+									<button
+										type="submit"
+										id="memberAddButton"
+										className="btn btn-dark rgAgen001_memberAddBtn">
+										제안서 발송
+									</button>
+								</div>
+							</div>
+						</form>
 					</div>
 
 					<div className="d-flex w-100">
@@ -81,7 +98,7 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 											type="button"
 											className="btn btn-danger rounded-pill me-2"
 											style={{ width: '117px' }}
-											onClick="del_proMemberFunc(this)">
+											onClick={cancelContract}>
 											제안서 취소
 										</button>
 									</td>
@@ -97,7 +114,7 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 											type="button"
 											className="btn btn-danger rounded-pill me-2"
 											style={{ width: '117px' }}
-											onClick="del_proMemberFunc(this)">
+											onClick={cancelContract}>
 											제안서 취소
 										</button>
 									</td>
@@ -112,7 +129,7 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-danger rounded-pill me-2"
-											onClick="cancel_proMemberFunc(this)">
+											onClick={destroyPlayer}>
 											계약해지 요청
 										</button>
 									</td>

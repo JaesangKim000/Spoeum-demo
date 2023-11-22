@@ -1,7 +1,10 @@
-export const AgencyManagementView = ({ cndEndpoint, ...props }) => {
+import React from 'react'
+
+export const AgencyManagementView = ({ API_ENDPOINT, ...props }) => {
+	const cancelContract = () => {}
+
 	return (
 		<div className="wrap form_page register_page">
-			\
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row cmb-20">
@@ -50,7 +53,7 @@ export const AgencyManagementView = ({ cndEndpoint, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-danger rounded-pill me-2"
-											onClick="cancel_proMemberFunc(this)">
+											onClick={cancelContract}>
 											계약 취소 요청
 										</button>
 									</td>

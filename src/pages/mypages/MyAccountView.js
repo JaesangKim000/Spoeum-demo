@@ -1,6 +1,6 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, REG_PASSWORD, setCookie } from '../../utils'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
 
 export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
