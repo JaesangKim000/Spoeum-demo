@@ -3,8 +3,7 @@ import { useForm } from 'react-hook-form'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
-import { Link, useNavigate } from 'react-router-dom'
-import { getValue } from '@testing-library/user-event/dist/utils'
+import { Link } from 'react-router-dom'
 
 export const ProposalDetailView = ({ ...props }) => {
 	const [tabKey, setTabKey] = useState('SENT')
