@@ -84,7 +84,7 @@ export const ProposalDetailView = ({ ...props }) => {
 							</div>
 						</div>
 
-						<div className="col-12 col-md-6 c mb-10">
+						<div className="col-12 col-md-6 cmb-10">
 							<div className="row h-100 align-items-end">
 								{/*<button className="btn pb-4 pt-4 btn-white-three w-100" data-bs-toggle="modal" data-bs-target="#cancelModal">제안 취소하기</button>*/}
 								<button
@@ -152,6 +152,7 @@ export const ProposalDetailView = ({ ...props }) => {
 
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'SENT'} className="py-3">
+								<p className="form_title ">계약정보</p>
 								<div className="card cmb-30" style={{ position: 'relative' }}>
 									<div className="non-div d-none">보낸 제안이 없습니다.</div>
 									<div className="card-body">
@@ -320,7 +321,7 @@ export const ProposalDetailView = ({ ...props }) => {
 									<div className="col-12 col-md-6">
 										<a
 											href="./negotiation_detail.html"
-											className="btn pb-4 pt-4 btn-primary w-100 cmb-10">
+											className="btn pb-4 pt-4 btn-spruce w-100 cmb-10">
 											협상시도
 										</a>
 									</div>
@@ -328,7 +329,7 @@ export const ProposalDetailView = ({ ...props }) => {
 
 								<Link
 									to={'/matching/complete'}
-									className="btn pb-4 pt-4 btn-success w-100 cmb-30">
+									className="btn pb-4 pt-4 btn-dark w-100 cmb-30">
 									수락하기
 								</Link>
 							</Tab.Pane>
