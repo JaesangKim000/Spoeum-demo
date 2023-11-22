@@ -106,14 +106,14 @@ function APP() {
 					element={<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path={'/mypages/offers'} element={<OfferListView />} />
-				<Route path={'/mypages/offers/detail'} element={<OfferDetailView />} />
-				<Route path={'/mypages/offers/request'} element={<RequesterDetailView />} />
-
 				<Route path={'/mypages/proposals'} element={<ProposalListView />} />
 				<Route path={'/mypages/'} element={<ReceiveProposalView />} />
 				<Route path={'/mypages/'} element={<SendProposalView />} />
 				<Route path={'/mypages/'} element={<NegotiationDetailView />} />
+
+				<Route path={'/mypages/offers'} element={<OfferListView />} />
+				<Route path={'/mypages/offers/detail'} element={<OfferDetailView />} />
+				<Route path={'/mypages/offers/request'} element={<RequesterDetailView />} />
 
 				<Route path={'/mypages/agency'} element={<AgencyManagementView />} />
 				<Route path={'/mypages/pro'} element={<ProManagementView />} />
