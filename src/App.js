@@ -16,7 +16,7 @@ import {
 	MyAccountView,
 	MyInfoView,
 	MyPaymentView,
-	MyContractView,
+	MyContractInfoView,
 	FaqListView,
 	NoticeListView,
 	ScheduleCheckView,
@@ -37,6 +37,7 @@ import {
 	RecruitListView,
 	MatchingAgencyView,
 	MatchingCompleteView,
+	ContractAlarmListView,
 } from './pages'
 import { SendProposalView } from './pages/mypages/SendProposalView'
 import { ReceiveProposalView } from './pages/mypages/ReceiveProposalView'
@@ -85,7 +86,7 @@ function APP() {
 				<Route path="/mypages/info" element={<MyInfoView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route
 					path="/mypages/contract"
-					element={<MyContractView API_ENDPOINT={API_ENDPOINT} />}
+					element={<MyContractInfoView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
 					path="/mypages/account"
@@ -98,6 +99,11 @@ function APP() {
 				<Route
 					path={'/mypages/interested-hr'}
 					element={<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+
+				<Route
+					path={'/mypages/contract-alarm'}
+					element={<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
 				<Route path={'/mypages/offers'} element={<OfferListView />} />

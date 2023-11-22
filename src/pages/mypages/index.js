@@ -1,8 +1,10 @@
 export * from './MyInfoView'
-export * from './MyContractView'
+export * from './MyContractInfoView'
 export * from './MyAccountView'
 export * from './MyPaymentView'
 export * from './InterestedHumanResourcesView'
+
+export * from './ContractAlarmListView'
 
 export * from './ProposalListView'
 

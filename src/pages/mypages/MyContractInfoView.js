@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { changeStyleColor, REG_EMAIL, REG_PASSWORD } from '../../utils'
 
-export const MyContractView = ({ ...props }) => {
+export const MyContractInfoView = ({ ...props }) => {
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
