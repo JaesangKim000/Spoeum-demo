@@ -7,7 +7,8 @@ import {
 } from '../../utils'
 
 export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
-	const [hrList, setHrList] = useState()
+	const [hrList, setHrList] = useState([])
+	const [unlikedHRList, setUnlikedHRList] = useState([])
 
 	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
@@ -23,6 +24,19 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 				setHrList(result)
 			}
 		})
+	}
+
+	const unlikeUser = (caddieId) => async (event) => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`, { method: 'DELETE' }).then(
+			async (response) => {
+				const result = await response.json
+
+				if (result.success) {
+					const unlikedList = unlikedHRList.push(caddieId)
+					setUnlikedHRList(unlikedList)
+				}
+			},
+		)
 	}
 
 	const currentYear = new Date().getFullYear()
@@ -52,8 +66,8 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 								style={{ width: '7rem' }}
 								aria-label="Default select example">
 								<option selected="">캐디전체</option>
-								<option value="1">하우스 캐디</option>
-								<option value="2">투어 캐디</option>
+								<option value="houseCaddie">하우스 캐디</option>
+								<option value="tourCaddie">투어 캐디</option>
 							</select>
 						</div>
 
@@ -107,11 +121,15 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 												</div>
 												<div>
 													<img
-														src={`/images/pro-main-001-like-02.png`}
+														src={`/images/${
+															unlikedHRList.includes(caddie.id)
+																? 'pro-main-001-like-01.png'
+																: 'pro-main-001-like-02.png'
+														}`}
 														alt="thumbup"
 														className="button_thumup"
 														id="thumb-6"
-														onClick="toggleLike('6','tahgon@naver.com');"
+														onClick={unlikeUser(caddie.id)}
 													/>
 												</div>
 											</div>
