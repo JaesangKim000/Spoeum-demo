@@ -1,7 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Calendar } from '../../components'
+import Modal from 'react-bootstrap/Modal'
+import { Link } from 'react-router-dom'
 
 export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
+	const [challengeCancelModalVisible, setChallengeCancelModalVisible] = useState(false)
+
+	const cancelContract = () => {}
+
+	const handleChallengeCancelModalOpen = () => setChallengeCancelModalVisible(true)
+	const handleChallengeCancelModalClose = () => setChallengeCancelModalVisible(false)
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -178,7 +187,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 												style={{ display: 'block' }}>
 												<button
 													className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
-													onClick="showcancelmodal('263','156')">
+													onClick={handleChallengeCancelModalOpen}>
 													계약 취소하기
 												</button>
 											</div>
@@ -190,6 +199,75 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+			<ModalChallengeCancel
+				modalVisible={challengeCancelModalVisible}
+				cancelContract={cancelContract}
+				onClose={handleChallengeCancelModalClose}
+			/>
 		</div>
+	)
+}
+
+const ModalChallengeCancel = ({ modalVisible, cancelContract, onClose, ...props }) => {
+	return (
+		<Modal
+			id="challengeCancelModal"
+			backdrop="static"
+			size="lg"
+			centered={true}
+			tabIndex="-1"
+			aria-labelledby="refusalModalLabel"
+			aria-hidden="true"
+			className="modal-dialog-centered"
+			show={modalVisible}
+			onHide={onClose}>
+			<Modal.Header className="border-0">
+				<p
+					id="staticBackdropLabel"
+					className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center cmb-30">
+					정말 계약을 취소하시겠습니까?
+				</p>
+				<button type="button" className="btn-close" onClick={onClose} />
+			</Modal.Header>
+
+			<Modal.Body className="text-center">
+				<p className="fontSize-20 color-greyish-brown font-L00">
+					계약을 취소할 경우, 약관의 취소/환불 정책에 의거하여
+				</p>
+				<p className="fontSize-20 color-greyish-brown font-L00">
+					일정 수준의 위약금이 발생할 수 있으며 상대방은 계약이 제외된
+				</p>
+				<p className="fontSize-20 color-greyish-brown font-L00">
+					기간 동안 계약자 외의 활동을 할 수 있습니다.
+				</p>
+				<p className="fontSize-20 color-greyish-brown font-L00">
+					원활한 진행을 위해 취소 전 계약 상대방과
+				</p>
+				<p className="fontSize-20 color-greyish-brown font-L00">
+					충분한 논의를 권장하며, 계약 파기 및 환불에 대한 부분은
+				</p>
+				<p className="fontSize-20 color-greyish-brown font-L00 cmb-30">
+					<Link to="/terms">
+						<span className="fontSize-20 color-greyish-brown font-M00">
+							<u>계약파기 및 환불 관련 안내</u>
+						</span>
+					</Link>
+					를 참고 바랍니다.
+				</p>
+				<button
+					type="button"
+					id="canclebtn"
+					className="btn btn-danger pb-2 pt-2 w-100 cmb-20"
+					onClick={cancelContract}>
+					예, 계약을 취소 합니다.
+				</button>
+				<button
+					type="button"
+					className="btn btn-dark pb-2 pt-2 w-100 registerNextButton"
+					onClick={onClose}>
+					아니오, 취소하지 않습니다
+				</button>
+			</Modal.Body>
+		</Modal>
 	)
 }
