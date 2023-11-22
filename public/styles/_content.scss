@@ -2,7 +2,7 @@
 .index_page {
 	.indexAnotherBannerBox {
 		padding: 3.75rem 0;
-		background-color: rgba(216, 216, 216, 0.9);
+		background-color: RGBA(216, 216, 216, 0.9);
 	}
 
 	.indexScheduleBox {
@@ -33,7 +33,7 @@
 		max-width: 80%;
 		padding: 1rem;
 		border-radius: 5px;
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 10px 0 RGBA(0, 0, 0, 0.05);
 		background-color: var(--spruce);
 		font-family: AppleSDGothicNeoL00;
 		font-size: 1.5rem;
@@ -229,7 +229,7 @@
 		width: 100%;
 		padding: 11px 18px 11px 35px;
 		border-radius: 10px;
-		box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
+		box-shadow: 0 3px 6px 0 RGBA(0, 0, 0, 0.16);
 		border: solid 1px #e3e3e3;
 		background-color: #ffffff;
 		display: flex;
@@ -459,7 +459,7 @@
 
 	.supereumBox {
 		border: 1px solid var(--camel);
-		box-shadow: 0 0 5px 0 rgb(197 153 92 / 75%);
+		box-shadow: 0 0 5px 0 RGB(197 153 92 / 75%);
 		color: var(--black);
 	}
 
@@ -612,12 +612,12 @@
 		background-color: var(--white);
 		border: 1px solid var(--white-four);
 		border-radius: 5px;
-		box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+		box-shadow: 0 0 5px 0 RGBA(0, 0, 0, 0.1);
 	}
 
 	.partner_radioBox.actived {
 		border: 1px solid var(--camel);
-		box-shadow: 0 0 5px 0 rgba(197, 153, 92, 0.75);
+		box-shadow: 0 0 5px 0 RGBA(197, 153, 92, 0.75);
 		color: var(--black);
 	}
 
@@ -1053,7 +1053,7 @@
 		margin: 0 10px 0 0;
 		padding: 15px 26px;
 		border-radius: 50px;
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 10px 0 RGBA(0, 0, 0, 0.05);
 		border: solid 1px var(--white-four);
 		background-color: var(--white);
 	}
@@ -1145,7 +1145,7 @@
 		background-color: var(--white);
 		border: 1px solid var(--white-four);
 		border-radius: 5px;
-		box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+		box-shadow: 0 0 5px 0 RGBA(0, 0, 0, 0.1);
 	}
 
 	.rg001_radioBox,
@@ -1696,7 +1696,7 @@
 		height: 2.5rem;
 		padding-left: 30px;
 		border-radius: 50px;
-		box-shadow: 0 0 10px 0 rgb(0 0 0 / 5%);
+		box-shadow: 0 0 10px 0 RGB(0 0 0 / 5%);
 		border: solid 1px var(--white-four);
 		background-color: var(--white);
 		margin-left: -17px;
@@ -2118,7 +2118,7 @@
 		height: 2.5rem;
 		padding-left: 30px;
 		border-radius: 50px;
-		box-shadow: 0 0 10px 0 rgb(0 0 0 / 5%);
+		box-shadow: 0 0 10px 0 RGB(0 0 0 / 5%);
 		border: solid 1px var(--white-four);
 		background-color: var(--white);
 		margin-left: -17px;
@@ -2403,7 +2403,7 @@
 		height: 38px;
 		padding-left: 24px;
 		border-radius: 27px;
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 10px 0 RGBA(0, 0, 0, 0.05);
 		border: solid 1px var(--white-four);
 		background-color: var(--white);
 
@@ -2423,7 +2423,7 @@
 		height: 38px;
 
 		border-radius: 27px;
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 10px 0 RGBA(0, 0, 0, 0.05);
 		border: solid 1px var(--white-four);
 		background-color: var(--white);
 
@@ -2468,7 +2468,7 @@
 		padding-bottom: 9px;
 
 		border-radius: 50px;
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 10px 0 RGBA(0, 0, 0, 0.05);
 		background-color: var(--greyish-two);
 
 		font-family: AppleSDGothicNeoL00;

@@ -858,25 +858,25 @@ input::placeholder {
 }
 
 #carousel_1 #carousel_1_1 {
-  background-image: url('/images/main_001_bg001.png');
+  background-image: url('../images/main_001_bg001.png');
   background-position: center;
   background-size: cover;
 }
 
 #carousel_1 #carousel_1_2 {
-  background-image: url('/images/main_001_bg002.png');
+  background-image: url('../images/main_001_bg002.png');
   background-position: center;
   background-size: cover;
 }
 
 #carousel_1 #carousel_1_3 {
-  background-image: url('/images/main_001_bg003.png');
+  background-image: url('../images/main_001_bg003.png');
   background-position: center;
   background-size: cover;
 }
 
 #carousel_1 #carousel_1_4 {
-  background-image: url('/images/main_001_bg004.png');
+  background-image: url('../images/main_001_bg004.png');
   background-position: center;
   background-size: cover;
 }
@@ -997,25 +997,25 @@ input::placeholder {
 
 @media (max-width: 768px) {
   #carousel_1 #carousel_1_1 {
-    background-image: url('/images/main_001_bg001.png');
+    background-image: url('../images/main_001_bg001.png');
     background-position: right;
     background-size: cover;
   }
 
   #carousel_1 #carousel_1_2 {
-    background-image: url('/images/main_001_bg002.png');
+    background-image: url('../images/main_001_bg002.png');
     background-position: right;
     background-size: cover;
   }
 
   #carousel_1 #carousel_1_3 {
-    background-image: url('/images/main_001_bg003.png');
+    background-image: url('../images/main_001_bg003.png');
     background-position: right;
     background-size: cover;
   }
 
   #carousel_1 #carousel_1_4 {
-    background-image: url('/images/main_001_bg004.png');
+    background-image: url('../images/main_001_bg004.png');
     background-position: right;
     background-size: cover;
   }
@@ -1061,7 +1061,7 @@ input::placeholder {
 ******************************/
 .bgWrap {
   min-height: calc(100vh - var(--navHeight));
-  background-image: url('/images/login_001_bg001.png');
+  background-image: url('../images/login_001_bg001.png');
   background-position: bottom;
   background-repeat: no-repeat;
   background-size: 100% auto;
@@ -1074,7 +1074,7 @@ input::placeholder {
 
 .bgWrap2 {
   min-height: calc(100vh - var(--navHeight));
-  background-image: url('/images/pro-matching-001-bg-001-big.png');
+  //background-image: url('../images/pro-matching-001-bg-001-big.png');
   background-position: top;
   background-repeat: no-repeat;
   background-size: 100% auto;
