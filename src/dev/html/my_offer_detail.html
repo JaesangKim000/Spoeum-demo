@@ -1,355 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>스포이음</title>
-		<link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
-		<link
-			href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
-			rel="stylesheet"
-			integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
-			crossorigin="anonymous"
-		/>
-		<!-- fontawesome -->
-		<script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
-		<!-- style -->
-		<link rel="stylesheet" type="text/css" href="../css/style.css" />
-	</head>
 
-	<body>
-		<div class="wrap notice_page form_page">
-			@@include('./_include/header.html')
-			<div class="content_area">
-				<div class="container mainWrap">
-					<div class="row cmb-20">
-						<div class="col-auto col-md-6">
-							<div class="col-auto fontSize-30 cmb-10">testset</div>
-							<div class="col-auto fontSize-20 color-greyish-two cmb-10">
-								2023-10-06
-							</div>
-						</div>
-						<div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
-							<button
-								class="btn btn-white-three"
-								style="width: 80%; height: 80%"
-								data-bs-toggle="modal"
-								data-bs-target="#deleteModal"
-							>
-								공고 삭제하기
-							</button>
-						</div>
-					</div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스포이음</title>
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+  <!-- fontawesome -->
+  <script src="https://kit.fontawesome.com/a60ff2430e.js" crossorigin="anonymous"></script>
+  <!-- style -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+</head>
 
-					<ul class="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
-						<li class="nav-item w-50" role="presentation">
-							<a
-								class="nav-link cumbw-100 tab-camel active"
-								id="contract-tab"
-								data-bs-toggle="tab"
-								href="#contract"
-								role="tab"
-								aria-controls="contract"
-								aria-selected="true"
-								>작성한 공고</a
-							>
-						</li>
-						<li class="nav-item w-50" role="presentation">
-							<a
-								class="nav-link cumbw-100 tab-camel"
-								id="offer-tab"
-								data-bs-toggle="tab"
-								href="#offer"
-								role="tab"
-								aria-controls="offer"
-								aria-selected="false"
-								>신청 내역</a
-							>
-						</li>
-					</ul>
-					<div class="tab-content" id="myTabContent">
-						<div
-							class="tab-pane fade py-3 active show"
-							id="contract"
-							role="tabpanel"
-							aria-labelledby="contract-tab"
-						>
-							<p class="form_title cmt-10">기본정보</p>
-							<div class="card cmb-30">
-								<div class="card-body">
-									<div class="row">
-										<div class="col-12 col-md-auto color-greyish-two">
-											구인유형
-										</div>
-										<div class="col-12 col-md-auto">투어캐디</div>
-									</div>
-									<div class="row cmt-10">
-										<div class="col-12 col-md-auto color-greyish-two">
-											계약유형
-										</div>
-										<div class="col-12 col-md-auto">단일계약</div>
-									</div>
-									<div class="row cmt-10">
-										<div class="col-12 col-md-auto color-greyish-two">
-											계약기간
-										</div>
-										<div class="col-12 col-md-auto">
-											2023-10-19 ~ 2023-10-22 총 1경기
-											<button
-												class="btn btn-light form_titleSubButton text-nowrap"
-												type="button"
-												data-bs-toggle="modal"
-												data-bs-target="#challengeListModal"
-											>
-												대회목록보기
-											</button>
-										</div>
-									</div>
-									<div class="row cmt-10">
-										<div class="col-12 col-md-auto color-greyish-two">
-											공고내용
-										</div>
-										<div class="col-12 col-md-auto">test</div>
-									</div>
-								</div>
-							</div>
+<body>
+  <div class="wrap notice_page form_page">
+    @@include('./_include/header.html')
+    <div class="content_area">
+      <div class="container mainWrap">
+        <div class="row cmb-20">
+          <div class="col-auto col-md-6">
+            <div class="col-auto fontSize-30 cmb-10">testset</div>
+            <div class="col-auto fontSize-20 color-greyish-two cmb-10">2023-10-06</div>
+          </div>
+          <div class="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><button class="btn btn-white-three"
+              style="width: 80%; height: 80%" data-bs-toggle="modal" data-bs-target="#deleteAnnounceModal">공고
+              삭제하기</button>
+          </div>
+        </div>
 
-							<p class="form_title">계약정보</p>
-							<div class="card cmb-30">
-								<div class="card-body">
-									<!-- <div class="row border">
+        <ul class="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
+          <li class="nav-item w-50" role="presentation">
+            <a class="nav-link cumbw-100 tab-camel active" id="contract-tab" data-bs-toggle="tab" href="#contract"
+              role="tab" aria-controls="contract" aria-selected="true">작성한 공고</a>
+          </li>
+          <li class="nav-item w-50" role="presentation">
+            <a class="nav-link cumbw-100 tab-camel" id="offer-tab" data-bs-toggle="tab" href="#offer" role="tab"
+              aria-controls="offer" aria-selected="false">신청 내역</a>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade py-3 active show" id="contract" role="tabpanel" aria-labelledby="contract-tab">
+            <p class="form_title cmt-10">기본정보</p>
+            <div class="card cmb-30">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12 col-md-auto color-greyish-two">구인유형</div>
+                  <div class="col-12 col-md-auto">투어캐디</div>
+                </div>
+                <div class="row cmt-10">
+                  <div class="col-12 col-md-auto color-greyish-two">계약유형</div>
+                  <div class="col-12 col-md-auto">단일계약</div>
+                </div>
+                <div class="row cmt-10">
+                  <div class="col-12 col-md-auto color-greyish-two">계약기간</div>
+                  <div class="col-12 col-md-auto">2023-10-19 ~ 2023-10-22 총 1경기 <button
+                      class="btn btn-light form_titleSubButton text-nowrap" type="button" data-bs-toggle="modal"
+                      data-bs-target="#challengeListModal">대회목록보기</button></div>
+                </div>
+                <div class="row cmt-10">
+                  <div class="col-12 col-md-auto color-greyish-two">공고내용</div>
+                  <div class="col-12 col-md-auto">test</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="form_title">계약정보</p>
+            <div class="card cmb-30">
+              <div class="card-body">
+                <!-- <div class="row border">
                               <div class="col"> -->
-									<p>투어캐디 구인정보</p>
-									<div class="row">
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10 cm-border-right">
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													임금 세금포함 여부
-													<span style="font-size: 0.875rem"
-														>원천징수3.3%</span
-													>
-												</div>
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													세후
-												</div>
-											</div>
-										</div>
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10">
-												<div
-													class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													인센티브 세금포함 여부
-													<span style="font-size: 0.875rem"
-														>원천징수,협회별 특별회비(KLPGA: 6%, KPGA:
-														6.7%)</span
-													>
-												</div>
-												<div
-													class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													세후
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10 cm-border-right">
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													임금 지급 방식
-												</div>
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													경기당
-												</div>
-											</div>
-										</div>
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10">
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													주급
-												</div>
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-spruce text-lg-end text-sm-left"
-												>
-													900,000원
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10 cm-border-right">
-												<div
-													class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													인센티브
-												</div>
-												<div
-													class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													우승: 10%, CUT 통과: 0%
-												</div>
-											</div>
-										</div>
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10">
-												<div
-													class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													업무 외 비용
-												</div>
-												<div
-													class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													제주 대회 출전시: 미지원
-												</div>
-											</div>
-										</div>
-									</div>
-									<p>공통 사항</p>
-									<div class="row">
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10 cm-border-right">
-												<div
-													class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													선수 스폰서 모자 착용 가능 여부
-												</div>
-												<div
-													class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													미착용
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-12 col-md-6 cm-border-right">
-											<div class="row mbcmb-10">
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													미팅 희망 시간
-													<span style="font-size: 0.875rem"
-														>티타임 전 기준</span
-													>
-												</div>
-												<div
-													class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													90분
-												</div>
-											</div>
-										</div>
-										<div class="col-12 col-md-6">
-											<div class="row mbcmb-10">
-												<div
-													class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two"
-												>
-													미팅 장소
-												</div>
-												<div
-													class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"
-												>
-													골프연습장
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div
-							class="tab-pane fade py-3"
-							id="offer"
-							role="tabpanel"
-							aria-labelledby="offer-tab"
-						>
-							<p class="form_title cmt-10">받은 신청 0개</p>
-							<div class="row align-items-center cmb-30">
-								<div class="col-12 col-md-6 cmb-10">
-									<div class="card">
-										<div class="d-flex">
-											<div class="cardImage_caddie">
-												<img
-													src="../images/noImg02.png"
-													alt="profileImage"
-												/>
-											</div>
-											<div class="card-body">
-												<div class="d-flex justify-content-between">
-													<div>
-														<p
-															class="font-R00 fontSize-13 color-greyish-two mb-1"
-														>
-															투어캐디
-														</p>
-														<p
-															class="font-SB00 fontSize-17 color-black mb-2"
-														>
-															이슬희
-														</p>
-													</div>
-													<div class="pe-none">
-														<img
-															src="../images/pro-main-001-like-01.png"
-															alt="thumbup"
-															class="button_thumup"
-														/>
-													</div>
-												</div>
-												<p class="font-L00 fontSize-15 color-greyish-two">
-													소속<span class="color-greyish-brown ms-2"
-														>없음</span
-													>
-												</p>
-												<div>
-													<button
-														class="btn btn-light form_titleSubButton radius-5"
-													>
-														제안금액 / 900,000 원
-													</button>
-												</div>
-												<p></p>
-											</div>
-										</div>
-										<a
-											href="./requester_detail.html"
-											class="stretched-link"
-										></a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			@@include('./_include/footer.html')
-		</div>
-		<!-- bootstrap -->
-		<script
-			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-			crossorigin="anonymous"
-		></script>
-		<!-- jquery -->
-		<script
-			src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-			crossorigin="anonymous"
-		></script>
-		<!-- customize -->
-		<script src="../js/ui.js"></script>
-		<script src="../js/like.js"></script>
-	</body>
+                <p>투어캐디 구인정보</p>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">임금 세금포함 여부 <span
+                          style="font-size: 0.875rem">원천징수3.3%</span></div>
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">세후</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">인센티브 세금포함 여부 <span
+                          style="font-size: 0.875rem">원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)</span></div>
+                      <div class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">세후</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">임금 지급 방식</div>
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">경기당</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">주급</div>
+                      <div
+                        class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-spruce text-lg-end text-sm-left">
+                        900,000원</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div class="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">인센티브</div>
+                      <div class="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">우승: 10%,
+                        CUT 통과: 0%</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">업무 외 비용</div>
+                      <div class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">제주 대회 출전시:
+                        미지원</div>
+                    </div>
+                  </div>
+                </div>
+                <p>공통 사항</p>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10 cm-border-right">
+                      <div class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">선수 스폰서 모자 착용 가능 여부
+                      </div>
+                      <div class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">미착용</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-6 cm-border-right">
+                    <div class="row mbcmb-10">
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">미팅 희망 시간 <span
+                          style="font-size: 0.875rem">티타임 전 기준</span></div>
+                      <div class="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">90분</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="row mbcmb-10">
+                      <div class="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">미팅 장소</div>
+                      <div class="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">골프연습장</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade py-3" id="offer" role="tabpanel" aria-labelledby="offer-tab">
+            <p class="form_title cmt-10">받은 신청 0개</p>
+            <div class="row align-items-center cmb-30">
+              <div class="col-12 col-md-6 cmb-10">
+                <div class="card">
+                  <div class="d-flex">
+                    <div class="cardImage_caddie">
+                      <img src="../images/noImg02.png" alt="profileImage" />
+                    </div>
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between">
+                        <div>
+                          <p class="font-R00 fontSize-13 color-greyish-two mb-1">투어캐디</p>
+                          <p class="font-SB00 fontSize-17 color-black mb-2">이슬희</p>
+                        </div>
+                        <div class="pe-none">
+                          <img src="../images/pro-main-001-like-01.png" alt="thumbup" class="button_thumup" />
+                        </div>
+                      </div>
+                      <p class="font-L00 fontSize-15 color-greyish-two">소속<span
+                          class="color-greyish-brown ms-2">없음</span></p>
+                      <div><button class="btn btn-light form_titleSubButton radius-5">제안금액 / 900,000 원</button></div>
+                      <p></p>
+                    </div>
+                  </div>
+                  <a href="./requester_detail.html" class="stretched-link"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @@include('./_include/footer.html')
+  </div>
+  <!-- bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <!-- jquery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+  <!-- customize -->
+  <script src="../js/ui.js"></script>
+  <script src="../js/like.js"></script>
+</body>
+
 </html>
