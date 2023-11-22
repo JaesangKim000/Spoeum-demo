@@ -293,11 +293,18 @@ const ModalDestroyOffer = ({ modalVisible, destroyOffer, onClose, ...props }) =>
 			aria-labelledby="destroyModalLabel"
 			aria-hidden="true"
 			show={modalVisible}
-			onHide={onClose}>
+			onHide={onClose}
+			centered>
 			<Modal.Header className="border-0">
 				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>
 			<Modal.Body>
+				<p class="fontSize-20 font-L00 color-greyish-brown text-center">
+					제안이 취소됩니다.
+				</p>
+				<p class="fontSize-20 font-L00 color-greyish-brown text-center cmb-30">
+					진행하시겠습니까?
+				</p>
 				<div className="row cmb-20">
 					<div className="col-6">
 						<button
