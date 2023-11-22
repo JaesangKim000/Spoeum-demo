@@ -113,14 +113,23 @@ function APP() {
 					path={'/mypages/proposals/detail'}
 					element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-				<Route path={'/mypages/proposals/negotiation'} element={<NegotiationDetailView />} />
+				<Route
+					path={'/mypages/proposals/negotiation'}
+					element={<NegotiationDetailView />}
+				/>
 
 				<Route
 					path={'/mypages/offers'}
 					element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-				<Route path={'/mypages/offers/detail'} element={<OfferDetailView API_ENDPOINT={API_ENDPOINT}/>} />
-				<Route path={'/mypages/offers/requester'} element={<RequesterDetailView />} />
+				<Route
+					path={'/mypages/offers/detail'}
+					element={<OfferDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+				<Route
+					path={'/mypages/offers/requester'}
+					element={<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 
 				<Route path={'/mypages/agency'} element={<AgencyManagementView />} />
 				<Route path={'/mypages/pro'} element={<ProManagementView />} />
