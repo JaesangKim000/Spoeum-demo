@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
+import { Link } from 'react-router-dom'
 
 export const OfferDetailView = ({ ...props }) => {
 	const [tabKey, setTabKey] = useState('WRITTEN')
@@ -221,52 +222,51 @@ export const OfferDetailView = ({ ...props }) => {
 								<p className="form_title cmt-10">받은 신청 0개</p>
 								<div className="row align-items-center cmb-30">
 									<div className="col-12 col-md-6 cmb-10">
-										<div className="card">
-											<div className="d-flex">
-												<div className="cardImage_caddie">
-													<img
-														src={`/images/noImg02.png`}
-														alt="profileImage"
-													/>
-												</div>
-												<div className="card-body">
-													<div className="d-flex justify-content-between">
-														<div>
-															<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																투어캐디
-															</p>
-															<p className="font-SB00 fontSize-17 color-black mb-2">
-																이슬희
-															</p>
-														</div>
-														<div className="pe-none">
-															<img
-																src={`
+										<Link to={`/mypages/offers/requester`}>
+											<div className="card">
+												<div className="d-flex">
+													<div className="cardImage_caddie">
+														<img
+															src={`/images/noImg02.png`}
+															alt="profileImage"
+														/>
+													</div>
+													<div className="card-body">
+														<div className="d-flex justify-content-between">
+															<div>
+																<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+																	투어캐디
+																</p>
+																<p className="font-SB00 fontSize-17 color-black mb-2">
+																	이슬희
+																</p>
+															</div>
+															<div className="pe-none">
+																<img
+																	src={`
 																'/images/pro-main-001-like-01.png'
 															`}
-																alt="thumbup"
-																className="button_thumup"
-															/>
+																	alt="thumbup"
+																	className="button_thumup"
+																/>
+															</div>
 														</div>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															소속
+															<span className="color-greyish-brown ms-2">
+																없음
+															</span>
+														</p>
+														<div>
+															<button className="btn btn-light form_titleSubButton radius-5">
+																제안금액 / 900,000 원
+															</button>
+														</div>
+														<p></p>
 													</div>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														소속
-														<span className="color-greyish-brown ms-2">
-															없음
-														</span>
-													</p>
-													<div>
-														<button className="btn btn-light form_titleSubButton radius-5">
-															제안금액 / 900,000 원
-														</button>
-													</div>
-													<p></p>
 												</div>
 											</div>
-											<a
-												href="./requester_detail.html"
-												className="stretched-link"></a>
-										</div>
+										</Link>
 									</div>
 								</div>
 							</Tab.Pane>
@@ -275,7 +275,7 @@ export const OfferDetailView = ({ ...props }) => {
 				</div>
 			</div>
 
-			<DestroyOffer
+			<ModalDestroyOffer
 				modalVisible={destroyModalVisible}
 				destroyOffer={destroyOffer}
 				onClose={handleDestroyModalClose}
@@ -284,7 +284,7 @@ export const OfferDetailView = ({ ...props }) => {
 	)
 }
 
-const DestroyOffer = ({ modalVisible, destroyOffer, onClose, ...props }) => {
+const ModalDestroyOffer = ({ modalVisible, destroyOffer, onClose, ...props }) => {
 	return (
 		<Modal
 			id="destroyModal"

@@ -120,7 +120,7 @@ function APP() {
 					element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route path={'/mypages/offers/detail'} element={<OfferDetailView API_ENDPOINT={API_ENDPOINT}/>} />
-				<Route path={'/mypages/offers/request'} element={<RequesterDetailView />} />
+				<Route path={'/mypages/offers/requester'} element={<RequesterDetailView />} />
 
 				<Route path={'/mypages/agency'} element={<AgencyManagementView />} />
 				<Route path={'/mypages/pro'} element={<ProManagementView />} />
