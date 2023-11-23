@@ -35,6 +35,7 @@ import {
 	RecruitChallengeSelectView,
 	RecruitContractSelectView,
 	RecruitListView,
+	MatchingIndexView,
 	MatchingAgencyView,
 	MatchingCompleteView,
 	ContractAlarmListView,
@@ -157,6 +158,11 @@ function APP() {
 				<Route
 					path={'/mypages/one-in-quire'}
 					element={<OneInQuireView API_ENDPOINT={API_ENDPOINT} />}
+				/>
+
+				<Route
+					path="/matching"
+					element={<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
 				<Route

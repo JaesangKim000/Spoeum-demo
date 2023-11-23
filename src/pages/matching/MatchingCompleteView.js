@@ -1,3 +1,6 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+
 export const MatchingCompleteView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
@@ -28,11 +31,11 @@ export const MatchingCompleteView = ({ ...props }) => {
 									자세한 정보를 확인할 수 있습니다.
 								</p>
 
-								<a
-									className="btn btn-dark nextPageButton"
-									href="./my_proposal.html">
+								<Link
+									to={'/mypages/proposals/detail'}
+									className="btn btn-dark nextPageButton">
 									제안 내역 확인하기
-								</a>
+								</Link>
 							</div>
 						</div>
 					</div>

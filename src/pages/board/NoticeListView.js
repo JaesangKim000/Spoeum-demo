@@ -10,8 +10,9 @@ export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchNotices = async () =>
-		await fetch(`${API_ENDPOINT}/boards/notice`).then((response) => {
-			setNoticeList(response.body)
+		await fetch(`${API_ENDPOINT}/boards/notice`).then(async (response) => {
+			const result = await response.json()
+			setNoticeList(result)
 		})
 
 	const onChangeSearchKeyword = (event) => {
