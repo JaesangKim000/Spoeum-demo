@@ -36,7 +36,6 @@ import {
 	RecruitContractSelectView,
 	RecruitListView,
 	MatchingIndexView,
-	MatchingAgencyView,
 	MatchingCompleteView,
 	ContractAlarmListView,
 } from './pages'
@@ -163,11 +162,6 @@ function APP() {
 				<Route
 					path="/matching"
 					element={<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />}
-				/>
-
-				<Route
-					path="/matching-agency"
-					element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
