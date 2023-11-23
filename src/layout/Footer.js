@@ -1,3 +1,5 @@
+import { ModalPP, ModalTerm } from '../components/modal'
+
 export const Footer = ({ ...props }) => {
 	return (
 		<footer className="footer">
@@ -10,16 +12,15 @@ export const Footer = ({ ...props }) => {
 							</div>
 							<div>
 								<p>
-									경기도 성남시 분당구 대왕판교로 670, B동 1001호(삼평동, 유스페이스2) (주)스포이음 |
-									대표이사 : 민관홍 | 개인정보보호 책임자 : 현주영
+									경기도 성남시 분당구 대왕판교로 670, B동 1001호(삼평동,
+									유스페이스2) (주)스포이음 | 대표이사 : 민관홍 | 개인정보보호
+									책임자 : 현주영
 								</p>
 								<p>
-									사업자등록번호 : 112-87-01910 | 통신판매업: 2023-성남분당A-0811호
+									사업자등록번호 : 112-87-01910 | 통신판매업:
+									2023-성남분당A-0811호
 								</p>
-								<p>
-									Fax : 0504-323-6890 | E-Mail :
-									master@spoeum.com
-								</p>
+								<p>Fax : 0504-323-6890 | E-Mail : master@spoeum.com</p>
 								<p>Copyright ©Spoeum. 2021 ~ All rights reserved</p>
 							</div>
 						</div>
@@ -97,7 +98,9 @@ export const Footer = ({ ...props }) => {
 					</div>
 				</div>
 			</section>
+
+			<ModalTerm />
+			<ModalPP />
 		</footer>
 	)
-	// @@include('./modal.html')
 }
