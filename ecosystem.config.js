@@ -2,8 +2,7 @@ module.exports = {
 	apps: [
 		{
 			name: 'spoeum_client_fe',
-			script: 'yarn',
-			args: 'serve -s build -p 3000',
+			script: 'node_modules/react-scripts/scripts/start.js',
 			exec_mode: 'fork',
 			instances: 1,
 			env_development: {
@@ -19,17 +18,4 @@ module.exports = {
 			error: './logs/consoleError.log',
 		},
 	],
-
-	deploy: {
-		production: {
-			user: 'SSH_USERNAME',
-			host: 'SSH_HOSTMACHINE',
-			ref: 'origin/master',
-			repo: 'GIT_REPOSITORY',
-			path: 'DESTINATION_PATH',
-			'pre-deploy-local': '',
-			'post-deploy': 'npm install && pm2 reload ecosystem.config.js --env production',
-			'pre-setup': '',
-		},
-	},
 }
