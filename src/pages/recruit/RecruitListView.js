@@ -1,3 +1,5 @@
+import {Link} from "react-router-dom"
+
 export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 	return (
 		<div className="wrap form_page">
@@ -14,11 +16,11 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 								</div>
 							</div>
 							<div className="col-12 col-md-6 align-self-end cmb-10">
-								<a
+								<Link to={'/recruits/create/contract-type'}
 									className="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4"
-									href="./recruit_request_01.html">
+									>
 									공고 등록 바로가기 &gt;
-								</a>
+								</Link>
 							</div>
 						</div>
 						<div className="col-auto cmb-30">

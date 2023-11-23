@@ -175,11 +175,11 @@ function APP() {
 					element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/contract-type"
+					path="/recruits/create/contract-type"
 					element={<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/challenge"
+					path="/recruits/create/challenge"
 					element={<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
