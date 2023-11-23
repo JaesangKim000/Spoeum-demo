@@ -67,7 +67,7 @@ export const MatchingIndexView = ({ ...props }) => {
 										id="accordion_contractedcaddie"
 										defaultActiveKey={'0'}>
 										<Accordion.Item eventKey="0" className="mb-3">
-											<Accordion.Header className="accordion-header">
+											<Accordion.Header id="head_accordion_contractedcaddie_1">
 												등록된 선수 계약 정보
 											</Accordion.Header>
 
