@@ -2,8 +2,7 @@ module.exports = {
 	apps: [
 		{
 			name: 'spoeum_client_fe',
-			script: 'yarn',
-			args: 'run build',
+			script: 'node_modules/react-scripts/scripts/start.js',
 			exec_mode: 'fork',
 			instances: 1,
 			env_development: {

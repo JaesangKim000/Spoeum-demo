@@ -8,7 +8,7 @@
     "start:pm2": "pm2 start ecosystem.config.js --only spoeum_client_fe --env production",
     "build:dev": "env-cmd -f .env.development react-scripts build",
     "build:prod": "env-cmd -f .env.production react-scripts build",
-    "deploy:pm2": "yarn build:prod && yarn start:pm2",
+    "deploy:pm2": "yarn build:prod && pm2 serve build/ 3000 --name \"spoeum_client_fe\" --spa",
     "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000"
   },
   "devDependencies": {
