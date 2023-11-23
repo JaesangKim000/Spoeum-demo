@@ -66,18 +66,14 @@ export const MatchingIndexView = ({ ...props }) => {
 									<Accordion
 										id="accordion_contractedcaddie"
 										defaultActiveKey={'0'}>
-										<Accordion.Item
-											eventKey="0"
-											className="mb-3">
-											<Accordion.Header
-												className="accordion-header">
+										<Accordion.Item eventKey="0" className="mb-3">
+											<Accordion.Header className="accordion-header">
 												등록된 선수 계약 정보
 											</Accordion.Header>
 
 											<Accordion.Body
 												id="collapse_contractedcaddie_1"
-												className="border-0"
-											>
+												className="border-0">
 												{/*계약된 캐디가 없을 시*/}
 												<p className="neoM00_16_greyish-brown text-center">
 													계약 정보가 없습니다.

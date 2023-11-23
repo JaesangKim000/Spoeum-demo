@@ -10,8 +10,9 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchFaqs = async () =>
-		await fetch(`${API_ENDPOINT}/boards/faq`).then((response) => {
-			setFaqList(response.body)
+		await fetch(`${API_ENDPOINT}/boards/faq`).then(async (response) => {
+			const result = await response.json()
+			setFaqList(result)
 		})
 
 	const onChangeSearchKeyword = (event) => {
