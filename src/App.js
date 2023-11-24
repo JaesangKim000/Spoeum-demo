@@ -183,7 +183,7 @@ function APP() {
 					element={<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/basic-info"
+					path="/recruits/create/basic-info"
 					element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				{/*<Route*/}

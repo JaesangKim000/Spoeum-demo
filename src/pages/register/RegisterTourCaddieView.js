@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
+import { changeStyleColor, FETCH_HEADER_OPTIONS, formattingPrice } from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, watch, setValue, resetField, handleSubmit } = useForm({
+	const { register, getValues, watch, setValue, resetField, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -89,6 +89,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			.replace(/[^\d.]+/g, '')
 
 		setValue(fieldName, parsedNumber)
+	}
+
+	const onKeyupPrice = (key) => (event) => {
+		const price = formattingPrice(event.target.value)
+
+		setValue(key, price)
 	}
 
 	const onClickAbroad = (fieldName) => (event) => {
@@ -179,7 +185,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															id="weekIncenKPGA"
 															type="text"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															onKeyUp={onKeyupPrice('weeklySalaryForKPGA')}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
@@ -201,7 +207,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															id="weekIncenKLPGA"
 															type="text"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															onKeyUp={onKeyupPrice('weeklySalaryForKPGA')}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
@@ -322,8 +328,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											</label>
 										</div>
 									</div>
-									<p className="form_title">인센티브</p>
 
+									<p className="form_title">인센티브</p>
 									<div className="row" id="incenBox">
 										<div className="col-12 cmb-10">
 											<div className="row flex-nowrap align-items-center">
@@ -512,11 +518,20 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															type="text"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
-															name="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
-															onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);"
+															{...register(
+																'expenseReimbursementJejuPrice',
+																{
+																	required: !!getValues(
+																		'expenseReimbursementJeju',
+																	),
+																},
+															)}
+															onKeyUp={onKeyupPrice(
+																'expenseReimbursementJejuPrice',
+															)}
 														/>
-														원
+														/> 원
 													</div>
 												</div>
 											</div>
