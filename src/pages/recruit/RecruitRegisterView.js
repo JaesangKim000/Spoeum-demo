@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS, formattingPrice } from '../../utils'
-import { getValue } from '@testing-library/user-event/dist/utils'
+import { formattingPrice } from '../../utils'
 
 export const RecruitRegisterView = ({ ...props }) => {
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
