@@ -1,3 +1,6 @@
+import React from 'react'
+import { Calendar } from '../../components'
+
 export const RecruitChallengeSelectView = ({ ...props }) => {
 	return (
 		<div className="wrap form_page">
@@ -35,7 +38,9 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 									<div className="col-12 col-md-12 cmb-40">
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
-												<div id="scheduleCalendar"></div>
+												<div id="scheduleCalendar">
+													<Calendar />
+												</div>
 											</div>
 										</div>
 									</div>
