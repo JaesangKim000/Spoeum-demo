@@ -270,7 +270,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 			show={modalVisible}
 			onHide={onClose}
 			size="md"
-			centered>
+			>
 			<Modal.Body>
 				<div style={{ marginBottom: '16px', textAlign: 'right' }}>
 					<button
@@ -282,9 +282,9 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 				</div>
 				<div style={{ textAlign: 'center' }}>
 					<img
-						src={`/images/applyAducation.jpeg`}
+						src={`/images/applyEducation.jpeg`}
 						alt="img"
-						className="w-100 mb-5rem onlyPc"
+						className="w-100 mb-5rem"
 					/>
 					<a
 						href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
