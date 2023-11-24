@@ -184,7 +184,7 @@ export const TraningProgramView = ({ ...props }) => {
 							aria-labelledby="tpTab003-tab">
 							<p className="tabTitle mb-5rem">교육 신청</p>
 							<img
-								src={`/images/applyAducation.jpeg`}
+								src={`/images/applyEducation.jpeg`}
 								alt="img"
 								className="w-100 mb-5rem onlyPc"
 							/>
