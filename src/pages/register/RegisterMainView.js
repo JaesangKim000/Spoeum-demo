@@ -47,8 +47,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const onInvalidForm = (errors) => {}
-
 	const checkEmail = async (event) => {
 		if (!!!errors['email']) {
 			const email = getValues('email')
@@ -120,7 +118,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit, onInvalidForm)}>
+						onSubmit={handleSubmit(onSubmit)}>
 						<div className="container register002" id="rg002Container">
 							<p className="form_topTitle">회원가입</p>
 							<div className="card">
@@ -160,9 +158,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												className="d-none"
 												{...register('checkEmail', {
 													required: true,
-													validate: {
-														checkDuplicate: (checkEmail) => checkEmail,
-														message: '중복확인을 해주세요.',
+													validate: (checkEmail) => {
+														return checkEmail || '중복확인을 해주세요.'
 													},
 												})}
 											/>
@@ -239,10 +236,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													value: REG_PASSWORD,
 													message: '비밀번호는 6~16글자로 입력해 주세요.',
 												},
-												validate: {
-													checkPassword: (checkedPassword) =>
-														getValues('password') === checkedPassword,
-													message: '비밀번호를 확인해 주세요.',
+												validate: (checkedPassword) => {
+													if (!getValues('password')) return
+													return (
+														getValues('password') === checkedPassword ||
+														'비밀번호가 일치하지 않습니다.'
+													)
 												},
 											})}
 										/>
