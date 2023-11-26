@@ -34,7 +34,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 						notiUrl: 'https://example.com/notiUrl',
 						nextUrl: 'https://example.com/nextUrl',
 						cancUrl: '/mypages/points',
-						mchtParam: 'name=HongGilDong&age=25',
+						mchtParam: `userId=`,
 						pktHash: 'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
 						ui: {
 							type: 'popup',
