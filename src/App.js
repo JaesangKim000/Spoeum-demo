@@ -46,6 +46,9 @@ import { AuthRouter, RequireAuth, useAuthStatus } from './utils'
 function APP() {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
+	const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
+	const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
+
 	const auth = useAuthStatus()
 
 	return (
@@ -110,7 +113,13 @@ function APP() {
 				/>
 				<Route
 					path="/mypages/points"
-					element={<PointChargeView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<PointChargeView
+							API_ENDPOINT={API_ENDPOINT}
+							PAYMENT_URL={PAYMENT_URL}
+							PAYMENT_SCRIPT={PAYMENT_SCRIPT}
+						/>
+					}
 				/>
 				<Route
 					path="/mypages/payment"

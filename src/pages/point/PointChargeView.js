@@ -1,7 +1,11 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
+import { useScript } from '../../utils'
+import moment from 'moment'
 
-export const PointChargeView = ({ cndEndpoint, ...props }) => {
+export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
+	const [loading, error] = useScript(PAYMENT_SCRIPT)
+
 	const [selectedProduct, setSelectedProduct] = useState('')
 	const [checkedAgree, setCheckedAgree] = useState(false)
 
@@ -15,13 +19,40 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 			if (!checkedAgree) {
 				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
 			} else {
-
+				window.SETTLE_PG.pay(
+					{
+						env: PAYMENT_URL,
+						mchtId: 'nxca_jt_il',
+						method: 'card',
+						trdDt: moment().format('YYYYMMDD'),
+						trdTm: moment().format('HHmmss'),
+						mchtTrdNo: 'ORDER20211231100000',
+						mchtName: '스포이음',
+						mchtEName: 'SPOEUM',
+						pmtPrdtNm: selectedProduct + ' 포인트',
+						trdAmt: `${selectedProduct * 1000}`,
+						notiUrl: 'https://example.com/notiUrl',
+						nextUrl: 'https://example.com/nextUrl',
+						cancUrl: '/mypages/points',
+						mchtParam: 'name=HongGilDong&age=25',
+						pktHash: 'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
+						ui: {
+							type: 'popup',
+							width: '430',
+							height: '660',
+						},
+					},
+					function (rsp) {
+						console.log(rsp)
+					},
+				)
 			}
 		}
-
 	}
 
-	const onSelectProduct = () => {}
+	const onSelectProduct = (value) => (event) => {
+		setSelectedProduct(value)
+	}
 
 	const onCheckAgree = (event) => {
 		setCheckedAgree(event.target.checked)
@@ -51,7 +82,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('60')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point60" value="60" />
 									<label htmlFor="point60">60 포인트 ( 60 P )</label>
@@ -65,7 +96,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('100')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point100" value="100" />
 									<label htmlFor="point100">100 포인트 ( 100 P )</label>
@@ -79,7 +110,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('300')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point300" value="300" />
 									<label htmlFor="point300">300 포인트 ( 300 P )</label>
@@ -93,7 +124,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('500')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point500" value="500" />
 									<label htmlFor="point500">500 포인트 ( 500 P )</label>
@@ -107,7 +138,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('700')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point700" value="700" />
 									<label htmlFor="point700">700 포인트 ( 700 P )</label>
@@ -121,7 +152,7 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct}>
+							<div className="row cmb-20" onClick={onSelectProduct('1000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point1000" value="1000" />
 									<label htmlFor="point1000">1000 포인트 ( 1000 P )</label>
