@@ -36,7 +36,6 @@ import {
 	RecruitContractSelectView,
 	RecruitListView,
 	MatchingIndexView,
-	MatchingAgencyView,
 	MatchingCompleteView,
 	ContractAlarmListView,
 } from './pages'
@@ -164,11 +163,6 @@ function APP() {
 					path="/matching"
 					element={<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />}
 				/>
-
-				<Route
-					path="/matching-agency"
-					element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />}
-				/>
 				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				<Route
@@ -177,19 +171,19 @@ function APP() {
 				/>
 
 				<Route
-					path="/recruits/list"
+					path="/recruits"
 					element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/contract-type"
+					path="/recruits/create/contract-type"
 					element={<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/challenge"
+					path="/recruits/create/challenge"
 					element={<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
-					path="/recruits/basic-info"
+					path="/recruits/create/basic-info"
 					element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				{/*<Route*/}

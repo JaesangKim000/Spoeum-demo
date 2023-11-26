@@ -1,4 +1,18 @@
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
+
 export const RecruitContractSelectView = ({ ...props }) => {
+	const navigate = useNavigate()
+	const { register, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
+
+	const onSubmit = (data) => {
+		localStorage.setItem('contractType', data.contractType)
+		navigate('/recruits/create/challenge')
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -13,10 +27,11 @@ export const RecruitContractSelectView = ({ ...props }) => {
 						<div className="card">
 							<div className="card-body">
 								<form
+									id="form_recruit"
 									action="recruit_request_02.html"
 									className="needs-validation form_mw-662 mx-auto"
-									id="form_recruit"
-									noValidate="">
+									noValidate
+									onSubmit={handleSubmit(onSubmit)}>
 									<input type="hidden" name="cookieName" value="agency_request" />
 									<input type="hidden" name="cookieSub" value="002" />
 									<p className="form_progressTitle cmt-30">
@@ -36,15 +51,16 @@ export const RecruitContractSelectView = ({ ...props }) => {
 										<div className="col-6 cmb-10">
 											<label
 												className="form-check-label partner_radioBox w-100 h-100"
-												htmlFor="contract_1"
-												onClick="contractbox(this)">
+												htmlFor="contract_1">
 												<input
-													className="form-check-input mt-0"
 													type="radio"
-													name="contract"
 													id="contract_1"
-													value="단일계약"
-													required=""
+													className="form-check-input mt-0"
+													name="contract"
+													value="single"
+													{...register('contractType', {
+														required: true,
+													})}
 												/>
 												<div className="partner_labelBox w-100">
 													<p
@@ -58,15 +74,15 @@ export const RecruitContractSelectView = ({ ...props }) => {
 										<div className="col-6 cmb-10">
 											<label
 												className="form-check-label partner_radioBox w-100 h-100"
-												htmlFor="contract_2"
-												onClick="contractbox(this)">
+												htmlFor="contract_2">
 												<input
-													className="form-check-input mt-0"
 													type="radio"
-													name="contract"
 													id="contract_2"
-													value="장기계약"
-													required=""
+													className="form-check-input mt-0"
+													value="long_term"
+													{...register('contractType', {
+														required: true,
+													})}
 												/>
 												<div className="partner_labelBox w-100">
 													<p className="text-center">장기 계약</p>
@@ -75,10 +91,7 @@ export const RecruitContractSelectView = ({ ...props }) => {
 										</div>
 									</div>
 
-									<button
-										type="button"
-										className="btn btn-dark nextPageButton"
-										onClick="nextRecruit(this)">
+									<button type="submit" className="btn btn-dark nextPageButton">
 										다음 단계로
 									</button>
 								</form>

@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
+import { changeStyleColor, FETCH_HEADER_OPTIONS, formattingPrice } from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, watch, setValue, resetField, handleSubmit } = useForm({
+	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -71,7 +71,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					navigate('/login')
 				}
 			})
-			.catch((errors) => {})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
+	const onInvailid = (errors) => {
+		console.log(errors)
 	}
 
 	const addPreferredIncentive = () => {
@@ -89,6 +95,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			.replace(/[^\d.]+/g, '')
 
 		setValue(fieldName, parsedNumber)
+	}
+
+	const onKeyupPrice = (key) => (event) => {
+		const price = formattingPrice(event.target.value)
+
+		setValue(key, price)
 	}
 
 	const onClickAbroad = (fieldName) => (event) => {
@@ -117,7 +129,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, onInvailid)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -141,7 +153,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												autoComplete="off"
 												value="true"
-												{...register('isSalaryTaxIncluded')}
+												{...register('isSalaryTaxIncluded', {
+													required: true,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -156,7 +170,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												autoComplete="off"
 												value="false"
-												{...register('isSalaryTaxIncluded')}
+												{...register('isSalaryTaxIncluded', {
+													required: true,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -179,7 +195,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															id="weekIncenKPGA"
 															type="text"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															onKeyUp={onKeyupPrice(
+																'weeklySalaryForKPGA',
+															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
@@ -201,7 +219,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															id="weekIncenKLPGA"
 															type="text"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+															onKeyUp={onKeyupPrice(
+																'weeklySalaryForKLPGA',
+															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
@@ -224,7 +244,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												name="radioPayment"
 												autoComplete="off"
 												value="weekly"
-												{...register('payrollCycles', {})}
+												{...register('payrollCycles', { required: true })}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -239,7 +259,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check rgPro003_radio"
 												autoComplete="off"
 												value="annual"
-												{...register('payrollCycles')}
+												{...register('payrollCycles', { required: true })}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -254,7 +274,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check text-end rgPro003_radio"
 												autoComplete="off"
 												value="perGame"
-												{...register('payrollCycles')}
+												{...register('payrollCycles', { required: true })}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -274,7 +294,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													id="rgTour_gameCount"
 													name="paymentGame"
 													placeholder="경기수를 입력하세요."
-													onkeyup="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
+													onKeyUp={onChangeNumber('gameCount')}
 												/>
 												<div className="col-auto ps-0">경기</div>
 											</div>
@@ -322,8 +342,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											</label>
 										</div>
 									</div>
-									<p className="form_title">인센티브</p>
 
+									<p className="form_title">인센티브</p>
 									<div className="row" id="incenBox">
 										<div className="col-12 cmb-10">
 											<div className="row flex-nowrap align-items-center">
@@ -398,9 +418,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																name="incen_last[]"
 																className="border-0 border-bottom no-focus text-end p-0"
 																placeholder="등수"
-																style={{ width: '40px' }}
-																onkeyup="getNumber(this)"
-																onchange="lastchange(this)"
 															/>
 														</div>
 													</div>
@@ -437,7 +454,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																padding: '0.4rem',
 																lineHeight: '0.8',
 															}}
-															onclick="numdel(this)">
+															onClick="numdel(this)">
 															X
 														</button>
 													</div>
@@ -512,9 +529,18 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															type="text"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
-															name="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
-															onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);"
+															{...register(
+																'expenseReimbursementJejuPrice',
+																{
+																	required: !!getValues(
+																		'expenseReimbursementJeju',
+																	),
+																},
+															)}
+															onKeyUp={onKeyupPrice(
+																'expenseReimbursementJejuPrice',
+															)}
 														/>
 														원
 													</div>
@@ -527,15 +553,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<input
 												type="radio"
 												className="btn-check"
-												name="expenseReimbursementJeju"
-												id="rgTour_takeCap_1"
+												id="rgTour_jeju_1"
 												autoComplete="off"
 												value="true"
 												{...register('expenseReimbursementJeju')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_takeCap_1">
+												htmlFor="rgTour_jeju_1">
 												지원
 											</label>
 										</div>
@@ -543,15 +568,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<input
 												type="radio"
 												className="btn-check"
-												name="expenseReimbursementJeju"
-												id="rgTour_takeCap_2"
+												id="rgTour_jeju_2"
 												autoComplete="off"
 												value="false"
 												{...register('expenseReimbursementJeju')}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_takeCap_2">
+												htmlFor="rgTour_jeju_2">
 												미지원
 											</label>
 										</div>
@@ -561,7 +585,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										해외 출전 시{' '}
 										<span className="form_titleInfo">복수선택가능</span>
 									</p>
-
 									<div className="row align-items-center cmb-30">
 										<div className="col">
 											<input

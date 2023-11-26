@@ -66,13 +66,13 @@ export const Header = ({ auth, ...props }) => {
 							<Link to="/about" className="nav-link">
 								회사소개
 							</Link>
-							<Link to="/matching-agency" className="nav-link">
+							<Link to="/matching" className="nav-link">
 								매칭서비스
 							</Link>
 							<Link to="/training-program" className="nav-link">
 								투어캐디 아카데미
 							</Link>
-							<Link to="/matching-agency" className="nav-link">
+							<Link to="/recruits" className="nav-link">
 								구인 / 구직
 							</Link>
 							<Link to="/faq" className="nav-link">

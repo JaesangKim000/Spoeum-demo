@@ -1,4 +1,25 @@
+import React, {useState} from 'react'
+import { Calendar } from '../../components'
+
 export const RecruitChallengeSelectView = ({ ...props }) => {
+	const [challenges, setChallenges] = useState([])
+	const [selectedChallenges, setSelectedChallenges] = useState([])
+	const [selectedType, setSelectedType] = useState('')
+	const contractType = localStorage.getItem('contractType')
+
+	const onSelectedChallenges = () => {
+
+	}
+
+	const onClickAll = () => {
+		setSelectedChallenges(challenges)
+	}
+
+	const onClickType = (key) => event => {
+		const filteredChallenges = challenges.filter(challenge => challenge.type === 'key')
+		setChallenges(filteredChallenges)
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -35,7 +56,9 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 									<div className="col-12 col-md-12 cmb-40">
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
-												<div id="scheduleCalendar"></div>
+												<div id="scheduleCalendar">
+													<Calendar />
+												</div>
 											</div>
 										</div>
 									</div>
@@ -49,10 +72,10 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 												className="btn-check"
 												name="challenge"
 												id="challengecheck1"
-												value="all"
 												autoComplete="off"
-												onChange="getSchedule()"
-												checked=""
+												checked={selectedType === 'ALL'}
+												onChange={onClickAll}
+
 											/>
 											<label
 												className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -72,9 +95,9 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 												className="btn-check"
 												name="challenge"
 												id="challengecheck2"
-												value="KPGA"
 												autoComplete="off"
-												onChange="getSchedule()"
+												checked={selectedType === 'KPGA'}
+												onChange={onClickType('KPGA')}
 											/>
 											<label
 												className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -94,9 +117,9 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 												className="btn-check"
 												name="challenge"
 												id="challengecheck3"
-												value="KLPGA"
 												autoComplete="off"
-												onChange="getSchedule()"
+												checked={selectedType === 'KLPGA'}
+												onChange={onClickType('KLPGA')}
 											/>
 											<label
 												className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
