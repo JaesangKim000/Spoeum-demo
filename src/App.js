@@ -38,6 +38,7 @@ import {
 	MatchingIndexView,
 	MatchingCompleteView,
 	ContractAlarmListView,
+	PointChargeView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { AuthRouter, RequireAuth, useAuthStatus } from './utils'
@@ -106,6 +107,10 @@ function APP() {
 							<MyAccountView API_ENDPOINT={API_ENDPOINT} />
 						</RequireAuth>
 					}
+				/>
+				<Route
+					path="/mypages/points"
+					element={<PointChargeView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 				<Route
 					path="/mypages/payment"
