@@ -186,14 +186,32 @@ export const TraningProgramView = ({ ...props }) => {
 							<img
 								src={`/images/applyEducation.jpeg`}
 								alt="img"
-								className="w-100 mb-5rem onlyPc"
+								className="w-100 mb-5rem"
 							/>
-							<a
-								href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
-								target="_blank"
-								className="btn btn-lg btn-secondary btnDownload">
-								참가 신청하기
-							</a>
+
+							<div className="row align-items-center">
+								<div className="col-12 col-md-6">
+									<a
+										href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
+										target="_blank"
+										className="btn btn-lg btn-secondary btnDownload">
+										참가 신청하기
+									</a>
+								</div>
+								<div className="col-12 col-md-6">
+									<a
+										href="http://pf.kakao.com/_vAAxiK/chat"
+										target="_blank"
+										className="btn btn-lg btn-kakao btnDownload">
+										<img
+											src={`/images/kakaoIcon.png`}
+											alt="img"
+											className="kakaoIcon"
+										/>{' '}
+										카카오톡으로 상담하기
+									</a>
+								</div>
+							</div>
 						</div>
 
 						<div
