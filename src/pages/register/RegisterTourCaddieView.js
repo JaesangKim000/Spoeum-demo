@@ -1,12 +1,17 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, FETCH_HEADER_OPTIONS, formattingPrice } from '../../utils'
+import {
+	changeStyleColor,
+	FETCH_HEADER_OPTIONS,
+	formattingPrice,
+	parseStringToBool,
+} from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
+	const { register, getValues, setValue, setValueAs, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -50,8 +55,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"wearSponsoredHat": true
 		// }
 
-		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ...additionalFields } = data
+		const { profileImg, checkEmail, ...basicFields } = JSON.parse(
+			localStorage.getItem('basicInfo'),
+		)
+		const additionalFields = Object.keys(data).reduce((acc, cv) => {
+			acc[cv] = parseStringToBool(data[cv])
+
+			return acc
+		}, {})
 
 		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields }
 
@@ -87,6 +98,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		resetField('preferredIncentive3')
 
 		setPreferredIncentiveVisible(false)
+	}
+
+	const onClickBooleanValue = (fieldName) => (event) => {
+		const value = parseStringToBool(event.target.value)
+
+		setValue(fieldName, value)
+		getValues(fieldName)
 	}
 
 	const onChangeNumber = (fieldName) => (event) => {
@@ -361,17 +379,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
 															id="incen_win"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive1', {
+																valueAsNumber: true,
 																required: true,
-																onChange:
-																	onChangeNumber(
-																		'preferredIncentive1',
-																	),
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														%
@@ -414,7 +431,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															<span>2</span>
 															~
 															<input
-																type="text"
+																type="number"
 																name="incen_last[]"
 																className="border-0 border-bottom no-focus text-end p-0"
 																placeholder="등수"
@@ -424,14 +441,17 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="col-md-4 col-3 d-flex">
 														<div className="incentiveItemInput underbarInput">
 															<input
-																type="text"
-																maxLength="2"
+																type="number"
 																className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 																placeholder="0"
 																{...register(
 																	'preferredIncentive3',
 																	{
+																		valueAsNumber: true,
 																		required: true,
+																		maxLength: 2,
+																		setValueAs: (value) =>
+																			parseInt(value),
 																	},
 																)}
 															/>
@@ -473,13 +493,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
 															id="incen_cut"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive2', {
+																valueAsNumber: true,
 																required: true,
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														%
@@ -805,7 +828,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col">
 											<input
 												id="rgTour_kpgaChk"
-												type="checkbox"
+												type="radio"
 												className="btn-check"
 												autoComplete="off"
 												value="KPGA"
@@ -820,7 +843,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col">
 											<input
 												id="rgTour_klpgaChk"
-												type="checkbox"
+												type="radio"
 												className="btn-check"
 												value="KLPGA"
 												{...register('preferredTour')}

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS } from "../../utils";
+import {FETCH_HEADER_OPTIONS, parseStringToBool} from "../../utils"
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -31,7 +31,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ...additionalFields } = data
+		const additionalFields = Object.keys(data).reduce((acc, cv) => {
+			acc[cv] = parseStringToBool(data[cv])
+
+			return acc
+		}, {})
 
 		const input = { userType: 'houseCaddie', ...basicFields, ...additionalFields }
 

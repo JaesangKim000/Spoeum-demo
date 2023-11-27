@@ -32,7 +32,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const onSubmit = (data) => {
-		const { checkId, checkedPassword, checkAgree, ...basicInfo } = data
+		const { checkEmail, checkedPassword, checkAgree, ...basicInfo } = data
 
 		localStorage.setItem('basicInfo', JSON.stringify(basicInfo))
 
@@ -75,9 +75,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 					console.log(errors)
 					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
 				})
-		} else {
-			setError('email', { type: 'custom', message: '이메일을 정확히 입력하세요.' })
-			handleMessageModalOpen('이메일을 정확히 입력하세요.')
 		}
 	}
 
