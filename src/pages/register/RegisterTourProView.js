@@ -552,7 +552,6 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 						type: 'custom',
 						message: '해당하는 회원의 정보가 없습니다.',
 					})
-					setMessageModalContent('해당하는 회원의 정보가 없습니다.')
 					handleMessageModalOpen('해당하는 회원의 정보가 없습니다.')
 				}
 			})
@@ -584,9 +583,10 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 				show={modalVisible}
 				backdrop="static"
 				tabIndex={-1}
+				size="lg"
 				aria-labelledby="checkUserNumberModalLabel"
 				aria-hidden="true">
-				<Modal.Header className="modal-header border-0">
+				<Modal.Header className="border-0">
 					<p className="modal-title w-100" id="staticBackdropLabel">
 						정회원 번호 확인
 					</p>
@@ -595,9 +595,8 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 						className="btn-close"
 						data-bs-dismiss="modal"
 						aria-label="Close"
-						onClick={onCloseModal}>
-						>
-					</button>
+						onClick={onCloseModal}
+					/>
 				</Modal.Header>
 				<Modal.Body className="modal-body">
 					<form onSubmit={handleSubmit(onSubmit)}>
@@ -613,8 +612,8 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 								})}
 							/>
 							<button
-								className="btn btn-outline-dark rgPro002_checkUserNumberButton"
 								type="button"
+								className="btn btn-outline-dark rgPro002_checkUserNumberButton"
 								onClick={checkUserNumber}>
 								확인
 							</button>
