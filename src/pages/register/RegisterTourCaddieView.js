@@ -211,14 +211,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKPGA"
-															type="text"
+															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp={onKeyupPrice(
-																'weeklySalaryForKPGA',
-															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														원
@@ -235,14 +234,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKLPGA"
-															type="text"
+															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp={onKeyupPrice(
-																'weeklySalaryForKLPGA',
-															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														원
@@ -431,10 +429,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															<span>2</span>
 															~
 															<input
-																type="number"
+																type="text"
 																name="incen_last[]"
 																className="border-0 border-bottom no-focus text-end p-0"
 																placeholder="등수"
+																style={{ width: '40px' }}
+																onKeyUp="getNumber(this)"
+																onChange="lastchange(this)"
 															/>
 														</div>
 													</div>
