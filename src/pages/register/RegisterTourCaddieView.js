@@ -64,7 +64,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
-		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields }
+		const preferredTour =
+			additionalFields.preferredTour.length > 1 ? 'BOTH' : additionalFields.preferredTour[0]
+
+		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields, preferredTour }
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
@@ -137,6 +140,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const years = rangeYears()
+
+	console.log(watch('expenseReimbursementJeju') ==='true')
 
 	return (
 		<div className="wrap register_page form_page re_form">
@@ -541,36 +546,36 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 									<p className="form_title">업무 외 비용</p>
 									<div className="row align-items-center cmb-10">
 										<div className="col-auto regNWExpensesText text-end">
-											제주대회 출전 시
+											<p>제주대회 출전 시</p>
 										</div>
-										{watch('expenseReimbursementJeju') === 'true' && (
-											<div className="col">
-												<div className="d-flex justify-content-end">
-													<div
-														className="col justify-content-end regUnderbarInput"
-														id="hopePriceDiv">
-														<input
-															type="text"
-															className="border-0 no-focus text-end"
-															id="hopePrice"
-															placeholder="희망 금액을 입력해 주세요."
-															{...register(
-																'expenseReimbursementJejuPrice',
-																{
-																	required: !!getValues(
-																		'expenseReimbursementJeju',
-																	),
-																},
-															)}
-															onKeyUp={onKeyupPrice(
-																'expenseReimbursementJejuPrice',
-															)}
-														/>
-														원
-													</div>
-												</div>
-											</div>
-										)}
+										{/*{watch('expenseReimbursementJeju') === 'true' && (*/}
+										{/*	<div className="col">*/}
+										{/*		<div className="d-flex justify-content-end">*/}
+										{/*			<div*/}
+										{/*				className="col justify-content-end regUnderbarInput"*/}
+										{/*				id="hopePriceDiv">*/}
+										{/*				<input*/}
+										{/*					type="text"*/}
+										{/*					className="border-0 no-focus text-end"*/}
+										{/*					id="hopePrice"*/}
+										{/*					placeholder="희망 금액을 입력해 주세요."*/}
+										{/*					{...register(*/}
+										{/*						'expenseReimbursementJejuPrice',*/}
+										{/*						{*/}
+										{/*							required: !!getValues(*/}
+										{/*								'expenseReimbursementJeju',*/}
+										{/*							),*/}
+										{/*						},*/}
+										{/*					)}*/}
+										{/*					onKeyUp={onKeyupPrice(*/}
+										{/*						'expenseReimbursementJejuPrice',*/}
+										{/*					)}*/}
+										{/*				/>*/}
+										{/*				원*/}
+										{/*			</div>*/}
+										{/*		</div>*/}
+										{/*	</div>*/}
+										{/*)}*/}
 									</div>
 									<div className="row cmb-30">
 										<div className="col">
@@ -829,7 +834,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col">
 											<input
 												id="rgTour_kpgaChk"
-												type="radio"
+												type="checkbox"
 												className="btn-check"
 												autoComplete="off"
 												value="KPGA"
@@ -844,7 +849,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col">
 											<input
 												id="rgTour_klpgaChk"
-												type="radio"
+												type="checkbox"
 												className="btn-check"
 												value="KLPGA"
 												{...register('preferredTour')}
@@ -914,8 +919,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										type="submit"
 										className="btn btn-dark nextPageButton"
 										id="rgTour_submitBtn"
-										onClick={onSubmit}
-											>
+										onClick={onSubmit}>
 										회원가입
 									</button>
 								</div>
