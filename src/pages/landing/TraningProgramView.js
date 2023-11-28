@@ -142,7 +142,7 @@ export const TraningProgramView = ({ ...props }) => {
 								교육 일정
 							</p>
 							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								2024년 2월 5일 ~ 2024년 2월 27일(3주간 진행 / 주말, 공휴일 제외)
+								2024년 02월 19일 ~ 2024년 03월 08일(3주간 진행 / 주말, 공휴일 제외)
 							</p>
 							<p className="tabContentText color-greyish-two text-center mb-3">
 								모집대상
