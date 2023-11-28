@@ -890,6 +890,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										type="submit"
 										className="btn btn-dark nextPageButton"
 										id="rgTour_submitBtn"
+										onClick={onSubmit}
 											>
 										회원가입
 									</button>
