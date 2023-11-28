@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS } from '../../utils'
+import {REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS, REG_PHONE} from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
@@ -348,6 +348,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																`}
 														{...register('phoneNumber', {
 															required: true,
+															pattern: {
+																value: REG_PHONE,
+																message: '휴대폰 번호를 정확히 입력하세요.',
+															},
 														})}
 													/>
 													{/*<button*/}
