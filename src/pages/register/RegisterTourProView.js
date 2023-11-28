@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import Button from 'react-bootstrap/Button'
 
-import { changeStyleColor, FETCH_HEADER_OPTIONS } from "../../utils";
+import { changeStyleColor, FETCH_HEADER_OPTIONS } from '../../utils'
 import { ModalHeader } from 'react-bootstrap'
 import { MessageModal } from '../../components/MessageModal'
 import { getValue } from '@testing-library/user-event/dist/utils'
@@ -12,7 +12,7 @@ import { getValue } from '@testing-library/user-event/dist/utils'
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
+	const { register, getValues, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
 		// input format
@@ -71,8 +71,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	}
 	const handleMessageModalOpen = () => setMessageModalVisible(true)
 
-	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
 	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
+	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
 
 	return (
 		<div className="wrap register_page form_page">
@@ -153,7 +153,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										type="text"
 										className="form-control underbarInput mb-4"
 										placeholder="정회원 번호를 입력해주세요."
-										value={getValue('fullMembershipNumber')}
+										value={getValues('fullMembershipNumber')}
 										readOnly
 										{...register('fullMembershipNumber', { required: true })}
 									/>
@@ -524,6 +524,7 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 	const {
 		register,
 		getValues,
+		reset,
 		setError,
 		clearErrors,
 		handleSubmit,
@@ -533,7 +534,7 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 	const onSubmit = (data) => {
 		setUserNumber('fullMembershipNumber', data.fullMembershipNumber)
 
-		onClose()
+		onCloseModal()
 	}
 
 	const checkUserNumber = async () => {
@@ -552,10 +553,15 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 						message: '해당하는 회원의 정보가 없습니다.',
 					})
 					setMessageModalContent('해당하는 회원의 정보가 없습니다.')
-					handleMessageModalOpen()
+					handleMessageModalOpen('해당하는 회원의 정보가 없습니다.')
 				}
 			})
 			.catch((errors) => console.log('errors', errors))
+	}
+
+	const onCloseModal = () => {
+		reset()
+		onClose()
 	}
 
 	// modal
@@ -566,12 +572,16 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 		setMessageModalContent('')
 		setMessageModalVisible(false)
 	}
-	const handleMessageModalOpen = () => setMessageModalVisible(true)
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
 
 	return (
 		<React.Fragment>
 			<Modal
 				id="checkUserNumberModal"
+				show={modalVisible}
 				backdrop="static"
 				tabIndex={-1}
 				aria-labelledby="checkUserNumberModalLabel"
@@ -585,7 +595,7 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 						className="btn-close"
 						data-bs-dismiss="modal"
 						aria-label="Close"
-						onClick={onClose}>
+						onClick={onCloseModal}>
 						>
 					</button>
 				</Modal.Header>
