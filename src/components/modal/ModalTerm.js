@@ -81,8 +81,8 @@ export const ModalTerm = () => {
 								</b>
 							</p>
 
-							<p className="MsoNormal" style={{ lineHeight: '150%' }}>
-								<div name="_Hlk48724701">
+							<div className="MsoNormal" style={{ lineHeight: '150%' }}>
+								<p name="_Hlk48724701">
 									<span
 										style={{
 											fontSize: '11pt',
@@ -109,8 +109,8 @@ export const ModalTerm = () => {
 										시스템이 운영 및 유지될 수 있도록 하는 것을 목적으로 합니다
 										<span lang="EN-US">.</span>
 									</span>
-								</div>
-							</p>
+								</p>
+							</div>
 
 							<p className="MsoNormal" style={{ lineHeight: '150%' }}>
 								<b>
