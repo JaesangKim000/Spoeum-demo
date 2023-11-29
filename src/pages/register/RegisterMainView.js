@@ -342,14 +342,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														type="tel"
 														placeholder="휴대폰 번호를 입력해 주세요."
 														className={`form-control underbarInput ${
-															!!errors['phoneNumber']
-																? errors['phoneNumber']
+															!!errors['phone']
+																? errors['phone']
 																	? 'is-invalid'
 																	: 'is-valid'
 																: ''
 														}
 																`}
-														{...register('phoneNumber', {
+														{...register('phone', {
 															required: true,
 															pattern: {
 																value: REG_PHONE,
@@ -416,14 +416,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														type="text"
 														placeholder="에이전시명을 입력해 주세요."
 														className={`form-control underbarInput ${
-															!!errors['agency']
-																? errors['agency']
+															!!errors['corporateName']
+																? errors['corporateName']
 																	? 'is-invalid'
 																	: 'is-valid'
 																: ''
 														}
 																`}
-														{...register('agency', {
+														{...register('corporateName', {
 															required: true,
 														})}
 													/>
@@ -441,14 +441,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														type="tel"
 														placeholder="대표 번호를 입력해 주세요."
 														className={`form-control underbarInput ${
-															!!errors['repPhoneNumber']
-																? errors['repPhoneNumber']
+															!!errors['phone']
+																? errors['phone']
 																	? 'is-invalid'
 																	: 'is-valid'
 																: ''
 														}
 																`}
-														{...register('repPhoneNumber', {
+														{...register('phone', {
 															required: true,
 														})}
 													/>
