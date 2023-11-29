@@ -7,13 +7,22 @@ import {
 	formattingPrice,
 	parseStringToBool,
 } from '../../utils'
+import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [clubs, setClubs] = useState([])
 
-	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
+	const {
+		register,
+		getValues,
+		setValue,
+		resetField,
+		watch,
+		handleSubmit,
+		formState: { errors },
+	} = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -100,6 +109,18 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const onInvalid = (errors) => {
+		if (!!errors['weeklySalaryForKPGA'] || !!errors['weeklySalaryForKLPGA']) {
+			handleMessageModalOpen('금액을 입력해주세요.')
+		} else if (
+			!!errors['preferredIncentive1'] ||
+			!!errors['preferredIncentive2'] ||
+			!!errors['preferredIncentive3']
+		) {
+			handleMessageModalOpen('인센티브를 입력해주세요.')
+		}
+	}
+
 	const fetchClubs = async () => {
 		await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
 			.then(async (response) => {
@@ -156,6 +177,19 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const years = rangeYears()
 
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
 	return (
 		<div className="wrap register_page form_page re_form">
 			<div className="content_area">
@@ -165,7 +199,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, onInvalid)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -400,8 +434,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive1', {
-																valueAsNumber: true,
 																required: true,
+																valueAsNumber: true,
 																maxLength: 2,
 																setValueAs: (value) =>
 																	parseInt(value),
@@ -431,75 +465,72 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												</div>
 											</div>
 										</div>
-
-										{preferredIncentiveVisible && (
-											<div className="col-12 cmb-10 newincebox">
-												<div
-													className="row align-items-center"
-													style={{ flexWrap: 'nowrap' }}>
-													<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
-														2
-													</div>
-													<div className="col fontSize-16 font-SB00 text-end">
-														<div
-															className="row justify-content-end pb-2"
-															style={{ flexWrap: 'nowrap' }}>
-															<span>2</span>
-															~
-															<input
-																type="text"
-																name="incen_last[]"
-																className="border-0 border-bottom no-focus text-end p-0"
-																placeholder="등수"
-																style={{ width: '40px' }}
-																onKeyUp="getNumber(this)"
-																onChange="lastchange(this)"
-															/>
-														</div>
-													</div>
-													<div className="col-md-4 col-3 d-flex">
-														<div className="incentiveItemInput underbarInput">
-															<input
-																type="number"
-																className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-																placeholder="0"
-																{...register(
-																	'preferredIncentive3',
-																	{
-																		valueAsNumber: true,
-																		required: true,
-																		maxLength: 2,
-																		setValueAs: (value) =>
-																			parseInt(value),
-																	},
-																)}
-															/>
-															%
-														</div>
-													</div>
+										<div
+											className="col-12 cmb-10 newincebox"
+											hidden={!preferredIncentiveVisible}>
+											<div
+												className="row align-items-center"
+												style={{ flexWrap: 'nowrap' }}>
+												<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
+													2
+												</div>
+												<div className="col fontSize-16 font-SB00 text-end">
 													<div
-														className="col-auto ps-0"
-														style={{ visibility: 'visible' }}>
-														<button
-															type="button"
-															className="btn btn-danger mb-2 onlyPc"
-															onClick={destroyPreferredIncentive}>
-															삭제
-														</button>
-														<button
-															type="button"
-															className="btn btn-danger mb-2 onlyMobile"
-															style={{
-																padding: '0.4rem',
-																lineHeight: '0.8',
-															}}
-															onClick="numdel(this)">
-															X
-														</button>
+														className="row justify-content-end pb-2"
+														style={{ flexWrap: 'nowrap' }}>
+														<span>2</span>
+														~
+														<input
+															type="text"
+															name="incen_last[]"
+															className="border-0 border-bottom no-focus text-end p-0"
+															placeholder="등수"
+															style={{ width: '40px' }}
+															onKeyUp="getNumber(this)"
+															onChange="lastchange(this)"
+														/>
 													</div>
 												</div>
+												<div className="col-md-4 col-3 d-flex">
+													<div className="incentiveItemInput underbarInput">
+														<input
+															type="number"
+															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+															placeholder="0"
+															{...register('preferredIncentive3', {
+																required: true,
+																valueAsNumber: true,
+																value: 0,
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
+															})}
+														/>
+														%
+													</div>
+												</div>
+												<div
+													className="col-auto ps-0"
+													style={{ visibility: 'visible' }}>
+													<button
+														type="button"
+														className="btn btn-danger mb-2 onlyPc"
+														onClick={destroyPreferredIncentive}>
+														삭제
+													</button>
+													<button
+														type="button"
+														className="btn btn-danger mb-2 onlyMobile"
+														style={{
+															padding: '0.4rem',
+															lineHeight: '0.8',
+														}}
+														onClick="numdel(this)">
+														X
+													</button>
+												</div>
 											</div>
-										)}
+										</div>
 
 										<div className="col-12 cmb-10" id="incencutBox">
 											<div className="row flex-nowrap align-items-center">
@@ -517,8 +548,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive2', {
-																valueAsNumber: true,
 																required: true,
+																valueAsNumber: true,
 																maxLength: 2,
 																setValueAs: (value) =>
 																	parseInt(value),
@@ -898,8 +929,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 									<button
 										type="submit"
 										className="btn btn-dark nextPageButton"
-										id="rgTour_submitBtn"
-										onClick={onSubmit}>
+										id="rgTour_submitBtn">
 										회원가입
 									</button>
 								</div>
@@ -908,6 +938,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }
