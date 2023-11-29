@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { ModalPasswordChange, ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
+import {
+	ModalPasswordChange,
+	ModalPhoneChange,
+	ModalServiceAlert,
+	ModalWithDrawMember,
+} from '../../components/modal'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
@@ -82,10 +87,15 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 
 	// moodal
 	const [passwordChangeModalVisible, setPasswordChangeModalVisible] = useState()
+	const [phoneChangeModalVisible, setPhoneChangeModalVisible] = useState()
+
 	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
 
 	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
 	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
+
+	const handlePhoneChangeModalOpen = () => setPhoneChangeModalVisible(true)
+	const handlePhoneChangeModalClose = () => setPhoneChangeModalVisible(false)
 
 	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
 	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
@@ -186,7 +196,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg_pro_lastName"
 														placeholder="성"
 														data-message="영문 성을 입력해 주세요."
-														value="Kim"
 														{...register('lastName', {
 															required: true,
 															pattern: {
@@ -201,7 +210,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg_pro_firstName"
 														placeholder="이름"
 														data-message="영문 이름을 입력해 주세요."
-														value="Jinsund"
 														{...register('firstName', {
 															required: true,
 															pattern: {
@@ -221,8 +229,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-light form_titleSubButton"
-											data-bs-toggle="modal"
-											data-bs-target="#changephoneModal">
+											onClick={handlePhoneChangeModalOpen}>
 											변경하기
 										</button>
 									</div>
@@ -280,6 +287,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			<ModalPasswordChange
 				modalVisible={passwordChangeModalVisible}
 				onClose={handlePasswordChangeModalClose}
+			/>
+
+			<ModalPhoneChange
+				modalVisible={phoneChangeModalVisible}
+				onClose={handlePhoneChangeModalClose}
 			/>
 
 			<ModalServiceAlert />
