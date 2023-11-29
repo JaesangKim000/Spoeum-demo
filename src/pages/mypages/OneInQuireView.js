@@ -206,7 +206,7 @@ export const OneInQuireView = ({ ...props }) => {
 																id="phoneNum"
 																className="border-0 w-100 form-control no-focus form_inputText"
 																placeholder="휴대폰 번호를 입력해 주세요"
-																{...register('phoneNumber', {
+																{...register('phone', {
 																	required: true,
 																	pattern: {
 																		value: REG_PHONE,

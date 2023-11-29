@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
@@ -11,7 +11,9 @@ import {
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, getValues, setValue, setValueAs, resetField, watch, handleSubmit } = useForm({
+	const [clubs, setClubs] = useState([])
+
+	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -21,6 +23,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	const [preferredIncentiveVisible, setPreferredIncentiveVisible] = useState(false)
+
+	useEffect(() => {
+		fetchClubs()
+	}, [])
 
 	const onSubmit = async (data) => {
 		// input format
@@ -94,8 +100,20 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const onInvailid = (errors) => {
-		console.log(errors)
+	const fetchClubs = async () => {
+		await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result.success) {
+					throw new Error('Fail fetch')
+				} else {
+					setClubs(result)
+				}
+			})
+			.catch((errors) => {
+				setClubs([])
+			})
 	}
 
 	const addPreferredIncentive = () => {
@@ -105,13 +123,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		resetField('preferredIncentive3')
 
 		setPreferredIncentiveVisible(false)
-	}
-
-	const onClickBooleanValue = (fieldName) => (event) => {
-		const value = parseStringToBool(event.target.value)
-
-		setValue(fieldName, value)
-		getValues(fieldName)
 	}
 
 	const onChangeNumber = (fieldName) => (event) => {
@@ -768,6 +779,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											</label>
 										</div>
 									</div>
+
 									<p className="form_title">구단</p>
 									<div className="row cmb-30">
 										<div className="col">
@@ -781,49 +793,17 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option value="0" selected="" disabled="">
+													<option disabled hidden selected>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
-													<option
-														value="6"
-														className="text-greyish-brown">
-														스포이음
-													</option>
-													<option
-														value="7"
-														className="text-greyish-brown">
-														보이스캐디
-													</option>
-													<option
-														value="8"
-														className="text-greyish-brown">
-														브리지스톤
-													</option>
-													<option
-														value="9"
-														className="text-greyish-brown">
-														에스코
-													</option>
-													<option
-														value="11"
-														className="text-greyish-brown">
-														없음
-													</option>
-													<option
-														value="12"
-														className="text-greyish-brown">
-														캐디톡
-													</option>
-													<option
-														value="13"
-														className="text-greyish-brown">
-														팜스플랜
-													</option>
-													<option
-														value="14"
-														className="text-greyish-brown">
-														BHC
-													</option>
+													{clubs.map((club, index) => (
+														<option
+															key={club.id}
+															value={club.id}
+															className="text-greyish-brown">
+															{club.name}
+														</option>
+													))}
 												</select>
 											</div>
 										</div>
@@ -913,9 +893,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<option value={year.toString()}>{year}</option>
 											))}
 										</select>
-										{/*<div className="col">*/}
-										{/*	<input type="number" id="yearStartWork" name="year" className="form-control underbarInput" style="padding-top:11px;" placeholder="숫자만 입력해주세요" required>*/}
-										{/*</div>*/}
 									</div>
 
 									<button

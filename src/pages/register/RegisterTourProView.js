@@ -1,18 +1,23 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
-import Button from 'react-bootstrap/Button'
 
 import { changeStyleColor, FETCH_HEADER_OPTIONS } from '../../utils'
-import { ModalHeader } from 'react-bootstrap'
 import { MessageModal } from '../../components/MessageModal'
-import { getValue } from '@testing-library/user-event/dist/utils'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
+	const [sponsors, setSponsors] = useState([])
+	const [agencies, setAgencies] = useState([])
+
 	const { register, getValues, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	useEffect(() => {
+		fetchSponsors()
+		fetchAgencies()
+	}, [])
 
 	const onSubmit = async (data) => {
 		// input format
@@ -53,6 +58,38 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				}
 			})
 			.catch((errors) => {})
+	}
+
+	const fetchSponsors = async () => {
+		await fetch(`${API_ENDPOINT}/admin/db-manage/sponsor`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result.success) {
+					throw new Error('Fail fetch')
+				} else {
+					setSponsors(result)
+				}
+			})
+			.catch((errors) => {
+				setSponsors([])
+			})
+	}
+
+	const fetchAgencies = async () => {
+		await fetch(`${API_ENDPOINT}/admin/user-manage/agency`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result.success) {
+					throw new Error('Fail fetch')
+				} else {
+					setAgencies(result)
+				}
+			})
+			.catch((errors) => {
+				setAgencies([])
+			})
 	}
 
 	const onChangeTourType = (type) => {
@@ -112,7 +149,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => onChangeTourType('KPGA')}>
+												// onClick={() => onChangeTourType('KPGA')}
+											>
 												<img
 													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
@@ -139,7 +177,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => onChangeTourType('KLPGA')}>
+												// onClick={() => onChangeTourType('KLPGA')}
+											>
 												<img
 													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
@@ -154,7 +193,6 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										className="form-control underbarInput mb-4"
 										placeholder="정회원 번호를 입력해주세요."
 										value={getValues('fullMembershipNumber')}
-										readOnly
 										{...register('fullMembershipNumber', { required: true })}
 									/>
 
@@ -169,257 +207,17 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 													onChange:
 														changeStyleColor('var(--greyish-brown)'),
 												})}>
-												<option value="0" selected="" disabled="">
+												<option disabled hidden selected>
 													선택해 주세요.
 												</option>
-												<option
-													value="골든블루"
-													className="text-greyish-brown">
-													골든블루
-												</option>
-												<option value="교촌" className="text-greyish-brown">
-													교촌
-												</option>
-												<option
-													value="나이키"
-													className="text-greyish-brown">
-													나이키
-												</option>
-												<option
-													value="넥시스"
-													className="text-greyish-brown">
-													넥시스
-												</option>
-												<option
-													value="노그노플렉스"
-													className="text-greyish-brown">
-													노그노플렉스
-												</option>
-												<option
-													value="대방건설"
-													className="text-greyish-brown">
-													대방건설
-												</option>
-												<option
-													value="대열보일러"
-													className="text-greyish-brown">
-													대열보일러
-												</option>
-												<option
-													value="대우산업개발"
-													className="text-greyish-brown">
-													대우산업개발
-												</option>
-												<option
-													value="도휘에드가"
-													className="text-greyish-brown">
-													도휘에드가
-												</option>
-												<option
-													value="동부건설"
-													className="text-greyish-brown">
-													동부건설
-												</option>
-												<option value="롯데" className="text-greyish-brown">
-													롯데
-												</option>
-												<option
-													value="메디힐"
-													className="text-greyish-brown">
-													메디힐
-												</option>
-												<option
-													value="문영그룹"
-													className="text-greyish-brown">
-													문영그룹
-												</option>
-												<option
-													value="미래에셋"
-													className="text-greyish-brown">
-													미래에셋
-												</option>
-												<option
-													value="미코-엠씨스퀘어"
-													className="text-greyish-brown">
-													미코-엠씨스퀘어
-												</option>
-												<option
-													value="범한퓨어셀"
-													className="text-greyish-brown">
-													범한퓨어셀
-												</option>
-												<option
-													value="삼일제약"
-													className="text-greyish-brown">
-													삼일제약
-												</option>
-												<option
-													value="요진건설"
-													className="text-greyish-brown">
-													요진건설
-												</option>
-												<option
-													value="우리금융그룹"
-													className="text-greyish-brown">
-													우리금융그룹
-												</option>
-												<option
-													value="일화 맥콜"
-													className="text-greyish-brown">
-													일화 맥콜
-												</option>
-												<option
-													value="참좋은여행"
-													className="text-greyish-brown">
-													참좋은여행
-												</option>
-												<option
-													value="카카오 VX"
-													className="text-greyish-brown">
-													카카오 VX
-												</option>
-												<option
-													value="코리아 드라이브"
-													className="text-greyish-brown">
-													코리아 드라이브
-												</option>
-												<option
-													value="큐캐피탈 파트너스"
-													className="text-greyish-brown">
-													큐캐피탈 파트너스
-												</option>
-												<option
-													value="팀 볼빅"
-													className="text-greyish-brown">
-													팀 볼빅
-												</option>
-												<option
-													value="한화큐셀"
-													className="text-greyish-brown">
-													한화큐셀
-												</option>
-												<option
-													value="휴온스"
-													className="text-greyish-brown">
-													휴온스
-												</option>
-												<option
-													value="BC카드"
-													className="text-greyish-brown">
-													BC카드
-												</option>
-												<option value="BNK" className="text-greyish-brown">
-													BNK
-												</option>
-												<option
-													value="CJ 오쇼핑"
-													className="text-greyish-brown">
-													CJ 오쇼핑
-												</option>
-												<option
-													value="DB손해보험"
-													className="text-greyish-brown">
-													DB손해보험
-												</option>
-												<option
-													value="DS이엘씨"
-													className="text-greyish-brown">
-													DS이엘씨
-												</option>
-												<option
-													value="KB금융그룹"
-													className="text-greyish-brown">
-													KB금융그룹
-												</option>
-												<option
-													value="MG새마을금고"
-													className="text-greyish-brown">
-													MG새마을금고
-												</option>
-												<option
-													value="NH투자증권"
-													className="text-greyish-brown">
-													NH투자증권
-												</option>
-												<option
-													value="SBI저축은행"
-													className="text-greyish-brown">
-													SBI저축은행
-												</option>
-												<option
-													value="SK네트웍스"
-													className="text-greyish-brown">
-													SK네트웍스
-												</option>
-												<option
-													value="유영제약"
-													className="text-greyish-brown">
-													유영제약
-												</option>
-												<option
-													value="샴발라골프앤리조트"
-													className="text-greyish-brown">
-													샴발라골프앤리조트
-												</option>
-												<option
-													value="봄소와"
-													className="text-greyish-brown">
-													봄소와
-												</option>
-												<option
-													value="박승철헤어스튜디오"
-													className="text-greyish-brown">
-													박승철헤어스튜디오
-												</option>
-												<option
-													value="골프존"
-													className="text-greyish-brown">
-													골프존
-												</option>
-												<option value="다누" className="text-greyish-brown">
-													다누
-												</option>
-												<option value="없음" className="text-greyish-brown">
-													없음
-												</option>
-												<option
-													value="노랑통닭"
-													className="text-greyish-brown">
-													노랑통닭
-												</option>
-												<option
-													value="금강주택"
-													className="text-greyish-brown">
-													금강주택
-												</option>
-												<option
-													value="무궁화신탁"
-													className="text-greyish-brown">
-													무궁화신탁
-												</option>
-												<option
-													value="대보건설"
-													className="text-greyish-brown">
-													대보건설
-												</option>
-												<option value="BHC" className="text-greyish-brown">
-													BHC
-												</option>
-												<option
-													value="WEMADE"
-													className="text-greyish-brown">
-													WEMADE
-												</option>
-												<option
-													value="한국토지신탁"
-													className="text-greyish-brown">
-													한국토지신탁
-												</option>
-												<option
-													value="웹캐시"
-													className="text-greyish-brown">
-													웹캐시
-												</option>
+												{sponsors.map((sponsor) => (
+													<option
+														key={sponsor.id}
+														value={sponsor.id}
+														className="text-greyish-brown">
+														{sponsor.name}
+													</option>
+												))}
 											</select>
 										</div>
 										<div className="col-12 col-md-6">
@@ -430,42 +228,17 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 												name="agency"
 												{...register('agency')}
 												onChange={changeStyleColor('var(--greyish-brown)')}>
-												<option value="0" selected="" disabled="">
+												<option disabled hidden selected>
 													선택해 주세요.
 												</option>
-												<option
-													value="스포츠인텔리전스그룹"
-													className="text-greyish-brown">
-													스포츠인텔리전스그룹
-												</option>
-												<option
-													value="갤럭시아 SM"
-													className="text-greyish-brown">
-													갤럭시아 SM
-												</option>
-												<option
-													value="스포티즌"
-													className="text-greyish-brown">
-													스포티즌
-												</option>
-												<option
-													value="크라우닝"
-													className="text-greyish-brown">
-													크라우닝
-												</option>
-												<option
-													value="세마스포츠"
-													className="text-greyish-brown">
-													세마스포츠
-												</option>
-												<option
-													value="브라보앤뉴"
-													className="text-greyish-brown">
-													브라보앤뉴
-												</option>
-												<option value="없음" className="text-greyish-brown">
-													없음
-												</option>
+												{agencies.map((agency) => (
+													<option
+														key={agency.id}
+														value={agency.id}
+														className="text-greyish-brown">
+														{agency.name}
+													</option>
+												))}
 											</select>
 										</div>
 									</div>

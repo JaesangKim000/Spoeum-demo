@@ -78,7 +78,7 @@ export const FindIdView = ({ API_ENDPOINT, ...props }) => {
 														type="tel"
 														className="form-control underbarInput px-2"
 														placeholder="휴대폰 번호를 입력해 주세요."
-														{...register('phoneNumber', {
+														{...register('phone', {
 															required: true,
 														})}
 													/>
