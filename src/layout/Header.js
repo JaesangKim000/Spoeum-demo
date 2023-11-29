@@ -89,8 +89,7 @@ export const Header = ({ ...props }) => {
 							<div className="nav-buttonBox">
 								<Link to="/mypages/point">
 									<p className="text-nowrap">
-										<span>나의 잔여 포인트 :</span>
-										<br />
+										<span>나의 잔여 포인트 : </span>
 										<span style={{ width: '100%', textAlign: 'right' }}>
 											{auth.user.point} P
 										</span>
