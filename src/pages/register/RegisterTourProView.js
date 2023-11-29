@@ -192,7 +192,6 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										type="text"
 										className="form-control underbarInput mb-4"
 										placeholder="정회원 번호를 입력해주세요."
-										value={getValues('fullMembershipNumber')}
 										{...register('fullMembershipNumber', { required: true })}
 									/>
 
