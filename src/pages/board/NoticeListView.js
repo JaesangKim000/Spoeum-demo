@@ -3,7 +3,7 @@ import { Collapse } from '../../components'
 import { useAuthStatus } from '../../utils'
 
 export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const [noticeList, setNoticeList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')

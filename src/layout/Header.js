@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 
 export const Header = ({ ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
 
@@ -43,6 +43,7 @@ export const Header = ({ ...props }) => {
 
 	const onClickLogout = () => {
 		removeCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+		onChangeAuth()
 		navigate('/')
 	}
 

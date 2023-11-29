@@ -7,7 +7,7 @@ import { changeStyleColor, FETCH_HEADER_OPTIONS, useAuthStatus } from '../../uti
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
 

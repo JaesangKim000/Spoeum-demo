@@ -10,7 +10,7 @@ import {
 } from '../../utils'
 
 export const LoginView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
 
@@ -40,7 +40,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('로그인 실패')
 				} else {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, JSON.stringify(result.user))
-
+					onChangeAuth(JSON.stringify(result.user))
 					navigate('/')
 				}
 			})

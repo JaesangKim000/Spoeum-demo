@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useAuthStatus } from './auth'
 
 export const RequireAuth = ({ children, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const location = useLocation()
 
 	if (!auth.isAuthentication) {
