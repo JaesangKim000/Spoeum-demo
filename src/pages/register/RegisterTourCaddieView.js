@@ -70,7 +70,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			userType: 'tourCaddie',
 			...basicFields,
 			...additionalFields,
-			preferredTour: preferredTour?.length > 1 ? 'BOTH' : preferredTour[0],
+			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
 
 		// TODO: create player
