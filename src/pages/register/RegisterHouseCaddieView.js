@@ -1,12 +1,12 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS } from "../../utils";
+import { FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool } from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, handleSubmit } = useForm({
+	const { register, getValues, setValue, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
 
@@ -28,10 +28,17 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"currentContractEndedAt": "2023-11-09T14:39:55.455Z",
 		// 	"dailySalaryPerOfficialMatch": 0,
 		// 	"dailySalaryPerPracticeMatch": 0
+		// 	"career": [
+		// 		null
+		// 	]
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ...additionalFields } = data
+		const additionalFields = Object.keys(data).reduce((acc, cv) => {
+			acc[cv] = parseStringToBool(data[cv])
+
+			return acc
+		}, {})
 
 		const input = { userType: 'houseCaddie', ...basicFields, ...additionalFields }
 
@@ -52,6 +59,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				}
 			})
 			.catch((errors) => {})
+	}
+
+	const addCareer = (value) => {
+		const originValue = getValues('career') || []
+		originValue.push(value)
+
+		setValue('career', originValue)
 	}
 
 	const rangeYears = () => {
@@ -166,8 +180,9 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												name="radioTax2"
 												id="rgPro003_radioTax2_1"
 												autoComplete="off"
-												value="세전"
+												value="true"
 												disabled
+												readOnly
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -183,8 +198,9 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												name="radioTax2"
 												id="rgPro003_radioTax2_2"
 												autoComplete="off"
-												value="세후"
+												value="false"
 												checked
+												readOnly
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -2339,7 +2355,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 											style={{ paddingTop: '11px' }}
 											{...register('employmentYear')}>
 											{years.map((year) => (
-												<option value={year.toString()}>{year}</option>
+												<option
+													key={year.toString()}
+													value={year.toString()}>
+													{year}
+												</option>
 											))}
 										</select>
 									</div>
@@ -2352,108 +2372,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 									{/*        <div className="row cmb-20 carrerDiv">*/}
 									{/*        </div>*/}
 
-									<div className="rg002_inputBox">
-										<p className="form_title cmb-10">경력</p>
+									<CareerForm
+										career={watch('career') || []}
+										addCareer={addCareer}
+									/>
 
-										<div className="row align-items-center w-100 cmb-30">
-											<p
-												className="cmb-10"
-												id="career"
-												name="career"
-												style={{ fontSize: '0.875rem', color: '#aeaeae' }}>
-												※경력은 최근 3년의 캐디 경력을 입력해주시고, 그
-												외에는 본인의 우승경력을 입력해주세요.
-											</p>
-
-											<div className="col-10">
-												<div className="d-flex">
-													<select
-														className="rgAgen001_memberAddSelect"
-														id="tourType"
-														name="tourType">
-														{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
-														<option
-															value="KPGA"
-															className="text-greyish-brown"
-															selected="">
-															KPGA
-														</option>
-														<option
-															value="KLPGA"
-															className="text-greyish-brown">
-															KLPGA
-														</option>
-													</select>
-													{/*<input type="number" name="house_year" id="house_year" className="form-control underbarInput rgAgen001_name me-2" placeholder="경기연도">*/}
-													<select
-														name="house_year"
-														id="house_year"
-														className="form-control underbarInput rgAgen001_name me-2">
-														{years.map((year) => (
-															<option value={year.toString()}>
-																{year}
-															</option>
-														))}
-													</select>
-													<input
-														type="text"
-														name="comp_name"
-														id="comp_name"
-														className="form-control underbarInput rgAgen001_name me-2"
-														placeholder="대회명"
-													/>
-													<input
-														type="button"
-														className="btn btn-dark rgAgen001_memberAddBtn"
-														value="추가"
-														id="comp_addBtn"
-													/>
-												</div>
-											</div>
-											<div className="col">
-												<div className="d-flex">
-													<input
-														type="date"
-														name="sdt"
-														id="comp_sdt"
-														className="form-control underbarInput rgAgen001_name me-2"
-														placeholder="시작날짜"
-													/>
-													<input
-														type="date"
-														name="edt"
-														id="comp_edt"
-														className="form-control underbarInput rgAgen001_name me-2"
-														placeholder="종료날짜"
-													/>
-													<input
-														type="number"
-														name="grade"
-														id="comp_grade"
-														className="form-control underbarInput rgAgen001_memNum me-2"
-														placeholder="순위"
-													/>
-												</div>
-											</div>
-										</div>
-										<div className="d-flex w-100">
-											<table
-												className="table table-hover text-center rgAgen001_table"
-												id="comp_table">
-												<thead>
-													<tr>
-														<th>투어</th>
-														<th>연도</th>
-														<th>대회명</th>
-														<th>날짜</th>
-														<th>순위</th>
-														<th>관리</th>
-													</tr>
-												</thead>
-												<tbody className="proTbody"></tbody>
-											</table>
-										</div>
-									</div>
 									<button
 										type="submit"
 										className="btn btn-dark nextPageButton"
@@ -2465,6 +2388,150 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 						</form>
 					</div>
 				</div>
+			</div>
+		</div>
+	)
+}
+
+const CareerForm = ({ career, addCareer, ...props }) => {
+	const { register, getValues, reset, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
+
+	const onSubmit = (event) => {
+		event.preventDefault()
+		event.stopPropagation()
+
+		const career = getValues()
+
+		addCareer(career)
+	}
+
+	const rangeYears = () => {
+		const currentYear = new Date().getFullYear()
+		const result = []
+
+		for (let i = currentYear; i > currentYear - 51; --i) {
+			result.push(i)
+		}
+
+		return result
+	}
+
+	const years = rangeYears()
+
+	return (
+		<div className="rg002_inputBox">
+			<p className="form_title cmb-10">경력</p>
+
+			<div className="row align-items-center w-100 cmb-30">
+				<p
+					className="cmb-10"
+					id="career"
+					name="career"
+					style={{ fontSize: '0.875rem', color: '#aeaeae' }}>
+					※경력은 최근 3년의 캐디 경력을 입력해주시고, 그 외에는 본인의 우승경력을
+					입력해주세요.
+				</p>
+
+				<div className="col-10">
+					<div className="d-flex">
+						<select
+							className="rgAgen001_memberAddSelect"
+							id="tourType"
+							{...register(`tourType`, { value: 'KPGA' })}>
+							{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
+							<option key="KPGA" value="KPGA" className="text-greyish-brown">
+								KPGA
+							</option>
+							<option key="KLPGA" value="KLPGA" className="text-greyish-brown">
+								KLPGA
+							</option>
+						</select>
+
+						<select
+							name="house_year"
+							id="house_year"
+							className="form-control underbarInput rgAgen001_name me-2"
+							{...register(`challengeYear`)}>
+							{years.map((year) => (
+								<option key={year.toString()} value={year.toString()}>
+									{year}
+								</option>
+							))}
+						</select>
+
+						<input
+							type="text"
+							name="comp_name"
+							id="comp_name"
+							className="form-control underbarInput rgAgen001_name me-2"
+							placeholder="대회명"
+							{...register(`challengeName`)}
+						/>
+						<button
+							id="comp_addBtn"
+							type="button"
+							style={{ width: '50%' }}
+							className="btn btn-dark rgAgen001_memberAddBtn"
+							onClick={onSubmit}>
+							추가
+						</button>
+					</div>
+				</div>
+				<div className="col">
+					<div className="d-flex">
+						<input
+							type="date"
+							id="comp_sdt"
+							className="form-control underbarInput rgAgen001_name me-2"
+							placeholder="시작날짜"
+							{...register(`startAt`)}
+						/>
+						<input
+							type="date"
+							id="comp_edt"
+							className="form-control underbarInput rgAgen001_name me-2"
+							placeholder="종료날짜"
+							{...register(`endAt`)}
+						/>
+						<input
+							type="number"
+							id="comp_grade"
+							className="form-control underbarInput rgAgen001_memNum me-2"
+							placeholder="순위"
+							{...register(`grade`)}
+						/>
+					</div>
+				</div>
+			</div>
+			<div className="d-flex w-100">
+				<table className="table table-hover text-center rgAgen001_table" id="comp_table">
+					<thead>
+						<tr>
+							<th>투어</th>
+							<th>연도</th>
+							<th>대회명</th>
+							<th>날짜</th>
+							<th>순위</th>
+							<th>관리</th>
+						</tr>
+					</thead>
+					<tbody className="proTbody">
+						{career.map((item, index) => (
+							<tr key={`career-${index}`}>
+								<td>{item.tourType}</td>
+								<td>{item.challengeYear}</td>
+								<td>{item.challengeName}</td>
+								<td>
+									{item.startAt} ~ {item.endAt}
+								</td>
+								<td>{item.grade}</td>
+								<td></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
 			</div>
 		</div>
 	)

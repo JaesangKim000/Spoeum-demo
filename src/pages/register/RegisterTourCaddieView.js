@@ -1,12 +1,17 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, FETCH_HEADER_OPTIONS, formattingPrice } from '../../utils'
+import {
+	changeStyleColor,
+	FETCH_HEADER_OPTIONS,
+	formattingPrice,
+	parseStringToBool,
+} from '../../utils'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
-	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
+	const { register, getValues, setValue, setValueAs, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -50,10 +55,23 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"wearSponsoredHat": true
 		// }
 
-		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ...additionalFields } = data
+		const { profileImg, checkEmail, ...basicFields } = JSON.parse(
+			localStorage.getItem('basicInfo'),
+		)
+		const additionalFields = Object.keys(data).reduce((acc, cv) => {
+			acc[cv] = parseStringToBool(data[cv])
 
-		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields }
+			return acc
+		}, {})
+
+		const preferredTour = additionalFields.preferredTour
+
+		const input = {
+			userType: 'tourCaddie',
+			...basicFields,
+			...additionalFields,
+			preferredTour: preferredTour?.length > 1 ? 'BOTH' : preferredTour[0],
+		}
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
@@ -87,6 +105,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		resetField('preferredIncentive3')
 
 		setPreferredIncentiveVisible(false)
+	}
+
+	const onClickBooleanValue = (fieldName) => (event) => {
+		const value = parseStringToBool(event.target.value)
+
+		setValue(fieldName, value)
+		getValues(fieldName)
 	}
 
 	const onChangeNumber = (fieldName) => (event) => {
@@ -129,7 +154,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit, onInvailid)}>
+							onSubmit={handleSubmit(onSubmit)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -193,14 +218,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKPGA"
-															type="text"
+															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp={onKeyupPrice(
-																'weeklySalaryForKPGA',
-															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														원
@@ -217,14 +241,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKLPGA"
-															type="text"
+															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp={onKeyupPrice(
-																'weeklySalaryForKLPGA',
-															)}
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														원
@@ -361,17 +384,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
 															id="incen_win"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive1', {
+																valueAsNumber: true,
 																required: true,
-																onChange:
-																	onChangeNumber(
-																		'preferredIncentive1',
-																	),
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														%
@@ -418,20 +440,26 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																name="incen_last[]"
 																className="border-0 border-bottom no-focus text-end p-0"
 																placeholder="등수"
+																style={{ width: '40px' }}
+																onKeyUp="getNumber(this)"
+																onChange="lastchange(this)"
 															/>
 														</div>
 													</div>
 													<div className="col-md-4 col-3 d-flex">
 														<div className="incentiveItemInput underbarInput">
 															<input
-																type="text"
-																maxLength="2"
+																type="number"
 																className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 																placeholder="0"
 																{...register(
 																	'preferredIncentive3',
 																	{
+																		valueAsNumber: true,
 																		required: true,
+																		maxLength: 2,
+																		setValueAs: (value) =>
+																			parseInt(value),
 																	},
 																)}
 															/>
@@ -473,13 +501,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
 															id="incen_cut"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
 															{...register('preferredIncentive2', {
+																valueAsNumber: true,
 																required: true,
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														%
@@ -522,20 +553,21 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										{watch('expenseReimbursementJeju') === 'true' && (
 											<div className="col">
 												<div className="d-flex justify-content-end">
-													<div
-														className="col justify-content-end regUnderbarInput"
-														id="hopePriceDiv">
+													<div className="col justify-content-end regUnderbarInput">
 														<input
-															type="text"
+															type="number"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
 															{...register(
 																'expenseReimbursementJejuPrice',
 																{
-																	required: !!getValues(
-																		'expenseReimbursementJeju',
-																	),
+																	required:
+																		getValues(
+																			'expenseReimbursementJeju',
+																		) === 'true',
+																	setValueAs: (value) =>
+																		parseInt(value),
 																},
 															)}
 															onKeyUp={onKeyupPrice(
@@ -890,8 +922,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										type="submit"
 										className="btn btn-dark nextPageButton"
 										id="rgTour_submitBtn"
-										onClick={onSubmit}
-											>
+										onClick={onSubmit}>
 										회원가입
 									</button>
 								</div>
