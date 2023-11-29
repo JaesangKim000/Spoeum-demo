@@ -793,7 +793,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option disabled hidden selected>
+													<option value={''} disabled hidden selected>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
 													{clubs.map((club, index) => (
