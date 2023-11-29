@@ -42,7 +42,6 @@ import {
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 
 function APP() {
-	const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	return (
