@@ -23,14 +23,16 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success) {
+				if (!result.success) {
+					throw new Error('로그인 실패')
+				} else {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, result.user)
 
 					navigate('/')
 				}
 			})
 			.catch((errors) => {
-
+				console.log(errors)
 			})
 	}
 
