@@ -55,16 +55,18 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
-				const result = await response.json()
+				const result = await response.json(
 
-				console.log(result)
-
-				if (result.success) {
+				if (!result.success) {
+					throw new Error('회원가입 실패')
+				} else {
 					localStorage.clear()
 					navigate('/login')
 				}
 			})
-			.catch((errors) => {})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const fetchGolfzones = async () => {

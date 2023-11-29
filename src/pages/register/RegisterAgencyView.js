@@ -55,14 +55,16 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				console.log(result)
-
-				if (result.success) {
+				if (!result.success) {
+					throw new Error('회원가입 실패')
+				} else {
 					localStorage.clear()
 					navigate('/login')
 				}
 			})
-			.catch((errors) => {})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const onChangePlayerAddForm = (fieldKey) => (event) => {
