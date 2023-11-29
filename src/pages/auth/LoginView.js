@@ -52,7 +52,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 										className="form-control underbarInput"
 										id="login_id"
 										placeholder="아이디를 입력해 주세요."
-										{...register('id', {
+										{...register('email', {
 											required: true,
 											pattern: {
 												value: REG_EMAIL,
