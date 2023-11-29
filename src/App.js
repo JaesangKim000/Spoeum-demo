@@ -114,11 +114,13 @@ function APP() {
 				<Route
 					path="/mypages/points"
 					element={
-						<PointChargeView
-							API_ENDPOINT={API_ENDPOINT}
-							PAYMENT_URL={PAYMENT_URL}
-							PAYMENT_SCRIPT={PAYMENT_SCRIPT}
-						/>
+						<RequireAuth>
+							<PointChargeView
+								API_ENDPOINT={API_ENDPOINT}
+								PAYMENT_URL={PAYMENT_URL}
+								PAYMENT_SCRIPT={PAYMENT_SCRIPT}
+							/>
+						</RequireAuth>
 					}
 				/>
 				<Route
