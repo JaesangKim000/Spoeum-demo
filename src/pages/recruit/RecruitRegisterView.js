@@ -691,7 +691,7 @@ export const RecruitRegisterView = ({ ...props }) => {
 												<div className="d-flex justify-content-end">
 													<div
 														className="col justify-content-end regUnderbarInput"
-														id="hopePriceDiv">
+														>
 														<input
 															type="text"
 															className="border-0 no-focus text-end"
@@ -700,9 +700,9 @@ export const RecruitRegisterView = ({ ...props }) => {
 															{...register(
 																'expenseReimbursementJejuPrice',
 																{
-																	required: !!getValues(
+																	required: getValues(
 																		'expenseReimbursementJeju',
-																	),
+																	) === 'true',
 																},
 															)}
 															onKeyUp={onKeyupPrice(

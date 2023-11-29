@@ -64,10 +64,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
-		const preferredTour =
-			additionalFields.preferredTour.length > 1 ? 'BOTH' : additionalFields.preferredTour[0]
+		const preferredTour = additionalFields.preferredTour
 
-		const input = { userType: 'tourCaddie', ...basicFields, ...additionalFields, preferredTour }
+		const input = {
+			userType: 'tourCaddie',
+			...basicFields,
+			...additionalFields,
+			preferredTour: preferredTour?.length > 1 ? 'BOTH' : preferredTour[0],
+		}
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
@@ -141,8 +145,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const years = rangeYears()
 
-	console.log(watch('expenseReimbursementJeju') ==='true')
-
 	return (
 		<div className="wrap register_page form_page re_form">
 			<div className="content_area">
@@ -152,7 +154,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit, onInvailid)}>
+							onSubmit={handleSubmit(onSubmit)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -546,14 +548,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 									<p className="form_title">업무 외 비용</p>
 									<div className="row align-items-center cmb-10">
 										<div className="col-auto regNWExpensesText text-end">
-											<p>제주대회 출전 시</p>
+											제주대회 출전 시
 										</div>
 										{watch('expenseReimbursementJeju') === 'true' && (
 											<div className="col">
 												<div className="d-flex justify-content-end">
-													<div
-														className="col justify-content-end regUnderbarInput"
-														id="hopePriceDiv">
+													<div className="col justify-content-end regUnderbarInput">
 														<input
 															type="text"
 															className="border-0 no-focus text-end"
@@ -562,9 +562,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															{...register(
 																'expenseReimbursementJejuPrice',
 																{
-																	required: !!getValues(
-																		'expenseReimbursementJeju',
-																	),
+																	required:
+																		getValues(
+																			'expenseReimbursementJeju',
+																		) === 'true',
 																},
 															)}
 															onKeyUp={onKeyupPrice(
