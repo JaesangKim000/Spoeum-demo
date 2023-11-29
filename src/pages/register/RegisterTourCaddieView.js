@@ -13,7 +13,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const [clubs, setClubs] = useState([])
 
-	const { register, getValues, setValue, setValueAs, resetField, watch, handleSubmit } = useForm({
+	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -101,10 +101,19 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const fetchClubs = async () => {
-		const res = await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
-		const clubList = await res.json()
+		await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
+			.then(async (response) => {
+				const result = await response.json()
 
-		setClubs(clubList)
+				if (!result.success) {
+					throw new Error('Fail fetch')
+				} else {
+					setClubs(result)
+				}
+			})
+			.catch((errors) => {
+				setClubs([])
+			})
 	}
 
 	const addPreferredIncentive = () => {
@@ -114,13 +123,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		resetField('preferredIncentive3')
 
 		setPreferredIncentiveVisible(false)
-	}
-
-	const onClickBooleanValue = (fieldName) => (event) => {
-		const value = parseStringToBool(event.target.value)
-
-		setValue(fieldName, value)
-		getValues(fieldName)
 	}
 
 	const onChangeNumber = (fieldName) => (event) => {
@@ -777,6 +779,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											</label>
 										</div>
 									</div>
+
 									<p className="form_title">구단</p>
 									<div className="row cmb-30">
 										<div className="col">
@@ -784,53 +787,23 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<select
 													id="rgTour_clubName"
 													className="form-select underbarSelect"
-													placeholder="구단에 가입되어 있으면 추가해 주세요."
 													{...register('club', {
 														onChange:
 															changeStyleColor(
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option
-														value="스포이음"
-														className="text-greyish-brown">
-														스포이음
+													<option disabled hidden selected>
+														구단에 가입되어 있으면 추가해 주세요.
 													</option>
-													<option
-														value="보이스캐디"
-														className="text-greyish-brown">
-														보이스캐디
-													</option>
-													<option
-														value="브리지스톤"
-														className="text-greyish-brown">
-														브리지스톤
-													</option>
-													<option
-														value="에스코"
-														className="text-greyish-brown">
-														에스코
-													</option>
-													<option
-														value="없음"
-														className="text-greyish-brown">
-														없음
-													</option>
-													<option
-														value="캐디톡"
-														className="text-greyish-brown">
-														캐디톡
-													</option>
-													<option
-														value="팜스플랜"
-														className="text-greyish-brown">
-														팜스플랜
-													</option>
-													<option
-														value="BHC"
-														className="text-greyish-brown">
-														BHC
-													</option>
+													{clubs.map((club, index) => (
+														<option
+															key={club.id}
+															value={club.id}
+															className="text-greyish-brown">
+															{club.name}
+														</option>
+													))}
 												</select>
 											</div>
 										</div>
@@ -920,9 +893,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<option value={year.toString()}>{year}</option>
 											))}
 										</select>
-										{/*<div className="col">*/}
-										{/*	<input type="number" id="yearStartWork" name="year" className="form-control underbarInput" style="padding-top:11px;" placeholder="숫자만 입력해주세요" required>*/}
-										{/*</div>*/}
 									</div>
 
 									<button
