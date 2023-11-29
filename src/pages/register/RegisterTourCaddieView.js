@@ -548,34 +548,34 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col-auto regNWExpensesText text-end">
 											<p>제주대회 출전 시</p>
 										</div>
-										{/*{watch('expenseReimbursementJeju') === 'true' && (*/}
-										{/*	<div className="col">*/}
-										{/*		<div className="d-flex justify-content-end">*/}
-										{/*			<div*/}
-										{/*				className="col justify-content-end regUnderbarInput"*/}
-										{/*				id="hopePriceDiv">*/}
-										{/*				<input*/}
-										{/*					type="text"*/}
-										{/*					className="border-0 no-focus text-end"*/}
-										{/*					id="hopePrice"*/}
-										{/*					placeholder="희망 금액을 입력해 주세요."*/}
-										{/*					{...register(*/}
-										{/*						'expenseReimbursementJejuPrice',*/}
-										{/*						{*/}
-										{/*							required: !!getValues(*/}
-										{/*								'expenseReimbursementJeju',*/}
-										{/*							),*/}
-										{/*						},*/}
-										{/*					)}*/}
-										{/*					onKeyUp={onKeyupPrice(*/}
-										{/*						'expenseReimbursementJejuPrice',*/}
-										{/*					)}*/}
-										{/*				/>*/}
-										{/*				원*/}
-										{/*			</div>*/}
-										{/*		</div>*/}
-										{/*	</div>*/}
-										{/*)}*/}
+										{watch('expenseReimbursementJeju') === 'true' && (
+											<div className="col">
+												<div className="d-flex justify-content-end">
+													<div
+														className="col justify-content-end regUnderbarInput"
+														id="hopePriceDiv">
+														<input
+															type="text"
+															className="border-0 no-focus text-end"
+															id="hopePrice"
+															placeholder="희망 금액을 입력해 주세요."
+															{...register(
+																'expenseReimbursementJejuPrice',
+																{
+																	required: !!getValues(
+																		'expenseReimbursementJeju',
+																	),
+																},
+															)}
+															onKeyUp={onKeyupPrice(
+																'expenseReimbursementJejuPrice',
+															)}
+														/>
+														원
+													</div>
+												</div>
+											</div>
+										)}
 									</div>
 									<div className="row cmb-30">
 										<div className="col">
