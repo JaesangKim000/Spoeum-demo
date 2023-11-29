@@ -33,7 +33,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// 	"tourType": "KPGA",
 		// 	"fullMembershipNumber": "string",
 		// 	"mainSponsor": "string",
-		// 	"agency": "string",
+		// 	"agencyName": "string",
 		// 	"businessLicense": {}
 		// }
 
@@ -225,7 +225,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 												className="form-select underbarSelect"
 												id="rgPro002_agency"
 												name="agency"
-												{...register('agency')}
+												{...register('agencyName')}
 												onChange={changeStyleColor('var(--greyish-brown)')}>
 												<option value={''} disabled hidden selected>
 													선택해 주세요.
@@ -233,7 +233,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 												{agencies.map((agency) => (
 													<option
 														key={agency.id}
-														value={agency.id}
+														value={agency.name}
 														className="text-greyish-brown">
 														{agency.name}
 													</option>
