@@ -40,9 +40,12 @@ import {
 	ContractAlarmListView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
+import { AuthRouter, RequireAuth, useAuthStatus } from './utils'
 
 function APP() {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	const auth = useAuthStatus()
 
 	return (
 		<SpoeumLayout>
@@ -80,110 +83,209 @@ function APP() {
 					element={<RegisterAgencyView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route path="/mypages/info" element={<MyInfoView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/mypages/info"
+					element={
+						<RequireAuth>
+							<MyInfoView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
+				/>
 				<Route
 					path="/mypages/contract"
-					element={<MyContractInfoView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MyContractInfoView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path="/mypages/account"
-					element={<MyAccountView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MyAccountView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path="/mypages/payment"
-					element={<MyPaymentView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MyPaymentView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/interested-hr'}
-					element={<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/contract-alarm'}
-					element={<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/proposals'}
-					element={<ProposalListView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ProposalListView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/proposals/detail'}
-					element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/proposals/negotiation'}
-					element={<NegotiationDetailView />}
+					element={
+						<RequireAuth>
+							<NegotiationDetailView />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/offers'}
-					element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<OfferListView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/offers/detail'}
-					element={<OfferDetailView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<OfferDetailView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/offers/requester'}
-					element={<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<RequesterDetailView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/pro-management'}
-					element={<ProManagementView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ProManagementView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/agency-management'}
-					element={<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<AgencyManagementView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				{/*<Route path={'/mypages/spoeum-manage'} element={<SpoeumManagerListView />} />*/}
 
 				<Route
 					path={'/mypages/contract-process'}
-					element={<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path={'/mypages/contract-process/detail'}
-					element={<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/schedule'}
-					element={<ScheduleCheckView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<ScheduleCheckView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path={'/mypages/one-in-quire'}
-					element={<OneInQuireView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<OneInQuireView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path="/matching"
-					element={<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				<Route
 					path="/matching/completed"
-					element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 
 				<Route
 					path="/recruits"
-					element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<RecruitListView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path="/recruits/create/contract-type"
-					element={<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path="/recruits/create/challenge"
-					element={<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				<Route
 					path="/recruits/create/basic-info"
-					element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				{/*<Route*/}
 				{/*	path="/recruits/apply"*/}

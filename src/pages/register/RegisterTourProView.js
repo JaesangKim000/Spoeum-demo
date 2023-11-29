@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 
-import { changeStyleColor, FETCH_HEADER_OPTIONS } from '../../utils'
+import { changeStyleColor, FETCH_HEADER_OPTIONS, useAuthStatus } from '../../utils'
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 
 	const [sponsors, setSponsors] = useState([])
@@ -15,6 +17,10 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const { register, getValues, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+
 		fetchSponsors()
 		fetchAgencies()
 	}, [])

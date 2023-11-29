@@ -1,24 +1,27 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
+import {
+	ModalPasswordChange,
+	ModalPhoneChange,
+	ModalServiceAlert,
+	ModalWithDrawMember,
+} from '../../components/modal'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
-	getCookie,
+	REG_PASSWORD,
 	removeCookie,
+	useAuthStatus,
 } from '../../utils'
 
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
+	const { user } = useAuthStatus()
+
 	const navigate = useNavigate()
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
-	const [user, setUser] = useState('')
 
 	useEffect(() => {
-		const cookieInfo = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
-
-		const user = fetchUserInfo()
-
 		setValue('profileImg', user.profileImg)
 		setValue('name', user.name)
 		setValue('lastName', user.lastName)
@@ -39,6 +42,8 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
 			})
 	}
+
+	console.log(user)
 
 	const onSubmit = async (data) => {
 		const input = { ...data }
@@ -71,20 +76,27 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const changePassword = (password) => {
+		setValue('password', password)
+	}
+
 	const onChangeLastName = (event) => {
 		const lastName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
 
 		setValue('lastName', lastName)
 	}
 
-	const onCheckboxClick = (fieldName) => (event) => {
-		const checked = getValues(fieldName)
-
-		setValue(fieldName, !checked)
-	}
-
 	// moodal
+	const [passwordChangeModalVisible, setPasswordChangeModalVisible] = useState()
+	const [phoneChangeModalVisible, setPhoneChangeModalVisible] = useState()
+
 	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
+
+	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
+	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
+
+	const handlePhoneChangeModalOpen = () => setPhoneChangeModalVisible(true)
+	const handlePhoneChangeModalClose = () => setPhoneChangeModalVisible(false)
 
 	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
 	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
@@ -134,7 +146,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<div className="border-bottom w-100 me-2">
 											<div className="d-flex align-items-center form-control border-0 inputText pe-0">
 												<p>
-													<span className="">rlawls1220@naver.com</span>
+													<span className="">{user.email}</span>
 												</p>
 											</div>
 										</div>
@@ -147,10 +159,20 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-light form_titleSubButton"
-											data-bs-toggle="modal"
-											data-bs-target="#changepwModal">
+											onClick={handlePasswordChangeModalOpen}>
 											변경하기
 										</button>
+										<input
+											type="text"
+											id="rg_pro_passwordd"
+											hidden
+											{...register('passwordd', {
+												required: true,
+												pattern: {
+													value: REG_PASSWORD,
+												},
+											})}
+										/>
 									</div>
 
 									<div className="row cmb-30">
@@ -166,7 +188,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg002_name"
 														placeholder="이름을 입력해 주세요."
 														data-message="이름을 입력해 주세요."
-														value="김진성"
 														{...register('name', {
 															required: true,
 														})}
@@ -186,7 +207,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg_pro_lastName"
 														placeholder="성"
 														data-message="영문 성을 입력해 주세요."
-														value="Kim"
 														{...register('lastName', {
 															required: true,
 															pattern: {
@@ -201,7 +221,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg_pro_firstName"
 														placeholder="이름"
 														data-message="영문 이름을 입력해 주세요."
-														value="Jinsund"
 														{...register('firstName', {
 															required: true,
 															pattern: {
@@ -221,8 +240,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-light form_titleSubButton"
-											data-bs-toggle="modal"
-											data-bs-target="#changephoneModal">
+											onClick={handlePhoneChangeModalOpen}>
 											변경하기
 										</button>
 									</div>
@@ -276,6 +294,17 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<ModalPasswordChange
+				modalVisible={passwordChangeModalVisible}
+				changePassword={changePassword}
+				onClose={handlePasswordChangeModalClose}
+			/>
+
+			<ModalPhoneChange
+				modalVisible={phoneChangeModalVisible}
+				onClose={handlePhoneChangeModalClose}
+			/>
 
 			<ModalServiceAlert />
 

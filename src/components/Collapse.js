@@ -2,17 +2,17 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import sanitizeHtml from 'sanitize-html'
 
-export const Collapse = ({ isLogin, dataSource = [], ...props }) => {
+export const Collapse = ({ isAuthentication, dataSource = [], ...props }) => {
 	return (
 		<div className="pboard" id="pboard">
 			{dataSource?.map((item) => (
-				<CollapseItem key={item.id} data={item} />
+				<CollapseItem key={item.id} isAuthentication={isAuthentication} data={item} />
 			))}
 		</div>
 	)
 }
 
-const CollapseItem = ({ isLogin, data, ...props }) => {
+const CollapseItem = ({ isAuthentication, data, ...props }) => {
 	const [toggle, setToggle] = useState(false)
 
 	const handleToggle = (event) => {
@@ -36,7 +36,7 @@ const CollapseItem = ({ isLogin, data, ...props }) => {
 			</div>
 			<div className={toggle ? `pboard-subitem itemnone` : `pboard-subitem`}>
 				<p>
-					{!isLogin ? (
+					{!isAuthentication ? (
 						<Link to={'/login'}>상세 내용확인은 로그인이 필요합니다</Link>
 					) : (
 						<div dangerouslySetInnerHTML={{ __html: sanitizeHtml(data?.content) }} />

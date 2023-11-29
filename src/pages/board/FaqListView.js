@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { Collapse } from '../../components'
+import {useAuthStatus} from "../../utils"
 
 export const FaqListView = ({ API_ENDPOINT, ...props }) => {
+	const auth= useAuthStatus()
+
 	const [faqList, setFaqList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')
 
@@ -69,7 +72,7 @@ export const FaqListView = ({ API_ENDPOINT, ...props }) => {
 						FAQ <span id="faqcnt">{faqList?.length || 0}</span>개
 					</p>
 
-					<Collapse dataSource={faqList} />
+					<Collapse isAuthentication={auth.isAuthentication} dataSource={faqList} />
 
 					<div className="pboardcount" id="pboardcount">
 						<a href="javascript: void(0)" className="selected">

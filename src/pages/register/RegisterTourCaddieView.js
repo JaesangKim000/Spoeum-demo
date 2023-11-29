@@ -5,11 +5,13 @@ import {
 	changeStyleColor,
 	FETCH_HEADER_OPTIONS,
 	formattingPrice,
-	parseStringToBool,
+	parseStringToBool, useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 
 	const [clubs, setClubs] = useState([])
@@ -34,6 +36,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [preferredIncentiveVisible, setPreferredIncentiveVisible] = useState(false)
 
 	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+
 		fetchClubs()
 	}, [])
 

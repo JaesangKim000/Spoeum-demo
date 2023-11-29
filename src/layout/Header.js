@@ -4,8 +4,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 
 export const Header = ({ ...props }) => {
-	const navigate = useNavigate()
 	const auth = useAuthStatus()
+
+	const navigate = useNavigate()
 
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
@@ -83,14 +84,33 @@ export const Header = ({ ...props }) => {
 								공지사항
 							</Link>
 						</div>
-						<div className="nav-buttonBox">
-							<Link to="/register" className="btn btn-lg btn-outline-warning">
-								회원가입
-							</Link>
-							<Link to="/login" className="btn btn-lg btn-warning">
-								로그인
-							</Link>
-						</div>
+						{auth.isAuthentication ? (
+							<div className="nav-buttonBox">
+								<Link to="/mypages/point">
+									<p className="text-nowrap">
+										<span>나의 잔여 포인트 :</span>
+										<br />
+										<span style={{ width: '100%', textAlign: 'right' }}>
+											{auth.user.point} P
+										</span>
+									</p>
+								</Link>
+								<button
+									className="btn btn-lg btn-outline-warning"
+									onClick={onClickLogout}>
+									로그아웃
+								</button>
+							</div>
+						) : (
+							<div className="nav-buttonBox">
+								<Link to="/register" className="btn btn-lg btn-outline-warning">
+									회원가입
+								</Link>
+								<Link to="/login" className="btn btn-lg btn-warning">
+									로그인
+								</Link>
+							</div>
+						)}
 					</div>
 				</div>
 			</nav>
@@ -132,7 +152,8 @@ export const Header = ({ ...props }) => {
 									<p className="rfm_welcomingText">
 										안녕하세요.
 										<br />
-										<span className="rfm_userName">스포이음</span> 고객님!
+										<span className="rfm_userName">{auth.user.name}</span>{' '}
+										고객님!
 									</p>
 								</div>
 							</div>
@@ -259,11 +280,13 @@ export const Header = ({ ...props }) => {
 									<p className="msm_welcomingText">
 										안녕하세요.
 										<br />
-										<span className="msm_userName"></span> 고객님!
+										<span className="msm_userName">{auth.user.name}</span>{' '}
+										고객님!
 									</p>
 									<a href="pointCharge.php">
 										<p className="onlyMobile msm_alertText text-nowrap mb-2">
-											<span>나의 잔여 포인트 :</span> <span>0 P</span>
+											<span>나의 잔여 포인트 :</span>{' '}
+											<span>{auth.user.point} P</span>
 										</p>
 									</a>
 

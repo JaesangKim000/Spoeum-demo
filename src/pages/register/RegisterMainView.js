@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS, REG_PHONE } from '../../utils'
+import {
+	REG_EMAIL,
+	REG_PASSWORD,
+	FETCH_HEADER_OPTIONS,
+	REG_PHONE,
+	useAuthStatus,
+} from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 	const {
 		register,
@@ -26,6 +34,9 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
 
 	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
 		const userType = localStorage.getItem('userType')
 
 		setUserType(userType)

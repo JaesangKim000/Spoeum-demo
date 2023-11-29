@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { Collapse } from '../../components'
+import { useAuthStatus } from '../../utils'
 
 export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const [noticeList, setNoticeList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')
 
@@ -69,7 +72,7 @@ export const NoticeListView = ({ API_ENDPOINT, ...props }) => {
 						공지사항 <span id="noticecnt">{noticeList?.length || 0}</span>개
 					</p>
 
-					<Collapse dataSource={noticeList} />
+					<Collapse isAuthentication={auth.isAuthentication} dataSource={noticeList} />
 
 					<div className="pboardcount" id="pboardcount">
 						<a href="javascript: void(0)" className="selected">
