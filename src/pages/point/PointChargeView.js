@@ -30,7 +30,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 						mchtName: '스포이음',
 						mchtEName: 'SPOEUM',
 						pmtPrdtNm: selectedProduct + ' 포인트',
-						trdAmt: `${selectedProduct * 1000}`,
+						trdAmt: `${selectedProduct}`,
 						notiUrl: 'https://example.com/notiUrl',
 						nextUrl: 'https://example.com/nextUrl',
 						cancUrl: '/mypages/points',
@@ -82,9 +82,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('60')}>
+							<div className="row cmb-20" onClick={onSelectProduct('60000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point60" value="60" />
+									<input type="radio" name="point" id="point60" value="60000" />
 									<label htmlFor="point60">60,000 포인트 ( 60,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
@@ -96,9 +96,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('100')}>
+							<div className="row cmb-20" onClick={onSelectProduct('100000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point100" value="100" />
+									<input type="radio" name="point" id="point100" value="100000" />
 									<label htmlFor="point100">100,000 포인트 ( 100,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
@@ -110,9 +110,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('300')}>
+							<div className="row cmb-20" onClick={onSelectProduct('300000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point300" value="300" />
+									<input type="radio" name="point" id="point300" value="300000" />
 									<label htmlFor="point300">300,000 포인트 ( 300,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
@@ -124,9 +124,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('500')}>
+							<div className="row cmb-20" onClick={onSelectProduct('500000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point500" value="500" />
+									<input type="radio" name="point" id="point500" value="500000" />
 									<label htmlFor="point500">500,000 포인트 ( 500,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
@@ -138,9 +138,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('700')}>
+							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point700" value="700" />
+									<input type="radio" name="point" id="point700" value="700000" />
 									<label htmlFor="point700">700,000 포인트 ( 700,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
@@ -152,10 +152,12 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick={onSelectProduct('1000')}>
+							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point1000" value="1000" />
-									<label htmlFor="point1000">1,000,000 포인트 ( 1,000,000 P )</label>
+									<input type="radio" name="point" id="point1000" value="1000000" />
+									<label htmlFor="point1000">
+										1,000,000 포인트 ( 1,000,000 P )
+									</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -181,7 +183,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 
 							<a className="btn btn-dark nextPageButton cmb-30" onClick={onSubmit}>
 								포인트 구매
-							</a>
+							</a>k
 
 							<p className="fontSize-14 font-M00 color-greyish-brown">이용안내</p>
 							<p className="fontSize-14 font-L00 color-greyish-brown">
