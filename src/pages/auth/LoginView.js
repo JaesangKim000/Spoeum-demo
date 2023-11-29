@@ -39,7 +39,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('로그인 실패')
 				} else {
-					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, result.user)
+					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, JSON.stringify(result.user))
 
 					navigate('/')
 				}

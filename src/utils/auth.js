@@ -23,7 +23,7 @@ export const AuthProvider = ({ children }) => {
 	useEffect(() => {
 		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
-		onChange(user)
+		onChange(JSON.parse(user))
 	}, [])
 
 	return <AuthStateContext.Provider value={authState}>{children}</AuthStateContext.Provider>
