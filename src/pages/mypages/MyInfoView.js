@@ -10,6 +10,7 @@ import {
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
+	REG_PASSWORD,
 	removeCookie,
 	useAuthStatus,
 } from '../../utils'
@@ -42,6 +43,8 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	console.log(user)
+
 	const onSubmit = async (data) => {
 		const input = { ...data }
 		// TODO : updateUserInfo
@@ -73,16 +76,14 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const changePassword = (password) => {
+		setValue('password', password)
+	}
+
 	const onChangeLastName = (event) => {
 		const lastName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
 
 		setValue('lastName', lastName)
-	}
-
-	const onCheckboxClick = (fieldName) => (event) => {
-		const checked = getValues(fieldName)
-
-		setValue(fieldName, !checked)
 	}
 
 	// moodal
@@ -161,6 +162,17 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 											onClick={handlePasswordChangeModalOpen}>
 											변경하기
 										</button>
+										<input
+											type="text"
+											id="rg_pro_passwordd"
+											hidden
+											{...register('passwordd', {
+												required: true,
+												pattern: {
+													value: REG_PASSWORD,
+												},
+											})}
+										/>
 									</div>
 
 									<div className="row cmb-30">
@@ -176,7 +188,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 														id="rg002_name"
 														placeholder="이름을 입력해 주세요."
 														data-message="이름을 입력해 주세요."
-														value="김진성"
 														{...register('name', {
 															required: true,
 														})}
@@ -286,6 +297,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 
 			<ModalPasswordChange
 				modalVisible={passwordChangeModalVisible}
+				changePassword={changePassword}
 				onClose={handlePasswordChangeModalClose}
 			/>
 
