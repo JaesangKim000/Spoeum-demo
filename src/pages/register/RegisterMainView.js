@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import {REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS, REG_PHONE} from '../../utils'
+import { REG_EMAIL, REG_PASSWORD, FETCH_HEADER_OPTIONS, REG_PHONE } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
@@ -40,8 +40,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/register/tour-pro')
 		} else if (userType === 'tourCaddie') {
 			navigate('/register/tour-caddie')
-		} else if (userType === 'house-caddie') {
-			navigate('/register/houseCaddie')
+		} else if (userType === 'houseCaddie') {
+			navigate('/register/house-caddie')
 		} else if (userType === 'agency') {
 			navigate('/register/agency')
 		}
@@ -73,7 +73,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 				})
 				.catch((errors) => {
 					console.log(errors)
-					setError('email', { type: 'custom', message: '사용할 수 없는 아이디 입니다.' })
+					setError('checkEmail', {
+						type: 'custom',
+						message: '네트워크 오류',
+					})
 				})
 		}
 	}
@@ -350,7 +353,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 															required: true,
 															pattern: {
 																value: REG_PHONE,
-																message: '휴대폰 번호를 정확히 입력하세요.',
+																message:
+																	'휴대폰 번호를 정확히 입력하세요.',
 															},
 														})}
 													/>
