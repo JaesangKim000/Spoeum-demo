@@ -1,0 +1,38 @@
+import React, { useState, useEffect, useContext, createContext } from 'react'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from './cookies'
+import { isEmpty } from './form'
+
+const AuthStateContext = createContext(undefined)
+
+export const AuthProvider = ({ children }) => {
+	const [authState, setAuthState] = useState({
+		state: 'loading',
+	})
+
+	const onChange = (user) => {
+		if (!isEmpty(user)) {
+			setAuthState({ state: 'loaded', isAuthentication: true, user })
+		} else {
+			setAuthState({ state: 'loaded', isAuthentication: false })
+		}
+	}
+	const setError = (error) => {
+		setAuthState({ state: 'error', error })
+	}
+
+	useEffect(() => {
+		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+		onChange(user)
+	}, [])
+
+	return <AuthStateContext.Provider value={authState}>{children}</AuthStateContext.Provider>
+}
+
+export const useAuthStatus = () => {
+	const authStatus = useContext(AuthStateContext)
+
+	if (!authStatus) throw new Error('AuthProvider not found')
+
+	return authStatus
+}
