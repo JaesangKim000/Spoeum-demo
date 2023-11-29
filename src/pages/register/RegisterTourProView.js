@@ -206,7 +206,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 													onChange:
 														changeStyleColor('var(--greyish-brown)'),
 												})}>
-												<option disabled hidden selected>
+												<option value={''} disabled hidden selected>
 													선택해 주세요.
 												</option>
 												{sponsors.map((sponsor) => (
@@ -227,7 +227,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 												name="agency"
 												{...register('agency')}
 												onChange={changeStyleColor('var(--greyish-brown)')}>
-												<option disabled hidden selected>
+												<option value={''} disabled hidden selected>
 													선택해 주세요.
 												</option>
 												{agencies.map((agency) => (
