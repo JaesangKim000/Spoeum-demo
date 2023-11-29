@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { Link, useNavigate } from 'react-router-dom'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie } from '../utils'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 
-export const Header = ({ auth, ...props }) => {
+export const Header = ({ ...props }) => {
 	const navigate = useNavigate()
+	const auth = useAuthStatus()
 
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
@@ -95,7 +96,7 @@ export const Header = ({ auth, ...props }) => {
 			</nav>
 
 			{/*top alert*/}
-			{!!auth && (
+			{auth.isAuthentication && (
 				<div className={`topAlert ${isTopAlertEsc ? 'closed' : ''}`}>
 					<a href="contract_001.php">
 						<div className="topAlertTextBox">
@@ -117,7 +118,7 @@ export const Header = ({ auth, ...props }) => {
 			{/*right gnb*/}
 			<div className="menu_area">
 				<div className="pc_menu">
-					{!!auth ? (
+					{auth.isAuthentication ? (
 						<div className="rightFloatingMenu">
 							<div className="rfm_topBox">
 								<div className="rfm_topMenuBox">
@@ -247,7 +248,7 @@ export const Header = ({ auth, ...props }) => {
 				</div>
 				<div className="m_menu">
 					<div ref={mobileSideMenuOuterRef} className="mobileSideMenuOuter"></div>
-					{!!auth ? (
+					{auth.isAuthentication ? (
 						<div ref={mobileSideMenuRef} className="mobileSideMenu">
 							<div className="msm_closedButton" onClick={closeMSM}>
 								<img src={`/images/esc_white.png`} alt="esc" />
