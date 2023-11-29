@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool } from '../../utils'
@@ -6,9 +6,15 @@ import { FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool } from '../../utils'
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
+	const [golfZones, setGolfZones] = useState([])
+
 	const { register, getValues, setValue, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
+
+	useEffect(() => {
+		fetchGolfzones()
+	}, [])
 
 	const onSubmit = async (data) => {
 		// input format
@@ -59,6 +65,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				}
 			})
 			.catch((errors) => {})
+	}
+
+	const fetchGolfzones = async () => {
+		const res = await fetch(`${API_ENDPOINT}/admin/db-manage/golf-course`)
+		const golfzoneList = await res.json()
+
+		setGolfZones(golfzoneList)
 	}
 
 	const addCareer = (value) => {

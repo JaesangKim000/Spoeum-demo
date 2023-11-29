@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
@@ -11,6 +11,8 @@ import {
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
+	const [clubs, setClubs] = useState([])
+
 	const { register, getValues, setValue, setValueAs, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
@@ -21,6 +23,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	const [preferredIncentiveVisible, setPreferredIncentiveVisible] = useState(false)
+
+	useEffect(() => {
+		fetchClubs()
+	}, [])
 
 	const onSubmit = async (data) => {
 		// input format
@@ -94,8 +100,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const onInvailid = (errors) => {
-		console.log(errors)
+	const fetchClubs = async () => {
+		const res = await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
+		const clubList = await res.json()
+
+		setClubs(clubList)
 	}
 
 	const addPreferredIncentive = () => {
@@ -775,52 +784,50 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<select
 													id="rgTour_clubName"
 													className="form-select underbarSelect"
+													placeholder="구단에 가입되어 있으면 추가해 주세요."
 													{...register('club', {
 														onChange:
 															changeStyleColor(
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option value="0" selected="" disabled="">
-														구단에 가입되어 있으면 추가해 주세요.
-													</option>
 													<option
-														value="6"
+														value="스포이음"
 														className="text-greyish-brown">
 														스포이음
 													</option>
 													<option
-														value="7"
+														value="보이스캐디"
 														className="text-greyish-brown">
 														보이스캐디
 													</option>
 													<option
-														value="8"
+														value="브리지스톤"
 														className="text-greyish-brown">
 														브리지스톤
 													</option>
 													<option
-														value="9"
+														value="에스코"
 														className="text-greyish-brown">
 														에스코
 													</option>
 													<option
-														value="11"
+														value="없음"
 														className="text-greyish-brown">
 														없음
 													</option>
 													<option
-														value="12"
+														value="캐디톡"
 														className="text-greyish-brown">
 														캐디톡
 													</option>
 													<option
-														value="13"
+														value="팜스플랜"
 														className="text-greyish-brown">
 														팜스플랜
 													</option>
 													<option
-														value="14"
+														value="BHC"
 														className="text-greyish-brown">
 														BHC
 													</option>
