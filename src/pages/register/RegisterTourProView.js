@@ -254,9 +254,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										<input
 											type="hidden"
 											name="rgPro002_file_SBPR"
-											{...register('businessLicense', {
-												value: {},
-											})}
+											{...register('businessLicense')}
 										/>
 									</div>
 									<input
