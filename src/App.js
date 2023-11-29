@@ -40,8 +40,13 @@ import {
 	ContractAlarmListView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
+import {useAuthStatus} from "./utils"
 
 function APP() {
+	const auth = useAuthStatus()
+
+	console.log(auth.isAuthentication)
+
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	return (

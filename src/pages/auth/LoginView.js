@@ -1,15 +1,28 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
-import { REG_EMAIL, REG_PASSWORD, DEFAULT_USER_SESSION_COOKIE_NAME, setCookie } from '../../utils'
+import {
+	useAuthStatus,
+	REG_EMAIL,
+	REG_PASSWORD,
+	DEFAULT_USER_SESSION_COOKIE_NAME,
+	setCookie,
+} from '../../utils'
 
 export const LoginView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
+
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
-	const onSubmit = async (data) => {
-		console.log(data)
+	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+	}, [])
 
+	const onSubmit = async (data) => {
 		const input = { ...data }
 
 		// TODO: after login action

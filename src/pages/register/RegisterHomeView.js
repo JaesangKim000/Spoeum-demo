@@ -1,13 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import {useAuthStatus} from "../../utils"
 
 export const RegisterHomeView = ({ ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 	const userTypeRadioRef = useRef()
 
 	const [selectedUserType, setSelectedUserType] = useState(null)
 
 	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+
 		const userTypeRadioGroup = userTypeRadioRef.current
 
 		const radioItems = userTypeRadioGroup.querySelectorAll('input[name=userType]')

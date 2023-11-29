@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool } from '../../utils'
+import {FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool, useAuthStatus} from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 
 	const [golfZones, setGolfZones] = useState([])
@@ -13,6 +15,10 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+
 		fetchGolfzones()
 	}, [])
 

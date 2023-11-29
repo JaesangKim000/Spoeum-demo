@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
+import { useAuthStatus } from '../../utils'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
+	const auth = useAuthStatus()
+
 	const navigate = useNavigate()
 
 	const {
@@ -19,6 +22,12 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		name: '',
 		fullMembershipNumber: '',
 	})
+
+	useEffect(() => {
+		if (auth.isAuthentication) {
+			navigate('/')
+		}
+	}, [])
 
 	const onSubmit = async (data) => {
 		// TODO: Input이랑 field랑 매칭 X
