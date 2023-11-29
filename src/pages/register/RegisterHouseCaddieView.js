@@ -55,7 +55,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
-				const result = await response.json(
+				const result = await response.json()
 
 				if (!result.success) {
 					throw new Error('회원가입 실패')
