@@ -87,7 +87,7 @@ export const Header = ({ ...props }) => {
 						</div>
 						{auth.isAuthentication ? (
 							<div className="nav-buttonBox">
-								<Link to="/mypages/point">
+								<Link to="/mypages/points">
 									<p className="text-nowrap">
 										<span>나의 잔여 포인트 : </span>
 										<span style={{ width: '100%', textAlign: 'right' }}>
