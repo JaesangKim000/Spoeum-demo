@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {useAuthStatus} from "../../utils"
 
 export const RegisterHomeView = ({ ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
 	const userTypeRadioRef = useRef()

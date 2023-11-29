@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useAuthStatus } from '../../utils'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
 

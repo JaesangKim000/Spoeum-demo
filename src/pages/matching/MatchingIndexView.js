@@ -5,7 +5,7 @@ import { Accordion } from 'react-bootstrap'
 import {useAuthStatus, userTypes} from '../../utils'
 
 export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	useEffect(() => {}, [auth])
 

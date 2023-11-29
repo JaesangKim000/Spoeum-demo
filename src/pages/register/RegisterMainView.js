@@ -12,7 +12,7 @@ import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
 	const {

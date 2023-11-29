@@ -26,13 +26,17 @@ export const AuthProvider = ({ children }) => {
 		onChange(user)
 	}, [])
 
-	return <AuthStateContext.Provider value={authState}>{children}</AuthStateContext.Provider>
+	return (
+		<AuthStateContext.Provider value={[authState, onChange]}>
+			{children}
+		</AuthStateContext.Provider>
+	)
 }
 
 export const useAuthStatus = () => {
-	const authStatus = useContext(AuthStateContext)
+	const [authStatus, onChange] = useContext(AuthStateContext)
 
 	if (!authStatus) throw new Error('AuthProvider not found')
 
-	return authStatus
+	return [authStatus, onChange]
 }

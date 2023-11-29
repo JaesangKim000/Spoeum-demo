@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import {FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool, useAuthStatus} from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
-	const auth = useAuthStatus()
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
 
