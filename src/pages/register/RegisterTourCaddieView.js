@@ -555,7 +555,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex justify-content-end">
 													<div className="col justify-content-end regUnderbarInput">
 														<input
-															type="text"
+															type="number"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
@@ -566,6 +566,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																		getValues(
 																			'expenseReimbursementJeju',
 																		) === 'true',
+																	setValueAs: (value) =>
+																		parseInt(value),
 																},
 															)}
 															onKeyUp={onKeyupPrice(
