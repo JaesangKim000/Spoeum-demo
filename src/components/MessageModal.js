@@ -13,8 +13,7 @@ export const MessageModal = ({ modalVisible, content, onClose, ...props }) => {
 			aria-hidden="true"
 			show={modalVisible}
 			onHide={onClose}
-			size="sm"
-			centered>
+			size="sm">
 			{/* <Modal.Body>텍스트가 들어오는 부분 테스트</Modal.Body> */}
 			<Modal.Body>{content}</Modal.Body>
 			<Modal.Footer className="py-1">

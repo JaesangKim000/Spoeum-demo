@@ -1,10 +1,78 @@
-export const PointChargeView = ({ cndEndpoint, ...props }) => {
+import React, { useState, useEffect } from 'react'
+import { MessageModal } from '../../components'
+import { useScript } from '../../utils'
+import moment from 'moment'
+
+export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
+	const [loading, error] = useScript(PAYMENT_SCRIPT)
+
+	const [selectedProduct, setSelectedProduct] = useState('')
+	const [checkedAgree, setCheckedAgree] = useState(false)
+
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const onSubmit = () => {
+		if (!!!selectedProduct) {
+			handleMessageModalOpen('구매 내역을 선택해주세요.')
+		} else {
+			if (!checkedAgree) {
+				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
+			} else {
+				window.SETTLE_PG.pay(
+					{
+						env: PAYMENT_URL,
+						mchtId: 'nxca_jt_il',
+						method: 'card',
+						trdDt: moment().format('YYYYMMDD'),
+						trdTm: moment().format('HHmmss'),
+						mchtTrdNo: 'ORDER20211231100000',
+						mchtName: '스포이음',
+						mchtEName: 'SPOEUM',
+						pmtPrdtNm: selectedProduct + ' 포인트',
+						trdAmt: `${selectedProduct}`,
+						notiUrl: 'https://example.com/notiUrl',
+						nextUrl: 'https://example.com/nextUrl',
+						cancUrl: '/mypages/points',
+						mchtParam: `userId=`,
+						pktHash: 'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
+						ui: {
+							type: 'popup',
+							width: '430',
+							height: '660',
+						},
+					},
+					function (rsp) {
+						console.log(rsp)
+					},
+				)
+			}
+		}
+	}
+
+	const onSelectProduct = (value) => (event) => {
+		setSelectedProduct(value)
+	}
+
+	const onCheckAgree = (event) => {
+		setCheckedAgree(event.target.checked)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="fontSize-25 font-M00 color-greyish-brown cmb-30 text-center">
-						포인트 충<span onClick="pay_test()">전</span>
+						<span>포인트 충전</span>
 					</div>
 
 					<div className="card">
@@ -14,10 +82,10 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-							<div className="row cmb-20" onClick="pc_toggleRadioButton('#point60')">
+							<div className="row cmb-20" onClick={onSelectProduct('60000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point50" value="60" />
-									<label htmlFor="point60">60 포인트 ( 60 P )</label>
+									<input type="radio" name="point" id="point60" value="60000" />
+									<label htmlFor="point60">60,000 포인트 ( 60,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -28,10 +96,10 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick="pc_toggleRadioButton('#point100')">
+							<div className="row cmb-20" onClick={onSelectProduct('100000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point100" value="100" />
-									<label htmlFor="point100">100 포인트 ( 100 P )</label>
+									<input type="radio" name="point" id="point100" value="100000" />
+									<label htmlFor="point100">100,000 포인트 ( 100,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -42,10 +110,10 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick="pc_toggleRadioButton('#point300')">
+							<div className="row cmb-20" onClick={onSelectProduct('300000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point300" value="300" />
-									<label htmlFor="point300">300 포인트 ( 300 P )</label>
+									<input type="radio" name="point" id="point300" value="300000" />
+									<label htmlFor="point300">300,000 포인트 ( 300,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -56,10 +124,10 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick="pc_toggleRadioButton('#point500')">
+							<div className="row cmb-20" onClick={onSelectProduct('500000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point500" value="500" />
-									<label htmlFor="point500">500 포인트 ( 500 P )</label>
+									<input type="radio" name="point" id="point500" value="500000" />
+									<label htmlFor="point500">500,000 포인트 ( 500,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -70,10 +138,10 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div className="row cmb-20" onClick="pc_toggleRadioButton('#point700')">
+							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point700" value="700" />
-									<label htmlFor="point700">700 포인트 ( 700 P )</label>
+									<input type="radio" name="point" id="point700" value="700000" />
+									<label htmlFor="point700">700,000 포인트 ( 700,000 P )</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -84,12 +152,12 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 								</div>
 							</div>
 
-							<div
-								className="row cmb-20"
-								onClick="pc_toggleRadioButton('#point1000')">
+							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point1000" value="1000" />
-									<label htmlFor="point1000">1000 포인트 ( 1000 P )</label>
+									<input type="radio" name="point" id="point1000" value="1000000" />
+									<label htmlFor="point1000">
+										1,000,000 포인트 ( 1,000,000 P )
+									</label>
 								</div>
 								<div className="col-6 d-flex justify-content-end">
 									<button
@@ -102,14 +170,20 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-							<input type="checkbox" name="agree_tos" id="agree" />
+							<input
+								type="checkbox"
+								name="agree_tos"
+								id="agree"
+								checked={checkedAgree}
+								onChange={onCheckAgree}
+							/>
 							<label className="fontSize-14 font-L00 ms-1 cmb-30" htmlFor="agree">
 								구매 내용을 확인하고 동의 합니다.
 							</label>
 
-							<a className="btn btn-dark nextPageButton cmb-30" onClick="pay();">
+							<a className="btn btn-dark nextPageButton cmb-30" onClick={onSubmit}>
 								포인트 구매
-							</a>
+							</a>k
 
 							<p className="fontSize-14 font-M00 color-greyish-brown">이용안내</p>
 							<p className="fontSize-14 font-L00 color-greyish-brown">
@@ -130,6 +204,12 @@ export const PointChargeView = ({ cndEndpoint, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

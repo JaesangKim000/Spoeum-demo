@@ -1,6 +1,7 @@
 export * from './auth'
 export * from './router'
 
+export * from './script'
 export * from './fetch'
 export * from './style'
 export * from './date'
