@@ -1,24 +1,21 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
+import { ModalPasswordChange, ModalServiceAlert, ModalWithDrawMember } from '../../components/modal'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
-	getCookie,
 	removeCookie,
+	useAuthStatus,
 } from '../../utils'
 
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
+	const { user } = useAuthStatus()
+
 	const navigate = useNavigate()
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
-	const [user, setUser] = useState('')
 
 	useEffect(() => {
-		const cookieInfo = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
-
-		const user = fetchUserInfo()
-
 		setValue('profileImg', user.profileImg)
 		setValue('name', user.name)
 		setValue('lastName', user.lastName)
@@ -84,7 +81,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	// moodal
+	const [passwordChangeModalVisible, setPasswordChangeModalVisible] = useState()
 	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
+
+	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
+	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
 
 	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
 	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
@@ -134,7 +135,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<div className="border-bottom w-100 me-2">
 											<div className="d-flex align-items-center form-control border-0 inputText pe-0">
 												<p>
-													<span className="">rlawls1220@naver.com</span>
+													<span className="">{user.email}</span>
 												</p>
 											</div>
 										</div>
@@ -147,8 +148,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<button
 											type="button"
 											className="btn btn-light form_titleSubButton"
-											data-bs-toggle="modal"
-											data-bs-target="#changepwModal">
+											onClick={handlePasswordChangeModalOpen}>
 											변경하기
 										</button>
 									</div>
@@ -276,6 +276,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<ModalPasswordChange
+				modalVisible={passwordChangeModalVisible}
+				onClose={handlePasswordChangeModalClose}
+			/>
 
 			<ModalServiceAlert />
 

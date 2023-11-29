@@ -24,11 +24,7 @@ export const ModalWithDrawMember = ({ modalVisible, destroyUser, onClose, ...pro
 					style={{ fontWeight: 'bold' }}>
 					회원 탈퇴
 				</p>
-				<button
-					type="button"
-					className="btn-close"
-					data-bs-dismiss="modal"
-					aria-label="Close"></button>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>
 			<Modal.Body>
 				<div className="cmb-30">
