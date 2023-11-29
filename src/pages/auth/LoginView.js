@@ -24,12 +24,14 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				if (result.success) {
-					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, '')
+					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, result.user)
 
 					navigate('/')
 				}
 			})
-			.catch((errors) => {})
+			.catch((errors) => {
+
+			})
 	}
 
 	return (
