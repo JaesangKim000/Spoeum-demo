@@ -40,14 +40,12 @@ import {
 	ContractAlarmListView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
-import {useAuthStatus} from "./utils"
+import { AuthRouter, RequireAuth, useAuthStatus } from './utils'
 
 function APP() {
-	const auth = useAuthStatus()
-
-	console.log(auth.isAuthentication)
-
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	const auth = useAuthStatus()
 
 	return (
 		<SpoeumLayout>
@@ -165,7 +163,11 @@ function APP() {
 
 				<Route
 					path="/matching"
-					element={<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />}
+					element={
+						<RequireAuth>
+							<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
 				/>
 				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
@@ -174,10 +176,7 @@ function APP() {
 					element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />}
 				/>
 
-				<Route
-					path="/recruits"
-					element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />}
-				/>
+				<Route path="/recruits" element={<RecruitListView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route
 					path="/recruits/create/contract-type"
 					element={<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />}

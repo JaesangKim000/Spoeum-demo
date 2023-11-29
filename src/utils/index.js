@@ -1,4 +1,5 @@
 export * from './auth'
+export * from './router'
 
 export * from './fetch'
 export * from './style'
