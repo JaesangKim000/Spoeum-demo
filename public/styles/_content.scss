@@ -2861,6 +2861,14 @@
 		max-width: 320px;
 	}
 
+	#tpTab002 {
+		.tpTab002-content {
+			background-image: url('../images/training-schedule-background.png');
+			background-position: center;
+			background-size: cover;
+		}
+	}
+
 	#tpTab003,
 	#tpTab004 {
 		text-align: center;
