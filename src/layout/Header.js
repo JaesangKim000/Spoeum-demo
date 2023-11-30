@@ -367,29 +367,33 @@ export const Header = ({ ...props }) => {
 													<p>내 구인 / 신청 내역</p>
 												</div>
 											</Link>
+											{auth.user.userType === 'agency' && (
+												<Link to={'/mypages/pro-management'}>
+													<div className="rfm_subMenuItem">
+														<p>소속 프로 관리</p>
+													</div>
+												</Link>
+											)}
 
-											<a href="agency_edit.php">
-												<div className="msm_subMenuItem">
-													<p>소속 프로 관리</p>
+											{auth.user.userType === 'tourPro' && (
+												<Link to={'/mypages/agency-management'}>
+													<div className="rfm_subMenuItem">
+														<p>에이전시 계약관리</p>
+													</div>
+												</Link>
+											)}
+											<Link to={'/mypages/contract-process'}>
+												<div className="rfm_subMenuItem">
+													<p className="border-0">계약 진행 상황</p>
 												</div>
-											</a>
-											<a href="agency_edit.php">
-												<div className="msm_subMenuItem">
-													<p>에이전시 계약관리</p>
-												</div>
-											</a>
-											<a href="contracting_001.php">
-												<div className="msm_subMenuItem">
-													<p>계약 진행 상황</p>
-												</div>
-											</a>
+											</Link>
 										</div>
 									</div>
-									<a href="calendar_001.php">
-										<div className="msm_menuItem">
+									<Link to={'/mypages/schedule'}>
+										<div className="rfm_menuItem">
 											<p>일정 관리</p>
 										</div>
-									</a>
+									</Link>
 									<Link to={'/mypages/one-in-quire'}>
 										<div className="rfm_menuItem">
 											<p>1:1 문의</p>
