@@ -32,19 +32,14 @@ export const Footer = ({ ...props }) => {
 							</div>
 							<div>
 								<p className="fontSize-12">
-									경기도 하남시 미사강변동로 72,SB비즈타워 909호 (주)스포이음
+									경기도 성남시 분당구 대왕판교로 670, B동 1001호(삼평동,
+									유스페이스2) (주)스포이음 | 대표이사 : 민관홍 | 개인정보보호
+									책임자 : 현주영
 								</p>
-								<p className="fontSize-12">대표이사 : 민관홍</p>
-								<p className="fontSize-12">
-									개인정보보호 책임자 : 민관홍 (master@spoeum.com)
-								</p>
+							
 								<p className="fontSize-12">사업자등록번호 : 112-87-01910</p>
-								<p className="fontSize-12">통신판매업 : 제 2020-경기하남-1814호</p>
-								<p className="fontSize-12">
-									유료직업소개사업등록번호 : (국내) 제 2020-4040228-14-5-0007 호
-								</p>
-								<p className="fontSize-12">Tel : 031-791-0720</p>
-								<p className="fontSize-12">Fax : 031-8028-0788</p>
+								<p className="fontSize-12">통신판매업 : 2023-성남분당A-0811호</p>
+								<p className="fontSize-12">Fax : 0504-323-6890</p>
 								<p className="fontSize-12">E-Mail : master@spoeum.com</p>
 								<p className="fontSize-12">
 									Copyright ©Spoeum. 2021 ~ All rights reserved
