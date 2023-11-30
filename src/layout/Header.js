@@ -285,12 +285,13 @@ export const Header = ({ ...props }) => {
 										<span className="msm_userName">{auth.user.name}</span>{' '}
 										고객님!
 									</p>
-									<a href="pointCharge.php">
-										<p className="onlyMobile msm_alertText text-nowrap mb-2">
-											<span>나의 잔여 포인트 :</span>{' '}
+								
+									<Link to="/mypages/points">
+										<p className="text-nowrap">
+											<span>나의 잔여 포인트 : </span>
 											<span>{auth.user.point} P</span>
 										</p>
-									</a>
+									</Link>
 
 									<a onClick={onClickLogout}>
 										<p className="onlyMobile mblogoutF">로그아웃</p>
@@ -350,11 +351,11 @@ export const Header = ({ ...props }) => {
 											계약 관리
 										</a>
 										<div className="msm_subMenu collapse" id="msm_subMenu_003">
-											<a href="contract_001.php">
+											<Link to={'/mypages/contract-alarm'}>
 												<div className="msm_subMenuItem">
 													<p>계약 알림</p>
 												</div>
-											</a>
+											</Link>
 
 											<Link to={'/mypages/proposals'}>
 												<div className="msm_subMenuItem">
