@@ -1,6 +1,13 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
+	const onClickContract = () => {
+		navigate('/mypages/contract-process/detail')
+	}
+
 	return (
 		<div className="wrap form_page pro_form">
 			<div className="content_area">
@@ -24,9 +31,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					{/*여기서 반복문이 한번 더 돌아야 될듯*/}
 					<p className="cmb-30 contract_contentTopTime">2023.10.04</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2202, 'notice2', '135')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -45,9 +50,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2023.10.02</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2200, 'notice', '135')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -66,9 +69,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2023.07.15</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2198, 'offer', '455')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -87,9 +88,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2023.07.12</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2197, 'notice2', '134')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -108,9 +107,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2023.04.11</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2192, 'offer', '452')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -129,9 +126,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2023.04.04</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2187, 'offer', '450')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -150,9 +145,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2022.08.10</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2164, 'offer', '437')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -192,9 +185,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2022.06.15</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2127, 'offer', '421')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -213,9 +204,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2022.05.17</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2073, 'offer', '397')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -234,9 +223,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2022.04.07</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2024, 'offer', '371')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -270,9 +257,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 								<div className="border-bottom w-100"></div>
 							</div>
 						</div>
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2018, 'offer', '369')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">
@@ -309,9 +294,7 @@ export const ContractAlarmListView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 					<p className="cmb-30 contract_contentTopTime">2022.04.05</p>
 					<div className="row align-items-center cmb-30">
-						<div
-							className="row cmb-30 pointer gray"
-							onClick="checkThis(2012, 'offer', '367')">
+						<div className="row cmb-30 pointer gray" onClick={onClickContract}>
 							{/*글 별로 간격지정*/}
 							<div className="col">
 								<div className="cmb-30">

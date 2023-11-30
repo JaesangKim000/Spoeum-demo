@@ -233,6 +233,14 @@ function APP() {
 						</RequireAuth>
 					}
 				/>
+				<Route
+					path={'/mypages/contract-detail'}
+					element={
+						<RequireAuth>
+							<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
+						</RequireAuth>
+					}
+				/>
 
 				<Route
 					path={'/mypages/schedule'}

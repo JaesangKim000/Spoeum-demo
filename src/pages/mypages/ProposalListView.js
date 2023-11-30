@@ -1,9 +1,16 @@
 import React, { useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
+import {Link, useNavigate} from 'react-router-dom'
 
 export const ProposalListView = ({ ...props }) => {
+	const navigate = useNavigate()
+
 	const [tabKey, setTabKey] = useState('RECEIVED')
+
+	const onClickContract = () => {
+		navigate('/mypages/proposals/detail')
+	}
 
 	const handleOfferTabSelect = (key) => {
 		if (key === 'RECEIVED') {
@@ -79,8 +86,8 @@ export const ProposalListView = ({ ...props }) => {
 								<div className="card">
 									<div className="card-body">
 										<div className="col-12 col-md-12">
-											<a
-												href="./receive_proposal.html"
+											<Link
+												to={'/mypages/proposals/detail'}
 												className="card cmb-30 pro_matching_list_001_card">
 												<div className="d-flex">
 													<div className="cardImage_caddie">
@@ -142,7 +149,7 @@ export const ProposalListView = ({ ...props }) => {
 														</button>
 													</div>
 												</div>
-											</a>
+											</Link>
 										</div>
 									</div>
 								</div>
@@ -156,8 +163,8 @@ export const ProposalListView = ({ ...props }) => {
 								<div className="card">
 									<div className="card-body">
 										<div className="col-12 col-md-12">
-											<a
-												href="./send_proposal.html"
+											<Link
+												to={'/mypages/proposals/detail'}
 												className="card cmb-30 pro_matching_list_001_card">
 												<div className="d-flex">
 													<div className="onlyPc">
@@ -211,7 +218,7 @@ export const ProposalListView = ({ ...props }) => {
 														</button>
 													</div>
 												</div>
-											</a>
+											</Link>
 										</div>
 									</div>
 								</div>
