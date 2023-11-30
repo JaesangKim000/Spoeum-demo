@@ -535,7 +535,7 @@ export const ContractDetailView = ({ ...props }) => {
 					<p className="mb-5">연락처: 01050238680</p>
 
 					<p className="title">'캐디'</p>
-					<div style="position: relative; width: fit-content">
+					<div style={{position: 'relative', width: 'fit-content'}}>
 						<p className="mb-3">
 							이름: <span>테스터</span> (인)
 						</p>
