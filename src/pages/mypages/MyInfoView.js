@@ -11,7 +11,7 @@ import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
 	REG_PASSWORD,
-	removeCookie,
+	removeCookie, setCookie,
 	useAuthStatus,
 } from '../../utils'
 
@@ -74,8 +74,30 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const changePassword = (password) => {
-		setValue('password', password)
+	const changePassword = async (password) => {
+		const response = await fetch(`${API_ENDPOINT}/auth/signin`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify({ email: auth.user.email, password: password }),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error('로그인 실패')
+				} else {
+					setValue('password', password)
+
+					return {success: true}
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
+
+				return {success: false}
+			})
+
+		return response
 	}
 
 	const onChangeLastName = (event) => {
