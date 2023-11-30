@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
-import { Calendar } from '../../components'
+import { Calendar } from '../../../components'
 
 export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
+	const navigate = useNavigate()
+
 	const [challengeListModalVisible, setChallengeListModalVisible] = useState(false)
 
 	const handleChallengeListModalOpen = () => setChallengeListModalVisible(true)
@@ -55,9 +58,11 @@ export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
 									data-bs-target="#dealCaddieInfoModal">
 									계약 체결하기
 								</button>
-								<a className="btn pb-4 pt-4 btn-dark w-100 " href="">
+								<Link
+									to={'/mypages/contract-detail'}
+									className="btn pb-4 pt-4 btn-dark w-100 ">
 									계약서 보기
-								</a>
+								</Link>
 							</div>
 						</div>
 					</div>

@@ -1,8 +1,15 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 
-export const ContractProcessingView = ({API_ENDPOINT, ...props }) => {
+export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
+
+	const onClickContract = () => {
+		navigate('/mypages/contract-process/detail')
+	}
 
 	const handleInfoModalOpen = () => setInfoModalVisible(true)
 	const handleInfoModalClose = () => setInfoModalVisible(false)
@@ -233,110 +240,70 @@ export const ContractProcessingView = ({API_ENDPOINT, ...props }) => {
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00" id="hrefTrs">
-								<tr
-									className="padding-top"
-									data-seq="264"
-									data-mseq="456"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>미입금</td>
 									<td>2023.10.07 22:15:03</td>
 									<td>제네시스 챔피언십</td>
 									<td>이슬희</td>
 									<td>&shy;―</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="263"
-									data-mseq="135"
-									data-tbl="notice">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>미입금</td>
 									<td>2023.10.04 11:41:53</td>
 									<td>백송홀딩스-아시아드CC 부산오픈</td>
 									<td>이챔프</td>
 									<td>&shy;―</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="262"
-									data-mseq="455"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>입금완료</td>
 									<td>2023.07.15 07:59:51</td>
 									<td></td>
 									<td>이경호</td>
 									<td>&shy;―</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="261"
-									data-mseq="134"
-									data-tbl="notice">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>입금완료</td>
 									<td>2023.07.12 17:46:08</td>
 									<td>에버콜라겐 퀸즈크라운 2023</td>
 									<td>현주영</td>
 									<td>&shy;―</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="257"
-									data-mseq="450"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2023.04.04 11:13:46</td>
 									<td>제18회 DB손해보험 프로미 오픈</td>
 									<td>이진영</td>
 									<td>2023.04.04</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="251"
-									data-mseq="437"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2022.08.10 13:33:56</td>
 									<td>우성종합건설 부산경남오픈</td>
 									<td>서길용</td>
 									<td>2022.08.10</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="247"
-									data-mseq="431"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2022.07.08 12:05:09</td>
 									<td>HONORS K 솔라고CC 오픈</td>
 									<td>서길용</td>
 									<td>2022.07.08</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="239"
-									data-mseq="421"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2022.06.15 18:12:28</td>
 									<td>코오롱 제64회 한국오픈</td>
 									<td>서길용</td>
 									<td>2022.06.17</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="226"
-									data-mseq="397"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2022.05.18 14:13:05</td>
 									<td>제12회 데상트코리아 먼싱웨어 매치플레이</td>
 									<td>강정훈</td>
 									<td>2022.05.18</td>
 								</tr>
-								<tr
-									className="padding-top"
-									data-seq="211"
-									data-mseq="371"
-									data-tbl="offer">
+								<tr className="padding-top" onClick={onClickContract}>
 									<td>진행중</td>
 									<td>2022.04.07 21:19:57</td>
 									<td>제17회 DB손해보험 프로미 오픈</td>
