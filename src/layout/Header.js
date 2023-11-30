@@ -390,11 +390,11 @@ export const Header = ({ ...props }) => {
 											<p>일정 관리</p>
 										</div>
 									</a>
-									<a href="calendar_001.php">
-										<div className="msm_menuItem">
+									<Link to={'/mypages/one-in-quire'}>
+										<div className="rfm_menuItem">
 											<p>1:1 문의</p>
 										</div>
-									</a>
+									</Link>
 								</div>
 							</div>
 						</div>
