@@ -46,7 +46,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	const onSubmit = async (data) => {
 		const input = { ...data }
 		// TODO : updateUserInfo
-		await fetch(`${API_ENDPOINT}/users/${user.id}`, {
+		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
 			body: JSON.stringify(input),
 		})
@@ -60,7 +60,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const destroyUser = async () => {
-		await fetch(`${API_ENDPOINT}/users/${user.id}`, { method: 'DELETE' })
+		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, { method: 'DELETE' })
 			.then(async (response) => {
 				const result = await response.json()
 
