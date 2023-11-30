@@ -369,7 +369,7 @@ export const Header = ({ ...props }) => {
 											</Link>
 											{auth.user.userType === 'agency' && (
 												<Link to={'/mypages/pro-management'}>
-													<div className="rfm_subMenuItem">
+													<div className="msm_subMenuItem">
 														<p>소속 프로 관리</p>
 													</div>
 												</Link>
@@ -377,7 +377,7 @@ export const Header = ({ ...props }) => {
 
 											{auth.user.userType === 'tourPro' && (
 												<Link to={'/mypages/agency-management'}>
-													<div className="rfm_subMenuItem">
+													<div className="msm_subMenuItem">
 														<p>에이전시 계약관리</p>
 													</div>
 												</Link>
