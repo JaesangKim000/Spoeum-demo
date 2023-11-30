@@ -31,6 +31,7 @@ import {
 	AgencyManagementView,
 	ContractProcessingDetailView,
 	ContractProcessingView,
+	ContractDetailView,
 	RecruitRegisterView,
 	RecruitChallengeSelectView,
 	RecruitContractSelectView,
@@ -41,7 +42,7 @@ import {
 	PointChargeView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
-import { AuthRouter, RequireAuth, useAuthStatus } from './utils'
+import { RequireAuth, useAuthStatus } from './utils'
 
 function APP() {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -237,7 +238,7 @@ function APP() {
 					path={'/mypages/contract-detail'}
 					element={
 						<RequireAuth>
-							<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
+							<ContractDetailView API_ENDPOINT={API_ENDPOINT} />
 						</RequireAuth>
 					}
 				/>
