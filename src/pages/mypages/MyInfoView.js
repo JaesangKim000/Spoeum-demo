@@ -16,17 +16,17 @@ import {
 } from '../../utils'
 
 export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
-	const { user } = useAuthStatus()
+	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	useEffect(() => {
-		setValue('profileImg', user.profileImg)
-		setValue('name', user.name)
-		setValue('lastName', user.lastName)
-		setValue('firstName', user.firstName)
-		setValue('phone', user.phone)
+		setValue('profileImg', auth.user.profileImg)
+		setValue('name', auth.user.name)
+		setValue('lastName', auth.user.lastName)
+		setValue('firstName', auth.user.firstName)
+		setValue('phone', auth.user.phone)
 	}, [])
 
 	const fetchUserInfo = async (id) => {
@@ -42,8 +42,6 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
 			})
 	}
-
-	console.log(user)
 
 	const onSubmit = async (data) => {
 		const input = { ...data }
@@ -146,7 +144,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 										<div className="border-bottom w-100 me-2">
 											<div className="d-flex align-items-center form-control border-0 inputText pe-0">
 												<p>
-													<span className="">{user.email}</span>
+													<span className="">{auth.user.email}</span>
 												</p>
 											</div>
 										</div>
@@ -246,7 +244,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 
 									{/*[e/D] 프로 계정일 경우만 보임*/}
-									{user.type === 'tourPro' && (
+									{auth.user.type === 'tourPro' && (
 										<div className="rg002_agreeBox">
 											<button
 												className="btn btn-link"
