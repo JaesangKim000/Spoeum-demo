@@ -383,7 +383,7 @@ export const Header = ({ ...props }) => {
 												</Link>
 											)}
 											<Link to={'/mypages/contract-process'}>
-												<div className="rfm_subMenuItem">
+												<div className="msm_subMenuItem">
 													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
