@@ -163,8 +163,9 @@ export const TraningProgramView = ({ ...props }) => {
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-3">
 									<span className="font-M00">4. 우대조건: </span> 골프 관련 학과
-									재학생 또는 졸업생, 골프관련 자격증 소지자, 하우스 캐디 경력자,
-									자차 보유자
+									재학생 또는 졸업생, 골프관련 자격증 소지자,
+									<br />
+									하우스 캐디 경력자, 자차 보유자
 								</p>
 
 								<p className="tabContentText color-greyish-brown text-left mb-5">
