@@ -202,7 +202,7 @@ export const TraningProgramView = ({ ...props }) => {
 							</div>
 
 							<div className="row align-items-center">
-								<div className="col-12 col-md-6">
+								<div className="col-12 col-md-4  offset-md-2" offset-md-2>
 									<a
 										href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
 										target="_blank"
@@ -210,7 +210,7 @@ export const TraningProgramView = ({ ...props }) => {
 										참가 신청하기
 									</a>
 								</div>
-								<div className="col-12 col-md-6">
+								<div className="col-12 col-md-4">
 									<a
 										href="http://pf.kakao.com/_vAAxiK/chat"
 										target="_blank"
