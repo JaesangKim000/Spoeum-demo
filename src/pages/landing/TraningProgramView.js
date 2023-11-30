@@ -126,55 +126,60 @@ export const TraningProgramView = ({ ...props }) => {
 							role="tabpanel"
 							aria-labelledby="tpTab002-tab">
 							<p className="tabTitle mb-5rem">강의 일정</p>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								모집 기간
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								2023년 11월 ~ 2024년 1월 20일
-							</p>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								최종 선발인원
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								10명
-							</p>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								교육 일정
-							</p>
-							<p className="tabContentText color-greyish-brown text-center mb-5rem">
-								2024년 02월 19일 ~ 2024년 03월 08일(3주간 진행 / 주말, 공휴일 제외)
-							</p>
-							<p className="tabContentText color-greyish-two text-center mb-3">
-								모집대상
-							</p>
-							<p className="tabContentText color-greyish-brown text-left mb-3">
-								<span className="font-M00">1. 연령: </span> 25세 이상
-							</p>
-							<p className="tabContentText color-greyish-brown text-left mb-3">
-								<span className="font-M00">2. 학력: </span> 고등학교 졸업 이상 또는
-								이와 동등한 학력 소지자
-							</p>
-							<p className="tabContentText color-greyish-brown text-left mb-3">
-								<span className="font-M00">3. 필수조건: </span> 병역 필 또는 군
-								면제자, 해외 여행에 결격 사유가 없는자
-							</p>
-							<p className="tabContentText color-greyish-brown text-left mb-3">
-								<span className="font-M00">4. 우대조건: </span> 골프 관련 학과
-								재학생 또는 졸업생, 골프관련 자격증 소지자, 하우스 캐디 경력자, 자차
-								보유자
-							</p>
 
-							<p className="tabContentText color-greyish-brown text-center mb-5">
-								<span className="font-M00">
-									상기 모집은 선착순으로 마감 되오니 빠른 신청 바랍니다.
-								</span>
-							</p>
-							<p
-								className="tabContentText text-center mb-5"
-								style={{ color: '#d8d8d8' }}>
-								* 교육일정 및 내용은 상황에 따라{' '}
-								<span className="text-nowrap">변동 될 수 있습니다.</span>
-							</p>
+							<div className="tpTab002-content">
+								<p className="tabContentText color-greyish-two text-left mb-3">
+									모집 기간
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-5rem">
+									2023년 11월 ~ 2024년 1월 20일
+								</p>
+								<p className="tabContentText color-greyish-two text-left mb-3">
+									최종 선발인원
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-5rem">
+									10명
+								</p>
+								<p className="tabContentText color-greyish-two text-left mb-3">
+									교육 일정
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-5rem">
+									2024년 02월 19일 ~ 2024년 03월 08일(3주간 진행 / 주말, 공휴일
+									제외)
+								</p>
+								<p className="tabContentText color-greyish-two text-left mb-3">
+									모집대상
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-3">
+									<span className="font-M00">1. 연령: </span> 25세 이상
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-3">
+									<span className="font-M00">2. 학력: </span> 고등학교 졸업 이상
+									또는 이와 동등한 학력 소지자
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-3">
+									<span className="font-M00">3. 필수조건: </span> 병역 필 또는 군
+									면제자, 해외 여행에 결격 사유가 없는자
+								</p>
+								<p className="tabContentText color-greyish-brown text-left mb-3">
+									<span className="font-M00">4. 우대조건: </span> 골프 관련 학과
+									재학생 또는 졸업생, 골프관련 자격증 소지자,
+									<br />
+									하우스 캐디 경력자, 자차 보유자
+								</p>
+
+								<p className="tabContentText color-greyish-brown text-left mb-5">
+									<span className="font-M00">
+										상기 모집은 선착순으로 마감 되오니 빠른 신청 바랍니다.
+									</span>
+								</p>
+								<p
+									className="tabContentText text-left mb-5"
+									style={{ color: '#d8d8d8' }}>
+									* 교육일정 및 내용은 상황에 따라{' '}
+									<span className="text-nowrap">변동 될 수 있습니다.</span>
+								</p>
+							</div>
 						</div>
 
 						<div
@@ -182,15 +187,22 @@ export const TraningProgramView = ({ ...props }) => {
 							id="tpTab003"
 							role="tabpanel"
 							aria-labelledby="tpTab003-tab">
-							<p className="tabTitle mb-5rem">교육 신청</p>
-							<img
-								src={`/images/applyEducation.jpeg`}
-								alt="img"
-								className="w-100 mb-5rem"
-							/>
+							<div className="row justify-content-center align-items-center">
+								<div className="col-12">
+									<p className="tabTitle mb-5rem">교육 신청</p>
+								</div>
+
+								<div className="col-12 col-md-8">
+									<img
+										src={`/images/applyEducation.jpeg`}
+										alt="img"
+										className="w-100 mb-5rem"
+									/>
+								</div>
+							</div>
 
 							<div className="row align-items-center">
-								<div className="col-12 col-md-6">
+								<div className="col-12 col-md-4  offset-md-2" offset-md-2>
 									<a
 										href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
 										target="_blank"
@@ -198,7 +210,7 @@ export const TraningProgramView = ({ ...props }) => {
 										참가 신청하기
 									</a>
 								</div>
-								<div className="col-12 col-md-6">
+								<div className="col-12 col-md-4">
 									<a
 										href="http://pf.kakao.com/_vAAxiK/chat"
 										target="_blank"

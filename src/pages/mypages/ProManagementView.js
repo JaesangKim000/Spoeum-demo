@@ -1,8 +1,19 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useAuthStatus } from '../../utils'
+import { useNavigate } from 'react-router-dom'
 
 export const ProManagementView = ({ cndEndpoint, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+	const navigate = useNavigate()
+
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	useEffect(() => {
+		if (auth.user.userType === 'agency') {
+			navigate('/')
+		}
+	}, [])
 
 	const onSubmit = (data) => {}
 

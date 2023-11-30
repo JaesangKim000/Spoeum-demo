@@ -1,6 +1,17 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useAuthStatus } from '../../utils'
+import { useNavigate } from 'react-router-dom'
 
 export const AgencyManagementView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+	const navigate = useNavigate()
+
+	useEffect(() => {
+		if (auth.user.userType === 'tourPro') {
+			navigate('/')
+		}
+	}, [])
+
 	const cancelContract = () => {}
 
 	return (

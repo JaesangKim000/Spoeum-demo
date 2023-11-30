@@ -3,7 +3,7 @@ import { MessageModal } from '../../components'
 import { useScript } from '../../utils'
 import moment from 'moment'
 
-export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
+export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
 	const [loading, error] = useScript(PAYMENT_SCRIPT)
 
 	const [selectedProduct, setSelectedProduct] = useState('')
@@ -12,13 +12,15 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
-	const onSubmit = () => {
+	const onSubmit = async () => {
 		if (!!!selectedProduct) {
 			handleMessageModalOpen('구매 내역을 선택해주세요.')
 		} else {
 			if (!checkedAgree) {
 				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
 			} else {
+
+
 				window.SETTLE_PG.pay(
 					{
 						env: PAYMENT_URL,
@@ -31,7 +33,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, ...props }) => {
 						mchtEName: 'SPOEUM',
 						pmtPrdtNm: selectedProduct + ' 포인트',
 						trdAmt: `${selectedProduct}`,
-						notiUrl: 'https://example.com/notiUrl',
+						notiUrl: `${API_ENDPOINT}/pg-credit`,
 						nextUrl: 'https://example.com/nextUrl',
 						cancUrl: '/mypages/points',
 						mchtParam: `userId=`,

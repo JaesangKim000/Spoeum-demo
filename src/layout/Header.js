@@ -90,9 +90,7 @@ export const Header = ({ ...props }) => {
 								<Link to="/mypages/points">
 									<p className="text-nowrap">
 										<span>나의 잔여 포인트 : </span>
-										<span style={{ width: '100%', textAlign: 'right' }}>
-											{auth.user.point} P
-										</span>
+										<span>{auth.user.point} P</span>
 									</p>
 								</Link>
 								<button
@@ -214,17 +212,21 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/pro-management'}>
-												<div className="rfm_subMenuItem">
-													<p>소속 프로 관리</p>
-												</div>
-											</Link>
+											{auth.user.userType === 'agency' && (
+												<Link to={'/mypages/pro-management'}>
+													<div className="rfm_subMenuItem">
+														<p>소속 프로 관리</p>
+													</div>
+												</Link>
+											)}
 
-											<Link to={'/mypages/agency-management'}>
-												<div className="rfm_subMenuItem">
-													<p>에이전시 계약관리</p>
-												</div>
-											</Link>
+											{auth.user.userType === 'tourPro' && (
+												<Link to={'/mypages/agency-management'}>
+													<div className="rfm_subMenuItem">
+														<p>에이전시 계약관리</p>
+													</div>
+												</Link>
+											)}
 
 											<Link to={'/mypages/contract-process'}>
 												<div className="rfm_subMenuItem">
