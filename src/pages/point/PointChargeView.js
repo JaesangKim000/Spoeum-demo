@@ -98,6 +98,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 								현재 보유 포인트 : {auth.user.point} P
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('60000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point60" value="60000" />
@@ -111,6 +112,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('100000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point100" value="100000" />
@@ -124,6 +126,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('300000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point300" value="300000" />
@@ -137,6 +140,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('500000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point500" value="500000" />
@@ -150,6 +154,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point700" value="700000" />
@@ -163,14 +168,10 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
 								<div className="col-6">
-									<input
-										type="radio"
-										name="point"
-										id="point1000"
-										value="1000000"
-									/>
+									<input type="radio" name="point" id="point1000" value="1000000" />
 									<label htmlFor="point1000">
 										1,000,000 포인트 ( 1,000,000 P )
 									</label>
@@ -183,7 +184,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
+
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
+
 							<input
 								type="checkbox"
 								name="agree_tos"
