@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import { useScript } from '../../utils'
+import { useScript, useAuthStatus } from '../../utils'
 import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
 	const [loading, error] = useScript(PAYMENT_SCRIPT)
-
+	const auth = ueeAuthStatus()
 	const [selectedProduct, setSelectedProduct] = useState('')
 	const [checkedAgree, setCheckedAgree] = useState(false)
 
@@ -80,7 +80,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					<div className="card">
 						<div className="card-body">
 							<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
-								현재 보유 포인트 : 499999791 P
+								현재 보유 포인트 : {auth.user.point} P
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
@@ -185,7 +185,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 
 							<a className="btn btn-dark nextPageButton cmb-30" onClick={onSubmit}>
 								포인트 구매
-							</a>k
+							</a>
 
 							<p className="fontSize-14 font-M00 color-greyish-brown">이용안내</p>
 							<p className="fontSize-14 font-L00 color-greyish-brown">
