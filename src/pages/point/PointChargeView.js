@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import { useScript, useAuthStatus } from '../../utils'
+import { FETCH_HEADER_OPTIONS, useAuthStatus, useScript } from '../../utils'
 import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [loading, error] = useScript(PAYMENT_SCRIPT)
-	const [auth, onChangeAuth] = useAuthStatus()
+
 	const [selectedProduct, setSelectedProduct] = useState('')
 	const [checkedAgree, setCheckedAgree] = useState(false)
 
@@ -19,35 +20,49 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 			if (!checkedAgree) {
 				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
 			} else {
+				await fetch(`${API_ENDPOINT}/payment`, {
+					method: 'POST',
+					headers: FETCH_HEADER_OPTIONS,
+				})
+					.then(async (response) => {
+						const payment = await response.json()
 
+						if (payment.sucess === false) {
+							throw new Error('결제 실패')
+						}
 
-				window.SETTLE_PG.pay(
-					{
-						env: PAYMENT_URL,
-						mchtId: 'nxca_jt_il',
-						method: 'card',
-						trdDt: moment().format('YYYYMMDD'),
-						trdTm: moment().format('HHmmss'),
-						mchtTrdNo: 'ORDER20211231100000',
-						mchtName: '스포이음',
-						mchtEName: 'SPOEUM',
-						pmtPrdtNm: selectedProduct + ' 포인트',
-						trdAmt: `${selectedProduct}`,
-						notiUrl: `${API_ENDPOINT}/pg-credit`,
-						nextUrl: 'https://example.com/nextUrl',
-						cancUrl: '/mypages/points',
-						mchtParam: `userId=`,
-						pktHash: 'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
-						ui: {
-							type: 'popup',
-							width: '430',
-							height: '660',
-						},
-					},
-					function (rsp) {
-						console.log(rsp)
-					},
-				)
+						window.SETTLE_PG.pay(
+							{
+								env: PAYMENT_URL,
+								mchtId: 'nxca_jt_il',
+								method: 'card',
+								trdDt: moment().format('YYYYMMDD'),
+								trdTm: moment().format('HHmmss'),
+								mchtTrdNo: payment.id,
+								mchtName: '스포이음',
+								mchtEName: 'SPOEUM',
+								pmtPrdtNm: selectedProduct + ' 포인트',
+								trdAmt: parseInt(selectedProduct),
+								notiUrl: `${API_ENDPOINT}/pg-credit`,
+								nextUrl: '/mypages/points/complete',
+								cancUrl: '/mypages/points',
+								mchtParam: `paymentId=${payment.id}`,
+								pktHash:
+									'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
+								ui: {
+									type: 'popup',
+									width: '430',
+									height: '660',
+								},
+							},
+							function (rsp) {
+								console.log(rsp)
+							},
+						)
+					})
+					.catch((errors) => {
+						console.log(errors)
+					})
 			}
 		}
 	}
@@ -182,11 +197,11 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 							<label className="fontSize-14 font-L00 ms-1 cmb-30" htmlFor="agree">
 								구매 내용을 확인하고 동의 합니다.
 							</label>
-
-							<a className="btn btn-dark nextPageButton cmb-30" onClick={onSubmit}>
+							<button
+								className="btn btn-dark nextPageButton cmb-30"
+								onClick={onSubmit}>
 								포인트 구매
-							</a>
-
+							</button>
 							<p className="fontSize-14 font-M00 color-greyish-brown">이용안내</p>
 							<p className="fontSize-14 font-L00 color-greyish-brown">
 								- 충전한 포인트는 스포이음의 각 서비스에 사용할 수 있습니다.
