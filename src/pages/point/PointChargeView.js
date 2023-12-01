@@ -5,7 +5,7 @@ import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
 	const [loading, error] = useScript(PAYMENT_SCRIPT)
-	const auth = ueeAuthStatus()
+	const auth = useAuthStatus()
 	const [selectedProduct, setSelectedProduct] = useState('')
 	const [checkedAgree, setCheckedAgree] = useState(false)
 
