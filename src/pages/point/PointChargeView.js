@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import { useScript } from '../../utils'
+import { FETCH_HEADER_OPTIONS, useAuthStatus, useScript } from '../../utils'
 import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [loading, error] = useScript(PAYMENT_SCRIPT)
 
 	const [selectedProduct, setSelectedProduct] = useState('')
@@ -19,35 +20,49 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 			if (!checkedAgree) {
 				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
 			} else {
+				await fetch(`${API_ENDPOINT}/payment`, {
+					method: 'POST',
+					headers: FETCH_HEADER_OPTIONS,
+				})
+					.then(async (response) => {
+						const payment = await response.json()
 
+						if (payment.sucess === false) {
+							throw new Error('결제 실패')
+						}
 
-				window.SETTLE_PG.pay(
-					{
-						env: PAYMENT_URL,
-						mchtId: 'nxca_jt_il',
-						method: 'card',
-						trdDt: moment().format('YYYYMMDD'),
-						trdTm: moment().format('HHmmss'),
-						mchtTrdNo: 'ORDER20211231100000',
-						mchtName: '스포이음',
-						mchtEName: 'SPOEUM',
-						pmtPrdtNm: selectedProduct + ' 포인트',
-						trdAmt: `${selectedProduct}`,
-						notiUrl: `${API_ENDPOINT}/pg-credit`,
-						nextUrl: 'https://example.com/nextUrl',
-						cancUrl: '/mypages/points',
-						mchtParam: `userId=`,
-						pktHash: 'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
-						ui: {
-							type: 'popup',
-							width: '430',
-							height: '660',
-						},
-					},
-					function (rsp) {
-						console.log(rsp)
-					},
-				)
+						window.SETTLE_PG.pay(
+							{
+								env: PAYMENT_URL,
+								mchtId: 'nxca_jt_il',
+								method: 'card',
+								trdDt: moment().format('YYYYMMDD'),
+								trdTm: moment().format('HHmmss'),
+								mchtTrdNo: payment.id,
+								mchtName: '스포이음',
+								mchtEName: 'SPOEUM',
+								pmtPrdtNm: selectedProduct + ' 포인트',
+								trdAmt: parseInt(selectedProduct),
+								notiUrl: `${API_ENDPOINT}/pg-credit`,
+								nextUrl: '/mypages/points/complete',
+								cancUrl: '/mypages/points',
+								mchtParam: `paymentId=${payment.id}`,
+								pktHash:
+									'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
+								ui: {
+									type: 'popup',
+									width: '430',
+									height: '660',
+								},
+							},
+							function (rsp) {
+								console.log(rsp)
+							},
+						)
+					})
+					.catch((errors) => {
+						console.log(errors)
+					})
 			}
 		}
 	}
@@ -80,10 +95,9 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					<div className="card">
 						<div className="card-body">
 							<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
-								현재 보유 포인트 : 499999791 P
+								현재 보유 포인트 : {auth.user.point} P
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('60000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point60" value="60000" />
@@ -97,7 +111,6 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('100000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point100" value="100000" />
@@ -111,7 +124,6 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('300000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point300" value="300000" />
@@ -125,7 +137,6 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('500000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point500" value="500000" />
@@ -139,7 +150,6 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
 								<div className="col-6">
 									<input type="radio" name="point" id="point700" value="700000" />
@@ -153,10 +163,14 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point1000" value="1000000" />
+									<input
+										type="radio"
+										name="point"
+										id="point1000"
+										value="1000000"
+									/>
 									<label htmlFor="point1000">
 										1,000,000 포인트 ( 1,000,000 P )
 									</label>
@@ -169,9 +183,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 									</button>
 								</div>
 							</div>
-
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
-
 							<input
 								type="checkbox"
 								name="agree_tos"
@@ -182,11 +194,11 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 							<label className="fontSize-14 font-L00 ms-1 cmb-30" htmlFor="agree">
 								구매 내용을 확인하고 동의 합니다.
 							</label>
-
-							<a className="btn btn-dark nextPageButton cmb-30" onClick={onSubmit}>
+							<button
+								className="btn btn-dark nextPageButton cmb-30"
+								onClick={onSubmit}>
 								포인트 구매
-							</a>k
-
+							</button>
 							<p className="fontSize-14 font-M00 color-greyish-brown">이용안내</p>
 							<p className="fontSize-14 font-L00 color-greyish-brown">
 								- 충전한 포인트는 스포이음의 각 서비스에 사용할 수 있습니다.
