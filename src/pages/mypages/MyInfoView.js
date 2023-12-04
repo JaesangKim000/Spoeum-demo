@@ -100,10 +100,10 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 		return response
 	}
 
-	const onChangeLastName = (event) => {
-		const lastName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+	const onChangeEngName = (key) => (event) => {
+		const engName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
 
-		setValue('lastName', lastName)
+		setValue(key, engName)
 	}
 
 	// moodal
@@ -232,7 +232,8 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 															pattern: {
 																value: /^[A-Za-z+]*$/,
 															},
-															onChange: onChangeLastName,
+															onChange:
+																onChangeEngName('lastName'),
 														})}
 													/>
 													<input
@@ -246,6 +247,10 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 															pattern: {
 																value: /^[A-Za-z+]*$/,
 															},
+															onChange:
+																onChangeEngName(
+																	'firstName',
+																),
 														})}
 													/>
 												</div>

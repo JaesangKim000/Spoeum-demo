@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -8,6 +8,7 @@ import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	setCookie,
 } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const LoginView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -45,8 +46,22 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				}
 			})
 			.catch((errors) => {
-				console.log(errors)
+				// console.log(errors)
+				handleMessageModalOpen('아이디와 패스워드를 확인해 주세요.')
 			})
+	}
+
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
 	}
 
 	return (
@@ -116,6 +131,12 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import {FETCH_HEADER_OPTIONS, isEmpty, parseStringToBool, useAuthStatus} from '../../utils'
+import { FETCH_HEADER_OPTIONS, parseStringToBool, rangeYears, useAuthStatus } from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -96,17 +96,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		originValue.push(value)
 
 		setValue('career', originValue)
-	}
-
-	const rangeYears = () => {
-		const currentYear = new Date().getFullYear()
-		const result = []
-
-		for (let i = currentYear; i > currentYear - 51; --i) {
-			result.push(i)
-		}
-
-		return result
 	}
 
 	const years = rangeYears()
@@ -524,17 +513,6 @@ const CareerForm = ({ career, addCareer, ...props }) => {
 		const career = getValues()
 
 		addCareer(career)
-	}
-
-	const rangeYears = () => {
-		const currentYear = new Date().getFullYear()
-		const result = []
-
-		for (let i = currentYear; i > currentYear - 51; --i) {
-			result.push(i)
-		}
-
-		return result
 	}
 
 	const years = rangeYears()

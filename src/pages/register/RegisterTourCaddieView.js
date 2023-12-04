@@ -5,9 +5,12 @@ import {
 	changeStyleColor,
 	FETCH_HEADER_OPTIONS,
 	formattingPrice,
-	parseStringToBool, useAuthStatus,
+	parsePriceToNumber,
+	parseStringToBool,
+	rangeYears,
+	useAuthStatus,
 } from '../../utils'
-import { MessageModal } from '../../components/MessageModal'
+import { MessageModal } from '../../components'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -85,12 +88,18 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
+		const weeklySalaryForKPGA = parsePriceToNumber(additionalFields.weeklySalaryForKPGA)
+		const weeklySalaryForKLPGA = parsePriceToNumber(additionalFields.weeklySalaryForKLPGA)
+		const expenseReimbursementJejuPrice = parsePriceToNumber('expenseReimbursementJejuPrice')
 		const preferredTour = additionalFields.preferredTour
 
 		const input = {
 			userType: 'tourCaddie',
 			...basicFields,
 			...additionalFields,
+			weeklySalaryForKPGA,
+			weeklySalaryForKLPGA,
+			expenseReimbursementJejuPrice,
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
 
@@ -168,17 +177,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickAbroad = (fieldName) => (event) => {
 		setValue(fieldName, event?.target?.checked)
-	}
-
-	const rangeYears = () => {
-		const currentYear = new Date().getFullYear()
-		const result = []
-
-		for (let i = currentYear; i > currentYear - 51; --i) {
-			result.push(i)
-		}
-
-		return result
 	}
 
 	const years = rangeYears()
@@ -269,13 +267,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKPGA"
-															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
-																setValueAs: (value) =>
-																	parseInt(value),
+																onChange:
+																	onKeyupPrice(
+																		'weeklySalaryForKPGA',
+																	),
 															})}
 														/>
 														원
@@ -292,13 +291,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weekIncenKLPGA"
-															type="number"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
-																setValueAs: (value) =>
-																	parseInt(value),
+																onChange:
+																	onKeyupPrice(
+																		'weeklySalaryForKLPGA',
+																	),
 															})}
 														/>
 														원
@@ -339,21 +339,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_paymentTypeYear">
 												연봉
-											</label>
-										</div>
-										<div className="col" id="rgTour_paymentTypeGamesDiv">
-											<input
-												id="rgTour_paymentTypeGames"
-												type="radio"
-												className="btn-check text-end rgPro003_radio"
-												autoComplete="off"
-												value="perGame"
-												{...register('payrollCycles', { required: true })}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTypeGames">
-												경기당
 											</label>
 										</div>
 									</div>
@@ -531,7 +516,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															padding: '0.4rem',
 															lineHeight: '0.8',
 														}}
-														onClick="numdel(this)">
+														onClick={destroyPreferredIncentive}>
 														X
 													</button>
 												</div>
@@ -603,7 +588,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex justify-content-end">
 													<div className="col justify-content-end regUnderbarInput">
 														<input
-															type="number"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
@@ -614,12 +598,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																		getValues(
 																			'expenseReimbursementJeju',
 																		) === 'true',
-																	setValueAs: (value) =>
-																		parseInt(value),
+																	onChange: onKeyupPrice(
+																		'expenseReimbursementJejuPrice',
+																	),
 																},
-															)}
-															onKeyUp={onKeyupPrice(
-																'expenseReimbursementJejuPrice',
 															)}
 														/>
 														원

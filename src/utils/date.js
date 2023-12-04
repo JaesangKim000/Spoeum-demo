@@ -7,3 +7,14 @@ export const formattedDate = (date) => {
 
 	return parseYear + '-' + parseMonth + '-' + parseDay
 }
+
+export const rangeYears = () => {
+	const currentYear = new Date().getFullYear()
+	const result = []
+
+	for (let i = currentYear + 1; i > currentYear - 52; --i) {
+		result.push(i)
+	}
+
+	return result
+}
