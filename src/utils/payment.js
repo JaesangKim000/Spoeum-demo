@@ -43,14 +43,14 @@ const getPktHash = ({ method, mchtTrdNo, trdDt, trdTm, trdAmt }) => {
 	// 신용카드 요청 전문 해쉬
 	// 상점아이디(mchtId) + 결제수단(method) + 상점주문번호(mchtTrdNo) + 요청일자(trdDt) + 요청시간(trdTm) + 거래금액(trdAmt, 평문) + 해쉬키
 
-	console.log('method: ', method)
-	console.log('mchtTrdNo: ', mchtTrdNo)
-	console.log('trdDt: ', trdDt)
-	console.log('trdTm: ', trdTm)
-	console.log('trdAmt: ', trdAmt)
-	console.log('PAYMENT_HASH_KEY: ', PAYMENT_HASH_KEY)
-
-	const data = 'nxca_jt_il' + method + mchtTrdNo + trdDt + trdTm + trdAmt + CryptoJS.enc.Utf8.parse(PAYMENT_HASH_KEY)
+	const data =
+		'nxca_jt_il' +
+		'card' +
+		mchtTrdNo +
+		trdDt +
+		trdTm +
+		trdAmt +
+		PAYMENT_HASH_KEY
 
 	return CryptoJS.SHA256(data).toString()
 }
@@ -69,6 +69,7 @@ export const getCardOption = (paymentId, user, product) => {
 		trdAmt: encryptAES(product),
 		mchtCustNm: encryptAES(user.name),
 		email: encryptAES(user.email),
+		mchtParam : `paymentId=${paymentId}`,
 		pktHash: hash,
 	}
 }
