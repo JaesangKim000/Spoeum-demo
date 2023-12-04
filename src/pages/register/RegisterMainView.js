@@ -9,7 +9,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
-import { MessageModal } from '../../components/MessageModal'
+import { MessageModal } from '../../components'
 
 export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -92,10 +92,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}
 
-	const onChangeLastName = (event) => {
-		const lastName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+	const onChangeEngName = (key) => (event) => {
+		const engName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
 
-		setValue('lastName', lastName)
+		setValue(key, engName)
 	}
 
 	const onClickCertification = () => {
@@ -314,7 +314,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
-																	onChange: onChangeLastName,
+																	onChange:
+																		onChangeEngName('lastName'),
 																})}
 															/>
 															<input
@@ -334,6 +335,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
 																	},
+																	onChange:
+																		onChangeEngName(
+																			'firstName',
+																		),
 																})}
 															/>
 														</div>
