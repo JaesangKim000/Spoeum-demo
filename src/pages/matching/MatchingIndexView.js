@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Calendar } from '../../components'
 import { Accordion } from 'react-bootstrap'
-import {useAuthStatus, userTypes} from '../../utils'
+import { useAuthStatus, userTypes } from '../../utils'
 
 export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -66,169 +66,179 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 					</div>
 
-					<div className="row cmb-30">
-						<div className="col-12 col-md-4 cmb-10">
-							<div className="card card-link">
-								<div className="card-body">
-									<div className="row align-items-center">
-										<div className="col-auto">
-											<div className="iconBox_circle">
-												<img
-													src={`/images/pro_main_001_bticn01.png`}
-													alt="인재검색"
-												/>
+					{auth.user.userType === 'agency' && (
+						<div className="row cmb-30">
+							<div className="col-12 col-md-4 cmb-10">
+								<div className="card card-link">
+									<div className="card-body">
+										<div className="row align-items-center">
+											<div className="col-auto">
+												<div className="iconBox_circle">
+													<img
+														src={`/images/pro_main_001_bticn01.png`}
+														alt="인재검색"
+													/>
+												</div>
+											</div>
+											<div className="col">
+												<p className="neoSB00_20_greyish-brown mb-2">
+													캐디검색
+												</p>
+												<p className="neoL00_18_greyish-brown mb-2">
+													딱 맞는 파트너를 찾는
+													<br />
+													최고의 방법
+												</p>
+												<button
+													type="button"
+													className="btn btn-sm btn-dark form_titleSubButton px-4">
+													바로가기 &gt;
+												</button>
 											</div>
 										</div>
-										<div className="col">
-											<p className="neoSB00_20_greyish-brown mb-2">
-												캐디검색
-											</p>
-											<p className="neoL00_18_greyish-brown mb-2">
-												딱 맞는 파트너를 찾는
-												<br />
-												최고의 방법
-											</p>
-											<button
-												type="button"
-												className="btn btn-sm btn-dark form_titleSubButton px-4">
-												바로가기 &gt;
-											</button>
-										</div>
 									</div>
+									<a
+										href="./recruit_request_01.html"
+										className="stretched-link"></a>
 								</div>
-								<a href="./recruit_request_01.html" className="stretched-link"></a>
 							</div>
-						</div>
 
-						<div className="col-12 col-md-4 cmb-10">
-							<div className="card card-link">
-								<div className="card-body">
-									<div className="row align-items-center">
-										<div className="col-auto">
-											<div className="iconBox_circle">
-												<img
-													src={`/images/pro_main_001_bticn02.png`}
-													alt="구인공고"
-												/>
+							<div className="col-12 col-md-4 cmb-10">
+								<div className="card card-link">
+									<div className="card-body">
+										<div className="row align-items-center">
+											<div className="col-auto">
+												<div className="iconBox_circle">
+													<img
+														src={`/images/pro_main_001_bticn02.png`}
+														alt="구인공고"
+													/>
+												</div>
+											</div>
+											<div className="col">
+												<p className="neoSB00_20_greyish-brown mb-2">
+													구인공고
+												</p>
+												<p className="neoL00_18_greyish-brown mb-2">
+													역제안 방식으로
+													<br />
+													합리적인 계약
+												</p>
+												<button
+													type="button"
+													className="btn btn-sm btn-dark form_titleSubButton px-4">
+													바로가기 &gt;
+												</button>
 											</div>
 										</div>
-										<div className="col">
-											<p className="neoSB00_20_greyish-brown mb-2">
-												구인공고
-											</p>
-											<p className="neoL00_18_greyish-brown mb-2">
-												역제안 방식으로
-												<br />
-												합리적인 계약
-											</p>
-											<button
-												type="button"
-												className="btn btn-sm btn-dark form_titleSubButton px-4">
-												바로가기 &gt;
-											</button>
-										</div>
 									</div>
+									<a href="./recruit_main.html" className="stretched-link"></a>
 								</div>
-								<a href="./recruit_main.html" className="stretched-link"></a>
 							</div>
-						</div>
-						<div className="col-12 col-md-4 cmb-10">
-							<div className="card card-link">
-								<div className="card-body">
-									<div className="row align-items-center">
-										<div className="col-auto">
-											<div className="iconBox_circle">
-												<img
-													src={`/images/pro_main_001_bticn03.png`}
-													alt="슈퍼이음"
-												/>
+							<div className="col-12 col-md-4 cmb-10">
+								<div className="card card-link">
+									<div className="card-body">
+										<div className="row align-items-center">
+											<div className="col-auto">
+												<div className="iconBox_circle">
+													<img
+														src={`/images/pro_main_001_bticn03.png`}
+														alt="슈퍼이음"
+													/>
+												</div>
+											</div>
+											<div className="col">
+												<p className="neoSB00_20_greyish-brown mb-2">
+													슈퍼이음
+												</p>
+												<p className="neoL00_18_greyish-brown mb-2">
+													엄선된 업계 최고와의 계약
+													<br />
+													프리미엄 슈퍼이음
+												</p>
+												<button
+													type="button"
+													className="btn btn-sm btn-dark form_titleSubButton px-4">
+													바로가기 &gt;
+												</button>
 											</div>
 										</div>
-										<div className="col">
-											<p className="neoSB00_20_greyish-brown mb-2">
-												슈퍼이음
-											</p>
-											<p className="neoL00_18_greyish-brown mb-2">
-												엄선된 업계 최고와의 계약
-												<br />
-												프리미엄 슈퍼이음
-											</p>
-											<button
-												type="button"
-												className="btn btn-sm btn-dark form_titleSubButton px-4">
-												바로가기 &gt;
-											</button>
-										</div>
 									</div>
+									<a href="./super_list.html" className="stretched-link"></a>
 								</div>
-								<a href="./super_list.html" className="stretched-link"></a>
 							</div>
 						</div>
-					</div>
+					)}
 
-					<div className="row cmb-30">
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="card card-link">
-								<div className="card-body">
-									<div className="row justify-content-center align-items-center">
-										<div className="col-auto">
-											<div className="iconBox_circle">
-												<i className="fas fa-search" aria-hidden="true"></i>
+					{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (
+						<div className="row cmb-30">
+							<div className="col-12 col-md-6 cmb-10">
+								<div className="card card-link">
+									<div className="card-body">
+										<div className="row justify-content-center align-items-center">
+											<div className="col-auto">
+												<div className="iconBox_circle">
+													<i
+														className="fas fa-search"
+														aria-hidden="true"></i>
+												</div>
 											</div>
-										</div>
-										<div className="col-auto me-4">
-											<p className="neoSB00_20_greyish-brown mb-2">
-												프로검색
-											</p>
-											<p className="neoL00_18_greyish-brown mb-2">
-												딱 맞는 파트너를
-												<br />
-												찾는 최고의 방법
-											</p>
-										</div>
-										<div className="col-auto ms-4">
-											<a
-												href="./recruit_request_01.html"
-												className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
-												바로가기 &gt;
-											</a>
+											<div className="col-auto me-4">
+												<p className="neoSB00_20_greyish-brown mb-2">
+													프로검색
+												</p>
+												<p className="neoL00_18_greyish-brown mb-2">
+													딱 맞는 파트너를
+													<br />
+													찾는 최고의 방법
+												</p>
+											</div>
+											<div className="col-auto ms-4">
+												<a
+													href="./recruit_request_01.html"
+													className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
+													바로가기 &gt;
+												</a>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-						</div>
 
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="card card-link">
-								<div className="card-body">
-									<div className="row justify-content-center align-items-center">
-										<div className="col-auto">
-											<div className="iconBox_circle">
-												<i className="fas fa-search" aria-hidden="true"></i>
+							<div className="col-12 col-md-6 cmb-10">
+								<div className="card card-link">
+									<div className="card-body">
+										<div className="row justify-content-center align-items-center">
+											<div className="col-auto">
+												<div className="iconBox_circle">
+													<i
+														className="fas fa-search"
+														aria-hidden="true"></i>
+												</div>
 											</div>
-										</div>
-										<div className="col-auto me-4">
-											<p className="neoSB00_20_greyish-brown mb-2">
-												구인공고
-											</p>
-											<p className="neoL00_18_greyish-brown mb-2">
-												역제안 방식으로
-												<br />
-												합리적인 계약
-											</p>
-										</div>
-										<div className="col-auto ms-4">
-											<a
-												href="./recruit_main.html"
-												className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
-												바로가기 &gt;
-											</a>
+											<div className="col-auto me-4">
+												<p className="neoSB00_20_greyish-brown mb-2">
+													구인공고
+												</p>
+												<p className="neoL00_18_greyish-brown mb-2">
+													역제안 방식으로
+													<br />
+													합리적인 계약
+												</p>
+											</div>
+											<div className="col-auto ms-4">
+												<a
+													href="./recruit_main.html"
+													className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
+													바로가기 &gt;
+												</a>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
-					</div>
+					)}
 
 					{/*광고*/}
 					<div
@@ -1073,51 +1083,50 @@ const MyInfo = ({ user, ...props }) => {
 			tourPro: '계약된 캐디 정보',
 			tourCaddie: '계약된 프로 정보',
 			houseCaddie: '계약된 프로 정보',
-			agency: '등록된 선수 계약 정보'
-
+			agency: '등록된 선수 계약 정보',
 		}
-		return <Accordion id="accordion_contractedcaddie" defaultActiveKey={'0'}>
-			<Accordion.Item eventKey="0" className="mb-3">
-				<Accordion.Header id="head_accordion_contractedcaddie_1">
-					{titles[userTypes]}
-				</Accordion.Header>
+		return (
+			<Accordion id="accordion_contractedcaddie" defaultActiveKey={'0'}>
+				<Accordion.Item eventKey="0" className="mb-3">
+					<Accordion.Header id="head_accordion_contractedcaddie_1">
+						{titles[userTypes]}
+					</Accordion.Header>
 
-				<Accordion.Body id="collapse_contractedcaddie_1" className="border-0">
-					{/*계약된 캐디가 없을 시*/}
-					<p className="neoM00_16_greyish-brown text-center">
-						계약 정보가 없습니다.
-					</p>
-					{/*계약된 캐디가 있을 시*/}
-					{/*<div className="row">*/}
-					{/*    <div className="col-12 col-md-auto cmb-10" onClick="modalOpen(this,'mycaddie')">*/}
-					{/*        <div className="pfBox_imageOuter">*/}
-					{/*            <div className="pfBox_imageCircle">*/}
-					{/*                <img src="/images/noImg.png" alt="pfImage">*/}
-					{/*            </div>*/}
-					{/*        </div>*/}
-					{/*    </div>*/}
-					{/*    <div className="col-12 col-md cmb-10">*/}
-					{/*        <p className="neoM00_20_greyish-brown mb-4" onClick="modalOpen(this,'mycaddie')">김프로<span className="neoL00_16_greyish-two"> / 12345678</span> ~ 김캐디<span className="neoL00_16_greyish-two"> / 6년</span></p>*/}
-					{/*        <div className="d-flex align-items-start cmb-15">*/}
-					{/*            <p className="neoL00_16_greyish-two">*/}
-					{/*                지급예정 임금*/}
-					{/*            </p>*/}
-					{/*            <a href="javascript::void(0)" className="neoM00_16_greyish-brown color-camel text-decoration-underline ms-4">123,123,123 원 (매달 31일)</a>*/}
-					{/*        </div>*/}
-					{/*        <div className="d-flex align-items-start">*/}
-					{/*            <p className="neoL00_16_greyish-two text-nowrap">*/}
-					{/*                계약정보*/}
-					{/*            </p>*/}
-					{/*            <p className="neoM00_16_greyish-brown ms-4">*/}
-					{/*                제 21회 KPGA 윈터 다이아몬드컵 외 2<br>*/}
-					{/*                2020.12.22~2020.12.25*/}
-					{/*            </p>*/}
-					{/*        </div>*/}
-					{/*    </div>*/}
-					{/*</div>*/}
-				</Accordion.Body>
-			</Accordion.Item>
-		</Accordion>
+					<Accordion.Body id="collapse_contractedcaddie_1" className="border-0">
+						{/*계약된 캐디가 없을 시*/}
+						<p className="neoM00_16_greyish-brown text-center">계약 정보가 없습니다.</p>
+						{/*계약된 캐디가 있을 시*/}
+						{/*<div className="row">*/}
+						{/*    <div className="col-12 col-md-auto cmb-10" onClick="modalOpen(this,'mycaddie')">*/}
+						{/*        <div className="pfBox_imageOuter">*/}
+						{/*            <div className="pfBox_imageCircle">*/}
+						{/*                <img src="/images/noImg.png" alt="pfImage">*/}
+						{/*            </div>*/}
+						{/*        </div>*/}
+						{/*    </div>*/}
+						{/*    <div className="col-12 col-md cmb-10">*/}
+						{/*        <p className="neoM00_20_greyish-brown mb-4" onClick="modalOpen(this,'mycaddie')">김프로<span className="neoL00_16_greyish-two"> / 12345678</span> ~ 김캐디<span className="neoL00_16_greyish-two"> / 6년</span></p>*/}
+						{/*        <div className="d-flex align-items-start cmb-15">*/}
+						{/*            <p className="neoL00_16_greyish-two">*/}
+						{/*                지급예정 임금*/}
+						{/*            </p>*/}
+						{/*            <a href="javascript::void(0)" className="neoM00_16_greyish-brown color-camel text-decoration-underline ms-4">123,123,123 원 (매달 31일)</a>*/}
+						{/*        </div>*/}
+						{/*        <div className="d-flex align-items-start">*/}
+						{/*            <p className="neoL00_16_greyish-two text-nowrap">*/}
+						{/*                계약정보*/}
+						{/*            </p>*/}
+						{/*            <p className="neoM00_16_greyish-brown ms-4">*/}
+						{/*                제 21회 KPGA 윈터 다이아몬드컵 외 2<br>*/}
+						{/*                2020.12.22~2020.12.25*/}
+						{/*            </p>*/}
+						{/*        </div>*/}
+						{/*    </div>*/}
+						{/*</div>*/}
+					</Accordion.Body>
+				</Accordion.Item>
+			</Accordion>
+		)
 	}
 
 	return (
