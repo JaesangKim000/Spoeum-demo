@@ -5,7 +5,8 @@ import {
 	changeStyleColor,
 	FETCH_HEADER_OPTIONS,
 	formattingPrice,
-	parseStringToBool, useAuthStatus,
+	parseStringToBool,
+	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components/MessageModal'
 
@@ -341,21 +342,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												연봉
 											</label>
 										</div>
-										<div className="col" id="rgTour_paymentTypeGamesDiv">
-											<input
-												id="rgTour_paymentTypeGames"
-												type="radio"
-												className="btn-check text-end rgPro003_radio"
-												autoComplete="off"
-												value="perGame"
-												{...register('payrollCycles', { required: true })}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTypeGames">
-												경기당
-											</label>
-										</div>
 									</div>
 									<div className="row justify-content-end cmb-30 mt-2">
 										<div className="col"></div>
@@ -531,7 +517,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 															padding: '0.4rem',
 															lineHeight: '0.8',
 														}}
-														onClick="numdel(this)">
+														onClick={destroyPreferredIncentive}>
 														X
 													</button>
 												</div>
@@ -617,9 +603,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																	setValueAs: (value) =>
 																		parseInt(value),
 																},
-															)}
-															onKeyUp={onKeyupPrice(
-																'expenseReimbursementJejuPrice',
 															)}
 														/>
 														원
