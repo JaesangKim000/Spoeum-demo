@@ -7,6 +7,7 @@ import {
 	formattingPrice,
 	parsePriceToNumber,
 	parseStringToBool,
+	rangeYears,
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
@@ -176,17 +177,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickAbroad = (fieldName) => (event) => {
 		setValue(fieldName, event?.target?.checked)
-	}
-
-	const rangeYears = () => {
-		const currentYear = new Date().getFullYear()
-		const result = []
-
-		for (let i = currentYear; i > currentYear - 51; --i) {
-			result.push(i)
-		}
-
-		return result
 	}
 
 	const years = rangeYears()

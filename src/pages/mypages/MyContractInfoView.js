@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, REG_EMAIL, REG_PASSWORD } from '../../utils'
+import { changeStyleColor, rangeYears } from '../../utils'
 
 export const MyContractInfoView = ({ ...props }) => {
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
@@ -40,17 +39,6 @@ export const MyContractInfoView = ({ ...props }) => {
 
 	const onClickAbroad = (fieldName) => (event) => {
 		setValue(fieldName, event?.target?.checked)
-	}
-
-	const rangeYears = () => {
-		const currentYear = new Date().getFullYear()
-		const result = []
-
-		for (let i = currentYear; i > currentYear - 51; --i) {
-			result.push(i)
-		}
-
-		return result
 	}
 
 	const years = rangeYears()
