@@ -4,7 +4,7 @@ import moment from 'moment/moment'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
-const PAYMENT_AES256_KEY = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_PAYMENT_AES256_KEY)
+const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
 const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 const BASIC_OPTION = {
