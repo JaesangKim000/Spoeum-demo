@@ -34,11 +34,11 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					.then(async (response) => {
 						const payment = await response.json()
 
-						if (payment.success === false) {
-							throw new Error('결제 실패')
-						}
+						// if (payment.success === false) {
+						// 	throw new Error('결제 실패')
+						// }
 
-						const option = getCardOption(payment.id, auth.user, selectedProduct)
+						const option = getCardOption('ORDER20211231100000', auth.user, selectedProduct)
 
 						window.SETTLE_PG.pay(option, function (rsp) {
 							console.log(rsp)
