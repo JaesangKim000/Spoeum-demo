@@ -50,7 +50,7 @@ const getPktHash = ({ method, mchtTrdNo, trdDt, trdTm, trdAmt }) => {
 	console.log('trdAmt: ', trdAmt)
 	console.log('PAYMENT_HASH_KEY: ', PAYMENT_HASH_KEY)
 
-	const data = 'nxca_jt_il' + method + mchtTrdNo + trdDt + trdTm + trdAmt + PAYMENT_HASH_KEY
+	const data = 'nxca_jt_il' + method + mchtTrdNo + trdDt + trdTm + trdAmt + CryptoJS.enc.Utf8.parse(PAYMENT_HASH_KEY)
 
 	return CryptoJS.SHA256(data).toString()
 }
@@ -69,6 +69,6 @@ export const getCardOption = (paymentId, user, product) => {
 		trdAmt: encryptAES(product),
 		mchtCustNm: encryptAES(user.name),
 		email: encryptAES(user.email),
-		pktHash: 'faadab2421b0a83b66206463e317a68a932b7692529e61f5c0c6443ab27426a6',
+		pktHash: hash,
 	}
 }
