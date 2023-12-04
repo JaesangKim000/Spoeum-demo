@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import { FETCH_HEADER_OPTIONS, useAuthStatus, useScript } from '../../utils'
+import { FETCH_HEADER_OPTIONS, useAuthStatus, useScript, getCardOption } from '../../utils'
 import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
@@ -27,38 +27,15 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					.then(async (response) => {
 						const payment = await response.json()
 
-						if (payment.sucess === false) {
+						if (payment.success === false) {
 							throw new Error('결제 실패')
 						}
 
-						window.SETTLE_PG.pay(
-							{
-								env: PAYMENT_URL,
-								mchtId: 'nxca_jt_il',
-								method: 'card',
-								trdDt: moment().format('YYYYMMDD'),
-								trdTm: moment().format('HHmmss'),
-								mchtTrdNo: payment.id,
-								mchtName: '스포이음',
-								mchtEName: 'SPOEUM',
-								pmtPrdtNm: selectedProduct + ' 포인트',
-								trdAmt: parseInt(selectedProduct),
-								notiUrl: `${API_ENDPOINT}/pg-credit`,
-								nextUrl: '/mypages/points/complete',
-								cancUrl: '/mypages/points',
-								mchtParam: `paymentId=${payment.id}`,
-								pktHash:
-									'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
-								ui: {
-									type: 'popup',
-									width: '430',
-									height: '660',
-								},
-							},
-							function (rsp) {
-								console.log(rsp)
-							},
-						)
+						const option = getCardOption(payment.id, auth.user, selectedProduct)
+
+						window.SETTLE_PG.pay(option, function (rsp) {
+							console.log(rsp)
+						})
 					})
 					.catch((errors) => {
 						console.log(errors)
@@ -171,7 +148,12 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 
 							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
 								<div className="col-6">
-									<input type="radio" name="point" id="point1000" value="1000000" />
+									<input
+										type="radio"
+										name="point"
+										id="point1000"
+										value="1000000"
+									/>
 									<label htmlFor="point1000">
 										1,000,000 포인트 ( 1,000,000 P )
 									</label>
