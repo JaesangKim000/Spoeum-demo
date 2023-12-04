@@ -20,9 +20,16 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 			if (!checkedAgree) {
 				handleMessageModalOpen('구매 내용을 동의 하셔야합니다.')
 			} else {
-				await fetch(`${API_ENDPOINT}/payment`, {
+				await fetch(`${API_ENDPOINT}/payment/create`, {
 					method: 'POST',
 					headers: FETCH_HEADER_OPTIONS,
+					body: JSON.stringify({
+						userId: auth.user.id,
+						orderName: selectedProduct,
+						purchaseAmount: 1,
+						paymentMethods: 'card',
+						paymentStatus: 'incomplete',
+					}),
 				})
 					.then(async (response) => {
 						const payment = await response.json()
