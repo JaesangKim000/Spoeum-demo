@@ -42,7 +42,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				} else {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, JSON.stringify(result.user))
 					onChangeAuth(JSON.stringify(result.user))
-					navigate('/')
+					navigate('/matching')
 				}
 			})
 			.catch((errors) => {
