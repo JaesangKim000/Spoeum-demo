@@ -89,17 +89,16 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 													<br />
 													최고의 방법
 												</p>
-												<button
-													type="button"
-													className="btn btn-sm btn-dark form_titleSubButton px-4">
-													바로가기 &gt;
-												</button>
+												<Link to={'./recruit_request_01.html'}>
+													<button
+														type="button"
+														className="btn btn-sm btn-dark form_titleSubButton px-4">
+														바로가기 &gt;
+													</button>
+												</Link>
 											</div>
 										</div>
 									</div>
-									<a
-										href="./recruit_request_01.html"
-										className="stretched-link"></a>
 								</div>
 							</div>
 
@@ -124,15 +123,16 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 													<br />
 													합리적인 계약
 												</p>
-												<button
-													type="button"
-													className="btn btn-sm btn-dark form_titleSubButton px-4">
-													바로가기 &gt;
-												</button>
+												<Link to={'/recruits'}>
+													<button
+														type="button"
+														className="btn btn-sm btn-dark form_titleSubButton px-4">
+														바로가기 &gt;
+													</button>
+												</Link>
 											</div>
 										</div>
 									</div>
-									<a href="./recruit_main.html" className="stretched-link"></a>
 								</div>
 							</div>
 							<div className="col-12 col-md-4 cmb-10">
@@ -156,6 +156,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 													<br />
 													프리미엄 슈퍼이음
 												</p>
+
 												<button
 													type="button"
 													className="btn btn-sm btn-dark form_titleSubButton px-4">
@@ -227,11 +228,11 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												</p>
 											</div>
 											<div className="col-auto ms-4">
-												<a
-													href="./recruit_main.html"
+												<Link
+													to="/recruits"
 													className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
 													바로가기 &gt;
-												</a>
+												</Link>
 											</div>
 										</div>
 									</div>
