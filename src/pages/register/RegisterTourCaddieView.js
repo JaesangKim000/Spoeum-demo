@@ -342,23 +342,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											</label>
 										</div>
 									</div>
-									<div className="row justify-content-end cmb-30 mt-2">
-										<div className="col"></div>
-										<div className="col"></div>
-										<div className="col-12 col-md text-end">
-											<div className="underbarInput" id="regTourGameCountDiv">
-												<input
-													type="text"
-													className="border-0 w-100 text-end placeholderRFix pe-2"
-													id="rgTour_gameCount"
-													name="paymentGame"
-													placeholder="경기수를 입력하세요."
-													onKeyUp={onChangeNumber('gameCount')}
-												/>
-												<div className="col-auto ps-0">경기</div>
-											</div>
-										</div>
-									</div>
+
 									<p className="form_title">
 										인센티브 세금포함 여부
 										<span className="regTaxText">

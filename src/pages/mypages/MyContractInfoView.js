@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, rangeYears } from '../../utils'
+import { changeStyleColor, formattingPrice, rangeYears } from '../../utils'
 
 export const MyContractInfoView = ({ ...props }) => {
-	const { register, watch, setValue, resetField, handleSubmit } = useForm({
+	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
@@ -35,6 +35,12 @@ export const MyContractInfoView = ({ ...props }) => {
 			.replace(/[^\d.]+/g, '')
 
 		setValue(fieldName, parsedNumber)
+	}
+
+	const onKeyupPrice = (key) => (event) => {
+		const price = formattingPrice(event.target.value)
+
+		setValue(key, price)
 	}
 
 	const onClickAbroad = (fieldName) => (event) => {
@@ -119,11 +125,13 @@ export const MyContractInfoView = ({ ...props }) => {
 															type="text"
 															id="weekIncenKPGA"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp="getNumber(this)"
-															value="1,000,000"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
+																onChange:
+																	onKeyupPrice(
+																		'weeklySalaryForKPGA',
+																	),
 															})}
 														/>
 														원
@@ -147,11 +155,13 @@ export const MyContractInfoView = ({ ...props }) => {
 															type="text"
 															id="weekIncenKLPGA"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															onKeyUp="getNumber(this)"
-															value="1,000,000"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
 																required: true,
+																onChange:
+																	onKeyupPrice(
+																		'weeklySalaryForKLPGA',
+																	),
 															})}
 														/>
 														원
@@ -288,17 +298,16 @@ export const MyContractInfoView = ({ ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
+															id="incen_win"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
-															onKeyUp="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
 															{...register('preferredIncentive1', {
 																required: true,
-																onChange:
-																	onChangeNumber(
-																		'preferredIncentive1',
-																	),
+																valueAsNumber: true,
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
 															})}
 														/>
 														%
@@ -356,20 +365,18 @@ export const MyContractInfoView = ({ ...props }) => {
 													<div className="col-md-4 col-3 d-flex">
 														<div className="incentiveItemInput underbarInput">
 															<input
-																type="text"
-																maxLength="2"
-																name="incentive_[]"
+																type="number"
 																className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 																placeholder="0"
-																onKeyUp="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
 																{...register(
-																	'preferredIncentive2',
+																	'preferredIncentive3',
 																	{
 																		required: true,
-																		onChange:
-																			onChangeNumber(
-																				'preferredIncentive2',
-																			),
+																		valueAsNumber: true,
+																		value: 0,
+																		maxLength: 2,
+																		setValueAs: (value) =>
+																			parseInt(value),
 																	},
 																)}
 															/>
@@ -392,7 +399,7 @@ export const MyContractInfoView = ({ ...props }) => {
 																padding: '0.4rem',
 																lineHeight: '0.8',
 															}}
-															onClick="numdel(this)">
+															onClick={destroyPreferredIncentive}>
 															X
 														</button>
 													</div>
@@ -410,25 +417,17 @@ export const MyContractInfoView = ({ ...props }) => {
 												<div className="col-md-4 col-3 d-flex">
 													<div className="incentiveItemInput underbarInput">
 														<input
-															type="text"
-															maxLength="2"
+															type="number"
+															id="incen_cut"
 															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 															placeholder="0"
-															onKeyUp="getNumber(this); input_validation(this, `closest('.underbarInput')`);"
-															value="5"
-															{...register(
-																preferredIncentiveVisible
-																	? 'preferredIncentive3'
-																	: 'preferredIncentive2',
-																{
-																	required: true,
-																	onChange: onChangeNumber(
-																		preferredIncentiveVisible
-																			? 'preferredIncentive3'
-																			: 'preferredIncentive2',
-																	),
-																},
-															)}
+															{...register('preferredIncentive2', {
+																required: true,
+																valueAsNumber: true,
+																maxLength: 2,
+																setValueAs: (value) =>
+																	parseInt(value),
+															})}
 														/>
 														%
 													</div>
@@ -469,16 +468,24 @@ export const MyContractInfoView = ({ ...props }) => {
 										{watch('expenseReimbursementJeju') === 'true' && (
 											<div className="col">
 												<div className="d-flex justify-content-end">
-													<div
-														className="col justify-content-end regUnderbarInput"
-														id="hopePriceDiv">
+													<div className="col justify-content-end regUnderbarInput">
 														<input
 															type="text"
 															className="border-0 no-focus text-end"
 															id="hopePrice"
-															name="hopePrice"
 															placeholder="희망 금액을 입력해 주세요."
-															onkeyup="getNumber(this); input_validation(this, `closest('.regUnderbarInput')`);"
+															{...register(
+																'expenseReimbursementJejuPrice',
+																{
+																	required:
+																		getValues(
+																			'expenseReimbursementJeju',
+																		) === 'true',
+																	onChange: onKeyupPrice(
+																		'expenseReimbursementJejuPrice',
+																	),
+																},
+															)}
 														/>
 														원
 													</div>
@@ -675,10 +682,10 @@ export const MyContractInfoView = ({ ...props }) => {
 											</label>
 										</div>
 									</div>
-									<p class="form_title">구단</p>
-									<div class="row cmb-30">
-										<div class="col">
-											<div class="d-flex justify-content-between align-items-center border-bottom">
+									<p className="form_title">구단</p>
+									<div className="row cmb-30">
+										<div className="col">
+											<div className="d-flex justify-content-between align-items-center border-bottom">
 												<select
 													className="form-select underbarSelect"
 													id="rgTour_clubName"
@@ -688,34 +695,48 @@ export const MyContractInfoView = ({ ...props }) => {
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option value="0" selected="" disabled="">
+													<option selected disabled hidden>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
-													<option value="6" class="text-greyish-brown">
+													<option
+														value="6"
+														className="text-greyish-brown">
 														스포이음
 													</option>
-													<option value="7" class="text-greyish-brown">
+													<option
+														value="7"
+														className="text-greyish-brown">
 														보이스캐디
 													</option>
-													<option value="8" class="text-greyish-brown">
+													<option
+														value="8"
+														className="text-greyish-brown">
 														브리지스톤
 													</option>
-													<option value="9" class="text-greyish-brown">
+													<option
+														value="9"
+														className="text-greyish-brown">
 														에스코
 													</option>
 													<option
 														selected=""
 														value="11"
-														class="text-greyish-brown">
+														className="text-greyish-brown">
 														없음
 													</option>
-													<option value="12" class="text-greyish-brown">
+													<option
+														value="12"
+														className="text-greyish-brown">
 														캐디톡
 													</option>
-													<option value="13" class="text-greyish-brown">
+													<option
+														value="13"
+														className="text-greyish-brown">
 														팜스플랜
 													</option>
-													<option value="14" class="text-greyish-brown">
+													<option
+														value="14"
+														className="text-greyish-brown">
 														BHC
 													</option>
 												</select>
@@ -723,13 +744,14 @@ export const MyContractInfoView = ({ ...props }) => {
 										</div>
 									</div>
 
-									<p class="form_title">
-										근무 희망 투어<span class="regTaxText">복수선택가능</span>
+									<p className="form_title">
+										근무 희망 투어
+										<span className="regTaxText">복수선택가능</span>
 									</p>
 
 									{/*나중에 DB에 대문자로 값 들어가면 아래 투어종류 텍스트 대문자로 바꿔야함*/}
-									<div class="row align-items-center cmb-30">
-										<div class="col">
+									<div className="row align-items-center cmb-30">
+										<div className="col">
 											<input
 												id="rgTour_kpgaChk"
 												type="checkbox"
@@ -743,7 +765,7 @@ export const MyContractInfoView = ({ ...props }) => {
 												KPGA
 											</label>
 										</div>
-										<div class="col">
+										<div className="col">
 											<input
 												id="rgTour_klpgaChk"
 												type="checkbox"
@@ -759,7 +781,7 @@ export const MyContractInfoView = ({ ...props }) => {
 										</div>
 									</div>
 
-									<p class="form_title">선수 스폰서 모자 착용 가능 여부</p>
+									<p className="form_title">선수 스폰서 모자 착용 가능 여부</p>
 									<div className="row cmb-30">
 										<div className="col">
 											<input
@@ -794,8 +816,8 @@ export const MyContractInfoView = ({ ...props }) => {
 									</div>
 
 									<div className="row align-items-center cmb-30">
-										<div class="col-auto w-100" style={{ height: '35px' }}>
-											<span class="form_title">근무 시작 년도</span>
+										<div className="col-auto w-100" style={{ height: '35px' }}>
+											<span className="form_title">근무 시작 년도</span>
 										</div>
 										<select
 											name="year"
