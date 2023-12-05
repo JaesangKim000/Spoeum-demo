@@ -2,7 +2,8 @@
 export const REG_EMAIL =
 	/^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i
 export const REG_PASSWORD = /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#$%^&*?_]).{6,16}$/
-export const REG_PHONE = /^((01[1|6|7|8|9])[1-9]+[0-9]{6,7})|(010[1-9][0-9]{7})$/
+export const REG_PHONE =
+	/^((01[1|6|7|8|9])-([1-9]+[0-9]{2,3})-([0-9]{4}))|(010-([1-9]+[0-9]{3})-([0-9]{4}))$/
 
 export const isEmpty = (value) => {
 	if (value === null) return true
