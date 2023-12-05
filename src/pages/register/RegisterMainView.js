@@ -160,6 +160,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 	const handleMessageModalOpen = (message) => {
+		console.log(message)
 		setMessageModalContent(message)
 		setMessageModalVisible(true)
 	}
@@ -306,6 +307,11 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														'비밀번호가 일치하지 않습니다.'
 													)
 												},
+												onBlur: (event) =>
+													getValues('password') !== event.target.value &&
+													handleMessageModalOpen(
+														'비밀번호가 일치하지 않습니다.',
+													),
 											})}
 										/>
 									</div>
