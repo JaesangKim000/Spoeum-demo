@@ -43,9 +43,17 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const onSubmit = (data) => {
-		const { checkEmail, checkedPassword, checkAgree, ...basicInfo } = data
+		const {
+			checkEmail,
+			checkedPassword,
+			checkAgree,
+			phone: formattedPhone,
+			...basicInfo
+		} = data
 
-		localStorage.setItem('basicInfo', JSON.stringify(basicInfo))
+		const phone = formattedPhone.replace(/-/g, '')
+
+		localStorage.setItem('basicInfo', JSON.stringify({ ...basicInfo, phone }))
 
 		if (userType === 'tourPro') {
 			navigate('/register/tour-pro')
@@ -372,6 +380,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																message:
 																	'휴대폰 번호를 정확히 입력하세요.',
 															},
+															onChange: (event) => {
+																event.target.value =
+																	event.target.value
+																		.replace(/[^0-9]/g, '')
+																		.replace(
+																			/^(\d{0,3})(\d{0,4})(\d{0,4})$/g,
+																			'$1-$2-$3',
+																		)
+																		.replace(/(\-{1,2})$/g, '')
+															},
 														})}
 													/>
 													{/*<button*/}
@@ -466,6 +484,15 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																`}
 														{...register('phone', {
 															required: true,
+															onChange: (event) => {
+																event.target.value =
+																	event.target.value
+																		.replace(/[^0-9]/g, '')
+																		.replace(
+																			/^(\d{2,3})(\d{3,4})(\d{4})$/,
+																			`$1-$2-$3`,
+																		)
+															},
 														})}
 													/>
 												</div>
