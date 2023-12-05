@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS, parseStringToBool, rangeYears, useAuthStatus } from '../../utils'
+import {
+	FETCH_HEADER_OPTIONS,
+	parsePriceToNumber,
+	parseStringToBool,
+	rangeYears,
+	useAuthStatus,
+} from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -9,8 +15,9 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [golfZones, setGolfZones] = useState([])
+	const [selectedGolfzone, setSelectedGolfzone] = useState()
 
-	const { register, getValues, setValue, watch, handleSubmit } = useForm({
+	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
 
@@ -52,7 +59,20 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
-		const input = { userType: 'houseCaddie', ...basicFields, ...additionalFields }
+		const dailySalaryPerOfficialMatch = parsePriceToNumber(
+			additionalFields.dailySalaryPerOfficialMatch,
+		)
+		const dailySalaryPerPracticeMatch = parsePriceToNumber(
+			additionalFields.dailySalaryPerPracticeMatch,
+		)
+
+		const input = {
+			userType: 'houseCaddie',
+			...basicFields,
+			...additionalFields,
+			dailySalaryPerOfficialMatch,
+			dailySalaryPerPracticeMatch,
+		}
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
@@ -76,19 +96,10 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const fetchGolfzones = async () => {
-		await fetch(`${API_ENDPOINT}/admin/db-manage/golf-course`)
-			.then(async (response) => {
-				const result = await response.json()
+		const res = await fetch(`${API_ENDPOINT}/admin/db-manage/golf-course`)
+		const golfzoneList = await res.json()
 
-				if (!result.success) {
-					throw new Error('Fail fetch')
-				} else {
-					setGolfZones(result)
-				}
-			})
-			.catch((errors) => {
-				setGolfZones([])
-			})
+		setGolfZones(golfzoneList)
 	}
 
 	const addCareer = (value) => {
@@ -388,6 +399,9 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												style={{ width: '100%' }}
 												aria-hidden="true"
 												{...register('club')}>
+												<option disabled hidden selected>
+													소속 골프장이 있으면 추가해 주세요.
+												</option>
 												{golfZones.map((golfZone, index) => (
 													<option
 														key={golfZone.id}
@@ -397,58 +411,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 													</option>
 												))}
 											</select>
-											{/*<span*/}
-											{/*	className="select2 select2-container select2-container--default"*/}
-											{/*	dir="ltr"*/}
-											{/*	data-select2-id="1"*/}
-											{/*	style={{ width: '100%' }}>*/}
-											{/*	<span className="selection">*/}
-											{/*		<span*/}
-											{/*			className="select2-selection select2-selection--single"*/}
-											{/*			role="combobox"*/}
-											{/*			aria-haspopup="true"*/}
-											{/*			aria-expanded="false"*/}
-											{/*			tabindex="0"*/}
-											{/*			aria-disabled="false"*/}
-											{/*			aria-labelledby="select2-golfzone-container">*/}
-											{/*			<span*/}
-											{/*				className="select2-selection__rendered"*/}
-											{/*				id="select2-golfzone-container"*/}
-											{/*				role="textbox"*/}
-											{/*				aria-readonly="true"*/}
-											{/*				title="[88]경기 용인시 기흥구 석성로521번길 169 (청덕동, 88컨트리클럽)">*/}
-											{/*				[88]경기 용인시 기흥구 석성로521번길 169*/}
-											{/*				(청덕동, 88컨트리클럽)*/}
-											{/*			</span>*/}
-											{/*			<span*/}
-											{/*				className="select2-selection__arrow"*/}
-											{/*				role="presentation">*/}
-											{/*				<b role="presentation"></b>*/}
-											{/*			</span>*/}
-											{/*		</span>*/}
-											{/*	</span>*/}
-											{/*	<span*/}
-											{/*		className="dropdown-wrapper"*/}
-											{/*		aria-hidden="true"></span>*/}
-											{/*</span>*/}
-										</div>
-										<div>
-											<div className="d-flex justify-content-between align-items-center border-bottom cmb-10">
-												<input
-													type="text"
-													name="golfZone"
-													id="mPro_golfZone"
-													className="form-control border-0 bg-transparent no-focus cursor-auto"
-													placeholder="선택안됨"
-													value="선택안함"
-													readOnly
-													required=""
-												/>
-												<i
-													className="fas fa-times text-danger cursor-pointer"
-													onclick="clearTarget('#mPro_golfZone', 'value');"
-													aria-hidden="true"></i>
-											</div>
 										</div>
 									</div>
 
