@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS, parseStringToBool, rangeYears, useAuthStatus } from '../../utils'
+import {
+	FETCH_HEADER_OPTIONS,
+	parsePriceToNumber,
+	parseStringToBool,
+	rangeYears,
+	useAuthStatus,
+} from '../../utils'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -52,7 +58,20 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
-		const input = { userType: 'houseCaddie', ...basicFields, ...additionalFields }
+		const dailySalaryPerOfficialMatch = parsePriceToNumber(
+			additionalFields.dailySalaryPerOfficialMatch,
+		)
+		const dailySalaryPerPracticeMatch = parsePriceToNumber(
+			additionalFields.dailySalaryPerPracticeMatch,
+		)
+
+		const input = {
+			userType: 'houseCaddie',
+			...basicFields,
+			...additionalFields,
+			dailySalaryPerOfficialMatch,
+			dailySalaryPerPracticeMatch,
+		}
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
