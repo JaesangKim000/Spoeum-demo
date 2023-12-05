@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
@@ -30,7 +30,9 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		},
 		mode: 'onBlur',
 	})
+
 	const [userType, setUserType] = useState('')
+	const [previewProfileImg, setPreviewProfileImg] = useState()
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
 
 	useEffect(() => {
@@ -64,6 +66,39 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		} else if (userType === 'agency') {
 			navigate('/register/agency')
 		}
+	}
+
+	const onInvalid = (errors) => {
+		if (!!errors.email) {
+			handleMessageModalOpen(errors.email.message)
+		} else if (!!errors.checkEmail) {
+			handleMessageModalOpen(errors.checkEmail.message)
+		} else if (!!errors.password) {
+			handleMessageModalOpen(errors.password.message)
+		} else if (!!errors.checkedPassword) {
+			handleMessageModalOpen(errors.checkedPassword.message)
+		} else if (!!errors.name) {
+			handleMessageModalOpen(errors.name.message)
+		} else if (!!errors.lastName) {
+			handleMessageModalOpen(errors.lastName.message)
+		} else if (!!errors.firstName) {
+			handleMessageModalOpen(errors.firstName.message)
+		} else if (!!errors.corporateName) {
+			handleMessageModalOpen(errors.corporateName.message)
+		} else if (!!errors.phone) {
+			handleMessageModalOpen(errors.phone.message)
+		} else if (!!errors.notification) {
+			handleMessageModalOpen(errors.notification.message)
+		} else if (!!errors.checkAgree) {
+			handleMessageModalOpen(errors.checkAgree.message)
+		}
+	}
+
+	const handleUploadedFile = (event) => {
+		const file = event.target.files[0]
+		const urlImage = URL.createObjectURL(file)
+
+		setPreviewProfileImg(urlImage)
 	}
 
 	const checkEmail = async (event) => {
@@ -125,6 +160,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 	const handleMessageModalOpen = (message) => {
+		console.log(message)
 		setMessageModalContent(message)
 		setMessageModalVisible(true)
 	}
@@ -137,7 +173,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
+						onSubmit={handleSubmit(onSubmit, onInvalid)}>
 						<div className="container register002" id="rg002Container">
 							<p className="form_topTitle">회원가입</p>
 							<div className="card">
@@ -145,7 +181,11 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 									<div className="d-flex justify-content-center cmb-30 cmt-10">
 										<div className="inner-left">
 											<img
-												src={`/images/register-pro-001-nopictur.png`}
+												src={
+													!!previewProfileImg
+														? previewProfileImg
+														: `/images/register-pro-001-nopictur.png`
+												}
 												alt="userProfileIMG"
 												id="userProfileIMG"
 											/>
@@ -161,7 +201,9 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													type="file"
 													accept=".jpeg, .jpg, .png, .gif"
 													style={{ display: 'none' }}
-													{...register('profileImg', {})}
+													{...register('profileImg', {
+														onChange: handleUploadedFile,
+													})}
 												/>
 											</label>
 										</div>
@@ -176,9 +218,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												type="checkbox"
 												className="d-none"
 												{...register('checkEmail', {
-													required: true,
+													value: false,
 													validate: (checkEmail) => {
-														return checkEmail || '중복확인을 해주세요.'
+														return (
+															checkEmail ||
+															'아이디 중복확인 후 다음단계로 넘어갈 수 있습니다.'
+														)
 													},
 												})}
 											/>
@@ -250,7 +295,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('checkedPassword', {
-												required: '비밀번호를 확인해 주세요.',
+												required: '비밀번호는 6~16글자로 입력해 주세요.',
 												pattern: {
 													value: REG_PASSWORD,
 													message: '비밀번호는 6~16글자로 입력해 주세요.',
@@ -262,6 +307,11 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														'비밀번호가 일치하지 않습니다.'
 													)
 												},
+												onBlur: (event) =>
+													getValues('password') !== event.target.value &&
+													handleMessageModalOpen(
+														'비밀번호가 일치하지 않습니다.',
+													),
 											})}
 										/>
 									</div>
@@ -515,7 +565,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												value="Y"
 												className="d-none"
 												{...register('notification', {
-													required: true,
+													required: '서비스 알림에 동의해 주세요.',
 												})}
 											/>
 											<img
@@ -548,7 +598,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 											value="Y"
 											className="d-none"
 											{...register('checkAgree', {
-												required: true,
+												required: '서비스 이용약관에 동의해 주세요.',
 											})}
 										/>
 										<img
