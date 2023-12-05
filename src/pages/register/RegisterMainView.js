@@ -219,7 +219,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 												{...register('checkEmail', {
 													value: false,
 													validate: (checkEmail) => {
-														return checkEmail || '중복확인을 해주세요.'
+														return (
+															checkEmail ||
+															'아이디 중복확인 후 다음단계로 넘어갈 수 있습니다.'
+														)
 													},
 												})}
 											/>
