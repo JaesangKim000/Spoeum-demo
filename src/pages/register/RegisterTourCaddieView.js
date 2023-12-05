@@ -125,12 +125,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onInvalid = (errors) => {
-		if (!!errors['weeklySalaryForKPGA'] || !!errors['weeklySalaryForKLPGA']) {
+		if (!!errors.weeklySalaryForKPGA || !!errors.weeklySalaryForKLPGA) {
 			handleMessageModalOpen('금액을 입력해주세요.')
 		} else if (
-			!!errors['preferredIncentive1'] ||
-			!!errors['preferredIncentive2'] ||
-			!!errors['preferredIncentive3']
+			!!errors.preferredIncentive1 ||
+			!!errors.preferredIncentive2 ||
+			!!errors.preferredIncentive3
 		) {
 			handleMessageModalOpen('인센티브를 입력해주세요.')
 		}
