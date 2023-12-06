@@ -18,7 +18,6 @@ const BASIC_OPTION = {
 	notiUrl: `${API_ENDPOINT}/payment/pg-credit`,
 	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
 	cancUrl: `${CDN_ENDPOINT}/mypages/points`,
-	custIp: '127.0.0.1',
 	ui: {
 		type: 'popup',
 		width: '430',
