@@ -19,7 +19,7 @@ const BASIC_OPTION = {
 	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
 	cancUrl: `${CDN_ENDPOINT}/mypages/points`,
 	ui: {
-		type: 'popup',
+		type: 'iframe',
 		width: '430',
 		height: '660',
 	},
@@ -405,8 +405,8 @@ export const SETTLE_PG = {
 			)
 			ifrDiv.appendChild(style)
 		} else {
-			var _W = window.width()
-			var w = Math.floor(_W / 2 - this._LAYER_WIDTH / 2 + window.scrollLeft())
+			var _W = window.width
+			var w = Math.floor(_W / 2 - this._LAYER_WIDTH / 2 + window.scrollLeft)
 
 			var _T = window.innerHeight
 			if (this.isNull(_T)) _T = window.height()
@@ -452,8 +452,8 @@ export const SETTLE_PG = {
 	iframeResize: function () {
 		var el = document.getElementById(SETTLE_PG._IFRAME_DIV_ID)
 		if (el != null) {
-			var _W = window.width()
-			var w = Math.floor(_W / 2 - SETTLE_PG._LAYER_WIDTH / 2 + window.scrollLeft())
+			var _W = window.width
+			var w = Math.floor(_W / 2 - SETTLE_PG._LAYER_WIDTH / 2 + window.scrollLeft)
 
 			var _T = window.innerHeight
 			if (this.isNull(_T)) _T = window.height()
