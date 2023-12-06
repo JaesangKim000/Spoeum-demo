@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import { FETCH_HEADER_OPTIONS, useAuthStatus, useScript, getCardOption } from '../../utils'
+import {
+	FETCH_HEADER_OPTIONS,
+	useAuthStatus,
+	useScript,
+	getCardOption,
+	SETTLE_PG,
+	getPktHash,
+} from '../../utils'
 import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
@@ -34,13 +41,40 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					.then(async (response) => {
 						const payment = await response.json()
 
-						// if (payment.success === false) {
-						// 	throw new Error('결제 실패')
+						// const option = {
+						// 	env: 'https://tbnpg.settlebank.co.kr',
+						// 	mchtId: 'nxca_jt_il',
+						// 	method: 'card',
+						// 	trdDt: '20211231',
+						// 	trdTm: '100000',
+						// 	mchtTrdNo: 'ORDER20211231100000',
+						// 	mchtName: '헥토파이낸셜',
+						// 	mchtEName: 'Hecto Financial',
+						// 	pmtPrdtNm: '테스트상품',
+						// 	trdAmt: 'AntV/eDpxIaKF0hJiePDKA==',
+						// 	mchtCustNm: '홍길동',
+						// 	custAcntSumry: '헥토파이낸셜',
+						// 	notiUrl: 'https://example.com/notiUrl',
+						// 	nextUrl: 'https://example.com/nextUrl',
+						// 	cancUrl: 'https://example.com/cancUrl',
+						// 	mchtParam: 'name=HongGilDong&age=25',
+						// 	custIp: '127.0.0.1',
+						// 	pktHash:
+						// 		'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
+						// 	ui: {
+						// 		type: 'popup',
+						// 		width: '430',
+						// 		height: '660',
+						// 	},
 						// }
 
-						const option = getCardOption('ORDER20211231100000', auth.user, selectedProduct)
+						const option = getCardOption(
+							payment.id,
+							auth.user,
+							selectedProduct,
+						)
 
-						window.SETTLE_PG.pay(option, function (rsp) {
+						SETTLE_PG.pay(option, function (rsp) {
 							console.log(rsp)
 						})
 					})
