@@ -31,7 +31,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					body: JSON.stringify({
 						userId: auth.user.id,
 						orderName: selectedProduct,
-						purchaseAmount: 1,
+						purchaseAmount: selectedProduct,
 						paymentMethods: 'card',
 						paymentStatus: 'incomplete',
 					}),

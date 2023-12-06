@@ -16,9 +16,8 @@ const BASIC_OPTION = {
 	mchtName: '스포이음',
 	mchtEName: 'SPOEUM',
 	notiUrl: `${API_ENDPOINT}/payment/pg-credit`,
-	nextUrl: `${CDN_ENDPOINT}/mypages/points/complete`,
+	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
 	cancUrl: `${CDN_ENDPOINT}/mypages/points`,
-	custIp: '127.0.0.1',
 	ui: {
 		type: 'popup',
 		width: '430',
