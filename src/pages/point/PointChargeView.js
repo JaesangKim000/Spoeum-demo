@@ -6,9 +6,7 @@ import {
 	useScript,
 	getCardOption,
 	SETTLE_PG,
-	getPktHash,
 } from '../../utils'
-import moment from 'moment'
 
 export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()

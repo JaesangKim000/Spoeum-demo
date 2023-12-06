@@ -34,7 +34,7 @@ const encryptAES = (value) => {
 	return CryptoJS.enc.Base64.stringify(encrypted.ciphertext)
 }
 
-export const getPktHash = ({ method, mchtTrdNo, trdDt, trdTm, trdAmt }) => {
+const getPktHash = ({ method, mchtTrdNo, trdDt, trdTm, trdAmt }) => {
 	// 신용카드 요청 전문 해쉬
 	// 상점아이디(mchtId) + 결제수단(method) + 상점주문번호(mchtTrdNo) + 요청일자(trdDt) + 요청시간(trdTm) + 거래금액(trdAmt, 평문) + 해쉬키
 
