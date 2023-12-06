@@ -39,8 +39,6 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 					.then(async (response) => {
 						const payment = await response.json()
 
-						console.log(payment)
-
 						// const option = {
 						// 	env: 'https://tbnpg.settlebank.co.kr',
 						// 	mchtId: 'nxca_jt_il',
