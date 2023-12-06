@@ -32,7 +32,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	const [userType, setUserType] = useState('')
-	const [previewProfileImg, setPreviewProfileImg] = useState()
+	const [previewProfileImg, setPreviewProfileImg] = useState(null)
 	const [certificationVisible, setIsCertificationVisible] = useState(false)
 
 	useEffect(() => {
@@ -96,9 +96,16 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 
 	const handleUploadedFile = (event) => {
 		const file = event.target.files[0]
-		const urlImage = URL.createObjectURL(file)
+		const reader = new FileReader()
+		reader.readAsDataURL(file)
 
-		setPreviewProfileImg(urlImage)
+		return new Promise((resolve) => {
+			reader.onload = () => {
+				setPreviewProfileImg(reader.result || null)
+				setValue('profileImg', reader.result)
+				resolve()
+			}
+		})
 	}
 
 	const checkEmail = async (event) => {
