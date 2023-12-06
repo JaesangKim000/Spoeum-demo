@@ -19,7 +19,7 @@ const BASIC_OPTION = {
 	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
 	cancUrl: `${CDN_ENDPOINT}/mypages/points`,
 	ui: {
-		type: 'iframe',
+		type: 'popup',
 		width: '430',
 		height: '660',
 	},
