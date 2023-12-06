@@ -10,7 +10,7 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	useEffect(() => {
-		if (auth.user.userType === 'agency') {
+		if (auth.user.userType !== 'agency') {
 			navigate('/')
 		}
 	}, [])
