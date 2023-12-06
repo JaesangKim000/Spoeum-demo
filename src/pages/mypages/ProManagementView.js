@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, {useEffect, useState} from 'react'
 import { useForm } from 'react-hook-form'
 import { useAuthStatus } from '../../utils'
 import { useNavigate } from 'react-router-dom'
@@ -9,8 +9,10 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
+	const [players, setPlayers] = useState([])
+
 	useEffect(() => {
-		if (auth.user.userType === 'agency') {
+		if (auth.user.userType !== 'agency') {
 			navigate('/')
 		}
 	}, [])
@@ -99,52 +101,38 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00 color-black proTbody">
-								<tr className="tableRow">
-									<td className="pt-3">KPGA</td>
-									<td className="pt-3">김승혁</td>
-									<td className="pt-3 mem_num">0611</td>
-									<td className="pt-3">제안서 발송</td>
-									<td>
-										<button
-											type="button"
-											className="btn btn-danger rounded-pill me-2"
-											style={{ width: '117px' }}
-											onClick={cancelContract}>
-											제안서 취소
-										</button>
-									</td>
-								</tr>
+								{players.map((player) => (
+									<tr className="tableRow">
+										<td className="pt-3">{player.tourType}</td>
+										<td className="pt-3">{player.name}</td>
+										<td className="pt-3 mem_num">0611</td>
+										<td className="pt-3">제안서 발송</td>
+										<td>
+											<button
+												type="button"
+												className="btn btn-danger rounded-pill me-2"
+												style={{ width: '117px' }}
+												onClick={cancelContract}>
+												제안서 취소
+											</button>
+										</td>
+									</tr>
+								))}
 
-								<tr className="tableRow">
-									<td className="pt-3">KPGA</td>
-									<td className="pt-3">함정우</td>
-									<td className="pt-3 mem_num">1606</td>
-									<td className="pt-3">제안서 발송</td>
-									<td>
-										<button
-											type="button"
-											className="btn btn-danger rounded-pill me-2"
-											style={{ width: '117px' }}
-											onClick={cancelContract}>
-											제안서 취소
-										</button>
-									</td>
-								</tr>
-
-								<tr className="tableRow">
-									<td className="pt-3">KPGA</td>
-									<td className="pt-3">김진성</td>
-									<td className="pt-3 mem_num">0875</td>
-									<td className="pt-3">계약 중</td>
-									<td>
-										<button
-											type="button"
-											className="btn btn-danger rounded-pill me-2"
-											onClick={destroyPlayer}>
-											계약해지 요청
-										</button>
-									</td>
-								</tr>
+								{/*<tr className="tableRow">*/}
+								{/*	<td className="pt-3">KPGA</td>*/}
+								{/*	<td className="pt-3">김진성</td>*/}
+								{/*	<td className="pt-3 mem_num">0875</td>*/}
+								{/*	<td className="pt-3">계약 중</td>*/}
+								{/*	<td>*/}
+								{/*		<button*/}
+								{/*			type="button"*/}
+								{/*			className="btn btn-danger rounded-pill me-2"*/}
+								{/*			onClick={destroyPlayer}>*/}
+								{/*			계약해지 요청*/}
+								{/*		</button>*/}
+								{/*	</td>*/}
+								{/*</tr>*/}
 							</tbody>
 						</table>
 					</div>

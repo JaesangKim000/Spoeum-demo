@@ -382,7 +382,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 								{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
 							</div>
 						</div>
-
 						<div className="col-12 col-md-6 cmb-10 onlyMobile">
 							{/*<div className="card" data-id="tahgon@naver.com" onClick="modalOpen(this,'suggest')">*/}
 							<div
@@ -527,7 +526,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 								{/*<a href="caddie_request_detail_001_01.php?id=owen7025@naver.com" className="stretched-link"></a> */}
 							</div>
 						</div>
-
 						<div className="col-12 col-md-6 cmb-10 onlyMobile">
 							{/*<div className="card" data-id="owen7025@naver.com" onClick="modalOpen(this,'suggest')"> */}
 							<div
@@ -595,6 +593,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 								{/*<a href="caddie_request_detail_001_01.php?id=owen7025@naver.com" className="stretched-link"></a> */}
 							</div>
 						</div>
+
 						<div className="col-12 col-md-6 cmb-10 onlyPc">
 							{/*<div className="card" data-id="yoonsuk0415@naver.com" onClick="modalOpen(this,'suggest')">*/}
 							<div
@@ -668,7 +667,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 								{/*<a href="caddie_request_detail_001_01.php?id=yoonsuk0415@naver.com" className="stretched-link"></a> */}
 							</div>
 						</div>
-
 						<div className="col-12 col-md-6 cmb-10 onlyMobile">
 							{/*<div className="card" data-id="yoonsuk0415@naver.com" onClick="modalOpen(this,'suggest')"> */}
 							<div
@@ -815,7 +813,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 								{/*<a href="caddie_request_detail_001_01.php?id=zosel6259@naver.com" className="stretched-link"></a> */}
 							</div>
 						</div>
-
 						<div className="col-12 col-md-6 cmb-10 onlyMobile">
 							{/*<div className="card" data-id="zosel6259@naver.com" onClick="modalOpen(this,'suggest')"> */}
 							<div
@@ -891,73 +888,72 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 
 					<div className="d-flex justify-content-center cmb-30">
-						<a
-							href="agency_caddie_list_001.php"
+						<Link
+							to="agency_caddie_list_001.php"
 							className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">
-							{' '}
 							<span className="font-SB00">21명의 캐디</span> 전체보기
-						</a>
+						</Link>
 					</div>
 
 					{/*구인공고 리스트*/}
 					<p className="indexScheduleTitle">구인공고 리스트</p>
+					{/*[D] 공고내용 없는 경우*/}
 					<div className="card cmb-30">
-						{/*[D] 공고내용 없는 경우*/}
 						<div className="card-body">
 							<div className="text-center">공고가 없습니다.</div>
 						</div>
 					</div>
 					{/*[D] 공고내용 있는 경우*/}
-					<div className="card cmb-30">
-						<div className="card-body">
-							<a href="./post_apply.html">
-								<div className="row cmb-10">
-									<div className="col-12 col-md-8 cmb-10">
-										<p className="fontSize-14 font-R00 color-greyish-two">
-											2023-10-06 김진성
-										</p>
-										<p className="fontSize-16 font-M00">testset</p>
-										<p className="fontSize-14 font-R00 color-greyish-two">
-											메뉴톡 KPGA 오픈
-										</p>
-									</div>
-									<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
-										<p className="fontSize-20 font-M00 color-greyish-two">
-											경기당{' '}
-											<span className="fontSize-20 font-SB00 color-warm-pink">
-												900,000
-											</span>
-										</p>
-									</div>
+					{/*<div className="card cmb-30">*/}
+					{/*	<div className="card-body">*/}
+					{/*		<a href="./post_apply.html">*/}
+					{/*			<div className="row cmb-10">*/}
+					{/*				<div className="col-12 col-md-8 cmb-10">*/}
+					{/*					<p className="fontSize-14 font-R00 color-greyish-two">*/}
+					{/*						2023-10-06 김진성*/}
+					{/*					</p>*/}
+					{/*					<p className="fontSize-16 font-M00">testset</p>*/}
+					{/*					<p className="fontSize-14 font-R00 color-greyish-two">*/}
+					{/*						메뉴톡 KPGA 오픈*/}
+					{/*					</p>*/}
+					{/*				</div>*/}
+					{/*				<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">*/}
+					{/*					<p className="fontSize-20 font-M00 color-greyish-two">*/}
+					{/*						경기당{' '}*/}
+					{/*						<span className="fontSize-20 font-SB00 color-warm-pink">*/}
+					{/*							900,000*/}
+					{/*						</span>*/}
+					{/*					</p>*/}
+					{/*				</div>*/}
 
-									<div className="w-100 border-bottom"></div>
-								</div>
-							</a>
-							<a href="./post_apply.html">
-								<div className="row cmb-10">
-									<div className="col-12 col-md-8 cmb-10">
-										<p className="fontSize-14 font-R00 color-greyish-two">
-											2023-10-06 김진성
-										</p>
-										<p className="fontSize-16 font-M00">test_list_02</p>
-										<p className="fontSize-14 font-R00 color-greyish-two">
-											메뉴톡 KPGA 오픈
-										</p>
-									</div>
-									<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
-										<p className="fontSize-20 font-M00 color-greyish-two">
-											경기당{' '}
-											<span className="fontSize-20 font-SB00 color-warm-pink">
-												900,000
-											</span>
-										</p>
-									</div>
+					{/*				<div className="w-100 border-bottom"></div>*/}
+					{/*			</div>*/}
+					{/*		</a>*/}
+					{/*		<a href="./post_apply.html">*/}
+					{/*			<div className="row cmb-10">*/}
+					{/*				<div className="col-12 col-md-8 cmb-10">*/}
+					{/*					<p className="fontSize-14 font-R00 color-greyish-two">*/}
+					{/*						2023-10-06 김진성*/}
+					{/*					</p>*/}
+					{/*					<p className="fontSize-16 font-M00">test_list_02</p>*/}
+					{/*					<p className="fontSize-14 font-R00 color-greyish-two">*/}
+					{/*						메뉴톡 KPGA 오픈*/}
+					{/*					</p>*/}
+					{/*				</div>*/}
+					{/*				<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">*/}
+					{/*					<p className="fontSize-20 font-M00 color-greyish-two">*/}
+					{/*						경기당{' '}*/}
+					{/*						<span className="fontSize-20 font-SB00 color-warm-pink">*/}
+					{/*							900,000*/}
+					{/*						</span>*/}
+					{/*					</p>*/}
+					{/*				</div>*/}
 
-									<div className="w-100 border-bottom"></div>
-								</div>
-							</a>
-						</div>
-					</div>
+					{/*				<div className="w-100 border-bottom"></div>*/}
+					{/*			</div>*/}
+					{/*		</a>*/}
+					{/*	</div>*/}
+					{/*</div>*/}
 
 					<div className="row cmb-30">
 						<div className="col-12 col-md-6 cmb-10">
@@ -1079,7 +1075,7 @@ const MyInfo = ({ user, ...props }) => {
 		}
 	}
 
-	const contractInfo = () => {
+	const contractInfo = (userTypes) => {
 		const titles = {
 			tourPro: '계약된 캐디 정보',
 			tourCaddie: '계약된 프로 정보',
@@ -1157,48 +1153,7 @@ const MyInfo = ({ user, ...props }) => {
 
 				<div className="w-100 border-bottom cmb-30" />
 
-				<Accordion id="accordion_contractedcaddie" defaultActiveKey={'0'}>
-					<Accordion.Item eventKey="0" className="mb-3">
-						<Accordion.Header id="head_accordion_contractedcaddie_1">
-							등록된 선수 계약 정보
-						</Accordion.Header>
-
-						<Accordion.Body id="collapse_contractedcaddie_1" className="border-0">
-							{/*계약된 캐디가 없을 시*/}
-							<p className="neoM00_16_greyish-brown text-center">
-								계약 정보가 없습니다.
-							</p>
-							{/*계약된 캐디가 있을 시*/}
-							{/*<div className="row">*/}
-							{/*    <div className="col-12 col-md-auto cmb-10" onClick="modalOpen(this,'mycaddie')">*/}
-							{/*        <div className="pfBox_imageOuter">*/}
-							{/*            <div className="pfBox_imageCircle">*/}
-							{/*                <img src="/images/noImg.png" alt="pfImage">*/}
-							{/*            </div>*/}
-							{/*        </div>*/}
-							{/*    </div>*/}
-							{/*    <div className="col-12 col-md cmb-10">*/}
-							{/*        <p className="neoM00_20_greyish-brown mb-4" onClick="modalOpen(this,'mycaddie')">김프로<span className="neoL00_16_greyish-two"> / 12345678</span> ~ 김캐디<span className="neoL00_16_greyish-two"> / 6년</span></p>*/}
-							{/*        <div className="d-flex align-items-start cmb-15">*/}
-							{/*            <p className="neoL00_16_greyish-two">*/}
-							{/*                지급예정 임금*/}
-							{/*            </p>*/}
-							{/*            <a href="javascript::void(0)" className="neoM00_16_greyish-brown color-camel text-decoration-underline ms-4">123,123,123 원 (매달 31일)</a>*/}
-							{/*        </div>*/}
-							{/*        <div className="d-flex align-items-start">*/}
-							{/*            <p className="neoL00_16_greyish-two text-nowrap">*/}
-							{/*                계약정보*/}
-							{/*            </p>*/}
-							{/*            <p className="neoM00_16_greyish-brown ms-4">*/}
-							{/*                제 21회 KPGA 윈터 다이아몬드컵 외 2<br>*/}
-							{/*                2020.12.22~2020.12.25*/}
-							{/*            </p>*/}
-							{/*        </div>*/}
-							{/*    </div>*/}
-							{/*</div>*/}
-						</Accordion.Body>
-					</Accordion.Item>
-				</Accordion>
+				{contractInfo(user?.userType)}
 			</div>
 		</div>
 	)

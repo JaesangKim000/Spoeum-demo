@@ -53,7 +53,7 @@ function APP() {
 	const auth = useAuthStatus()
 
 	return (
-		<SpoeumLayout>
+		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<Routes>
 				<Route path="/" element={<HomeView />} />
 				<Route path="/about" element={<AboutView />} />
@@ -97,7 +97,7 @@ function APP() {
 					}
 				/>
 				<Route
-					path="/mypages/contract"
+					path="/mypages/contract-info"
 					element={
 						<RequireAuth>
 							<MyContractInfoView API_ENDPOINT={API_ENDPOINT} />
