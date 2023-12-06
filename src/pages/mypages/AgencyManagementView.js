@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useAuthStatus } from '../../utils'
 import { useNavigate } from 'react-router-dom'
 
 export const AgencyManagementView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 	const navigate = useNavigate()
+
+	const [agencies, setAgencies] = useState([])
 
 	useEffect(() => {
 		if (auth.user.userType !== 'tourPro') {
@@ -54,21 +56,23 @@ export const AgencyManagementView = ({ API_ENDPOINT, ...props }) => {
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00 color-black proTbody">
-								<tr className="tableRow">
-									<td className="pt-3">스포츠인</td>
-									<td className="pt-3 aId">owen.min@sportsin.kr</td>
-									<td className="pt-3">02-554-0901</td>
-									<td className="pt-3">계약 중</td>
-									<td className="pt-3 mem_num">0875</td>
-									<td>
-										<button
-											type="button"
-											className="btn btn-danger rounded-pill me-2"
-											onClick={cancelContract}>
-											계약 취소 요청
-										</button>
-									</td>
-								</tr>
+								{agencies.map((agency) => (
+									<tr className="tableRow">
+										<td className="pt-3">{agency.name}</td>
+										<td className="pt-3 aId">{agency.email}</td>
+										<td className="pt-3">{agency.phone}</td>
+										<td className="pt-3">계약 중</td>
+										<td className="pt-3 mem_num">0875</td>
+										<td>
+											<button
+												type="button"
+												className="btn btn-danger rounded-pill me-2"
+												onClick={cancelContract}>
+												계약 취소 요청
+											</button>
+										</td>
+									</tr>
+								))}
 							</tbody>
 						</table>
 					</div>

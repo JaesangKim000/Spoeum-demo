@@ -1,9 +1,12 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import { Calendar } from '../../../components'
+import { useAuthStatus } from '../../../utils'
 
-export const ContractProcessingDetailView = ({ cndEndpoint, ...props }) => {
+export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
 	const [challengeListModalVisible, setChallengeListModalVisible] = useState(false)
 
 	const handleChallengeListModalOpen = () => setChallengeListModalVisible(true)
