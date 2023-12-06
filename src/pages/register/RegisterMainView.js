@@ -27,6 +27,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	} = useForm({
 		defaultValues: {
 			checkEmail: false,
+			profileImg: null,
 		},
 		mode: 'onBlur',
 	})
