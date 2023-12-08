@@ -344,7 +344,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie">
 														<img
 															src={
-																caddie.profileType
+																caddie.user.profile_type
 																	? PROFILE_BUCKET +
 																	  caddie.user.id +
 																	  '.' +
@@ -440,7 +440,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie_mb">
 														<img
 															src={
-																caddie.profileType
+																caddie.user.profile_type
 																	? PROFILE_BUCKET +
 																	  caddie.user.id +
 																	  '.' +
@@ -548,7 +548,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie">
 														<img
 															src={
-																player.profileType
+																player.user.profile_type
 																	? PROFILE_BUCKET +
 																	  player.user.id +
 																	  '.' +
@@ -626,7 +626,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie_mb">
 														<img
 															src={
-																player.profileType
+																player.user.profile_type
 																	? PROFILE_BUCKET +
 																	  player.user.id +
 																	  '.' +
@@ -965,8 +965,8 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 							<div className="pfBox_imageSquare mb-3">
 								<img
 									src={
-										!!user.profileType
-											? PROFILE_BUCKET + user.id + '.' + user.profileType
+										!!user.profile_type
+											? PROFILE_BUCKET + user.id + '.' + user.profile_type
 											: `/images/noImg.png`
 									}
 									alt="pfImage"
@@ -984,13 +984,13 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 					<div className="col cmb-30">
 						<p className="neoM00_20_greyish-brown mb-4">{user.name}</p>
 
-						{infoColumns(user?.userType)}
+						{infoColumns(user?.user_type)}
 					</div>
 				</div>
 
 				<div className="w-100 border-bottom cmb-30" />
 
-				{contractInfo(user?.userType)}
+				{contractInfo(user?.user_type)}
 			</div>
 		</div>
 	)
