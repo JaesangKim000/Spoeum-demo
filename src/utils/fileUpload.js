@@ -15,6 +15,8 @@ export const uploadS3 = (userId, type, file) => {
 
 	AWS.config.update({
 		region: REGION,
+		accessKeyId: ACCESS_KEY_ID,
+		secretAccessKey: SECRET_ACCESS_KEY_ID,
 	})
 
 	const fileName = file.name
@@ -25,7 +27,7 @@ export const uploadS3 = (userId, type, file) => {
 		params: {
 			ACL: 'public-read',
 			Bucket: 'spoeum',
-			Key: `${type}/${userId}.${fileExt}`,
+			Key: `${type}/${userId}${fileExt}`,
 			Body: file,
 		},
 	})
