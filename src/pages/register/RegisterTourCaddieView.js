@@ -3,14 +3,17 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
 	changeStyleColor,
+	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	formattingPrice,
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
+	uploadS3,
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { upload } from '@testing-library/user-event/dist/upload'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -82,6 +85,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		const { profileImg, checkEmail, ...basicFields } = JSON.parse(
 			localStorage.getItem('basicInfo'),
 		)
+
+		console.log(await convertURLtoFile(profileImg))
+
 		const additionalFields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
 
@@ -103,7 +109,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
 
-		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -115,6 +120,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
+					const converted = await convertURLtoFile(profileImg)
+					uploadS3(result.id, 'profile', converted)
+
 					localStorage.clear()
 					navigate('/login')
 				}
