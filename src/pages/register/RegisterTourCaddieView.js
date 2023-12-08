@@ -6,6 +6,7 @@ import {
 	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	formattingPrice,
+	getFileExt,
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
@@ -91,7 +92,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 			return acc
 		}, {})
-
+		const convertedProfile = await convertURLtoFile(profileImg)
 		const weeklySalaryForKPGA = parsePriceToNumber(additionalFields.weeklySalaryForKPGA)
 		const weeklySalaryForKLPGA = parsePriceToNumber(additionalFields.weeklySalaryForKLPGA)
 		const expenseReimbursementJejuPrice = parsePriceToNumber('expenseReimbursementJejuPrice')
@@ -99,6 +100,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = {
 			userType: 'tourCaddie',
+			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
 			...basicFields,
 			...additionalFields,
 			weeklySalaryForKPGA,
@@ -118,8 +120,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					const converted = await convertURLtoFile(profileImg)
-					uploadS3(result.id, 'profile', converted)
+					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
 					navigate('/login')
