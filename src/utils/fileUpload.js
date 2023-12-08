@@ -39,7 +39,6 @@ export const uploadS3 = async (userId, type, file) => {
 	const data = await upload
 		.promise()
 		.then((data) => {
-			console.log(data)
 			return data.Location
 		})
 		.catch((errors) => {

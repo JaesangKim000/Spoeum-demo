@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FETCH_HEADER_OPTIONS, isEmpty, useAuthStatus } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -45,11 +46,25 @@ export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error(result.message)
 				}
 
+				handleMessageModalOpen('저장되었습니다.')
 				setAccount(result)
-
-
 			})
-			.catch((errors) => {})
+			.catch((errors) => {
+				handleMessageModalOpen('저장에 실패했습니다.')
+			})
+	}
+
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
 	}
 
 	return (
@@ -148,6 +163,12 @@ export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

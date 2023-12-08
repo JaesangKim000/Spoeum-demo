@@ -168,7 +168,6 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 	const handleMessageModalOpen = (message) => {
-		console.log(message)
 		setMessageModalContent(message)
 		setMessageModalVisible(true)
 	}
