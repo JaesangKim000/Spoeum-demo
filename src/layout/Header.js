@@ -184,7 +184,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/human-resource'}>
+											<Link to={'/mypages/interested-hr'}>
 												<div className="rfm_subMenuItem">
 													<p className="border-0">관심 인재</p>
 												</div>
@@ -334,7 +334,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/human-resource'}>
+											<Link to={'/mypages/interested-hr'}>
 												<div className="msm_subMenuItem">
 													<p>관심 인재</p>
 												</div>
