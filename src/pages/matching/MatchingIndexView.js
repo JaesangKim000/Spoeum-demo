@@ -344,7 +344,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie">
 														<img
 															src={
-																caddie.profileType
+																caddie.user.profile_type
 																	? PROFILE_BUCKET +
 																	  caddie.user.id +
 																	  '.' +
@@ -440,7 +440,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie_mb">
 														<img
 															src={
-																caddie.profileType
+																caddie.user.profile_type
 																	? PROFILE_BUCKET +
 																	  caddie.user.id +
 																	  '.' +
@@ -548,7 +548,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie">
 														<img
 															src={
-																player.profileType
+																player.user.profile_type
 																	? PROFILE_BUCKET +
 																	  player.user.id +
 																	  '.' +
@@ -626,7 +626,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 													<div className="cardImage_caddie_mb">
 														<img
 															src={
-																player.profileType
+																player.user.profile_type
 																	? PROFILE_BUCKET +
 																	  player.user.id +
 																	  '.' +
