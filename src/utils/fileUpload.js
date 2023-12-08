@@ -1,6 +1,9 @@
 import AWS from 'aws-sdk'
+import { isEmpty } from './form'
 
 export const convertURLtoFile = async (url) => {
+	if (isEmpty(url)) return
+
 	const response = await fetch(url)
 	const data = await response.blob()
 	const ext = data.type.split('/').pop()

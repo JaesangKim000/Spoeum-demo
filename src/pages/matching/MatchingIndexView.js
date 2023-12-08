@@ -11,17 +11,19 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [caddies, setCaddies] = useState([])
 	const [favoredUserIds, setFavoredUserIds] = useState([])
 
+	console.log(user)
+
 	useEffect(() => {
 		fetchUserInfo()
 
-		if (['tourPro', 'agency'].includes(auth.user.user_type)) fetchTourCaddies()
-		if (['tourCaddie', 'houseCaddie'].includes(auth.user.user_type)) fetchPlayers()
+		if (['tourPro', 'agency'].includes(user.user_type)) fetchTourCaddies()
+		if (['tourCaddie', 'houseCaddie'].includes(user.user_type)) fetchPlayers()
 
 		fetchFavoredUserIds()
 	}, [])
 
 	const fetchUserInfo = async () => {
-		return await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}`)
+		return await fetch(`${API_ENDPOINT}/users/my-page/${user.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -58,7 +60,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const fetchFavoredUserIds = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -78,7 +80,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const onClickFavored = (favoredUserId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`, {
+		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify({ favoredUserId: favoredUserId }),
@@ -144,7 +146,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					{['tourPro', 'agency'].includes(auth.user.user_type) && (
+					{['tourPro', 'agency'].includes(user.user_type) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -216,7 +218,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					)}
 
-					{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) && (
+					{['tourCaddie', 'houseCaddie'].includes(user.user_type) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -331,13 +333,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						<div className="col-12 col-md">
 							<p className="neoR00_18_rouge">
 								이달의 추천{' '}
-								{['tourPro', 'agency'].includes(auth.user.user_type) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
+								{['tourPro', 'agency'].includes(user.user_type) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
 									'프로'}
 							</p>
 							<p className="neoM00_25_greyish-brown">
-								아직 {['tourPro', 'agency'].includes(auth.user.user_type) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
+								아직 {['tourPro', 'agency'].includes(user.user_type) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
 									'프로'}
 								를 구하지 못했다면?{' '}
 								<span className="neoR00_18_rouge mobiletxt">지금 계약 가능!</span>
@@ -346,7 +348,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						{['tourPro', 'agency'].includes(auth.user.user_type) &&
+						{['tourPro', 'agency'].includes(user.user_type) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
 									<React.Fragment>
@@ -550,7 +552,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 								</div>
 							))}
 
-						{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
+						{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
 							(players.length > 0 ? (
 								players.map((player) => (
 									<React.Fragment>
@@ -992,7 +994,7 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 								<img
 									src={
 										!!user?.profile_type
-											? PROFILE_BUCKET + user.id + '.' + user?.profile_type
+											? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
 											: `/images/noImg.png`
 									}
 									alt="pfImage"
