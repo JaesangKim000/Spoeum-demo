@@ -29,9 +29,6 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			: null,
 	)
 
-	console.log(auth.user)
-	console.log(previewProfileImg)
-
 	useEffect(() => {
 		setValue('profileImg', auth.user.profileImg)
 		setValue('name', auth.user.name)

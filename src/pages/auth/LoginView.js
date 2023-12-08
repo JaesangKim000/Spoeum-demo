@@ -41,7 +41,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('로그인 실패')
 				} else {
 					setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, JSON.stringify(result.user))
-					onChangeAuth(JSON.stringify(result.user))
+					onChangeAuth(result.user)
 					navigate('/matching')
 				}
 			})
