@@ -368,15 +368,22 @@ const ModalCheckUserNumber = ({
 		// TODO: check user number api
 		await fetch(`http://54.180.165.138/common/auth/proMemberCheck.php`, {
 			method: 'POST',
-			body: JSON.stringify({
-				memberArr: [{ tour: tourType, name: userName, memnum: fullMembershipNumber }],
+			headers: {
+				'Content-Type': 'application/x-www-form-urlencoded',
+			},
+			body: new URLSearchParams({
+				memberArr: JSON.stringify([
+					{ tour: tourType, name: userName, memnum: fullMembershipNumber },
+				]),
 			}),
 		})
 			.then(async (response) => {
 				const result = await response.json()
 
+				console.log(result)
+
 				if (result.success === false) {
-					throw new Error()
+					throw new Error(result.message)
 				}
 
 				setValue('checkNum', true)
