@@ -1,13 +1,57 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuthStatus } from '../../utils'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
 
-export const HomeView = ({ ...props }) => {
+export const HomeView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
 	const [popUpVisible, setPopUpVisible] = useState(true)
+
+	const [challenges, setChallenges] = useState([])
+	const [noticeList, setNoticeList] = useState([])
+
+	useEffect(() => {
+		fetchChallenges()
+		fetchNotices()
+	}, [])
+
+	const fetchChallenges = async () =>
+		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				const color = (type) => {
+					if (type === 'KPGA') return '#6495ed'
+					else if (type === 'KLPGA') return '#ecdae3'
+				}
+
+				const challenges = result.map((item) => {
+					return {
+						id: item.id,
+						seq: item.id,
+						title: item.name,
+						start: item.startedAt,
+						end: item.endedAt,
+						color: color(item.type),
+					}
+				})
+				setChallenges(challenges)
+			})
+			.catch((errors) => console.log(errors))
+
+	const fetchNotices = async () =>
+		await fetch(`${API_ENDPOINT}/boards/notice`).then(async (response) => {
+			const result = await response.json()
+			setNoticeList(result)
+		})
 
 	const handleClosePopup = () => setPopUpVisible(false)
 
@@ -42,11 +86,13 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												프로골프 투어에 필요한 전문인력 매칭 플랫폼입니다.
 											</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 									<div
@@ -63,11 +109,13 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												서비스를 제공합니다.
 											</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 									<div data-bs-target="#carousel_1" data-bs-slide-to="2">
@@ -79,11 +127,13 @@ export const HomeView = ({ ...props }) => {
 												국내 유일 투어 캐디
 											</p>
 											<p className="carousel_1Caption_2">양성 프로그램</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 								</ol>
@@ -99,7 +149,7 @@ export const HomeView = ({ ...props }) => {
 							<p className="indexScheduleTitle">KLPGA / KPGA 일정</p>
 							<div className="card card-boxShadow h-100">
 								<div className="card-body">
-									<Calendar events={[]} />
+									<Calendar events={challenges} />
 								</div>
 							</div>
 						</div>
@@ -123,10 +173,13 @@ export const HomeView = ({ ...props }) => {
 									aria-hidden="true"></i>
 							</div>
 							<p className="fontSize-16 color-greyish-two font-M00 cmb-30">
-								공지사항 <span id="noticecnt">5</span>개
+								공지사항 <span id="noticecnt">{noticeList?.length || 0}</span>개
 							</p>
 
-							<Collapse />
+							<Collapse
+								isAuthentication={auth.isAuthentication}
+								dataSource={noticeList}
+							/>
 
 							<div className="pboardcount" id="pboardcount">
 								<a href="javascript: void(0)" className="selected">
@@ -269,8 +322,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 			tabIndex="-1"
 			show={modalVisible}
 			onHide={onClose}
-			size="md"
-			>
+			size="md">
 			<Modal.Body>
 				<div style={{ marginBottom: '16px', textAlign: 'right' }}>
 					<button
@@ -281,11 +333,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 					/>
 				</div>
 				<div style={{ textAlign: 'center' }}>
-					<img
-						src={`/images/applyEducation.jpeg`}
-						alt="img"
-						className="w-100 mb-5rem"
-					/>
+					<img src={`/images/applyEducation.jpeg`} alt="img" className="w-100 mb-5rem" />
 					<a
 						href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
 						target="_blank"

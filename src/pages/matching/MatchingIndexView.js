@@ -15,7 +15,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 		fetchUserInfo()
 
 		if (['tourPro', 'agency'].includes(auth.user.user_type)) fetchTourCaddies()
-
 		if (['tourCaddie', 'houseCaddie'].includes(auth.user.user_type)) fetchPlayers()
 
 		fetchFavoredUserIds()
@@ -997,8 +996,8 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 							<div className="pfBox_imageSquare mb-3">
 								<img
 									src={
-										!!user.profile_type
-											? PROFILE_BUCKET + user.id + '.' + user.profile_type
+										!!user?.profile_type
+											? PROFILE_BUCKET + user.id + '.' + user?.profile_type
 											: `/images/noImg.png`
 									}
 									alt="pfImage"
@@ -1014,7 +1013,7 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 
 					{/*에이전시 일 경우*/}
 					<div className="col cmb-30">
-						<p className="neoM00_20_greyish-brown mb-4">{user.name}</p>
+						<p className="neoM00_20_greyish-brown mb-4">{user?.name}</p>
 
 						{infoColumns(user?.user_type)}
 					</div>

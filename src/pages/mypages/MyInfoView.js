@@ -16,6 +16,7 @@ import {
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -28,8 +29,6 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profile_type
 			: null,
 	)
-
-	console.log(auth.user)
 
 	useEffect(() => {
 		setValue('profileType', auth.user.profile_type)
@@ -62,8 +61,6 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			password: password.length > 0 ? password : null,
 		}
 
-		console.log(input)
-
 		// // TODO : updateUserInfo
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
@@ -77,11 +74,13 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				} else {
 					await uploadS3(auth.user.id, 'profile', convertedProfile)
 
+					handleMessageModalOpen('저장되었습니다.')
 					fetchUserInfo(auth.user.id)
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
+				handleMessageModalOpen('저장에 실패했습니다.')
 				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
 			})
 	}
@@ -157,6 +156,9 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 
 	const [withDrawModalVisible, setWithDrawModalVisible] = useState(false)
 
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
 	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
 	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
 
@@ -165,6 +167,15 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 
 	const handleWithDrawModalOpen = () => setWithDrawModalVisible(true)
 	const handleWithDrawModalClose = () => setWithDrawModalVisible(false)
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
 
 	return (
 		<div className="wrap form_page pro_form register_page">
@@ -379,6 +390,12 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				modalVisible={withDrawModalVisible}
 				destroyUser={destroyUser}
 				onClose={handleWithDrawModalClose}
+			/>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
 			/>
 		</div>
 	)
