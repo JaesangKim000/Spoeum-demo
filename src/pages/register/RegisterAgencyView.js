@@ -51,15 +51,17 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { businessLicense, businessLicenseFileName, ...additionalFields } = data
+		const { businessLicense, corporationRepresentativeName, ...additionalFields } = data
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		!!businessLicense && (await uploadS3(businessLicenseFileName, 'business', businessLicense))
+		!!businessLicense &&
+			(await uploadS3(corporationRepresentativeName, 'business', businessLicense))
 
 		const input = {
 			userType: 'agency',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			businessLicence: businessLicenseFileName + '.pdf',
+			businessLicence: corporationRepresentativeName + '.pdf',
+			corporationRepresentativeName,
 			...basicFields,
 			...additionalFields,
 		}
@@ -167,9 +169,8 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 										type="text"
 										className="form-control underbarInput w-100"
 										id="rgPro002_ceoName"
-										name="ceoName"
 										placeholder="대표자 이름을 입력해 주세요."
-										{...register('businessLicenseFileName', {
+										{...register('corporationRepresentativeName', {
 											required: true,
 										})}
 									/>
