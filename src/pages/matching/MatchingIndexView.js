@@ -4,7 +4,7 @@ import { Calendar } from '../../components'
 import { Accordion } from 'react-bootstrap'
 import { FETCH_HEADER_OPTIONS, getMatchTypeOptions, useAuthStatus, userTypes } from '../../utils'
 
-export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
+export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [players, setPlayers] = useState([])
 	const [caddies, setCaddies] = useState([])
@@ -82,15 +82,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 
 	const currentYear = new Date().getFullYear()
 
-	console.log(favoredUserIds)
-
 	return (
 		<div className="wrap matching form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row align-items-stretch">
 						<div className="col-12 col-md-6 cmb-40">
-							<MyInfo user={auth.user} />
+							<MyInfo PROFILE_BUCKET={PROFILE_BUCKET} user={auth.user} />
 						</div>
 
 						<div className="col-12 col-md-6 cmb-40">
@@ -345,8 +343,15 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex">
 													<div className="cardImage_caddie">
 														<img
-															src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
-															alt="profileImage"
+															src={
+																caddie.profileType
+																	? PROFILE_BUCKET +
+																	  caddie.user.id +
+																	  '.' +
+																	  caddie.user.profile_type
+																	: `/images/noImg.png`
+															}
+															alt={caddie.user.name}
 														/>
 													</div>
 													<div className="card-body mobile-card-body">
@@ -434,8 +439,15 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex">
 													<div className="cardImage_caddie_mb">
 														<img
-															src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
-															alt="profileImage"
+															src={
+																caddie.profileType
+																	? PROFILE_BUCKET +
+																	  caddie.user.id +
+																	  '.' +
+																	  caddie.user.profile_type
+																	: `/images/noImg.png`
+															}
+															alt={caddie.user.name}
 														/>
 													</div>
 													<div className="card-body mobile-card-body">
@@ -535,8 +547,15 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex">
 													<div className="cardImage_caddie">
 														<img
-															src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
-															alt="profileImage"
+															src={
+																player.profileType
+																	? PROFILE_BUCKET +
+																	  player.user.id +
+																	  '.' +
+																	  player.user.profile_type
+																	: `/images/noImg.png`
+															}
+															alt={player.user.name}
 														/>
 													</div>
 													<div className="card-body mobile-card-body">
@@ -606,8 +625,15 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												<div className="d-flex">
 													<div className="cardImage_caddie_mb">
 														<img
-															src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
-															alt="profileImage"
+															src={
+																player.profileType
+																	? PROFILE_BUCKET +
+																	  player.user.id +
+																	  '.' +
+																	  player.user.profile_type
+																	: `/images/noImg.png`
+															}
+															alt={player.user.name}
 														/>
 													</div>
 													<div className="card-body mobile-card-body">
@@ -679,25 +705,25 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 							))}
 					</div>
 
-					<div className="d-flex justify-content-center cmb-30">
-						{['tourPro', 'agency'].includes(auth.user.userType) && (
-							<Link
-								to="agency_caddie_list_001.php"
-								className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">
-								<span className="font-SB00">{caddies.length}명의 캐디</span>{' '}
-								전체보기
-							</Link>
-						)}
+					{/*<div className="d-flex justify-content-center cmb-30">*/}
+					{/*	{['tourPro', 'agency'].includes(auth.user.userType) && (*/}
+					{/*		<Link*/}
+					{/*			to="agency_caddie_list_001.php"*/}
+					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
+					{/*			<span className="font-SB00">{caddies.length}명의 캐디</span>{' '}*/}
+					{/*			전체보기*/}
+					{/*		</Link>*/}
+					{/*	)}*/}
 
-						{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (
-							<Link
-								to="agency_caddie_list_001.php"
-								className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">
-								<span className="font-SB00">{caddies.length}명의 프로</span>{' '}
-								전체보기
-							</Link>
-						)}
-					</div>
+					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (*/}
+					{/*		<Link*/}
+					{/*			to="agency_caddie_list_001.php"*/}
+					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
+					{/*			<span className="font-SB00">{players.length}명의 프로</span>{' '}*/}
+					{/*			전체보기*/}
+					{/*		</Link>*/}
+					{/*	)}*/}
+					{/*</div>*/}
 
 					{/*구인공고 리스트*/}
 					<p className="indexScheduleTitle">구인공고 리스트</p>
@@ -789,7 +815,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	)
 }
 
-const MyInfo = ({ user, ...props }) => {
+const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 	const currentYear = new Date().getFullYear()
 
 	const infoColumns = (userType) => {
@@ -937,7 +963,14 @@ const MyInfo = ({ user, ...props }) => {
 					<div className="col-auto cmb-30">
 						<div className="pfBox_imageOuter">
 							<div className="pfBox_imageSquare mb-3">
-								<img src={`/images/noImg.png`} alt="pfImage" />
+								<img
+									src={
+										!!user.profileType
+											? PROFILE_BUCKET + user.id + '.' + user.profileType
+											: `/images/noImg.png`
+									}
+									alt="pfImage"
+								/>
 							</div>
 						</div>
 						<Link to="/mypages/info">

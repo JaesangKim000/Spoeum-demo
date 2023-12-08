@@ -47,6 +47,7 @@ import { RequireAuth, useAuthStatus } from './utils'
 
 function APP() {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+	const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
 
 	const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
 	const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
@@ -93,7 +94,10 @@ function APP() {
 					path="/mypages/info"
 					element={
 						<RequireAuth>
-							<MyInfoView API_ENDPOINT={API_ENDPOINT} />
+							<MyInfoView
+								API_ENDPOINT={API_ENDPOINT}
+								PROFILE_BUCKET={PROFILE_BUCKET}
+							/>
 						</RequireAuth>
 					}
 				/>
@@ -266,7 +270,7 @@ function APP() {
 					path="/matching"
 					element={
 						<RequireAuth>
-							<MatchingIndexView API_ENDPOINT={API_ENDPOINT} />
+							<MatchingIndexView API_ENDPOINT={API_ENDPOINT} PROFILE_BUCKET={PROFILE_BUCKET}/>
 						</RequireAuth>
 					}
 				/>
