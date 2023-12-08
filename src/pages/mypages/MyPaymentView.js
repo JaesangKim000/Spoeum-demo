@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { changeStyleColor, DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from '../../utils'
-import { type } from '@testing-library/user-event/dist/type'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, useAuthStatus } from '../../utils'
+import moment from "moment";
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
@@ -18,15 +20,13 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchPayments = async () => {
-		const userId = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME).id
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user?.id}/payment`)
+			.then(async (response) => {
+				const result = await response.json()
 
-		// await fetch(`${API_ENDPOINT}/users/my-page/${user?.id}/point`)
-		// 	.then(async (response) => {
-		// 		const result = await response.json()
-		//
-		// 		setPayments(result)
-		// 	})
-		// 	.catch((errors) => console.log(errors))
+				setPayments(result)
+			})
+			.catch((errors) => console.log(errors))
 	}
 
 	const searchPayment = (data) => {
@@ -65,7 +65,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap pro_form form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="cmb-30 pro_my_title_text">결제/포인트 이용 내역</div>
+					<div className="cmb-30 pro_my_title_text">결제 내역</div>
 
 					<div className="row cmb-30 align-items-end">
 						<div className="col-auto cmb-10">
@@ -148,12 +148,14 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 							<tbody id="pointTableBody">
 								{payments?.map((item) => (
 									<tr>
-										<th>{getMatchLabel(item?.type)}</th>
-										<th>{item?.created_at}</th>
-										<th>{`${item?.contract?.name}님과 ...`}</th>
-										<th>{`${item?.point}포인트 사용`}</th>
+										<th>포인트 충전</th>
+										<th>
+											{moment(item?.created_at).format('YYYY-MM-DD HH:mm:ss')}
+										</th>
+										<th></th>
+										<th>구매</th>
 										<th>{item?.contract?.name}</th>
-										<th>{item?.point}</th>
+										<th>{item?.purchase_amount}</th>
 									</tr>
 								))}
 							</tbody>
