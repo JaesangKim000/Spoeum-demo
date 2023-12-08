@@ -7,15 +7,7 @@ import interactionPlugin from '@fullcalendar/interaction'
 export const Calendar = ({ events, ...props }) => {
 	const today = new Date()
 
-	console.log(events)
-
 	const onClickDate = (info) => {
-		document
-			.getElementById('scheduleCalendar')
-			.querySelectorAll('.fc-daygrid-day')
-			.forEach((t) => {
-				t.style.backgroundColor = 'transparent'
-			})
 		info.dayEl.style.backgroundColor = '#FFC3C3AA'
 	}
 
