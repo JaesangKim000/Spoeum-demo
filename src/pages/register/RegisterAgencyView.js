@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { convertURLtoFile, getFileExt, uploadS3, useAuthStatus } from '../../utils'
+import { convertURLtoFile, getFileExt, REG_EMAIL, uploadS3, useAuthStatus } from '../../utils'
 import Modal from 'react-bootstrap/Modal'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
@@ -202,12 +202,16 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 									<div className="d-flex w-100">
 										<input
 											type="text"
-											name="taxEmail"
 											className="form-control underbarInput"
 											id="rg002_taxEmail"
 											placeholder="세금계산서 이메일을 입력해 주세요."
-											onKeyUp="validationFunc(this)"
-											required=""
+											{...register('taxEmail', {
+												required: true,
+												pattern: {
+													value: REG_EMAIL,
+													message: '이메일을 정확히 입력하세요.',
+												},
+											})}
 										/>
 									</div>
 								</div>
