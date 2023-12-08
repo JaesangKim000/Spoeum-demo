@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
 
 	const onChange = (user) => {
 		if (!isEmpty(user)) {
-			setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, user)
+			setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, JSON.stringify(user))
 			setAuthState({ state: 'loaded', isAuthentication: true, user })
 		} else {
 			setAuthState({ state: 'loaded', isAuthentication: false })
@@ -24,7 +24,8 @@ export const AuthProvider = ({ children }) => {
 	useEffect(() => {
 		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
-		onChange(JSON.parse(user))
+		const parsedData = JSON.parse(user)
+		onChange(parsedData)
 	}, [])
 
 	return (
