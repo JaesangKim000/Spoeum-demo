@@ -8,11 +8,14 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [players, setPlayers] = useState([])
 	const [caddies, setCaddies] = useState([])
+	const [favoredUserIds, setFavoredUserIds] = useState([])
 
 	useEffect(() => {
 		if (['tourPro', 'agency'].includes(auth.user.userType)) fetchTourCaddies()
 
 		if (['tourCaddie', 'houseCaddie'].includes(auth.user.userType)) fetchPlayers()
+
+		fetchFavoredUserIds()
 	}, [])
 
 	const fetchPlayers = async () => {
@@ -37,6 +40,20 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 				setCaddies(result)
 			})
 			.catch((errors) => setCaddies([]))
+	}
+
+	const fetchFavoredUserIds = async () => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const ids = result.map((item) => item.favored_id)
+
+				setFavoredUserIds(ids)
+			})
+			.catch((errors) => setFavoredUserIds([]))
 	}
 
 	const searchUser = () => {}
@@ -64,6 +81,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const currentYear = new Date().getFullYear()
+
+	console.log(favoredUserIds)
 
 	return (
 		<div className="wrap matching form_page">
@@ -351,7 +370,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 															</div>
 															<div>
 																<img
-																	src={`/images/pro-main-001-like-01.png`}
+																	src={`/images/${
+																		favoredUserIds.includes(
+																			caddie.user_id,
+																		)
+																			? 'pro-main-001-like-02.png'
+																			: 'pro-main-001-like-01.png'
+																	}`}
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
@@ -434,7 +459,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 															</div>
 															<div>
 																<img
-																	src={`/images/pro-main-001-like-01.png`}
+																	src={`/images/${
+																		favoredUserIds.includes(
+																			caddie.user_id,
+																		)
+																			? 'pro-main-001-like-02.png'
+																			: 'pro-main-001-like-01.png'
+																	}`}
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
@@ -521,7 +552,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 															</div>
 															<div className="">
 																<img
-																	src={`/images/pro-main-001-like-01.png`}
+																	src={`/images/${
+																		favoredUserIds.includes(
+																			player.user_id,
+																		)
+																			? 'pro-main-001-like-02.png'
+																			: 'pro-main-001-like-01.png'
+																	}`}
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
@@ -586,7 +623,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 															</div>
 															<div className="">
 																<img
-																	src={`/images/pro-main-001-like-01.png`}
+																	src={`/images/${
+																		favoredUserIds.includes(
+																			player.user_id,
+																		)
+																			? 'pro-main-001-like-02.png'
+																			: 'pro-main-001-like-01.png'
+																	}`}
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
