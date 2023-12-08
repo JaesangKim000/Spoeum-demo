@@ -180,7 +180,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => onChangeTourType('KPGA')}>
+												// onClick={() => onChangeTourType('KPGA')}
+											>
 												<img
 													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
@@ -207,7 +208,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												onClick={() => onChangeTourType('KLPGA')}>
+												// onClick={() => onChangeTourType('KLPGA')}
+											>
 												<img
 													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
