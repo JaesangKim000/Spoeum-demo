@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
+	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
+	getFileExt,
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
+	uploadS3,
 	useAuthStatus,
 } from '../../utils'
 
@@ -59,6 +62,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return acc
 		}, {})
 
+		const convertedProfile = await convertURLtoFile(profileImg)
 		const dailySalaryPerOfficialMatch = parsePriceToNumber(
 			additionalFields.dailySalaryPerOfficialMatch,
 		)
@@ -68,6 +72,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = {
 			userType: 'houseCaddie',
+			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
 			...basicFields,
 			...additionalFields,
 			dailySalaryPerOfficialMatch,
@@ -86,6 +91,8 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
+					await uploadS3(result.id, 'profile', convertedProfile)
+
 					localStorage.clear()
 					navigate('/login')
 				}

@@ -1,10 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 
-import {changeStyleColor, convertURLtoFile, FETCH_HEADER_OPTIONS, uploadS3, useAuthStatus} from '../../utils'
-import { MessageModal } from '../../components/MessageModal'
+import {
+	changeStyleColor,
+	convertURLtoFile,
+	FETCH_HEADER_OPTIONS,
+	getFileExt,
+	uploadS3,
+	useAuthStatus,
+} from '../../utils'
+import { MessageModal } from '../../components'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -44,10 +51,19 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ceoName, ...additionalFields } = data
-		const input = { userType: 'tourPro', ...basicFields, ...additionalFields }
+		const { businessLicense, businessLicenseFileName, ...additionalFields } = data
 
-		// TODO: create player
+		const convertedProfile = await convertURLtoFile(profileImg)
+		!!businessLicense && (await uploadS3(businessLicenseFileName, 'business', businessLicense))
+
+		const input = {
+			userType: 'tourPro',
+			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
+			businessLicence: businessLicenseFileName + '.pdf',
+			...basicFields,
+			...additionalFields,
+		}
+
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -59,8 +75,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					const converted = await convertURLtoFile(profileImg)
-					uploadS3(result.id, 'profile', converted)
+					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
 					navigate('/login')
@@ -109,9 +124,11 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	// modal
+
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 	const [fullMembershipNumberModalVisible, setFullMembershipNumberModalVisible] = useState(false)
+	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 
 	const handleMessageModalClose = () => {
 		setMessageModalContent('')
@@ -121,6 +138,9 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 
 	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
 	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
+
+	const handleBusinessLicenseModalOpen = () => setBusinessLicenseModalVisible(true)
+	const handleBusinessLicenseModalClose = () => setBusinessLicenseModalVisible(false)
 
 	return (
 		<div className="wrap register_page form_page">
@@ -160,8 +180,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												// onClick={() => onChangeTourType('KPGA')}
-											>
+												onClick={() => onChangeTourType('KPGA')}>
 												<img
 													src={`/images/register-pro-002-kpgalogo.png`}
 													alt="KPGA"
@@ -188,8 +207,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 															? 'var(--spruce)'
 															: 'var(--white-four)',
 												}}
-												// onClick={() => onChangeTourType('KLPGA')}
-											>
+												onClick={() => onChangeTourType('KLPGA')}>
 												<img
 													src={`/images/register-pro-002-klpgalogo.png`}
 													alt="KLPGA"
@@ -258,8 +276,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 											type="button"
 											className="btn btn-light rgPro002_addCBPR"
 											id="rgPro002_addCBPR"
-											data-bs-toggle="modal"
-											data-bs-target="#addSBPRModal">
+											onClick={handleBusinessLicenseModalOpen}>
 											등록하기
 										</button>
 										<input
@@ -273,7 +290,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										className="form-control underbarInput w-100 mb-5"
 										id="rgPro002_ceoName"
 										name="ceoName"
-										{...register('ceoName')}
+										{...register('businessLicenseFileName')}
 										placeholder="대표자 이름을 입력해 주세요."
 									/>
 									<div className="col-12">
@@ -294,19 +311,33 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			<ModalCheckUserNumber
 				API_ENDPOINT={API_ENDPOINT}
 				modalVisible={fullMembershipNumberModalVisible}
+				tourType={getValues('tourType')}
 				setUserNumber={setValue}
 				onClose={handleFullMembershipNumberModalClose}
 			/>
 
-			<ModalAddSBPR API_ENDPOINT={API_ENDPOINT} setSBPR={setValue} />
+			<ModalAddSBPR
+				API_ENDPOINT={API_ENDPOINT}
+				modalVisible={businessLicenseModalVisible}
+				setSBPR={setValue}
+				onClose={handleBusinessLicenseModalClose}
+			/>
 		</div>
 	)
 }
 
-const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClose, ...props }) => {
+const ModalCheckUserNumber = ({
+	API_ENDPOINT,
+	modalVisible,
+	tourType,
+	setUserNumber,
+	onClose,
+	...props
+}) => {
 	const {
 		register,
 		getValues,
+		setValue,
 		reset,
 		setError,
 		clearErrors,
@@ -320,25 +351,46 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 		onCloseModal()
 	}
 
+	const onInvalid = (errors) => {
+		if (!!errors.fullMembershipNumber) {
+			handleMessageModalOpen(errors.fullMembershipNumber.message)
+		} else if (!!errors.checkNum) {
+			handleMessageModalOpen(errors.checkNum.message)
+		}
+	}
+
 	const checkUserNumber = async () => {
 		const fullMembershipNumber = getValues('fullMembershipNumber')
 
+		const userName = JSON.parse(localStorage.getItem('basicInfo')).name
+		console.log(userName)
+
 		// TODO: check user number api
-		await fetch(`${API_ENDPOINT}/users/player/${fullMembershipNumber}`, { method: 'GET' })
+		await fetch(`http://54.180.165.138/common/auth/proMemberCheck.php`, {
+			method: 'POST',
+			body: JSON.stringify({
+				memberArr: [{ tour: tourType, name: userName, memnum: fullMembershipNumber }],
+			}),
+		})
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success) {
-					clearErrors('fullMembershipNumber')
-				} else {
-					setError('fullMembershipNumber', {
-						type: 'custom',
-						message: '해당하는 회원의 정보가 없습니다.',
-					})
-					handleMessageModalOpen('해당하는 회원의 정보가 없습니다.')
+				if (result.success === false) {
+					throw new Error()
 				}
+
+				setValue('checkNum', true)
+				clearErrors('fullMembershipNumber')
 			})
-			.catch((errors) => console.log('errors', errors))
+			.catch((errors) => {
+				console.log('errors', errors)
+
+				setError('fullMembershipNumber', {
+					type: 'custom',
+					message: '해당하는 회원의 정보가 없습니다.',
+				})
+				handleMessageModalOpen('해당하는 회원의 정보가 없습니다.')
+			})
 	}
 
 	const onCloseModal = () => {
@@ -382,18 +434,31 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 					/>
 				</Modal.Header>
 				<Modal.Body className="modal-body">
-					<form onSubmit={handleSubmit(onSubmit)}>
+					<form onSubmit={handleSubmit(onSubmit, onInvalid)}>
 						<p className="rgPro002_addSBPRLabel">정회원 번호</p>
 						<div className="d-flex justify-content-between align-items-center mb-5">
 							<input
 								id="rgPro002_userNumberInput"
-								type="text"
+								type="number"
 								className="form-control underbarInput"
 								placeholder="정회원 번호를 입력해 주세요."
 								{...register('fullMembershipNumber', {
 									required: true,
 								})}
 							/>
+
+							<input
+								id="rg002_checkId"
+								type="checkbox"
+								className="d-none"
+								{...register('checkNum', {
+									value: false,
+									validate: (checkNum) => {
+										return checkNum || '정회원 번호를 확인해 주세요.'
+									},
+								})}
+							/>
+
 							<button
 								type="button"
 								className="btn btn-outline-dark rgPro002_checkUserNumberButton"
@@ -420,88 +485,78 @@ const ModalCheckUserNumber = ({ API_ENDPOINT, modalVisible, setUserNumber, onClo
 	)
 }
 
-const ModalAddSBPR = ({ API_ENDPOINT, setSBPR, ...props }) => {
-	const {
-		register,
-		watch,
-		getValues,
-		setValue,
-		setError,
-		handleSubmit,
-		formState: { isSubmitting, isSubmitted, errors },
-	} = useForm({ mode: 'onBlur' })
+const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }) => {
+	const inputFile = useRef(null)
+	const [businessLicense, setBusinessLicense] = useState(null)
 
-	const onSubmit = (data) => {
-		setSBPR('businessLicense', data.palyerMembershipNumber)
+	const onSubmit = () => {
+		// console.log(businessLicense)
+		setSBPR('businessLicense', businessLicense)
+		onClose()
+	}
 
-		// TODO: closeModal
+	const handleUploadedFile = (event) => {
+		const file = event.target.files[0]
+
+		setBusinessLicense(file)
 	}
 
 	return (
-		<div
-			className="modal fade"
+		<Modal
 			id="addSBPRModal"
-			data-bs-backdrop="static"
+			show={modalVisible}
+			backdrop="static"
 			tabIndex={-1}
+			size="lg"
 			aria-labelledby="addSBPRModalLabel"
 			aria-hidden="true">
-			<div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-				<div className="modal-content">
-					<div className="modal-header border-0">
-						<p className="modal-title w-100" id="staticBackdropLabel">
-							사업자 등록증 등록하기
-						</p>
+			<Modal.Header className="border-0">
+				<p className="modal-title w-100" id="staticBackdropLabel">
+					사업자 등록증 등록하기
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+
+			<Modal.Body className="modal-body">
+				<p className="rgPro002_addSBPRLabel">사업자 등록증</p>
+				<div className="d-flex justify-content-between align-items-center mb-5">
+					<input
+						type="file"
+						className="form-control d-none"
+						id="rgPro002_uploadFileInput"
+						accept=".pdf"
+						onChange={handleUploadedFile}
+						ref={(el) => {
+							inputFile.current = el
+						}}
+					/>
+					<label className="form-label d-flex w-100" htmlFor="rgPro002_uploadFileInput">
+						<input
+							id="rgPro002_uploadTextInput"
+							type="text"
+							className="form-control underbarInput rgPro002_fileInput"
+							placeholder="파일 찾아보기"
+							readOnly
+							value={!!businessLicense ? businessLicense.name : ''}
+						/>
 						<button
 							type="button"
-							className="btn-close"
-							data-bs-dismiss="modal"
-							aria-label="Close"></button>
-					</div>
-					<div className="modal-body">
-						<form onSubmit={handleSubmit(onSubmit)}>
-							<p className="rgPro002_addSBPRLabel">사업자 등록증</p>
-							<div className="d-flex justify-content-between align-items-center mb-5">
-								<input
-									type="file"
-									className="form-control d-none"
-									id="rgPro002_uploadFileInput"
-									{...register('businessLicense', {
-										required: true,
-									})}
-								/>
-								<label
-									className="form-label d-flex w-100"
-									htmlFor="rgPro002_uploadFileInput">
-									<input
-										id="rgPro002_uploadTextInput"
-										type="text"
-										className="form-control underbarInput rgPro002_fileInput"
-										placeholder="파일 찾아보기"
-										readOnly
-									/>
-									<button
-										type="button"
-										className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput">
-										업로드
-									</button>
-								</label>
-							</div>
-							<p className="rgPro002_doneUploadText">
-								<u></u>가 등록되었습니다.
-							</p>
-							<div className="d-flex justify-content-center">
-								<button className="btn btn-danger rgPro002_delButton">삭제</button>
-							</div>
-							<button
-								id="rgPro002_addCBPRButton"
-								type="submit"
-								className="btn btn-dark registerNextButton">
-								등록하기
-							</button>
-						</form>
-					</div>
+							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							onClick={() => {
+								inputFile.current.click()
+							}}>
+							업로드
+						</button>
+					</label>
 				</div>
-			</div>
-		</div>
+				<button
+					id="rgPro002_addCBPRButton"
+					type="button"
+					className="btn btn-dark registerNextButton"
+					onClick={onSubmit}>
+					등록하기
+				</button>
+			</Modal.Body>
+		</Modal>
 	)
 }

@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { useAuthStatus } from '../../utils'
+import { convertURLtoFile, getFileExt, uploadS3, useAuthStatus } from '../../utils'
+import Modal from 'react-bootstrap/Modal'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -10,6 +11,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 
 	const {
 		register,
+		setValue,
 		handleSubmit,
 		formState: { isSubmitting, isSubmitted, errors },
 	} = useForm({
@@ -49,9 +51,18 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { ...additionalFields } = data
+		const { businessLicense, businessLicenseFileName, ...additionalFields } = data
 
-		const input = { userType: 'agency', ...basicFields, ...additionalFields }
+		const convertedProfile = await convertURLtoFile(profileImg)
+		!!businessLicense && (await uploadS3(businessLicenseFileName, 'business', businessLicense))
+
+		const input = {
+			userType: 'agency',
+			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
+			businessLicence: businessLicenseFileName + '.pdf',
+			...basicFields,
+			...additionalFields,
+		}
 
 		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/agency`, {
@@ -97,6 +108,12 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		setAgencyPlayers(players)
 	}
 
+	// modal
+	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
+
+	const handleBusinessLicenseModalOpen = () => setBusinessLicenseModalVisible(true)
+	const handleBusinessLicenseModalClose = () => setBusinessLicenseModalVisible(false)
+
 	return (
 		<div className="wrap form_page register_page">
 			<div className="content_area">
@@ -135,8 +152,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 										type="button"
 										className="btn btn-light rgPro002_addCBPR"
 										id="rgPro002_addCBPR"
-										data-bs-toggle="modal"
-										data-bs-target="#addSBPRModal">
+										onClick={handleBusinessLicenseModalOpen}>
 										등록하기
 									</button>
 
@@ -153,7 +169,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 										id="rgPro002_ceoName"
 										name="ceoName"
 										placeholder="대표자 이름을 입력해 주세요."
-										{...register('corporationRepresentativeName', {
+										{...register('businessLicenseFileName', {
 											required: true,
 										})}
 									/>
@@ -304,6 +320,89 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 					</form>
 				</div>
 			</div>
+
+			<ModalAddSBPR
+				API_ENDPOINT={API_ENDPOINT}
+				modalVisible={businessLicenseModalVisible}
+				setSBPR={setValue}
+				onClose={handleBusinessLicenseModalClose}
+			/>
 		</div>
+	)
+}
+
+const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }) => {
+	const inputFile = useRef(null)
+	const [businessLicense, setBusinessLicense] = useState(null)
+
+	const onSubmit = () => {
+		// console.log(businessLicense)
+		setSBPR('businessLicense', businessLicense)
+		onClose()
+	}
+
+	const handleUploadedFile = (event) => {
+		const file = event.target.files[0]
+
+		setBusinessLicense(file)
+	}
+
+	return (
+		<Modal
+			id="addSBPRModal"
+			show={modalVisible}
+			backdrop="static"
+			tabIndex={-1}
+			size="lg"
+			aria-labelledby="addSBPRModalLabel"
+			aria-hidden="true">
+			<Modal.Header className="border-0">
+				<p className="modal-title w-100" id="staticBackdropLabel">
+					사업자 등록증 등록하기
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+
+			<Modal.Body className="modal-body">
+				<p className="rgPro002_addSBPRLabel">사업자 등록증</p>
+				<div className="d-flex justify-content-between align-items-center mb-5">
+					<input
+						type="file"
+						className="form-control d-none"
+						id="rgPro002_uploadFileInput"
+						accept=".pdf"
+						onChange={handleUploadedFile}
+						ref={(el) => {
+							inputFile.current = el
+						}}
+					/>
+					<label className="form-label d-flex w-100" htmlFor="rgPro002_uploadFileInput">
+						<input
+							id="rgPro002_uploadTextInput"
+							type="text"
+							className="form-control underbarInput rgPro002_fileInput"
+							placeholder="파일 찾아보기"
+							readOnly
+							value={!!businessLicense ? businessLicense.name : ''}
+						/>
+						<button
+							type="button"
+							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							onClick={() => {
+								inputFile.current.click()
+							}}>
+							업로드
+						</button>
+					</label>
+				</div>
+				<button
+					id="rgPro002_addCBPRButton"
+					type="button"
+					className="btn btn-dark registerNextButton"
+					onClick={onSubmit}>
+					등록하기
+				</button>
+			</Modal.Body>
+		</Modal>
 	)
 }

@@ -8,7 +8,11 @@ export const convertURLtoFile = async (url) => {
 	return new File([data], `temp.${ext}`, metadata)
 }
 
-export const uploadS3 = (userId, type, file) => {
+export const getFileExt = (file) => {
+	return file.type.split('/').pop() || null
+}
+
+export const uploadS3 = async (userId, type, file) => {
 	const REGION = process.env.REACT_APP_S3_REGION
 	const ACCESS_KEY_ID = process.env.REACT_APP_S3_ACCESS_KEY_ID
 	const SECRET_ACCESS_KEY_ID = process.env.REACT_APP_S3_SECRET_ACCESS_KEY_ID
@@ -32,12 +36,15 @@ export const uploadS3 = (userId, type, file) => {
 		},
 	})
 
-	upload
+	const data = await upload
 		.promise()
-		.then((value) => {
-			console.log(value)
+		.then((data) => {
+			console.log(data)
+			return data.Location
 		})
 		.catch((errors) => {
 			console.log(errors)
 		})
+
+	return data
 }
