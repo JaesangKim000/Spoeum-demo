@@ -9,7 +9,7 @@ export const AgencyManagementView = ({ API_ENDPOINT, ...props }) => {
 	const [agencies, setAgencies] = useState([])
 
 	useEffect(() => {
-		if (auth.user.userType !== 'tourPro') {
+		if (auth.user.user_type !== 'tourPro') {
 			navigate('/')
 		}
 	}, [])

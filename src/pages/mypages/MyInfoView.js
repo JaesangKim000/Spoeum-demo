@@ -24,16 +24,18 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const [previewProfileImg, setPreviewProfileImg] = useState(
-		!!auth.user.profileType
-			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profileType
+		!!auth.user.profile_type
+			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profile_type
 			: null,
 	)
 
+	console.log(auth.user)
+
 	useEffect(() => {
-		setValue('profileImg', auth.user.profileImg)
+		setValue('profileType', auth.user.profile_type)
 		setValue('name', auth.user.name)
-		setValue('lastName', auth.user.lastName)
-		setValue('firstName', auth.user.firstName)
+		setValue('lastName', auth.user.last_name)
+		setValue('firstName', auth.user.first_name)
 		setValue('phone', auth.user.phone)
 	}, [])
 
