@@ -90,13 +90,17 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success) {
+				if (result.success === false) {
+					new Error('회원 탈퇴 실패')
+				} else {
 					removeCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+					onChangeAuth()
 					navigate('/')
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
+				handleMessageModalOpen('회원 탈퇴를 실패했습니다.')
 			})
 	}
 
