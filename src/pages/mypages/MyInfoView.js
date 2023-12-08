@@ -42,7 +42,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				onChangeAuth(result)
+				onChangeAuth(JSON.stringify(result))
 			})
 			.catch((errors) => {
 				console.log(errors)
