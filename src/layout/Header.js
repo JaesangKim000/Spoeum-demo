@@ -318,7 +318,7 @@ export const Header = ({ ...props }) => {
 
 											<Link to={'/mypages/contract-info'}>
 												<div className="msm_subMenuItem">
-													<p>계약 정보 수정</p>보
+													<p>계약 정보 수정</p>
 												</div>
 											</Link>
 
