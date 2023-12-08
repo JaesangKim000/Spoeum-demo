@@ -1,15 +1,57 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStatus } from '../../utils'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
 
-export const HomeView = ({ ...props }) => {
+export const HomeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
 	const [popUpVisible, setPopUpVisible] = useState(true)
+
+	const [challenges, setChallenges] = useState([])
+	const [noticeList, setNoticeList] = useState([])
+
+	useEffect(() => {
+		fetchChallenges()
+		fetchNotices()
+	}, [])
+
+	const fetchChallenges = async () =>
+		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				const color = (type) => {
+					if (type === 'KPGA') return '#6495ed'
+					else if (type === 'KLPGA') return '#ecdae3'
+				}
+
+				const challenges = result.map((item) => {
+					return {
+						id: item.id,
+						seq: item.id,
+						title: item.name,
+						start: item.startedAt,
+						end: item.endedAt,
+						color: color(item.type),
+					}
+				})
+				setChallenges(challenges)
+			})
+			.catch((errors) => console.log(errors))
+
+	const fetchNotices = async () =>
+		await fetch(`${API_ENDPOINT}/boards/notice`).then(async (response) => {
+			const result = await response.json()
+			setNoticeList(result)
+		})
 
 	const handleClosePopup = () => setPopUpVisible(false)
 
@@ -107,7 +149,7 @@ export const HomeView = ({ ...props }) => {
 							<p className="indexScheduleTitle">KLPGA / KPGA 일정</p>
 							<div className="card card-boxShadow h-100">
 								<div className="card-body">
-									<Calendar events={[]} />
+									<Calendar events={challenges} />
 								</div>
 							</div>
 						</div>
@@ -131,10 +173,13 @@ export const HomeView = ({ ...props }) => {
 									aria-hidden="true"></i>
 							</div>
 							<p className="fontSize-16 color-greyish-two font-M00 cmb-30">
-								공지사항 <span id="noticecnt">5</span>개
+								공지사항 <span id="noticecnt">{noticeList?.length || 0}</span>개
 							</p>
 
-							<Collapse />
+							<Collapse
+								isAuthentication={auth.isAuthentication}
+								dataSource={noticeList}
+							/>
 
 							<div className="pboardcount" id="pboardcount">
 								<a href="javascript: void(0)" className="selected">
