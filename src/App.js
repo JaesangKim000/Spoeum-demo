@@ -57,25 +57,23 @@ function APP() {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	useEffect(() => {
-		fetchUserInfo()
+		fetchUserInfo().then()
 	}, [location])
 
 	const fetchUserInfo = async () => {
-		if (!!auth.isAuthentication) {
-			await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}`)
-				.then(async (response) => {
-					const result = await response.json()
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
 
-					if (result.success === false) {
-						throw new Error(result.message)
-					} else {
-						onChangeAuth(JSON.stringify(result))
-					}
-				})
-				.catch((errors) => {
-					console.log(errors)
-				})
-		}
+				if (result.success === false) {
+					throw new Error(result.message)
+				} else {
+					onChangeAuth(JSON.stringify(result))
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	return (

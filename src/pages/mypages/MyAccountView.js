@@ -46,6 +46,8 @@ export const MyAccountView = ({ API_ENDPOINT, ...props }) => {
 				}
 
 				setAccount(result)
+
+
 			})
 			.catch((errors) => {})
 	}

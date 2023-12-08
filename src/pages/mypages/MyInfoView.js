@@ -29,8 +29,6 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 			: null,
 	)
 
-	console.log(auth.user)
-
 	useEffect(() => {
 		setValue('profileType', auth.user.profile_type)
 		setValue('name', auth.user.name)
