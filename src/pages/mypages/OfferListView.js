@@ -29,12 +29,12 @@ export const OfferListView = ({ ...props }) => {
 							</div>
 						</div>
 						<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
-							<a
+							<Link
+								to={'/recruits'}
 								className="btn btn-white-three pb-4 pt-4"
-								style={{ width: '80%' }}
-								href="recruit_main.html">
+								style={{ width: '80%' }}>
 								구인공고 바로가기 &gt;
-							</a>
+							</Link>
 						</div>
 						{/*<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size"><a className="btn btn-white-three pb-4 pt-4" style="width:80%;" href="<$path?>_request_001.php">구인공고 바로가기 ></a></div> 트렐로 검수사항으로 인해 변경*/}
 

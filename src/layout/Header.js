@@ -166,7 +166,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/contract'}>
+											<Link to={'/mypages/contract-info'}>
 												<div className="rfm_subMenuItem">
 													<p>계약 정보 수정</p>
 												</div>
@@ -184,7 +184,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/human-resource'}>
+											<Link to={'/mypages/interested-hr'}>
 												<div className="rfm_subMenuItem">
 													<p className="border-0">관심 인재</p>
 												</div>
@@ -285,7 +285,7 @@ export const Header = ({ ...props }) => {
 										<span className="msm_userName">{auth.user.name}</span>{' '}
 										고객님!
 									</p>
-								
+
 									<Link to="/mypages/points">
 										<p className="text-nowrap">
 											<span>나의 잔여 포인트 : </span>
@@ -316,7 +316,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/contract'}>
+											<Link to={'/mypages/contract-info'}>
 												<div className="msm_subMenuItem">
 													<p>계약 정보 수정</p>
 												</div>
@@ -334,7 +334,7 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/human-resource'}>
+											<Link to={'/mypages/interested-hr'}>
 												<div className="msm_subMenuItem">
 													<p>관심 인재</p>
 												</div>

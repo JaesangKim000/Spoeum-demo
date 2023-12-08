@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
-import {Link, useNavigate} from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 export const ProposalListView = ({ ...props }) => {
 	const navigate = useNavigate()
@@ -37,21 +37,21 @@ export const ProposalListView = ({ ...props }) => {
 							</div>
 						</div>
 						<div className="col-6 col-md-3 d-flex align-items-center cmb-10 mb_btn_size">
-							<a
+							<Link
+								to={'/matching'}
 								className="btn btn-spruce pb-4 pt-4"
-								style={{ width: '100%' }}
-								href="my_humanResources.html">
+								style={{ width: '100%' }}>
 								인재 검색 바로가기 &gt;
-							</a>
+							</Link>
 						</div>
 
 						<div className="col-6 col-md-3 d-flex align-items-center cmb-10 mb_btn_size">
-							<a
+							<Link
+								to={'/recruits'}
 								className="btn btn-white-three pb-4 pt-4"
-								style={{ width: '100%' }}
-								href="recruit_main.html">
+								style={{ width: '100%' }}>
 								구인공고 바로가기 &gt;
-							</a>
+							</Link>
 						</div>
 					</div>
 

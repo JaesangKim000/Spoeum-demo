@@ -1,6 +1,10 @@
-import {Link} from "react-router-dom"
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import moment from 'moment'
 
 export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
+	const [jobPosts, setJobPosts] = useState([])
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -16,9 +20,9 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 								</div>
 							</div>
 							<div className="col-12 col-md-6 align-self-end cmb-10">
-								<Link to={'/recruits/create/contract-type'}
-									className="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4"
-									>
+								<Link
+									to={'/recruits/create/contract-type'}
+									className="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4">
 									공고 등록 바로가기 &gt;
 								</Link>
 							</div>
@@ -35,38 +39,48 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 						{/*[D] 공고가 없는 경우*/}
 						<div className="card">
-							<div className="card-body">
-								<div>공고가 없습니다.</div>
-							</div>
+							{jobPosts.length > 0 ? (
+								jobPosts.map((post) => (
+									<div className="card-body">
+										<a href="./post_apply.html">
+											<div className="row cmb-10">
+												<div className="col-12 col-md-8 cmb-10">
+													<p className="fontSize-14 font-R00 color-greyish-two">
+														{moment(post.createdAt).format(
+															'YYYY - MM- DD',
+														)}{' '}
+														{post.author}
+													</p>
+													<p className="fontSize-16 font-M00">
+														{post.title}
+													</p>
+													<p className="fontSize-14 font-R00 color-greyish-two">
+														{post.challenge}
+													</p>
+												</div>
+												<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
+													<p className="fontSize-20 font-M00 color-greyish-two">
+														{post.paymentType}
+														<span className="fontSize-20 font-SB00 color-warm-pink">
+															{post.contractPay}
+														</span>
+													</p>
+												</div>
+												<div className="w-100 border-bottom cmb-10"></div>
+											</div>
+										</a>
+									</div>
+								))
+							) : (
+								<div className="card-body">
+									<div>공고가 없습니다.</div>
+								</div>
+							)}
 						</div>
 						{/*[D] 공고가 있는 경우*/}
-						<div className="card">
-							<div className="card-body">
-								<a href="./post_apply.html">
-									<div className="row cmb-10">
-										<div className="col-12 col-md-8 cmb-10">
-											<p className="fontSize-14 font-R00 color-greyish-two">
-												2023-10-08 김진성
-											</p>
-											<p className="fontSize-16 font-M00">re_test_01</p>
-											<p className="fontSize-14 font-R00 color-greyish-two">
-												골프존 - 도레이 오픈
-											</p>
-										</div>
-										<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
-											<p className="fontSize-20 font-M00 color-greyish-two">
-												경기당
-												<span className="fontSize-20 font-SB00 color-warm-pink">
-													900,000
-												</span>
-											</p>
-										</div>
+						{/*<div className="card">*/}
 
-										<div className="w-100 border-bottom cmb-10"></div>
-									</div>
-								</a>
-							</div>
-						</div>
+						{/*</div>*/}
 					</div>
 				</div>
 			</div>

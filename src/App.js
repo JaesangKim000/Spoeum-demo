@@ -37,6 +37,7 @@ import {
 	RecruitContractSelectView,
 	RecruitListView,
 	MatchingIndexView,
+	MatchingCaddieDetailView,
 	MatchingCompleteView,
 	ContractAlarmListView,
 	PointChargeView,
@@ -269,7 +270,10 @@ function APP() {
 						</RequireAuth>
 					}
 				/>
-				{/*<Route path="/matching/caddie" element={<MatchingAgencyView API_ENDPOINT={API_ENDPOINT} />} />*/}
+				<Route
+					path="/matching/caddie"
+					element={<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				<Route
 					path="/matching/completed"
