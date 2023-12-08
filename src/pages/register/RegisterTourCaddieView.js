@@ -86,7 +86,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			localStorage.getItem('basicInfo'),
 		)
 
-		console.log(await convertURLtoFile(profileImg))
+		// console.log(await convertURLtoFile(profileImg))
 
 		const additionalFields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
@@ -120,8 +120,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					const converted = await convertURLtoFile(profileImg)
-					uploadS3(result.id, 'profile', converted)
+					// const converted = await convertURLtoFile(profileImg)
+					// uploadS3(result.id, 'profile', converted)
 
 					localStorage.clear()
 					navigate('/login')
