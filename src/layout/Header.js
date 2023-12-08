@@ -13,7 +13,7 @@ export const Header = ({ ...props }) => {
 	const [mobileSideMenuOuter, setMobileSideMenuOuter] = useState(null)
 	const [mobileSideMenu, setMobileSideMenu] = useState(null)
 
-	const [isTopAlertEsc, setTopAlertEsc] = useState(false)
+	const [isTopAlertEsc, setTopAlertEsc] = useState(true)
 
 	useEffect(() => {
 		setMobileSideMenuOuter(mobileSideMenuOuterRef.current)
