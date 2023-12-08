@@ -9,7 +9,35 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	const [players, setPlayers] = useState([])
 	const [caddies, setCaddies] = useState([])
 
-	useEffect(() => {}, [])
+	useEffect(() => {
+		if (['tourPro', 'agency'].includes(auth.user.userType)) fetchTourCaddies()
+
+		if (['tourCaddie', 'houseCaddie'].includes(auth.user.userType)) fetchPlayers()
+	}, [])
+
+	const fetchPlayers = async () => {
+		await fetch(`${API_ENDPOINT}/users/player`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setPlayers(result)
+			})
+			.catch((errors) => setPlayers([]))
+	}
+
+	const fetchTourCaddies = async () => {
+		await fetch(`${API_ENDPOINT}/users/tourcaddie`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setCaddies(result)
+			})
+			.catch((errors) => setCaddies([]))
+	}
 
 	const searchUser = () => {}
 
@@ -277,309 +305,321 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 
 					<div className="row align-items-center cmb-30" id="caddieList">
 						{['tourPro', 'agency'].includes(auth.user.userType) &&
-						caddies.length > 0 ? (
-							caddies.map((caddie) => (
-								<React.Fragment>
-									<div className="col-12 col-md-6 cmb-10 onlyPc">
-										<div
-											className="card"
-											data-id={caddie.user.email}
-											onClick="location.href = 'matching_caddie_detail.html'"
-											style={{ cursor: 'pointer' }}>
-											<div className="d-flex">
-												<div className="cardImage_caddie">
-													<img
-														src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
-														alt="profileImage"
-													/>
-												</div>
-												<div className="card-body mobile-card-body">
-													<div className="d-flex justify-content-between">
-														<div>
-															<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																{getMatchTypeOptions(
-																	userTypes,
-																	caddie.user.user_type,
-																)}
-															</p>
-															<p className="font-SB00 fontSize-17 color-black mb-2">
-																{caddie.user.name}
-															</p>
-														</div>
-														<div>
-															<img
-																src={`/images/pro-main-001-like-01.png`}
-																alt="thumbup"
-																className="button_thumup"
-																id="thumb-130"
-																onClick="toggleLike('130','tahgon@naver.com');"
-															/>
-														</div>
+							(caddies.length > 0 ? (
+								caddies.map((caddie) => (
+									<React.Fragment>
+										<div className="col-12 col-md-6 cmb-10 onlyPc">
+											<div
+												className="card"
+												data-id={caddie.user.email}
+												onClick="location.href = 'matching_caddie_detail.html'"
+												style={{ cursor: 'pointer' }}>
+												<div className="d-flex">
+													<div className="cardImage_caddie">
+														<img
+															src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
+															alt="profileImage"
+														/>
 													</div>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														경력
-														<span className="color-greyish-brown ms-2 me-3">
-															{currentYear -
-																caddie.employment_year +
-																1}{' '}
-															년차
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														구단
-														<span className="color-greyish-brown ms-2">
-															{caddie.club || '없음'}
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														TOP10
-														<span className="color-greyish-brown ms-2 me-3">
-															{caddie.preferred_incentive_1} 회
-														</span>{' '}
-														/{' '}
-														<span className="font-L00 fontSize-15 color-greyish-two">
-															CUT통과
+													<div className="card-body mobile-card-body">
+														<div className="d-flex justify-content-between">
+															<div>
+																<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+																	{
+																		getMatchTypeOptions(
+																			userTypes,
+																			caddie.user.user_type,
+																		).label
+																	}
+																</p>
+																<p className="font-SB00 fontSize-17 color-black mb-2">
+																	{caddie.user.name}
+																</p>
+															</div>
+															<div>
+																<img
+																	src={`/images/pro-main-001-like-01.png`}
+																	alt="thumbup"
+																	className="button_thumup"
+																	id="thumb-130"
+																	onClick="toggleLike('130','tahgon@naver.com');"
+																/>
+															</div>
+														</div>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															경력
 															<span className="color-greyish-brown ms-2 me-3">
-																{caddie.preferred_incentive_2}%{' '}
+																{currentYear -
+																	caddie.employment_year +
+																	1}{' '}
+																년차
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															구단
+															<span className="color-greyish-brown ms-2">
+																{caddie.club || '없음'}
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															TOP10
+															<span className="color-greyish-brown ms-2 me-3">
+																{caddie.preferred_incentive_1} 회
 															</span>{' '}
-														</span>
-													</p>
-													{/*<p className="font-L00 fontSize-15 color-greyish-two">CUT통과<span className="color-greyish-brown ms-2 me-3">33% </span></p>*/}
-													{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														KPGA / {caddie.weekly_salary_for_KPGA} 원
-													</button>{' '}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														KLPGA / {caddie.weekly_salary_for_KLPGA} 원
-													</button>
-												</div>
-											</div>
-											{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
-										</div>
-									</div>
-									<div className="col-12 col-md-6 cmb-10 onlyMobile">
-										{/*<div className="card" data-id="tahgon@naver.com" onClick="modalOpen(this,'suggest')">*/}
-										<div
-											className="card"
-											data-id={caddie.user.email}
-											onClick="location.href = 'matching_caddie_detail.html'"
-											style={{ cursor: 'pointer' }}>
-											<div className="d-flex">
-												<div className="cardImage_caddie_mb">
-													<img
-														src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
-														alt="profileImage"
-													/>
-												</div>
-												<div className="card-body mobile-card-body">
-													<div className="d-flex justify-content-between">
-														<div>
-															<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																{getMatchTypeOptions(
-																	userTypes,
-																	caddie.user.user_type,
-																)}
-															</p>
-															<p className="font-SB00 fontSize-17 color-black mb-2">
-																{caddie.user.name}
-															</p>
-														</div>
-														<div>
-															<img
-																src={`/images/pro-main-001-like-01.png`}
-																alt="thumbup"
-																className="button_thumup"
-																id="thumb-130"
-																onClick="toggleLike('130','tahgon@naver.com');"
-															/>
-														</div>
+															/{' '}
+															<span className="font-L00 fontSize-15 color-greyish-two">
+																CUT통과
+																<span className="color-greyish-brown ms-2 me-3">
+																	{caddie.preferred_incentive_2}%{' '}
+																</span>{' '}
+															</span>
+														</p>
+														{/*<p className="font-L00 fontSize-15 color-greyish-two">CUT통과<span className="color-greyish-brown ms-2 me-3">33% </span></p>*/}
+														{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															KPGA / {caddie.weekly_salary_for_KPGA}{' '}
+															원
+														</button>{' '}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															KLPGA / {caddie.weekly_salary_for_KLPGA}{' '}
+															원
+														</button>
 													</div>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														경력
-														<span className="color-greyish-brown ms-2 me-3">
-															{currentYear -
-																caddie.employment_year +
-																1}{' '}
-															년차
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														구단
-														<span className="color-greyish-brown ms-2">
-															{caddie.club || '없음'}
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														TOP10
-														<span className="color-greyish-brown ms-2 me-3">
-															{caddie.preferred_incentive_1} 회
-														</span>{' '}
-														/{' '}
-														<span className="font-L00 fontSize-15 color-greyish-two">
-															CUT통과
-															<span className="color-greyish-brown ms-2 me-3">
-																{caddie.preferred_incentive_2}%{' '}
-															</span>{' '}
-														</span>
-													</p>
-													{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														KPGA / {caddie.weekly_salary_for_KPGA} 원
-													</button>{' '}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														KLPGA / {caddie.weekly_salary_for_KLPGA} 원
-													</button>
 												</div>
+												{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
 											</div>
-											{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
 										</div>
+										<div className="col-12 col-md-6 cmb-10 onlyMobile">
+											{/*<div className="card" data-id="tahgon@naver.com" onClick="modalOpen(this,'suggest')">*/}
+											<div
+												className="card"
+												data-id={caddie.user.email}
+												onClick="location.href = 'matching_caddie_detail.html'"
+												style={{ cursor: 'pointer' }}>
+												<div className="d-flex">
+													<div className="cardImage_caddie_mb">
+														<img
+															src={`upload/userImage/tahgon_naver.com/profileImg_${caddie.user_id}.jpeg`}
+															alt="profileImage"
+														/>
+													</div>
+													<div className="card-body mobile-card-body">
+														<div className="d-flex justify-content-between">
+															<div>
+																<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+																	{
+																		getMatchTypeOptions(
+																			userTypes,
+																			caddie.user.user_type,
+																		).label
+																	}
+																</p>
+																<p className="font-SB00 fontSize-17 color-black mb-2">
+																	{caddie.user.name}
+																</p>
+															</div>
+															<div>
+																<img
+																	src={`/images/pro-main-001-like-01.png`}
+																	alt="thumbup"
+																	className="button_thumup"
+																	id="thumb-130"
+																	onClick="toggleLike('130','tahgon@naver.com');"
+																/>
+															</div>
+														</div>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															경력
+															<span className="color-greyish-brown ms-2 me-3">
+																{currentYear -
+																	caddie.employment_year +
+																	1}{' '}
+																년차
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															구단
+															<span className="color-greyish-brown ms-2">
+																{caddie.club || '없음'}
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															TOP10
+															<span className="color-greyish-brown ms-2 me-3">
+																{caddie.preferred_incentive_1} 회
+															</span>{' '}
+															/{' '}
+															<span className="font-L00 fontSize-15 color-greyish-two">
+																CUT통과
+																<span className="color-greyish-brown ms-2 me-3">
+																	{caddie.preferred_incentive_2}%{' '}
+																</span>{' '}
+															</span>
+														</p>
+														{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															KPGA / {caddie.weekly_salary_for_KPGA}{' '}
+															원
+														</button>{' '}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															KLPGA / {caddie.weekly_salary_for_KLPGA}{' '}
+															원
+														</button>
+													</div>
+												</div>
+												{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
+											</div>
+										</div>
+									</React.Fragment>
+								))
+							) : (
+								<div className="card cmb-30">
+									<div className="card-body">
+										<div className="text-center">캐디가 없습니다.</div>
 									</div>
-								</React.Fragment>
-							))
-						) : (
-							<div className="card cmb-30">
-								<div className="card-body">
-									<div className="text-center">캐디가 없습니다.</div>
 								</div>
-							</div>
-						)}
+							))}
 
 						{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
-						players.length > 0 ? (
-							players.map((player) => (
-								<React.Fragment>
-									<div className="col-12 col-md-6 cmb-10 onlyPc">
-										<div
-											className="card"
-											data-id={player.user.email}
-											onClick="location.href = 'matching_caddie_detail.html'"
-											style={{ cursor: 'pointer' }}>
-											<div className="d-flex">
-												<div className="cardImage_caddie">
-													<img
-														src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
-														alt="profileImage"
-													/>
-												</div>
-												<div className="card-body mobile-card-body">
-													<div className="d-flex justify-content-between">
-														<div>
-															<p className="font-SB00 fontSize-17 color-black mb-2">
-																{player.user.name}
-															</p>
-														</div>
-														<div className="">
-															<img
-																src={`/images/pro-main-001-like-01.png`}
-																alt="thumbup"
-																className="button_thumup"
-																id="thumb-130"
-																onClick="toggleLike('130','tahgon@naver.com');"
-															/>
-														</div>
+							(players.length > 0 ? (
+								players.map((player) => (
+									<React.Fragment>
+										<div className="col-12 col-md-6 cmb-10 onlyPc">
+											<div
+												className="card"
+												data-id={player.user.email}
+												onClick="location.href = 'matching_caddie_detail.html'"
+												style={{ cursor: 'pointer' }}>
+												<div className="d-flex">
+													<div className="cardImage_caddie">
+														<img
+															src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
+															alt="profileImage"
+														/>
 													</div>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														에이전시
-														<span className="color-greyish-brown ms-2">
-															{player.agency_name || '없음'}
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														TOP10
-														<span className="color-greyish-brown ms-2 me-3">
-															{player.incentive_1} 회
-														</span>{' '}
-														/{' '}
-														<span className="font-L00 fontSize-15 color-greyish-two">
-															CUT통과
+													<div className="card-body mobile-card-body">
+														<div className="d-flex justify-content-between">
+															<div>
+																<p className="font-SB00 fontSize-17 color-black mb-2">
+																	{player.user.name}
+																</p>
+															</div>
+															<div className="">
+																<img
+																	src={`/images/pro-main-001-like-01.png`}
+																	alt="thumbup"
+																	className="button_thumup"
+																	id="thumb-130"
+																	onClick="toggleLike('130','tahgon@naver.com');"
+																/>
+															</div>
+														</div>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															에이전시
+															<span className="color-greyish-brown ms-2">
+																{player.agency_name || '없음'}
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															TOP10
 															<span className="color-greyish-brown ms-2 me-3">
-																{player.incentive_2}%{' '}
+																{player.incentive_1} 회
 															</span>{' '}
-														</span>
-													</p>
-													<button className="btn btn-light form_titleSubButton radius-5">
-														공식경기 /{' '}
-														{player.daily_salary_per_official_match} 원
-													</button>{' '}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														연습경기 /{' '}
-														{player.daily_salary_per_practice_match} 원
-													</button>
+															/{' '}
+															<span className="font-L00 fontSize-15 color-greyish-two">
+																CUT통과
+																<span className="color-greyish-brown ms-2 me-3">
+																	{player.incentive_2}%{' '}
+																</span>{' '}
+															</span>
+														</p>
+														<button className="btn btn-light form_titleSubButton radius-5">
+															공식경기 /{' '}
+															{player.daily_salary_per_official_match}{' '}
+															원
+														</button>{' '}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															연습경기 /{' '}
+															{player.daily_salary_per_practice_match}{' '}
+															원
+														</button>
+													</div>
 												</div>
 											</div>
 										</div>
-									</div>
 
-									<div className="col-12 col-md-6 cmb-10 onlyMobile">
-										<div
-											className="card"
-											data-id={player.user.email}
-											onClick="location.href = 'matching_pro_detail.html'"
-											style={{ cursor: 'pointer' }}>
-											<div className="d-flex">
-												<div className="cardImage_caddie_mb">
-													<img
-														src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
-														alt="profileImage"
-													/>
-												</div>
-												<div className="card-body mobile-card-body">
-													<div className="d-flex justify-content-between">
-														<div>
-															<p className="font-SB00 fontSize-17 color-black mb-2">
-																{player.user.name}
-															</p>
-														</div>
-														<div className="">
-															<img
-																src={`/images/pro-main-001-like-01.png`}
-																alt="thumbup"
-																className="button_thumup"
-																id="thumb-130"
-																onClick="toggleLike('130','tahgon@naver.com');"
-															/>
-														</div>
+										<div className="col-12 col-md-6 cmb-10 onlyMobile">
+											<div
+												className="card"
+												data-id={player.user.email}
+												onClick="location.href = 'matching_pro_detail.html'"
+												style={{ cursor: 'pointer' }}>
+												<div className="d-flex">
+													<div className="cardImage_caddie_mb">
+														<img
+															src={`upload/userImage/tahgon_naver.com/profileImg_${player.user_id}.jpeg`}
+															alt="profileImage"
+														/>
 													</div>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														에이전시
-														<span className="color-greyish-brown ms-2">
-															{player.agency_name || '없음'}
-														</span>
-													</p>
-													<p className="font-L00 fontSize-15 color-greyish-two">
-														TOP10
-														<span className="color-greyish-brown ms-2 me-3">
-															{player.incentive_1} 회
-														</span>{' '}
-														/{' '}
-														<span className="font-L00 fontSize-15 color-greyish-two">
-															CUT통과
+													<div className="card-body mobile-card-body">
+														<div className="d-flex justify-content-between">
+															<div>
+																<p className="font-SB00 fontSize-17 color-black mb-2">
+																	{player.user.name}
+																</p>
+															</div>
+															<div className="">
+																<img
+																	src={`/images/pro-main-001-like-01.png`}
+																	alt="thumbup"
+																	className="button_thumup"
+																	id="thumb-130"
+																	onClick="toggleLike('130','tahgon@naver.com');"
+																/>
+															</div>
+														</div>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															에이전시
+															<span className="color-greyish-brown ms-2">
+																{player.agency_name || '없음'}
+															</span>
+														</p>
+														<p className="font-L00 fontSize-15 color-greyish-two">
+															TOP10
 															<span className="color-greyish-brown ms-2 me-3">
-																{player.incentive_2}%{' '}
+																{player.incentive_1} 회
 															</span>{' '}
-														</span>
-													</p>
-													<button className="btn btn-light form_titleSubButton radius-5">
-														공식경기 /{' '}
-														{player.daily_salary_per_official_match} 원
-													</button>{' '}
-													<button className="btn btn-light form_titleSubButton radius-5">
-														연습경기 /{' '}
-														{player.daily_salary_per_practice_match} 원
-													</button>
+															/{' '}
+															<span className="font-L00 fontSize-15 color-greyish-two">
+																CUT통과
+																<span className="color-greyish-brown ms-2 me-3">
+																	{player.incentive_2}%{' '}
+																</span>{' '}
+															</span>
+														</p>
+														<button className="btn btn-light form_titleSubButton radius-5">
+															공식경기 /{' '}
+															{player.daily_salary_per_official_match}{' '}
+															원
+														</button>{' '}
+														<button className="btn btn-light form_titleSubButton radius-5">
+															연습경기 /{' '}
+															{player.daily_salary_per_practice_match}{' '}
+															원
+														</button>
+													</div>
 												</div>
 											</div>
 										</div>
+									</React.Fragment>
+								))
+							) : (
+								<div className="card cmb-30">
+									<div className="card-body">
+										<div className="text-center">프로가 없습니다.</div>
 									</div>
-								</React.Fragment>
-							))
-						) : (
-							<div className="card cmb-30">
-								<div className="card-body">
-									<div className="text-center">프로가 없습니다.</div>
 								</div>
-							</div>
-						)}
+							))}
 					</div>
 
 					<div className="d-flex justify-content-center cmb-30">
