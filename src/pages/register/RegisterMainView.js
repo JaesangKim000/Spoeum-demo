@@ -507,14 +507,14 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 														type="text"
 														placeholder="에이전시명을 입력해 주세요."
 														className={`form-control underbarInput ${
-															!!errors['corporateName']
-																? errors['corporateName']
+															!!errors['name']
+																? errors['name']
 																	? 'is-invalid'
 																	: 'is-valid'
 																: ''
 														}
 																`}
-														{...register('corporateName', {
+														{...register('name', {
 															required: true,
 														})}
 													/>
