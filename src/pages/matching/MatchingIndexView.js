@@ -11,19 +11,19 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [caddies, setCaddies] = useState([])
 	const [favoredUserIds, setFavoredUserIds] = useState([])
 
-	console.log(user)
+	console.log(auth)
 
 	useEffect(() => {
 		fetchUserInfo()
 
-		if (['tourPro', 'agency'].includes(user.user_type)) fetchTourCaddies()
-		if (['tourCaddie', 'houseCaddie'].includes(user.user_type)) fetchPlayers()
+		if (['tourPro', 'agency'].includes(auth.user.userType)) fetchTourCaddies()
+		if (['tourCaddie', 'houseCaddie'].includes(auth.user.userType)) fetchPlayers()
 
 		fetchFavoredUserIds()
 	}, [])
 
 	const fetchUserInfo = async () => {
-		return await fetch(`${API_ENDPOINT}/users/my-page/${user.id}`)
+		return await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -31,7 +31,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			})
 			.catch((errors) => {
 				console.log(errors)
-				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
 			})
 	}
 
@@ -60,7 +59,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const fetchFavoredUserIds = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`)
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -146,7 +145,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					{['tourPro', 'agency'].includes(user.user_type) && (
+					{['tourPro', 'agency'].includes(auth.user.useType) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -218,7 +217,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					)}
 
-					{['tourCaddie', 'houseCaddie'].includes(user.user_type) && (
+					{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -333,13 +332,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						<div className="col-12 col-md">
 							<p className="neoR00_18_rouge">
 								이달의 추천{' '}
-								{['tourPro', 'agency'].includes(user.user_type) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
+								{['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
 									'프로'}
 							</p>
 							<p className="neoM00_25_greyish-brown">
-								아직 {['tourPro', 'agency'].includes(user.user_type) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
+								아직 {['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
 									'프로'}
 								를 구하지 못했다면?{' '}
 								<span className="neoR00_18_rouge mobiletxt">지금 계약 가능!</span>
@@ -348,7 +347,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						{['tourPro', 'agency'].includes(user.user_type) &&
+						{['tourPro', 'agency'].includes(auth.user.userType) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
 									<React.Fragment>
@@ -378,7 +377,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	{
 																		getMatchTypeOptions(
 																			userTypes,
-																			caddie.user.user_type,
+																			caddie.auth.user
+																				.userType,
 																		).label
 																	}
 																</p>
@@ -474,7 +474,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	{
 																		getMatchTypeOptions(
 																			userTypes,
-																			caddie.user.user_type,
+																			caddie.auth.user
+																				.userType,
 																		).label
 																	}
 																</p>
@@ -552,7 +553,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 								</div>
 							))}
 
-						{['tourCaddie', 'houseCaddie'].includes(user.user_type) &&
+						{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
 							(players.length > 0 ? (
 								players.map((player) => (
 									<React.Fragment>
@@ -723,7 +724,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					{/*<div className="d-flex justify-content-center cmb-30">*/}
-					{/*	{['tourPro', 'agency'].includes(auth.user.user_type) && (*/}
+					{/*	{['tourPro', 'agency'].includes(auth.auth.user.userType) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
@@ -732,7 +733,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					{/*		</Link>*/}
 					{/*	)}*/}
 
-					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) && (*/}
+					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.auth.user.userType) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
