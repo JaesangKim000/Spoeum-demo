@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext, createContext } from 'react'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie } from './cookies'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, setCookie } from './cookies'
 import { isEmpty } from './form'
 
 const AuthStateContext = createContext(undefined)
@@ -11,7 +11,8 @@ export const AuthProvider = ({ children }) => {
 
 	const onChange = (user) => {
 		if (!isEmpty(user)) {
-			setAuthState({ state: 'loaded', isAuthentication: true, user: JSON.parse(user) })
+			setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, user)
+			setAuthState({ state: 'loaded', isAuthentication: true, user })
 		} else {
 			setAuthState({ state: 'loaded', isAuthentication: false })
 		}
@@ -23,7 +24,7 @@ export const AuthProvider = ({ children }) => {
 	useEffect(() => {
 		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
-		onChange(user)
+		onChange(JSON.parse(user))
 	}, [])
 
 	return (

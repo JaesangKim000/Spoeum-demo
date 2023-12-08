@@ -8,18 +8,29 @@ import {
 	ModalWithDrawMember,
 } from '../../components/modal'
 import {
+	convertURLtoFile,
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
-	REG_PASSWORD,
-	removeCookie, setCookie,
+	getFileExt,
+	removeCookie,
+	uploadS3,
 	useAuthStatus,
 } from '../../utils'
 
-export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
+export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
+
+	const [previewProfileImg, setPreviewProfileImg] = useState(
+		!!auth.user.profileType
+			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profileType
+			: null,
+	)
+
+	console.log(auth.user)
+	console.log(previewProfileImg)
 
 	useEffect(() => {
 		setValue('profileImg', auth.user.profileImg)
@@ -30,12 +41,11 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchUserInfo = async (id) => {
-		return await fetch(`${API_ENDPOINT}/users/${id}`, {
-			method: 'POST',
-			headers: FETCH_HEADER_OPTIONS,
-		})
+		return await fetch(`${API_ENDPOINT}/users/${id}`)
 			.then(async (response) => {
-				return await response.json()
+				const result = await response.json()
+
+				onChangeAuth(result)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -44,14 +54,32 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onSubmit = async (data) => {
-		const input = { ...data }
-		// TODO : updateUserInfo
+		const { profileImg, password, ...basicFields } = data
+
+		const convertedProfile = await convertURLtoFile(profileImg)
+		const input = {
+			...basicFields,
+			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
+			password: password.length > 0 ? password : null,
+		}
+
+		console.log(input)
+
+		// // TODO : updateUserInfo
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
-				const userInfo = await response.json()
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error('회원가입 실패')
+				} else {
+					await uploadS3(auth.user.id, 'profile', convertedProfile)
+
+					fetchUserInfo(auth.user.id)
+				}
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -60,7 +88,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const destroyUser = async () => {
-		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, { method: 'DELETE' })
+		await fetch(`${API_ENDPOINT}/users/${auth.user.id}/delete`, { method: 'PATCH' })
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -72,6 +100,24 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const onInvalid = (errors) => {
+		console.log(errors)
+	}
+
+	const handleUploadedFile = (event) => {
+		const file = event.target.files[0]
+		const reader = new FileReader()
+		reader.readAsDataURL(file)
+
+		return new Promise((resolve) => {
+			reader.onload = () => {
+				setPreviewProfileImg(reader.result || null)
+				setValue('profileImg', reader.result)
+				resolve()
+			}
+		})
 	}
 
 	const changePassword = async (password) => {
@@ -88,13 +134,13 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 				} else {
 					setValue('password', password)
 
-					return {success: true}
+					return { success: true }
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
 
-				return {success: false}
+				return { success: false }
 			})
 
 		return response
@@ -130,14 +176,18 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 							encType="multipart/form-data"
 							className="needs-validation"
 							id="form_matchingPro"
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, onInvalid)}>
 							<p className="form_topTitle">정보수정</p>
 							<div className="card">
 								<div className="card-body">
 									<div className="d-flex justify-content-center cmb-30 cmt-10">
 										<div className="inner-left">
 											<img
-												src={`/images/register-pro-001-nopictur.png`}
+												src={
+													!!previewProfileImg
+														? previewProfileImg
+														: `/images/register-pro-001-nopictur.png`
+												}
 												alt="register-pro-001-nopictur"
 												id="userProfileIMG"
 											/>
@@ -154,7 +204,9 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 													accept=".jpeg, .jpg, .png, .gif"
 													id="userProfileImageChange"
 													style={{ display: 'none' }}
-													{...register('profileImg')}
+													{...register('profileImg', {
+														onChange: handleUploadedFile,
+													})}
 												/>
 											</label>
 										</div>
@@ -186,12 +238,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 											type="text"
 											id="rg_pro_passwordd"
 											hidden
-											{...register('passwordd', {
-												required: true,
-												pattern: {
-													value: REG_PASSWORD,
-												},
-											})}
+											{...register('password')}
 										/>
 									</div>
 
@@ -232,8 +279,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 															pattern: {
 																value: /^[A-Za-z+]*$/,
 															},
-															onChange:
-																onChangeEngName('lastName'),
+															onChange: onChangeEngName('lastName'),
 														})}
 													/>
 													<input
@@ -247,10 +293,7 @@ export const MyInfoView = ({ API_ENDPOINT, ...props }) => {
 															pattern: {
 																value: /^[A-Za-z+]*$/,
 															},
-															onChange:
-																onChangeEngName(
-																	'firstName',
-																),
+															onChange: onChangeEngName('firstName'),
 														})}
 													/>
 												</div>
