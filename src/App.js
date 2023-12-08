@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import {Routes, Route, useLocation} from 'react-router-dom'
 import { SpoeumLayout } from './layout'
 import {
 	HomeView,
@@ -45,14 +46,33 @@ import {
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
 
+
+const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
+
+const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
+const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
+
 function APP() {
-	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
-	const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
+	const location = useLocation()
+	const [auth, onChangeAuth] = useAuthStatus()
 
-	const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
-	const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
+	useEffect(() => {
+		fetchUserInfo()
+	}, [location])
 
-	const auth = useAuthStatus()
+	const fetchUserInfo = async () => {
+		return await fetch(`${API_ENDPOINT}/users/${auth.user.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				onChangeAuth(JSON.stringify(result))
+			})
+			.catch((errors) => {
+				console.log(errors)
+				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
+			})
+	}
 
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
@@ -270,7 +290,10 @@ function APP() {
 					path="/matching"
 					element={
 						<RequireAuth>
-							<MatchingIndexView API_ENDPOINT={API_ENDPOINT} PROFILE_BUCKET={PROFILE_BUCKET}/>
+							<MatchingIndexView
+								API_ENDPOINT={API_ENDPOINT}
+								PROFILE_BUCKET={PROFILE_BUCKET}
+							/>
 						</RequireAuth>
 					}
 				/>
