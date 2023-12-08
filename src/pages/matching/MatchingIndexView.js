@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar } from '../../components'
 import { Accordion } from 'react-bootstrap'
-import { getMatchTypeOptions, useAuthStatus, userTypes } from '../../utils'
+import { FETCH_HEADER_OPTIONS, getMatchTypeOptions, useAuthStatus, userTypes } from '../../utils'
 
 export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -45,8 +45,22 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 		const keyword = event.target.value
 	}
 
-	const onChangeCaddieType = async (event) => {
-		const caddieType = event.target.value
+	const onClickFavored = (favoredUserId) => async (event) => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify({ favoredUserId: favoredUserId }),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error('관심인재 등록 실패')
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const currentYear = new Date().getFullYear()
@@ -312,7 +326,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 											<div
 												className="card"
 												data-id={caddie.user.email}
-												onClick="location.href = 'matching_caddie_detail.html'"
 												style={{ cursor: 'pointer' }}>
 												<div className="d-flex">
 													<div className="cardImage_caddie">
@@ -342,7 +355,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
-																	onClick="toggleLike('130','tahgon@naver.com');"
+																	onClick={onClickFavored(
+																		caddie.user_id,
+																	)}
 																/>
 															</div>
 														</div>
@@ -394,7 +409,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 											<div
 												className="card"
 												data-id={caddie.user.email}
-												onClick="location.href = 'matching_caddie_detail.html'"
 												style={{ cursor: 'pointer' }}>
 												<div className="d-flex">
 													<div className="cardImage_caddie_mb">
@@ -424,7 +438,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
-																	onClick="toggleLike('130','tahgon@naver.com');"
+																	onClick={onClickFavored(
+																		caddie.user_id,
+																	)}
 																/>
 															</div>
 														</div>
@@ -488,7 +504,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 											<div
 												className="card"
 												data-id={player.user.email}
-												onClick="location.href = 'matching_caddie_detail.html'"
 												style={{ cursor: 'pointer' }}>
 												<div className="d-flex">
 													<div className="cardImage_caddie">
@@ -510,7 +525,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
-																	onClick="toggleLike('130','tahgon@naver.com');"
+																	onClick={onClickFavored(
+																		player.user_id,
+																	)}
 																/>
 															</div>
 														</div>
@@ -552,7 +569,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 											<div
 												className="card"
 												data-id={player.user.email}
-												onClick="location.href = 'matching_pro_detail.html'"
 												style={{ cursor: 'pointer' }}>
 												<div className="d-flex">
 													<div className="cardImage_caddie_mb">
@@ -574,7 +590,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 																	alt="thumbup"
 																	className="button_thumup"
 																	id="thumb-130"
-																	onClick="toggleLike('130','tahgon@naver.com');"
+																	onClick={onClickFavored(
+																		player.user_id,
+																	)}
 																/>
 															</div>
 														</div>
