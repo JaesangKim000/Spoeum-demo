@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 
-import { changeStyleColor, FETCH_HEADER_OPTIONS, useAuthStatus } from '../../utils'
+import {changeStyleColor, convertURLtoFile, FETCH_HEADER_OPTIONS, uploadS3, useAuthStatus} from '../../utils'
 import { MessageModal } from '../../components/MessageModal'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
@@ -59,6 +59,9 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
+					const converted = await convertURLtoFile(profileImg)
+					uploadS3(result.id, 'profile', converted)
+
 					localStorage.clear()
 					navigate('/login')
 				}
