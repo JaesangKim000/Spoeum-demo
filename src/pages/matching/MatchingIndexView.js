@@ -11,9 +11,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [favoredUserIds, setFavoredUserIds] = useState([])
 
 	useEffect(() => {
-		if (['tourPro', 'agency'].includes(auth.user.userType)) fetchTourCaddies()
+		if (['tourPro', 'agency'].includes(auth.user.user_type)) fetchTourCaddies()
 
-		if (['tourCaddie', 'houseCaddie'].includes(auth.user.userType)) fetchPlayers()
+		if (['tourCaddie', 'houseCaddie'].includes(auth.user.user_type)) fetchPlayers()
 
 		fetchFavoredUserIds()
 	}, [])
@@ -129,7 +129,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					{['tourPro', 'agency'].includes(auth.user.userType) && (
+					{['tourPro', 'agency'].includes(auth.user.user_type) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -201,7 +201,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					)}
 
-					{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (
+					{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -316,13 +316,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						<div className="col-12 col-md">
 							<p className="neoR00_18_rouge">
 								이달의 추천{' '}
-								{['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+								{['tourPro', 'agency'].includes(auth.user.user_type) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
 									'프로'}
 							</p>
 							<p className="neoM00_25_greyish-brown">
-								아직 {['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+								아직 {['tourPro', 'agency'].includes(auth.user.user_type) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
 									'프로'}
 								를 구하지 못했다면?{' '}
 								<span className="neoR00_18_rouge mobiletxt">지금 계약 가능!</span>
@@ -331,7 +331,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						{['tourPro', 'agency'].includes(auth.user.userType) &&
+						{['tourPro', 'agency'].includes(auth.user.user_type) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
 									<React.Fragment>
@@ -535,7 +535,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 								</div>
 							))}
 
-						{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+						{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) &&
 							(players.length > 0 ? (
 								players.map((player) => (
 									<React.Fragment>
@@ -706,7 +706,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					{/*<div className="d-flex justify-content-center cmb-30">*/}
-					{/*	{['tourPro', 'agency'].includes(auth.user.userType) && (*/}
+					{/*	{['tourPro', 'agency'].includes(auth.user.user_type) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
@@ -715,7 +715,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					{/*		</Link>*/}
 					{/*	)}*/}
 
-					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (*/}
+					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.user.user_type) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}

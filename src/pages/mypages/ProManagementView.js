@@ -12,7 +12,7 @@ export const ProManagementView = ({ cndEndpoint, ...props }) => {
 	const [players, setPlayers] = useState([])
 
 	useEffect(() => {
-		if (auth.user.userType !== 'agency') {
+		if (auth.user.user_type !== 'agency') {
 			navigate('/')
 		}
 	}, [])
