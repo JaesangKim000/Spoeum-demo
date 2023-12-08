@@ -47,7 +47,7 @@ export const ProposalListView = ({ ...props }) => {
 
 						<div className="col-6 col-md-3 d-flex align-items-center cmb-10 mb_btn_size">
 							<Link
-								to={'/recruit'}
+								to={'/recruits'}
 								className="btn btn-white-three pb-4 pt-4"
 								style={{ width: '100%' }}>
 								구인공고 바로가기 &gt;
