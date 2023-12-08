@@ -6,33 +6,32 @@ import { type } from '@testing-library/user-event/dist/type'
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
-		defaultValues: {
-			type: '0',
-			payrollCycles: 'weekly',
-			isIncentiveTaxIncluded: 'true',
-		},
 		mode: 'onBlur',
 	})
 
-	const [points, setPoints] = useState()
+	const [payments, setPayments] = useState([])
 
 	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
 	useEffect(() => {
-		fetchPoints()
+		fetchPayments()
 	}, [])
 
-	const fetchPoints = async () => {
+	const fetchPayments = async () => {
 		const userId = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME).id
 
-		await fetch(`${API_ENDPOINT}/users/my-page/${user?.id}/point`).then(async (response) => {
-			const result = await response.json()
-
-			setPoints(result)
-		})
+		// await fetch(`${API_ENDPOINT}/users/my-page/${user?.id}/point`)
+		// 	.then(async (response) => {
+		// 		const result = await response.json()
+		//
+		// 		setPayments(result)
+		// 	})
+		// 	.catch((errors) => console.log(errors))
 	}
 
-	const searchPoints = () => {}
+	const searchPayment = (data) => {
+		console.log(data)
+	}
 
 	const downloadExcel = () => {
 		// TODO: excel 추출
@@ -94,7 +93,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 								}}
 								name="point"
 								id="pointcheck"
-								onClick="getpointList();">
+								onClick={handleSubmit(searchPayment)}>
 								기간설정
 							</button>
 						</div>
@@ -147,7 +146,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 								</tr>
 							</thead>
 							<tbody id="pointTableBody">
-								{points?.map((item) => (
+								{payments?.map((item) => (
 									<tr>
 										<th>{getMatchLabel(item?.type)}</th>
 										<th>{item?.created_at}</th>
