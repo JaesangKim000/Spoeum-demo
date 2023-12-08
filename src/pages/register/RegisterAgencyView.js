@@ -314,7 +314,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 								</div>
 								<button
-									type="button"
+									type="submit"
 									className="btn btn-dark registerNextButton"
 									id="registerNextButton">
 									회원가입
