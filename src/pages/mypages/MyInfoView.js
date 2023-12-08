@@ -38,7 +38,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	}, [])
 
 	const fetchUserInfo = async (id) => {
-		return await fetch(`${API_ENDPOINT}/users/${id}`)
+		return await fetch(`${API_ENDPOINT}/users/my-page/${id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
