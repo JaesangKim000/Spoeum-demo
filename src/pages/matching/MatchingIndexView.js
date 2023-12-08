@@ -154,7 +154,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 													<br />
 													최고의 방법
 												</p>
-												<Link to={'./recruit_request_01.html'}>
+												<Link to={''}>
 													<button
 														type="button"
 														className="btn btn-sm btn-dark form_titleSubButton px-4">
@@ -227,11 +227,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, ...props }) => {
 												</p>
 											</div>
 											<div className="col-auto ms-4">
-												<a
-													href="./recruit_request_01.html"
-													className="btn btn-sm btn-dark pb-3 pt-3 form_titleSubButton px-4">
-													바로가기 &gt;
-												</a>
+												<Link to={''}>바로가기 &gt;</Link>
 											</div>
 										</div>
 									</div>
