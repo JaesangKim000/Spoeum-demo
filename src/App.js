@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import {Routes, Route, useLocation} from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { SpoeumLayout } from './layout'
 import {
 	HomeView,
@@ -46,7 +46,6 @@ import {
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
 
-
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
 
@@ -62,15 +61,18 @@ function APP() {
 	}, [location])
 
 	const fetchUserInfo = async () => {
-		return await fetch(`${API_ENDPOINT}/users/${auth.user.id}`)
+		return await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
-				onChangeAuth(JSON.stringify(result))
+				if (result.success === false) {
+					throw new Error(result.message)
+				} else {
+					onChangeAuth(JSON.stringify(result))
+				}
 			})
 			.catch((errors) => {
 				console.log(errors)
-				// setError('checkId', { type: 'custom', message: '사용중인 이메일 입니다.' })
 			})
 	}
 
