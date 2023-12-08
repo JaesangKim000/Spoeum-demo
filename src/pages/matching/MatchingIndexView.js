@@ -870,7 +870,8 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">경력</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{currentYear - user?.user_tour_caddie?.employment_year + 1} 년차
+								{currentYear - user?.user_tour_caddie?.employment_year + 1 || 0}{' '}
+								년차
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
@@ -896,12 +897,6 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 			case 'houseCaddie':
 				return (
 					<React.Fragment>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">경력</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{currentYear - user?.user_house_caddie?.employment_year + 1} 년차
-							</p>
-						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
