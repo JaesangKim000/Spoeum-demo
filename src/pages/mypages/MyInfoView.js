@@ -31,9 +31,6 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	)
 
 	useEffect(() => {
-		console.log(auth)
-		console.log(auth)
-
 		setValue('profileType', auth.user.profileType)
 		setValue('name', auth.user.name)
 		setValue('lastName', auth.user.lastName)

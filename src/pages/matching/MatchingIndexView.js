@@ -11,8 +11,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [caddies, setCaddies] = useState([])
 	const [favoredUserIds, setFavoredUserIds] = useState([])
 
-	console.log(auth)
-
 	useEffect(() => {
 		fetchUserInfo()
 
