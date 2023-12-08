@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	getCookie,
-	getMatchTypeOptions,
+	getMatchTypeOptions, useAuthStatus,
 	userTypes,
 } from '../../utils'
 
 export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [hrList, setHrList] = useState([])
 	const [unlikedHRList, setUnlikedHRList] = useState([])
 
@@ -17,13 +18,15 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchHRList = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`).then(async (response) => {
-			const result = await response.json
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
+			.then(async (response) => {
+				const result = await response.json()
 
-			if (result.success) {
+				if (result.success === false) throw new Error(result.massage)
+
 				setHrList(result)
-			}
-		})
+			})
+			.catch((errors) => setHrList([]))
 	}
 
 	const unlikeUser = (caddieId) => async (event) => {
@@ -31,10 +34,12 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 			async (response) => {
 				const result = await response.json
 
-				if (result.success) {
-					const unlikedList = unlikedHRList.push(caddieId)
-					setUnlikedHRList(unlikedList)
+				if (result.success === false) {
+					throw new Error('관심인재 삭제 실패')
 				}
+
+				const unlikedList = unlikedHRList.push(caddieId)
+				setUnlikedHRList(unlikedList)
 			},
 		)
 	}
