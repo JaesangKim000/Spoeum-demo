@@ -841,25 +841,25 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">메인스폰서</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_pro.main_sponsor}
+								{user?.user_tour_pro?.main_sponsor}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">에이전시</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_pro.agency_name}
+								{user?.user_tour_pro?.agency_name}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">TOP10</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_pro.incentive_1}
+								{user?.user_tour_pro?.incentive_1}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">CUT통과</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_pro.incentive_21}
+								{user?.user_tour_pro?.incentive_21}
 							</p>
 						</div>
 					</React.Fragment>
@@ -870,25 +870,25 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">경력</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{currentYear - user.user_tour_caddie.employment_year + 1} 년차
+								{currentYear - user?.user_tour_caddie?.employment_year + 1} 년차
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_caddie.club}
+								{user?.user_tour_caddie?.club}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">TOP10</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_caddie.preferred_incentive_1}
+								{user?.user_tour_caddie?.preferred_incentive_1}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">CUT통과</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_tour_caddie.preferred_incentive_2}
+								{user?.user_tour_caddie?.preferred_incentive_2}
 							</p>
 						</div>
 					</React.Fragment>
@@ -899,13 +899,13 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">경력</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{currentYear - user.user_house_caddie.employment_year + 1} 년차
+								{currentYear - user?.user_house_caddie?.employment_year + 1} 년차
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_house_caddie.club}
+								{user?.user_house_caddie?.club}
 							</p>
 						</div>
 					</React.Fragment>
@@ -916,13 +916,13 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">법인명</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_agency.corporate_name}
+								{user?.user_agency?.corporate_name}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">현재 소속 프로</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user.user_agency.players.length}명
+								{user?.user_agency?.players?.length}명
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
