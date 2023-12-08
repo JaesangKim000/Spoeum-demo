@@ -60,7 +60,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		const input = {
 			userType: 'agency',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			businessLicence: corporationRepresentativeName + '.pdf',
+			businessLicense: corporationRepresentativeName + '.pdf',
 			corporationRepresentativeName,
 			...basicFields,
 			...additionalFields,
