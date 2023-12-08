@@ -56,26 +56,6 @@ function APP() {
 	const location = useLocation()
 	const [auth, onChangeAuth] = useAuthStatus()
 
-	useEffect(() => {
-		fetchUserInfo().then()
-	}, [location])
-
-	const fetchUserInfo = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}`)
-			.then(async (response) => {
-				const result = await response.json()
-
-				if (result.success === false) {
-					throw new Error(result.message)
-				} else {
-					onChangeAuth(JSON.stringify(result))
-				}
-			})
-			.catch((errors) => {
-				console.log(errors)
-			})
-	}
-
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<Routes>
