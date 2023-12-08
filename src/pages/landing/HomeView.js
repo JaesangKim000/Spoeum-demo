@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuthStatus } from '../../utils'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
 
 export const HomeView = ({ ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
 	const [popUpVisible, setPopUpVisible] = useState(true)
@@ -42,11 +44,13 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												프로골프 투어에 필요한 전문인력 매칭 플랫폼입니다.
 											</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 									<div
@@ -63,11 +67,13 @@ export const HomeView = ({ ...props }) => {
 											<p className="carousel_1Caption_2">
 												서비스를 제공합니다.
 											</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 									<div data-bs-target="#carousel_1" data-bs-slide-to="2">
@@ -79,11 +85,13 @@ export const HomeView = ({ ...props }) => {
 												국내 유일 투어 캐디
 											</p>
 											<p className="carousel_1Caption_2">양성 프로그램</p>
-											<button
-												className="btn btn-dark"
-												onClick={handleCarouselBtn}>
-												스포이음 가입 바로가기
-											</button>
+											{!auth.isAuthentication && (
+												<button
+													className="btn btn-dark"
+													onClick={handleCarouselBtn}>
+													스포이음 가입 바로가기
+												</button>
+											)}
 										</div>
 									</div>
 								</ol>
@@ -269,8 +277,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 			tabIndex="-1"
 			show={modalVisible}
 			onHide={onClose}
-			size="md"
-			>
+			size="md">
 			<Modal.Body>
 				<div style={{ marginBottom: '16px', textAlign: 'right' }}>
 					<button
@@ -281,11 +288,7 @@ const ModalPopup = ({ modalVisible, onClose, ...props }) => {
 					/>
 				</div>
 				<div style={{ textAlign: 'center' }}>
-					<img
-						src={`/images/applyEducation.jpeg`}
-						alt="img"
-						className="w-100 mb-5rem"
-					/>
+					<img src={`/images/applyEducation.jpeg`} alt="img" className="w-100 mb-5rem" />
 					<a
 						href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
 						target="_blank"
