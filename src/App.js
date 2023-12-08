@@ -37,13 +37,13 @@ import {
 	RecruitContractSelectView,
 	RecruitListView,
 	MatchingIndexView,
+	MatchingCaddieDetailView,
 	MatchingCompleteView,
 	ContractAlarmListView,
 	PointChargeView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
-import {MatchingCaddieDetailView} from "./pages/matching/MatchingCaddieDetailView"
 
 function APP() {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -270,7 +270,10 @@ function APP() {
 						</RequireAuth>
 					}
 				/>
-				<Route path="/matching/caddie" element={<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/matching/caddie"
+					element={<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />}
+				/>
 				{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
 				<Route
 					path="/matching/completed"
