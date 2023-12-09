@@ -51,17 +51,16 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { businessLicense, corporationRepresentativeName, ...additionalFields } = data
+		const { businessLicense, businessLicenseNumber, ...additionalFields } = data
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		!!businessLicense &&
-			(await uploadS3(corporationRepresentativeName, 'business', businessLicense))
+		!!businessLicense && (await uploadS3(businessLicenseNumber, 'business', businessLicense))
 
 		const input = {
 			userType: 'agency',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			businessLicense: corporationRepresentativeName + '.pdf',
-			corporationRepresentativeName,
+			businessLicense: businessLicenseNumber + '.pdf',
+			businessLicenseNumber,
 			...basicFields,
 			...additionalFields,
 		}

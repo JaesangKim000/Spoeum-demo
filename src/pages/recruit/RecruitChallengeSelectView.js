@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import { Calendar } from '../../components'
 
 export const RecruitChallengeSelectView = ({ ...props }) => {
@@ -7,16 +7,14 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 	const [selectedType, setSelectedType] = useState('')
 	const contractType = localStorage.getItem('contractType')
 
-	const onSelectedChallenges = () => {
-
-	}
+	const onSelectedChallenges = () => {}
 
 	const onClickAll = () => {
 		setSelectedChallenges(challenges)
 	}
 
-	const onClickType = (key) => event => {
-		const filteredChallenges = challenges.filter(challenge => challenge.type === 'key')
+	const onClickType = (key) => (event) => {
+		const filteredChallenges = challenges.filter((challenge) => challenge.type === 'key')
 		setChallenges(filteredChallenges)
 	}
 
@@ -75,7 +73,6 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 												autoComplete="off"
 												checked={selectedType === 'ALL'}
 												onChange={onClickAll}
-
 											/>
 											<label
 												className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -139,178 +136,82 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 											className="card-body input-group-target"
 											id="scheduleList"
 											data-checktype="only">
-											<div className="row cmb-10 challengecheckedBox kind_KPGA">
-												<div className="col-auto">
-													<div className="form-check">
-														<input
-															className="form-check-input challengechecked"
-															type="checkbox"
-															id="ccheck_154"
-															data-seq="154"
-															data-sdt="2023-10-12"
-															data-edt="2023-10-15"
-														/>
-													</div>
-												</div>
-												<div className="col">
-													<label htmlFor="ccheck_154">
-														<div className="indexScheduleBoard">
-															<div className="d-flex">
-																<div className="indexScheduleBoardDateLeftBar"></div>
-																<p className="indexScheduleBoardDate">
-																	2023-10-12 ~ 2023-10-15
-																</p>
-															</div>
-															<p className="indexScheduleBoardTitle">
-																제네시스 챔피언십
-															</p>
-															<p className="indexScheduleSubtitle">
-																총상금 1,500,000,000 원
-															</p>
-														</div>
-													</label>
-												</div>
-											</div>
+											{/*<div className="row cmb-10 challengecheckedBox kind_KPGA">*/}
+											{/*	<div className="col-auto">*/}
+											{/*		<div className="form-check">*/}
+											{/*			<input*/}
+											{/*				className="form-check-input challengechecked"*/}
+											{/*				type="checkbox"*/}
+											{/*				id="ccheck_154"*/}
+											{/*				data-seq="154"*/}
+											{/*				data-sdt="2023-10-12"*/}
+											{/*				data-edt="2023-10-15"*/}
+											{/*			/>*/}
+											{/*		</div>*/}
+											{/*	</div>*/}
+											{/*	<div className="col">*/}
+											{/*		<label htmlFor="ccheck_154">*/}
+											{/*			<div className="indexScheduleBoard">*/}
+											{/*				<div className="d-flex">*/}
+											{/*					<div className="indexScheduleBoardDateLeftBar"></div>*/}
+											{/*					<p className="indexScheduleBoardDate">*/}
+											{/*						2023-10-12 ~ 2023-10-15*/}
+											{/*					</p>*/}
+											{/*				</div>*/}
+											{/*				<p className="indexScheduleBoardTitle">*/}
+											{/*					제네시스 챔피언십*/}
+											{/*				</p>*/}
+											{/*				<p className="indexScheduleSubtitle">*/}
+											{/*					총상금 1,500,000,000 원*/}
+											{/*				</p>*/}
+											{/*			</div>*/}
+											{/*		</label>*/}
+											{/*	</div>*/}
+											{/*</div>*/}
+
+											{/*<div className="row cmb-10 challengecheckedBox kind_KPGA">*/}
+											{/*	<div className="col-auto">*/}
+											{/*		<div className="form-check">*/}
+											{/*			<input*/}
+											{/*				className="form-check-input challengechecked"*/}
+											{/*				type="checkbox"*/}
+											{/*				id="ccheck_155"*/}
+											{/*				data-seq="155"*/}
+											{/*				data-sdt="2023-10-19"*/}
+											{/*				data-edt="2023-10-22"*/}
+											{/*			/>*/}
+											{/*		</div>*/}
+											{/*	</div>*/}
+											{/*	<div className="col">*/}
+											{/*		<label htmlFor="ccheck_155">*/}
+											{/*			<div className="indexScheduleBoard">*/}
+											{/*				<div className="d-flex">*/}
+											{/*					<div className="indexScheduleBoardDateLeftBar"></div>*/}
+											{/*					<p className="indexScheduleBoardDate">*/}
+											{/*						2023-10-19 ~ 2023-10-22*/}
+											{/*					</p>*/}
+											{/*				</div>*/}
+											{/*				<p className="indexScheduleBoardTitle">*/}
+											{/*					메뉴톡 KPGA 오픈*/}
+											{/*				</p>*/}
+											{/*				<p className="indexScheduleSubtitle">*/}
+											{/*					총상금 500,000,000 원*/}
+											{/*				</p>*/}
+											{/*			</div>*/}
+											{/*		</label>*/}
+											{/*	</div>*/}
+											{/*</div>*/}
 
 											<div className="row cmb-10 challengecheckedBox kind_KPGA">
-												<div className="col-auto">
-													<div className="form-check">
-														<input
-															className="form-check-input challengechecked"
-															type="checkbox"
-															id="ccheck_155"
-															data-seq="155"
-															data-sdt="2023-10-19"
-															data-edt="2023-10-22"
-														/>
-													</div>
-												</div>
 												<div className="col">
-													<label htmlFor="ccheck_155">
-														<div className="indexScheduleBoard">
-															<div className="d-flex">
-																<div className="indexScheduleBoardDateLeftBar"></div>
-																<p className="indexScheduleBoardDate">
-																	2023-10-19 ~ 2023-10-22
-																</p>
-															</div>
-															<p className="indexScheduleBoardTitle">
-																메뉴톡 KPGA 오픈
-															</p>
-															<p className="indexScheduleSubtitle">
-																총상금 500,000,000 원
-															</p>
-														</div>
-													</label>
-												</div>
-											</div>
-
-											<div className="row cmb-10 challengecheckedBox kind_KPGA">
-												<div className="col-auto">
-													<div className="form-check">
-														<input
-															className="form-check-input challengechecked"
-															type="checkbox"
-															id="ccheck_156"
-															data-seq="156"
-															data-sdt="2023-10-26"
-															data-edt="2023-10-29"
-														/>
+													<div className="indexScheduleBoard">
+														<p className="indexScheduleBoardTitle">
+															해당 기간에 대회가 없습니다.
+														</p>
 													</div>
-												</div>
-												<div className="col">
-													<label htmlFor="ccheck_156">
-														<div className="indexScheduleBoard">
-															<div className="d-flex">
-																<div className="indexScheduleBoardDateLeftBar"></div>
-																<p className="indexScheduleBoardDate">
-																	2023-10-26 ~ 2023-10-29
-																</p>
-															</div>
-															<p className="indexScheduleBoardTitle">
-																백송홀딩스-아시아드CC 부산오픈
-															</p>
-															<p className="indexScheduleSubtitle">
-																총상금 1,200,000,000 원
-															</p>
-														</div>
-													</label>
-												</div>
-											</div>
-
-											<div className="row cmb-10 challengecheckedBox kind_KPGA">
-												<div className="col-auto">
-													<div className="form-check">
-														<input
-															className="form-check-input challengechecked"
-															type="checkbox"
-															id="ccheck_157"
-															data-seq="157"
-															data-sdt="2023-11-02"
-															data-edt="2023-11-05"
-														/>
-													</div>
-												</div>
-												<div className="col">
-													<label for="ccheck_157">
-														<div className="indexScheduleBoard">
-															<div className="d-flex">
-																<div className="indexScheduleBoardDateLeftBar"></div>
-																<p className="indexScheduleBoardDate">
-																	2023-11-02 ~ 2023-11-05
-																</p>
-															</div>
-															<p className="indexScheduleBoardTitle">
-																골프존 - 도레이 오픈
-															</p>
-															<p className="indexScheduleSubtitle">
-																총상금 원
-															</p>
-														</div>
-													</label>
-												</div>
-											</div>
-
-											<div className="row cmb-10 challengecheckedBox kind_KPGA">
-												<div className="col-auto">
-													<div className="form-check">
-														<input
-															className="form-check-input challengechecked"
-															type="checkbox"
-															id="ccheck_158"
-															data-seq="158"
-															data-sdt="2023-11-09"
-															data-edt="2023-11-12"
-														/>
-													</div>
-												</div>
-												<div className="col">
-													<label for="ccheck_158">
-														<div className="indexScheduleBoard">
-															<div className="d-flex">
-																<div className="indexScheduleBoardDateLeftBar"></div>
-																<p className="indexScheduleBoardDate">
-																	2023-11-09 ~ 2023-11-12
-																</p>
-															</div>
-															<p className="indexScheduleBoardTitle">
-																LG SIGNATURE 플레이어스 챔피언십
-															</p>
-															<p className="indexScheduleSubtitle">
-																총상금 1,300,000,000 원
-															</p>
-														</div>
-													</label>
 												</div>
 											</div>
 										</div>
-										<input
-											type="text"
-											className="d-none"
-											name="challengechecked"
-											id="challengechecked"
-											required=""
-										/>
 									</div>
 
 									<button

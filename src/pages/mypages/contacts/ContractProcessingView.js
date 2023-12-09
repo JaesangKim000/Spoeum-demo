@@ -108,7 +108,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckAll">
-								전체 (10)
+								전체 (0)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -129,7 +129,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheck3">
-								미입금 (2)
+								미입금 (0)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -171,7 +171,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckWorking">
-								진행중 (6)
+								진행중 (0)
 							</label>
 							{/*<input type="radio" className="btn-check" name="contract" id="contractcheckWorking" autocomplete="off">*/}
 							{/*제플린 적용사항(큰버튼)*/}
