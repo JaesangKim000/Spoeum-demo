@@ -2864,9 +2864,10 @@
 	#tpTab002 {
 		.tpTab002-content {
 			height: fit-content;
-			background-image: url('../images/training-schedule-background.png');
-			background-position: center;
-			background-size: cover;
+			background-image: url('../images/training-schedule-background.jpeg');
+			background-position: right center;
+			background-repeat: no-repeat;
+			background-size: auto 100%;
 		}
 	}
 
