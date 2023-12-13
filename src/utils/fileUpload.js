@@ -16,6 +16,8 @@ export const getFileExt = (file) => {
 }
 
 export const uploadS3 = async (userId, type, file) => {
+	if (isEmpty(file)) return
+
 	const REGION = process.env.REACT_APP_S3_REGION
 	const ACCESS_KEY_ID = process.env.REACT_APP_S3_ACCESS_KEY_ID
 	const SECRET_ACCESS_KEY_ID = process.env.REACT_APP_S3_SECRET_ACCESS_KEY_ID

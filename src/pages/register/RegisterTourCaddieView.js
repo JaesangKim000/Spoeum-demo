@@ -36,6 +36,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
 			isIncentiveTaxIncluded: 'true',
+			preferredMeetingTime: '',
+			preferredMeetingPlace: '',
+			expenseReimbursementJeju: 'false',
+			expenseReimbursementAbroadAirfare: false,
+			expenseReimbursementAbroadLoadging: false,
+			preferredTour: [],
+			club: '',
 		},
 		mode: 'onBlur',
 	})
@@ -79,7 +86,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"expenseReimbursementJeju": true,
 		// 	"expenseReimbursementAbroadAirfare": true,
 		// 	"expenseReimbursementAbroadLoadging": true,
-		// 	"preferredTour": "KPGA",
+		// 	"preferredTour": ["KPGA"],
 		// 	"wearSponsoredHat": true
 		// }
 
@@ -795,7 +802,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option value={''} disabled hidden selected>
+													<option value="" disabled hidden>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
 													{clubs.map((club, index) => (

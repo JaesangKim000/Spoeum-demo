@@ -21,6 +21,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [selectedGolfzone, setSelectedGolfzone] = useState()
 
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
+		defaultValues: {
+			preferredMeetingTime: '',
+			preferredMeetingPlace: '',
+			club: '',
+		},
 		mode: 'onBlur',
 	})
 
@@ -406,7 +411,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												style={{ width: '100%' }}
 												aria-hidden="true"
 												{...register('club')}>
-												<option disabled hidden selected>
+												<option value="" disabled hidden>
 													소속 골프장이 있으면 추가해 주세요.
 												</option>
 												{golfZones.map((golfZone, index) => (

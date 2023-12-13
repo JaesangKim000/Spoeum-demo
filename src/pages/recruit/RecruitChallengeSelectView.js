@@ -1,11 +1,43 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Calendar } from '../../components'
 
-export const RecruitChallengeSelectView = ({ ...props }) => {
+export const RecruitChallengeSelectView = ({ API_ENDPOINT, ...props }) => {
 	const [challenges, setChallenges] = useState([])
 	const [selectedChallenges, setSelectedChallenges] = useState([])
 	const [selectedType, setSelectedType] = useState('')
 	const contractType = localStorage.getItem('contractType')
+
+	useEffect(() => {
+		fetchChallenges()
+	}, [])
+
+	const fetchChallenges = async () =>
+		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				const color = (type) => {
+					if (type === 'KPGA') return '#6495ed'
+					else if (type === 'KLPGA') return '#ecdae3'
+				}
+
+				const challenges = result.map((item) => {
+					return {
+						id: item.id,
+						seq: item.id,
+						title: item.name,
+						start: item.startedAt,
+						end: item.endedAt,
+						color: color(item.type),
+					}
+				})
+				setChallenges(challenges)
+			})
+			.catch((errors) => console.log(errors))
 
 	const onSelectedChallenges = () => {}
 
@@ -55,7 +87,7 @@ export const RecruitChallengeSelectView = ({ ...props }) => {
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
 												<div id="scheduleCalendar">
-													<Calendar />
+													<Calendar events={challenges} />
 												</div>
 											</div>
 										</div>
