@@ -21,6 +21,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [selectedGolfzone, setSelectedGolfzone] = useState()
 
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
+		defaultValues: {
+			preferredMeetingTime: '',
+			preferredMeetingPlace: '',
+			club: '',
+		},
 		mode: 'onBlur',
 	})
 

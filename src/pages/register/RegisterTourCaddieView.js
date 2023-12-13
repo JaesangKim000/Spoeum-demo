@@ -36,6 +36,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
 			isIncentiveTaxIncluded: 'true',
+			expenseReimbursementJeju: 'false',
+			expenseReimbursementAbroadAirfare: 'false',
+			expenseReimbursementAbroadLoadging: 'false',
+			preferredMeetingTime: '',
+			preferredMeetingPlace: '',
+			club: '',
 		},
 		mode: 'onBlur',
 	})
