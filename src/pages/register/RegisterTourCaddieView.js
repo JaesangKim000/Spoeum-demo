@@ -123,7 +123,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		})
 			.then(async (response) => {
 				const result = await response.json()
-				console.log(result)
 
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
