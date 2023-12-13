@@ -36,11 +36,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			isSalaryTaxIncluded: 'true',
 			payrollCycles: 'weekly',
 			isIncentiveTaxIncluded: 'true',
-			expenseReimbursementJeju: 'false',
-			expenseReimbursementAbroadAirfare: 'false',
-			expenseReimbursementAbroadLoadging: 'false',
 			preferredMeetingTime: '',
 			preferredMeetingPlace: '',
+			expenseReimbursementJeju: 'false',
+			expenseReimbursementAbroadAirfare: false,
+			expenseReimbursementAbroadLoadging: false,
+			preferredTour: [],
 			club: '',
 		},
 		mode: 'onBlur',
@@ -85,7 +86,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"expenseReimbursementJeju": true,
 		// 	"expenseReimbursementAbroadAirfare": true,
 		// 	"expenseReimbursementAbroadLoadging": true,
-		// 	"preferredTour": "KPGA",
+		// 	"preferredTour": ["KPGA"],
 		// 	"wearSponsoredHat": true
 		// }
 
@@ -122,6 +123,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		})
 			.then(async (response) => {
 				const result = await response.json()
+				console.log(result)
 
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
