@@ -96,6 +96,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 
 	const currentYear = new Date().getFullYear()
 
+	console.log(caddies)
+
 	return (
 		<div className="wrap matching form_page">
 			<div className="content_area">
@@ -375,8 +377,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	{
 																		getMatchTypeOptions(
 																			userTypes,
-																			caddie.auth.user
-																				.userType,
+																			caddie.user.user_type,
 																		).label
 																	}
 																</p>
@@ -472,8 +473,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	{
 																		getMatchTypeOptions(
 																			userTypes,
-																			caddie.auth.user
-																				.userType,
+																			caddie.user.user_type,
 																		).label
 																	}
 																</p>

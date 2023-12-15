@@ -18,13 +18,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [golfZones, setGolfZones] = useState([])
-	const [selectedGolfzone, setSelectedGolfzone] = useState()
 
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			preferredMeetingTime: '',
 			preferredMeetingPlace: '',
 			club: '',
+			career: [],
 		},
 		mode: 'onBlur',
 	})
@@ -84,7 +84,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			dailySalaryPerPracticeMatch,
 		}
 
-		// TODO: create player
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -404,12 +403,9 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="form_title cmb-10">소속 골프장</div>
 										<div>
 											<select
-												className="rgHouse_001_selectBox border-0 form-control select2-hidden-accessible"
+												className="form-select underbarSelect"
 												id="golfzone"
-												data-select2-id="golfzone"
-												tabIndex="-1"
 												style={{ width: '100%' }}
-												aria-hidden="true"
 												{...register('club')}>
 												<option value="" disabled hidden>
 													소속 골프장이 있으면 추가해 주세요.
@@ -524,7 +520,9 @@ const CareerForm = ({ career, addCareer, ...props }) => {
 							name="house_year"
 							id="house_year"
 							className="form-control underbarInput rgAgen001_name me-2"
-							{...register(`challengeYear`)}>
+							{...register(`challengeYear`, {
+								value: new Date().getFullYear().toString(),
+							})}>
 							{years.map((year) => (
 								<option key={year.toString()} value={year.toString()}>
 									{year}
