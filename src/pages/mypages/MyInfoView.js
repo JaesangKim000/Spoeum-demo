@@ -64,6 +64,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		// // TODO : updateUserInfo
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
+			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
