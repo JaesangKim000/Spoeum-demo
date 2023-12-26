@@ -282,7 +282,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 											</div>
 											<div className="col">
 												<a
-													href="https://play.google.com/store/apps/details?id=kr.app.lits21&amp;hl=ko"
+													href="https://play.google.com/store/apps/details?id=com.spoeum"
 													className="btn btn-light indexDownloadButton">
 													<img
 														src={`/images/main_001_googleplay.png`}
