@@ -66,11 +66,7 @@ export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...
 						// 	},
 						// }
 
-						const option = getCardOption(
-							payment.id,
-							auth.user,
-							selectedProduct,
-						)
+						const option = getCardOption(payment.id, selectedProduct)
 
 						SETTLE_PG.pay(option, function (rsp) {
 							console.log(rsp)
