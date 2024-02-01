@@ -42,6 +42,7 @@ import {
 	MatchingCompleteView,
 	ContractAlarmListView,
 	PointChargeView,
+	FixPaymentView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
@@ -332,6 +333,8 @@ function APP() {
 
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
+
+				<Route path="/payment/academy" element={<FixPaymentView API_ENDPOINT={API_ENDPOINT} />} />
 			</Routes>
 		</SpoeumLayout>
 	)
