@@ -42,12 +42,13 @@ import {
 	MatchingCompleteView,
 	ContractAlarmListView,
 	PointChargeView,
-	FixPaymentView,
+	FixPaymentView, PaymentFailView, PaymentCompletedView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
 
 const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
@@ -334,7 +335,25 @@ function APP() {
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
 
-				<Route path="/payment/academy" element={<FixPaymentView API_ENDPOINT={API_ENDPOINT} />} />
+				<Route
+					path="/payment/academy"
+					element={
+						<FixPaymentView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+					}
+				/>
+
+				<Route
+					path="/payment/completed"
+					element={
+						<PaymentCompletedView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+					}
+				/>
+				<Route
+					path="/payment/fail"
+					element={
+						<PaymentFailView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+					}
+				/>
 			</Routes>
 		</SpoeumLayout>
 	)

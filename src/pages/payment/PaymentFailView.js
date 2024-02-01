@@ -1,0 +1,36 @@
+import React, { useState, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { MessageModal } from '../../components'
+import { encryptAES, getCardOption, REG_EMAIL, SETTLE_PG } from '../../utils'
+import moment from 'moment'
+import {Link} from "react-router-dom";
+
+export const PaymentFailView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
+	return (
+		<div className="wrap form_page">
+			<div className="content_area">
+				<div className="bgWrap">
+					<div className="form_mw-662">
+						<div className="fontSize-25 font-M00 color-greyish-brown cmb-30 text-center">
+							<span>결제 실패</span>
+						</div>
+
+						<div className="card">
+							<div className="card-body">
+								<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
+									결제 금액 : 2,200,000원
+								</p>
+							</div>
+
+							<Link to={'/'}>
+								<button className="btn btn-dark nextPageButton cmb-30">
+									홈으로 이동
+								</button>
+							</Link>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	)
+}

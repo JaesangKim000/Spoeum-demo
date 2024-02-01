@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { MessageModal } from '../../components'
-import { getCardOption, REG_EMAIL, SETTLE_PG } from '../../utils'
+import { encryptAES, getCardOption, REG_EMAIL, SETTLE_PG } from '../../utils'
+import moment from 'moment'
 
-export const FixPaymentView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
+export const FixPaymentView = ({
+	PAYMENT_URL,
+	PAYMENT_SCRIPT,
+	API_ENDPOINT,
+	CDN_ENDPOINT,
+	...props
+}) => {
 	const { register, setValue, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
@@ -18,35 +25,28 @@ export const FixPaymentView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...p
 		} else {
 			const { mchtCustNm, email } = data
 
-			const option = getCardOption('', '2200000')
-		}
+			const current = moment().format('YYYYMMDDHHmmss')
 
-		// const option = {≤
-		// 	env: 'https://tbnpg.settlebank.co.kr',
-		// 	mchtId: 'nxca_jt_il',
-		// 	method: 'card',
-		// 	trdDt: '20211231',
-		// 	trdTm: '100000',
-		// 	mchtTrdNo: 'ORDER20211231100000',
-		// 	mchtName: '헥토파이낸셜',
-		// 	mchtEName: 'Hecto Financial',
-		// 	pmtPrdtNm: '테스트상품',
-		// 	trdAmt: 'AntV/eDpxIaKF0hJiePDKA==',
-		// 	mchtCustNm: '홍길동',
-		// 	custAcntSumry: '헥토파이낸셜',
-		// 	notiUrl: 'https://example.com/notiUrl',
-		// 	nextUrl: 'https://example.com/nextUrl',
-		// 	cancUrl: 'https://example.com/cancUrl',
-		// 	mchtParam: 'name=HongGilDong&age=25',
-		// 	custIp: '127.0.0.1',
-		// 	pktHash:
-		// 		'f395b6725a9a18f2563ce34f8bc76698051d27c05e5ba815f463f00429061c0c',
-		// 	ui: {
-		// 		type: 'popup',
-		// 		width: '430',
-		// 		height: '660',
-		// 	},
-		// }
+			const defaultOption = getCardOption(current, '1000')
+			const options = {
+				...defaultOption,
+				mchtCustNm: encryptAES(mchtCustNm),
+				email: encryptAES(email),
+				pmtPrdtNm: '투어캐디 아카데미',
+				notiUrl: `${API_ENDPOINT}/admin/db-manage/golf-course/create`,
+				nextUrl: `${CDN_ENDPOINT}/payment/completed`,
+				cancUrl: `${CDN_ENDPOINT}/payment/fail`,
+				ui: {
+					type: 'self',
+				},
+			}
+
+			console.log(options)
+
+			SETTLE_PG.pay(options, function (rsp) {
+				console.log(rsp)
+			})
+		}
 	}
 
 	const onInvalid = (errors) => {
@@ -100,7 +100,7 @@ export const FixPaymentView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...p
 											<div className="d-flex">
 												<input
 													type="text"
-													className="form-control underbarInput"
+													className="form-control underbarInput mb-3"
 													id="mchtCustNm"
 													{...register('mchtCustNm', {
 														required: '이름을 입력해 주세요.',
@@ -116,7 +116,7 @@ export const FixPaymentView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...p
 											<div className="d-flex">
 												<input
 													type="email"
-													className="form-control underbarInput"
+													className="form-control underbarInput mb-3"
 													id="email"
 													{...register('email', {
 														required: '이메일을 입력해 주세요.',
