@@ -42,7 +42,9 @@ import {
 	MatchingCompleteView,
 	ContractAlarmListView,
 	PointChargeView,
-	FixPaymentView, PaymentFailView, PaymentCompletedView,
+	FixPaymentView,
+	PaymentFailView,
+	PaymentCompletedView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
@@ -51,8 +53,13 @@ const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
 
+const TEST_PAYMENT_URL = process.env.REACT_APP_TEST_PAYMENT_URL
+const TEST_PAYMENT_SCRIPT = process.env.REACT_APP_TEST_PAYMENT_SCRIPT
+
 const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
 const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
+const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
+const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 function APP() {
 	const location = useLocation()
@@ -127,8 +134,8 @@ function APP() {
 						<RequireAuth>
 							<PointChargeView
 								API_ENDPOINT={API_ENDPOINT}
-								PAYMENT_URL={PAYMENT_URL}
-								PAYMENT_SCRIPT={PAYMENT_SCRIPT}
+								PAYMENT_URL={TEST_PAYMENT_URL}
+								PAYMENT_SCRIPT={TEST_PAYMENT_SCRIPT}
 							/>
 						</RequireAuth>
 					}
@@ -338,14 +345,24 @@ function APP() {
 				<Route
 					path="/payment/academy"
 					element={
-						<FixPaymentView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+						<FixPaymentView
+							API_ENDPOINT={API_ENDPOINT}
+							CDN_ENDPOINT={CDN_ENDPOINT}
+							PAYMENT_URL={PAYMENT_URL}
+							PAYMENT_SCRIPT={PAYMENT_SCRIPT}
+							PAYMENT_AES256_KEY={PAYMENT_AES256_KEY}
+							PAYMENT_HASH_KEY={PAYMENT_HASH_KEY}
+						/>
 					}
 				/>
 
 				<Route
 					path="/payment/completed"
 					element={
-						<PaymentCompletedView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+						<PaymentCompletedView
+							API_ENDPOINT={API_ENDPOINT}
+							CDN_ENDPOINT={CDN_ENDPOINT}
+						/>
 					}
 				/>
 				<Route
