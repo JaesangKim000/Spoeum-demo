@@ -27,7 +27,7 @@ export const FixPaymentView = ({
 
 			const current = moment().format('YYYYMMDDHHmmss')
 
-			const defaultOption = getCardOption(current, '1000')
+			const defaultOption = getCardOption(current, '2200000')
 			const options = {
 				...defaultOption,
 				mchtCustNm: encryptAES(mchtCustNm),
