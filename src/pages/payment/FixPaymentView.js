@@ -33,15 +33,13 @@ export const FixPaymentView = ({
 				mchtCustNm: encryptAES(mchtCustNm),
 				email: encryptAES(email),
 				pmtPrdtNm: '투어캐디 아카데미',
-				notiUrl: `${API_ENDPOINT}/admin/db-manage/golf-course/create`,
+				notiUrl: `${API_ENDPOINT}/payment/academy/noti`,
 				nextUrl: `${CDN_ENDPOINT}/payment/completed`,
 				cancUrl: `${CDN_ENDPOINT}/payment/fail`,
 				ui: {
 					type: 'self',
 				},
 			}
-
-			console.log(options)
 
 			SETTLE_PG.pay(options, function (rsp) {
 				console.log(rsp)
