@@ -25,7 +25,7 @@ const BASIC_OPTION = {
 	},
 }
 
-const encryptAES = (value) => {
+export const encryptAES = (value) => {
 	const encrypted = CryptoJS.AES.encrypt(value, CryptoJS.enc.Utf8.parse(PAYMENT_AES256_KEY), {
 		mode: CryptoJS.mode.ECB,
 	})
@@ -42,7 +42,7 @@ const getPktHash = ({ method, mchtTrdNo, trdDt, trdTm, trdAmt }) => {
 	return CryptoJS.SHA256(data).toString()
 }
 
-export const getCardOption = (paymentId, user, product) => {
+export const getCardOption = (paymentId, product) => {
 	const trdDt = moment().format('YYYYMMDD')
 	const trdTm = moment().format('HHmmss')
 	const hash = getPktHash({
