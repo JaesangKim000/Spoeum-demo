@@ -11,7 +11,7 @@ const PAYMENT_HASH_KEY = process.env.REACT_APP_TEST_PAYMENT_HASH_KEY
 
 const BASIC_OPTION = {
 	env: PAYMENT_URL,
-	mchtId: 'spoeum',
+	mchtId: 'nxca_jt_il',
 	method: 'card',
 	mchtName: '스포이음',
 	mchtEName: 'SPOEUM',
@@ -25,7 +25,7 @@ const BASIC_OPTION = {
 	},
 }
 
-export const encryptAES = (value, aesKey = PAYMENT_AES256_KEY) => {
+export const encryptAES = (value, aesKey) => {
 	const encrypted = CryptoJS.AES.encrypt(value, CryptoJS.enc.Utf8.parse(aesKey), {
 		mode: CryptoJS.mode.ECB,
 	})
@@ -35,7 +35,7 @@ export const encryptAES = (value, aesKey = PAYMENT_AES256_KEY) => {
 
 export const getPktHash = (
 	{ mchtId = 'nxca_jt_il', method, mchtTrdNo, trdDt, trdTm, trdAmt },
-	hashKey = PAYMENT_HASH_KEY,
+	hashKey,
 ) => {
 	// 신용카드 요청 전문 해쉬
 	// 상점아이디(mchtId) + 결제수단(method) + 상점주문번호(mchtTrdNo) + 요청일자(trdDt) + 요청시간(trdTm) + 거래금액(trdAmt, 평문) + 해쉬키
@@ -48,13 +48,17 @@ export const getPktHash = (
 export const getCardOption = (paymentId, product) => {
 	const trdDt = moment().format('YYYYMMDD')
 	const trdTm = moment().format('HHmmss')
-	const hash = getPktHash({
-		method: 'card',
-		mchtTrdNo: paymentId,
-		trdDt,
-		trdTm,
-		trdAmt: product,
-	})
+	const hash = getPktHash(
+		{
+			mchtId: 'nxca_jt_il',
+			method: 'card',
+			mchtTrdNo: paymentId,
+			trdDt,
+			trdTm,
+			trdAmt: product,
+		},
+		PAYMENT_HASH_KEY,
+	)
 
 	return {
 		...BASIC_OPTION,
@@ -62,7 +66,7 @@ export const getCardOption = (paymentId, product) => {
 		trdTm,
 		mchtTrdNo: paymentId,
 		pmtPrdtNm: product + ' 포인트',
-		trdAmt: encryptAES(product),
+		trdAmt: encryptAES(product, PAYMENT_AES256_KEY),
 		mchtParam: `paymentId=${paymentId}`,
 		pktHash: hash,
 	}
