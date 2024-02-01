@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { MessageModal } from '../../components'
-import { encryptAES, getCardOption, REG_EMAIL, SETTLE_PG } from '../../utils'
+import { encryptAES, getCardOption, getPktHash, REG_EMAIL, SETTLE_PG } from '../../utils'
 import moment from 'moment'
 
 export const FixPaymentView = ({
 	PAYMENT_URL,
 	PAYMENT_SCRIPT,
+	PAYMENT_AES256_KEY,
+	PAYMENT_HASH_KEY,
 	API_ENDPOINT,
 	CDN_ENDPOINT,
 	...props
@@ -25,17 +27,41 @@ export const FixPaymentView = ({
 		} else {
 			const { mchtCustNm, email } = data
 
-			const current = moment().format('YYYYMMDDHHmmss')
+			const trdDt = moment().format('YYYYMMDD')
+			const trdTm = moment().format('HHmmss')
+			const current = trdDt + trdTm
 
-			const defaultOption = getCardOption(current, '2200000')
+			console.log(PAYMENT_HASH_KEY)
+
+			const hash = getPktHash(
+				{
+					mchtId: 'spoeum',
+					method: 'card',
+					mchtTrdNo: current,
+					trdDt,
+					trdTm,
+					trdAmt: '2200000',
+				},
+				PAYMENT_HASH_KEY,
+			)
+
 			const options = {
-				...defaultOption,
-				mchtCustNm: encryptAES(mchtCustNm),
-				email: encryptAES(email),
+				env: PAYMENT_URL,
+				mchtId: 'spoeum',
+				method: 'card',
+				mchtName: '스포이음',
+				mchtEName: 'SPOEUM',
+				trdDt,
+				trdTm,
+				mchtTrdNo: current,
+				mchtCustNm: encryptAES(mchtCustNm, PAYMENT_AES256_KEY),
+				email: encryptAES(email, PAYMENT_AES256_KEY),
 				pmtPrdtNm: '투어캐디 아카데미',
+				trdAmt: encryptAES('2200000', PAYMENT_AES256_KEY),
 				notiUrl: `${API_ENDPOINT}/payment/academy/noti`,
 				nextUrl: `${CDN_ENDPOINT}/payment/completed`,
 				cancUrl: `${CDN_ENDPOINT}/payment/fail`,
+				pktHash: hash,
 				ui: {
 					type: 'self',
 				},
