@@ -262,60 +262,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									</div>
 
-									<p className="form_title">주급</p>
-									<div className="row align-items-end cmb-30">
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto reg_subTitle text-end">
-													KPGA
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center underbarInput">
-														<input
-															id="weekIncenKPGA"
-															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															placeholder="금액을 입력해 주세요."
-															{...register('weeklySalaryForKPGA', {
-																required: true,
-																onChange:
-																	onKeyupPrice(
-																		'weeklySalaryForKPGA',
-																	),
-															})}
-														/>
-														원
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto reg_subTitle text-end">
-													KLPGA
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center underbarInput">
-														<input
-															id="weekIncenKLPGA"
-															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-															placeholder="금액을 입력해 주세요."
-															{...register('weeklySalaryForKLPGA', {
-																required: true,
-																onChange:
-																	onKeyupPrice(
-																		'weeklySalaryForKLPGA',
-																	),
-															})}
-														/>
-														원
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-
 									<p className="form_title">임금 지급 주기</p>
-									<div className="row">
+									<div className="row cmt-20 cmb-20">
 										<div className="col">
 											<input
 												type="radio"
@@ -344,10 +292,246 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_paymentTypeYear">
-												연봉
+												연간계약
 											</label>
 										</div>
 									</div>
+
+									{watch('payrollCycles') === 'weekly' && (
+										<div className="row align-items-end cmb-30">
+											<div className="col-12 col-md-6 cmb-10">
+												<p className="form_title">KPGA</p>
+
+												<div className="row align-items-center cmb-10">
+													<div className="col-auto reg_subTitle text-end">
+														컷통과
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+
+												<div className="row align-items-center">
+													<div className="col-auto reg_subTitle text-end">
+														컷탈락
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div className="col-12 col-md-6 cmb-10">
+												<p className="form_title">KLPGA</p>
+
+												<div className="row align-items-center cmb-10">
+													<div className="col-auto reg_subTitle text-end">
+														컷통과
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+
+												<div className="row align-items-center">
+													<div className="col-auto reg_subTitle text-end">
+														컷탈락
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+											</div>
+											<p className="regInfoText">
+												※ 컷통과, 컷탈락에 같은 금액을 설정하고 싶으면
+												동일한 금액을 입력해 주세요.
+											</p>
+										</div>
+									)}
+
+									{watch('payrollCycles') === 'annual' && (
+										<div className="row align-items-end cmb-30">
+											<div className="col-12 col-md-6 cmb-10">
+												<p className="form_title">KPGA</p>
+
+												<div className="row align-items-center cmb-10">
+													<div className="col-auto reg_subTitle text-end">
+														상반기
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+
+												<div className="row align-items-center">
+													<div className="col-auto reg_subTitle text-end">
+														하반기
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div className="col-12 col-md-6 cmb-10">
+												<p className="form_title">KLPGA</p>
+
+												<div className="row align-items-center cmb-10">
+													<div className="col-auto reg_subTitle text-end">
+														상반기
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+
+												<div className="row align-items-center">
+													<div className="col-auto reg_subTitle text-end">
+														하반기
+													</div>
+													<div className="col">
+														<div className="d-flex justify-content-end align-items-center underbarInput">
+															<input
+																id="weekIncenKPGA"
+																className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+																placeholder="금액을 입력해 주세요."
+																{...register(
+																	'weeklySalaryForKPGA',
+																	{
+																		required: true,
+																		onChange:
+																			onKeyupPrice(
+																				'weeklySalaryForKPGA',
+																			),
+																	},
+																)}
+															/>
+															원
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									)}
 
 									<p className="form_title">
 										인센티브 세금포함 여부
@@ -370,8 +554,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_1">
-												세전
-												<p>(상금 표시액)</p>
+												상금 표기액
 											</label>
 										</div>
 										<div className="col">
@@ -386,8 +569,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_2">
-												세후
-												<p>(실 수령액)</p>
+												상금 실수령액
 											</label>
 										</div>
 									</div>
@@ -629,162 +811,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_jeju_2">
 												미지원
-											</label>
-										</div>
-									</div>
-
-									<p className="regNWExpensesText cmb-10">
-										해외 출전 시{' '}
-										<span className="form_titleInfo">복수선택가능</span>
-									</p>
-									<div className="row align-items-center cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_airfare"
-												type="checkbox"
-												className="btn-check"
-												autoComplete="off"
-												{...register('expenseReimbursementAbroadAirfare', {
-													onChange: onClickAbroad(
-														'expenseReimbursementAbroadAirfare',
-													),
-												})}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_airfare">
-												항공료
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_roomCharge"
-												type="checkbox"
-												className="btn-check"
-												autoComplete="off"
-												{...register('expenseReimbursementAbroadLoadging', {
-													onChange: onClickAbroad(
-														'expenseReimbursementAbroadLoadging',
-													),
-												})}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_roomCharge">
-												숙박비
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">
-										미팅 희망 시간{' '}
-										<span className="form_titleInfo">티타임 전 기준</span>
-									</p>
-									<div className="row cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_30"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="30"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_30">
-												30분
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_60"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="60"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_60">
-												60분
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_90"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="90"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_90">
-												90분
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">미팅 희망 장소</p>
-									{/*id 수정필요*/}
-									<div className="row align-items-stretch cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_clubHouse"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="클럽하우스"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_clubHouse">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													클럽하우스
-												</div>
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_practiceGreen"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="연습그린"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_practiceGreen">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													연습그린
-												</div>
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_golfDrivingRange"
-												type="radio"
-												className="btn-check text-end"
-												value="골프연습장"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_golfDrivingRange">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													골프연습장
-												</div>
 											</label>
 										</div>
 									</div>
