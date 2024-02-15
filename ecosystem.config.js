@@ -2,10 +2,10 @@ module.exports = {
 	apps: [
 		{
 			name: 'spoeum_client_fe',
-			script: 'node_modules/react-scripts/scripts/start.js',
+			script: './src/index.js',
 			exec_mode: 'fork',
 			instances: 1,
-			env_development: {
+			env: {
 				PORT: 3000,
 				NODE_ENV: 'development',
 			},
