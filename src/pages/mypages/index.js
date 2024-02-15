@@ -1,4 +1,4 @@
-export * from './contacts'
+export * from './contracts'
 
 export * from './MyInfoView'
 export * from './MyContractInfoView'
