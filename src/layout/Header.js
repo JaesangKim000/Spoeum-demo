@@ -174,7 +174,7 @@ export const Header = ({ ...props }) => {
 
 											<Link to={'/mypages/account'}>
 												<div className="rfm_subMenuItem">
-													<p>계좌 관리</p>
+													<p>결제 관리</p>
 												</div>
 											</Link>
 
@@ -324,7 +324,7 @@ export const Header = ({ ...props }) => {
 
 											<Link to={'/mypages/account'}>
 												<div className="msm_subMenuItem">
-													<p>계좌 관리</p>
+													<p>결제 관리</p>
 												</div>
 											</Link>
 
