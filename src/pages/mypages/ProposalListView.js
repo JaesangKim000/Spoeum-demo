@@ -2,22 +2,23 @@ import React, { useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link, useNavigate } from 'react-router-dom'
+import { ProposalCard } from '../../components/proposal'
 
 export const ProposalListView = ({ ...props }) => {
 	const navigate = useNavigate()
 
+	const [proposals, setProposals] = useState([])
+
 	const [tabKey, setTabKey] = useState('RECEIVED')
+
+	const fetchProposals = async (proposalType) => {}
 
 	const onClickContract = () => {
 		navigate('/mypages/proposals/detail')
 	}
 
-	const handleOfferTabSelect = (key) => {
-		if (key === 'RECEIVED') {
-			// TODO: 받은 제안 목록
-		} else if (key === 'SENT') {
-			// TODO: 보낸 제안 목록
-		}
+	const handleOfferTabSelect = async (key) => {
+		await fetchProposals(key)
 		setTabKey(key)
 	}
 
@@ -83,149 +84,27 @@ export const ProposalListView = ({ ...props }) => {
 
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'RECEIVED'} className="py-3">
-								{/*<div className="card">*/}
-								{/*	<div className="card-body">*/}
-								{/*		<div className="col-12 col-md-12">*/}
-								{/*			<Link*/}
-								{/*				to={'/mypages/proposals/detail'}*/}
-								{/*				className="card cmb-30 pro_matching_list_001_card">*/}
-								{/*				<div className="d-flex">*/}
-								{/*					<div className="cardImage_caddie">*/}
-								{/*						<img*/}
-								{/*							src={`/images/noImg02.png`}*/}
-								{/*							alt="profileIma"*/}
-								{/*						/>*/}
-								{/*					</div>*/}
-								{/*					<div className="card-body">*/}
-								{/*						<div className="d-flex justify-content-between">*/}
-								{/*							<div>*/}
-								{/*								<p className="font-L00 fontSize-12 color-greyish-two mb-1">*/}
-								{/*									투어프로*/}
-								{/*								</p>*/}
-								{/*								<p className="font-SB00 fontSize-18 color-greyish-brown mb-2">*/}
-								{/*									김진성*/}
-								{/*								</p>*/}
-								{/*							</div>*/}
-								{/*							<div className="pe-none">*/}
-								{/*								/!*<img src={`/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*!/*/}
-								{/*							</div>*/}
-								{/*						</div>*/}
-								{/*						<div className="d-flex justify-content-between">*/}
-								{/*							<div>*/}
-								{/*								<p className="font-L00 fontSize-16 color-greyish-two">*/}
-								{/*									계약기간*/}
-								{/*									<span className="color-greyish-brown ms-2 me-3">*/}
-								{/*										2023-10-12 ~ 2023-10-15(총*/}
-								{/*										1경기)*/}
-								{/*									</span>*/}
-								{/*								</p>*/}
-								{/*								<p className="font-L00 fontSize-16 color-greyish-two">*/}
-								{/*									계약대회*/}
-								{/*									<span className="color-greyish-brown ms-2 me-3">*/}
-								{/*										제네시스 챔피언십*/}
-								{/*									</span>*/}
-								{/*								</p>*/}
-								{/*							</div>*/}
-								{/*							<div className="abbox">*/}
-								{/*								<p className="font-M00 fontSize-16 color-greyish-two">*/}
-								{/*									새 제안이 도착했습니다.*/}
-								{/*								</p>*/}
-								{/*								/!*회신 대기 중*!/*/}
-								{/*								/!*<p className="font-M00 fontSize-16 color-greyish-two">회신을 기다리는 중입니다.</p>*!/*/}
-								{/*								/!*다른 제안이 왔을 때*!/*/}
-								{/*								/!*<p className="font-M00 fontSize-16 color-greyish-brown">다른 제안이 도착했습니다.</p>*!/*/}
-								{/*								/!*거절 시*!/*/}
-								{/*								/!*<p className="font-L00 fontSize-16 color-rouge">아쉽게도 거절되었습니다.</p>*!/*/}
-								{/*								/!*<p className="font-L00 fontSize-16 color-rouge text-end">(사유확인)</p>*!/*/}
-								{/*								/!*수락 시*!/*/}
-								{/*								/!*<p className="font-M00 fontSize-16 color-spruce">축하합니다. 수락되었습니다.</p>*!/*/}
-								{/*								/!*<p className="font-M00 fontSize-16 color-spruce">결제 후 계약을 마무리하세요.</p>*!/*/}
-								{/*								/!*회신 대기 중*!/*/}
-								{/*								/!*<p className="font-M00 fontSize-16 color-greyish-two">새 제안이 도착했습니다.</p>*!/*/}
-								{/*							</div>*/}
-								{/*						</div>*/}
-								{/*						<button className="btn btn-light form_titleSubButton radius-5">*/}
-								{/*							제안한 주급 900,000 원*/}
-								{/*						</button>*/}
-								{/*					</div>*/}
-								{/*				</div>*/}
-								{/*			</Link>*/}
-								{/*		</div>*/}
-								{/*	</div>*/}
-								{/*</div>*/}
-								{/*[D] 제안 안 받을때*/}
-								<div className="card">
-								    <div className="card-body">받은 제안이 없습니다.</div>
-								</div>
+								{proposals?.length > 0 ? (
+									proposals?.map((proposal) => (
+										<ProposalCard proposal={proposal} />
+									))
+								) : (
+									<div className="card">
+										<div className="card-body">받은 제안이 없습니다.</div>
+									</div>
+								)}
 							</Tab.Pane>
 
 							<Tab.Pane eventKey={'SENT'} className="py-3">
-								{/*<div className="card">*/}
-								{/*	<div className="card-body">*/}
-								{/*		<div className="col-12 col-md-12">*/}
-								{/*			<Link*/}
-								{/*				to={'/mypages/proposals/detail'}*/}
-								{/*				className="card cmb-30 pro_matching_list_001_card">*/}
-								{/*				<div className="d-flex">*/}
-								{/*					<div className="onlyPc">*/}
-								{/*						<div className="cardImage_caddie">*/}
-								{/*							<img*/}
-								{/*								src={`/images/noImg.png`}*/}
-								{/*								alt="profileImage"*/}
-								{/*							/>*/}
-								{/*						</div>*/}
-								{/*					</div>*/}
-
-								{/*					<div className="card-body">*/}
-								{/*						<div className="d-flex justify-content-between">*/}
-								{/*							<div>*/}
-								{/*								<p className="font-L00 fontSize-12 color-greyish-two mb-1">*/}
-								{/*									투어 캐디*/}
-								{/*								</p>*/}
-								{/*								<p className="font-SB00 fontSize-18 color-greyish-brown mb-2">*/}
-								{/*									테스트*/}
-								{/*								</p>*/}
-								{/*							</div>*/}
-								{/*							<div className="pe-none">*/}
-								{/*								/!*<img src={`/images/pro-main-001-like-01.png`} alt="thumbup" className="button_thumup">*!/*/}
-								{/*							</div>*/}
-								{/*						</div>*/}
-								{/*						<div className="d-flex justify-content-between">*/}
-								{/*							<div>*/}
-								{/*								<p className="font-L00 fontSize-16 color-greyish-two">*/}
-								{/*									제안일*/}
-								{/*									<span className="color-greyish-brown ms-2 me-3">*/}
-								{/*										2023.10.07*/}
-								{/*									</span>*/}
-								{/*								</p>*/}
-								{/*								<p className="font-L00 fontSize-16 color-greyish-two">*/}
-								{/*									계약기간*/}
-								{/*									<span className="color-greyish-brown ms-2 me-3">*/}
-								{/*										11.02 ~ 11.05*/}
-								{/*									</span>*/}
-								{/*									계약 대회*/}
-								{/*									<span className="color-greyish-brown ms-2">*/}
-								{/*										골프존 - 도레이 오픈*/}
-								{/*									</span>*/}
-								{/*								</p>*/}
-								{/*							</div>*/}
-								{/*							/!*<div className="abbox">*!/*/}
-								{/*							/!*    <p className="font-M00 fontSize-16 color-greyish-two">회신을 기다리는 중입니다.</p>*!/*/}
-								{/*							/!*</div>*!/*/}
-								{/*						</div>*/}
-								{/*						<button className="btn btn-light form_titleSubButton radius-5">*/}
-								{/*							제안한 주급 / 900,000 원*/}
-								{/*						</button>*/}
-								{/*					</div>*/}
-								{/*				</div>*/}
-								{/*			</Link>*/}
-								{/*		</div>*/}
-								{/*	</div>*/}
-								{/*</div>*/}
-								{/*[D] 제안 안 받을때*/}
-								<div className="card">
-								    <div className="card-body">보낸 제안이 없습니다.</div>
-								</div>
+								{proposals?.length > 0 ? (
+									proposals?.map((proposal) => (
+										<ProposalCard proposal={proposal} />
+									))
+								) : (
+									<div className="card">
+										<div className="card-body">보낸 제안이 없습니다.</div>
+									</div>
+								)}
 							</Tab.Pane>
 						</Tab.Content>
 					</Tab.Container>
