@@ -69,7 +69,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 					</div>
 					<ul className="nav nav-tabs nav-tabs-camel" id="myTab" role="tablist">
-						<li className="nav-item" role="presentation" style="width: 33%">
+						<li className="nav-item" role="presentation" style={{ width: '33%' }}>
 							<a
 								className="nav-link cumbw-100 tab-camel active"
 								id="contract-tab"
@@ -81,7 +81,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 								계약 정보
 							</a>
 						</li>
-						<li className="nav-item" role="presentation" style="width: 33%">
+						<li className="nav-item" role="presentation" style={{ width: '33%' }}>
 							<a
 								className="nav-link cumbw-100 tab-camel"
 								id="schedule-tab"
@@ -94,7 +94,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 								캐디 스케줄
 							</a>
 						</li>
-						<li className="nav-item" role="presentation" style="width: 33%">
+						<li className="nav-item" role="presentation" style={{ width: '33%' }}>
 							<a
 								className="nav-link cumbw-100 tab-camel"
 								id="grade-tab"
@@ -119,11 +119,11 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 									{/*<div class="row border">*/}
 									{/*    <div class="col">*/}
 									<div className="row">
-										<div className="col-12 col-md-6">
-											<div className="row mbcmb-10 cm-border-right">
+										<div className="col-12 col-md-6 cm-border-right">
+											<div className="row mbcmb-10 ">
 												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													임금 세금포함 여부
-													<span style="font-size: 0.875rem">
+													<span style={{ fontSize: '0.875rem' }}>
 														원천징수3.3%
 													</span>
 												</div>
@@ -131,18 +131,8 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 													세후
 												</div>
 											</div>
-										</div>
-										<div className="col-12 col-md-6">
+
 											<div className="row mbcmb-10">
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													주급
-												</div>
-											</div>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col-12 col-md-6">
-											<div className="row mbcmb-10 cm-border-right">
 												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													임금 지급 방식
 												</div>
@@ -155,7 +145,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 											<div className="row mbcmb-10">
 												<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													인센티브 세금포함 여부
-													<span style="font-size: 0.875rem">
+													<span style={{ fontSize: '0.875rem' }}>
 														원천징수,협회별 특별회비(KLPGA: 6%, KPGA:
 														6.7%)
 													</span>
@@ -164,16 +154,34 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 													세전
 												</div>
 											</div>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col-12 col-md-6">
-											<div className="row mbcmb-10 cm-border-right">
+
+											<div className="row mbcmb-10">
 												<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													인센티브
 												</div>
 												<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 													우승: 10%, TOP3~5: 7%, TOP6~10: 5%, CUT통과: 0%
+												</div>
+											</div>
+										</div>
+									</div>
+									<div className="row">
+										<div className="col-12 col-md-6 cm-border-right">
+											<div className="row mbcmb-10">
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+													컷통과
+												</div>
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+													2021
+												</div>
+											</div>
+
+											<div className="row mbcmb-10">
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+													컷탈락
+												</div>
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+													2021
 												</div>
 											</div>
 										</div>
@@ -183,54 +191,16 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 													업무 외 비용
 												</div>
 												<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													제주 대회 출전시: 200,000원, 해외 출전시: 항공료
+													제주 대회 출전시: 200,000원
 												</div>
 											</div>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col-12 col-md-6">
-											<div className="row mbcmb-10 cm-border-right">
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													입회년도
-												</div>
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													2021
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6">
+
 											<div className="row mbcmb-10">
 												<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													선수 스폰서 모자 착용 가능 여부
 												</div>
 												<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 													착용
-												</div>
-											</div>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col-12 col-md-6 cm-border-right">
-											<div className="row mbcmb-10">
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													미팅 희망 시간
-													<span style="font-size: 0.875rem">
-														티타임 전 기준
-													</span>
-												</div>
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													30분
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6">
-											<div className="row mbcmb-10">
-												<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													미팅 장소
-												</div>
-												<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													클럽하우스
 												</div>
 											</div>
 										</div>
