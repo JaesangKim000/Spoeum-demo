@@ -31,7 +31,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/')
 		}
 
-		fetchGolfzones()
+		// fetchGolfzones()
 	}, [])
 
 	const onSubmit = async (data) => {
@@ -45,13 +45,10 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"phone": "string",
 		// 	"notification": true,
 		// 	"userType": "tourPro",
-		// 	"preferredMeetingTime": "string",
-		// 	"preferredMeetingPlace": "string",
+		// 	"profileType": "string",
 		// 	"club": "string",
 		// 	"employmentYear": "string",
-		// 	"currentContractEndedAt": "2023-11-09T14:39:55.455Z",
-		// 	"dailySalaryPerOfficialMatch": 0,
-		// 	"dailySalaryPerPracticeMatch": 0
+		// 	"currentContractEndedAt": "2024-02-19T08:48:08.023Z",
 		// 	"career": [
 		// 		null
 		// 	]
@@ -65,20 +62,12 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		}, {})
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		const dailySalaryPerOfficialMatch = parsePriceToNumber(
-			additionalFields.dailySalaryPerOfficialMatch,
-		)
-		const dailySalaryPerPracticeMatch = parsePriceToNumber(
-			additionalFields.dailySalaryPerPracticeMatch,
-		)
 
 		const input = {
 			userType: 'houseCaddie',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
 			...basicFields,
 			...additionalFields,
-			dailySalaryPerOfficialMatch,
-			dailySalaryPerPracticeMatch,
 		}
 
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
@@ -248,7 +237,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 													placeholder="골프장 이름을 검색해 보세요."
 													{...register('golfzoneName', {
 														required: true,
-														onChange: () => {},
 													})}
 												/>
 											</div>
