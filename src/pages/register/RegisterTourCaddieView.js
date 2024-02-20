@@ -90,8 +90,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"wearSponsoredHat": true
 		// }
 
-		console.log(data)
-
 		const { profileImg, checkEmail, ...basicFields } = JSON.parse(
 			localStorage.getItem('basicInfo'),
 		)
@@ -123,8 +121,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			expenseReimbursementJeju,
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
-
-		console.log(input)
 
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`, {
 			method: 'POST',
