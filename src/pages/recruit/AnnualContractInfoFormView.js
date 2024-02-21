@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { formattingPrice } from '../../utils'
 
-export const RecruitAnnualRegisterView = ({ ...props }) => {
+export const AnnualContractInfoFormView = ({ ...props }) => {
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { formattingPrice } from '../../utils'
 
-export const RecruitRegisterView = ({ ...props }) => {
+export const ContractBasicInfoFormView = ({ ...props }) => {
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})

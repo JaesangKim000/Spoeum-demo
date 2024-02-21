@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 
-export const RecruitContractTypeSelectView = ({ ...props }) => {
+export const AnnualContractTypeSelectView = ({ ...props }) => {
 	const navigate = useNavigate()
 	const { register, handleSubmit } = useForm({
 		mode: 'onBlur',
@@ -10,7 +10,7 @@ export const RecruitContractTypeSelectView = ({ ...props }) => {
 
 	const onSubmit = (data) => {
 		localStorage.setItem('contractType', data.contractType)
-		navigate('/recruits/create/challenge')
+		navigate('/recruits/create/annual-info')
 	}
 
 	return (
@@ -19,7 +19,7 @@ export const RecruitContractTypeSelectView = ({ ...props }) => {
 				<div className="bgWrap">
 					<div className="container">
 						<p className="form_topTitle fw-bold">
-							계약 유형을{' '}
+							계약 기간을{' '}
 							<span className="text-nowrap" style={{ fontWeight: 'normal' }}>
 								선택해 주세요.
 							</span>
@@ -35,14 +35,14 @@ export const RecruitContractTypeSelectView = ({ ...props }) => {
 									<input type="hidden" name="cookieName" value="agency_request" />
 									<input type="hidden" name="cookieSub" value="002" />
 									<p className="form_progressTitle cmt-30">
-										항목을 선택하시면 제안서가 작성됩니다. 1/3
+										항목을 선택하시면 제안서가 작성됩니다. 2/3
 									</p>
 									<div className="progress">
 										<div
 											className="progress-bar"
 											role="progressbar"
-											style={{ width: '33.3333%' }}
-											aria-valuenow="33.33333"
+											style={{ width: '66.6666%' }}
+											aria-valuenow="66.66666"
 											aria-valuemin="0"
 											aria-valuemax="100"></div>
 									</div>
@@ -66,7 +66,7 @@ export const RecruitContractTypeSelectView = ({ ...props }) => {
 													<p
 														className="text-center"
 														style={{ wordBreak: 'keep-all' }}>
-														단일 계약(대회별)
+														상반기
 													</p>
 												</div>
 											</label>
@@ -85,7 +85,7 @@ export const RecruitContractTypeSelectView = ({ ...props }) => {
 													})}
 												/>
 												<div className="partner_labelBox w-100">
-													<p className="text-center">장기 계약</p>
+													<p className="text-center">하반기</p>
 												</div>
 											</label>
 										</div>

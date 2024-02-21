@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Calendar } from '../../components'
 
-export const RecruitChallengeSelectView = ({ API_ENDPOINT, ...props }) => {
+export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const [challenges, setChallenges] = useState([])
 	const [selectedChallenges, setSelectedChallenges] = useState([])
 	const [selectedType, setSelectedType] = useState('')

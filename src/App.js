@@ -33,9 +33,9 @@ import {
 	ContractProcessingDetailView,
 	ContractProcessingView,
 	ContractDetailView,
-	RecruitRegisterView,
-	RecruitChallengeSelectView,
-	RecruitContractTypeSelectView,
+	ContractBasicInfoFormView,
+	TourSelectView,
+	ContractTypeSelectView,
 	RecruitListView,
 	MatchingIndexView,
 	MatchingCaddieDetailView,
@@ -44,7 +44,7 @@ import {
 	PointChargeView,
 	FixPaymentView,
 	PaymentFailView,
-	PaymentCompletedView, RecruitAnnualContractSelectView, RecruitAnnualRegisterView,
+	PaymentCompletedView, AnnualContractTypeSelectView, AnnualContractInfoFormView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
@@ -278,14 +278,13 @@ function APP() {
 				<Route
 					path="/matching"
 					element={
-						<RequireAuth>
-							<MatchingIndexView
-								API_ENDPOINT={API_ENDPOINT}
-								PROFILE_BUCKET={PROFILE_BUCKET}
-							/>
-						</RequireAuth>
+						<MatchingIndexView
+							API_ENDPOINT={API_ENDPOINT}
+							PROFILE_BUCKET={PROFILE_BUCKET}
+						/>
 					}
 				/>
+
 				<Route
 					path="/matching/caddie"
 					element={<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />}
@@ -315,38 +314,38 @@ function APP() {
 				<Route
 					path="/recruits/create/contract-type"
 					element={
-						<RecruitContractTypeSelectView API_ENDPOINT={API_ENDPOINT} />
+						<ContractTypeSelectView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				<Route
 					path="/recruits/create/challenge"
 					element={
-						<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />
+						<TourSelectView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				<Route
 					path="/recruits/create/basic-info"
 					element={
-						<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />
+						<ContractBasicInfoFormView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 
 				<Route
 					path="/recruits/create/annual-type"
 					element={
-						<RecruitAnnualContractSelectView API_ENDPOINT={API_ENDPOINT} />
+						<AnnualContractTypeSelectView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 
 				<Route
 					path="/recruits/create/annual-info"
 					element={
-						<RecruitAnnualRegisterView API_ENDPOINT={API_ENDPOINT} />
+						<AnnualContractInfoFormView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				{/*<Route*/}
 				{/*	path="/recruits/apply"*/}
-				{/*	element={<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />}*/}
+				{/*	element={<ContractBasicInfoFormView API_ENDPOINT={API_ENDPOINT} />}*/}
 				{/*/>*/}
 
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
