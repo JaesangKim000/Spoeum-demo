@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
 import { Card } from 'react-bootstrap'
-import Modal from 'react-bootstrap/Modal'
-import { ModalSuggestionForm } from '../../components/proposal/ModalSuggestionForm'
+import { ModalAcceptOffer, ModalSuggestionForm } from '../../components'
 
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [acceptOfferVisible, setAcceptOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 
 	const handleSuggestionModalModalOpen = () => setSuggestionModalVisible(true)
 	const handleSuggestionModalModalClose = () => setSuggestionModalVisible(false)
+
+	const handleApplyModalModalOpen = () => setAcceptOfferVisible(true)
+	const handleApplyModalModalClose = () => setAcceptOfferVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -140,8 +143,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-6">
 							<button
 								className="btn btn-success nextPageButton"
-								data-bs-toggle="modal"
-								data-bs-target="#offeracceptModal">
+								onClick={handleApplyModalModalOpen}>
 								현재 조건으로 지원하기
 							</button>
 						</div>
@@ -155,6 +157,11 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<ModalAcceptOffer
+				modalVisible={acceptOfferVisible}
+				onClose={handleApplyModalModalClose}
+			/>
 
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
