@@ -1309,7 +1309,7 @@ input::placeholder {
 }
 
 .indexScheduleBoard {
-  padding: 12px 0 8px 0;
+  padding: 24px 0 16px 0;
   border-bottom: 1px solid var(--white-three);
 }
 
@@ -1318,6 +1318,7 @@ input::placeholder {
 }
 
 .indexScheduleBoard:last-child {
+  padding-bottom: 0;
   border-bottom: none;
 }
 
