@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
+import { Col, Row } from 'react-bootstrap'
 
 export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
-    
-   return (
+	return (
 		<div className="wrap">
 			<div className="content_area">
 				<div className="container mainWrap">
@@ -116,8 +116,6 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 							<p className="form_title">계약정보</p>
 							<div className="card cmb-30">
 								<div className="card-body">
-									{/*<div class="row border">*/}
-									{/*    <div class="col">*/}
 									<div className="row">
 										<div className="col-12 col-md-6 cm-border-right">
 											<div className="row mbcmb-10 ">
@@ -138,6 +136,24 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 												</div>
 												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 													3 경기당
+												</div>
+											</div>
+
+											<div className="row mbcmb-10">
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+													컷통과
+												</div>
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+													2021
+												</div>
+											</div>
+
+											<div className="row mbcmb-10">
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+													컷탈락
+												</div>
+												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+													2021
 												</div>
 											</div>
 										</div>
@@ -163,29 +179,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 													우승: 10%, TOP3~5: 7%, TOP6~10: 5%, CUT통과: 0%
 												</div>
 											</div>
-										</div>
-									</div>
-									<div className="row">
-										<div className="col-12 col-md-6 cm-border-right">
-											<div className="row mbcmb-10">
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													컷통과
-												</div>
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													2021
-												</div>
-											</div>
 
-											<div className="row mbcmb-10">
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-													컷탈락
-												</div>
-												<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-													2021
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-6">
 											<div className="row mbcmb-10">
 												<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 													업무 외 비용
@@ -814,5 +808,5 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 				</div>
 			</div>
 		</div>
-   )
+	)
 }
