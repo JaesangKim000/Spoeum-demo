@@ -35,7 +35,7 @@ import {
 	ContractDetailView,
 	RecruitRegisterView,
 	RecruitChallengeSelectView,
-	RecruitContractSelectView,
+	RecruitContractTypeSelectView,
 	RecruitListView,
 	MatchingIndexView,
 	MatchingCaddieDetailView,
@@ -44,7 +44,7 @@ import {
 	PointChargeView,
 	FixPaymentView,
 	PaymentFailView,
-	PaymentCompletedView,
+	PaymentCompletedView, RecruitAnnualContractSelectView, RecruitAnnualRegisterView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
@@ -293,9 +293,7 @@ function APP() {
 				<Route
 					path="/matching/completed"
 					element={
-						<RequireAuth>
-							<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />
-						</RequireAuth>
+						<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 
@@ -310,25 +308,33 @@ function APP() {
 				<Route
 					path="/recruits/create/contract-type"
 					element={
-						<RequireAuth>
-							<RecruitContractSelectView API_ENDPOINT={API_ENDPOINT} />
-						</RequireAuth>
+						<RecruitContractTypeSelectView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				<Route
 					path="/recruits/create/challenge"
 					element={
-						<RequireAuth>
-							<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />
-						</RequireAuth>
+						<RecruitChallengeSelectView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				<Route
 					path="/recruits/create/basic-info"
 					element={
-						<RequireAuth>
-							<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />
-						</RequireAuth>
+						<RecruitRegisterView API_ENDPOINT={API_ENDPOINT} />
+					}
+				/>
+
+				<Route
+					path="/recruits/create/annual-type"
+					element={
+						<RecruitAnnualContractSelectView API_ENDPOINT={API_ENDPOINT} />
+					}
+				/>
+
+				<Route
+					path="/recruits/create/annual-info"
+					element={
+						<RecruitAnnualRegisterView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
 				{/*<Route*/}

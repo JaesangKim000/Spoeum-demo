@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 
-export const RecruitContractSelectView = ({ ...props }) => {
+export const RecruitContractTypeSelectView = ({ ...props }) => {
 	const navigate = useNavigate()
 	const { register, handleSubmit } = useForm({
 		mode: 'onBlur',

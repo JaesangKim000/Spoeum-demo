@@ -1,4 +1,6 @@
 export * from './RecruitListView'
-export * from './RecruitContractSelectView'
+export * from './RecruitContractTypeSelectView'
 export * from './RecruitChallengeSelectView'
 export * from './RecruitRegisterView'
+export * from './RecruitAnnualContractSelectView'
+export * from './RecruitAnnualRegisterView'
