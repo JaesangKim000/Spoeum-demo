@@ -48,6 +48,7 @@ import {
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
+import {RecruitDetailView} from "./pages/recruit/RecruitDetailView";
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -300,11 +301,17 @@ function APP() {
 				<Route
 					path="/recruits"
 					element={
-						<RequireAuth>
-							<RecruitListView API_ENDPOINT={API_ENDPOINT} />
-						</RequireAuth>
+						<RecruitListView API_ENDPOINT={API_ENDPOINT} />
 					}
 				/>
+
+				<Route
+					path="/recruits/detail"
+					element={
+						<RecruitDetailView API_ENDPOINT={API_ENDPOINT} />
+					}
+				/>
+
 				<Route
 					path="/recruits/create/contract-type"
 					element={
