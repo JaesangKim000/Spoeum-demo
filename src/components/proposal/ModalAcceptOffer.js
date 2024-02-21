@@ -2,11 +2,17 @@ import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 
 export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
+	const [agreeChecked, setAgreeChecked] = useState(false)
+
+	const onClickAgreeCheck = (event) => {
+		setAgreeChecked(event.target.checked)
+	}
+
 	return (
 		<Modal
 			id="applyRecruit"
 			show={modalVisible}
-            size="lg"
+			size="lg"
 			backdrop="static"
 			tabIndex={-1}
 			centered
@@ -24,6 +30,8 @@ export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
 					<input
 						type="checkbox"
 						id="request_agree"
+						checked={agreeChecked}
+						onClick={onClickAgreeCheck}
 						className="d-none request_checkbox cmb-30"
 					/>
 					<label htmlFor="request_agree" className="w-100">
@@ -39,7 +47,7 @@ export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
 								</p>
 							</div>
 							<div className="col-auto cmb-10">
-								<div className="request_checkbox_img"></div>
+								<div className="request_checkbox_img" />
 							</div>
 						</div>
 					</label>
@@ -66,7 +74,7 @@ export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
 								onClick="noticeAccept(139)"
 								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
 								id="noticeaccept"
-								disabled="">
+								disabled={!agreeChecked}>
 								확인
 							</button>
 						</div>
