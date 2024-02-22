@@ -2,16 +2,16 @@ import React, { useEffect, useState } from 'react'
 import { Calendar } from '../../components'
 
 export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
-	const [challenges, setChallenges] = useState([])
-	const [selectedChallenges, setSelectedChallenges] = useState([])
+	const [tours, setTours] = useState([])
+	const [selectedTours, setSelectedTours] = useState([])
 	const [selectedType, setSelectedType] = useState('')
 	const contractType = localStorage.getItem('contractType')
 
 	useEffect(() => {
-		fetchChallenges()
+		fetchTours()
 	}, [])
 
-	const fetchChallenges = async () =>
+	const fetchTours = async () =>
 		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
 			.then(async (response) => {
 				const result = await response.json()
@@ -25,7 +25,7 @@ export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 					else if (type === 'KLPGA') return '#ecdae3'
 				}
 
-				const challenges = result.map((item) => {
+				const tours = result.map((item) => {
 					return {
 						id: item.id,
 						seq: item.id,
@@ -35,19 +35,19 @@ export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 						color: color(item.type),
 					}
 				})
-				setChallenges(challenges)
+				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
 
-	const onSelectedChallenges = () => {}
+	const onSelectedTours = () => {}
 
 	const onClickAll = () => {
-		setSelectedChallenges(challenges)
+		setSelectedTours(tours)
 	}
 
 	const onClickType = (key) => (event) => {
-		const filteredChallenges = challenges.filter((challenge) => challenge.type === 'key')
-		setChallenges(filteredChallenges)
+		const filteredTours = tours.filter((challenge) => challenge.type === 'key')
+		setTours(filteredTours)
 	}
 
 	return (
@@ -87,7 +87,7 @@ export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
 												<div id="scheduleCalendar">
-													<Calendar events={challenges} />
+													<Calendar events={tours} />
 												</div>
 											</div>
 										</div>
