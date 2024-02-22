@@ -3,7 +3,7 @@ import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice } from '../../utils'
 
-export const ModalSuggestionForm = ({ modalVisible, onClose, ...props }) => {
+export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props }) => {
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
@@ -57,9 +57,9 @@ export const ModalSuggestionForm = ({ modalVisible, onClose, ...props }) => {
 			aria-labelledby="anoterSuggestionModalLabel"
 			aria-hidden="true"
 			className="wrap register_page form_page re_form">
-			<Modal.Header>
+			<Modal.Header className="border-0">
 				<p id="staticBackdropLabel" className="modal-title w-100 text-center font-bold">
-					다른 조건 지원하기
+					{modalTitle}
 				</p>
 				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>

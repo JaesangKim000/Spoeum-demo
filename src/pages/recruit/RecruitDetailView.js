@@ -165,6 +165,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
+				modalTitle="다른 조건 지원하기"
 				onClose={handleSuggestionModalModalClose}
 			/>
 		</div>

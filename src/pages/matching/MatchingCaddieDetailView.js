@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Tab, Nav, Card } from 'react-bootstrap'
-import { Calendar } from '../../components'
+import { Calendar, ModalSuggestionForm } from '../../components'
 
 export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tabKey, setTabKey] = useState('CONTRACT')
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
+	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 
 	const onSelectTab = (key) => {
 		switch (key) {
@@ -16,12 +17,14 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 				break
 			case 'GRADE':
 				break
-				// TODO: 스포이음에서 계약된 경기 결과 내역
-				break
+			// TODO: 스포이음에서 계약된 경기 결과 내역
 		}
 
 		setTabKey(key)
 	}
+
+	const handleSuggestionModalModalOpen = () => setSuggestionModalVisible(true)
+	const handleSuggestionModalModalClose = () => setSuggestionModalVisible(false)
 
 	return (
 		<div className="wrap">
@@ -79,11 +82,11 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-12 col-md-6 cmb-10">
 							<div className="row h-100 align-items-end">
 								<div className="col">
-									<a
+									<button
 										className="btn pb-4 pt-4 btn-dark w-100"
-										href="javascript:void(0);">
+										onClick={handleSuggestionModalModalOpen}>
 										제안하기
-									</a>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -227,6 +230,12 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 					</Tab.Container>
 				</div>
 			</div>
+
+			<ModalSuggestionForm
+				modalVisible={suggestionModalVisible}
+				modalTitle="제안하기"
+				onClose={handleSuggestionModalModalClose}
+			/>
 		</div>
 	)
 }
