@@ -242,7 +242,6 @@ export const ModalSuggestionForm = ({ modalVisible, onClose, ...props }) => {
 					</div>
 
 					<p className="form_title">인센티브</p>
-
 					<div className="row" id="incenBox">
 						{fields.map((field, index) => {
 							return (
@@ -336,7 +335,6 @@ export const ModalSuggestionForm = ({ modalVisible, onClose, ...props }) => {
 							)
 						})}
 					</div>
-
 					<button
 						type="button"
 						className="btn btn-light rgPro003_addIncentive"

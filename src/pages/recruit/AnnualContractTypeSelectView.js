@@ -57,14 +57,14 @@ export const AnnualContractTypeSelectView = ({ ...props }) => {
 													id="contract_1"
 													className="form-check-input mt-0"
 													name="contract"
-													value="single"
+													value="year_first_half"
 													{...register('contractType', {
 														required: true,
 													})}
 												/>
 												<div className="partner_labelBox w-100">
 													<p
-														className="text-center"
+														className="year_second_half"
 														style={{ wordBreak: 'keep-all' }}>
 														상반기
 													</p>
