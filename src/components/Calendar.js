@@ -4,7 +4,7 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import bootstrap5Plugin from '@fullcalendar/bootstrap5'
 import interactionPlugin from '@fullcalendar/interaction'
 
-export const Calendar = ({ events, ...props }) => {
+export const Calendar = ({ initialDate, events, ...props }) => {
 	const today = new Date()
 
 	const onClickDate = (info) => {
@@ -23,7 +23,7 @@ export const Calendar = ({ events, ...props }) => {
 			className="fc fc-media-screen fc-direction-ltr fc-theme-bootstrap"
 			plugins={[dayGridPlugin, bootstrap5Plugin, interactionPlugin]}
 			firstDay={1}
-			initialDate={today}
+			initialDate={initialDate}
 			locale="en"
 			initialView="dayGridMonth"
 			themeSystem="bootstrap5"

@@ -1,13 +1,33 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice } from '../../utils'
-import {Calendar} from "../Calendar";
+import { Calendar } from '../Calendar'
+import moment from 'moment'
 
-export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props }) => {
+export const ModalHouseCaddieSuggestionForm = ({
+	modalVisible,
+	modalTitle,
+	onClose,
+	API_ENDPOINT,
+	...props
+}) => {
 	const [tours, setTours] = useState([])
-	const [selectedTours, setSelectedTours] = useState([])
 	const [selectedType, setSelectedType] = useState('')
+
+	const today = new Date()
+
+	const { register, handleSubmit } = useForm({
+		defaultValues: {
+			isSalaryTaxIncluded: 'true',
+			isIncentiveTaxIncluded: 'true',
+			incentives: [
+				{ startRank: '1', endRank: '1', percentage: '' },
+				{ startRank: '', endRank: 'CUT', percentage: '' },
+			],
+		},
+		mode: 'onBlur',
+	})
 
 	useEffect(() => {
 		fetchTours()
@@ -43,8 +63,6 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 			})
 			.catch((errors) => console.log(errors))
 
-	const onSelectedTour = () => {}
-
 	const onClickType = (key) => (event) => {
 		const filteredTours = tours.filter((challenge) => challenge.type === 'key')
 		setTours(filteredTours)
@@ -54,7 +72,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 		<Modal
 			id="anoterSuggestionModal"
 			show={modalVisible}
-            size='lg'
+			size="lg"
 			backdrop="static"
 			tabIndex={-1}
 			centered
@@ -69,12 +87,11 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 			</Modal.Header>
 			<Modal.Body>
 				<form className="needs-validation" noValidate onSubmit={handleSubmit(onSubmit)}>
-
 					<div className="col-12 col-md-12 cmb-40">
 						<div className="card card-boxShadow h-100">
 							<div className="card-body">
 								<div id="scheduleCalendar">
-									<Calendar events={tours}/>
+									<Calendar initialDate={today} events={tours} />
 								</div>
 							</div>
 						</div>
@@ -133,84 +150,61 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 							className="card-body input-group-target"
 							id="scheduleList"
 							data-checktype="only">
-							{/*<div className="row cmb-10 challengecheckedBox kind_KPGA">*/}
-							{/*	<div className="col-auto">*/}
-							{/*		<div className="form-check">*/}
-							{/*			<input*/}
-							{/*				className="form-check-input challengechecked"*/}
-							{/*				type="checkbox"*/}
-							{/*				id="ccheck_154"*/}
-							{/*				data-seq="154"*/}
-							{/*				data-sdt="2023-10-12"*/}
-							{/*				data-edt="2023-10-15"*/}
-							{/*			/>*/}
-							{/*		</div>*/}
-							{/*	</div>*/}
-							{/*	<div className="col">*/}
-							{/*		<label htmlFor="ccheck_154">*/}
-							{/*			<div className="indexScheduleBoard">*/}
-							{/*				<div className="d-flex">*/}
-							{/*					<div className="indexScheduleBoardDateLeftBar"></div>*/}
-							{/*					<p className="indexScheduleBoardDate">*/}
-							{/*						2023-10-12 ~ 2023-10-15*/}
-							{/*					</p>*/}
-							{/*				</div>*/}
-							{/*				<p className="indexScheduleBoardTitle">*/}
-							{/*					제네시스 챔피언십*/}
-							{/*				</p>*/}
-							{/*				<p className="indexScheduleSubtitle">*/}
-							{/*					총상금 1,500,000,000 원*/}
-							{/*				</p>*/}
-							{/*			</div>*/}
-							{/*		</label>*/}
-							{/*	</div>*/}
-							{/*</div>*/}
-
-							{/*<div className="row cmb-10 challengecheckedBox kind_KPGA">*/}
-							{/*	<div className="col-auto">*/}
-							{/*		<div className="form-check">*/}
-							{/*			<input*/}
-							{/*				className="form-check-input challengechecked"*/}
-							{/*				type="checkbox"*/}
-							{/*				id="ccheck_155"*/}
-							{/*				data-seq="155"*/}
-							{/*				data-sdt="2023-10-19"*/}
-							{/*				data-edt="2023-10-22"*/}
-							{/*			/>*/}
-							{/*		</div>*/}
-							{/*	</div>*/}
-							{/*	<div className="col">*/}
-							{/*		<label htmlFor="ccheck_155">*/}
-							{/*			<div className="indexScheduleBoard">*/}
-							{/*				<div className="d-flex">*/}
-							{/*					<div className="indexScheduleBoardDateLeftBar"></div>*/}
-							{/*					<p className="indexScheduleBoardDate">*/}
-							{/*						2023-10-19 ~ 2023-10-22*/}
-							{/*					</p>*/}
-							{/*				</div>*/}
-							{/*				<p className="indexScheduleBoardTitle">*/}
-							{/*					메뉴톡 KPGA 오픈*/}
-							{/*				</p>*/}
-							{/*				<p className="indexScheduleSubtitle">*/}
-							{/*					총상금 500,000,000 원*/}
-							{/*				</p>*/}
-							{/*			</div>*/}
-							{/*		</label>*/}
-							{/*	</div>*/}
-							{/*</div>*/}
-
-							<div className="row cmb-10 challengecheckedBox kind_KPGA">
-								<div className="col">
-									<div className="indexScheduleBoard">
-										<p className="indexScheduleBoardTitle">
-											해당 기간에 대회가 없습니다.
-										</p>
+							{tours?.length > 0 ? (
+								tours?.map((item) => (
+									<div className="row cmb-10 challengecheckedBox kind_KPGA">
+										<div className="col-auto">
+											<div className="form-check">
+												<input
+													type="checkbox"
+													id="ccheck_154"
+													className="form-check-input challengechecked"
+													value={item?.id}
+													{...register('tour', {
+														required: true,
+													})}
+												/>
+											</div>
+										</div>
+										<div className="col">
+											<label htmlFor="ccheck_154">
+												<div className="indexScheduleBoard">
+													<div className="d-flex">
+														<div className="indexScheduleBoardDateLeftBar"></div>
+														<p className="indexScheduleBoardDate">
+															{moment(item?.startAt).format(
+																'yyyy-mm-dd',
+															)}{' '}
+															~{' '}
+															{moment(item?.endAt).format(
+																'yyyy-mm-dd',
+															)}
+														</p>
+													</div>
+													<p className="indexScheduleBoardTitle">
+														{item?.name}
+													</p>
+													<p className="indexScheduleSubtitle">
+														총상금 {item?.purse} 원
+													</p>
+												</div>
+											</label>
+										</div>
+									</div>
+								))
+							) : (
+								<div className="row cmb-10 challengecheckedBox kind_KPGA">
+									<div className="col">
+										<div className="indexScheduleBoard">
+											<p className="indexScheduleBoardTitle">
+												해당 기간에 대회가 없습니다.
+											</p>
+										</div>
 									</div>
 								</div>
-							</div>
+							)}
 						</div>
 					</div>
-
 
 					<p className="form_title">기타사항</p>
 					<div className="row cmb-30">

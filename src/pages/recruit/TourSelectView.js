@@ -6,6 +6,7 @@ export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const [selectedTours, setSelectedTours] = useState([])
 	const [selectedType, setSelectedType] = useState('')
 	const contractType = localStorage.getItem('contractType')
+	const today = new Date()
 
 	useEffect(() => {
 		fetchTours()
@@ -87,7 +88,7 @@ export const TourSelectView = ({ API_ENDPOINT, ...props }) => {
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
 												<div id="scheduleCalendar">
-													<Calendar events={tours} />
+													<Calendar initialDate={today} events={tours} />
 												</div>
 											</div>
 										</div>
