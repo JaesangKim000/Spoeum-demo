@@ -7,6 +7,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
+	const today = new Date()
 
 	const onSelectTab = (key) => {
 		switch (key) {
@@ -210,7 +211,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 								{/*full calendar*/}
 								<Card className="cmb-30">
 									<Card.Body>
-										<Calendar />
+										<Calendar initialDate={today} events={contractSchedules} />
 									</Card.Body>
 								</Card>
 							</Tab.Pane>
