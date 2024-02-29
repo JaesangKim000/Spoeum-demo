@@ -2,9 +2,8 @@ module.exports = {
 	apps: [
 		{
 			name: 'spoeum_client_fe',
-			script: 'yarn',
-			interpreter: '/bin/bash',
-			args: 'start:production',
+			script: 'npm',
+			args: 'run https:start:dev',
 			exec_mode: 'fork',
 			instances: 1,
 			env: {
