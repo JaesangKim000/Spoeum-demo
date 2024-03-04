@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link, useNavigate } from 'react-router-dom'
-import { ProposalCard } from '../../components/proposal'
+import { ProposalCard } from '../../../components/proposal'
 
 export const ProposalListView = ({ ...props }) => {
 	const navigate = useNavigate()
