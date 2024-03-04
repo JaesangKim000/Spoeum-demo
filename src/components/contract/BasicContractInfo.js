@@ -1,5 +1,6 @@
 import React from 'react'
 import { Card } from 'react-bootstrap'
+import {formattingPrice} from "../../utils";
 
 export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 	return (
@@ -33,7 +34,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 									: '연봉'}
 							</div>
 							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
-								{item?.weekly_salary} 원
+								{formattingPrice(item?.weekly_salary)} 원
 							</div>
 						</div>
 
@@ -43,7 +44,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 									컷탈락
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
-									{item?.weekly_salary_f} 원
+									{formattingPrice(item?.weekly_salary_f)} 원
 								</div>
 							</div>
 						)}
