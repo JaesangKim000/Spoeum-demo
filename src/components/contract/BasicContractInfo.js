@@ -1,0 +1,119 @@
+import React from 'react'
+import { Card } from 'react-bootstrap'
+
+export const BasicContractInfo = ({ contract, incentives, ...props }) => {
+	return (
+		<Card className="cmb-30">
+			<Card.Body>
+				<div className="row">
+					<div className="col-12 col-md-6 cm-border-right">
+						<div className="row mbcmb-10 ">
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								임금 세금포함 여부
+								<span style={{ fontSize: '0.875rem' }}>원천징수3.3%</span>
+							</div>
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								{contract?.is_tax_included ? '포함' : '미포함'}
+							</div>
+						</div>
+
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								임금 지급 방식
+							</div>
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								3 경기당
+							</div>
+						</div>
+
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								{['single', 'long_term'].includes(contract?.contract_type)
+									? '컷통과'
+									: '연봉'}
+							</div>
+							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
+								{item?.weekly_salary} 원
+							</div>
+						</div>
+
+						{['single', 'long_term'].includes(contract?.contract_type) && (
+							<div className="row mbcmb-10">
+								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+									컷탈락
+								</div>
+								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
+									{item?.weekly_salary_f} 원
+								</div>
+							</div>
+						)}
+					</div>
+					<div className="col-12 col-md-6">
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								인센티브 세금포함 여부
+								<span style={{ fontSize: '0.875rem' }}>
+									원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)
+								</span>
+							</div>
+							<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								{contract?.is_incentive_tax_included ? '포함' : '미포함'}
+							</div>
+						</div>
+
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								인센티브
+							</div>
+							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								{incentives?.map((item, index) => {
+									if (index === 0) {
+										return (
+											<div className="row flex-nowrap align-items-center">
+												<div className="col text-end">우승</div>
+												<div className="col-md-4 col-3 d-flex">
+													{item?.percentage}%
+												</div>
+											</div>
+										)
+									} else {
+										return (
+											<div className="row flex-nowrap  align-items-center">
+												<div className="col text-end">
+													{item?.startRank}~{item?.endRank}
+												</div>
+												<div className="col-md-4 col-3 d-flex">
+													{item?.percentage}%
+												</div>
+											</div>
+										)
+									}
+								})}
+							</div>
+						</div>
+
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								업무 외 비용
+							</div>
+							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								{item?.expense_reimbursement_jeju > 0
+									? `${item?.expense_reimbursement_jeju}원`
+									: '미지원'}
+							</div>
+						</div>
+
+						<div className="row mbcmb-10">
+							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								선수 스폰서 모자 착용 가능 여부
+							</div>
+							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+								{contract?.wear_sponsored_hat}
+							</div>
+						</div>
+					</div>
+				</div>
+			</Card.Body>
+		</Card>
+	)
+}

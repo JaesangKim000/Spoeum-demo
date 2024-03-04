@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Tab, Nav, Card } from 'react-bootstrap'
-import { Calendar, ModalSuggestionForm } from '../../components'
+import { Calendar, BasicContractInfo, ModalSuggestionForm } from '../../components'
 
 export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tabKey, setTabKey] = useState('CONTRACT')
@@ -117,94 +117,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'CONTRACT'} className="py-3">
 								<p className="form_title cmb-30">계약정보</p>
-								<Card className="cmb-30">
-									<Card.Body>
-										<div className="row">
-											<div className="col-12 col-md-6 cm-border-right">
-												<div className="row mbcmb-10 ">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														임금 세금포함 여부
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수3.3%
-														</span>
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														세후
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														임금 지급 방식
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														3 경기당
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														컷통과
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														2021
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														컷탈락
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														2021
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														인센티브 세금포함 여부
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수,협회별 특별회비(KLPGA: 6%,
-															KPGA: 6.7%)
-														</span>
-													</div>
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														세전
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														인센티브
-													</div>
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														우승: 10%, TOP3~5: 7%, TOP6~10: 5%, CUT통과:
-														0%
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														업무 외 비용
-													</div>
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														제주 대회 출전시: 200,000원
-													</div>
-												</div>
-
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														선수 스폰서 모자 착용 가능 여부
-													</div>
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														착용
-													</div>
-												</div>
-											</div>
-										</div>
-									</Card.Body>
-								</Card>
+								<BasicContractInfo />
 							</Tab.Pane>
 							<Tab.Pane eventKey={'SCHEDULE'} className="py-3">
 								<p className="form_title cmb-30">계약 중인 스케줄 정보</p>

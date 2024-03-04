@@ -305,7 +305,7 @@ function APP() {
 				/>
 
 				<Route
-					path="/recruits/detail"
+					path="/recruits/:id"
 					element={
 						<RecruitDetailView API_ENDPOINT={API_ENDPOINT} />
 					}

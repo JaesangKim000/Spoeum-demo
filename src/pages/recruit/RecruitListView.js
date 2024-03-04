@@ -1,9 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import moment from 'moment'
+import { contractTypes, getMatchTypeOptions } from '../../utils'
 
 export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
-	const [jobPosts, setJobPosts] = useState([])
+	const [contractPosts, setContractPosts] = useState([])
+
+	useEffect(() => {
+		fetchContractPosts()
+	}, [])
+
+	const fetchContractPosts = async () => {
+		await fetch(`${API_ENDPOINT}/contract-posts`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setContractPosts(result)
+			})
+			.catch((errors) => setContractPosts([]))
+	}
 
 	return (
 		<div className="wrap form_page">
@@ -37,22 +54,21 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 								<option value="2">장기 대회</option>
 							</select>
 						</div>
-						{/*[D] 공고가 없는 경우*/}
 						<div className="card">
-							{jobPosts.length > 0 ? (
-								jobPosts.map((post) => (
+							{contractPosts.length > 0 ? (
+								contractPosts.map((post) => (
 									<div className="card-body">
-										<a href="./post_apply.html">
+										<Link to={`/recruits/${post.id}`}>
 											<div className="row cmb-10">
 												<div className="col-12 col-md-8 cmb-10">
 													<p className="fontSize-14 font-R00 color-greyish-two">
-														{moment(post.createdAt).format(
-															'YYYY - MM- DD',
+														{moment(post.created_at).format(
+															'YYYY-MM-DD',
 														)}{' '}
-														{post.author}
+														{post.user.name}
 													</p>
 													<p className="fontSize-16 font-M00">
-														{post.title}
+														{post.post_title}
 													</p>
 													<p className="fontSize-14 font-R00 color-greyish-two">
 														{post.challenge}
@@ -60,15 +76,18 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 												</div>
 												<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
 													<p className="fontSize-20 font-M00 color-greyish-two">
-														{post.paymentType}
+														{getMatchTypeOptions(
+															contractTypes,
+															post.contract_type,
+														)}
 														<span className="fontSize-20 font-SB00 color-warm-pink">
-															{post.contractPay}
+															{post.weekly_salary}원
 														</span>
 													</p>
 												</div>
-												<div className="w-100 border-bottom cmb-10"></div>
+												<div className="w-100 border-bottom cmb-10" />
 											</div>
-										</a>
+										</Link>
 									</div>
 								))
 							) : (
@@ -77,10 +96,6 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 								</div>
 							)}
 						</div>
-						{/*[D] 공고가 있는 경우*/}
-						{/*<div className="card">*/}
-
-						{/*</div>*/}
 					</div>
 				</div>
 			</div>
