@@ -1,28 +1,57 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link, useNavigate } from 'react-router-dom'
 import { ProposalCard } from '../../../components/proposal'
+import { useAuthStatus } from '../../../utils'
 
-export const ProposalListView = ({ ...props }) => {
+export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
 	const navigate = useNavigate()
 
-	const [proposals, setProposals] = useState([])
-
+	const [sentProposals, setSentProposals] = useState([])
+	const [receivedProposal, setReceivedProposal] = useState([])
 	const [tabKey, setTabKey] = useState('RECEIVED')
 
-	const fetchProposals = async (proposalType) => {}
+	useEffect(() => {
+		fetchProposals()
+	}, [])
 
-	const onClickContract = () => {
-		navigate('/mypages/proposals/detail')
+	const fetchProposals = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				const { sentProposals, receivedProposal } = result?.reduce(
+					({ sentProposals, receivedProposal }, item, index) => {
+						if (item?.userId === auth?.user?.id) {
+							sentProposals.push(item)
+						} else if (item?.targetId === auth?.user?.id) {
+							receivedProposal.push(item)
+						}
+
+						return { sentProposals, receivedProposal }
+					},
+					{
+						sentProposals: [],
+						receivedProposal: [],
+					},
+				)
+
+				setSentProposals(sentProposals)
+				setReceivedProposal(receivedProposal)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const handleOfferTabSelect = async (key) => {
 		await fetchProposals(key)
+
 		setTabKey(key)
 	}
-
-	// TODO: 인재검색, 구인공고 버튼 링크 연결
 
 	return (
 		<div className="wrap pro_form form_page">
@@ -84,8 +113,8 @@ export const ProposalListView = ({ ...props }) => {
 
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'RECEIVED'} className="py-3">
-								{proposals?.length > 0 ? (
-									proposals?.map((proposal) => (
+								{receivedProposal?.length > 0 ? (
+									receivedProposal?.map((proposal) => (
 										<ProposalCard proposal={proposal} />
 									))
 								) : (
@@ -96,8 +125,8 @@ export const ProposalListView = ({ ...props }) => {
 							</Tab.Pane>
 
 							<Tab.Pane eventKey={'SENT'} className="py-3">
-								{proposals?.length > 0 ? (
-									proposals?.map((proposal) => (
+								{sentProposals?.length > 0 ? (
+									sentProposals?.map((proposal) => (
 										<ProposalCard proposal={proposal} />
 									))
 								) : (

@@ -20,6 +20,7 @@ export const ProposalCard = ({ proposal, ...props }) => {
 	}
 
 	return (
+		<Link to={`/mypages/proposals/${proposal?.id}`}>
 		<div className="card">
 			<div className="card-body">
 				<div className="col-12 col-md-12">
@@ -86,5 +87,6 @@ export const ProposalCard = ({ proposal, ...props }) => {
 				</div>
 			</div>
 		</div>
+		</Link>
 	)
 }

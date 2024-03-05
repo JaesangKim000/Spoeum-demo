@@ -1,14 +1,43 @@
 import React, { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import Tab from 'react-bootstrap/Tab'
-import Nav from 'react-bootstrap/Nav'
-import Modal from 'react-bootstrap/Modal'
-import { Link } from 'react-router-dom'
+import { Tab, Nav, Modal, Card } from 'react-bootstrap'
+import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
+import { BasicContractInfo, ModalAcceptOffer, ModalSuggestionForm } from '../../../components'
 
-export const ProposalDetailView = ({ ...props }) => {
-	const [tabKey, setTabKey] = useState('SENT')
-	const [refusalModalVisible, setRefusalModalVisible] = useState(false)
-	const [cancelModalVisible, setCancelModalVisible] = useState(false)
+export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
+	const { proposalId } = useParams()
+
+	const [proposal, setProposal] = useState(null)
+
+	useEffect(() => {
+		fetchProposal()
+	}, [])
+
+	const fetchProposal = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${proposalId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setProposal(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
+	const acceptProposal = async () => {
+		// /api/contract/contract/update/{contractId}/{status}
+
+		await fetch(`${API_ENDPOINT}/api/contract/contract/update/${proposal?.id}/PROCEEDING`)
+			.then()
+			.catch(
+				// TODO : 에러메세지 관련 안내창 출력
+			)
+	}
+
 	const cancelProposal = () => {
 		// TODO: cancelProposal
 	}
@@ -17,338 +46,77 @@ export const ProposalDetailView = ({ ...props }) => {
 		// TODO: refusalProposal
 	}
 
-	const handleProposalTabSelect = (key) => {
-		setTabKey(key)
-	}
+	const handleApplyModalModalOpen = () => {}
+	const handleApplyModalModalClose = () => {}
 
-	const handleCancelModalOpen = () => setCancelModalVisible(true)
-	const handleCancelModalClose = () => setCancelModalVisible(false)
-
-	const handleRefusalModalOpen = () => setRefusalModalVisible(true)
-	const handleRefusalModalClose = () => setRefusalModalVisible(false)
+	const handleSuggestionModalModalOpen = () => {}
+	const handleSuggestionModalModalClose = () => {}
 
 	return (
-		<div className="wrap form_page">
+		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="row cmb-30">
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="card">
-								<div className="d-flex">
-									<div className="cardImage_caddie">
-										<img src={`/images/noImg02.png`} alt="profileImage" />
-									</div>
-									<div className="card-body">
-										<div className="d-flex justify-content-between">
-											<div>
-												<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-													투어캐디
-												</p>
-												<p className="font-SB00 fontSize-17 color-black mb-2">
-													테스트
-												</p>
-											</div>
-											<div className="">
-												<img
-													src={`/images/pro-main-001-like-01.png`}
-													alt="thumbup"
-													className="button_thumup"
-													id="thumb-"
-													onClick="toggleLike('','');"
-												/>
-											</div>
-										</div>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											경력
-											<span className="color-greyish-brown ms-2 me-3">
-												1년
-											</span>
-										</p>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											구단
-											<span className="color-greyish-brown ms-2">없음</span>
-										</p>
-										<p className="font-L00 fontSize-15 color-greyish-two">
-											TOP통과{' '}
-											<span className="color-greyish-brown"> 준비중</span>
-										</p>
-										<p className="font-L00 fontSize-15 color-greyish-two mb-2">
-											CUT통과{' '}
-											<span className="color-greyish-brown">준비중</span>
-										</p>
-										<button className="btn btn-light form_titleSubButton radius-5">
-											KPGA / 1,000,000 원
-										</button>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="row h-100 align-items-end">
-								{/*<button className="btn pb-4 pt-4 btn-white-three w-100" data-bs-toggle="modal" data-bs-target="#cancelModal">제안 취소하기</button>*/}
-								<button
-									className="btn pb-4 pt-4 btn-white-three w-100"
-									onClick={handleCancelModalOpen}>
-									제안 취소하기
-								</button>
-							</div>
-						</div>
+					<div className="fontSize-30 font-SB00 cmb-10">{proposal?.post_title}</div>
+					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
+						2023-10-08 / 김진성 (01050238680)
 					</div>
-
-					<p className="form_title cmt-10">기본정보</p>
-					<div className="card cmb-30">
-						<div className="card-body">
-							{/*<div className="row">*/}
-							{/*    <div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">구인유형</div>*/}
-							{/*    <div className="col-12 col-md-auto fontSize-18 font-R00">투어 캐디</div>*/}
-							{/*</div>*/}
+					<p className="form_title cmt-10">기본 정보</p>
+					<Card className="cmb-30">
+						<Card.Body>
 							<div className="row cmt-10">
-								<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
-									계약유형
-								</div>
-								<div className="col-12 col-md-auto fontSize-18 font-R00">
-									단기계약
+								<div className="col-12 col-md-auto color-greyish-two">계약유형</div>
+								<div className="col-12 col-md-auto">
+									{getMatchTypeOptions(contractTypes, proposal?.contract_type)}
 								</div>
 							</div>
-							<div className="row cmt-10">
-								<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
-									계약기간
+							{['single', 'long_term'].includes(proposal?.contract_type) && (
+								<div className="row cmt-10">
+									<div className="col-12 col-md-auto color-greyish-two">
+										계약기간
+									</div>
+									<div className="col-12 col-md-auto">
+										2023-11-02 ~ 2023-11-05 총 1경기
+										<br />
+										대회이름
+									</div>
 								</div>
-								<div className="col-12 col-md-auto fontSize-18 font-R00 me-2">
-									2023-11-02 ~ 2023-11-05(총 1경기){' '}
+							)}
+							<div className="row cmt-10">
+								<div className="col-12 col-md-auto color-greyish-two">내용</div>
+								<div
+									className="col-12 col-md-auto"
+									dangerouslySetInnerHTML={{
+										__html: proposal?.post_detail,
+									}}></div>
+							</div>
+						</Card.Body>
+					</Card>
+
+					<p className="form_title cmb-30">계약 정보</p>
+					<BasicContractInfo contract={proposal} incentives={[]} />
+
+					{proposal?.targetId === auth?.user?.id && (
+						<React.Fragment>
+							<div className="row">
+								<div className="col-6">
 									<button
-										type="button"
-										className="btn btn-light form_titleSubButton"
-										data-bs-toggle="modal"
-										data-bs-target="#challengeListModal">
-										목록보기
+										className="btn btn-success nextPageButton"
+										onClick={acceptProposal}>
+										현재 조건으로 수락하기
+									</button>
+								</div>
+								<div className="col-6">
+									<button
+										className="btn btn-primary nextPageButton"
+										onClick={handleSuggestionModalModalOpen}>
+										다른 조건으로 제안하기
 									</button>
 								</div>
 							</div>
-							<div className="row cmt-10">
-								<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
-									본문
-								</div>
-								<div className="col-12 col-md-auto fontSize-18 font-R00"></div>
-							</div>
-						</div>
-					</div>
-
-					<Tab.Container defaultActiveKey={tabKey} onSelect={handleProposalTabSelect}>
-						<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
-							<Nav.Item className="w-50" role="presentation">
-								<Nav.Link eventKey={'SENT'} className="cumbw-100 tab-camel">
-									제안한 계약 조건
-								</Nav.Link>
-							</Nav.Item>
-
-							<Nav.Item className="w-50" role="presentation">
-								<Nav.Link eventKey={'RECEIVED'} className="cumbw-100 tab-camel">
-									회신받은 제안
-								</Nav.Link>
-							</Nav.Item>
-						</Nav>
-
-						<Tab.Content className="tab-content" id="myTabContent">
-							<Tab.Pane eventKey={'SENT'} className="py-3">
-								<p className="form_title ">계약정보</p>
-								<div className="card cmb-30" style={{ position: 'relative' }}>
-									<div className="non-div d-none">보낸 제안이 없습니다.</div>
-									<div className="card-body">
-										{/*<div className="row border">*/}
-										{/*    <div className="col">*/}
-
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														임금 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수3.3%
-														</span>
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														세후
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														주급
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 color-spruce text-lg-end text-sm-left">
-														900,000원
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														임금 지급 주기
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														경기당
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														인센티브 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수,협회별 특별회비(KLPGA: 6%,
-															KPGA: 6.7%)
-														</span>
-													</div>
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														세후
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														인센티브
-													</div>
-													<div className="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														우승: 10%, TOP2~10: 5%, CUT 통과: 0%
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														업무 외 비용
-													</div>
-													<div className="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														제주 대회 출전시: 300,000원, 해외 출전시:
-														항공료,숙박비
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</Tab.Pane>
-
-							<Tab.Pane eventKey={'RECEIVED'} className="py-3">
-								<p className="form_title ">계약정보</p>
-								<div className="card cmb-30" style={{ position: 'relative' }}>
-									<div className="non-div d-none">회신받은 제안이 없습니다.</div>
-									<div className="card-body">
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														임금 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수3.3%
-														</span>
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left"></div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														주급
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 color-spruce text-lg-end text-sm-left">
-														원
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														임금 지급 주기
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left"></div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														인센티브 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수,협회별 특별회비(KLPGA: 6%,
-															KPGA: 6.7%)
-														</span>
-													</div>
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left"></div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														인센티브
-													</div>
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left"></div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-3 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-L00 color-greyish-two">
-														업무 외 비용
-													</div>
-													<div className="col-12 col-md-9 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 fontSize-18 font-R00 text-lg-end text-sm-left">
-														제주 대회 출전시: 미지원
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<div className="row">
-									<div className="col-12 col-md-6">
-										<button
-											className="btn pb-4 pt-4 btn-danger w-100 cmb-10"
-											onClick={handleRefusalModalOpen}>
-											거절하기
-										</button>
-									</div>
-									<div className="col-12 col-md-6">
-										<a
-											href="./negotiation_detail.html"
-											className="btn pb-4 pt-4 btn-spruce w-100 cmb-10">
-											협상시도
-										</a>
-									</div>
-								</div>
-
-								<Link
-									to={'/matching/complete'}
-									className="btn pb-4 pt-4 btn-dark w-100 cmb-30">
-									수락하기
-								</Link>
-							</Tab.Pane>
-						</Tab.Content>
-					</Tab.Container>
+						</React.Fragment>
+					)}
 				</div>
 			</div>
-
-			<CancelProposalModal
-				modalVisible={cancelModalVisible}
-				cancelProposal={cancelProposal}
-				onClose={handleCancelModalClose}
-			/>
-
-			<RefusalProposalModal
-				modalVisible={refusalModalVisible}
-				refusalProposal={refusalProposal}
-				onClose={handleRefusalModalClose}
-			/>
 		</div>
 	)
 }
