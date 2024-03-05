@@ -63,3 +63,10 @@ export const validateInput = (target, prop) => {
       `)
 	}
 }
+
+// update action
+export const updateFormInput = (state, payload) => {
+	console.log('state', state)
+	console.log('payload', payload)
+	return {...state, ...payload}
+}

@@ -34,7 +34,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 									: '연봉'}
 							</div>
 							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
-								{formattingPrice(item?.weekly_salary)} 원
+								{formattingPrice(contract?.weekly_salary)} 원
 							</div>
 						</div>
 
@@ -44,7 +44,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 									컷탈락
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
-									{formattingPrice(item?.weekly_salary_f)} 원
+									{formattingPrice(contract?.weekly_salary_f)} 원
 								</div>
 							</div>
 						)}
@@ -98,8 +98,8 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 								업무 외 비용
 							</div>
 							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								{item?.expense_reimbursement_jeju > 0
-									? `${item?.expense_reimbursement_jeju}원`
+								{contract?.expense_reimbursement_jeju > 0
+									? `${contract?.expense_reimbursement_jeju}원`
 									: '미지원'}
 							</div>
 						</div>

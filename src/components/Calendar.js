@@ -5,17 +5,15 @@ import bootstrap5Plugin from '@fullcalendar/bootstrap5'
 import interactionPlugin from '@fullcalendar/interaction'
 
 export const Calendar = ({ initialDate, events, ...props }) => {
-	const today = new Date()
-
-	const onClickDate = (info) => {
-		info.dayEl.style.backgroundColor = '#FFC3C3AA'
-	}
-
-	const onClickEvent = (info) => {
-		const seq = info.event.extendedProps.seq
-		// getContract(seq, 'player')
-		info.el.style.borderColor = 'black'
-	}
+	// const onClickDate = (info) => {
+	// 	info.dayEl.style.backgroundColor = '#FFC3C3AA'
+	// }
+	//
+	// const onClickEvent = (info) => {
+	// 	const seq = info.event.extendedProps.seq
+	// 	// getContract(seq, 'player')
+	// 	info.el.style.borderColor = 'black'
+	// }
 
 	return (
 		<FullCalendar
@@ -36,8 +34,6 @@ export const Calendar = ({ initialDate, events, ...props }) => {
 			height="auto"
 			contentHeight="auto"
 			events={events}
-			dateClick={onClickDate}
-			eventClick={onClickEvent}
 		/>
 	)
 }

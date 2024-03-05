@@ -48,10 +48,15 @@ import {
 	PaymentCompletedView,
 	AnnualContractTypeSelectView,
 	AnnualContractInfoFormView,
+	ProposalTourSelectView,
+	ProposalTypeSelectView,
+	ProposalAnnualTypeSelectView,
+	TourProposalInfoFormView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RequireAuth, useAuthStatus } from './utils'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
+import { AnnualProposalInfoFormView } from './pages/proposal/AnnualProposalInfoFormView'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -69,8 +74,8 @@ createStore({
 	contactInput: {
 		userId: '',
 		targetUserId: '',
-		tourId: 'string',
 		contractType: '',
+		isTaxIncluded: true,
 		isIncentiveTaxIncluded: true,
 		weeklySalary: 0,
 		weeklySalaryF: 0,
@@ -79,10 +84,12 @@ createStore({
 		wearSponsoredHat: true,
 		contractStatus: 'PRE',
 		etc: 'string',
+		tourId: '',
 	},
 	recruitInput: {
 		userId: '',
 		contractType: '',
+		isTaxIncluded: true,
 		isIncentiveTaxIncluded: true,
 		weeklySalary: 0,
 		weeklySalaryF: 0,
@@ -92,7 +99,7 @@ createStore({
 		contractStatus: 'PRE',
 		postTitle: '',
 		postDetail: '',
-		tour: [],
+		tour: [], //  ['tourId', ...]
 	},
 })
 
@@ -331,6 +338,27 @@ function APP() {
 					<Route
 						path="/matching/completed"
 						element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+
+					<Route
+						path="/proposal/create/type"
+						element={<ProposalTypeSelectView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/proposal/create/tour"
+						element={<ProposalTourSelectView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/proposal/create/annual-type"
+						element={<ProposalAnnualTypeSelectView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/proposal/create/tour-info"
+						element={<TourProposalInfoFormView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/proposal/create/annual-info"
+						element={<AnnualProposalInfoFormView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
 					<Route

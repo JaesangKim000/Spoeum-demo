@@ -19,7 +19,7 @@ export const ModalHouseCaddieSuggestionForm = ({
 
 	const { register, handleSubmit } = useForm({
 		defaultValues: {
-			isSalaryTaxIncluded: 'true',
+			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
 			incentives: [
 				{ startRank: '1', endRank: '1', percentage: '' },
@@ -173,11 +173,11 @@ export const ModalHouseCaddieSuggestionForm = ({
 														<div className="indexScheduleBoardDateLeftBar"></div>
 														<p className="indexScheduleBoardDate">
 															{moment(item?.startAt).format(
-																'yyyy-mm-dd',
+																'YYYY-MM-DD',
 															)}{' '}
 															~{' '}
 															{moment(item?.endAt).format(
-																'yyyy-mm-dd',
+																'YYYY-MM-DD',
 															)}
 														</p>
 													</div>

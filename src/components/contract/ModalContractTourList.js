@@ -33,8 +33,8 @@ export const ModalContractTourList = ({ modalVisible, tours, onClose, ...props }
 									<div className="d-flex">
 										<div className="indexScheduleBoardDateLeftBar"></div>
 										<p className="indexScheduleBoardDate">
-											{moment(item?.startAt).format('yyyy-mm-dd')} ~
-											{moment(item?.endAt).format('yyyy-mm-dd')}
+											{moment(item?.startAt).format('YYYY-MM-DD')} ~
+											{moment(item?.endAt).format('YYYY-MM-DD')}
 										</p>
 									</div>
 									<p className="indexScheduleBoardTitle">{item?.name}</p>

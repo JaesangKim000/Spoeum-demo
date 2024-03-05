@@ -8,7 +8,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
-			isSalaryTaxIncluded: 'true',
+			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
 			incentives: [
 				{ startRank: '1', endRank: '1', percentage: '' },
@@ -75,7 +75,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 								className="btn-check"
 								autoComplete="off"
 								value="true"
-								{...register('isSalaryTaxIncluded', {
+								{...register('isTaxIncluded', {
 									required: true,
 								})}
 							/>
@@ -92,7 +92,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 								className="btn-check"
 								autoComplete="off"
 								value="false"
-								{...register('isSalaryTaxIncluded', {
+								{...register('isTaxIncluded', {
 									required: true,
 								})}
 							/>

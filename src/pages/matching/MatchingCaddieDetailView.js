@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Tab, Nav, Card } from 'react-bootstrap'
 import { Calendar, BasicContractInfo, ModalSuggestionForm } from '../../components'
+import {Link} from "react-router-dom";
 
 export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tabKey, setTabKey] = useState('CONTRACT')
@@ -83,11 +84,11 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-12 col-md-6 cmb-10">
 							<div className="row h-100 align-items-end">
 								<div className="col">
-									<button
-										className="btn pb-4 pt-4 btn-dark w-100"
-										onClick={handleSuggestionModalModalOpen}>
-										제안하기
-									</button>
+									<Link to={''}>
+										<button className="btn pb-4 pt-4 btn-dark w-100">
+											제안하기
+										</button>
+									</Link>
 								</div>
 							</div>
 						</div>
@@ -144,12 +145,6 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 					</Tab.Container>
 				</div>
 			</div>
-
-			<ModalSuggestionForm
-				modalVisible={suggestionModalVisible}
-				modalTitle="제안하기"
-				onClose={handleSuggestionModalModalClose}
-			/>
 		</div>
 	)
 }
