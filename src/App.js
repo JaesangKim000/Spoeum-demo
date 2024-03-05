@@ -40,7 +40,14 @@ import {
 	RecruitListView,
 	MatchingIndexView,
 	MatchingCaddieDetailView,
+	MatchingProDetailView,
+	MatchingAgencyDetailView,
 	MatchingCompleteView,
+	ProposalTourSelectView,
+	ProposalTypeSelectView,
+	ProposalAnnualTypeSelectView,
+	TourProposalInfoFormView,
+	AnnualProposalInfoFormView,
 	ContractAlarmListView,
 	PointChargeView,
 	FixPaymentView,
@@ -48,15 +55,10 @@ import {
 	PaymentCompletedView,
 	AnnualContractTypeSelectView,
 	AnnualContractInfoFormView,
-	ProposalTourSelectView,
-	ProposalTypeSelectView,
-	ProposalAnnualTypeSelectView,
-	TourProposalInfoFormView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
-import { RequireAuth, useAuthStatus } from './utils'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { AnnualProposalInfoFormView } from './pages/proposal/AnnualProposalInfoFormView'
+import { RequireAuth, useAuthStatus } from './utils'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -70,6 +72,7 @@ const PAYMENT_SCRIPT = process.env.REACT_APP_PAYMENT_SCRIPT
 const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
 const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
+// form input state
 createStore({
 	contactInput: {
 		userId: '',
@@ -329,10 +332,17 @@ function APP() {
 							/>
 						}
 					/>
-
 					<Route
-						path="/matching/caddie"
+						path="/matching/caddie/:userId"
 						element={<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/matching/pro/:userId"
+						element={<MatchingProDetailView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/matching/agency/:userId"
+						element={<MatchingAgencyDetailView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
 					<Route

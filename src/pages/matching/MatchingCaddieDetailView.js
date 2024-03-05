@@ -1,14 +1,34 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Tab, Nav, Card } from 'react-bootstrap'
-import { Calendar, BasicContractInfo, ModalSuggestionForm } from '../../components'
-import {Link} from "react-router-dom";
+import { Calendar, BasicContractInfo } from '../../components'
+import { useStateMachine } from 'little-state-machine'
+import { updateFormInput, useAuthStatus } from '../../utils'
 
 export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
+	const navigate = useNavigate()
+	const { userId } = useParams()
+	const { actions, state } = useStateMachine({ updateFormInput })
+
 	const [tabKey, setTabKey] = useState('CONTRACT')
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const today = new Date()
+
+	const onClickProposal = () => {
+		const payload = {
+			contactInput: { ...state?.contactInput, userId: auth?.user?.id, targetId: userId },
+		}
+
+		actions.updateFormInput(payload)
+
+		console.log(state)
+
+		navigate('/proposal/create/type')
+	}
 
 	const onSelectTab = (key) => {
 		switch (key) {
@@ -84,11 +104,11 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-12 col-md-6 cmb-10">
 							<div className="row h-100 align-items-end">
 								<div className="col">
-									<Link to={''}>
-										<button className="btn pb-4 pt-4 btn-dark w-100">
-											제안하기
-										</button>
-									</Link>
+									<button
+										className="btn pb-4 pt-4 btn-dark w-100"
+										onClick={onClickProposal}>
+										제안하기
+									</button>
 								</div>
 							</div>
 						</div>

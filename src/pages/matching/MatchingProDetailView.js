@@ -1,13 +1,34 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useStateMachine } from 'little-state-machine'
 import { Tab, Nav, Card } from 'react-bootstrap'
-import { Calendar, ModalSuggestionForm } from '../../components'
+import { Calendar } from '../../components'
+import { updateFormInput, useAuthStatus } from '../../utils'
 
 export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
+	const navigate = useNavigate()
+	const { userId } = useParams()
+	const { actions, state } = useStateMachine({ updateFormInput })
+
 	const [tabKey, setTabKey] = useState('SCHEDULE')
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const today = new Date()
+
+	const onClickProposal = () => {
+		const payload = {
+			contactInput: { ...state?.contactInput, userId: auth?.user?.id, targetId: userId },
+		}
+
+		actions.updateFormInput(payload)
+
+		console.log(state)
+
+		navigate('/proposal/create/type')
+	}
 
 	const onSelectTab = (key) => {
 		switch (key) {
@@ -79,7 +100,7 @@ export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
 								<div className="col">
 									<button
 										className="btn pb-4 pt-4 btn-dark w-100"
-										onClick={handleSuggestionModalModalOpen}>
+										onClick={onClickProposal}>
 										제안하기
 									</button>
 								</div>
@@ -128,12 +149,6 @@ export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
 					</Tab.Container>
 				</div>
 			</div>
-
-			<ModalSuggestionForm
-				modalVisible={suggestionModalVisible}
-				modalTitle="제안하기"
-				onClose={handleSuggestionModalModalClose}
-			/>
 		</div>
 	)
 }
