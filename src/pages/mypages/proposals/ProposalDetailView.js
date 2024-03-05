@@ -12,6 +12,8 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const [proposal, setProposal] = useState(null)
 
+	const [anotherSuggestionFormVisible, setAnotherSuggestionFormVisible] = useState(false)
+
 	useEffect(() => {
 		fetchProposal()
 	}, [])
@@ -33,9 +35,9 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 		await fetch(`${API_ENDPOINT}/api/contract/contract/update/${proposal?.id}/PROCEEDING`)
 			.then()
-			.catch(
-				// TODO : 에러메세지 관련 안내창 출력
-			)
+			.catch
+			// TODO : 에러메세지 관련 안내창 출력
+			()
 	}
 
 	const cancelProposal = () => {
@@ -46,11 +48,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: refusalProposal
 	}
 
-	const handleApplyModalModalOpen = () => {}
-	const handleApplyModalModalClose = () => {}
-
-	const handleSuggestionModalModalOpen = () => {}
-	const handleSuggestionModalModalClose = () => {}
+	const handleSuggestionModalModalOpen = () => {
+		setAnotherSuggestionFormVisible(true)
+	}
+	const handleSuggestionModalModalClose = () => {
+		setAnotherSuggestionFormVisible(false)
+	}
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -98,25 +101,36 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 					{proposal?.targetId === auth?.user?.id && (
 						<React.Fragment>
 							<div className="row">
-								<div className="col-6">
+								<div
+									className={`${
+										auth?.user?.user_type === 'houseCaddie' ? 'col-12' : 'col-6'
+									}`}>
 									<button
 										className="btn btn-success nextPageButton"
 										onClick={acceptProposal}>
 										현재 조건으로 수락하기
 									</button>
 								</div>
-								<div className="col-6">
-									<button
-										className="btn btn-primary nextPageButton"
-										onClick={handleSuggestionModalModalOpen}>
-										다른 조건으로 제안하기
-									</button>
-								</div>
+								{auth?.user?.user_type !== 'houseCaddie' && (
+									<div className="col-6">
+										<button
+											className="btn btn-primary nextPageButton"
+											onClick={handleSuggestionModalModalOpen}>
+											다른 조건으로 제안하기
+										</button>
+									</div>
+								)}
 							</div>
 						</React.Fragment>
 					)}
 				</div>
 			</div>
+
+			<ModalSuggestionForm
+				modalVisible={anotherSuggestionFormVisible}
+				modalTitle="다른 조건으로 제안하기"
+				onClose={handleSuggestionModalModalClose}
+			/>
 		</div>
 	)
 }

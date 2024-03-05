@@ -58,7 +58,7 @@ import {
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { RequireAuth, useAuthStatus } from './utils'
+import { formInitState, RequireAuth, useAuthStatus } from './utils'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -73,43 +73,9 @@ const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
 const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 // form input state
-createStore({
-	contactInput: {
-		userId: '',
-		targetUserId: '',
-		contractType: '',
-		isTaxIncluded: true,
-		isIncentiveTaxIncluded: true,
-		weeklySalary: 0,
-		weeklySalaryF: 0,
-		percentage: 0,
-		expenseReimbursementJeju: 0,
-		wearSponsoredHat: true,
-		contractStatus: 'PRE',
-		etc: 'string',
-		tourId: '',
-	},
-	recruitInput: {
-		userId: '',
-		contractType: '',
-		isTaxIncluded: true,
-		isIncentiveTaxIncluded: true,
-		weeklySalary: 0,
-		weeklySalaryF: 0,
-		percentage: 0,
-		expenseReimbursementJeju: 0,
-		wearSponsoredHat: true,
-		contractStatus: 'PRE',
-		postTitle: '',
-		postDetail: '',
-		tour: [], //  ['tourId', ...]
-	},
-})
+createStore(formInitState)
 
 function APP() {
-	const location = useLocation()
-	const [auth, onChangeAuth] = useAuthStatus()
-
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
@@ -221,12 +187,8 @@ function APP() {
 						}
 					/>
 					<Route
-						path={'/mypages/proposals/detail'}
-						element={
-							<RequireAuth>
-								<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
-						}
+						path={'/mypages/proposals/:proposalId'}
+						element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route
 						path={'/mypages/proposals/negotiation'}

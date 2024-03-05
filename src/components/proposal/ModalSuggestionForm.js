@@ -3,17 +3,24 @@ import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice } from '../../utils'
 
-export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props }) => {
-	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
+export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClose, ...props }) => {
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
+		proposal?.expense_reimbursement_jeju > 0,
+	)
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
-			isTaxIncluded: 'true',
-			isIncentiveTaxIncluded: 'true',
+			isTaxIncluded: proposal?.is_tax_included,
+			isIncentiveTaxIncluded: proposal?.is_incentive_tax_included,
+			weeklySalary: proposal?.weekly_salary,
+			weeklySalaryF: proposal?.weekly_salary_f,
 			incentives: [
 				{ startRank: '1', endRank: '1', percentage: '' },
 				{ startRank: '', endRank: 'CUT', percentage: '' },
 			],
+			expenseReimbursementJeju: proposal?.expense_reimbursement_jeju,
+			wearSponsoredHat: '',
+			contractStatus: 'PRE',
 		},
 		mode: 'onBlur',
 	})
@@ -50,7 +57,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 		<Modal
 			id="anoterSuggestionModal"
 			show={modalVisible}
-            size='lg'
+			size="lg"
 			backdrop="static"
 			tabIndex={-1}
 			centered
@@ -104,102 +111,81 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 						</div>
 					</div>
 
-					<p className="form_title">임금 지급 주기</p>
-					<div className="row cmt-20 cmb-20">
-						<div className="col">
-							<input
-								id="suggestion_paymentTypeWeekly"
-								type="radio"
-								className="btn-check"
-								autoComplete="off"
-								value="true"
-								{...register('isWeekly', { required: true })}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_paymentTypeWeekly">
-								주급
-							</label>
-						</div>
-						<div className="col">
-							<input
-								id="suggestion_paymentTypeYear"
-								type="radio"
-								className="btn-check"
-								autoComplete="off"
-								value="false"
-								{...register('isWeekly', { required: true })}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_paymentTypeYear">
-								연간계약
-							</label>
-						</div>
-					</div>
-
-					{watch('isWeekly') === 'true' && (
+					<p className="form_title">
+						{proposal?.contract_type === 'single' && '단일계약(주급)'}
+						{proposal?.contract_type === 'long_term' && '장기계약(주급)'}
+						{proposal?.contract_type === 'year_first_half' && '연봉(상반기)'}
+						{proposal?.contract_type === 'year_second_half' && '연봉(하반기)'}
+					</p>
+					{['single', 'long_term'].includes(watch('contractType')) && (
 						<React.Fragment>
-							<span className="form_title pe-1">주급</span>
 							<span className="regTaxText">
 								(컷통과와 컷탈락의 금액을 동일하게 설정하길 희망할 경우 동일한
 								금액을 입력해 주세요.)
 							</span>
+
+							<div className="row align-items-end cmt-10 cmb-30">
+								<div className="col-12 col-md-6 cmb-10">
+									<div className="row align-items-center">
+										<div className="col-auto reg_subTitle text-end">컷통과</div>
+										<div className="col">
+											<div className="d-flex justify-content-end align-items-center underbarInput">
+												<input
+													id="weeklySalary"
+													className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+													placeholder="금액을 입력해 주세요."
+													{...register('weeklySalary', {
+														required: true,
+														onChange: onKeyupPrice('weeklySalary'),
+													})}
+												/>
+												원
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div className="col-12 col-md-6 cmb-10">
+									<div className="row align-items-center">
+										<div className="col-auto reg_subTitle text-end">컷탈락</div>
+										<div className="col">
+											<div className="d-flex justify-content-end align-items-center underbarInput">
+												<input
+													id="weeklySalaryF"
+													className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+													placeholder="금액을 입력해 주세요."
+													{...register('weeklySalaryF', {
+														required: true,
+														onChange: onKeyupPrice('weeklySalaryF'),
+													})}
+												/>
+												원
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
 						</React.Fragment>
 					)}
-					{watch('isWeekly') === 'false' && <span className="form_title pe-1">연봉</span>}
 
-					<div className="row align-items-end cmt-10 cmb-30">
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="row align-items-center">
-								{watch('isWeekly') === 'true' && (
-									<div className="col-auto reg_subTitle text-end">컷통과</div>
-								)}
-								{watch('isWeekly') === 'false' && (
-									<div className="col-auto reg_subTitle text-end">상반기</div>
-								)}
-								<div className="col">
-									<div className="d-flex justify-content-end align-items-center underbarInput">
-										<input
-											id="weeklySalaryForKPGA"
-											className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-											placeholder="금액을 입력해 주세요."
-											{...register('weeklySalaryForKPGA', {
-												required: true,
-												onChange: onKeyupPrice('weeklySalaryForKPGA'),
-											})}
-										/>
-										원
-									</div>
+					{['year_first_half', 'year_second_half'].includes(watch('contractType')) && (
+						<div className="row align-items-end cmt-10 cmb-30">
+							<div className="col">
+								<div className="d-flex justify-content-end align-items-center underbarInput">
+									<input
+										id="weeklySalary"
+										className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+										placeholder="금액을 입력해 주세요."
+										{...register('weeklySalary', {
+											required: true,
+											onChange: onKeyupPrice('weeklySalary'),
+										})}
+									/>
+									원
 								</div>
 							</div>
 						</div>
-
-						<div className="col-12 col-md-6 cmb-10">
-							<div className="row align-items-center">
-								{watch('isWeekly') === 'true' && (
-									<div className="col-auto reg_subTitle text-end">컷탈락</div>
-								)}
-								{watch('isWeekly') === 'false' && (
-									<div className="col-auto reg_subTitle text-end">하반기</div>
-								)}
-								<div className="col">
-									<div className="d-flex justify-content-end align-items-center underbarInput">
-										<input
-											id="weeklySalaryFailForKLPGA"
-											className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
-											placeholder="금액을 입력해 주세요."
-											{...register('weeklySalaryFailForKLPGA', {
-												required: true,
-												onChange: onKeyupPrice('weeklySalaryFailForKLPGA'),
-											})}
-										/>
-										원
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					)}
 
 					<p className="form_title">
 						인센티브 세금포함 여부
@@ -439,7 +425,7 @@ export const ModalSuggestionForm = ({ modalVisible,modalTitle, onClose, ...props
 								className="w-100"
 								rows="3"
 								placeholder="기타 내용을 입력해 주세요."
-								{...register('memo', {
+								{...register('etc', {
 									required: true,
 								})}
 							/>

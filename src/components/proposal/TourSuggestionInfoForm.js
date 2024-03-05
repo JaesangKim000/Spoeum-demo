@@ -166,12 +166,12 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									<div className="col">
 										<div className="d-flex justify-content-end align-items-center underbarInput">
 											<input
-												id="weeklySalaryForKPGA"
+												id="weeklySalary"
 												className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 												placeholder="금액을 입력해 주세요."
-												{...register('weeklySalaryForKPGA', {
+												{...register('weeklySalary', {
 													required: true,
-													onChange: onKeyupPrice('weeklySalaryForKPGA'),
+													onChange: onKeyupPrice('weeklySalary'),
 												})}
 											/>
 											원
@@ -186,13 +186,13 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									<div className="col">
 										<div className="d-flex justify-content-end align-items-center underbarInput">
 											<input
-												id="weeklySalaryFailForKLPGA"
+												id="weeklySalaryF"
 												className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 												placeholder="금액을 입력해 주세요."
-												{...register('weeklySalaryFailForKLPGA', {
+												{...register('weeklySalaryF', {
 													required: true,
 													onChange: onKeyupPrice(
-														'weeklySalaryFailForKLPGA',
+														'weeklySalaryF',
 													),
 												})}
 											/>
