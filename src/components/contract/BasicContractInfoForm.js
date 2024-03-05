@@ -7,7 +7,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
-			isSalaryTaxIncluded: 'true',
+			isTaxIncluded: 'true',
 			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
 			incentives: [
@@ -32,7 +32,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 		// 	"contractType": "single",
 		// 	"contractStartedAt": "2023-11-24T07:38:01.913Z",
 		// 	"contractEndedAt": "2023-11-24T07:38:01.913Z",
-		// 	"isSalaryTaxIncluded": true,
+		// 	"isTaxIncluded": true,
 		// 	"payrollCycles": "weekly",
 		// 	"weeklySalaryForKPGA": 0,
 		// 	"weeklySalaryForKLPGA": 0,
@@ -112,7 +112,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								className="btn-check"
 								autoComplete="off"
 								value="true"
-								{...register('isSalaryTaxIncluded', {
+								{...register('isTaxIncluded', {
 									required: true,
 								})}
 							/>
@@ -129,7 +129,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								className="btn-check"
 								autoComplete="off"
 								value="false"
-								{...register('isSalaryTaxIncluded', {
+								{...register('isTaxIncluded', {
 									required: true,
 								})}
 							/>

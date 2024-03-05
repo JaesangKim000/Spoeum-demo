@@ -5,7 +5,7 @@ import { formattingPrice } from '../../utils'
 export const AnnualContractInfoForm = ({ ...props }) => {
     const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
         defaultValues: {
-            isSalaryTaxIncluded: 'true',
+            isTaxIncluded: 'true',
             isWeekly: 'false',
         },
         mode: 'onBlur',
@@ -85,7 +85,7 @@ export const AnnualContractInfoForm = ({ ...props }) => {
                                 id="mPro_paymentTax_1"
                                 autoComplete="off"
                                 value="true"
-                                {...register('isSalaryTaxIncluded', {
+                                {...register('isTaxIncluded', {
                                     required: true,
                                 })}
                             />
@@ -103,7 +103,7 @@ export const AnnualContractInfoForm = ({ ...props }) => {
                                 id="mPro_paymentTax_2"
                                 autoComplete="off"
                                 value="false"
-                                {...register('isSalaryTaxIncluded', {
+                                {...register('isTaxIncluded', {
                                     required: true,
                                 })}
                             />
