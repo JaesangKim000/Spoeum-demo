@@ -1,3 +1,46 @@
+export const formInitState = {
+	contactInput: {
+		userId: '',
+		targetUserId: '',
+		contractGroupId: '',
+		contractType: '',
+		isTaxIncluded: true,
+		isIncentiveTaxIncluded: true,
+		weeklySalary: 0,
+		weeklySalaryF: 0,
+		percentage: 0,
+		expenseReimbursementJeju: 0,
+		wearSponsoredHat: true,
+		contractStatus: 'PRE',
+		etc: 'string',
+		tourId: '',
+	},
+	offerInput: {
+		userId: '',
+		contractType: '',
+		isTaxIncluded: true,
+		isIncentiveTaxIncluded: true,
+		weeklySalary: 0,
+		weeklySalaryF: 0,
+		percentage: 0,
+		expenseReimbursementJeju: 0,
+		wearSponsoredHat: true,
+		contractStatus: 'PRE',
+		postTitle: '',
+		postDetail: '',
+		tour: [], //  ['tourId', ...]
+	},
+}
+
+// actions
+export const initFormState = (state, payload) => {
+	return { ...formInitState }
+}
+
+export const updateFormInput = (state, payload) => {
+	return { ...state, ...payload }
+}
+
 // refExp
 export const REG_EMAIL =
 	/^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i
@@ -62,11 +105,4 @@ export const validateInput = (target, prop) => {
           }
       `)
 	}
-}
-
-// update action
-export const updateFormInput = (state, payload) => {
-	console.log('state', state)
-	console.log('payload', payload)
-	return {...state, ...payload}
 }
