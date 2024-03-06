@@ -33,7 +33,7 @@ export const ModalSuggestionForm = ({
 
 	const onSubmit = async (data) => {
 		if (contractType === 'long_term') {
-			await createContractList(data)
+			await createContractList({ ...data, contractGroupId: `${data?.userId}${Date.now()}` })
 		} else {
 			await createContract(data)
 		}
