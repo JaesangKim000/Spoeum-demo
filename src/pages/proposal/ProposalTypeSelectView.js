@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTypeForm } from '../../components'
@@ -10,7 +10,7 @@ export const ProposalTypeSelectView = ({ ...props }) => {
 
 	useEffect(() => {
 		actions.initFormState()
-	}, []);
+	}, [])
 
 	const onSubmit = (data) => {
 		const payload = {

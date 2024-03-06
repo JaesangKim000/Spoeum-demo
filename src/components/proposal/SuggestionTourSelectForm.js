@@ -1,25 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useStateMachine } from 'little-state-machine'
-import { formattingPrice, updateFormInput } from '../../utils'
-import { Calendar } from '../../components'
+import { formattingPrice } from '../../utils'
+import { Calendar } from '../Calendar'
 import moment from 'moment'
 
 export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...props }) => {
-	const { register, setValue, handleSubmit } = useForm({
-		mode: 'onBlur',
-	})
-
 	const [filteredTours, setFilteredTours] = useState([])
-	const [selectedTour, setSelectedTour] = useState('')
-	const [selectedTours, setSelectedTours] = useState([])
-	const [checkAll, setCheckAll] = useState(false)
-	const [selectedTourType, setSelectedTourType] = useState('')
 
 	useEffect(() => {
-		const parsedEvent = parseEvent(tours)
-
-		setFilteredTours(parsedEvent)
+		parseEvent(tours)
 	}, [tours])
 
 	const today = new Date()
@@ -30,7 +19,7 @@ export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...pro
 			else if (type === 'KLPGA') return '#ecdae3'
 		}
 
-		return tours.map((item) => {
+		const events = tours.map((item) => {
 			return {
 				id: item.id,
 				seq: item.id,
@@ -41,9 +30,71 @@ export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...pro
 				color: color(item.type),
 			}
 		})
+
+		setFilteredTours(events)
 	}
 
-	const onSelectedTours = () => {}
+	return (
+		<div className="container">
+			<p className="form_topTitle">
+				<span className={'fw-bold'}>제안할 대회(기간)</span>를{' '}
+				<span className="text-nowrap">선택해 주세요.</span>
+			</p>
+			<div className="card">
+				<div className="card-body">
+					<p className="form_progressTitle cmt-30">
+						항목을 선택하시면 제안서가 작성됩니다. 2/3
+					</p>
+					<div className="progress">
+						<div
+							className="progress-bar"
+							role="progressbar"
+							style={{ width: '66.6666%' }}
+							aria-valuenow="66.6666"
+							aria-valuemin="0"
+							aria-valuemax="100"
+						/>
+					</div>
+
+					<div className="col-12 col-md-12 cmb-40">
+						<div className="card card-boxShadow h-100">
+							<div className="card-body">
+								<div id="scheduleCalendar">
+									<Calendar initialDate={today} events={filteredTours} />
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div className="border-bottom border-d8d8d8 w-100 cmb-30" />
+
+					<SelectTourForm
+						contractType={contractType}
+						tours={tours}
+						filteredTours={filteredTours}
+						parseEvent={parseEvent}
+						setFilteredTours={setFilteredTours}
+						onSubmit={onSubmit}
+					/>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+const SelectTourForm = ({ contractType, tours, filteredTours, parseEvent, onSubmit, ...props }) => {
+	const { register, setValue, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
+
+	const [checkAll, setCheckAll] = useState(false)
+	const [selectedTourType, setSelectedTourType] = useState('')
+
+	const parseInput = (data) => {
+		const input = contractType === 'single' ? { tours: [data?.tours] } : data
+
+		onSubmit(input)
+	}
 
 	const onCheckedAll = (event) => {
 		const checked = event.target.checked
@@ -61,173 +112,138 @@ export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...pro
 
 	const onClickType = (key) => (event) => {
 		const filteredTours = tours.filter((tour) => tour.type === key)
-		const events = parseEvent(filteredTours)
+		parseEvent(filteredTours)
 
-		if(selectedTourType !== key) {
+		if (selectedTourType !== key) {
 			setCheckAll(false)
 
 			setValue('tours', [])
 		}
 
 		setSelectedTourType(key)
-		setFilteredTours(events)
 	}
 
 	return (
-		<div className="container">
-			<p className="form_topTitle">
-				<span className={'fw-bold'}>제안할 대회(기간)</span>를{' '}
-				<span className="text-nowrap">선택해 주세요.</span>
-			</p>
-			<div className="card">
-				<div className="card-body">
-					<form
-						id="form_recruit"
-						className="needs-validation form_mw-662 mx-auto"
-						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
-						<p className="form_progressTitle cmt-30">
-							항목을 선택하시면 제안서가 작성됩니다. 2/3
-						</p>
-						<div className="progress">
-							<div
-								className="progress-bar"
-								role="progressbar"
-								style={{ width: '66.6666%' }}
-								aria-valuenow="66.6666"
-								aria-valuemin="0"
-								aria-valuemax="100"
-							/>
-						</div>
+		<form
+			id="form_recruit"
+			className="needs-validation form_mw-662 mx-auto"
+			noValidate
+			onSubmit={handleSubmit(parseInput)}>
+			<div className="row cmb-20">
+				{contractType === 'long_term' && (
+					<div className="col-auto cmb-10">
+						<input
+							type="checkbox"
+							id="check_all"
+							className="btn-check"
+							name="challenge"
+							autoComplete="off"
+							checked={checkAll}
+							onChange={onCheckedAll}
+						/>
+						<label
+							className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+							style={{
+								width: '7rem',
+								height: '38px',
+								alignItems: 'center',
+								padding: 'unset',
+							}}
+							htmlFor="check_all">
+							전체선택
+						</label>
+					</div>
+				)}
+				<div className="col-auto cmb-10">
+					<input
+						type="radio"
+						className="btn-check"
+						name="challenge"
+						id="tour_type_KPGA"
+						autoComplete="off"
+						checked={selectedTourType === 'KPGA'}
+						onChange={onClickType('KPGA')}
+					/>
+					<label
+						className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+						style={{
+							width: '7rem',
+							height: '38px',
+							alignItems: 'center',
+							padding: 'unset',
+						}}
+						htmlFor="tour_type_KPGA">
+						KPGA
+					</label>
+				</div>
+				<div className="col-auto cmb-10">
+					<input
+						type="radio"
+						className="btn-check"
+						name="challenge"
+						id="tour_type_KLPGA"
+						autoComplete="off"
+						checked={selectedTourType === 'KLPGA'}
+						onChange={onClickType('KLPGA')}
+					/>
+					<label
+						className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+						style={{
+							width: '7rem',
+							height: '38px',
+							alignItems: 'center',
+							padding: 'unset',
+						}}
+						htmlFor="tour_type_KLPGA">
+						KLPGA
+					</label>
+				</div>
+			</div>
 
-						<div className="col-12 col-md-12 cmb-40">
-							<div className="card card-boxShadow h-100">
-								<div className="card-body">
-									<div id="scheduleCalendar">
-										<Calendar initialDate={today} events={filteredTours} />
-									</div>
+			<div className="card card-boxShadow indexScheduleBoardBox cmb-30 input-group-box">
+				<div
+					className="card-body input-group-target"
+					id="scheduleList"
+					data-checktype="only">
+					{filteredTours?.length > 0 ? (
+						filteredTours?.map((item) => (
+							<TourItem
+								key={item?.id}
+								contractType={contractType}
+								tour={item}
+								register={register}
+							/>
+						))
+					) : (
+						<div className="row cmb-10 challengecheckedBox kind_KPGA">
+							<div className="col">
+								<div className="indexScheduleBoard">
+									<p className="indexScheduleBoardTitle">
+										해당 기간에 대회가 없습니다.
+									</p>
 								</div>
 							</div>
 						</div>
-
-						<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
-
-						<div className="row cmb-20">
-							<div className="col-auto cmb-10">
-								<input
-									type="checkbox"
-									id="check_all"
-									className="btn-check"
-									name="challenge"
-									autoComplete="off"
-									checked={checkAll}
-									onChange={onCheckedAll}
-								/>
-								<label
-									className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-									style={{
-										width: '7rem',
-										height: '38px',
-										alignItems: 'center',
-										padding: 'unset',
-									}}
-									htmlFor="check_all">
-									전체선택
-								</label>
-							</div>
-							<div className="col-auto cmb-10">
-								<input
-									type="radio"
-									className="btn-check"
-									name="challenge"
-									id="tour_type_KPGA"
-									autoComplete="off"
-									checked={selectedTourType === 'KPGA'}
-									onChange={onClickType('KPGA')}
-								/>
-								<label
-									className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-									style={{
-										width: '7rem',
-										height: '38px',
-										alignItems: 'center',
-										padding: 'unset',
-									}}
-									htmlFor="tour_type_KPGA">
-									KPGA
-								</label>
-							</div>
-							<div className="col-auto cmb-10">
-								<input
-									type="radio"
-									className="btn-check"
-									name="challenge"
-									id="tour_type_KLPGA"
-									autoComplete="off"
-									checked={selectedTourType === 'KLPGA'}
-									onChange={onClickType('KLPGA')}
-								/>
-								<label
-									className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-									style={{
-										width: '7rem',
-										height: '38px',
-										alignItems: 'center',
-										padding: 'unset',
-									}}
-									htmlFor="tour_type_KLPGA">
-									KLPGA
-								</label>
-							</div>
-						</div>
-						<div className="card card-boxShadow indexScheduleBoardBox cmb-30 input-group-box">
-							<div
-								className="card-body input-group-target"
-								id="scheduleList"
-								data-checktype="only">
-								{filteredTours?.length > 0 ? (
-									filteredTours?.map((item) => (
-										<TourItem tour={item} register={register} />
-									))
-								) : (
-									<div className="row cmb-10 challengecheckedBox kind_KPGA">
-										<div className="col">
-											<div className="indexScheduleBoard">
-												<p className="indexScheduleBoardTitle">
-													해당 기간에 대회가 없습니다.
-												</p>
-											</div>
-										</div>
-									</div>
-								)}
-							</div>
-						</div>
-
-						<button
-							type="button"
-							className="btn btn-dark nextPageButton"
-							onClick="nextRecruit(this)">
-							다음 단계로
-						</button>
-					</form>
+					)}
 				</div>
 			</div>
-		</div>
+
+			<button type="submit" className="btn btn-dark nextPageButton">
+				다음 단계로
+			</button>
+		</form>
 	)
 }
 
-const TourItem = ({ tour, register, ...props }) => {
+const TourItem = ({ contractType, tour, register, ...props }) => {
 	return (
 		<div className="row cmb-10 challengecheckedBox kind_KPGA">
 			<div className="col-auto d-flex align-items-center">
 				<div className="form-check">
 					<input
+						type={contractType === 'single' ? 'radio' : 'checkbox'}
+						id={tour?.id}
 						className="form-check-input challengechecked"
-						type="checkbox"
-						id="ccheck_154"
-						data-seq="154"
-						data-sdt="2023-10-12"
-						data-edt="2023-10-15"
 						value={tour?.id}
 						{...register('tours', {
 							required: true,
@@ -236,7 +252,7 @@ const TourItem = ({ tour, register, ...props }) => {
 				</div>
 			</div>
 			<div className="col">
-				<label htmlFor="ccheck_154">
+				<label htmlFor={tour?.id}>
 					<div className="indexScheduleBoard">
 						<div className="d-flex">
 							<div className="indexScheduleBoardDateLeftBar"></div>

@@ -19,10 +19,10 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 
 	const onSubmit = (data) => {
 		const payload = {
-			contactInput: { ...state?.contactInput, ...data },
+			contactInput: { ...state.contactInput, ...data },
 		}
 
-		actions.updateFormInput(payload)
+		console.log(state)
 	}
 
 	const fetchTours = async () =>
