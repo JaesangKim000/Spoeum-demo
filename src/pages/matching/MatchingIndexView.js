@@ -96,8 +96,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 
 	const currentYear = new Date().getFullYear()
 
-	console.log(caddies)
-
 	return (
 		<div className="wrap matching form_page">
 			<div className="content_area">
@@ -145,7 +143,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					{['tourPro', 'agency'].includes(auth.user.useType) && (
+					{['tourPro', 'agency'].includes(auth.user.userType) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
