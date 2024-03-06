@@ -400,8 +400,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_1">
-												세전
-												<p>(상금 표시액)</p>
+												상금 표시액
 											</label>
 										</div>
 										<div className="col">
@@ -417,8 +416,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_2">
-												세후
-												<p>(실 수령액)</p>
+												상금 실수령액
 											</label>
 										</div>
 									</div>
