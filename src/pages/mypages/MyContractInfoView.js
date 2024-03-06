@@ -233,7 +233,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="is_weekly_2">
-												연봉
+												연간계약
 											</label>
 										</div>
 									</div>
