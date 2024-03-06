@@ -9,8 +9,8 @@ export const userTypes = [
 export const contractTypes = [
 	{ label: '단일계약', value: 'single' },
 	{ label: '장기계약', value: 'long_term' },
-	{ label: '상반기연봉계약', value: 'year_first_half' },
-	{ label: '하반기연봉계약', value: 'year_second_half' },
+	{ label: '상반기 연봉계약', value: 'year_first_half' },
+	{ label: '하반기 연봉계약', value: 'year_second_half' },
 ]
 
 export const contractStatusTypes = [
@@ -20,8 +20,10 @@ export const contractStatusTypes = [
 	{ label: '미입금', value: 'NOTPAY' },
 ]
 
-export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) =>
-	types.find((type) => type[options.valueProp] === currentType)
+export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) => {
+	const item = types.find((type) => type[options.valueProp] === currentType)
+	return item?.label
+}
 
 export const parseStringToBool = (value) => {
 	if (value && typeof value === 'string') {
