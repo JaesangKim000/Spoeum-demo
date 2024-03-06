@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
+import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import {
 	changeStyleColor,
 	convertURLtoFile,
@@ -14,7 +14,6 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
-import { upload } from '@testing-library/user-event/dist/upload'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -22,32 +21,35 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [clubs, setClubs] = useState([])
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const {
+		control,
 		register,
 		getValues,
 		setValue,
-		resetField,
 		watch,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
 		defaultValues: {
 			isSalaryTaxIncluded: 'true',
-			payrollCycles: 'weekly',
+			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
-			preferredMeetingTime: '',
-			preferredMeetingPlace: '',
-			expenseReimbursementJeju: 'false',
-			expenseReimbursementAbroadAirfare: false,
-			expenseReimbursementAbroadLoadging: false,
+			incentives: [
+				{ startRank: '1', endRank: '1', percentage: '' },
+				{ startRank: '', endRank: 'CUT', percentage: '' },
+			],
 			preferredTour: [],
 			club: '',
 		},
 		mode: 'onBlur',
 	})
-
-	const [preferredIncentiveVisible, setPreferredIncentiveVisible] = useState(false)
+	const { fields, append, insert, remove } = useFieldArray({
+		control,
+		name: 'incentives',
+		rules: { maxLength: 10 },
+	})
 
 	useEffect(() => {
 		if (auth.isAuthentication) {
@@ -68,25 +70,23 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"phone": "string",
 		// 	"notification": true,
 		// 	"userType": "tourPro",
-		// 	"preferredMeetingTime": "string",
-		// 	"preferredMeetingPlace": "string",
+		// 	"profileType": "string",
 		// 	"club": "string",
 		// 	"employmentYear": "string",
-		// 	"currentContractEndedAt": "2023-11-08T19:48:20.781Z",
-		// 	"dailySalaryPerOfficialMatch": 0,
-		// 	"dailySalaryPerPracticeMatch": 0,
+		// 	"currentContractEndedAt": "2024-02-19T08:48:08.020Z",
+		// 	"career": [
+		// 		null
+		// 	],
 		// 	"isSalaryTaxIncluded": true,
 		// 	"weeklySalaryForKPGA": 0,
+		// 	"isWeekly": true,
 		// 	"weeklySalaryForKLPGA": 0,
+		// 	"weeklySalaryFailForKPGA": 0,
+		// 	"weeklySalaryFailForKLPGA": 0,
 		// 	"payrollCycles": "weekly",
 		// 	"isIncentiveTaxIncluded": true,
-		// 	"preferredIncentive1": 0,
-		// 	"preferredIncentive2": 0,
-		// 	"preferredIncentive3": 0,
 		// 	"expenseReimbursementJeju": true,
-		// 	"expenseReimbursementAbroadAirfare": true,
-		// 	"expenseReimbursementAbroadLoadging": true,
-		// 	"preferredTour": ["KPGA"],
+		// 	"preferredTour": "KPGA",
 		// 	"wearSponsoredHat": true
 		// }
 
@@ -102,7 +102,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		const convertedProfile = await convertURLtoFile(profileImg)
 		const weeklySalaryForKPGA = parsePriceToNumber(additionalFields.weeklySalaryForKPGA)
 		const weeklySalaryForKLPGA = parsePriceToNumber(additionalFields.weeklySalaryForKLPGA)
-		const expenseReimbursementJejuPrice = parsePriceToNumber('expenseReimbursementJejuPrice')
+		const weeklySalaryFailForKPGA = parsePriceToNumber(additionalFields.weeklySalaryFailForKPGA)
+		const weeklySalaryFailForKLPGA = parsePriceToNumber(
+			additionalFields.weeklySalaryFailForKLPGA,
+		)
+		const expenseReimbursementJeju = parsePriceToNumber('expenseReimbursementJeju')
 		const preferredTour = additionalFields.preferredTour
 
 		const input = {
@@ -112,7 +116,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			...additionalFields,
 			weeklySalaryForKPGA,
 			weeklySalaryForKLPGA,
-			expenseReimbursementJejuPrice,
+			weeklySalaryFailForKPGA,
+			weeklySalaryFailForKLPGA,
+			expenseReimbursementJeju,
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
 
@@ -139,15 +145,19 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onInvalid = (errors) => {
-		if (!!errors.weeklySalaryForKPGA || !!errors.weeklySalaryForKLPGA) {
-			handleMessageModalOpen('금액을 입력해주세요.')
-		} else if (
-			!!errors.preferredIncentive1 ||
-			!!errors.preferredIncentive2 ||
-			!!errors.preferredIncentive3
+		if (
+			!!errors.weeklySalaryForKPGA ||
+			!!errors.weeklySalaryForKLPGA ||
+			!!errors.weeklySalaryFailForKPGA ||
+			!!errors.weeklySalaryFailForKLPGA
 		) {
-			handleMessageModalOpen('인센티브를 입력해주세요.')
+			handleMessageModalOpen('금액을 입력해주세요.')
 		}
+		// else if (!!errors.incentives) {
+		// 	handleMessageModalOpen('인센티브를 입력해주세요.')
+		// }
+
+		console.log(errors)
 	}
 
 	const fetchClubs = async () => {
@@ -166,23 +176,25 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const addPreferredIncentive = () => {
-		setPreferredIncentiveVisible(true)
-	}
-	const destroyPreferredIncentive = () => {
-		resetField('preferredIncentive3')
+	const addIncentive = (index) => (event) => {
+		event.preventDefault()
 
-		setPreferredIncentiveVisible(false)
+		insert(index, { startRank: '', endRank: '', percentage: '' })
+	}
+	const removeIncentive = (index) => (event) => {
+		event.preventDefault()
+		remove(index)
+	}
+
+	const onClickExpenseReimbursementJeju = (value) => (event) => {
+		setValue('expenseReimbursementJeju', '0')
+		setExpenseReimbursementJejuVisible(value)
 	}
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)
 
 		setValue(key, price)
-	}
-
-	const onClickAbroad = (fieldName) => (event) => {
-		setValue(fieldName, event?.target?.checked)
 	}
 
 	const years = rangeYears()
@@ -262,17 +274,59 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									</div>
 
-									<p className="form_title">주급</p>
+									<p className="form_title">임금 지급 주기</p>
+									<div className="row cmt-20 cmb-20">
+										<div className="col">
+											<input
+												id="rgTour_paymentTypeWeekly"
+												type="radio"
+												className="btn-check"
+												autoComplete="off"
+												value="true"
+												{...register('isWeekly', { required: true })}
+											/>
+											<label
+												className="btn btn-light btn-whiteShadow"
+												htmlFor="rgTour_paymentTypeWeekly">
+												주급
+											</label>
+										</div>
+										<div className="col">
+											<input
+												id="rgTour_paymentTypeYear"
+												type="radio"
+												className="btn-check"
+												autoComplete="off"
+												value="false"
+												{...register('isWeekly', { required: true })}
+											/>
+											<label
+												className="btn btn-light btn-whiteShadow"
+												htmlFor="rgTour_paymentTypeYear">
+												연간계약
+											</label>
+										</div>
+									</div>
+
 									<div className="row align-items-end cmb-30">
 										<div className="col-12 col-md-6 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto reg_subTitle text-end">
-													KPGA
-												</div>
+											<p className="form_title">KPGA</p>
+
+											<div className="row align-items-center cmb-10">
+												{watch('isWeekly') === 'true' && (
+													<div className="col-auto reg_subTitle text-end">
+														컷통과
+													</div>
+												)}
+												{watch('isWeekly') === 'false' && (
+													<div className="col-auto reg_subTitle text-end">
+														상반기
+													</div>
+												)}
 												<div className="col">
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
-															id="weekIncenKPGA"
+															id="weeklySalaryForKPGA"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
@@ -287,16 +341,59 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													</div>
 												</div>
 											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-10">
+
 											<div className="row align-items-center">
-												<div className="col-auto reg_subTitle text-end">
-													KLPGA
-												</div>
+												{watch('isWeekly') === 'true' && (
+													<div className="col-auto reg_subTitle text-end">
+														컷탈락
+													</div>
+												)}
+												{watch('isWeekly') === 'false' && (
+													<div className="col-auto reg_subTitle text-end">
+														하반기
+													</div>
+												)}
 												<div className="col">
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
-															id="weekIncenKLPGA"
+															id="weeklySalaryFailForKPGA"
+															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															placeholder="금액을 입력해 주세요."
+															{...register(
+																'weeklySalaryFailForKPGA',
+																{
+																	required: true,
+																	onChange:
+																		onKeyupPrice(
+																			'weeklySalaryFailForKPGA',
+																		),
+																},
+															)}
+														/>
+														원
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<div className="col-12 col-md-6 cmb-10">
+											<p className="form_title">KLPGA</p>
+
+											<div className="row align-items-center cmb-10">
+												{watch('isWeekly') === 'true' && (
+													<div className="col-auto reg_subTitle text-end">
+														컷통과
+													</div>
+												)}
+												{watch('isWeekly') === 'false' && (
+													<div className="col-auto reg_subTitle text-end">
+														상반기
+													</div>
+												)}
+												<div className="col">
+													<div className="d-flex justify-content-end align-items-center underbarInput">
+														<input
+															id="weeklySalaryForKLPGA"
 															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKLPGA', {
@@ -311,42 +408,45 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													</div>
 												</div>
 											</div>
-										</div>
-									</div>
 
-									<p className="form_title">임금 지급 주기</p>
-									<div className="row">
-										<div className="col">
-											<input
-												type="radio"
-												className="btn-check rgPro003_radio"
-												id="rgTour_paymentTypeWeekly"
-												name="radioPayment"
-												autoComplete="off"
-												value="weekly"
-												{...register('payrollCycles', { required: true })}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTypeWeekly">
-												주급
-											</label>
+											<div className="row align-items-center">
+												{watch('isWeekly') === 'true' && (
+													<div className="col-auto reg_subTitle text-end">
+														컷탈락
+													</div>
+												)}
+												{watch('isWeekly') === 'false' && (
+													<div className="col-auto reg_subTitle text-end">
+														하반기
+													</div>
+												)}
+												<div className="col">
+													<div className="d-flex justify-content-end align-items-center underbarInput">
+														<input
+															id="weeklySalaryFailForKLPGA"
+															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															placeholder="금액을 입력해 주세요."
+															{...register(
+																'weeklySalaryFailForKLPGA',
+																{
+																	required: true,
+																	onChange: onKeyupPrice(
+																		'weeklySalaryFailForKLPGA',
+																	),
+																},
+															)}
+														/>
+														원
+													</div>
+												</div>
+											</div>
 										</div>
-										<div className="col">
-											<input
-												id="rgTour_paymentTypeYear"
-												type="radio"
-												className="btn-check rgPro003_radio"
-												autoComplete="off"
-												value="annual"
-												{...register('payrollCycles', { required: true })}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTypeYear">
-												연봉
-											</label>
-										</div>
+										{watch('isWeekly') === 'true' && (
+											<p className="regInfoText">
+												※ 컷통과, 컷탈락에 같은 금액을 설정하고 싶으면
+												동일한 금액을 입력해 주세요.
+											</p>
+										)}
 									</div>
 
 									<p className="form_title">
@@ -370,8 +470,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_1">
-												세전
-												<p>(상금 표시액)</p>
+												상금 표기액
 											</label>
 										</div>
 										<div className="col">
@@ -386,185 +485,127 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_2">
-												세후
-												<p>(실 수령액)</p>
+												상금 실수령액
 											</label>
 										</div>
 									</div>
 
 									<p className="form_title">인센티브</p>
+
 									<div className="row" id="incenBox">
-										<div className="col-12 cmb-10">
-											<div className="row flex-nowrap align-items-center">
-												<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
-													1
-												</div>
-												<div className="col fontSize-16 font-SB00 text-end">
-													<input
-														type="hidden"
-														name="incentiveType_[]"
-														value="우승"
-													/>
-													우승
-												</div>
-												<div className="col-md-4 col-3 d-flex">
-													<div className="incentiveItemInput underbarInput">
-														<input
-															type="number"
-															id="incen_win"
-															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-															placeholder="0"
-															{...register('preferredIncentive1', {
-																required: true,
-																valueAsNumber: true,
-																maxLength: 2,
-																setValueAs: (value) =>
-																	parseInt(value),
-															})}
-														/>
-														%
-													</div>
-												</div>
+										{fields.map((field, index) => {
+											return (
+												<div className="col-12 cmb-10" key={field?.id}>
+													<div className="row flex-nowrap align-items-center">
+														<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
+															{index + 1}
+														</div>
+														<div className="col fontSize-16 font-SB00 text-end">
+															<div
+																className="row justify-content-end pb-2"
+																style={{
+																	display:
+																		index === 0
+																			? 'none'
+																			: 'auto',
+																	flexWrap: 'nowrap',
+																}}>
+																<input
+																	type="text"
+																	className="border-0 border-bottom no-focus text-end p-0"
+																	placeholder="등수"
+																	style={{
+																		width: '40px',
+																	}}
+																	{...register(
+																		`incentives.${index}.startRank`,
+																		{
+																			required: true,
+																		},
+																	)}
+																/>
+																~
+																<input
+																	type="text"
+																	className="border-0 border-bottom no-focus text-end p-0"
+																	placeholder="등수"
+																	style={{
+																		width: '40px',
+																	}}
+																	{...register(
+																		`incentives.${index}.endRank`,
+																		{
+																			required: true,
+																		},
+																	)}
+																/>
+															</div>
+															{index === 0 && '우승'}
+														</div>
+														<div className="col-md-4 col-3 d-flex">
+															<div className="incentiveItemInput underbarInput">
+																<input
+																	type="number"
+																	id="incen_win"
+																	className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+																	key={field?.id}
+																	placeholder="0"
+																	{...register(
+																		`incentives.${index}.percentage`,
+																		{
+																			required: true,
+																			valueAsNumber: true,
+																			maxLength: 2,
+																			setValueAs: (value) =>
+																				parseInt(value),
+																		},
+																	)}
+																/>
+																%
+															</div>
+														</div>
 
-												<div className="col-auto ps-0">
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyPc"
-														style={{ visibility: 'hidden' }}>
-														삭제
-													</button>
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyMobile"
-														style={{
-															padding: '0.4rem',
-															lineHeight: '0.8',
-															visibility: 'hidden',
-														}}>
-														X
-													</button>
-												</div>
-											</div>
-										</div>
-										<div
-											className="col-12 cmb-10 newincebox"
-											hidden={!preferredIncentiveVisible}>
-											<div
-												className="row align-items-center"
-												style={{ flexWrap: 'nowrap' }}>
-												<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
-													2
-												</div>
-												<div className="col fontSize-16 font-SB00 text-end">
-													<div
-														className="row justify-content-end pb-2"
-														style={{ flexWrap: 'nowrap' }}>
-														<span>2</span>
-														~
-														<input
-															type="text"
-															name="incen_last[]"
-															className="border-0 border-bottom no-focus text-end p-0"
-															placeholder="등수"
-															style={{ width: '40px' }}
-															onKeyUp="getNumber(this)"
-															onChange="lastchange(this)"
-														/>
+														<div className="col-auto ps-0">
+															<button
+																type="button"
+																className="btn btn-danger mb-2 onlyPc"
+																style={{
+																	visibility:
+																		index === 0 ||
+																		index === fields?.length - 1
+																			? 'hidden'
+																			: 'auto',
+																}}
+																onClick={removeIncentive(index)}>
+																삭제
+															</button>
+															<button
+																type="button"
+																className="btn btn-danger mb-2 onlyMobile"
+																style={{
+																	padding: '0.4rem',
+																	lineHeight: '0.8',
+																	visibility:
+																		index === 0 ||
+																		index === fields?.length - 1
+																			? 'hidden'
+																			: 'auto',
+																}}
+																onClick={removeIncentive(index)}>
+																X
+															</button>
+														</div>
 													</div>
 												</div>
-												<div className="col-md-4 col-3 d-flex">
-													<div className="incentiveItemInput underbarInput">
-														<input
-															type="number"
-															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-															placeholder="0"
-															{...register('preferredIncentive3', {
-																required: true,
-																valueAsNumber: true,
-																value: 0,
-																maxLength: 2,
-																setValueAs: (value) =>
-																	parseInt(value),
-															})}
-														/>
-														%
-													</div>
-												</div>
-												<div
-													className="col-auto ps-0"
-													style={{ visibility: 'visible' }}>
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyPc"
-														onClick={destroyPreferredIncentive}>
-														삭제
-													</button>
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyMobile"
-														style={{
-															padding: '0.4rem',
-															lineHeight: '0.8',
-														}}
-														onClick={destroyPreferredIncentive}>
-														X
-													</button>
-												</div>
-											</div>
-										</div>
-
-										<div className="col-12 cmb-10" id="incencutBox">
-											<div className="row flex-nowrap align-items-center">
-												<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
-													{preferredIncentiveVisible ? 3 : 2}
-												</div>
-												<div className="col fontSize-16 font-SB00 text-end">
-													CUT통과
-												</div>
-												<div className="col-md-4 col-3 d-flex">
-													<div className="incentiveItemInput underbarInput">
-														<input
-															type="number"
-															id="incen_cut"
-															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-															placeholder="0"
-															{...register('preferredIncentive2', {
-																required: true,
-																valueAsNumber: true,
-																maxLength: 2,
-																setValueAs: (value) =>
-																	parseInt(value),
-															})}
-														/>
-														%
-													</div>
-												</div>
-												<div className="col-auto ps-0">
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyPc"
-														style={{ visibility: 'hidden' }}>
-														삭제
-													</button>
-													<button
-														type="button"
-														className="btn btn-danger mb-2 onlyMobile"
-														style={{
-															padding: '0.4rem',
-															lineHeight: '0.8',
-															visibility: 'hidden',
-														}}>
-														X
-													</button>
-												</div>
-											</div>
-										</div>
+											)
+										})}
 									</div>
+
 									<button
 										type="button"
 										className="btn btn-light rgPro003_addIncentive"
-										disabled={preferredIncentiveVisible}
-										onClick={addPreferredIncentive}>
+										disabled={fields?.length >= 9}
+										onClick={addIncentive(fields?.length - 1)}>
 										+ 추가하기
 									</button>
 
@@ -573,23 +614,21 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col-auto regNWExpensesText text-end">
 											제주대회 출전 시
 										</div>
-										{watch('expenseReimbursementJeju') === 'true' && (
+										{expenseReimbursementJejuVisible && (
 											<div className="col">
 												<div className="d-flex justify-content-end">
 													<div className="col justify-content-end regUnderbarInput">
 														<input
 															className="border-0 no-focus text-end"
-															id="hopePrice"
+															id="expenseReimbursementJeju"
 															placeholder="희망 금액을 입력해 주세요."
 															{...register(
-																'expenseReimbursementJejuPrice',
+																'expenseReimbursementJeju',
 																{
 																	required:
-																		getValues(
-																			'expenseReimbursementJeju',
-																		) === 'true',
+																		expenseReimbursementJejuVisible,
 																	onChange: onKeyupPrice(
-																		'expenseReimbursementJejuPrice',
+																		'expenseReimbursementJeju',
 																	),
 																},
 															)}
@@ -607,8 +646,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												id="rgTour_jeju_1"
 												autoComplete="off"
-												value="true"
-												{...register('expenseReimbursementJeju')}
+												checked={expenseReimbursementJejuVisible}
+												onClick={onClickExpenseReimbursementJeju(true)}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -622,169 +661,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												id="rgTour_jeju_2"
 												autoComplete="off"
-												value="false"
-												{...register('expenseReimbursementJeju')}
+												checked={!expenseReimbursementJejuVisible}
+												onClick={onClickExpenseReimbursementJeju(false)}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_jeju_2">
 												미지원
-											</label>
-										</div>
-									</div>
-
-									<p className="regNWExpensesText cmb-10">
-										해외 출전 시{' '}
-										<span className="form_titleInfo">복수선택가능</span>
-									</p>
-									<div className="row align-items-center cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_airfare"
-												type="checkbox"
-												className="btn-check"
-												autoComplete="off"
-												{...register('expenseReimbursementAbroadAirfare', {
-													onChange: onClickAbroad(
-														'expenseReimbursementAbroadAirfare',
-													),
-												})}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_airfare">
-												항공료
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_roomCharge"
-												type="checkbox"
-												className="btn-check"
-												autoComplete="off"
-												{...register('expenseReimbursementAbroadLoadging', {
-													onChange: onClickAbroad(
-														'expenseReimbursementAbroadLoadging',
-													),
-												})}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_roomCharge">
-												숙박비
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">
-										미팅 희망 시간{' '}
-										<span className="form_titleInfo">티타임 전 기준</span>
-									</p>
-									<div className="row cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_30"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="30"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_30">
-												30분
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_60"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="60"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_60">
-												60분
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_meetingTime_90"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="90"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_meetingTime_90">
-												90분
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">미팅 희망 장소</p>
-									{/*id 수정필요*/}
-									<div className="row align-items-stretch cmb-30">
-										<div className="col">
-											<input
-												id="rgTour_clubHouse"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="클럽하우스"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_clubHouse">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													클럽하우스
-												</div>
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_practiceGreen"
-												type="radio"
-												className="btn-check"
-												autoComplete="off"
-												value="연습그린"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_practiceGreen">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													연습그린
-												</div>
-											</label>
-										</div>
-										<div className="col">
-											<input
-												id="rgTour_golfDrivingRange"
-												type="radio"
-												className="btn-check text-end"
-												value="골프연습장"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow h-100"
-												htmlFor="rgTour_golfDrivingRange">
-												<div
-													className="d-flex justify-content-center align-items-center h-100"
-													style={{ wordBreak: 'keep-all' }}>
-													골프연습장
-												</div>
 											</label>
 										</div>
 									</div>
