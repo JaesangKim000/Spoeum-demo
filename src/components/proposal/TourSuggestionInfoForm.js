@@ -2,15 +2,23 @@ import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { formattingPrice, initFormState, updateFormInput } from '../../utils'
 import { useStateMachine } from 'little-state-machine'
+import moment from 'moment'
+import {useNavigate} from "react-router-dom";
 
 // 투어캐디 === User || Target
-export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
+export const TourSuggestionInfoForm = ({ createContract, createContractList, ...props }) => {
+	const navigate = useNavigate()
+
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
-		defaultValues: state,
+		defaultValues: {
+			isTaxIncluded: 'true',
+			isIncentiveTaxIncluded: 'true',
+			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+		},
 		mode: 'onBlur',
 	})
 	const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
@@ -18,6 +26,39 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 		name: 'incentives',
 		rules: { maxLength: 10 },
 	})
+
+	const onSubmit = async (data) => {
+		const payload = {
+			contractInput: { ...state?.contractInput, ...data },
+		}
+
+		actions.updateFormInput(payload)
+
+		const { tours, ...contractInput } = state?.contractInput
+
+		if (contractInput?.contractType === 'single') {
+			await createContract({ ...contractInput, tourId: tours[0]?.id }).then(()=> {
+				actions.initFormState()
+				navigate('/mypages/proposals')
+			})
+		} else if (contractInput?.contractType === 'long_term') {
+			const contractGroupId = `${contractInput?.userId}${Date.now()}`
+
+			await Promise.all(
+				tours?.map((tour) =>
+					createContract({ ...contractInput, contractGroupId, tourId: tour?.id }),
+				),
+			)
+				.then(() => {
+					actions.initFormState()
+					navigate('/mypages/proposals')
+				})
+				.catch((error) => {
+					// TODO : 에러메세지 관련 안내창 출력
+					console.log(error)
+				})
+		}
+	}
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)
@@ -68,10 +109,19 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									className="d-flex align-items-center form_inputText pe-0"
 									id="contractTotal">
 									<p>
-										<span></span>
-										<span className="text-nowrap me-1"> ~ </span>
+										<span className="text-nowrap me-1">
+											{moment(state.contractInput?.tours[0].start).format(
+												'YYYY-MM-DD',
+											)}{' '}
+											~{' '}
+											{moment(
+												state.contractInput?.tours?.slice(-1).end,
+											).format('YYYY-MM-DD')}
+										</span>
 									</p>
-									<p style={{ wordBreak: 'keep-all' }}>(총 경기)</p>
+									<p style={{ wordBreak: 'keep-all' }}>
+										(총 {state.contractInput?.tours?.length}경기)
+									</p>
 								</div>
 							</div>
 						</div>
@@ -132,8 +182,7 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									type="radio"
 									className="btn-check"
 									autoComplete="off"
-									value="true"
-									{...register('isWeekly', { required: true })}
+									checked
 								/>
 								<label
 									className="btn btn-light btn-whiteShadow"
@@ -282,7 +331,7 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 														style={{
 															width: '40px',
 															display:
-																field[index]?.endRank === 0
+																field?.endRank === 0
 																	? 'none'
 																	: 'auto',
 														}}
@@ -295,7 +344,7 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 															},
 														)}
 													/>
-													{field[index]?.endRank === 0 && ' CUT'}
+													{field?.endRank === 0 && ' CUT'}
 												</div>
 												{index === 0 && '우승'}
 											</div>
@@ -457,7 +506,8 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 							placeholder="본문 내용을 입력해주세요"
 							{...register('etc', {
 								required: true,
-							})}></textarea>
+							})}
+						/>
 
 						<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 

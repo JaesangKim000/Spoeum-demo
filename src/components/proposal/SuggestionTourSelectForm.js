@@ -244,7 +244,7 @@ const TourItem = ({ contractType, tour, register, ...props }) => {
 						type={contractType === 'single' ? 'radio' : 'checkbox'}
 						id={tour?.id}
 						className="form-check-input challengechecked"
-						value={tour?.id}
+						value={JSON.stringify(tour)}
 						{...register('tours', {
 							required: true,
 						})}

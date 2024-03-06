@@ -2,27 +2,30 @@ import React, { useEffect, useState } from 'react'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTourSelectForm } from '../../components'
 import { updateFormInput } from '../../utils'
+import { useNavigate } from 'react-router-dom'
 
 export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
 	const { actions, state } = useStateMachine({ updateFormInput })
 
 	const [tours, setTours] = useState([])
-	const [selectedTours, setSelectedTours] = useState([])
-	const [selectedType, setSelectedType] = useState('')
 
 	const contractType = state?.contractInput?.contractType
-	const today = new Date()
 
 	useEffect(() => {
 		fetchTours()
 	}, [])
 
 	const onSubmit = (data) => {
+		const tours = data.tours?.map(item => JSON.parse(item))
+
 		const payload = {
-			contractInput: { ...state.contractInput, ...data },
+			contractInput: { ...state.contractInput, tours },
 		}
 
-		console.log(state)
+		actions.updateFormInput(payload)
+
+		navigate('/proposal/create/tour-info')
 	}
 
 	const fetchTours = async () =>

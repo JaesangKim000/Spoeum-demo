@@ -21,7 +21,7 @@ export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error(result?.message)
 				}
 				actions.initFormState()
-				navigate('/proposal/create/annual-info')
+				navigate('/mypages/proposals')
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력

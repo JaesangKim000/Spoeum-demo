@@ -125,7 +125,9 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		)
 
 		await Promise.all(promiseValues)
-			.then(() => {})
+			.then(() => {
+				actions.initFormState()
+			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
 				console.log(error)
