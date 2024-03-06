@@ -14,10 +14,7 @@ export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClos
 			isIncentiveTaxIncluded: proposal?.is_incentive_tax_included,
 			weeklySalary: proposal?.weekly_salary,
 			weeklySalaryF: proposal?.weekly_salary_f,
-			incentives: [
-				{ startRank: '1', endRank: '1', percentage: '' },
-				{ startRank: '', endRank: 'CUT', percentage: '' },
-			],
+			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
 			expenseReimbursementJeju: proposal?.expense_reimbursement_jeju,
 			wearSponsoredHat: '',
 			contractStatus: 'PRE',
@@ -187,235 +184,263 @@ export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClos
 						</div>
 					)}
 
-					<p className="form_title">
-						인센티브 세금포함 여부
-						<span className="regTaxText">
-							원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA : 6.7%)
-						</span>
-					</p>
-					<div className="row cmb-30">
-						<div className="col">
-							<input
-								id="suggestion_incentiveTax_1"
-								type="radio"
-								className="btn-check"
-								name="radioTax2"
-								autoComplete="off"
-								value="true"
-								{...register('isIncentiveTaxIncluded')}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_incentiveTax_1">
-								상금 표기액
-							</label>
-						</div>
-						<div className="col">
-							<input
-								id="suggestion_incentiveTax_2"
-								type="radio"
-								className="btn-check"
-								autoComplete="off"
-								value="false"
-								{...register('isIncentiveTaxIncluded')}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_incentiveTax_2">
-								상금 실수령액
-							</label>
-						</div>
-					</div>
-
-					<p className="form_title">인센티브</p>
-					<div className="row" id="incenBox">
-						{fields.map((field, index) => {
-							return (
-								<div className="col-12 cmb-10" key={field?.id}>
-									<div className="row flex-nowrap align-items-center">
-										<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
-											{index + 1}
-										</div>
-										<div className="col fontSize-16 font-SB00 text-end">
-											<div
-												className="row justify-content-end pb-2"
-												style={{
-													display: index === 0 ? 'none' : 'auto',
-													flexWrap: 'nowrap',
-												}}>
-												<input
-													type="text"
-													className="border-0 border-bottom no-focus text-end p-0"
-													placeholder="등수"
-													style={{
-														width: '40px',
-													}}
-													{...register(`incentives.${index}.startRank`, {
-														required: true,
-													})}
-												/>
-												~
-												<input
-													type="text"
-													className="border-0 border-bottom no-focus text-end p-0"
-													placeholder="등수"
-													style={{
-														width: '40px',
-													}}
-													{...register(`incentives.${index}.endRank`, {
-														required: true,
-													})}
-												/>
-											</div>
-											{index === 0 && '우승'}
-										</div>
-										<div className="col-md-4 col-3 d-flex">
-											<div className="incentiveItemInput underbarInput">
-												<input
-													type="number"
-													id="incen_win"
-													className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
-													key={field?.id}
-													placeholder="0"
-													{...register(`incentives.${index}.percentage`, {
-														required: true,
-														valueAsNumber: true,
-														maxLength: 2,
-														setValueAs: (value) => parseInt(value),
-													})}
-												/>
-												%
-											</div>
-										</div>
-
-										<div className="col-auto ps-0">
-											<button
-												type="button"
-												className="btn btn-danger mb-2 onlyPc"
-												style={{
-													visibility:
-														index === 0 || index === fields?.length - 1
-															? 'hidden'
-															: 'auto',
-												}}
-												onClick={removeIncentive(index)}>
-												삭제
-											</button>
-											<button
-												type="button"
-												className="btn btn-danger mb-2 onlyMobile"
-												style={{
-													padding: '0.4rem',
-													lineHeight: '0.8',
-													visibility:
-														index === 0 || index === fields?.length - 1
-															? 'hidden'
-															: 'auto',
-												}}
-												onClick={removeIncentive(index)}>
-												X
-											</button>
-										</div>
-									</div>
+					{['single', 'long_term'].includes(watch('contractType')) && (
+						<React.Fragment>
+							<p className="form_title">
+								인센티브 세금포함 여부
+								<span className="regTaxText">
+									원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA : 6.7%)
+								</span>
+							</p>
+							<div className="row cmb-30">
+								<div className="col">
+									<input
+										id="suggestion_incentiveTax_1"
+										type="radio"
+										className="btn-check"
+										name="radioTax2"
+										autoComplete="off"
+										value="true"
+										{...register('isIncentiveTaxIncluded')}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_incentiveTax_1">
+										상금 표기액
+									</label>
 								</div>
-							)
-						})}
-					</div>
-					<button
-						type="button"
-						className="btn btn-light rgPro003_addIncentive"
-						disabled={fields?.length >= 9}
-						onClick={addIncentive(fields?.length - 1)}>
-						+ 추가하기
-					</button>
-
-					<div className="row align-items-center cmb-10">
-						<div className="col-auto regNWExpensesText text-end">제주대회 출전 시</div>
-						{expenseReimbursementJejuVisible && (
-							<div className="col">
-								<div className="d-flex justify-content-end">
-									<div className="col justify-content-end regUnderbarInput">
-										<input
-											className="border-0 no-focus text-end"
-											id="expenseReimbursementJeju"
-											placeholder="희망 금액을 입력해 주세요."
-											{...register('expenseReimbursementJeju', {
-												required: expenseReimbursementJejuVisible,
-												onChange: onKeyupPrice('expenseReimbursementJeju'),
-											})}
-										/>
-										원
-									</div>
+								<div className="col">
+									<input
+										id="suggestion_incentiveTax_2"
+										type="radio"
+										className="btn-check"
+										autoComplete="off"
+										value="false"
+										{...register('isIncentiveTaxIncluded')}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_incentiveTax_2">
+										상금 실수령액
+									</label>
 								</div>
 							</div>
-						)}
-					</div>
-					<div className="row cmb-30">
-						<div className="col">
-							<input
-								type="radio"
-								className="btn-check"
-								id="suggestion_jeju_1"
-								autoComplete="off"
-								checked={expenseReimbursementJejuVisible}
-								onClick={onClickExpenseReimbursementJeju(true)}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_jeju_1">
-								지원
-							</label>
-						</div>
-						<div className="col">
-							<input
-								type="radio"
-								className="btn-check"
-								id="suggestion_jeju_2"
-								autoComplete="off"
-								checked={!expenseReimbursementJejuVisible}
-								onClick={onClickExpenseReimbursementJeju(false)}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_jeju_2">
-								미지원
-							</label>
-						</div>
-					</div>
 
-					<p className="form_title">선수 스폰서 모자 착용 가능 여부</p>
-					<div className="row cmb-30">
-						<div className="col">
-							<input
-								id="suggestion_wearing"
-								type="radio"
-								className="btn-check"
-								autoComplete="off"
-								value="true"
-								{...register('wearSponsoredHat')}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_wearing">
-								착용
-							</label>
-						</div>
-						<div className="col">
-							<input
-								id="suggestion_notWorn"
-								type="radio"
-								className="btn-check"
-								autoComplete="off"
-								value="false"
-								{...register('wearSponsoredHat')}
-							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="suggestion_notWorn">
-								미착용
-							</label>
-						</div>
-					</div>
+							<p className="form_title">인센티브</p>
+							<div className="row" id="incenBox">
+								{fields.map((field, index) => {
+									return (
+										<div className="col-12 cmb-10" key={field?.id}>
+											<div className="row flex-nowrap align-items-center">
+												<div className="col-1 fontSize-16 font-SB00 text-end incenNum">
+													{index + 1}
+												</div>
+												<div className="col fontSize-16 font-SB00 text-end">
+													<div
+														className="row justify-content-end pb-2"
+														style={{
+															display: index === 0 ? 'none' : 'auto',
+															flexWrap: 'nowrap',
+														}}>
+														<input
+															type="number"
+															className="border-0 border-bottom no-focus text-end p-0"
+															placeholder="등수"
+															style={{
+																width: '40px',
+															}}
+															{...register(
+																`incentives.${index}.startRank`,
+																{
+																	required: true,
+																	valueAsNumber: true,
+																	min: 0,
+																},
+															)}
+														/>
+														~
+														<input
+															type="number"
+															className="border-0 border-bottom no-focus text-end p-0"
+															placeholder="등수"
+															style={{
+																display:
+																	field[index]?.endRank === 0
+																		? 'none'
+																		: 'auto',
+																width: '40px',
+															}}
+															{...register(
+																`incentives.${index}.endRank`,
+																{
+																	required: true,
+																	valueAsNumber: true,
+																	min: 0,
+																},
+															)}
+														/>
+														{field[index]?.endRank === 0 && ' CUT'}
+													</div>
+													{index === 0 && '우승'}
+												</div>
+												<div className="col-md-4 col-3 d-flex">
+													<div className="incentiveItemInput underbarInput">
+														<input
+															type="number"
+															id="incen_win"
+															className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
+															key={field?.id}
+															placeholder="0"
+															{...register(
+																`incentives.${index}.percentage`,
+																{
+																	required: true,
+																	valueAsNumber: true,
+																	min: 1,
+																	max: 100,
+																},
+															)}
+														/>
+														%
+													</div>
+												</div>
+
+												<div className="col-auto ps-0">
+													<button
+														type="button"
+														className="btn btn-danger mb-2 onlyPc"
+														style={{
+															visibility:
+																index === 0 ||
+																index === fields?.length - 1
+																	? 'hidden'
+																	: 'auto',
+														}}
+														onClick={removeIncentive(index)}>
+														삭제
+													</button>
+													<button
+														type="button"
+														className="btn btn-danger mb-2 onlyMobile"
+														style={{
+															padding: '0.4rem',
+															lineHeight: '0.8',
+															visibility:
+																index === 0 ||
+																index === fields?.length - 1
+																	? 'hidden'
+																	: 'auto',
+														}}
+														onClick={removeIncentive(index)}>
+														X
+													</button>
+												</div>
+											</div>
+										</div>
+									)
+								})}
+							</div>
+							<button
+								type="button"
+								className="btn btn-light rgPro003_addIncentive"
+								disabled={fields?.length >= 9}
+								onClick={addIncentive(fields?.length - 1)}>
+								+ 추가하기
+							</button>
+
+							<div className="row align-items-center cmb-10">
+								<div className="col-auto regNWExpensesText text-end">
+									제주대회 출전 시
+								</div>
+								{expenseReimbursementJejuVisible && (
+									<div className="col">
+										<div className="d-flex justify-content-end">
+											<div className="col justify-content-end regUnderbarInput">
+												<input
+													className="border-0 no-focus text-end"
+													id="expenseReimbursementJeju"
+													placeholder="희망 금액을 입력해 주세요."
+													{...register('expenseReimbursementJeju', {
+														required: expenseReimbursementJejuVisible,
+														onChange: onKeyupPrice(
+															'expenseReimbursementJeju',
+														),
+													})}
+												/>
+												원
+											</div>
+										</div>
+									</div>
+								)}
+							</div>
+							<div className="row cmb-30">
+								<div className="col">
+									<input
+										type="radio"
+										className="btn-check"
+										id="suggestion_jeju_1"
+										autoComplete="off"
+										checked={expenseReimbursementJejuVisible}
+										onClick={onClickExpenseReimbursementJeju(true)}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_jeju_1">
+										지원
+									</label>
+								</div>
+								<div className="col">
+									<input
+										type="radio"
+										className="btn-check"
+										id="suggestion_jeju_2"
+										autoComplete="off"
+										checked={!expenseReimbursementJejuVisible}
+										onClick={onClickExpenseReimbursementJeju(false)}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_jeju_2">
+										미지원
+									</label>
+								</div>
+							</div>
+
+							<p className="form_title">선수 스폰서 모자 착용 가능 여부</p>
+							<div className="row cmb-30">
+								<div className="col">
+									<input
+										id="suggestion_wearing"
+										type="radio"
+										className="btn-check"
+										autoComplete="off"
+										value="true"
+										{...register('wearSponsoredHat')}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_wearing">
+										착용
+									</label>
+								</div>
+								<div className="col">
+									<input
+										id="suggestion_notWorn"
+										type="radio"
+										className="btn-check"
+										autoComplete="off"
+										value="false"
+										{...register('wearSponsoredHat')}
+									/>
+									<label
+										className="btn btn-light btn-whiteShadow"
+										htmlFor="suggestion_notWorn">
+										미착용
+									</label>
+								</div>
+							</div>
+						</React.Fragment>
+					)}
 
 					<p className="form_title">기타사항</p>
 					<div className="row cmb-30">

@@ -10,39 +10,36 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 			isTaxIncluded: 'true',
 			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [
-				{ startRank: '1', endRank: '1', percentage: '' },
-				{ startRank: '', endRank: 'CUT', percentage: '' },
-			],
+			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
 		},
 		mode: 'onBlur',
 	})
-    const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
-        control,
-        name: 'incentives',
-        rules: { maxLength: 10 },
-    })
+	const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
+		control,
+		name: 'incentives',
+		rules: { maxLength: 10 },
+	})
 
-    const onKeyupPrice = (key) => (event) => {
-        const price = formattingPrice(event.target.value)
+	const onKeyupPrice = (key) => (event) => {
+		const price = formattingPrice(event.target.value)
 
-        setValue(key, price)
-    }
+		setValue(key, price)
+	}
 
-    const addIncentive = (index) => (event) => {
-        event.preventDefault()
-        insert(index, { startRank: '', endRank: '', percentage: '' })
-    }
+	const addIncentive = (index) => (event) => {
+		event.preventDefault()
+		insert(index, { startRank: '', endRank: '', percentage: '' })
+	}
 
-    const removeIncentive = (index) => (event) => {
-        event.preventDefault()
-        remove(index)
-    }
+	const removeIncentive = (index) => (event) => {
+		event.preventDefault()
+		remove(index)
+	}
 
-    const onClickExpenseReimbursementJeju = (value) => (event) => {
-        setValue('expenseReimbursementJeju', '0')
-        setExpenseReimbursementJejuVisible(value)
-    }
+	const onClickExpenseReimbursementJeju = (value) => (event) => {
+		setValue('expenseReimbursementJeju', '0')
+		setExpenseReimbursementJejuVisible(value)
+	}
 
 	return (
 		<div className="container form_mw-662">
@@ -191,9 +188,7 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 												placeholder="금액을 입력해 주세요."
 												{...register('weeklySalaryF', {
 													required: true,
-													onChange: onKeyupPrice(
-														'weeklySalaryF',
-													),
+													onChange: onKeyupPrice('weeklySalaryF'),
 												})}
 											/>
 											원
@@ -265,7 +260,7 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 														flexWrap: 'nowrap',
 													}}>
 													<input
-														type="text"
+														type="number"
 														className="border-0 border-bottom no-focus text-end p-0"
 														placeholder="등수"
 														style={{
@@ -275,24 +270,33 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 															`incentives.${index}.startRank`,
 															{
 																required: true,
+																valueAsNumber: true,
+																min: 0,
 															},
 														)}
 													/>
 													~
 													<input
-														type="text"
+														type="number"
 														className="border-0 border-bottom no-focus text-end p-0"
 														placeholder="등수"
 														style={{
 															width: '40px',
+															display:
+																field[index]?.endRank === 0
+																	? 'none'
+																	: 'auto',
 														}}
 														{...register(
 															`incentives.${index}.endRank`,
 															{
 																required: true,
+																valueAsNumber: true,
+																min: 0,
 															},
 														)}
 													/>
+													{field[index]?.endRank === 0 && ' CUT'}
 												</div>
 												{index === 0 && '우승'}
 											</div>
@@ -309,9 +313,8 @@ export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
 															{
 																required: true,
 																valueAsNumber: true,
-																maxLength: 2,
-																setValueAs: (value) =>
-																	parseInt(value),
+																min: 1,
+																max: 100,
 															},
 														)}
 													/>
