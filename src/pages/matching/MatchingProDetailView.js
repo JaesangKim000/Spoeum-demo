@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { Tab, Nav, Card } from 'react-bootstrap'
@@ -15,17 +15,14 @@ export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tabKey, setTabKey] = useState('SCHEDULE')
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
-	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const today = new Date()
 
 	const onClickProposal = () => {
 		const payload = {
-			contactInput: { ...state?.contactInput, userId: auth?.user?.id, targetId: userId },
+			contactInput: { ...state?.contactInput, userId: auth?.user?.userId, targetId: userId },
 		}
 
 		actions.updateFormInput(payload)
-
-		console.log(state)
 
 		navigate('/proposal/create/type')
 	}
@@ -42,9 +39,6 @@ export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
 
 		setTabKey(key)
 	}
-
-	const handleSuggestionModalModalOpen = () => setSuggestionModalVisible(true)
-	const handleSuggestionModalModalClose = () => setSuggestionModalVisible(false)
 
 	return (
 		<div className="wrap">
