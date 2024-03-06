@@ -19,7 +19,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickProposal = () => {
 		const payload = {
-			contactInput: { ...state?.contactInput, userId: auth?.user?.userId, targetId: userId },
+			contractInput: { ...state?.contractInput, userId: auth?.user?.userId, targetId: userId },
 		}
 
 		actions.updateFormInput(payload)

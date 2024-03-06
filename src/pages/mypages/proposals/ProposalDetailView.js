@@ -1,21 +1,33 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { Tab, Nav, Modal, Card } from 'react-bootstrap'
-import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
-import { BasicContractInfo, ModalAcceptOffer, ModalSuggestionForm } from '../../../components'
+import { Modal, Card } from 'react-bootstrap'
+import {
+	contractTypes,
+	FETCH_HEADER_OPTIONS,
+	getMatchTypeOptions,
+	initFormState,
+	parseFields,
+	updateFormInput,
+	useAuthStatus,
+} from '../../../utils'
+import { BasicContractInfo, ModalSuggestionForm } from '../../../components'
+import { useStateMachine } from 'little-state-machine'
+import moment from 'moment'
 
 export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const { proposalId } = useParams()
+	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const [proposal, setProposal] = useState(null)
+	const [proposalIncentives, setProposalIncentives] = useState([])
 
 	const [anotherSuggestionFormVisible, setAnotherSuggestionFormVisible] = useState(false)
 
 	useEffect(() => {
-		fetchProposal()
+		Promise.all([fetchProposal(), fetchProposalIncentives(proposalId)]).then()
 	}, [])
 
 	const fetchProposal = async () => {
@@ -30,28 +42,115 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const fetchProposalList = async () => {
+		return await fetch(`${API_ENDPOINT}/contract/contract/group/${proposal?.contract_group_id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				return result
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
+	const fetchProposalIncentives = async (contractId) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/detail/incentive/${proposalId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setProposalIncentives(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
 	const acceptProposal = async () => {
-		// /api/contract/contract/update/{contractId}/{status}
+		await fetch(`${API_ENDPOINT}/contract/contract/update/${proposal?.id}/PROCEEDING`)
+			.then(async (response) => {
+				const result = await response.json()
 
-		await fetch(`${API_ENDPOINT}/api/contract/contract/update/${proposal?.id}/PROCEEDING`)
-			.then()
-			.catch
-			// TODO : 에러메세지 관련 안내창 출력
-			()
+				setProposal(result)
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+			})
 	}
 
-	const cancelProposal = () => {
-		// TODO: cancelProposal
+	const createContract = async ({ incentives, ...input }) => {
+		await fetch(`${API_ENDPOINT}/contract/contract`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result?.success) {
+					throw new Error(result?.message)
+				}
+
+				await createContractIncentives(result?.id, incentives)
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
 	}
 
-	const refusalProposal = (data) => {
-		// TODO: refusalProposal
+	const createContractIncentives = async (contractId, input) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result?.success) {
+					throw new Error(result?.message)
+				}
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const createContractList = async ({ incentives, ...input }) => {
+		const proposalList = await fetchProposalList()
+		const promiseValues = Array.from({ length: proposalList?.length }, () =>
+			createContract({ incentives, ...input }),
+		)
+
+		await Promise.all(promiseValues)
+			.then(() => {})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
 	}
 
 	const handleSuggestionModalModalOpen = () => {
+		const { user_id, target_id, contract_type, created_at, ...proposalInput } = proposal
+
+		const contractInput = parseFields({ ...proposal, incentives: proposalIncentives })
+
+		const payload = {
+			contractInput: {
+				...contractInput,
+				userId: proposal?.target_id,
+				targetId: proposal?.user_id,
+				contractType: 'PRE',
+			},
+		}
+
+		actions.updateFormInput(payload)
 		setAnotherSuggestionFormVisible(true)
 	}
 	const handleSuggestionModalModalClose = () => {
+		actions.initFormState()
 		setAnotherSuggestionFormVisible(false)
 	}
 
@@ -59,10 +158,11 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="fontSize-30 font-SB00 cmb-10">{proposal?.post_title}</div>
-					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-						2023-10-08 / 김진성 (01050238680)
+					<div className="fontSize-30 font-SB00 cmb-30">
+						{moment(proposal?.created_at).format('YYYY-MM-DD')} / {proposal?.user_id}{' '}
+						(01050238680)
 					</div>
+
 					<p className="form_title cmt-10">기본 정보</p>
 					<Card className="cmb-30">
 						<Card.Body>
@@ -89,16 +189,17 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 								<div
 									className="col-12 col-md-auto"
 									dangerouslySetInnerHTML={{
-										__html: proposal?.post_detail,
-									}}></div>
+										__html: proposal?.etc,
+									}}
+								/>
 							</div>
 						</Card.Body>
 					</Card>
 
 					<p className="form_title cmb-30">계약 정보</p>
-					<BasicContractInfo contract={proposal} incentives={[]} />
+					<BasicContractInfo contract={proposal} incentives={proposalIncentives} />
 
-					{proposal?.targetId === auth?.user?.id && (
+					{proposal?.target_id === auth?.user?.id && (
 						<React.Fragment>
 							<div className="row">
 								<div
@@ -106,6 +207,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										auth?.user?.user_type === 'houseCaddie' ? 'col-12' : 'col-6'
 									}`}>
 									<button
+										disabled={proposal?.status !== 'PRE'}
 										className="btn btn-success nextPageButton"
 										onClick={acceptProposal}>
 										현재 조건으로 수락하기
@@ -114,6 +216,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 								{auth?.user?.user_type !== 'houseCaddie' && (
 									<div className="col-6">
 										<button
+											disabled={proposal?.status !== 'PRE'}
 											className="btn btn-primary nextPageButton"
 											onClick={handleSuggestionModalModalOpen}>
 											다른 조건으로 제안하기
@@ -129,6 +232,9 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			<ModalSuggestionForm
 				modalVisible={anotherSuggestionFormVisible}
 				modalTitle="다른 조건으로 제안하기"
+				contractType={proposal?.contract_type}
+				createContract={createContract}
+				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}
 			/>
 		</div>

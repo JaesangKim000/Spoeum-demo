@@ -10,7 +10,7 @@ export const AnnualProposalInfoFormView = ({ ...props }) => {
 
 	const onSubmit = (data) => {
 		const payload = {
-			contactInput: { ...state?.contactInput, ...data },
+			contractInput: { ...state?.contractInput, ...data },
 		}
 
 		actions.updateFormInput(payload)

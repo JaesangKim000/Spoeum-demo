@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
-import { formattingPrice } from '../../utils'
+import { formattingPrice, initFormState, updateFormInput } from '../../utils'
+import { useStateMachine } from 'little-state-machine'
 
 // 투어캐디 === User || Target
 export const TourSuggestionInfoForm = ({ onSubmit, ...props }) => {
+	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
+
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
+
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
-		defaultValues: {
-			isTaxIncluded: 'true',
-			isWeekly: 'true',
-			isIncentiveTaxIncluded: 'true',
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
-		},
+		defaultValues: state,
 		mode: 'onBlur',
 	})
 	const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({

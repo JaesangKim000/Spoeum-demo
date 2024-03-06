@@ -1,23 +1,27 @@
 import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
-import { formattingPrice } from '../../utils'
+import { formattingPrice, initFormState, updateFormInput } from '../../utils'
+import { useStateMachine } from 'little-state-machine'
 
-export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClose, ...props }) => {
+export const ModalSuggestionForm = ({
+	modalVisible,
+	modalTitle,
+	contractType,
+	createContract,
+	createContractList,
+	onClose,
+	...props
+}) => {
+	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
+
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
-		proposal?.expense_reimbursement_jeju > 0,
+		state?.contractInput?.expenseReimbursementJeju > 0,
 	)
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
-			isTaxIncluded: proposal?.is_tax_included,
-			isIncentiveTaxIncluded: proposal?.is_incentive_tax_included,
-			weeklySalary: proposal?.weekly_salary,
-			weeklySalaryF: proposal?.weekly_salary_f,
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
-			expenseReimbursementJeju: proposal?.expense_reimbursement_jeju,
-			wearSponsoredHat: '',
-			contractStatus: 'PRE',
+			...state?.contractInput,
 		},
 		mode: 'onBlur',
 	})
@@ -27,7 +31,16 @@ export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClos
 		rules: { maxLength: 10 },
 	})
 
-	const onSubmit = async (data) => {}
+	const onSubmit = async (data) => {
+		if (contractType === 'long_term') {
+			await createContractList(data)
+		} else {
+			await createContract(data)
+		}
+
+		actions.initFormState()
+		navigator('/mypages/proposals')
+	}
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)
@@ -109,10 +122,10 @@ export const ModalSuggestionForm = ({ modalVisible, modalTitle, proposal, onClos
 					</div>
 
 					<p className="form_title">
-						{proposal?.contract_type === 'single' && '단일계약(주급)'}
-						{proposal?.contract_type === 'long_term' && '장기계약(주급)'}
-						{proposal?.contract_type === 'year_first_half' && '연봉(상반기)'}
-						{proposal?.contract_type === 'year_second_half' && '연봉(하반기)'}
+						{contractType === 'single' && '단일계약(주급)'}
+						{contractType === 'long_term' && '장기계약(주급)'}
+						{contractType === 'year_first_half' && '연봉(상반기)'}
+						{contractType === 'year_second_half' && '연봉(하반기)'}
 					</p>
 					{['single', 'long_term'].includes(watch('contractType')) && (
 						<React.Fragment>

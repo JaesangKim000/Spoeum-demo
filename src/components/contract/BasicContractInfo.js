@@ -1,6 +1,6 @@
 import React from 'react'
 import { Card } from 'react-bootstrap'
-import {formattingPrice} from "../../utils";
+import { formattingPrice } from '../../utils'
 
 export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 	return (
@@ -23,15 +23,17 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 								임금 지급 방식
 							</div>
 							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								3 경기당
+								{['single', 'long_term'].includes(contract?.contract_type) &&
+									'주급'}
+								{contract?.contract_type === 'year_first_half' && '연계약(상반기)'}
+								{contract?.contract_type === 'year_second_half' && '연계약(하반기)'}
 							</div>
 						</div>
 
 						<div className="row mbcmb-10">
 							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-								{['single', 'long_term'].includes(contract?.contract_type)
-									? '컷통과'
-									: '연봉'}
+								{['single', 'long_term'].includes(contract?.contract_type) &&
+									'컷통과'}
 							</div>
 							<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left color-spruce">
 								{formattingPrice(contract?.weekly_salary)} 원
@@ -81,7 +83,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 										return (
 											<div className="row flex-nowrap  align-items-center">
 												<div className="col text-end">
-													{item?.startRank}~{item?.endRank}
+													{item?.start_rank}~{item?.end_rank}
 												</div>
 												<div className="col-md-4 col-3 d-flex">
 													{item?.percentage}%

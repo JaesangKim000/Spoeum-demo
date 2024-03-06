@@ -10,7 +10,7 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const [selectedTours, setSelectedTours] = useState([])
 	const [selectedType, setSelectedType] = useState('')
 
-	const contractType = state?.contactInput?.contractType
+	const contractType = state?.contractInput?.contractType
 	const today = new Date()
 
 	useEffect(() => {
@@ -19,7 +19,7 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 
 	const onSubmit = (data) => {
 		const payload = {
-			contactInput: { ...state.contactInput, ...data },
+			contractInput: { ...state.contractInput, ...data },
 		}
 
 		console.log(state)
