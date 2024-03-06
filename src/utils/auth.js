@@ -9,6 +9,12 @@ export const AuthProvider = ({ children }) => {
 		state: 'loading',
 	})
 
+	useEffect(() => {
+		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+		onChange(user)
+	}, [])
+
 	const onChange = (user) => {
 		if (!isEmpty(user)) {
 			setCookie(DEFAULT_USER_SESSION_COOKIE_NAME, user)
@@ -21,11 +27,7 @@ export const AuthProvider = ({ children }) => {
 		setAuthState({ state: 'error', error })
 	}
 
-	useEffect(() => {
-		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
-		onChange(user)
-	}, [])
 
 	return (
 		<AuthStateContext.Provider value={[authState, onChange]}>
