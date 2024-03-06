@@ -12,3 +12,4 @@ export * from './form'
 
 export * from './types'
 export * from './numbers'
+export * from './prams'
