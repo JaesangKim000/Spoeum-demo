@@ -49,10 +49,6 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	useEffect(() => {
-		if (auth.isAuthentication) {
-			navigate('/')
-		}
-
 		fetchClubs()
 	}, [])
 
