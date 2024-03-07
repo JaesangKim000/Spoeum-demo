@@ -181,14 +181,16 @@ function APP() {
 					<Route
 						path={'/mypages/proposals'}
 						element={
-							<RequireAuth>
-								<ProposalListView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
+							<ProposalListView API_ENDPOINT={API_ENDPOINT} />
 						}
 					/>
 					<Route
 						path={'/mypages/proposals/:proposalId'}
-						element={<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<ProposalDetailView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path={'/mypages/proposals/negotiation'}
@@ -245,17 +247,13 @@ function APP() {
 					<Route
 						path={'/mypages/contract-process'}
 						element={
-							<RequireAuth>
-								<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
+							<ContractProcessingView API_ENDPOINT={API_ENDPOINT} />
 						}
 					/>
 					<Route
 						path={'/mypages/contract-process/detail'}
 						element={
-							<RequireAuth>
-								<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
+							<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
 						}
 					/>
 					<Route

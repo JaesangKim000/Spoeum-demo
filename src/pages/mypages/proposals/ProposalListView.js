@@ -3,7 +3,7 @@ import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link, useNavigate } from 'react-router-dom'
 import { ProposalCard } from '../../../components/proposal'
-import { useAuthStatus } from '../../../utils'
+import { contractTypes, useAuthStatus } from '../../../utils'
 
 export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -90,9 +90,10 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 							className="form-select rounded-pill"
 							style={{ width: '7rem', height: '45px' }}
 							aria-label="Default select example">
-							<option selected="">전체</option>
-							<option value="1">단기 대회</option>
-							<option value="2">장기 대회</option>
+							<option selected>전체</option>
+							{contractTypes?.map((item) => (
+								<option value={item?.value}>{item?.label}</option>
+							))}
 						</select>
 					</div>
 
@@ -115,7 +116,7 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 							<Tab.Pane eventKey={'RECEIVED'} className="py-3">
 								{receivedProposal?.length > 0 ? (
 									receivedProposal?.map((proposal) => (
-										<ProposalCard proposal={proposal} />
+										<ProposalCard tabKey={tabKey} proposal={proposal} />
 									))
 								) : (
 									<div className="card">
@@ -127,7 +128,7 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 							<Tab.Pane eventKey={'SENT'} className="py-3">
 								{sentProposals?.length > 0 ? (
 									sentProposals?.map((proposal) => (
-										<ProposalCard proposal={proposal} />
+										<ProposalCard tabKey={tabKey} proposal={proposal} />
 									))
 								) : (
 									<div className="card">

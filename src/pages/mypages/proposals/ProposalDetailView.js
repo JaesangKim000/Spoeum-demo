@@ -194,9 +194,11 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										2023-11-02 ~ 2023-11-05 총 1경기
+										{moment(proposal?.tour?.start_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(proposal?.tour?.end_at).format('YYYY-MM-DD')} 총
+										1경기
 										<br />
-										대회이름
+										{proposal?.tour?.name}
 									</div>
 								</div>
 							)}

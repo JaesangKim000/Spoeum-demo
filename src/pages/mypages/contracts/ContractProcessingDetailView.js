@@ -92,7 +92,9 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto fontSize-18 font-R00 me-2">
-										2023-10-26 ~ 2023-10-29(총 1경기) 대회 이름
+										{moment(contract?.tour?.start_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(contract?.tour?.end_at).format('YYYY-MM-DD')}
+										(총 1경기) {contract?.tour?.name}
 									</div>
 								</div>
 							)}
