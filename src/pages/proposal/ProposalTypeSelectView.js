@@ -2,15 +2,11 @@ import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTypeForm } from '../../components'
-import { initFormState, updateFormInput } from '../../utils'
+import { updateFormInput } from '../../utils'
 
 export const ProposalTypeSelectView = ({ ...props }) => {
 	const navigate = useNavigate()
-	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
-
-	useEffect(() => {
-		actions.initFormState()
-	}, [])
+	const { actions, state } = useStateMachine({ updateFormInput })
 
 	const onSubmit = (data) => {
 		const payload = {

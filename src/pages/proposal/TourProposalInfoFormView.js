@@ -48,15 +48,6 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const onSubmit = (data) => {
-		const payload = {
-			contractInput: { ...state?.contractInput, ...data },
-		}
-
-		actions.updateFormInput(payload)
-		navigate('/proposal/create/annual-info')
-	}
-
 	return (
 		<div className="wrap register_page form_page">
 			<div className="content_area">

@@ -142,8 +142,8 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		const payload = {
 			contractInput: {
 				...contractInput,
-				userId: proposal?.target_id,
-				targetId: proposal?.user_id,
+				userId: target_id,
+				targetId: user_id,
 				contractType: 'PRE',
 			},
 		}
