@@ -18,7 +18,7 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 		fetchProposals()
 	}, [])
 
-	const fetchProposals = async (contractType) => {
+	const fetchProposals = async (contractType = 'ALL') => {
 		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.userId}`)
 			.then(async (response) => {
 				const result = await response.json()
