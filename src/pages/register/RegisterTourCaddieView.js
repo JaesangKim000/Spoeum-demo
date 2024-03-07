@@ -36,10 +36,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			isSalaryTaxIncluded: 'true',
 			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [
-				{ startRank: '1', endRank: '1', percentage: '' },
-				{ startRank: '', endRank: 'CUT', percentage: '' },
-			],
+			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
 			preferredTour: [],
 			club: '',
 		},
@@ -59,7 +56,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		fetchClubs()
 	}, [])
 
-	const onSubmit = async (data) => {
+	const onSubmit = async ({ incentives, ...data }) => {
 		// input format
 		// {
 		// 	"name": "string",
@@ -78,8 +75,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 		null
 		// 	],
 		// 	"isSalaryTaxIncluded": true,
-		// 	"weeklySalaryForKPGA": 0,
 		// 	"isWeekly": true,
+		// 	"weeklySalaryForKPGA": 0,
 		// 	"weeklySalaryForKLPGA": 0,
 		// 	"weeklySalaryFailForKPGA": 0,
 		// 	"weeklySalaryFailForKLPGA": 0,
@@ -106,7 +103,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		const weeklySalaryFailForKLPGA = parsePriceToNumber(
 			additionalFields.weeklySalaryFailForKLPGA,
 		)
-		const expenseReimbursementJeju = parsePriceToNumber('expenseReimbursementJeju')
+		const expenseReimbursementJeju = parsePriceToNumber(
+			additionalFields.expenseReimbursementJeju,
+		)
 		const preferredTour = additionalFields.preferredTour
 
 		const input = {
@@ -133,10 +132,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					await uploadS3(result.id, 'profile', convertedProfile)
-
-					localStorage.clear()
-					navigate('/login')
+					await Promise.all([
+						uploadS3(result.id, 'profile', convertedProfile),
+						createTourCaddieIncentives(result?.user_id, incentives),
+					]).then(() => {
+						localStorage.clear()
+						navigate('/login')
+					})
 				}
 			})
 			.catch((errors) => {
@@ -158,6 +160,28 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		console.log(errors)
+	}
+
+	const createTourCaddieIncentives = async (tourCaddieId, incentives) => {
+		const input = incentives?.map((item) => {
+			return { ...item, userId: tourCaddieId }
+		})
+
+		await fetch(`${API_ENDPOINT}/users/tourcaddie/incentive`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error('회원가입 실패')
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const fetchClubs = async () => {
@@ -511,7 +535,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																	flexWrap: 'nowrap',
 																}}>
 																<input
-																	type="text"
+																	type="number"
 																	className="border-0 border-bottom no-focus text-end p-0"
 																	placeholder="등수"
 																	style={{
@@ -521,24 +545,33 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																		`incentives.${index}.startRank`,
 																		{
 																			required: true,
+																			valueAsNumber: true,
+																			min: 0,
 																		},
 																	)}
 																/>
 																~
 																<input
-																	type="text"
+																	type="number"
 																	className="border-0 border-bottom no-focus text-end p-0"
 																	placeholder="등수"
 																	style={{
+																		display:
+																			field?.endRank === 0
+																				? 'none'
+																				: 'auto',
 																		width: '40px',
 																	}}
 																	{...register(
 																		`incentives.${index}.endRank`,
 																		{
 																			required: true,
+																			valueAsNumber: true,
+																			min: 0,
 																		},
 																	)}
 																/>
+																{field?.endRank === 0 && ' CUT'}
 															</div>
 															{index === 0 && '우승'}
 														</div>
@@ -555,9 +588,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																		{
 																			required: true,
 																			valueAsNumber: true,
-																			maxLength: 2,
-																			setValueAs: (value) =>
-																				parseInt(value),
+																			min: 1,
+																			max: 100,
 																		},
 																	)}
 																/>
