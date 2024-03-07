@@ -2,28 +2,33 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import moment from 'moment'
-import { useAuthStatus } from '../../../utils'
+import {
+	contractStatusTypes,
+	contractTypes,
+	getMatchTypeOptions,
+	useAuthStatus,
+} from '../../../utils'
 
 export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
-	const [contractNotices, setContractNotices] = useState([])
+	const [contracts, setContracts] = useState([])
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
 
 	useEffect(() => {
-		fetchContractNotices()
+		fetchContracts()
 	}, [])
 
-	const fetchContractNotices = async () => {
-		const res = await fetch(`${API_ENDPOINT}/users/my-contract/notification/${auth.user.id}`)
-		const contractNotices = await res.json()
+	const fetchContracts = async () => {
+		const res = await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+		const contracts = await res.json()
 
-		setContractNotices(contractNotices)
+		setContracts(contracts)
 	}
 
-	const onClickContract = () => {
-		navigate('/mypages/contract-process/detail')
+	const onClickContract = (contractId) => (event) => {
+		navigate(`/mypages/contract-process/${contractId}`)
 	}
 
 	const handleInfoModalOpen = () => setInfoModalVisible(true)
@@ -97,7 +102,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								id="contractcheckAll"
 								autoComplete="off"
 								value="전체"
-								checked=""
+								checked
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -108,7 +113,49 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckAll">
-								전체 (0)
+								전체 ({contracts?.length})
+							</label>
+						</div>
+						<div className="col-auto cmb-10">
+							<input
+								type="radio"
+								className="btn-check"
+								name="contract"
+								id="contractcheckPre"
+								autoComplete="off"
+								value="PRE"
+							/>
+							<label
+								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+								style={{
+									width: '7rem',
+									height: '38px',
+									alignItems: 'center',
+									padding: 'unset',
+								}}
+								htmlFor="contractcheckPre">
+								계약전 (0)
+							</label>
+						</div>
+						<div className="col-auto cmb-10">
+							<input
+								type="radio"
+								className="btn-check"
+								name="contract"
+								id="contractcheckProceeding"
+								autoComplete="off"
+								value="PROCEEDING"
+							/>
+							<label
+								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+								style={{
+									width: '7rem',
+									height: '38px',
+									alignItems: 'center',
+									padding: 'unset',
+								}}
+								htmlFor="contractcheckProceeding">
+								계약중 (0)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -118,7 +165,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								name="contract"
 								id="contractcheck3"
 								autoComplete="off"
-								value="미입금"
+								value="NOTPAY"
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -137,9 +184,9 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								type="radio"
 								className="btn-check"
 								name="contract"
-								id="contractcheck2"
+								id="contractcheckEnd"
 								autoComplete="off"
-								value="입금완료"
+								value="END"
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -149,7 +196,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck2">
+								htmlFor="contractcheckEnd">
 								입금완료 (0)
 							</label>
 						</div>
@@ -158,9 +205,9 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								type="radio"
 								className="btn-check"
 								name="contract"
-								id="contractcheckWorking"
+								id="contractcheckCancel"
 								autoComplete="off"
-								value="진행중"
+								value="CANCEL"
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -170,75 +217,8 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheckWorking">
-								진행중 (0)
-							</label>
-							{/*<input type="radio" className="btn-check" name="contract" id="contractcheckWorking" autocomplete="off">*/}
-							{/*제플린 적용사항(큰버튼)*/}
-							{/*<label className="d-flex justify-content-center  btn-whiteShadow  contract_testb"  for="contractcheckWorking">진행중 (12)</label>*/}
-						</div>
-
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								className="btn-check"
-								name="contract"
-								id="contractcheck6"
-								autoComplete="off"
-								value="만료됨"
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheck6">
-								만료됨 (0)
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								className="btn-check"
-								name="contract"
-								id="contractcheck4"
-								autoComplete="off"
-								value="갱신필요"
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheck4">
-								갱신필요 (0)
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								className="btn-check"
-								name="contract"
-								id="contractcheck5"
-								autoComplete="off"
-								value="취소파기"
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheck5">
-								취소파기 (0)
+								htmlFor="contractcheckCancel">
+								계약취소 (0)
 							</label>
 						</div>
 					</div>
@@ -249,29 +229,47 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								<tr>
 									<th>상태</th>
 									<th>날짜</th>
-									<th>대회명</th>
+									<th>계약종류</th>
 									<th>계약상대</th>
 									<th>계약 승인일</th>
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00" id="hrefTrs">
-								{contractNotices.map((contractNotice) => (
-									<tr className="padding-top" onClick={onClickContract}>
-										<td>{contractNotice.status}</td>
+								{contracts.map((contract) => (
+									<tr
+										className="padding-top"
+										onClick={onClickContract(contract?.id)}>
 										<td>
-											{moment(contractNotice.createdAt).format(
+											{getMatchTypeOptions(
+												contractStatusTypes,
+												contract?.status,
+											)}
+										</td>
+										<td>
+											{moment(contract.created_at).format(
 												'YYYY.MM.DD HH:mm:ss',
 											)}
 										</td>
-										<td>{contractNotice.challenge}</td>
-										<td>{contractNotice.related}</td>
-										<td>―</td>
+										<td>
+											{getMatchTypeOptions(
+												contractTypes,
+												contract?.contract_type,
+											)}
+										</td>
+										<td>{contract?.target?.name}</td>
+										<td>
+											{!!contract?.contract_date
+												? moment(contract?.contract_date).format(
+														'YYYY.MM.DD HH:mm:ss',
+												  )
+												: '-'}
+										</td>
 									</tr>
 								))}
 							</tbody>
 						</table>
 
-						{contractNotices.length === 0 && (
+						{contracts.length === 0 && (
 							<div className="col">
 								<div className="cmb-30">
 									<p className="contract_contentText">새로운 알림이 없습니다.</p>
