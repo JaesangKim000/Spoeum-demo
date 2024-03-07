@@ -18,16 +18,21 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 		fetchProposals()
 	}, [])
 
-	const fetchProposals = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+	const fetchProposals = async (contractType) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.userId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
-				const { sentProposals, receivedProposal } = result?.reduce(
+				const proposals =
+					contractType === 'ALL'
+						? result
+						: result?.filter((item) => item?.contract_type === contractType)
+
+				const { sentProposals, receivedProposal } = proposals?.reduce(
 					({ sentProposals, receivedProposal }, item, index) => {
-						if (item?.userId === auth?.user?.id) {
+						if (item?.user_id === auth?.user?.userId) {
 							sentProposals.push(item)
-						} else if (item?.targetId === auth?.user?.id) {
+						} else if (item?.target_id === auth?.user?.userId) {
 							receivedProposal.push(item)
 						}
 
@@ -47,10 +52,14 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const handleOfferTabSelect = async (key) => {
-		await fetchProposals(key)
+	const handleTabSelect = async (key) => {
+		await fetchProposals()
 
 		setTabKey(key)
+	}
+
+	const handleTypeSelect = async (event) => {
+		await fetchProposals(event.target.value)
 	}
 
 	return (
@@ -89,15 +98,17 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 						<select
 							className="form-select rounded-pill"
 							style={{ width: '7rem', height: '45px' }}
-							aria-label="Default select example">
-							<option selected>전체</option>
+							aria-label="Default select example"
+							defaultValue="ALL"
+							onChange={handleTypeSelect}>
+							<option value="ALL">전체</option>
 							{contractTypes?.map((item) => (
 								<option value={item?.value}>{item?.label}</option>
 							))}
 						</select>
 					</div>
 
-					<Tab.Container defaultActiveKey={tabKey} onSelect={handleOfferTabSelect}>
+					<Tab.Container defaultActiveKey={tabKey} onSelect={handleTabSelect}>
 						<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
 							<Nav.Item className="w-50" role="presentation">
 								<Nav.Link eventKey={'RECEIVED'} className="cumbw-100 tab-camel">
