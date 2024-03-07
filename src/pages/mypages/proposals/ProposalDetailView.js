@@ -134,6 +134,13 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const matchContractUserType = () => {
+		const myId = auth?.user?.userId
+
+		if (proposal?.user_id === myId) return 'USER'
+		else if (proposal?.target_id === myId) return 'TARGET'
+	}
+
 	const handleSuggestionModalModalOpen = () => {
 		const { user_id, target_id, contract_type, created_at, ...proposalInput } = proposal
 
@@ -160,12 +167,19 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="fontSize-30 font-SB00 cmb-30">
-						{moment(proposal?.created_at).format('YYYY-MM-DD')} / {proposal?.user_id}{' '}
-						(01050238680)
+					<div className="row cmb-30">
+						<div className="fontSize-30 font-SB00 cmb-10">
+							{matchContractUserType() === 'USER' &&
+								`${proposal?.target?.name} (${proposal?.target?.phone})`}
+							{matchContractUserType() === 'TARGET' &&
+								`${proposal?.user?.name} (${proposal?.user?.phone})`}
+						</div>
+						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
+							{moment(proposal?.created_at).format('YYYY-MM-DD')}
+						</div>
 					</div>
 
-					<p className="form_title cmt-10">기본 정보</p>
+					<p className="form_title cmt-10 cmb-10">기본 정보</p>
 					<Card className="cmb-30">
 						<Card.Body>
 							<div className="row cmt-10">
@@ -198,10 +212,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<p className="form_title cmb-30">계약 정보</p>
+					<p className="form_title cmb-10">계약 정보</p>
 					<BasicContractInfo contract={proposal} incentives={proposalIncentives} />
 
-					{proposal?.target_id === auth?.user?.id && (
+					{matchContractUserType() === 'TARGET' && (
 						<React.Fragment>
 							<div className="row">
 								<div
