@@ -14,6 +14,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [contract, setContract] = useState(null)
 	const [contractIncentives, setContractIncentives] = useState([])
 
+	const [paymentInfoVisible, setPaymentInfoVisible] = useState(false)
+
 	useEffect(() => {
 		Promise.all([fetchContract(), fetchContractIncentives(contractId)]).then()
 	}, [])
@@ -49,8 +51,15 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		else if (contract?.target_id === myId) return 'TARGET'
 	}
 
+	const handlePaymentInfoModalModalOpen = () => {
+		setPaymentInfoVisible(true)
+	}
+	const handlePaymentInfoModalModalClose = () => {
+		setPaymentInfoVisible(false)
+	}
+
 	return (
-		<div className="wrap">
+		<div className="wrap form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row cmb-30">
@@ -102,8 +111,75 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					<p className="form_title cmb-10">계약정보</p>
 					<BasicContractInfo contract={contract} incentives={contractIncentives} />
+
+					{contract?.contract_type === 'NOTPAY' && (
+						<div className="row cmt-30">
+							<div className="col-12">
+								<button
+									className="btn btn-success nextPageButton"
+									onClick={handlePaymentInfoModalModalOpen}>
+									결제 하기
+								</button>
+							</div>
+						</div>
+					)}
 				</div>
 			</div>
+
+			<ModalContractPay
+				modalVisible={paymentInfoVisible}
+				onClose={handlePaymentInfoModalModalClose}
+			/>
 		</div>
+	)
+}
+
+const ModalContractPay = ({ modalVisible, payServiceFee, onClose, ...props }) => {
+	return (
+		<Modal
+			id="payModal"
+			backdrop="static"
+			centered={true}
+			tabIndex="-1"
+			aria-labelledby="payModalLabel"
+			aria-hidden="true"
+			show={modalVisible}
+			onHide={onClose}>
+			<Modal.Header className="border-0">
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<p className="fontSize-25 font-M00 color-greyish-brown text-center cmb-30">
+					결제하기
+				</p>
+				<p className="fontSize-20 font-L00 color-greyish-brown">대회는 잘 마치셨나요?</p>
+				<p className="fontSize-20 font-L00 color-greyish-brown cmb-30">
+					용역 비용과 서비스 이용료를 지불해 주세요.
+				</p>
+				<p className="fontSize-20 font-L00 color-greyish-brown">
+					총 결제 필요 금액: 2,379,188 원
+				</p>
+
+				<div className="row cmb-20">
+					<div className="col-6">
+						<button
+							type="button"
+							aria-label="Close"
+							className="btn btn-danger registerNextButton w-100 pb-3 pt-3 cmb-10"
+							onClick={onClose}>
+							취소
+						</button>
+					</div>
+					<div className="col-6">
+						<button
+							type="button"
+							className="btn btn-dark registerNextButton w-100 pb-3 pt-3 cmb-10"
+							onClick={payServiceFee}>
+							확인
+						</button>
+					</div>
+				</div>
+			</Modal.Body>
+		</Modal>
 	)
 }
