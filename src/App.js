@@ -255,7 +255,7 @@ function APP() {
 						}
 					/>
 					<Route
-						path={'/mypages/contract-process/detail'}
+						path={'/mypages/contract-process/:contractId'}
 						element={
 							<RequireAuth>
 								<ContractProcessingDetailView API_ENDPOINT={API_ENDPOINT} />
@@ -343,7 +343,7 @@ function APP() {
 					/>
 
 					<Route
-						path="/recruits/:id"
+						path="/recruits/:offerId"
 						element={<RecruitDetailView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 

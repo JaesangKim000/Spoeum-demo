@@ -1,25 +1,39 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import moment from 'moment'
-import { contractTypes, getMatchTypeOptions } from '../../utils'
+import { contractTypes, formattingPrice, getMatchTypeOptions, useAuthStatus } from '../../utils'
 
 export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
-	const [contractPosts, setContractPosts] = useState([])
+	const [auth, onChangeAuth] = useAuthStatus()
+
+	const [offers, setOffers] = useState([])
 
 	useEffect(() => {
-		fetchContractPosts()
+		fetchOffers()
 	}, [])
 
-	const fetchContractPosts = async () => {
-		await fetch(`${API_ENDPOINT}/contract-posts`)
+	const fetchOffers = async (contractType = 'ALL') => {
+		await fetch(`${API_ENDPOINT}/contract/offer/list`)
 			.then(async (response) => {
 				const result = await response.json()
 
 				if (result.success === false) throw new Error(result.massage)
 
-				setContractPosts(result)
+				const offers =
+					contractType === 'ALL'
+						? result
+						: result?.filter((item) => item?.contract_type === contractType)
+
+				setOffers(offers)
 			})
-			.catch((errors) => setContractPosts([]))
+			.catch((errors) => {
+				console.log(errors)
+				setOffers([])
+			})
+	}
+
+	const handleTypeSelect = async (event) => {
+		await fetchOffers(event.target.value)
 	}
 
 	return (
@@ -33,55 +47,91 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 									구인공고 전체 목록
 								</div>
 								<div className="col-auto contract_topSubTitleText">
-									0건의 공고가 당신을 찾고 있습니다.
+									{offers?.length}건의 공고가 당신을 찾고 있습니다.
 								</div>
 							</div>
-							<div className="col-12 col-md-6 align-self-end cmb-10">
-								<Link
-									to={'/recruits/create/contract-type'}
-									className="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4">
-									공고 등록 바로가기 &gt;
-								</Link>
-							</div>
+							{auth?.user?.user_type !== 'houseCaddie' && (
+								<div className="col-12 col-md-6 align-self-end cmb-10">
+									<Link
+										to={'/recruits/create/contract-type'}
+										className="btn btn-spruce fontSize-20 font-L00 w-100 pb-4 pt-4">
+										공고 등록 바로가기 &gt;
+									</Link>
+								</div>
+							)}
 						</div>
 						<div className="col-auto cmb-30">
 							<select
 								className="form-select rounded-pill"
 								style={{ width: '7rem', height: '45px' }}
-								aria-label="Default select example">
-								<option selected="">전체</option>
-								<option value="1">단기 대회</option>
-								<option value="2">장기 대회</option>
+								aria-label="Default select example"
+								defaultValue="ALL"
+								onChange={handleTypeSelect}>
+								<option selected="ALL">전체</option>
+								{contractTypes?.map((item) => (
+									<option value={item?.value}>{item?.label}</option>
+								))}
 							</select>
 						</div>
 						<div className="card">
-							{contractPosts.length > 0 ? (
-								contractPosts.map((post) => (
+							{offers.length > 0 ? (
+								offers.map((offer) => (
 									<div className="card-body">
-										<Link to={`/recruits/${post.id}`}>
+										<Link to={`/recruits/${offer?.id}`}>
 											<div className="row cmb-10">
 												<div className="col-12 col-md-8 cmb-10">
 													<p className="fontSize-14 font-R00 color-greyish-two">
-														{moment(post.created_at).format(
+														{moment(offer?.created_at).format(
 															'YYYY-MM-DD',
 														)}{' '}
-														{post.user.name}
+														{offer?.user.name}
 													</p>
 													<p className="fontSize-16 font-M00">
-														{post.post_title}
+														{offer?.post_title}
 													</p>
 													<p className="fontSize-14 font-R00 color-greyish-two">
-														{post.challenge}
+														{moment(offer?.tour[0]?.start_at).format(
+															'YYYY-MM-DD',
+														)}{' '}
+														~{' '}
+														{moment(offer?.tour?.at(-1)?.end_at).format(
+															'YYYY-MM-DD',
+														)}
+														(총 {offer?.tour?.length}경기)
 													</p>
 												</div>
 												<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
 													<p className="fontSize-20 font-M00 color-greyish-two">
 														{getMatchTypeOptions(
 															contractTypes,
-															post.contract_type,
+															offer?.contract_type,
 														)}
 														<span className="fontSize-20 font-SB00 color-warm-pink">
-															{post.weekly_salary}원
+															{['single', 'long_term'].includes(
+																offer?.contract_type,
+															) && (
+																<React.Fragment>
+																	컷통과{' '}
+																	{formattingPrice(
+																		offer?.weekly_salary,
+																	)}{' '}
+																	원
+																	<br />
+																	컷탈락{' '}
+																	{formattingPrice(
+																		offer?.weekly_salary_f,
+																	)}{' '}
+																	원
+																</React.Fragment>
+															)}
+
+															{[
+																'year_first_half',
+																'year_second_half',
+															].includes(offer?.contract_type) &&
+																`${formattingPrice(
+																	offer?.weekly_salary,
+																)} 원`}
 														</span>
 													</p>
 												</div>
