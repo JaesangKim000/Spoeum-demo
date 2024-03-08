@@ -2,18 +2,14 @@ import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { formattingPrice } from '../../utils'
 
-export const BasicContractInfoForm = ({ ...props }) => {
+export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
 			isTaxIncluded: 'true',
-			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [
-				{ startRank: '1', endRank: '1', percentage: '' },
-				{ startRank: '', endRank: 'CUT', percentage: '' },
-			],
+			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
 		},
 		mode: 'onBlur',
 	})
@@ -22,32 +18,6 @@ export const BasicContractInfoForm = ({ ...props }) => {
 		name: 'incentives',
 		rules: { maxLength: 10 },
 	})
-
-	const onSubmit = async (data) => {
-		// input
-		// {
-		// 	"userId": "string",
-		// 	"subject": "string",
-		// 	"content": "string",
-		// 	"contractType": "single",
-		// 	"contractStartedAt": "2023-11-24T07:38:01.913Z",
-		// 	"contractEndedAt": "2023-11-24T07:38:01.913Z",
-		// 	"isTaxIncluded": true,
-		// 	"payrollCycles": "weekly",
-		// 	"weeklySalaryForKPGA": 0,
-		// 	"weeklySalaryForKLPGA": 0,
-		// 	"isIncentiveTaxIncluded": true,
-		// 	"incentive1": 0,
-		// 	"incentive2": 0,
-		// 	"incentive3": 0,
-		// 	"expenseReimbursementJeju": true,
-		// 	"expenseReimbursementAbroadAirfare": true,
-		// 	"expenseReimbursementAbroadLoadging": true,
-		// 	"preferredMeetingTime": "string",
-		// 	"preferredMeetingPlace": "string",
-		// 	"wearSponsoredHat": true
-		// }
-	}
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)
@@ -116,9 +86,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 									required: true,
 								})}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="paymentTax_1">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="paymentTax_1">
 								세전
 							</label>
 						</div>
@@ -133,9 +101,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 									required: true,
 								})}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="paymentTax_2">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="paymentTax_2">
 								세후
 							</label>
 						</div>
@@ -149,8 +115,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								type="radio"
 								className="btn-check"
 								autoComplete="off"
-								value="true"
-								{...register('isWeekly', { required: true })}
+								checked
 							/>
 							<label
 								className="btn btn-light btn-whiteShadow"
@@ -182,9 +147,9 @@ export const BasicContractInfoForm = ({ ...props }) => {
 											id="weeklySalaryForKPGA"
 											className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 											placeholder="금액을 입력해 주세요."
-											{...register('weeklySalaryForKPGA', {
+											{...register('weeklySalary', {
 												required: true,
-												onChange: onKeyupPrice('weeklySalaryForKPGA'),
+												onChange: onKeyupPrice('weeklySalary'),
 											})}
 										/>
 										원
@@ -202,9 +167,9 @@ export const BasicContractInfoForm = ({ ...props }) => {
 											id="weeklySalaryFailForKLPGA"
 											className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 											placeholder="금액을 입력해 주세요."
-											{...register('weeklySalaryFailForKLPGA', {
+											{...register('weeklySalaryF', {
 												required: true,
-												onChange: onKeyupPrice('weeklySalaryFailForKLPGA'),
+												onChange: onKeyupPrice('weeklySalaryF'),
 											})}
 										/>
 										원
@@ -276,7 +241,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 													flexWrap: 'nowrap',
 												}}>
 												<input
-													type="text"
+													type="number"
 													className="border-0 border-bottom no-focus text-end p-0"
 													placeholder="등수"
 													style={{
@@ -284,20 +249,27 @@ export const BasicContractInfoForm = ({ ...props }) => {
 													}}
 													{...register(`incentives.${index}.startRank`, {
 														required: true,
+														valueAsNumber: true,
+														min: 0,
 													})}
 												/>
 												~
 												<input
-													type="text"
+													type="number"
 													className="border-0 border-bottom no-focus text-end p-0"
 													placeholder="등수"
 													style={{
 														width: '40px',
+														display:
+															field?.endRank === 0 ? 'none' : 'auto',
 													}}
 													{...register(`incentives.${index}.endRank`, {
 														required: true,
+														valueAsNumber: true,
+														min: 0,
 													})}
 												/>
+												{field?.endRank === 0 && ' CUT'}
 											</div>
 											{index === 0 && '우승'}
 										</div>
@@ -312,8 +284,8 @@ export const BasicContractInfoForm = ({ ...props }) => {
 													{...register(`incentives.${index}.percentage`, {
 														required: true,
 														valueAsNumber: true,
-														maxLength: 2,
-														setValueAs: (value) => parseInt(value),
+														min: 1,
+														max: 100,
 													})}
 												/>
 												%
@@ -393,9 +365,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								checked={expenseReimbursementJejuVisible}
 								onClick={onClickExpenseReimbursementJeju(true)}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="jeju_1">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="jeju_1">
 								지원
 							</label>
 						</div>
@@ -408,9 +378,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								checked={!expenseReimbursementJejuVisible}
 								onClick={onClickExpenseReimbursementJeju(false)}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="jeju_2">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="jeju_2">
 								미지원
 							</label>
 						</div>
@@ -427,9 +395,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								value="true"
 								{...register('wearSponsoredHat')}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="wearing">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="wearing">
 								착용
 							</label>
 						</div>
@@ -442,9 +408,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 								value="false"
 								{...register('wearSponsoredHat')}
 							/>
-							<label
-								className="btn btn-light btn-whiteShadow"
-								htmlFor="notWorn">
+							<label className="btn btn-light btn-whiteShadow" htmlFor="notWorn">
 								미착용
 							</label>
 						</div>
@@ -455,7 +419,7 @@ export const BasicContractInfoForm = ({ ...props }) => {
 						id="mPro_noticeTitle"
 						className="w-100 cmb-10"
 						placeholder="제목을 입력해주세요"
-						{...register('subject', {
+						{...register('postTitle', {
 							required: true,
 						})}
 					/>
@@ -464,15 +428,13 @@ export const BasicContractInfoForm = ({ ...props }) => {
 						className="w-100 cmb-30"
 						rows="7"
 						placeholder="본문 내용을 입력해주세요"
-						{...register('content', {
+						{...register('postDetail', {
 							required: true,
 						})}></textarea>
 
 					<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
-					<button
-						type="submit"
-						className="btn btn-dark nextPageButton">
+					<button type="submit" className="btn btn-dark nextPageButton">
 						다음 단계로
 					</button>
 				</div>

@@ -2,13 +2,23 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { TourSuggestionInfoForm } from '../../components'
-import { FETCH_HEADER_OPTIONS, initFormState, updateFormInput } from '../../utils'
+import { FETCH_HEADER_OPTIONS, parseStringToBool } from '../../utils'
 
 export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
-	const navigate = useNavigate()
-	const { actions, state } = useStateMachine({ initFormState })
+	const createContract = async ({
+		incentives,
+		isTaxIncluded,
+		isIncentiveTaxIncluded,
+		wearSponsoredHat,
+		...contractInput
+	}) => {
+		const input = {
+			...contractInput,
+			isTaxIncluded: parseStringToBool(isTaxIncluded),
+			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
+			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
+		}
 
-	const createContract = async ({ incentives, ...input }) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

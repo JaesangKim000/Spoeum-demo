@@ -31,7 +31,7 @@ export const formInitState = {
 		contractStatus: 'PRE',
 		postTitle: '',
 		postDetail: '',
-		tour: [], //  ['tourId', ...]
+		tours: [], //  ['tourId', ...]
 	},
 }
 

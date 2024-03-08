@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
-import {
-	BasicContractInfo,
-	ModalAcceptProposal,
-	ModalSuggestionForm,
-	ModalContractTourList,
-} from '../../components'
+import { useParams } from 'react-router-dom'
+import { useStateMachine } from 'little-state-machine'
+import { BasicContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
@@ -15,11 +12,8 @@ import {
 	updateFormInput,
 	useAuthStatus,
 } from '../../utils'
-import { useParams } from 'react-router-dom'
 import moment from 'moment'
-import { useStateMachine } from 'little-state-machine'
 import Modal from 'react-bootstrap/Modal'
-import { aQ } from '@fullcalendar/core/internal-common'
 
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()

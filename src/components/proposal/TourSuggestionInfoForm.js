@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
 import { formattingPrice, initFormState, updateFormInput } from '../../utils'
 import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
-import {useNavigate} from "react-router-dom";
+
 
 // 투어캐디 === User || Target
 export const TourSuggestionInfoForm = ({ createContract, createContractList, ...props }) => {
@@ -37,7 +38,7 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 		const { tours, ...contractInput } = state?.contractInput
 
 		if (contractInput?.contractType === 'single') {
-			await createContract({ ...contractInput, tourId: tours[0]?.id }).then(()=> {
+			await createContract({ ...contractInput, tourId: tours[0]?.id }).then(() => {
 				actions.initFormState()
 				navigate('/mypages/proposals')
 			})

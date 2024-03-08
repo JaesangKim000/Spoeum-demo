@@ -22,8 +22,7 @@ export const contractStatusTypes = [
 ]
 
 export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) => {
-	const item = types.find((type) => type[options.valueProp] === currentType)
-	return item?.label
+	return types.find((type) => type[options.valueProp] === currentType)?.label
 }
 
 export const parseStringToBool = (value) => {
