@@ -192,7 +192,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<p className="form_title cmb-30">계약정보 (투어캐디모집정보)</p>
+					<p className="form_title cmb-30">계약정보</p>
 					<BasicContractInfo contract={offer} incentives={[offer?.incentives]} />
 
 					<div className="row">

@@ -2,11 +2,37 @@ import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
+import moment from 'moment/moment'
+import { BasicContractInfo } from '../../../components'
 
 export const OfferDetailView = ({ ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
+	const { offerId } = useParams()
+
+	const [offer, setOffer] = useState([])
+
 	const [tabKey, setTabKey] = useState('WRITTEN')
+
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
+
+	useEffect(() => {
+		fetchOffer()
+	}, [])
+
+	const fetchOffer = async () => {
+		await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setOffer(result)
+			})
+			.catch((errors) => setOffer([]))
+	}
 
 	const destroyOffer = () => {
 		// TODO: destroyOffer
@@ -25,9 +51,9 @@ export const OfferDetailView = ({ ...props }) => {
 				<div className="container mainWrap">
 					<div className="row cmb-20">
 						<div className="col-auto col-md-6">
-							<div className="col-auto fontSize-30 cmb-10">testset</div>
+							<div className="col-auto fontSize-30 cmb-10">{offer?.post_title}</div>
 							<div className="col-auto fontSize-20 color-greyish-two cmb-10">
-								2023-10-06
+								{moment(offer?.created_at).format('YYYY-MM-DD')}
 							</div>
 						</div>
 						<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
@@ -60,161 +86,58 @@ export const OfferDetailView = ({ ...props }) => {
 								<p className="form_title cmt-10">기본정보</p>
 								<div className="card cmb-30">
 									<div className="card-body">
-										<div className="row">
-											<div className="col-12 col-md-auto color-greyish-two">
-												구인유형
-											</div>
-											<div className="col-12 col-md-auto">투어캐디</div>
-										</div>
 										<div className="row cmt-10">
 											<div className="col-12 col-md-auto color-greyish-two">
 												계약유형
 											</div>
-											<div className="col-12 col-md-auto">단일계약</div>
-										</div>
-										<div className="row cmt-10">
-											<div className="col-12 col-md-auto color-greyish-two">
-												계약기간
-											</div>
 											<div className="col-12 col-md-auto">
-												2023-10-19 ~ 2023-10-22 총 1경기{' '}
-												<button
-													className="btn btn-light form_titleSubButton text-nowrap"
-													type="button"
-													data-bs-toggle="modal"
-													data-bs-target="#challengeListModal">
-													대회목록보기
-												</button>
+												{getMatchTypeOptions(
+													contractTypes,
+													offer?.contract_type,
+												)}
 											</div>
 										</div>
+										{['single', 'long_term'].includes(offer?.contract_type) && (
+											<div className="row cmt-10">
+												<div className="col-12 col-md-auto color-greyish-two">
+													계약기간
+												</div>
+												<div className="col-12 col-md-auto">
+													{moment(offer?.tour[0]?.start_at).format(
+														'YYYY-MM-DD',
+													)}{' '}
+													~{' '}
+													{moment(offer?.tour?.at(-1)?.end_at).format(
+														'YYYY-MM-DD',
+													)}{' '}
+													총 {offer?.tour?.length}경기
+													<button
+														className="btn btn-light form_titleSubButton text-nowrap"
+														type="button"
+														onClick={handleTourListModalModalOpen}>
+														대회목록보기
+													</button>
+												</div>
+											</div>
+										)}
 										<div className="row cmt-10">
 											<div className="col-12 col-md-auto color-greyish-two">
 												공고내용
 											</div>
-											<div className="col-12 col-md-auto">test</div>
+											<div
+												className="col-12 col-md-auto"
+												dangerouslySetInnerHTML={{
+													__html: offer?.post_detail,
+												}}></div>
 										</div>
 									</div>
 								</div>
 
 								<p className="form_title">계약정보</p>
-								<div className="card cmb-30">
-									<div className="card-body">
-										{/*<div className="row border">*/}
-										{/*    <div className="col">*/}
-										<p>투어캐디 구인정보</p>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														임금 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수3.3%
-														</span>
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														세후
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														인센티브 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수,협회별 특별회비(KLPGA: 6%,
-															KPGA: 6.7%)
-														</span>
-													</div>
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														세후
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														임금 지급 방식
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														경기당
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														주급
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-spruce text-lg-end text-sm-left">
-														900,000원
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														인센티브
-													</div>
-													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														우승: 10%, CUT 통과: 0%
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														업무 외 비용
-													</div>
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														제주 대회 출전시: 미지원
-													</div>
-												</div>
-											</div>
-										</div>
-										<p>공통 사항</p>
-										<div className="row">
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10 cm-border-right">
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														선수 스폰서 모자 착용 가능 여부
-													</div>
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														미착용
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="row">
-											<div className="col-12 col-md-6 cm-border-right">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														미팅 희망 시간{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															티타임 전 기준
-														</span>
-													</div>
-													<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														90분
-													</div>
-												</div>
-											</div>
-											<div className="col-12 col-md-6">
-												<div className="row mbcmb-10">
-													<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														미팅 장소
-													</div>
-													<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-														골프연습장
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
+								<BasicContractInfo
+									contract={offer}
+									incentives={[offer?.incentives]}
+								/>
 							</Tab.Pane>
 
 							<Tab.Pane eventKey={'OFFER'} className="py-3">
@@ -288,7 +211,6 @@ const ModalDestroyOffer = ({ modalVisible, destroyOffer, onClose, ...props }) =>
 		<Modal
 			id="destroyModal"
 			backdrop="static"
-			centered={true}
 			tabIndex="-1"
 			aria-labelledby="destroyModalLabel"
 			aria-hidden="true"
