@@ -212,7 +212,7 @@ function APP() {
 						}
 					/>
 					<Route
-						path={'/mypages/offers/detail'}
+						path={'/mypages/offers/:offerId'}
 						element={
 							<RequireAuth>
 								<OfferDetailView API_ENDPOINT={API_ENDPOINT} />
