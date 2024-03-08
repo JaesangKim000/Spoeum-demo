@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 
-export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
+export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...props }) => {
 	const [agreeChecked, setAgreeChecked] = useState(false)
 
 	const onClickAgreeCheck = (event) => {
@@ -10,13 +10,13 @@ export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
 
 	return (
 		<Modal
-			id="applyRecruit"
+			id="acceptProposal"
 			show={modalVisible}
 			size="lg"
 			backdrop="static"
 			tabIndex={-1}
 			centered
-			aria-labelledby="applyRecruit"
+			aria-labelledby="acceptProposal"
 			aria-hidden="true"
 			className="wrap register_page form_page re_form">
 			<Modal.Header class="border-0">
@@ -62,19 +62,18 @@ export const ModalAcceptOffer = ({ modalVisible, onClose, ...props }) => {
 					<div className="row">
 						<div className="col-12 col-md-6">
 							<button
-								data-bs-dismiss="modal"
-								aria-label="Close"
 								type="button"
-								className="btn btn-danger pb-4 pt-4 w-100 cmb-10">
+								className="btn btn-danger pb-4 pt-4 w-100 cmb-10"
+								onClick={onClose}>
 								취소
 							</button>
 						</div>
 						<div className="col-12 col-md-6">
 							<button
-								onClick="noticeAccept(139)"
-								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
 								id="noticeaccept"
-								disabled={!agreeChecked}>
+								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
+								disabled={!agreeChecked}
+								onClick={acceptContract}>
 								확인
 							</button>
 						</div>

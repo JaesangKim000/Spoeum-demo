@@ -38,7 +38,6 @@ export const ModalSuggestionForm = ({
 			await createContract(data)
 		}
 
-		actions.initFormState()
 		navigator('/mypages/proposals')
 	}
 

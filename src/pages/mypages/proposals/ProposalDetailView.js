@@ -11,7 +11,7 @@ import {
 	updateFormInput,
 	useAuthStatus,
 } from '../../../utils'
-import { BasicContractInfo, ModalSuggestionForm } from '../../../components'
+import { BasicContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
 import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
 
@@ -24,6 +24,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [proposal, setProposal] = useState(null)
 	const [proposalIncentives, setProposalIncentives] = useState([])
 
+	const [acceptModalVisible, setAcceptModalVisible] = useState(false)
 	const [anotherSuggestionFormVisible, setAnotherSuggestionFormVisible] = useState(false)
 
 	useEffect(() => {
@@ -118,10 +119,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const createContractList = async ({ incentives, ...input }) => {
+	const createContractList = async (input) => {
 		const proposalList = await fetchProposalList()
 		const promiseValues = Array.from({ length: proposalList?.length }, () =>
-			createContract({ incentives, ...input }),
+			createContract(input),
 		)
 
 		await Promise.all(promiseValues)
@@ -162,6 +163,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		actions.initFormState()
 		setAnotherSuggestionFormVisible(false)
 	}
+
+	const handleAcceptModalModalOpen = () => setAcceptModalVisible(true)
+
+	const handleAcceptModalModalClose = () => setAcceptModalVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -227,7 +232,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 									<button
 										disabled={proposal?.status !== 'PRE'}
 										className="btn btn-success nextPageButton"
-										onClick={acceptProposal}>
+										onClick={handleAcceptModalModalOpen}>
 										현재 조건으로 수락하기
 									</button>
 								</div>
@@ -246,6 +251,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 					)}
 				</div>
 			</div>
+
+			<ModalAcceptProposal
+				modalVisible={acceptModalVisible}
+				acceptContract={acceptProposal}
+				onClose={handleAcceptModalModalClose}
+			/>
 
 			<ModalSuggestionForm
 				modalVisible={anotherSuggestionFormVisible}

@@ -1,20 +1,37 @@
 import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
-import { BasicContractInfo, ModalAcceptOffer, ModalSuggestionForm } from '../../components'
-import {contractTypes, getMatchTypeOptions, useAuthStatus} from '../../utils'
-import { ModalContractTourList } from '../../components/contract/ModalContractTourList'
+import {
+	BasicContractInfo,
+	ModalAcceptProposal,
+	ModalSuggestionForm,
+	ModalContractTourList,
+} from '../../components'
+import {
+	contractTypes,
+	FETCH_HEADER_OPTIONS,
+	getMatchTypeOptions,
+	initFormState,
+	parseFields,
+	updateFormInput,
+	useAuthStatus,
+} from '../../utils'
 import { useParams } from 'react-router-dom'
 import moment from 'moment'
+import { useStateMachine } from 'little-state-machine'
+import Modal from 'react-bootstrap/Modal'
+import { aQ } from '@fullcalendar/core/internal-common'
 
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const { offerId } = useParams()
 
+	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
+
 	const [offer, setOffer] = useState([])
 
 	const [tourListVisible, setTourListVisible] = useState(false)
-	const [acceptOfferVisible, setAcceptOfferVisible] = useState(false)
+	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 
 	useEffect(() => {
@@ -33,14 +50,102 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => setOffer([]))
 	}
 
+	const createContract = async ({ incentives, ...input }) => {
+		await fetch(`${API_ENDPOINT}/contract/contract`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result?.success) {
+					throw new Error(result?.message)
+				}
+
+				await createContractIncentives(result?.id, incentives)
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const createContractIncentives = async (contractId, input) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (!result?.success) {
+					throw new Error(result?.message)
+				}
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const createContractList = async (input) => {
+		const promiseValues = offer?.tour?.map((item) =>
+			createContractList({ ...input, tourId: item?.id }),
+		)
+		await Promise.all(promiseValues)
+			.then(() => {
+				actions.initFormState()
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const applyOffer = async () => {
+		const { user_id, post_title, post_detail, ...offerInfo } = offer
+		const contractInput = parseFields(offerInfo)
+
+		const input = {
+			...contractInput,
+			userId: auth?.user?.userId,
+			targetId: user_id,
+			contractType: 'PRE',
+		}
+
+		await createContract(input).then(() => {
+			// TODO : 지원 성공 안내
+			handleApplyModalModalClose()
+		})
+	}
+
 	const handleTourListModalModalOpen = () => setTourListVisible(true)
 	const handleTourListModalModalClose = () => setTourListVisible(false)
 
-	const handleSuggestionModalModalOpen = () => setSuggestionModalVisible(true)
-	const handleSuggestionModalModalClose = () => setSuggestionModalVisible(false)
+	const handleSuggestionModalModalOpen = () => {
+		const { user_id, post_title, post_detail, ...offerInfo } = offer
+		const contractInput = parseFields(offerInfo)
 
-	const handleApplyModalModalOpen = () => setAcceptOfferVisible(true)
-	const handleApplyModalModalClose = () => setAcceptOfferVisible(false)
+		const payload = {
+			contractInput: {
+				...contractInput,
+				userId: auth?.user?.userId,
+				targetId: user_id,
+				contractType: 'PRE',
+			},
+		}
+		actions.updateFormInput(payload)
+		setSuggestionModalVisible(true)
+	}
+	const handleSuggestionModalModalClose = () => {
+		actions.initFormState()
+		setSuggestionModalVisible(false)
+	}
+
+	const handleApplyModalModalOpen = () => setApplyOfferVisible(true)
+	const handleApplyModalModalClose = () => setApplyOfferVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -125,16 +230,101 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 				onClose={handleTourListModalModalClose}
 			/>
 
-			<ModalAcceptOffer
-				modalVisible={acceptOfferVisible}
+			<ModalApplyOffer
+				modalVisible={applyOfferVisible}
+				applyOffer={applyOffer}
 				onClose={handleApplyModalModalClose}
 			/>
 
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
-				modalTitle="다른 조건 지원하기"
+				modalTitle="다른 조건으로 지원하기"
+				contractType={offer?.contract_type}
+				createContract={createContract}
+				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}
 			/>
 		</div>
+	)
+}
+
+const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
+	const [agreeChecked, setAgreeChecked] = useState(false)
+
+	const onClickAgreeCheck = (event) => {
+		setAgreeChecked(event.target.checked)
+	}
+
+	return (
+		<Modal
+			id="applyContract"
+			show={modalVisible}
+			size="lg"
+			backdrop="static"
+			tabIndex={-1}
+			centered
+			aria-labelledby="applyContract"
+			aria-hidden="true"
+			className="wrap register_page form_page re_form">
+			<Modal.Header class="border-0">
+				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
+					지원하기
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<div className="request_checkbox_outer">
+					<input
+						type="checkbox"
+						id="request_agree"
+						checked={agreeChecked}
+						onClick={onClickAgreeCheck}
+						className="d-none request_checkbox cmb-30"
+					/>
+					<label htmlFor="request_agree" className="w-100">
+						<div className="row align-items-center cmb-20">
+							<div className="col cmb-10">
+								<p
+									className="fontSize-28 font-L00 color-greyish-brown me-2"
+									style={{ wordBreak: 'keep-all' }}>
+									상대 정보와 구인 제안서를 모두 확인했으며,
+								</p>
+								<p className="fontSize-28 font-M00 color-greyish-brown">
+									구인 내용에 동의합니다.
+								</p>
+							</div>
+							<div className="col-auto cmb-10">
+								<div className="request_checkbox_img" />
+							</div>
+						</div>
+					</label>
+
+					<div className="fontSize-20 font-L00 color-greyish-brown cmb-30">
+						<p>구인자에게 제안서가 발송됩니다.</p>
+						<p>정말 진행하시겠습니까?</p>
+					</div>
+
+					<div className="row">
+						<div className="col-12 col-md-6">
+							<button
+								type="button"
+								className="btn btn-danger pb-4 pt-4 w-100 cmb-10"
+								onClick={onClose}>
+								취소
+							</button>
+						</div>
+						<div className="col-12 col-md-6">
+							<button
+								id="noticeaccept"
+								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
+								disabled={!agreeChecked}
+								onClick={applyOffer}>
+								확인
+							</button>
+						</div>
+					</div>
+				</div>
+			</Modal.Body>
+		</Modal>
 	)
 }
