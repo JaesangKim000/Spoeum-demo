@@ -5,9 +5,9 @@ import Modal from 'react-bootstrap/Modal'
 import { Link, useParams } from 'react-router-dom'
 import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
 import moment from 'moment/moment'
-import { BasicContractInfo } from '../../../components'
+import { BasicContractInfo, ModalContractTourList } from '../../../components'
 
-export const OfferDetailView = ({ ...props }) => {
+export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const { offerId } = useParams()
@@ -15,8 +15,8 @@ export const OfferDetailView = ({ ...props }) => {
 	const [offer, setOffer] = useState([])
 
 	const [tabKey, setTabKey] = useState('WRITTEN')
-
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
+	const [tourListModalVisible, setTourListModalVisible] = useState(false)
 
 	useEffect(() => {
 		fetchOffer()
@@ -44,6 +44,9 @@ export const OfferDetailView = ({ ...props }) => {
 
 	const handleDestroyModalOpen = () => setDestroyModalVisible(true)
 	const handleDestroyModalClose = () => setDestroyModalVisible(false)
+
+	const handleTourListModalModalOpen = () => setTourListModalVisible(true)
+	const handleTourListModalModalClose = () => setTourListModalVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -201,6 +204,12 @@ export const OfferDetailView = ({ ...props }) => {
 				modalVisible={destroyModalVisible}
 				destroyOffer={destroyOffer}
 				onClose={handleDestroyModalClose}
+			/>
+
+			<ModalContractTourList
+				modalVisible={tourListModalVisible}
+				tours={offer?.tour}
+				onClose={handleTourListModalModalClose}
 			/>
 		</div>
 	)
