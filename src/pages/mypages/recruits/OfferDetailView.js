@@ -23,9 +23,9 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [offer, setOffer] = useState({})
 
 	const [tabKey, setTabKey] = useState('WRITTEN')
+	const [userType, setUserType] = useState('RECRUITER')
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
 	const [tourListModalVisible, setTourListModalVisible] = useState(false)
-	const userType = auth?.user?.userId === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
 	useEffect(() => {
 		fetchOffer()
@@ -38,6 +38,9 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
+				const userType = auth?.user?.userId === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+
+				setUserType(userType)
 				setOffer(result)
 			})
 			.catch((errors) => setOffer({}))
