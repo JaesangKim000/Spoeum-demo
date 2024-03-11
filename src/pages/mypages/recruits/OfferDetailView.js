@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BasicContractInfo, ModalContractTourList } from '../../../components'
 import {
 	contractTypes,
@@ -16,9 +16,11 @@ import moment from 'moment/moment'
 export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
+	const navigate = useNavigate()
+
 	const { offerId } = useParams()
 
-	const [offer, setOffer] = useState([])
+	const [offer, setOffer] = useState({})
 
 	const [tabKey, setTabKey] = useState('WRITTEN')
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
@@ -38,11 +40,19 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				setOffer(result)
 			})
-			.catch((errors) => setOffer([]))
+			.catch((errors) => setOffer({}))
 	}
 
-	const destroyOffer = () => {
-		// TODO: destroyOffer
+	const destroyOffer = async () => {
+		await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`, { method: 'DELETE' })
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				navigate('/mypages/offers')
+			})
+			.catch((errors) => console.log(errors))
 	}
 
 	const handleOfferTabSelect = async (key) => {
