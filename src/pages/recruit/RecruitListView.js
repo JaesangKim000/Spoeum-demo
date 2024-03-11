@@ -67,7 +67,9 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 								aria-label="Default select example"
 								defaultValue="ALL"
 								onChange={handleTypeSelect}>
-								<option selected="ALL">전체</option>
+								<option selected value="ALL">
+									전체
+								</option>
 								{contractTypes?.map((item) => (
 									<option value={item?.value}>{item?.label}</option>
 								))}
@@ -105,7 +107,8 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 														{getMatchTypeOptions(
 															contractTypes,
 															offer?.contract_type,
-														)}<br />
+														)}
+														<br />
 														<span className="fontSize-20 font-SB00 color-warm-pink">
 															{['single', 'long_term'].includes(
 																offer?.contract_type,
