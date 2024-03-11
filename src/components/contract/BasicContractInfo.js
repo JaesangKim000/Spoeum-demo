@@ -89,7 +89,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 													key={item?.id}
 													className="row flex-nowrap align-items-center">
 													<div className="col text-end">우승</div>
-													<div className="col-md-4 col-3 d-flex">
+													<div className="col-md-4 col-3 text-end">
 														{item?.percentage}%
 													</div>
 												</div>
@@ -100,9 +100,9 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 													key={item?.id}
 													className="row flex-nowrap  align-items-center">
 													<div className="col text-end">
-														{item?.start_rank}~{item?.end_rank}
+														{item?.startRank}~{item?.endRank || 'CUT'}
 													</div>
-													<div className="col-md-4 col-3 d-flex">
+													<div className="col-md-4 col-3 text-end">
 														{item?.percentage}%
 													</div>
 												</div>
