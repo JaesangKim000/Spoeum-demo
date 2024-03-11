@@ -2,7 +2,14 @@ import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import { Link } from 'react-router-dom'
 
-export const ModalContractCancelModal = ({ modalVisible, cancelContract, onClose, ...props }) => {
+export const ModalContractCancelModal = ({
+	modalVisible,
+	userType,
+	contractId,
+	cancelContract,
+	onClose,
+	...props
+}) => {
 	return (
 		<Modal
 			id="challengeCancelModal"
@@ -15,42 +22,50 @@ export const ModalContractCancelModal = ({ modalVisible, cancelContract, onClose
 			show={modalVisible}
 			onHide={onClose}>
 			<Modal.Header className="border-0">
-				<p
-					id="staticBackdropLabel"
-					className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
-					계약 취소 하기
-				</p>
+				{['tourPro', 'agency'].includes(userType) && (
+					<p
+						id="staticBackdropLabel"
+						className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
+						계약 취소 하기
+					</p>
+				)}
 
-				<p
-					id="staticBackdropLabel"
-					className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
-					계약 취소 확인
-				</p>
+				{['tourCaddie', 'houseCaddie'].includes(userType) && (
+					<p
+						id="staticBackdropLabel"
+						className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
+						계약 취소 확인
+					</p>
+				)}
 				<button type="button" className="btn-close" onClick={onClose} />
 			</Modal.Header>
 
 			<Modal.Body className="text-center">
-				<div>
-					<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
-						계약 취소를 원할 경우 계약된 캐디님의 동의가 필요합니다. 또한 남은 계약
-						대회에 대한 위약금이 청구 될 수 있습니다.
-					</p>
-					<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
-						계약 취소를 진행 하시겠습니까?
-					</p>
-					<p className="fontSize-20 color-greyish-brown font-L00  cmb-30">
-						(취소 위약금: nnn,nnn 원)
-					</p>
-				</div>
+				{['tourPro', 'agency'].includes(userType) && (
+					<div>
+						<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
+							계약 취소를 원할 경우 계약된 캐디님의 동의가 필요합니다. 또한 남은 계약
+							대회에 대한 위약금이 청구 될 수 있습니다.
+						</p>
+						<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
+							계약 취소를 진행 하시겠습니까?
+						</p>
+						<p className="fontSize-20 color-greyish-brown font-L00  cmb-30">
+							(취소 위약금: nnn,nnn 원)
+						</p>
+					</div>
+				)}
 
-				<div>
-					<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
-						계약을 취소하시려면 계약된 프로의 확인이 필요합니다.
-					</p>
-					<p className="fontSize-20 color-greyish-brown font-L00  cmb-30">
-						계약 파기를 진행 하시겠습니까?
-					</p>
-				</div>
+				{['tourCaddie', 'houseCaddie'].includes(userType) && (
+					<div>
+						<p className="fontSize-20 color-greyish-brown font-L00  cmb-10">
+							계약을 취소하시려면 계약된 프로의 확인이 필요합니다.
+						</p>
+						<p className="fontSize-20 color-greyish-brown font-L00  cmb-30">
+							계약 파기를 진행 하시겠습니까?
+						</p>
+					</div>
+				)}
 				{/*<p className="fontSize-20 color-greyish-brown font-L00">*/}
 				{/*    계약을 취소할 경우, 약관의 취소/환불 정책에 의거하여*/}
 				{/*</p>*/}
@@ -79,7 +94,7 @@ export const ModalContractCancelModal = ({ modalVisible, cancelContract, onClose
 					type="button"
 					id="canclebtn"
 					className="btn btn-danger pb-2 pt-2 w-100 cmb-20"
-					onClick={cancelContract}>
+					onClick={cancelContract(contractId)}>
 					예, 계약을 취소 합니다.
 				</button>
 				<button
