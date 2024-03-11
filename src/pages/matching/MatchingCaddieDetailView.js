@@ -17,9 +17,21 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [gradeList, setGradeList] = useState([])
 	const today = new Date()
 
+	const fetchContracts = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`).then(
+			async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+			},
+		)
+	}
+
 	const onClickProposal = () => {
 		const payload = {
-			contractInput: { ...state?.contractInput, userId: auth?.user?.userId, targetId: userId },
+			contractInput: { ...state?.contractInput, userId: auth?.user?.id, targetId: userId },
 		}
 
 		actions.updateFormInput(payload)

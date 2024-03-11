@@ -18,9 +18,10 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchOffers = async () => {
-		await fetch(`${API_ENDPOINT}/contract/offer/list/${auth?.user?.userId}`)
+		await fetch(`${API_ENDPOINT}/contract/offer/list/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
+				console.log(result)
 
 				if (result.success === false) throw new Error(result.massage)
 
@@ -39,17 +40,14 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const contracts = result?.filter(item => item?.offered === true)
+				const contracts = result?.filter((item) => item?.offered === true)
 
-				setOffers(contracts)
+				setContracts(contracts)
 			})
 			.catch((errors) => {
 				console.log(errors)
-				setOffers([])
+				setContracts([])
 			})
-		const contracts = await res.json()
-
-		setContracts(contracts)
 	}
 
 	const handleOfferTabSelect = async (key) => {

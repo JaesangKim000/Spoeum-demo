@@ -136,7 +136,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const matchContractUserType = () => {
-		const myId = auth?.user?.userId
+		const myId = auth?.user?.id
 
 		if (proposal?.user_id === myId) return 'USER'
 		else if (proposal?.target_id === myId) return 'TARGET'

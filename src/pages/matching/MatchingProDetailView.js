@@ -19,7 +19,7 @@ export const MatchingProDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickProposal = () => {
 		const payload = {
-			contractInput: { ...state?.contractInput, userId: auth?.user?.userId, targetId: userId },
+			contractInput: { ...state?.contractInput, userId: auth?.user?.id, targetId: userId },
 		}
 
 		actions.updateFormInput(payload)

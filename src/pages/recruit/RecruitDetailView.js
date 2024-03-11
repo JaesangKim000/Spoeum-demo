@@ -104,7 +104,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = {
 			...contractInput,
-			userId: auth?.user?.userId,
+			userId: auth?.user?.id,
 			targetId: user_id,
 			contractType: 'PRE',
 		}
@@ -125,7 +125,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		const payload = {
 			contractInput: {
 				...contractInput,
-				userId: auth?.user?.userId,
+				userId: auth?.user?.id,
 				targetId: user_id,
 				contractType: 'PRE',
 			},
@@ -140,6 +140,8 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const handleApplyModalModalOpen = () => setApplyOfferVisible(true)
 	const handleApplyModalModalClose = () => setApplyOfferVisible(false)
+
+	console.log(offer)
 
 	return (
 		<div className="wrap notice_page form_page">

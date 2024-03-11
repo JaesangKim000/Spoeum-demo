@@ -74,8 +74,8 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 							</select>
 						</div>
 						<div className="card">
-							{offers.length > 0 ? (
-								offers.map((offer) => (
+							{offers?.length > 0 ? (
+								offers?.map((offer) => (
 									<div className="card-body">
 										<Link to={`/recruits/${offer?.id}`}>
 											<div className="row cmb-10">
@@ -84,20 +84,20 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 														{moment(offer?.created_at).format(
 															'YYYY-MM-DD',
 														)}{' '}
-														{offer?.user.name}
+														{offer?.user?.name}
 													</p>
 													<p className="fontSize-16 font-M00">
 														{offer?.post_title}
 													</p>
 													<p className="fontSize-14 font-R00 color-greyish-two">
-														{moment(offer?.tour[0]?.start_at).format(
+														{moment(offer?.tour?.[0]?.start_at).format(
 															'YYYY-MM-DD',
 														)}{' '}
 														~{' '}
 														{moment(offer?.tour?.at(-1)?.end_at).format(
 															'YYYY-MM-DD',
 														)}
-														(총 {offer?.tour?.length}경기)
+														(총 {offer?.tour?.length || 0}경기)
 													</p>
 												</div>
 												<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
@@ -105,7 +105,7 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 														{getMatchTypeOptions(
 															contractTypes,
 															offer?.contract_type,
-														)}
+														)}<br />
 														<span className="fontSize-20 font-SB00 color-warm-pink">
 															{['single', 'long_term'].includes(
 																offer?.contract_type,

@@ -19,7 +19,7 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchProposals = async (contractType = 'ALL') => {
-		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.userId}`)
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -30,9 +30,9 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 
 				const { sentProposals, receivedProposal } = proposals?.reduce(
 					({ sentProposals, receivedProposal }, item, index) => {
-						if (item?.user_id === auth?.user?.userId) {
+						if (item?.user_id === auth?.user?.id) {
 							sentProposals.push(item)
-						} else if (item?.target_id === auth?.user?.userId) {
+						} else if (item?.target_id === auth?.user?.id) {
 							receivedProposal.push(item)
 						}
 

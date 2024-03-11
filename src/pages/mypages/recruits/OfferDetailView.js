@@ -38,7 +38,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType = auth?.user?.userId === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+				const userType = auth?.user?.id === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
 				setUserType(userType)
 				setOffer(result)
@@ -275,7 +275,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 								{userType === 'JOB_SEEKER' && (
 									<BasicContractInfo
 										contract={offer?.contracts?.find(
-											(contract) => contract?.user_id === auth?.user?.userId,
+											(contract) => contract?.user_id === auth?.user?.id,
 										)}
 									/>
 								)}

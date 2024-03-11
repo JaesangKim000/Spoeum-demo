@@ -45,7 +45,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const matchContractUserType = () => {
-		const myId = auth?.user?.userId
+		const myId = auth?.user?.id
 
 		if (contract?.user_id === myId) return 'USER'
 		else if (contract?.target_id === myId) return 'TARGET'
