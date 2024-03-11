@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { TourSuggestionInfoForm } from '../../components'
-import { FETCH_HEADER_OPTIONS, parseStringToBool } from '../../utils'
+import { FETCH_HEADER_OPTIONS, parsePriceToNumber, parseStringToBool } from '../../utils'
 
 export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const createContract = async ({
@@ -10,6 +10,9 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 		isTaxIncluded,
 		isIncentiveTaxIncluded,
 		wearSponsoredHat,
+		weeklySalary,
+		weeklySalaryF,
+		expenseReimbursementJeju,
 		...contractInput
 	}) => {
 		const input = {
@@ -17,6 +20,9 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
 			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
+			weeklySalary: parsePriceToNumber(weeklySalary),
+			weeklySalaryF: parsePriceToNumber(weeklySalaryF),
+			expenseReimbursementJeju: parsePriceToNumber(expenseReimbursementJeju),
 		}
 
 		await fetch(`${API_ENDPOINT}/contract/contract`, {

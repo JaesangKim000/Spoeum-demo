@@ -4,6 +4,7 @@ import { useStateMachine } from 'little-state-machine'
 import {
 	FETCH_HEADER_OPTIONS,
 	initFormState,
+	parsePriceToNumber,
 	parseStringToBool,
 	updateFormInput,
 } from '../../utils'
@@ -24,17 +25,32 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 		await createOffer(state?.offerInput)
 	}
 
-	const createOffer = async () => {
-		const { tours, isTaxIncluded, isIncentiveTaxIncluded, wearSponsoredHat, ...offerInput } =
-			state?.offerInput
+	const createOffer = async (data) => {
+		const {
+			tours,
+			isTaxIncluded,
+			isIncentiveTaxIncluded,
+			wearSponsoredHat,
+			weeklySalary,
+			weeklySalaryF,
+			expenseReimbursementJeju,
+			...offerInput
+		} = data
 
-		const tour = tours?.map((item) => item.id)
+		const tour = tours?.map((item) => {
+			return {
+				tourId: item.id,
+			}
+		})
 
 		const input = {
 			...offerInput,
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
 			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
+			weeklySalary: parsePriceToNumber(weeklySalary),
+			weeklySalaryF: parsePriceToNumber(weeklySalaryF),
+			expenseReimbursementJeju: parsePriceToNumber(expenseReimbursementJeju),
 			tour,
 		}
 
