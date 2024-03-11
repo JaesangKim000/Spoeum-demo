@@ -1,16 +1,14 @@
 import React, { useState } from 'react'
 import { ModalContractCancelModal } from './ModalContractCancelModal'
 
-export const ScheduleInfo = ({ contract, cancelContract, ...props }) => {
+export const ScheduleInfo = ({ userType, contract, cancelContract, ...props }) => {
 	const [selectedContract, setSelectedContract] = useState(null)
 	const [contractCancelModelVisible, setContractCancelModelVisible] = useState(false)
 
-	const onOpenCancelModal = (contract) => (event) => {
-		setSelectedContract(contract)
+	const onOpenCancelModal = () => {
 		setContractCancelModelVisible(true)
 	}
 	const onCloseCancelModal = () => {
-		setContractCancelModelVisible(false)
 		setSelectedContract(null)
 	}
 
@@ -104,7 +102,7 @@ export const ScheduleInfo = ({ contract, cancelContract, ...props }) => {
 					style={{ display: 'block' }}>
 					<button
 						className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
-						onClick={onOpenCancelModal(contract)}>
+						onClick={onOpenCancelModal}>
 						계약 취소하기
 					</button>
 				</div>
@@ -112,6 +110,8 @@ export const ScheduleInfo = ({ contract, cancelContract, ...props }) => {
 
 			<ModalContractCancelModal
 				modalVisible={contractCancelModelVisible}
+				userType={userType}
+				contractId={contract?.id}
 				cancelContract={cancelContract}
 				onClose={onCloseCancelModal}
 			/>

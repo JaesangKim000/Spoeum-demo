@@ -2,14 +2,82 @@ import React, { useState } from 'react'
 import { Calendar, ScheduleInfo } from '../../components'
 
 import moment from 'moment'
-import { isEmpty, useAuthStatus } from '../../utils'
+import {
+	contractTypes,
+	FETCH_HEADER_OPTIONS,
+	getMatchTypeOptions,
+	isEmpty,
+	useAuthStatus,
+} from '../../utils'
 
 export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 
-	const [contract, setContract] = useState(null)
+	const [contracts, setContracts] = useState([])
+	const [selectedContract, setSelectedContract] = useState(null)
+	const [contractEvents, setContractEvents] = useState([])
 
-	const cancelContract = () => {}
+	const fetchContracts = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`).then(
+			async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				const color = (type) => {
+					if (type === 'KPGA') return '#6495ed'
+					else if (type === 'KLPGA') return '#ecdae3'
+					else return '#aeaeae'
+				}
+
+				const events = result?.map((item) => {
+					if (['single', 'long_term'].includes(item?.contractType)) {
+						return {
+							id: item?.id,
+							seq: item?.id,
+							title: item?.tour?.name,
+							start: item?.tour?.started_at,
+							end: item?.tour?.ended_at,
+							purse: item?.purse,
+							color: color(item?.tour?.type),
+						}
+					} else {
+						return {
+							id: item?.id,
+							seq: item?.id,
+							title: getMatchTypeOptions(contractTypes, item?.contractType),
+							start: item?.tour?.started_at,
+							end: item?.tour?.ended_at,
+							purse: item?.purse,
+							color: color(item?.tour?.type),
+						}
+					}
+				})
+
+				setContracts(result)
+				setContractEvents(events)
+			},
+		)
+	}
+
+	const cancelContract = (contractId) => async (event) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/update/${contractId}/CANCEL`, {
+			method: 'PATCH',
+			headers: FETCH_HEADER_OPTIONS,
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
 
 	return (
 		<div className="wrap form_page">
@@ -32,7 +100,10 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									<div className="cmb-30 h-100">
 										<div className="card card-boxShadow h-100">
 											<div className="card-body">
-												<Calendar id="scheduleCalendar" events={[]} />
+												<Calendar
+													id="scheduleCalendar"
+													events={contractEvents}
+												/>
 											</div>
 										</div>
 									</div>
@@ -48,7 +119,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								{/*<div className="col-12 col-md-6"></div>*/}
 
 								<div className="col-12 col-md-6" id="contractInfo">
-									{isEmpty(contract) ? (
+									{isEmpty(selectedContract) ? (
 										<div className="card">
 											<div className="card-body">
 												<p className="fontSize-20 color-greyish-brown cmd-30">
@@ -58,7 +129,8 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									) : (
 										<ScheduleInfo
-											contract={contract}
+											userType={auth?.user?.userType}
+											contract={selectedContract}
 											cancelContract={cancelContract}
 										/>
 									)}
