@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
-import { formattingPrice } from '../../utils'
+import { formattingPrice, updateFormInput } from '../../utils'
+import { useStateMachine } from 'little-state-machine'
+import moment from 'moment'
 
 export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
-	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
+	const { actions, state } = useStateMachine({ updateFormInput })
 
 	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
@@ -18,6 +20,8 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 		name: 'incentive',
 		rules: { maxLength: 10 },
 	})
+
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)
@@ -56,9 +60,19 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 								id="contractTotal">
 								<p>
 									<span></span>
-									<span className="text-nowrap me-1"> ~ </span>
+									<span className="text-nowrap me-1">
+										{moment(state?.offerInput?.tours?.[0]?.start).format(
+											'YYYY-MM-DD',
+										)}{' '}
+										~{' '}
+										{moment(state?.offerInput?.tours?.at(-1)?.end).format(
+											'YYYY-MM-DD',
+										)}
+									</span>
 								</p>
-								<p style={{ wordBreak: 'keep-all' }}>(총 경기)</p>
+								<p style={{ wordBreak: 'keep-all' }}>
+									(총 {state?.offerInput?.tours?.length}경기)
+								</p>
 							</div>
 						</div>
 					</div>

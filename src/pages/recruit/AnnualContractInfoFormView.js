@@ -36,11 +36,8 @@ export const AnnualContractInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			userId: auth?.user?.id,
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			weeklySalary: parsePriceToNumber(weeklySalary),
-			incentive: [],
 			tour: [],
 		}
-
-		console.log(input)
 
 		await fetch(`${API_ENDPOINT}/contract/offer`, {
 			method: 'POST',

@@ -32,6 +32,7 @@ export const formInitState = {
 		postTitle: '',
 		postDetail: '',
 		tours: [], //  ['tourId', ...]
+		incentive: [],
 	},
 }
 

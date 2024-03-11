@@ -19,8 +19,6 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const onSubmit = async (data) => {
-		console.log(data)
-
 		const payload = {
 			offerInput: { ...state?.offerInput, ...data },
 		}
@@ -41,8 +39,6 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			expenseReimbursementJeju,
 			...offerInput
 		} = data
-
-		console.log(data)
 
 		const tour = tours?.map((item) => {
 			return {
