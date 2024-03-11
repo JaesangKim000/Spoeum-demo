@@ -3,9 +3,15 @@ import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
 import { Link, useParams } from 'react-router-dom'
-import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
-import moment from 'moment/moment'
 import { BasicContractInfo, ModalContractTourList } from '../../../components'
+import {
+	contractTypes,
+	formattingPrice,
+	getMatchTypeOptions,
+	useAuthStatus,
+	userTypes,
+} from '../../../utils'
+import moment from 'moment/moment'
 
 export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -17,6 +23,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tabKey, setTabKey] = useState('WRITTEN')
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
 	const [tourListModalVisible, setTourListModalVisible] = useState(false)
+	const userType = auth?.user?.userId === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
 	useEffect(() => {
 		fetchOffer()
@@ -38,7 +45,9 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 		// TODO: destroyOffer
 	}
 
-	const handleOfferTabSelect = (key) => {
+	const handleOfferTabSelect = async (key) => {
+		await fetchOffer()
+
 		setTabKey(key)
 	}
 
@@ -59,14 +68,16 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 								{moment(offer?.created_at).format('YYYY-MM-DD')}
 							</div>
 						</div>
-						<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
-							<button
-								className="btn btn-white-three"
-								style={{ width: '80%', height: '80%' }}
-								onClick={handleDestroyModalOpen}>
-								공고 삭제하기
-							</button>
-						</div>
+						{userType === 'RECRUITER' && (
+							<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
+								<button
+									className="btn btn-white-three "
+									style={{ width: '80%' }}
+									onClick={handleDestroyModalOpen}>
+									공고 삭제하기
+								</button>
+							</div>
+						)}
 					</div>
 
 					<Tab.Container defaultActiveKey={tabKey} onSelect={handleOfferTabSelect}>
@@ -131,7 +142,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 												className="col-12 col-md-auto"
 												dangerouslySetInnerHTML={{
 													__html: offer?.post_detail,
-												}}></div>
+												}}
+											/>
 										</div>
 									</div>
 								</div>
@@ -144,56 +156,116 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 							</Tab.Pane>
 
 							<Tab.Pane eventKey={'OFFER'} className="py-3">
-								<p className="form_title cmt-10">받은 신청 0개</p>
-								<div className="row align-items-center cmb-30">
-									<div className="col-12 col-md-6 cmb-10">
-										<Link to={`/mypages/offers/requester`}>
-											<div className="card">
-												<div className="d-flex">
-													<div className="cardImage_caddie">
-														<img
-															src={`/images/noImg02.png`}
-															alt="profileImage"
-														/>
-													</div>
-													<div className="card-body">
-														<div className="d-flex justify-content-between">
-															<div>
-																<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																	투어캐디
-																</p>
-																<p className="font-SB00 fontSize-17 color-black mb-2">
-																	이슬희
-																</p>
+								{userType === 'RECRUITER' && (
+									<React.Fragment>
+										<p className="form_title cmt-10">
+											받은 신청 {offer?.contracts?.length}개
+										</p>
+										<div className="row align-items-center cmb-30">
+											<div className="col-12 col-md-6 cmb-10">
+												{offer?.contracts?.map((contract) => (
+													<Link
+														to={`'/mypages/contract-process/${contract?.id}'`}>
+														<div className="card">
+															<div className="d-flex">
+																<div className="cardImage_caddie">
+																	<img
+																		src={`/images/noImg02.png`}
+																		alt="profileImage"
+																	/>
+																</div>
+																<div className="card-body">
+																	<div className="d-flex justify-content-between">
+																		<div>
+																			<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+																				{getMatchTypeOptions(
+																					userTypes,
+																					contract?.user
+																						?.userType,
+																				)}
+																			</p>
+																			<p className="font-SB00 fontSize-17 color-black mb-2">
+																				이슬희
+																			</p>
+																		</div>
+																	</div>
+																	<p className="font-L00 fontSize-15 color-greyish-two">
+																		소속
+																		<span className="color-greyish-brown ms-2">
+																			없음
+																		</span>
+																	</p>
+																	<div>
+																		<button className="btn btn-light form_titleSubButton radius-5">
+																			제안금액 / $
+																			{formattingPrice(
+																				contract?.weekly_salary,
+																			)}{' '}
+																			원
+																		</button>
+																	</div>
+																	<p></p>
+																</div>
 															</div>
-															<div className="pe-none">
+														</div>
+													</Link>
+												))}
+												<Link to={`/mypages/offers/requester`}>
+													<div className="card">
+														<div className="d-flex">
+															<div className="cardImage_caddie">
 																<img
-																	src={`
-																'/images/pro-main-001-like-01.png'
-															`}
-																	alt="thumbup"
-																	className="button_thumup"
+																	src={`/images/noImg02.png`}
+																	alt="profileImage"
 																/>
 															</div>
+															<div className="card-body">
+																<div className="d-flex justify-content-between">
+																	<div>
+																		<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+																			투어캐디
+																		</p>
+																		<p className="font-SB00 fontSize-17 color-black mb-2">
+																			이슬희
+																		</p>
+																	</div>
+																	<div className="pe-none">
+																		<img
+																			src={`
+																'/images/pro-main-001-like-01.png'
+															`}
+																			alt="thumbup"
+																			className="button_thumup"
+																		/>
+																	</div>
+																</div>
+																<p className="font-L00 fontSize-15 color-greyish-two">
+																	소속
+																	<span className="color-greyish-brown ms-2">
+																		없음
+																	</span>
+																</p>
+																<div>
+																	<button className="btn btn-light form_titleSubButton radius-5">
+																		제안금액 / 900,000 원
+																	</button>
+																</div>
+																<p></p>
+															</div>
 														</div>
-														<p className="font-L00 fontSize-15 color-greyish-two">
-															소속
-															<span className="color-greyish-brown ms-2">
-																없음
-															</span>
-														</p>
-														<div>
-															<button className="btn btn-light form_titleSubButton radius-5">
-																제안금액 / 900,000 원
-															</button>
-														</div>
-														<p></p>
 													</div>
-												</div>
+												</Link>
 											</div>
-										</Link>
-									</div>
-								</div>
+										</div>
+									</React.Fragment>
+								)}
+								{userType === 'JOB_SEEKER' && (
+									<BasicContractInfo
+										contract={offer?.contracts?.find(
+											(contract) => contract?.user_id === auth?.user?.userId,
+										)}
+									/>
+								)}
 							</Tab.Pane>
 						</Tab.Content>
 					</Tab.Container>

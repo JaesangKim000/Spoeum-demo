@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link } from 'react-router-dom'
-import {contractTypes, getMatchTypeOptions, useAuthStatus} from '../../../utils'
+import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
 import moment from 'moment'
 
 export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const [offers, setOffers] = useState([])
+	const [contracts, setContracts] = useState([])
 
 	const [tabKey, setTabKey] = useState('JOB_POST')
 
@@ -31,11 +32,32 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const handleOfferTabSelect = (key) => {
+	const fetchContracts = async () => {
+		const res = await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const contracts = result?.filter(item => item?.offered === true)
+
+				setOffers(contracts)
+			})
+			.catch((errors) => {
+				console.log(errors)
+				setOffers([])
+			})
+		const contracts = await res.json()
+
+		setContracts(contracts)
+	}
+
+	const handleOfferTabSelect = async (key) => {
 		if (key === 'JOB_POST') {
-			// TODO: 구인 공고 목록
+			await fetchOffers()
 		} else if (key === 'JOB_MATCH') {
 			// TODO: 구인 신청 목록
+			await fetchContracts()
 		}
 		setTabKey(key)
 	}
@@ -56,7 +78,7 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
 							<Link
 								to={'/recruits'}
-								className="btn btn-white-three pb-4 pt-4"
+								className="btn btn-success pb-4 pt-4"
 								style={{ width: '80%' }}>
 								구인공고 바로가기 &gt;
 							</Link>
@@ -97,67 +119,17 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 								</Tab.Pane>
 
 								<Tab.Pane eventKey={'JOB_MATCH'} className="py-3">
-									<div className="row cmb-20 position-relative">
-										<div className="card bg-white-two">
-											<div className="card-body">신쳥 내역이 없습니다.</div>
+									{offers?.length > 0 ? (
+										offers?.map((offer) => <OfferCard offer={offer} />)
+									) : (
+										<div className="row cmb-20 position-relative">
+											<div className="card bg-white-two">
+												<div className="card-body">
+													신쳥 내역이 없습니다.
+												</div>
+											</div>
 										</div>
-									</div>
-
-									{/*<Link to={`/mypages/offers/detail`}>*/}
-									{/*	<div className="row cmb-20 position-relative">*/}
-									{/*		<div className="col-12">*/}
-									{/*			<div className="border bg-white-two">*/}
-									{/*				<div className="text-center pt-3 fontSize-16 color-greyish-two">*/}
-									{/*					2023.10.06*/}
-									{/*				</div>*/}
-									{/*				<div className="row align-items-center">*/}
-									{/*					<div className="col-auto w-100 text-center">*/}
-									{/*						<span className="fontSize-20 mb-1 mt-1">*/}
-									{/*							testset*/}
-									{/*						</span>*/}
-									{/*						<button*/}
-									{/*							type="button"*/}
-									{/*							className="btn btn-danger rounded-pill"*/}
-									{/*							style={{ width: '3rem' }}>*/}
-									{/*							1*/}
-									{/*						</button>*/}
-									{/*					</div>*/}
-									{/*				</div>*/}
-									{/*				<div className="text-center fontSize-18 pb-3 color-spruce">*/}
-									{/*					#캐디 #단일계약*/}
-									{/*				</div>*/}
-									{/*			</div>*/}
-									{/*		</div>*/}
-									{/*	</div>*/}
-									{/*</Link>*/}
-
-									{/*<Link to={`/mypages/offers/detail`}>*/}
-									{/*	<div className="row cmb-20 position-relative">*/}
-									{/*		<div className="col-12">*/}
-									{/*			<div className="border bg-white-two">*/}
-									{/*				<div className="text-center pt-3 fontSize-16 color-greyish-two">*/}
-									{/*					2023.10.06*/}
-									{/*				</div>*/}
-									{/*				<div className="row align-items-center">*/}
-									{/*					<div className="col-auto w-100 text-center">*/}
-									{/*						<span className="fontSize-20 mb-1 mt-1">*/}
-									{/*							test_list_02*/}
-									{/*						</span>*/}
-									{/*						<button*/}
-									{/*							type="button"*/}
-									{/*							className="btn btn-danger rounded-pill"*/}
-									{/*							style={{ width: '3rem' }}>*/}
-									{/*							1*/}
-									{/*						</button>*/}
-									{/*					</div>*/}
-									{/*				</div>*/}
-									{/*				<div className="text-center fontSize-18 pb-3 color-spruce">*/}
-									{/*					#캐디 #단일계약*/}
-									{/*				</div>*/}
-									{/*			</div>*/}
-									{/*		</div>*/}
-									{/*	</div>*/}
-									{/*</Link>*/}
+									)}
 								</Tab.Pane>
 							</Tab.Content>
 						</Tab.Container>

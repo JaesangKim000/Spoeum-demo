@@ -72,7 +72,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 								{incentives?.map((item, index) => {
 									if (index === 0) {
 										return (
-											<div className="row flex-nowrap align-items-center">
+											<div key={item?.id} className="row flex-nowrap align-items-center">
 												<div className="col text-end">우승</div>
 												<div className="col-md-4 col-3 d-flex">
 													{item?.percentage}%
@@ -81,7 +81,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 										)
 									} else {
 										return (
-											<div className="row flex-nowrap  align-items-center">
+											<div key={item?.id} className="row flex-nowrap  align-items-center">
 												<div className="col text-end">
 													{item?.start_rank}~{item?.end_rank}
 												</div>
