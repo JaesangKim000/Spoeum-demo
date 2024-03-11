@@ -38,7 +38,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType = auth?.user?.id === offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+				const userType = auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
 				setUserType(userType)
 				setOffer(result)
@@ -76,15 +76,17 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 				<div className="container mainWrap">
 					<div className="row cmb-20">
 						<div className="col-auto col-md-6">
-							<div className="col-auto fontSize-30 cmb-10">{offer?.post_title}</div>
+							<div className="col-auto fontSize-30 cmb-10">
+								{offer?.offer?.post_title}
+							</div>
 							<div className="col-auto fontSize-20 color-greyish-two cmb-10">
-								{moment(offer?.created_at).format('YYYY-MM-DD')}
+								{moment(offer?.offer?.created_at).format('YYYY-MM-DD')}
 							</div>
 						</div>
 						{userType === 'RECRUITER' && (
 							<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
 								<button
-									className="btn btn-white-three "
+									className="btn btn-danger"
 									style={{ width: '80%' }}
 									onClick={handleDestroyModalOpen}>
 									공고 삭제하기
@@ -120,11 +122,13 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 											<div className="col-12 col-md-auto">
 												{getMatchTypeOptions(
 													contractTypes,
-													offer?.contract_type,
+													offer?.offer?.contract_type,
 												)}
 											</div>
 										</div>
-										{['single', 'long_term'].includes(offer?.contract_type) && (
+										{['single', 'long_term'].includes(
+											offer?.offer?.contract_type,
+										) && (
 											<div className="row cmt-10">
 												<div className="col-12 col-md-auto color-greyish-two">
 													계약기간
@@ -154,8 +158,9 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 											<div
 												className="col-12 col-md-auto"
 												dangerouslySetInnerHTML={{
-													__html: offer?.post_detail,
+													__html: offer?.offer?.post_detail,
 												}}
+												style={{ whiteSpace: 'pre' }}
 											/>
 										</div>
 									</div>
@@ -163,8 +168,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 								<p className="form_title">계약정보</p>
 								<BasicContractInfo
-									contract={offer}
-									incentives={[offer?.incentives]}
+									contract={offer?.offer}
+									incentives={[offer?.incentive]}
 								/>
 							</Tab.Pane>
 

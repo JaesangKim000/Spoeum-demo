@@ -106,6 +106,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 								<div
 									className="col-12 col-md-auto fontSize-18 font-R00"
 									dangerouslySetInnerHTML={{ __html: contract?.etc }}
+									style={{ whiteSpace: 'pre' }}
 								/>
 							</div>
 						</div>

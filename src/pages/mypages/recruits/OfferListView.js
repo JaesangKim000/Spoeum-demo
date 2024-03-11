@@ -21,7 +21,6 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/contract/offer/list/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
-				console.log(result)
 
 				if (result.success === false) throw new Error(result.massage)
 
@@ -54,8 +53,7 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 		if (key === 'JOB_POST') {
 			await fetchOffers()
 		} else if (key === 'JOB_MATCH') {
-			// TODO: 구인 신청 목록
-			await fetchContracts()
+			// TODO: 구인 신청한 제안 내역 중 상태 값이 '계약전'인 경우 (구인 신청한 계약 제안 내역만)
 		}
 		setTabKey(key)
 	}
@@ -150,12 +148,12 @@ const OfferCard = ({ offer, ...props }) => {
 						<div className="row align-items-center">
 							<div className="col-auto w-100 text-center">
 								<span className="fontSize-20 mb-1 mt-1">{offer?.post_title}</span>
-								<button
-									type="button"
-									className="btn btn-secondary rounded-pill"
-									style={{ width: '3rem' }}>
-									0
-								</button>
+								{/*<button*/}
+								{/*	type="button"*/}
+								{/*	className="btn btn-secondary rounded-pill"*/}
+								{/*	style={{ width: '3rem' }}>*/}
+								{/*	0*/}
+								{/*</button>*/}
 							</div>
 						</div>
 						<div className="text-center fontSize-18 pb-3 color-spruce">

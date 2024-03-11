@@ -59,60 +59,108 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 									원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)
 								</span>
 							</div>
-							<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								{contract?.is_incentive_tax_included ? '포함' : '미포함'}
-							</div>
+
+							{['single', 'long_term'].includes(contract?.contract_type) && (
+								<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									{contract?.is_incentive_tax_included ? '포함' : '미포함'}
+								</div>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								contract?.contract_type,
+							) && (
+								<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									해당없음
+								</div>
+							)}
 						</div>
 
 						<div className="row mbcmb-10">
 							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 								인센티브
 							</div>
-							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								{incentives?.map((item, index) => {
-									if (index === 0) {
-										return (
-											<div key={item?.id} className="row flex-nowrap align-items-center">
-												<div className="col text-end">우승</div>
-												<div className="col-md-4 col-3 d-flex">
-													{item?.percentage}%
+
+							{['single', 'long_term'].includes(contract?.contract_type) && (
+								<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									{incentives?.map((item, index) => {
+										if (index === 0) {
+											return (
+												<div
+													key={item?.id}
+													className="row flex-nowrap align-items-center">
+													<div className="col text-end">우승</div>
+													<div className="col-md-4 col-3 d-flex">
+														{item?.percentage}%
+													</div>
 												</div>
-											</div>
-										)
-									} else {
-										return (
-											<div key={item?.id} className="row flex-nowrap  align-items-center">
-												<div className="col text-end">
-													{item?.start_rank}~{item?.end_rank}
+											)
+										} else {
+											return (
+												<div
+													key={item?.id}
+													className="row flex-nowrap  align-items-center">
+													<div className="col text-end">
+														{item?.start_rank}~{item?.end_rank}
+													</div>
+													<div className="col-md-4 col-3 d-flex">
+														{item?.percentage}%
+													</div>
 												</div>
-												<div className="col-md-4 col-3 d-flex">
-													{item?.percentage}%
-												</div>
-											</div>
-										)
-									}
-								})}
-							</div>
+											)
+										}
+									})}
+								</div>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								contract?.contract_type,
+							) && (
+								<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									해당없음
+								</div>
+							)}
 						</div>
 
 						<div className="row mbcmb-10">
 							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 								업무 외 비용
 							</div>
-							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								{contract?.expense_reimbursement_jeju > 0
-									? `${contract?.expense_reimbursement_jeju}원`
-									: '미지원'}
-							</div>
+
+							{['single', 'long_term'].includes(contract?.contract_type) && (
+								<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									{contract?.expense_reimbursement_jeju > 0
+										? `${contract?.expense_reimbursement_jeju}원`
+										: '미지원'}
+								</div>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								contract?.contract_type,
+							) && (
+								<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									해당없음
+								</div>
+							)}
 						</div>
 
 						<div className="row mbcmb-10">
 							<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 								선수 스폰서 모자 착용 가능 여부
 							</div>
-							<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-								{contract?.wear_sponsored_hat}
-							</div>
+
+							{['single', 'long_term'].includes(contract?.contract_type) && (
+								<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									{contract?.wear_sponsored_hat ? '착용' : '미착용'}
+								</div>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								contract?.contract_type,
+							) && (
+								<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									해당없음
+								</div>
+							)}
 						</div>
 					</div>
 				</div>

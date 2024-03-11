@@ -7,15 +7,20 @@ import {
 	parsePriceToNumber,
 	parseStringToBool,
 	updateFormInput,
+	useAuthStatus,
 } from '../../utils'
 import { BasicContractInfoForm } from '../../components'
 
 export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
 	const navigate = useNavigate()
 
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const onSubmit = async (data) => {
+		console.log(data)
+
 		const payload = {
 			offerInput: { ...state?.offerInput, ...data },
 		}
@@ -37,6 +42,8 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			...offerInput
 		} = data
 
+		console.log(data)
+
 		const tour = tours?.map((item) => {
 			return {
 				tourId: item.id,
@@ -45,6 +52,7 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = {
 			...offerInput,
+			userId: auth?.user?.id,
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
 			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
@@ -60,14 +68,8 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
-				const result = await response.json()
-
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
-
 				actions.initFormState()
-				navigate(`/recruits/${result?.id}`)
+				navigate(`/mypages/offers`)
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력

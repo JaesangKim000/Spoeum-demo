@@ -19,6 +19,8 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
+				console.log(result)
+
 				const offers =
 					contractType === 'ALL'
 						? result

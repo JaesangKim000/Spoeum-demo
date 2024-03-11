@@ -9,13 +9,13 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 		defaultValues: {
 			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+			incentive: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
 		},
 		mode: 'onBlur',
 	})
 	const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
 		control,
-		name: 'incentives',
+		name: 'incentive',
 		rules: { maxLength: 10 },
 	})
 
@@ -247,7 +247,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 													style={{
 														width: '40px',
 													}}
-													{...register(`incentives.${index}.startRank`, {
+													{...register(`incentive.${index}.startRank`, {
 														required: true,
 														valueAsNumber: true,
 														min: 0,
@@ -263,7 +263,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 														display:
 															field?.endRank === 0 ? 'none' : 'auto',
 													}}
-													{...register(`incentives.${index}.endRank`, {
+													{...register(`incentive.${index}.endRank`, {
 														required: true,
 														valueAsNumber: true,
 														min: 0,
@@ -281,7 +281,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 													className="rgPro003_noBorderInput rgPro003_incentiveInput p-right"
 													key={field?.id}
 													placeholder="0"
-													{...register(`incentives.${index}.percentage`, {
+													{...register(`incentive.${index}.percentage`, {
 														required: true,
 														valueAsNumber: true,
 														min: 1,

@@ -214,6 +214,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 									dangerouslySetInnerHTML={{
 										__html: proposal?.etc,
 									}}
+									style={{ whiteSpace: 'pre' }}
 								/>
 							</div>
 						</Card.Body>

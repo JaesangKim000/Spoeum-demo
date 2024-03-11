@@ -45,7 +45,7 @@ export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
 								<p style={{ wordBreak: 'keep-all' }}>
 									{getMatchTypeOptions(
 										contractTypes,
-										state?.contractInput?.contractType,
+										state?.offerInput?.contractType,
 									)}
 								</p>
 								<p>
@@ -53,18 +53,6 @@ export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
 								</p>
 							</div>
 						</div>
-						<input
-							type="hidden"
-							{...register('startDate', {
-								required: true,
-							})}
-						/>
-						<input
-							type="hidden"
-							{...register('endDate', {
-								required: true,
-							})}
-						/>
 					</div>
 
 					<p className="form_title">
@@ -132,7 +120,7 @@ export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
 								연봉(
 								{getMatchTypeOptions(
 									contractTypes,
-									state?.contractInput?.contractType,
+									state?.offerInput?.contractType,
 								)}
 								)
 							</label>
@@ -173,7 +161,7 @@ export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
 						placeholder="본문 내용을 입력해주세요"
 						{...register('postDetail', {
 							required: true,
-						})}></textarea>
+						})} />
 
 					<button type="submit" className="btn btn-dark nextPageButton">
 						제안하기

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import moment from 'moment'
 
-export const ModalContractTourList = ({ modalVisible, tours, onClose, ...props }) => {
+export const ModalContractTourList = ({ modalVisible, tours = [], onClose, ...props }) => {
 	return (
 		<Modal
 			id="tourListModal"
@@ -25,7 +25,7 @@ export const ModalContractTourList = ({ modalVisible, tours, onClose, ...props }
 			</Modal.Header>
 
 			<Modal.Body className="text-center">
-				{tours?.length?.map((item) => (
+				{tours?.map((item) => (
 					<div className={`row cmb-10 challengecheckedBox kind_${item?.type}`}>
 						<div className="col">
 							<label htmlFor="ccheck_154">

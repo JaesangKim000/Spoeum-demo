@@ -23,7 +23,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const [offer, setOffer] = useState([])
-
+	const [userType, setUserType] = useState('RECRUITER')
 	const [tourListVisible, setTourListVisible] = useState(false)
 	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
@@ -39,6 +39,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
+				const userType =
+					auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+
+				setUserType(userType)
 				setOffer(result)
 			})
 			.catch((errors) => setOffer([]))
@@ -141,31 +145,28 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const handleApplyModalModalOpen = () => setApplyOfferVisible(true)
 	const handleApplyModalModalClose = () => setApplyOfferVisible(false)
 
-	console.log(offer)
-
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="fontSize-30 font-SB00 cmb-10">{offer?.post_title}</div>
+					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-						{moment(offer?.created_at).format('YYYY-MM-DD')} / {offer?.user?.name} (
-						{offer?.user?.phone})
+						{moment(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
+						{offer?.offer?.user?.name} ({offer?.offer?.user?.phone})
 					</div>
 					<p className="form_title cmt-10">기본정보</p>
 					<Card className="cmb-30">
 						<Card.Body>
-							<div className="row">
-								<div className="col-12 col-md-auto color-greyish-two">모집캐디</div>
-								<div className="col-12 col-md-auto">투어캐디</div>
-							</div>
 							<div className="row cmt-10">
 								<div className="col-12 col-md-auto color-greyish-two">계약유형</div>
 								<div className="col-12 col-md-auto">
-									{getMatchTypeOptions(contractTypes, offer?.contract_type)}
+									{getMatchTypeOptions(
+										contractTypes,
+										offer?.offer?.contract_type,
+									)}
 								</div>
 							</div>
-							{['single', 'long_term'].includes(offer?.contract_type) && (
+							{['single', 'long_term'].includes(offer?.offer?.contract_type) && (
 								<div className="row cmt-10">
 									<div className="col-12 col-md-auto color-greyish-two">
 										계약기간
@@ -188,35 +189,39 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 								<div
 									className="col-12 col-md-auto"
 									dangerouslySetInnerHTML={{
-										__html: offer?.post_detail,
-									}}></div>
+										__html: offer?.offer?.post_detail,
+									}}
+									style={{ whiteSpace: 'pre' }}
+								/>
 							</div>
 						</Card.Body>
 					</Card>
 
 					<p className="form_title cmb-30">계약정보</p>
-					<BasicContractInfo contract={offer} incentives={[offer?.incentives]} />
+					<BasicContractInfo contract={offer?.offer} incentives={[offer?.incentive]} />
 
-					<div className="row">
-						<div className="col-6">
-							<button
-								disabled={offer?.status !== 'PRE'}
-								className="btn btn-success nextPageButton"
-								onClick={handleApplyModalModalOpen}>
-								현재 조건으로 지원하기
-							</button>
-						</div>
-						{auth?.user?.user_type !== 'houseCaddie' && (
+					{userType === 'JOB_SEEKER' && (
+						<div className="row">
 							<div className="col-6">
 								<button
-									disabled={offer?.status !== 'PRE'}
-									className="btn btn-primary nextPageButton"
-									onClick={handleSuggestionModalModalOpen}>
-									다른 조건으로 지원하기
+									disabled={offer?.offer?.contract_status !== 'PRE'}
+									className="btn btn-success nextPageButton"
+									onClick={handleApplyModalModalOpen}>
+									현재 조건으로 지원하기
 								</button>
 							</div>
-						)}
-					</div>
+							{auth?.user?.user_type !== 'houseCaddie' && (
+								<div className="col-6">
+									<button
+										disabled={offer?.offer?.contract_status !== 'PRE'}
+										className="btn btn-primary nextPageButton"
+										onClick={handleSuggestionModalModalOpen}>
+										다른 조건으로 지원하기
+									</button>
+								</div>
+							)}
+						</div>
+					)}
 				</div>
 			</div>
 
