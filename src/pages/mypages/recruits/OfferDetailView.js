@@ -38,7 +38,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType = auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+				const userType =
+					auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
 				setUserType(userType)
 				setOffer(result)

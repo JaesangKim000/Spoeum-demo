@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ProposalCard } from '../../../components/proposal'
 import { contractTypes, useAuthStatus } from '../../../utils'
 
-export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
+export const ProposalListView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
@@ -127,7 +127,11 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 							<Tab.Pane eventKey={'RECEIVED'} className="py-3">
 								{receivedProposal?.length > 0 ? (
 									receivedProposal?.map((proposal) => (
-										<ProposalCard tabKey={tabKey} proposal={proposal} />
+										<ProposalCard
+											PROFILE_BUCKET={PROFILE_BUCKET}
+											tabKey={tabKey}
+											proposal={proposal}
+										/>
 									))
 								) : (
 									<div className="card">
@@ -139,7 +143,11 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 							<Tab.Pane eventKey={'SENT'} className="py-3">
 								{sentProposals?.length > 0 ? (
 									sentProposals?.map((proposal) => (
-										<ProposalCard tabKey={tabKey} proposal={proposal} />
+										<ProposalCard
+											PROFILE_BUCKET={PROFILE_BUCKET}
+											tabKey={tabKey}
+											proposal={proposal}
+										/>
 									))
 								) : (
 									<div className="card">

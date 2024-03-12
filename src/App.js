@@ -182,7 +182,10 @@ function APP() {
 						path={'/mypages/proposals'}
 						element={
 							<RequireAuth>
-								<ProposalListView API_ENDPOINT={API_ENDPOINT} />
+								<ProposalListView
+									API_ENDPOINT={API_ENDPOINT}
+									PROFILE_BUCKET={PROFILE_BUCKET}
+								/>
 							</RequireAuth>
 						}
 					/>
@@ -194,26 +197,15 @@ function APP() {
 							</RequireAuth>
 						}
 					/>
-					<Route
-						path={'/mypages/proposals/negotiation'}
-						element={
-							<RequireAuth>
-								<NegotiationDetailView />
-							</RequireAuth>
-						}
-					/>
 
 					<Route
 						path={'/mypages/offers'}
-						element={
-							<OfferListView API_ENDPOINT={API_ENDPOINT} />
-						}
+						element={<OfferListView API_ENDPOINT={API_ENDPOINT} />}
 					/>
+
 					<Route
 						path={'/mypages/offers/:offerId'}
-						element={
-							<OfferDetailView API_ENDPOINT={API_ENDPOINT} />
-						}
+						element={<OfferDetailView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route
 						path={'/mypages/offers/requester'}

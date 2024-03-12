@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import moment from 'moment'
 import { contractTypes, formattingPrice, getMatchTypeOptions, userTypes } from '../../utils'
 
-export const ProposalCard = ({ tabKey, proposal, ...props }) => {
+export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => {
 	const { user, targetUser, contract } = proposal
+
+	const userInfo = tabKey === 'RECEIVED' ? user : targetUser
 
 	const renderProposalType = (proposalStatus) => {
 		// 회신 대기 중
@@ -33,11 +35,14 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 								<div className="cardImage_caddie">
 									<img
 										src={
-											tabKey === 'RECEIVED'
-												? user?.profile_img
-												: targetUser?.profile_img
+											!!user?.profile_type
+												? PROFILE_BUCKET +
+												  userInfo?.id +
+												  '.' +
+												  userInfo?.profile_type
+												: `/images/noImg.png`
 										}
-										alt="profileIma"
+										alt="pfImage"
 									/>
 								</div>
 								<div className="card-body">
@@ -46,15 +51,11 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 											<p className="font-L00 fontSize-12 color-greyish-two mb-1">
 												{getMatchTypeOptions(
 													userTypes,
-													tabKey === 'RECEIVED'
-														? user?.user_type
-														: targetUser?.user_type,
+													userInfo?.user_type,
 												)}
 											</p>
 											<p className="font-SB00 fontSize-18 color-greyish-brown mb-2">
-												{tabKey === 'RECEIVED'
-													? user?.name
-													: targetUser?.name}
+												{userInfo?.name}
 											</p>
 										</div>
 										<div className="pe-none">
