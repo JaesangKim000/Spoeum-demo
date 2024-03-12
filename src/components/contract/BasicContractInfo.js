@@ -83,7 +83,7 @@ export const BasicContractInfo = ({ contract, incentives, ...props }) => {
 							{['single', 'long_term'].includes(contract?.contract_type) && (
 								<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 									{incentives?.map((item, index) => {
-										if (index === 0) {
+										if (item?.endRank === 1) {
 											return (
 												<div
 													key={item?.id}
