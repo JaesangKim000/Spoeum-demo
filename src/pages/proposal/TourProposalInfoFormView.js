@@ -5,26 +5,7 @@ import { TourSuggestionInfoForm } from '../../components'
 import { FETCH_HEADER_OPTIONS, parsePriceToNumber, parseStringToBool } from '../../utils'
 
 export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
-	const createContract = async ({
-		incentives,
-		isTaxIncluded,
-		isIncentiveTaxIncluded,
-		wearSponsoredHat,
-		weeklySalary,
-		weeklySalaryF,
-		expenseReimbursementJeju,
-		...contractInput
-	}) => {
-		const input = {
-			...contractInput,
-			isTaxIncluded: parseStringToBool(isTaxIncluded),
-			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
-			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
-			weeklySalary: parsePriceToNumber(weeklySalary),
-			weeklySalaryF: parsePriceToNumber(weeklySalaryF),
-			expenseReimbursementJeju: parsePriceToNumber(expenseReimbursementJeju),
-		}
-
+	const createContract = async ({ incentives, ...input }) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

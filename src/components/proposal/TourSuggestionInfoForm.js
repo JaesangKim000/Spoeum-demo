@@ -1,10 +1,15 @@
 import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { formattingPrice, initFormState, updateFormInput } from '../../utils'
+import {
+	formattingPrice,
+	initFormState,
+	parsePriceToNumber,
+	parseStringToBool,
+	updateFormInput,
+} from '../../utils'
 import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
-
 
 // 투어캐디 === User || Target
 export const TourSuggestionInfoForm = ({ createContract, createContractList, ...props }) => {
@@ -29,16 +34,31 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 	})
 
 	const onSubmit = async (data) => {
-		const payload = {
-			contractInput: { ...state?.contractInput, ...data },
-		}
-
-		actions.updateFormInput(payload)
+		const {
+			isTaxIncluded,
+			isIncentiveTaxIncluded,
+			wearSponsoredHat,
+			weeklySalary,
+			weeklySalaryF,
+			expenseReimbursementJeju,
+			...others
+		} = data
 
 		const { tours, ...contractInput } = state?.contractInput
 
+		const input = {
+			...contractInput,
+			...others,
+			isTaxIncluded: parseStringToBool(isTaxIncluded),
+			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
+			wearSponsoredHat: parseStringToBool(wearSponsoredHat),
+			weeklySalary: parsePriceToNumber(weeklySalary),
+			weeklySalaryF: parsePriceToNumber(weeklySalaryF),
+			expenseReimbursementJeju: parsePriceToNumber(expenseReimbursementJeju),
+		}
+
 		if (contractInput?.contractType === 'single') {
-			await createContract({ ...contractInput, tourId: tours[0]?.id }).then(() => {
+			await createContract({ ...input, tourId: tours[0]?.id }).then(() => {
 				actions.initFormState()
 				navigate('/mypages/proposals')
 			})
@@ -47,7 +67,7 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 
 			await Promise.all(
 				tours?.map((tour) =>
-					createContract({ ...contractInput, contractGroupId, tourId: tour?.id }),
+					createContract({ ...input, contractGroupId, tourId: tour?.id }),
 				),
 			)
 				.then(() => {

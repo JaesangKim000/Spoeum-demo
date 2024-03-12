@@ -11,7 +11,7 @@ import {
 } from '../../utils'
 import { AnnualContractInfoForm } from '../../components'
 
-export const AnnualContractInfoFormView = ({ API_ENDPOINT, ...props }) => {
+export const AnnualRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
@@ -19,26 +19,23 @@ export const AnnualContractInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const onSubmit = async (data) => {
-		const payload = {
-			offerInput: { ...state?.offerInput, ...data },
-		}
+		const { isTaxIncluded, weeklySalary, ...others } = data
 
-		await actions.updateFormInput(payload)
-
-		await createOffer(state?.offerInput)
-	}
-
-	const createOffer = async (data) => {
-		const { tours, isTaxIncluded, weeklySalary, ...offerInput } = data
+		const { tours, ...offerInput } = state?.offerInput
 
 		const input = {
 			...offerInput,
+			...others,
 			userId: auth?.user?.id,
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			weeklySalary: parsePriceToNumber(weeklySalary),
 			tour: [],
 		}
 
+		await createOffer(input)
+	}
+
+	const createOffer = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/offer`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

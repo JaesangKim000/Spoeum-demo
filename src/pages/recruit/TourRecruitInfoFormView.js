@@ -19,26 +19,17 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
 
 	const onSubmit = async (data) => {
-		const payload = {
-			offerInput: { ...state?.offerInput, ...data },
-		}
-
-		actions.updateFormInput(payload)
-
-		await createOffer(state?.offerInput)
-	}
-
-	const createOffer = async (data) => {
 		const {
-			tours,
 			isTaxIncluded,
 			isIncentiveTaxIncluded,
 			wearSponsoredHat,
 			weeklySalary,
 			weeklySalaryF,
 			expenseReimbursementJeju,
-			...offerInput
+			...others
 		} = data
+
+		const { tours, ...offerInput } = state?.offerInput
 
 		const tour = tours?.map((item) => {
 			return {
@@ -48,6 +39,7 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = {
 			...offerInput,
+			...others,
 			userId: auth?.user?.id,
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			isIncentiveTaxIncluded: parseStringToBool(isIncentiveTaxIncluded),
@@ -58,6 +50,10 @@ export const TourRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			tour,
 		}
 
+		await createOffer(input)
+	}
+
+	const createOffer = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/offer`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

@@ -10,8 +10,8 @@ import {
 	updateFormInput,
 } from '../../utils'
 
-export const AnnualSuggestionInfoForm = ({ createContract, ...props }) => {
-	const { actions, state } = useStateMachine({ updateFormInput })
+export const AnnualSuggestionInfoForm = ({ onSubmit, ...props }) => {
+	const { state } = useStateMachine({ updateFormInput })
 
 	const { register, setValue, handleSubmit } = useForm({
 		defaultValues: {
@@ -19,23 +19,6 @@ export const AnnualSuggestionInfoForm = ({ createContract, ...props }) => {
 		},
 		mode: 'onBlur',
 	})
-
-	const onSubmit = async ({ isTaxIncluded, weeklySalary, etc }) => {
-		console.log('onSubmit')
-
-		const payload = {
-			contractInput: {
-				...state?.contractInput,
-				isTaxIncluded: parseStringToBool(isTaxIncluded),
-				weeklySalary: parsePriceToNumber(weeklySalary),
-				etc,
-			},
-		}
-
-		actions.updateFormInput(payload)
-
-		await createContract(state?.contractInput)
-	}
 
 	const onKeyupPrice = (key) => (event) => {
 		const price = formattingPrice(event.target.value)

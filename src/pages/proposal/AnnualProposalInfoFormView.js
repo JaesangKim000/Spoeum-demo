@@ -1,12 +1,30 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
-import { FETCH_HEADER_OPTIONS, initFormState } from '../../utils'
+import {
+	FETCH_HEADER_OPTIONS,
+	initFormState,
+	parsePriceToNumber,
+	parseStringToBool,
+} from '../../utils'
 import { AnnualSuggestionInfoForm } from '../../components'
 
 export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
-	const { actions } = useStateMachine({ initFormState })
+	const { actions, state } = useStateMachine({ initFormState })
+
+	const onSubmit = async (data) => {
+		const { isTaxIncluded, weeklySalary, ...others } = data
+
+		const input = {
+			...state?.contractInput,
+			...others,
+			isTaxIncluded: parseStringToBool(isTaxIncluded),
+			weeklySalary: parsePriceToNumber(weeklySalary),
+		}
+
+		await createContract(input)
+	}
 
 	const createContract = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
@@ -33,7 +51,7 @@ export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap register_page form_page">
 			<div className="content_area">
 				<div className="bgWrap">
-					<AnnualSuggestionInfoForm createContract={createContract} />
+					<AnnualSuggestionInfoForm onSubmit={onSubmit} />
 				</div>
 			</div>
 		</div>

@@ -4,7 +4,7 @@ import { useStateMachine } from 'little-state-machine'
 import { contractTypes, formattingPrice, getMatchTypeOptions, updateFormInput } from '../../utils'
 
 export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
-	const { actions, state } = useStateMachine({ updateFormInput })
+	const { state } = useStateMachine({ updateFormInput })
 
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
@@ -161,7 +161,8 @@ export const AnnualContractInfoForm = ({ onSubmit, ...props }) => {
 						placeholder="본문 내용을 입력해주세요"
 						{...register('postDetail', {
 							required: true,
-						})} />
+						})}
+					/>
 
 					<button type="submit" className="btn btn-dark nextPageButton">
 						제안하기
