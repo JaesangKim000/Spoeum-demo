@@ -428,39 +428,43 @@ function APP() {
 					{/*	element={<TourRecruitInfoFormView API_ENDPOINT={API_ENDPOINT} />}*/}
 					{/*/>*/}
 
-				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
-				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route
+						path="/notice"
+						element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />}
+					/>
 
-				{/*<Route*/}
-				{/*	path="/payment/academy"*/}
-				{/*	element={*/}
-				{/*		<FixPaymentView*/}
-				{/*			API_ENDPOINT={API_ENDPOINT}*/}
-				{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
-				{/*			PAYMENT_URL={PAYMENT_URL}*/}
-				{/*			PAYMENT_SCRIPT={PAYMENT_SCRIPT}*/}
-				{/*			PAYMENT_AES256_KEY={PAYMENT_AES256_KEY}*/}
-				{/*			PAYMENT_HASH_KEY={PAYMENT_HASH_KEY}*/}
-				{/*		/>*/}
-				{/*	}*/}
-				{/*/>*/}
+					{/*<Route*/}
+					{/*	path="/payment/academy"*/}
+					{/*	element={*/}
+					{/*		<FixPaymentView*/}
+					{/*			API_ENDPOINT={API_ENDPOINT}*/}
+					{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
+					{/*			PAYMENT_URL={PAYMENT_URL}*/}
+					{/*			PAYMENT_SCRIPT={PAYMENT_SCRIPT}*/}
+					{/*			PAYMENT_AES256_KEY={PAYMENT_AES256_KEY}*/}
+					{/*			PAYMENT_HASH_KEY={PAYMENT_HASH_KEY}*/}
+					{/*		/>*/}
+					{/*	}*/}
+					{/*/>*/}
 
-				{/*<Route*/}
-				{/*	path="/payment/completed"*/}
-				{/*	element={*/}
-				{/*		<PaymentCompletedView*/}
-				{/*			API_ENDPOINT={API_ENDPOINT}*/}
-				{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
-				{/*		/>*/}
-				{/*	}*/}
-				{/*/>*/}
-				{/*<Route*/}
-				{/*	path="/payment/fail"*/}
-				{/*	element={*/}
-				{/*		<PaymentFailView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />*/}
-				{/*	}*/}
-				{/*/>*/}
-			</Routes>
+					{/*<Route*/}
+					{/*	path="/payment/completed"*/}
+					{/*	element={*/}
+					{/*		<PaymentCompletedView*/}
+					{/*			API_ENDPOINT={API_ENDPOINT}*/}
+					{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
+					{/*		/>*/}
+					{/*	}*/}
+					{/*/>*/}
+					{/*<Route*/}
+					{/*	path="/payment/fail"*/}
+					{/*	element={*/}
+					{/*		<PaymentFailView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />*/}
+					{/*	}*/}
+					{/*/>*/}
+				</Routes>
+			</StateMachineProvider>
 		</SpoeumLayout>
 	)
 }
