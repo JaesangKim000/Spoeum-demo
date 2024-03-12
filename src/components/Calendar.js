@@ -20,7 +20,7 @@ export const Calendar = ({ initialDate, events, onClickEvent, ...props }) => {
 			id="scheduleCalendar"
 			className="fc fc-media-screen fc-direction-ltr fc-theme-bootstrap"
 			plugins={[dayGridPlugin, bootstrap5Plugin, interactionPlugin]}
-			locale="ko"
+			locale="en"
 			firstDay={1}
 			initialDate={initialDate}
 			initialView="dayGridMonth"
