@@ -32,7 +32,7 @@ export const ProposalListView = ({ API_ENDPOINT, ...props }) => {
 					({ sentProposals, receivedProposal }, item, index) => {
 						if (item?.user_id === auth?.user?.id) {
 							sentProposals.push(item)
-						} else if (item?.target_id === auth?.user?.id) {
+						} else if (item?.target_user_id === auth?.user?.id) {
 							receivedProposal.push(item)
 						}
 

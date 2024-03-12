@@ -139,19 +139,19 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		const myId = auth?.user?.id
 
 		if (proposal?.user_id === myId) return 'USER'
-		else if (proposal?.target_id === myId) return 'TARGET'
+		else if (proposal?.target_user_id === myId) return 'TARGET'
 	}
 
 	const handleSuggestionModalModalOpen = () => {
-		const { user_id, target_id, contract_type, created_at, ...proposalInput } = proposal
+		const { user_id, target_user_id, contract_type, created_at, ...proposalInput } = proposal
 
 		const contractInput = parseFields({ ...proposal, incentives: proposalIncentives })
 
 		const payload = {
 			contractInput: {
 				...contractInput,
-				userId: target_id,
-				targetId: user_id,
+				userId: target_user_id,
+				targetUserId: user_id,
 				contractType: 'PRE',
 			},
 		}

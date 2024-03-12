@@ -126,7 +126,7 @@ export const ModalSuggestionForm = ({
 						{contractType === 'year_first_half' && '연봉(상반기)'}
 						{contractType === 'year_second_half' && '연봉(하반기)'}
 					</p>
-					{['single', 'long_term'].includes(watch('contractType')) && (
+					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
 							<span className="regTaxText">
 								(컷통과와 컷탈락의 금액을 동일하게 설정하길 희망할 경우 동일한
@@ -177,7 +177,7 @@ export const ModalSuggestionForm = ({
 						</React.Fragment>
 					)}
 
-					{['year_first_half', 'year_second_half'].includes(watch('contractType')) && (
+					{['year_first_half', 'year_second_half'].includes(contractType) && (
 						<div className="row align-items-end cmt-10 cmb-30">
 							<div className="col">
 								<div className="d-flex justify-content-end align-items-center underbarInput">
@@ -196,7 +196,7 @@ export const ModalSuggestionForm = ({
 						</div>
 					)}
 
-					{['single', 'long_term'].includes(watch('contractType')) && (
+					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
 							<p className="form_title">
 								인센티브 세금포함 여부

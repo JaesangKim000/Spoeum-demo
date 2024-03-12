@@ -109,7 +109,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		const input = {
 			...contractInput,
 			userId: auth?.user?.id,
-			targetId: user_id,
+			targetUserId: user_id,
 			contractType: 'PRE',
 		}
 
@@ -123,19 +123,29 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const handleTourListModalModalClose = () => setTourListVisible(false)
 
 	const handleSuggestionModalModalOpen = () => {
-		const { user_id, post_title, post_detail, ...offerInfo } = offer
-		const contractInput = parseFields(offerInfo)
+		const {
+			offer: { user_id, post_title, post_detail, is_active, created_at, ...offerInfo },
+			incentive,
+			tour,
+		} = offer
 
-		const payload = {
-			contractInput: {
-				...contractInput,
-				userId: auth?.user?.id,
-				targetId: user_id,
-				contractType: 'PRE',
-			},
-		}
-		actions.updateFormInput(payload)
-		setSuggestionModalVisible(true)
+		console.log({ ...offerInfo, incentive, tour })
+
+		// const contractInput = parseFields(offerInfo)
+		//
+		// console.log(contractInput)
+		//
+		// const payload = {
+		// 	contractInput: {
+		// 		...contractInput,
+		// 		...others,
+		// 		userId: auth?.user?.id,
+		// 		targetUserId: user_id,
+		// 		contractType: 'PRE',
+		// 	},
+		// }
+		// actions.updateFormInput(payload)
+		// setSuggestionModalVisible(true)
 	}
 	const handleSuggestionModalModalClose = () => {
 		actions.initFormState()
@@ -198,10 +208,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					</Card>
 
 					<p className="form_title cmb-30">계약정보</p>
-					<BasicContractInfo
-						contract={offer?.offer}
-						incentives={offer?.incentive}
-					/>
+					<BasicContractInfo contract={offer?.offer} incentives={offer?.incentive} />
 
 					{userType === 'JOB_SEEKER' && (
 						<div className="row">
@@ -243,7 +250,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
 				modalTitle="다른 조건으로 지원하기"
-				contractType={offer?.contract_type}
+				contractType={offer?.offer?.contract_type}
 				createContract={createContract}
 				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}

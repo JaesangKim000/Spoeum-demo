@@ -47,7 +47,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		const myId = auth?.user?.id
 
 		if (contract?.user_id === myId) return 'USER'
-		else if (contract?.target_id === myId) return 'TARGET'
+		else if (contract?.target_user_id === myId) return 'TARGET'
 	}
 
 	const handlePaymentInfoModalModalOpen = () => {
