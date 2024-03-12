@@ -40,10 +40,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) throw new Error(result.massage)
 
 				const userType =
-					auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+					auth?.user?.id === result?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
 
-				setUserType(userType)
 				setOffer(result)
+				setUserType(userType)
 			})
 			.catch((errors) => setOffer([]))
 	}
@@ -145,8 +145,6 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const handleApplyModalModalOpen = () => setApplyOfferVisible(true)
 	const handleApplyModalModalClose = () => setApplyOfferVisible(false)
 
-	console.log(offer)
-
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
@@ -200,7 +198,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					</Card>
 
 					<p className="form_title cmb-30">계약정보</p>
-					<BasicContractInfo contract={offer?.offer} incentives={offer?.incentive?.reverse()} />
+					<BasicContractInfo
+						contract={offer?.offer}
+						incentives={offer?.incentive?.reverse()}
+					/>
 
 					{userType === 'JOB_SEEKER' && (
 						<div className="row">
