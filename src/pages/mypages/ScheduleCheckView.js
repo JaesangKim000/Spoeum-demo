@@ -15,6 +15,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 
 	const [contracts, setContracts] = useState([])
 	const [selectedContract, setSelectedContract] = useState(null)
+	const [contractIncentives, setContractIncentives] = useState([])
 	const [contractEvents, setContractEvents] = useState([])
 
 	useEffect(() => {
@@ -66,6 +67,18 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 		)
 	}
 
+	const fetchContractIncentives = async (contractId) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/detail/incentive/${contractId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setContractIncentives(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
 	const cancelContract = (contractId) => async (event) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/update/${contractId}/CANCEL`, {
 			method: 'PATCH',
@@ -83,9 +96,11 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const onClickEvent = (info) => {
+	const onClickEvent = async (info) => {
 		const selectedEventId = info?.event?.id
 		const selectedContract = contracts?.find((item) => item?.id === selectedEventId)
+
+		await fetchContractIncentives(selectedEventId)
 
 		setSelectedContract(selectedContract)
 	}
@@ -143,6 +158,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 										<ScheduleInfo
 											userType={auth?.user?.userType}
 											contract={selectedContract}
+											incentives={contractIncentives}
 											cancelContract={cancelContract}
 										/>
 									)}
