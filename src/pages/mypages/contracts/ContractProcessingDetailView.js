@@ -20,7 +20,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchContract = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/${contractId}`)
+		await fetch(`${API_ENDPOINT}/contract/contract/detail/${contractId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -69,8 +69,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 								`${contract?.user?.name} (${contract?.user?.phone})`}
 						</div>
 						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-							{moment(contract?.created_at).format('YYYY-MM-DD')} /{' '}
-							{getMatchTypeOptions(contractTypes, contract?.contract_type)}
+							{moment(contract?.contract?.created_at).format('YYYY-MM-DD')} /{' '}
+							{getMatchTypeOptions(contractTypes, contract?.contract?.contract_type)}
 						</div>
 					</div>
 
@@ -82,10 +82,10 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 									계약유형
 								</div>
 								<div className="col-12 col-md-auto fontSize-18 font-R00">
-									{getMatchTypeOptions(contractTypes, contract?.contract_type)}
+									{getMatchTypeOptions(contractTypes, contract?.contract?.contract_type)}
 								</div>
 							</div>
-							{['single', 'long_term'].includes(contract?.contract_type) && (
+							{['single', 'long_term'].includes(contract?.contract?.contract_type) && (
 								<div className="row cmt-10">
 									<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
 										계약기간
@@ -104,7 +104,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 								</div>
 								<div
 									className="col-12 col-md-auto fontSize-18 font-R00"
-									dangerouslySetInnerHTML={{ __html: contract?.etc }}
+									dangerouslySetInnerHTML={{ __html: contract?.contract?.etc }}
 									style={{ whiteSpace: 'pre' }}
 								/>
 							</div>
@@ -112,7 +112,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 
 					<p className="form_title cmb-10">계약정보</p>
-					<BasicContractInfo contract={contract} incentives={contractIncentives} />
+					<BasicContractInfo contract={contract?.contract} incentives={contractIncentives} />
 
 					{contract?.contract_type === 'NOTPAY' && (
 						<div className="row cmt-30">

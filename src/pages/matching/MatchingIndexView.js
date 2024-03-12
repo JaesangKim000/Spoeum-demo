@@ -35,8 +35,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			.then(async (response) => {
 				const result = await response.json()
 
-				console.log(result)
-
 				setUser(result)
 			})
 			.catch((errors) => {

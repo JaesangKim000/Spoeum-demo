@@ -14,6 +14,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [contracts, setContracts] = useState([])
+	const [contractTypeFilter, setContractTypeFilter] = useState('ALL')
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
 
 	useEffect(() => {
@@ -21,14 +22,30 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchContracts = async () => {
-		const res = await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
-		const contracts = await res.json()
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+				const contracts =
+					contractTypeFilter === 'ALL'
+						? result
+						: result?.filter(
+								(item) => item?.contract?.contract_status === contractTypeFilter,
+						  )
 
-		setContracts(contracts)
+				setContracts(contracts)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const onClickContract = (contractId) => (event) => {
 		navigate(`/mypages/contract-process/${contractId}`)
+	}
+
+	const onClickFilter = async (event) => {
+		setContractTypeFilter(event?.target?.value)
+		await fetchContracts()
 	}
 
 	const handleInfoModalOpen = () => setInfoModalVisible(true)
@@ -97,12 +114,12 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckAll"
+								className="btn-check"
 								autoComplete="off"
-								value="전체"
-								checked
+								value="ALL"
+								checked={contractTypeFilter === 'ALL'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -119,11 +136,12 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckPre"
+								className="btn-check"
 								autoComplete="off"
 								value="PRE"
+								checked={contractTypeFilter === 'PRE'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -134,17 +152,24 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckPre">
-								계약전 (0)
+								계약전 (
+								{
+									contracts?.filter(
+										(item) => item?.contract?.contract_status === 'PRE',
+									)?.length
+								}
+								)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckProceeding"
+								className="btn-check"
 								autoComplete="off"
 								value="PROCEEDING"
+								checked={contractTypeFilter === 'PROCEEDING'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -155,17 +180,24 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckProceeding">
-								계약중 (0)
+								계약중 (
+								{
+									contracts?.filter(
+										(item) => item?.contract?.contract_status === 'PROCEEDING',
+									)?.length
+								}
+								)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckNotpay"
 								className="btn-check"
-								name="contract"
-								id="contractcheck3"
 								autoComplete="off"
 								value="NOTPAY"
+								checked={contractTypeFilter === 'NOTPAY'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -175,18 +207,25 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck3">
-								미입금 (0)
+								htmlFor="contractcheckNotpay">
+								미입금 (
+								{
+									contracts?.filter(
+										(item) => item?.contract?.contract_status === 'NOTPAY',
+									)?.length
+								}
+								)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckEnd"
+								className="btn-check"
 								autoComplete="off"
 								value="END"
+								checked={contractTypeFilter === 'END'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -197,17 +236,24 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckEnd">
-								입금완료 (0)
+								입금완료 (
+								{
+									contracts?.filter(
+										(item) => item?.contract?.contract_status === 'END',
+									)?.length
+								}
+								)
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckCancel"
+								className="btn-check"
 								autoComplete="off"
 								value="CANCEL"
+								checked={contractTypeFilter === 'CANCEL'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -218,7 +264,13 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckCancel">
-								계약취소 (0)
+								계약취소 (
+								{
+									contracts?.filter(
+										(item) => item?.contract?.contract_status === 'CANCEL',
+									)?.length
+								}
+								)
 							</label>
 						</div>
 					</div>
@@ -238,28 +290,28 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								{contracts.map((contract) => (
 									<tr
 										className="padding-top"
-										onClick={onClickContract(contract?.id)}>
+										onClick={onClickContract(contract?.contract?.id)}>
 										<td>
 											{getMatchTypeOptions(
 												contractStatusTypes,
-												contract?.status,
+												contract?.contract?.contract_status,
 											)}
 										</td>
 										<td>
-											{moment(contract.created_at).format(
+											{moment(contract?.contract?.created_at).format(
 												'YYYY.MM.DD HH:mm:ss',
 											)}
 										</td>
 										<td>
 											{getMatchTypeOptions(
 												contractTypes,
-												contract?.contract_type,
+												contract?.contract?.contract_type,
 											)}
 										</td>
 										<td>{contract?.target?.name}</td>
 										<td>
 											{!!contract?.contract_date
-												? moment(contract?.contract_date).format(
+												? moment(contract?.contract?.contract_date).format(
 														'YYYY.MM.DD HH:mm:ss',
 												  )
 												: '-'}
