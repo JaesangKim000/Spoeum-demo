@@ -54,7 +54,7 @@ import {
 	PaymentFailView,
 	PaymentCompletedView,
 	RecruitAnnualTypeSelectView,
-	AnnualContractInfoFormView,
+	AnnualRecruitInfoFormView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -427,7 +427,7 @@ function APP() {
 						path="/recruits/create/annual-info"
 						element={
 							<RequireAuth>
-								<AnnualContractInfoFormView API_ENDPOINT={API_ENDPOINT} />
+								<AnnualRecruitInfoFormView API_ENDPOINT={API_ENDPOINT} />
 							</RequireAuth>
 						}
 					/>
