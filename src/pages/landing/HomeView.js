@@ -9,17 +9,16 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
-	const [popUpVisible, setPopUpVisible] = useState(true)
+	// const [popUpVisible, setPopUpVisible] = useState(true)
 
-	const [challenges, setChallenges] = useState([])
+	const [tours, setTours] = useState([])
 	const [noticeList, setNoticeList] = useState([])
 
 	useEffect(() => {
-		fetchChallenges()
-		fetchNotices()
+		Promise.all([fetchTours(), fetchNotices()])
 	}, [])
 
-	const fetchChallenges = async () =>
+	const fetchTours = async () =>
 		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
 			.then(async (response) => {
 				const result = await response.json()
@@ -33,7 +32,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 					else if (type === 'KLPGA') return '#ecdae3'
 				}
 
-				const challenges = result.map((item) => {
+				const tours = result.map((item) => {
 					return {
 						id: item.id,
 						seq: item.id,
@@ -43,7 +42,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 						color: color(item.type),
 					}
 				})
-				setChallenges(challenges)
+				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
 
@@ -53,11 +52,11 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 			setNoticeList(result)
 		})
 
-	const handleClosePopup = () => setPopUpVisible(false)
-
 	const handleCarouselBtn = () => {
 		navigate('/register')
 	}
+
+	// const handleClosePopup = () => setPopUpVisible(false)
 
 	return (
 		<div className="wrap index_page notice_page">
@@ -149,7 +148,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 							<p className="indexScheduleTitle">KLPGA / KPGA 일정</p>
 							<div className="card card-boxShadow h-100">
 								<div className="card-body">
-									<Calendar events={challenges} />
+									<Calendar events={tours} />
 								</div>
 							</div>
 						</div>
@@ -307,7 +306,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 				</section>
 			</div>
 
-			<ModalPopup modalVisible={popUpVisible} onClose={handleClosePopup} />
+			{/*<ModalPopup modalVisible={popUpVisible} onClose={handleClosePopup} />*/}
 		</div>
 	)
 }

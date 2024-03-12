@@ -62,9 +62,6 @@ const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
 const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 function APP() {
-	const location = useLocation()
-	const [auth, onChangeAuth] = useAuthStatus()
-
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<Routes>
@@ -342,35 +339,35 @@ function APP() {
 				<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
 				<Route path="/notice" element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />} />
 
-				<Route
-					path="/payment/academy"
-					element={
-						<FixPaymentView
-							API_ENDPOINT={API_ENDPOINT}
-							CDN_ENDPOINT={CDN_ENDPOINT}
-							PAYMENT_URL={PAYMENT_URL}
-							PAYMENT_SCRIPT={PAYMENT_SCRIPT}
-							PAYMENT_AES256_KEY={PAYMENT_AES256_KEY}
-							PAYMENT_HASH_KEY={PAYMENT_HASH_KEY}
-						/>
-					}
-				/>
+				{/*<Route*/}
+				{/*	path="/payment/academy"*/}
+				{/*	element={*/}
+				{/*		<FixPaymentView*/}
+				{/*			API_ENDPOINT={API_ENDPOINT}*/}
+				{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
+				{/*			PAYMENT_URL={PAYMENT_URL}*/}
+				{/*			PAYMENT_SCRIPT={PAYMENT_SCRIPT}*/}
+				{/*			PAYMENT_AES256_KEY={PAYMENT_AES256_KEY}*/}
+				{/*			PAYMENT_HASH_KEY={PAYMENT_HASH_KEY}*/}
+				{/*		/>*/}
+				{/*	}*/}
+				{/*/>*/}
 
-				<Route
-					path="/payment/completed"
-					element={
-						<PaymentCompletedView
-							API_ENDPOINT={API_ENDPOINT}
-							CDN_ENDPOINT={CDN_ENDPOINT}
-						/>
-					}
-				/>
-				<Route
-					path="/payment/fail"
-					element={
-						<PaymentFailView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
-					}
-				/>
+				{/*<Route*/}
+				{/*	path="/payment/completed"*/}
+				{/*	element={*/}
+				{/*		<PaymentCompletedView*/}
+				{/*			API_ENDPOINT={API_ENDPOINT}*/}
+				{/*			CDN_ENDPOINT={CDN_ENDPOINT}*/}
+				{/*		/>*/}
+				{/*	}*/}
+				{/*/>*/}
+				{/*<Route*/}
+				{/*	path="/payment/fail"*/}
+				{/*	element={*/}
+				{/*		<PaymentFailView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />*/}
+				{/*	}*/}
+				{/*/>*/}
 			</Routes>
 		</SpoeumLayout>
 	)
