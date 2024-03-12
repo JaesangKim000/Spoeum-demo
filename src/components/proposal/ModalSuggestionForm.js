@@ -40,7 +40,7 @@ export const ModalSuggestionForm = ({
 
 		await createContractList(input)
 
-		// navigator('/mypages/proposals')
+		navigator('/mypages/proposals')
 	}
 
 	const onKeyupPrice = (key) => (event) => {
