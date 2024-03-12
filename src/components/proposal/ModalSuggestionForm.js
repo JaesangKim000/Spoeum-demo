@@ -1,44 +1,46 @@
 import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
-import { formattingPrice, initFormState, updateFormInput } from '../../utils'
-import { useStateMachine } from 'little-state-machine'
+import { formattingPrice, parsePriceToNumber, parseStringToBool } from '../../utils'
 
 export const ModalSuggestionForm = ({
 	modalVisible,
 	modalTitle,
+	fieldValues,
 	contractType,
 	createContract,
 	createContractList,
 	onClose,
 	...props
 }) => {
-	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
-
-	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
-		state?.contractInput?.expenseReimbursementJeju > 0,
-	)
-
-	const { control, register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
-		defaultValues: {
-			...state?.contractInput,
-		},
+	const { control, register, getValues, setValue, handleSubmit } = useForm({
+		values: fieldValues,
 		mode: 'onBlur',
 	})
-	const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
+	const { fields, remove, insert } = useFieldArray({
 		control,
 		name: 'incentives',
 		rules: { maxLength: 10 },
 	})
 
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
+		fieldValues?.expenseReimbursementJeju > 0,
+	)
+
 	const onSubmit = async (data) => {
-		if (contractType === 'long_term') {
-			await createContractList({ ...data, contractGroupId: `${data?.userId}${Date.now()}` })
-		} else {
-			await createContract(data)
+		const input = {
+			...data,
+			isTaxIncluded: parseStringToBool(data?.isTaxIncluded),
+			isIncentiveTaxIncluded: parseStringToBool(data?.isIncentiveTaxIncluded),
+			wearSponsoredHat: parseStringToBool(data?.wearSponsoredHat),
+			weeklySalary: parsePriceToNumber(data?.weeklySalary),
+			weeklySalaryF: parsePriceToNumber(data?.weeklySalaryF),
+			expenseReimbursementJeju: parsePriceToNumber(data?.expenseReimbursementJeju),
 		}
 
-		navigator('/mypages/proposals')
+		await createContractList(input)
+
+		// navigator('/mypages/proposals')
 	}
 
 	const onKeyupPrice = (key) => (event) => {
@@ -121,18 +123,29 @@ export const ModalSuggestionForm = ({
 					</div>
 
 					<p className="form_title">
-						{contractType === 'single' && '단일계약(주급)'}
-						{contractType === 'long_term' && '장기계약(주급)'}
+						{contractType === 'single' && (
+							<React.Fragment>
+								단일계약(주급)
+								<span className="regTaxText">
+									컷통과와 컷탈락의 금액을 동일하게 설정하길 희망할 경우 동일한
+									금액을 입력해 주세요.
+								</span>
+							</React.Fragment>
+						)}
+						{contractType === 'long_term' && (
+							<React.Fragment>
+								장기계약(주급)
+								<span className="regTaxText">
+									컷통과와 컷탈락의 금액을 동일하게 설정하길 희망할 경우 동일한
+									금액을 입력해 주세요.
+								</span>
+							</React.Fragment>
+						)}
 						{contractType === 'year_first_half' && '연봉(상반기)'}
 						{contractType === 'year_second_half' && '연봉(하반기)'}
 					</p>
 					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
-							<span className="regTaxText">
-								(컷통과와 컷탈락의 금액을 동일하게 설정하길 희망할 경우 동일한
-								금액을 입력해 주세요.)
-							</span>
-
 							<div className="row align-items-end cmt-10 cmb-30">
 								<div className="col-12 col-md-6 cmb-10">
 									<div className="row align-items-center">
@@ -277,7 +290,7 @@ export const ModalSuggestionForm = ({
 															placeholder="등수"
 															style={{
 																display:
-																	field[index]?.endRank === 0
+																	field?.endRank === 0
 																		? 'none'
 																		: 'auto',
 																width: '40px',
@@ -291,7 +304,7 @@ export const ModalSuggestionForm = ({
 																},
 															)}
 														/>
-														{field[index]?.endRank === 0 && ' CUT'}
+														{field?.endRank === 0 && ' CUT'}
 													</div>
 													{index === 0 && '우승'}
 												</div>

@@ -115,21 +115,24 @@ export const parseFields = (obj) => {
 	if (!obj) return {}
 
 	const fields = {}
+
 	for (const [key, value] of Object.entries(obj)) {
 		const camelCaseKey = convertSnakeCaseToCamelCase(key)
 
-		if (typeof value === Boolean) {
-			fields[camelCaseKey] = value.toString()
-		} else if (typeof value === 'object' && !('value' in value)) {
-			if (isArray(value)) {
-				fields[key] = value?.map((item) =>
-					convertObjectPropertiesSnakeCaseToCamelCase(item),
-				)
+		if (!isEmpty(value)) {
+			if (typeof value === 'boolean') {
+				fields[camelCaseKey] = value.toString()
+			} else if (typeof value === 'object' && !('value' in value)) {
+				if (isArray(value)) {
+					fields[key] = value?.map((item) =>
+						convertObjectPropertiesSnakeCaseToCamelCase(item),
+					)
+				} else {
+					fields[key] = convertObjectPropertiesSnakeCaseToCamelCase(value)
+				}
 			} else {
-				fields[key] = convertObjectPropertiesSnakeCaseToCamelCase(value)
+				fields[camelCaseKey] = value
 			}
-		} else {
-			fields[camelCaseKey] = value
 		}
 	}
 

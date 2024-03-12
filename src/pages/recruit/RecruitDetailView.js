@@ -27,6 +27,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [tourListVisible, setTourListVisible] = useState(false)
 	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
+	const [suggestionFields, setSuggestionFields] = useState({})
 
 	useEffect(() => {
 		fetchOffer()
@@ -57,11 +58,17 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
+				if (incentives?.length > 0) {
+					const incentivesInput = incentives?.map((item) => {
+						return {
+							...item,
+							contractId: result?.id,
+							contractGroupId: result?.contract_group_id,
+						}
+					})
 
-				await createContractIncentives(result?.id, incentives)
+					await createContractIncentives(incentivesInput)
+				}
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
@@ -69,19 +76,13 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const createContractIncentives = async (contractId, input) => {
+	const createContractIncentives = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
-			.then(async (response) => {
-				const result = await response.json()
-
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
-			})
+			.then(async (response) => {})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
 				console.log(error)
@@ -89,13 +90,22 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const createContractList = async (input) => {
-		const promiseValues = offer?.tour?.map((item) =>
-			createContractList({ ...input, tourId: item?.id }),
-		)
-		await Promise.all(promiseValues)
-			.then(() => {
-				actions.initFormState()
-			})
+		const inputList = offer?.tour?.map((item) => {
+			if (offer?.offer?.contract_type === 'long_term') {
+				return {
+					...input,
+					tourId: item?.id,
+					contractGroupId: `${input?.userId}${Date.now()}`,
+				}
+			} else if (offer?.offer?.contract_type === 'single') {
+				return { ...input, tourId: item?.id }
+			} else {
+				return { input }
+			}
+		})
+
+		await Promise.all(inputList?.map((input) => createContract(input)))
+			.then(() => {})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
 				console.log(error)
@@ -123,32 +133,26 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const handleTourListModalModalClose = () => setTourListVisible(false)
 
 	const handleSuggestionModalModalOpen = () => {
-		const {
-			offer: { user_id, post_title, post_detail, is_active, created_at, ...offerInfo },
-			incentive,
-			tour,
-		} = offer
+		const { id, user_id, post_title, post_detail, created_at, ...offerInfo } = offer?.offer
+		const incentives = offer?.incentive?.map((item) => {
+			const { id, contract_post_id, ...info } = item
 
-		console.log({ ...offerInfo, incentive, tour })
+			return info
+		})
 
-		// const contractInput = parseFields(offerInfo)
-		//
-		// console.log(contractInput)
-		//
-		// const payload = {
-		// 	contractInput: {
-		// 		...contractInput,
-		// 		...others,
-		// 		userId: auth?.user?.id,
-		// 		targetUserId: user_id,
-		// 		contractType: 'PRE',
-		// 	},
-		// }
-		// actions.updateFormInput(payload)
-		// setSuggestionModalVisible(true)
+		const fields = parseFields({
+			...offerInfo,
+			incentives,
+			userId: auth?.user?.id,
+			targetUserId: user_id,
+			postId: id,
+		})
+
+		setSuggestionFields(fields)
+		setSuggestionModalVisible(true)
 	}
 	const handleSuggestionModalModalClose = () => {
-		actions.initFormState()
+		setSuggestionFields({})
 		setSuggestionModalVisible(false)
 	}
 
@@ -250,6 +254,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
 				modalTitle="다른 조건으로 지원하기"
+				fieldValues={suggestionFields}
 				contractType={offer?.offer?.contract_type}
 				createContract={createContract}
 				createContractList={createContractList}
