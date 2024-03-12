@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import moment from 'moment'
-import { formattingPrice } from '../../utils'
+import { contractTypes, formattingPrice, getMatchTypeOptions, userTypes } from '../../utils'
 
 export const ProposalCard = ({ tabKey, proposal, ...props }) => {
-	const { user, target, ...proposalInfo } = proposal
+	const { user, targetUser, contract } = proposal
 
 	const renderProposalType = (proposalStatus) => {
 		// 회신 대기 중
@@ -22,12 +22,12 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 	}
 
 	return (
-		<Link to={`/mypages/proposals/${proposalInfo?.id}`}>
+		<Link to={`/mypages/proposals/${contract?.id}`}>
 			<div className="card">
 				<div className="card-body">
 					<div className="col-12 col-md-12">
 						<Link
-							to={'/mypages/proposals/detail'}
+							to={`/mypages/proposals/${contract?.id}`}
 							className="card cmb-30 pro_matching_list_001_card">
 							<div className="d-flex">
 								<div className="cardImage_caddie">
@@ -35,7 +35,7 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 										src={
 											tabKey === 'RECEIVED'
 												? user?.profile_img
-												: target?.profile_img
+												: targetUser?.profile_img
 										}
 										alt="profileIma"
 									/>
@@ -44,12 +44,17 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 									<div className="d-flex justify-content-between">
 										<div>
 											<p className="font-L00 fontSize-12 color-greyish-two mb-1">
-												{tabKey === 'RECEIVED'
-													? user?.user_type
-													: target?.user_type}
+												{getMatchTypeOptions(
+													userTypes,
+													tabKey === 'RECEIVED'
+														? user?.user_type
+														: targetUser?.user_type,
+												)}
 											</p>
 											<p className="font-SB00 fontSize-18 color-greyish-brown mb-2">
-												{tabKey === 'RECEIVED' ? user?.name : target?.name}
+												{tabKey === 'RECEIVED'
+													? user?.name
+													: targetUser?.name}
 											</p>
 										</div>
 										<div className="pe-none">
@@ -57,18 +62,29 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 										</div>
 									</div>
 									<div className="d-flex justify-content-between">
+										<p className="font-L00 fontSize-16 color-greyish-two">
+											계약유형
+											<span className="color-greyish-brown ms-2 me-3">
+												{getMatchTypeOptions(
+													contractTypes,
+													contract?.contract_type,
+												)}
+											</span>
+										</p>
+									</div>
+									<div className="d-flex justify-content-between">
 										{['single', 'long_term'].includes(
-											proposalInfo?.contract_type,
+											contract?.contract_type,
 										) && (
 											<div>
 												<p className="font-L00 fontSize-16 color-greyish-two">
 													계약기간
 													<span className="color-greyish-brown ms-2 me-3">
-														{moment(
-															proposalInfo?.tour?.start_at,
-														).format('YYYY-MM-DD')}{' '}
+														{moment(contract?.tour?.start_at).format(
+															'YYYY-MM-DD',
+														)}{' '}
 														~{' '}
-														{moment(proposalInfo?.tour?.end_at).format(
+														{moment(contract?.tour?.end_at).format(
 															'YYYY-MM-DD',
 														)}
 														(총 1경기)
@@ -77,54 +93,53 @@ export const ProposalCard = ({ tabKey, proposal, ...props }) => {
 												<p className="font-L00 fontSize-16 color-greyish-two">
 													계약대회
 													<span className="color-greyish-brown ms-2 me-3">
-														{proposalInfo?.tour?.name}
+														{contract?.tour?.name}
 													</span>
 												</p>
 											</div>
 										)}
 
-										<div className="abbox">
-											<p className="font-M00 fontSize-16 color-greyish-two">
-												새 제안이 도착했습니다.
-											</p>
-											{/*회신 대기 중*/}
-											{/*<p className="font-M00 fontSize-16 color-greyish-two">회신을 기다리는 중입니다.</p>*/}
-											{/*다른 제안이 왔을 때*/}
-											{/*<p className="font-M00 fontSize-16 color-greyish-brown">다른 제안이 도착했습니다.</p>*/}
-											{/*거절 시*/}
-											{/*<p className="font-L00 fontSize-16 color-rouge">아쉽게도 거절되었습니다.</p>*/}
-											{/*<p className="font-L00 fontSize-16 color-rouge text-end">(사유확인)</p>*/}
-											{/*수락 시*/}
-											{/*<p className="font-M00 fontSize-16 color-spruce">축하합니다. 수락되었습니다.</p>*/}
-											{/*<p className="font-M00 fontSize-16 color-spruce">결제 후 계약을 마무리하세요.</p>*/}
-											{/*회신 대기 중*/}
-											{/*<p className="font-M00 fontSize-16 color-greyish-two">새 제안이 도착했습니다.</p>*/}
-										</div>
+										{/*<div className="abbox">*/}
+										{/*	<p className="font-M00 fontSize-16 color-greyish-two">*/}
+										{/*		새 제안이 도착했습니다.*/}
+										{/*	</p>*/}
+										{/*	회신 대기 중*/}
+										{/*	<p className="font-M00 fontSize-16 color-greyish-two">회신을 기다리는 중입니다.</p>*/}
+										{/*	다른 제안이 왔을 때*/}
+										{/*	<p className="font-M00 fontSize-16 color-greyish-brown">다른 제안이 도착했습니다.</p>*/}
+										{/*	거절 시*/}
+										{/*	<p className="font-L00 fontSize-16 color-rouge">아쉽게도 거절되었습니다.</p>*/}
+										{/*	<p className="font-L00 fontSize-16 color-rouge text-end">(사유확인)</p>*/}
+										{/*	수락 시*/}
+										{/*	<p className="font-M00 fontSize-16 color-spruce">축하합니다. 수락되었습니다.</p>*/}
+										{/*	<p className="font-M00 fontSize-16 color-spruce">결제 후 계약을 마무리하세요.</p>*/}
+										{/*	회신 대기 중*/}
+										{/*	<p className="font-M00 fontSize-16 color-greyish-two">새 제안이 도착했습니다.</p>*/}
+										{/*</div>*/}
 									</div>
 
-									{['single', 'long_term'].includes(
-										proposalInfo?.contract_type,
-									) && (
-										<button className="btn btn-light form_titleSubButton radius-5">
+									{['single', 'long_term'].includes(contract?.contract_type) && (
+										<p className="font-L00 fontSize-16 color-greyish-two">
 											제안한 주급
-											<br />
-											컷통과 {formattingPrice(proposalInfo?.weekly_salary)} 원
-											<br />
-											컷탈락 {formattingPrice(
-												proposalInfo?.weekly_salary_f,
-											)}{' '}
-											원
-										</button>
+											<button className="btn btn-light form_titleSubButton radius-5">
+												컷통과 {formattingPrice(contract?.weekly_salary)} 원
+											</button>
+											<button className="btn btn-light form_titleSubButton radius-5">
+												컷탈락 {formattingPrice(contract?.weekly_salary_f)}{' '}
+												원
+											</button>
+										</p>
 									)}
 
 									{['year_first_half', 'year_second_half'].includes(
-										proposalInfo?.contract_type,
+										contract?.contract_type,
 									) && (
-										<button className="btn btn-light form_titleSubButton radius-5">
+										<p className="font-L00 fontSize-16 color-greyish-two">
 											제안한 연봉
-											<br />
-											{formattingPrice(proposalInfo?.weekly_salary)} 원
-										</button>
+											<button className="btn btn-light form_titleSubButton radius-5">
+												{formattingPrice(contract?.weekly_salary)} 원
+											</button>
+										</p>
 									)}
 								</div>
 							</div>

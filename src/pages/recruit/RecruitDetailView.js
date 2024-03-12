@@ -1,15 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
-import { useParams } from 'react-router-dom'
-import { useStateMachine } from 'little-state-machine'
+import { useNavigate, useParams } from 'react-router-dom'
 import { BasicContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
 	getMatchTypeOptions,
-	initFormState,
 	parseFields,
-	updateFormInput,
 	useAuthStatus,
 } from '../../utils'
 import moment from 'moment'
@@ -18,9 +15,9 @@ import Modal from 'react-bootstrap/Modal'
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
-	const { offerId } = useParams()
+	const navigate = useNavigate()
 
-	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
+	const { offerId } = useParams()
 
 	const [offer, setOffer] = useState([])
 	const [userType, setUserType] = useState('RECRUITER')
@@ -104,8 +101,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			}
 		})
 
-		await Promise.all(inputList?.map((input) => createContract(input)))
-			.then(() => {})
+		await Promise.all(inputList?.map((contractInput) => createContract(contractInput)))
+			.then(() => {
+				navigate('/mypages/proposals')
+			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
 				console.log(error)
@@ -134,11 +133,15 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const handleSuggestionModalModalOpen = () => {
 		const { id, user_id, post_title, post_detail, created_at, ...offerInfo } = offer?.offer
-		const incentives = offer?.incentive?.map((item) => {
-			const { id, contract_post_id, ...info } = item
+		const incentives = offer?.incentive
+			?.map((item) => {
+				const { id, contract_post_id, ...info } = item
 
-			return info
-		})
+				return info
+			})
+			.sort((a, b) => {
+				return a?.startRank - b?.startRank
+			})
 
 		const fields = parseFields({
 			...offerInfo,
@@ -256,7 +259,6 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 				modalTitle="다른 조건으로 지원하기"
 				fieldValues={suggestionFields}
 				contractType={offer?.offer?.contract_type}
-				createContract={createContract}
 				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}
 			/>
