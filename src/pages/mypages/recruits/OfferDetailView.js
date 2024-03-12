@@ -169,7 +169,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 								<p className="form_title">계약정보</p>
 								<BasicContractInfo
 									contract={offer?.offer}
-									incentives={[offer?.incentive]}
+									incentives={offer?.incentive}
 								/>
 							</Tab.Pane>
 

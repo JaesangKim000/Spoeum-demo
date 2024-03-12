@@ -200,7 +200,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					<p className="form_title cmb-30">계약정보</p>
 					<BasicContractInfo
 						contract={offer?.offer}
-						incentives={offer?.incentive?.reverse()}
+						incentives={offer?.incentive}
 					/>
 
 					{userType === 'JOB_SEEKER' && (

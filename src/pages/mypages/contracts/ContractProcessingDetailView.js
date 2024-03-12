@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
-import { BasicContractInfo, Calendar } from '../../../components'
+import { BasicContractInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
-import { ModalContractTourList } from '../../../components/contract/ModalContractTourList'
 import moment from 'moment/moment'
 
 export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {

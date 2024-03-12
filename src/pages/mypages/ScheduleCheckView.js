@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Calendar, ScheduleInfo } from '../../components'
 
 import moment from 'moment'
@@ -16,6 +16,10 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const [contracts, setContracts] = useState([])
 	const [selectedContract, setSelectedContract] = useState(null)
 	const [contractEvents, setContractEvents] = useState([])
+
+	useEffect(() => {
+		fetchContracts()
+	}, [])
 
 	const fetchContracts = async () => {
 		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`).then(
@@ -79,6 +83,13 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const onClickEvent = (info) => {
+		const selectedEventId = info?.event?.id
+		const selectedContract = contracts?.find((item) => item?.id === selectedEventId)
+
+		setSelectedContract(selectedContract)
+	}
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -103,6 +114,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 												<Calendar
 													id="scheduleCalendar"
 													events={contractEvents}
+													onClickEvent={onClickEvent}
 												/>
 											</div>
 										</div>

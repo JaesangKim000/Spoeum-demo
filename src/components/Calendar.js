@@ -4,7 +4,7 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import bootstrap5Plugin from '@fullcalendar/bootstrap5'
 import interactionPlugin from '@fullcalendar/interaction'
 
-export const Calendar = ({ initialDate, events, ...props }) => {
+export const Calendar = ({ initialDate, events, onClickEvent, ...props }) => {
 	// const onClickDate = (info) => {
 	// 	info.dayEl.style.backgroundColor = '#FFC3C3AA'
 	// }
@@ -20,9 +20,9 @@ export const Calendar = ({ initialDate, events, ...props }) => {
 			id="scheduleCalendar"
 			className="fc fc-media-screen fc-direction-ltr fc-theme-bootstrap"
 			plugins={[dayGridPlugin, bootstrap5Plugin, interactionPlugin]}
+			locale="ko"
 			firstDay={1}
 			initialDate={initialDate}
-			locale="en"
 			initialView="dayGridMonth"
 			themeSystem="bootstrap5"
 			headerToolbar={{
@@ -34,6 +34,9 @@ export const Calendar = ({ initialDate, events, ...props }) => {
 			height="auto"
 			contentHeight="auto"
 			events={events}
+			eventClick={onClickEvent}
+			editable={true} // 사용자의 수정 가능 여부 (이벤트 추가/수정, 드래그 앤 드롭 활성화)
+			selectable={true} // 사용자의 날짜 선택 여부
 		/>
 	)
 }
