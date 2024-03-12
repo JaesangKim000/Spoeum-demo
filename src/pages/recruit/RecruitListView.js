@@ -50,7 +50,7 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 									{offers?.length}건의 공고가 당신을 찾고 있습니다.
 								</div>
 							</div>
-							{auth?.user?.user_type !== 'houseCaddie' && (
+							{auth?.user?.userType !== 'houseCaddie' && (
 								<div className="col-12 col-md-6 align-self-end cmb-10">
 									<Link
 										to={'/recruits/create/contract-type'}

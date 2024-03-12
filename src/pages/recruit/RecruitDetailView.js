@@ -219,7 +219,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					{userType === 'JOB_SEEKER' && (
 						<div className="row">
-							<div className="col-6">
+							<div className={auth?.user?.userType !== 'houseCaddie' ? 'col-6': 'col-12'}>
 								<button
 									disabled={offer?.offer?.contract_status !== 'PRE'}
 									className="btn btn-success nextPageButton"
@@ -227,7 +227,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 									현재 조건으로 지원하기
 								</button>
 							</div>
-							{auth?.user?.user_type !== 'houseCaddie' && (
+							{auth?.user?.userType !== 'houseCaddie' && (
 								<div className="col-6">
 									<button
 										disabled={offer?.offer?.contract_status !== 'PRE'}

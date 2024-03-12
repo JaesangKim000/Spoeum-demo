@@ -270,7 +270,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 							<div className="row">
 								<div
 									className={`${
-										auth?.user?.user_type === 'houseCaddie' ? 'col-12' : 'col-6'
+										auth?.user?.userType === 'houseCaddie' ? 'col-12' : 'col-6'
 									}`}>
 									<button
 										disabled={proposal?.contract?.contract_status !== 'PRE'}
@@ -279,7 +279,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										현재 조건으로 수락하기
 									</button>
 								</div>
-								{auth?.user?.user_type !== 'houseCaddie' && (
+								{auth?.user?.userType !== 'houseCaddie' && (
 									<div className="col-6">
 										<button
 											disabled={proposal?.contract?.contract_status !== 'PRE'}
