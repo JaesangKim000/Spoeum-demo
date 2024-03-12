@@ -62,9 +62,6 @@ const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
 const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 function APP() {
-	const location = useLocation()
-	const [auth, onChangeAuth] = useAuthStatus()
-
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<Routes>
