@@ -189,8 +189,8 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										{moment(offer?.tour[0]?.start_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(offer?.tour?.at(-1)?.end_at).format('YYYY-MM-DD')}{' '}
+										{moment(offer?.tour[0]?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(offer?.tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}{' '}
 										총 {offer?.tour?.length}경기
 										<button
 											className="btn btn-light form_titleSubButton text-nowrap"
@@ -218,7 +218,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					{userType === 'JOB_SEEKER' && (
 						<div className="row">
-							<div className={auth?.user?.userType !== 'houseCaddie' ? 'col-6': 'col-12'}>
+							<div
+								className={
+									auth?.user?.userType !== 'houseCaddie' ? 'col-6' : 'col-12'
+								}>
 								<button
 									disabled={offer?.offer?.contract_status !== 'PRE'}
 									className="btn btn-success nextPageButton"
