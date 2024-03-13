@@ -308,7 +308,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 												contract?.contract?.contract_type,
 											)}
 										</td>
-										<td>{contract?.target?.name}</td>
+										<td>{contract?.targetUser?.name}</td>
 										<td>
 											{!!contract?.contract_date
 												? moment(contract?.contract?.contract_date).format(

@@ -57,6 +57,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		setPaymentInfoVisible(false)
 	}
 
+	console.log(contract)
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
