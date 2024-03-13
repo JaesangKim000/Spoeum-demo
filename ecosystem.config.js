@@ -3,7 +3,7 @@ module.exports = {
 		{
 			name: 'spoeum_client_fe',
 			script: 'npm',
-			args: 'run https:start:dev',
+			args: 'run start:dev',
 			exec_mode: 'fork',
 			instances: 1,
 			env: {
