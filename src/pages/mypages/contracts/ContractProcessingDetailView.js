@@ -46,8 +46,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 	const matchContractUserType = () => {
 		const myId = auth?.user?.id
 
-		if (contract?.user_id === myId) return 'USER'
-		else if (contract?.target_user_id === myId) return 'TARGET'
+		if (contract?.user?.id === myId) return 'USER'
+		else if (contract?.targetUser?.id === myId) return 'TARGET'
 	}
 
 	const handlePaymentInfoModalModalOpen = () => {
@@ -64,7 +64,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 					<div className="row cmb-30">
 						<div className="fontSize-30 font-SB00 cmb-10">
 							{matchContractUserType() === 'USER' &&
-								`${contract?.target?.name} (${contract?.target?.phone})`}
+								`${contract?.targetUser?.name} (${contract?.targetUser?.phone})`}
 							{matchContractUserType() === 'TARGET' &&
 								`${contract?.user?.name} (${contract?.user?.phone})`}
 						</div>

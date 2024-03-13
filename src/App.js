@@ -58,7 +58,7 @@ import {
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { formInitState, RequireAuth, useAuthStatus } from './utils'
+import { formInitState, RequireAuth } from './utils'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT

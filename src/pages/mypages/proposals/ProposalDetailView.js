@@ -165,7 +165,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		const myId = auth?.user?.id
 
 		if (proposal?.user?.id === myId) return 'USER'
-		else if (proposal?.tagerUser?.id === myId) return 'TARGET'
+		else if (proposal?.targetUser?.id === myId) return 'TARGET'
 	}
 
 	const handleSuggestionModalModalOpen = () => {
