@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import { useNavigate, useParams } from 'react-router-dom'
-import { BasicContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
+import { ContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
@@ -214,8 +214,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<p className="form_title cmb-30">계약정보</p>
-					<BasicContractInfo contract={offer?.offer} incentives={offer?.incentive} />
+					<ContractInfo contract={offer?.offer} incentives={offer?.incentive} />
 
 					{userType === 'JOB_SEEKER' && (
 						<div className="row">

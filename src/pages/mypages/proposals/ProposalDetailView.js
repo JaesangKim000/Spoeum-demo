@@ -9,7 +9,7 @@ import {
 	parseFields,
 	useAuthStatus,
 } from '../../../utils'
-import { BasicContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
+import { ContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
 import moment from 'moment'
 
 export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
@@ -259,8 +259,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<p className="form_title cmb-10">계약 정보</p>
-					<BasicContractInfo
+					<ContractInfo
 						contract={proposal?.contract}
 						incentives={proposalIncentives}
 					/>

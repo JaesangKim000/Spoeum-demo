@@ -22,7 +22,7 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 				const offers =
 					contractType === 'ALL'
 						? result
-						: result?.filter((item) => item?.contract_type === contractType)
+						: result?.filter((item) => item?.offer?.contract_type === contractType)
 
 				setOffers(offers)
 			})
@@ -78,77 +78,7 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 						<div className="card">
 							<div className="card-body">
 								{offers?.length > 0
-									? offers?.map((offer) => (
-											<Link to={`/recruits/${offer?.id}`}>
-												<div className="row cmb-10">
-													<div className="col-12 col-md-8 cmb-10">
-														<p className="fontSize-14 font-R00 color-greyish-two">
-															{moment(offer?.created_at).format(
-																'YYYY-MM-DD',
-															)}{' '}
-															{offer?.user?.name}
-														</p>
-														<p className="fontSize-16 font-M00">
-															{offer?.post_title}
-														</p>
-														<p className="fontSize-14 font-R00 color-greyish-two">
-															{moment(
-																offer?.tour?.[0]?.start_at,
-															).format('YYYY-MM-DD')}{' '}
-															~{' '}
-															{moment(
-																offer?.tour?.at(-1)?.end_at,
-															).format('YYYY-MM-DD')}
-															{['single', 'long_term'].includes(
-																offer?.contract_type,
-															) && (
-																<span style={{ marginLeft: '4px' }}>
-																	(총 {offer?.tour?.length || 0}
-																	경기)
-																</span>
-															)}
-														</p>
-													</div>
-													<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
-														<p className="fontSize-20 font-M00 color-greyish-two">
-															{getMatchTypeOptions(
-																contractTypes,
-																offer?.contract_type,
-															)}
-															<br />
-															<span className="fontSize-20 font-SB00 color-warm-pink">
-																{['single', 'long_term'].includes(
-																	offer?.contract_type,
-																) && (
-																	<React.Fragment>
-																		컷통과{' '}
-																		{formattingPrice(
-																			offer?.weekly_salary,
-																		)}{' '}
-																		원
-																		<br />
-																		컷탈락{' '}
-																		{formattingPrice(
-																			offer?.weekly_salary_f,
-																		)}{' '}
-																		원
-																	</React.Fragment>
-																)}
-
-																{[
-																	'year_first_half',
-																	'year_second_half',
-																].includes(offer?.contract_type) &&
-																	`${formattingPrice(
-																		offer?.weekly_salary,
-																	)} 원`}
-															</span>
-														</p>
-													</div>
-													<div className="w-100 border-bottom cmb-10" />
-												</div>
-											</Link>
-									  ))
+									? offers?.map((offer) => <OfferListCard offer={offer} />)
 									: '공고가 없습니다.'}
 							</div>
 						</div>
@@ -156,5 +86,57 @@ export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
 				</div>
 			</div>
 		</div>
+	)
+}
+
+const OfferListCard = ({ offer, ...props }) => {
+	const { offer: offerInfo, tour, user } = offer
+
+	tour?.sort((a, b) => {
+		return new Date(a?.started_at) - new Date(b?.started_at)
+	})
+
+	return (
+		<Link to={`/recruits/${offerInfo?.id}`}>
+			<div className="row cmb-10">
+				<div className="col-12 col-md-8 cmb-10">
+					<p className="fontSize-14 font-R00 color-greyish-two">
+						{moment(offerInfo?.created_at).format('YYYY-MM-DD')}
+					</p>
+					<p className="fontSize-14 font-R00 color-greyish-two">{user?.name}</p>
+					<p className="fontSize-20 font-M00">{offerInfo?.post_title}</p>
+					<p className="fontSize-16 font-R00 color-greyish-two">
+						{moment(tour?.at(0)?.started_at).format('YYYY-MM-DD')} ~{' '}
+						{moment(tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}
+						{['single', 'long_term'].includes(offerInfo?.contract_type) && (
+							<span style={{ marginLeft: '4px' }}>
+								(총 {tour?.length || 0}
+								경기)
+							</span>
+						)}
+					</p>
+				</div>
+				<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
+					<p className="fontSize-20 font-M00 color-greyish-two">
+						{getMatchTypeOptions(contractTypes, offerInfo?.contract_type)}
+						<br />
+						<span className="fontSize-20 font-SB00 color-warm-pink">
+							{['single', 'long_term'].includes(offerInfo?.contract_type) && (
+								<React.Fragment>
+									컷통과 {formattingPrice(offerInfo?.weekly_salary)} 원
+									<br />
+									컷탈락 {formattingPrice(offerInfo?.weekly_salary_f)} 원
+								</React.Fragment>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								offerInfo?.contract_type,
+							) && `${formattingPrice(offerInfo?.weekly_salary)} 원`}
+						</span>
+					</p>
+				</div>
+				<div className="w-100 border-bottom cmb-10" />
+			</div>
+		</Link>
 	)
 }

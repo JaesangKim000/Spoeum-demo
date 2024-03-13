@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
-import { Link, useNavigate } from 'react-router-dom'
-import { ProposalCard } from '../../../components/proposal'
+import { Link } from 'react-router-dom'
+import { ProposalCard } from '../../../components'
 import { contractTypes, useAuthStatus } from '../../../utils'
 
 export const ProposalListView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
-
-	const navigate = useNavigate()
 
 	const [sentProposals, setSentProposals] = useState([])
 	const [receivedProposal, setReceivedProposal] = useState([])
