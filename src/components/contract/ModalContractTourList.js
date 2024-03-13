@@ -1,8 +1,13 @@
 import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import moment from 'moment'
+import { formattingPrice } from '../../utils'
 
 export const ModalContractTourList = ({ modalVisible, tours = [], onClose, ...props }) => {
+	tours?.sort((a, b) => {
+		return new Date(a?.started_at) - new Date(b?.started_at)
+	})
+
 	return (
 		<Modal
 			id="tourListModal"
@@ -28,19 +33,17 @@ export const ModalContractTourList = ({ modalVisible, tours = [], onClose, ...pr
 				{tours?.map((item) => (
 					<div className={`row cmb-10 challengecheckedBox kind_${item?.type}`}>
 						<div className="col">
-							<label htmlFor="ccheck_154">
-								<div className="indexScheduleBoard">
-									<div className="d-flex">
-										<div className="indexScheduleBoardDateLeftBar"></div>
-										<p className="indexScheduleBoardDate">
-											{moment(item?.start_at).format('YYYY-MM-DD')} ~
-											{moment(item?.end_at).format('YYYY-MM-DD')}
-										</p>
-									</div>
-									<p className="indexScheduleBoardTitle">{item?.name}</p>
-									<p className="indexScheduleSubtitle">총상금 {item?.purse} 원</p>
-								</div>
-							</label>
+							<div className="d-flex">
+								<div className="indexScheduleBoardDateLeftBar"></div>
+								<p className="indexScheduleBoardDate">
+									{moment(item?.started_at).format('YYYY-MM-DD')} ~
+									{moment(item?.ended_at).format('YYYY-MM-DD')}
+								</p>
+							</div>
+							<p className="indexScheduleBoardTitle">{item?.name}</p>
+							<p className="indexScheduleSubtitle">
+								총상금 {formattingPrice(item?.purse)} 원
+							</p>
 						</div>
 					</div>
 				))}

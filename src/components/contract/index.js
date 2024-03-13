@@ -1,4 +1,4 @@
-export * from './BasicContractInfo'
+export * from './ContractInfo'
 export * from './ScheduleInfo'
 
 export * from './BasicContractInfoForm'

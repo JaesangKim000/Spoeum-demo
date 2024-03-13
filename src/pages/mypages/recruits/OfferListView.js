@@ -9,7 +9,7 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const [offers, setOffers] = useState([])
-	const [contracts, setContracts] = useState([])
+	const [applies, setApplies] = useState([])
 
 	const [tabKey, setTabKey] = useState('JOB_POST')
 
@@ -32,20 +32,18 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const fetchContracts = async () => {
-		const res = await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+	const fetchApplies = async () => {
+		const res = await fetch(`${API_ENDPOINT}/contract/contract/my/apply/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const contracts = result?.filter((item) => item?.offered === true)
-
-				setContracts(contracts)
+				setApplies(result)
 			})
 			.catch((errors) => {
 				console.log(errors)
-				setContracts([])
+				setApplies([])
 			})
 	}
 
@@ -53,8 +51,9 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 		if (key === 'JOB_POST') {
 			await fetchOffers()
 		} else if (key === 'JOB_MATCH') {
-			// TODO: 구인 신청한 제안 내역 중 상태 값이 '계약전'인 경우 (구인 신청한 계약 제안 내역만)
+			await fetchApplies()
 		}
+
 		setTabKey(key)
 	}
 
@@ -102,7 +101,12 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 							<Tab.Content className="tab-content" id="myTabContent">
 								<Tab.Pane eventKey={'JOB_POST'} className="py-3">
 									{offers?.length > 0 ? (
-										offers?.map((offer) => <OfferCard offer={offer} />)
+										offers?.map((offer) => (
+											<OfferCard
+												key={offer?.offer?.id}
+												offer={offer?.offer}
+											/>
+										))
 									) : (
 										<div className="row cmb-20 position-relative">
 											<div className="card bg-white-two">
@@ -115,8 +119,13 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 								</Tab.Pane>
 
 								<Tab.Pane eventKey={'JOB_MATCH'} className="py-3">
-									{offers?.length > 0 ? (
-										offers?.map((offer) => <OfferCard offer={offer} />)
+									{applies?.length > 0 ? (
+										applies?.map((apply) => (
+											<ApplyCard
+												key={apply?.offer?.id}
+												apply={apply}
+											/>
+										))
 									) : (
 										<div className="row cmb-20 position-relative">
 											<div className="card bg-white-two">
@@ -158,6 +167,36 @@ const OfferCard = ({ offer, ...props }) => {
 						</div>
 						<div className="text-center fontSize-18 pb-3 color-spruce">
 							#{getMatchTypeOptions(contractTypes, offer?.contract_type)}
+						</div>
+					</div>
+				</div>
+			</div>
+		</Link>
+	)
+}
+
+const ApplyCard = ({ apply, ...props }) => {
+	return (
+		<Link to={`/mypages/offers/${apply?.post?.id}`}>
+			<div className="row cmb-20 position-relative">
+				<div className="col-12">
+					<div className="border bg-white-two">
+						<div className="text-center pt-3 fontSize-16 color-greyish-two">
+							{moment(apply?.post?.created_at).format('YYYY-MM-DD')}
+						</div>
+						<div className="row align-items-center">
+							<div className="col-auto w-100 text-center">
+								<span className="fontSize-20 mb-1 mt-1">{apply?.post?.post_title}</span>
+								{/*<button*/}
+								{/*	type="button"*/}
+								{/*	className="btn btn-secondary rounded-pill"*/}
+								{/*	style={{ width: '3rem' }}>*/}
+								{/*	0*/}
+								{/*</button>*/}
+							</div>
+						</div>
+						<div className="text-center fontSize-18 pb-3 color-spruce">
+							#{getMatchTypeOptions(contractTypes, apply?.post?.contract_type)}
 						</div>
 					</div>
 				</div>

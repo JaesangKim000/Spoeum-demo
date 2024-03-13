@@ -276,7 +276,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 
 					<div className="row align-items-center cmb-30">
-						<table className="table table-hover text-center">
+						<table className="table table-hover text-center" style={{overflowX: 'scroll'}}>
 							<thead>
 								<tr>
 									<th>상태</th>
@@ -308,7 +308,12 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 												contract?.contract?.contract_type,
 											)}
 										</td>
-										<td>{contract?.target?.name}</td>
+										<td>
+											{auth?.user?.id === contract?.contract?.user_id &&
+												contract?.targetUser?.name}
+											{auth?.user?.id === contract?.contract?.target_user_id &&
+												contract?.user?.name}
+										</td>
 										<td>
 											{!!contract?.contract_date
 												? moment(contract?.contract?.contract_date).format(

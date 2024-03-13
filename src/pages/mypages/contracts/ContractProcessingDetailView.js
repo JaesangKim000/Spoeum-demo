@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
-import { BasicContractInfo } from '../../../components'
+import { ContractInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
 import moment from 'moment/moment'
 
@@ -57,6 +57,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		setPaymentInfoVisible(false)
 	}
 
+	console.log(contract)
+
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
@@ -91,8 +93,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto fontSize-18 font-R00 me-2">
-										{moment(contract?.tour?.start_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(contract?.tour?.end_at).format('YYYY-MM-DD')}
+										{moment(contract?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(contract?.tour?.ended_at).format('YYYY-MM-DD')}
 										(총 1경기) {contract?.tour?.name}
 									</div>
 								</div>
@@ -111,8 +113,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 					</div>
 
-					<p className="form_title cmb-10">계약정보</p>
-					<BasicContractInfo contract={contract?.contract} incentives={contractIncentives} />
+					<ContractInfo contract={contract?.contract} incentives={contractIncentives} />
 
 					{contract?.contract_type === 'NOTPAY' && (
 						<div className="row cmt-30">

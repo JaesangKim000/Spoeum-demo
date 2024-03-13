@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Tab, Nav, Card } from 'react-bootstrap'
-import { Calendar, BasicContractInfo } from '../../components'
+import { Calendar, ContractInfo } from '../../components'
 import { useStateMachine } from 'little-state-machine'
 import { updateFormInput, useAuthStatus } from '../../utils'
 
@@ -144,7 +144,7 @@ export const MatchingCaddieDetailView = ({ API_ENDPOINT, ...props }) => {
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'CONTRACT'} className="py-3">
 								<p className="form_title cmb-30">계약정보</p>
-								<BasicContractInfo />
+								<ContractInfo />
 							</Tab.Pane>
 							<Tab.Pane eventKey={'SCHEDULE'} className="py-3">
 								<p className="form_title cmb-30">계약 중인 스케줄 정보</p>

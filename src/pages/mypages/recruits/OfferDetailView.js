@@ -3,7 +3,7 @@ import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import Modal from 'react-bootstrap/Modal'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { BasicContractInfo, ModalContractTourList } from '../../../components'
+import { ContractInfo, ModalContractTourList } from '../../../components'
 import {
 	contractTypes,
 	formattingPrice,
@@ -12,6 +12,7 @@ import {
 	userTypes,
 } from '../../../utils'
 import moment from 'moment/moment'
+import { Card } from 'react-bootstrap'
 
 export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -21,9 +22,11 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const { offerId } = useParams()
 
 	const [offer, setOffer] = useState({})
+	const [applies, setApplies] = useState([])
+	const [apply, setApply] = useState({})
+	const [contractIncentives, setContractIncentives] = useState([])
 
 	const [tabKey, setTabKey] = useState('WRITTEN')
-	const [userType, setUserType] = useState('RECRUITER')
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
 	const [tourListModalVisible, setTourListModalVisible] = useState(false)
 
@@ -38,29 +41,57 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType =
-					auth?.user?.id === offer?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
-
-				setUserType(userType)
 				setOffer(result)
 			})
 			.catch((errors) => setOffer({}))
 	}
 
 	const destroyOffer = async () => {
-		await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`, { method: 'DELETE' })
+		await fetch(`${API_ENDPOINT}/contract/offer/delete/${offerId}`, { method: 'DELETE' })
 			.then(async (response) => {
-				const result = await response.json()
-
-				if (result.success === false) throw new Error(result.massage)
-
 				navigate('/mypages/offers')
 			})
 			.catch((errors) => console.log(errors))
 	}
 
+	const fetchApplies = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/offer/apply/${offerId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				if (auth?.user?.id !== offer?.offer?.user_id) {
+					const apply = result?.find((item) => item?.offer?.user_id === auth?.user?.id)
+
+					await fetchContractIncentives(apply?.offer?.id)
+
+					setApply(apply)
+				} else {
+					setApplies(result)
+				}
+			})
+			.catch((errors) => setOffer({}))
+	}
+
+	const fetchContractIncentives = async (contractId) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/detail/incentive/${contractId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setContractIncentives(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
 	const handleOfferTabSelect = async (key) => {
-		await fetchOffer()
+		if (key === 'WRITTEN') {
+			await fetchOffer()
+		} else if (key === 'OFFER') {
+			await fetchApplies()
+		}
 
 		setTabKey(key)
 	}
@@ -84,7 +115,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 								{moment(offer?.offer?.created_at).format('YYYY-MM-DD')}
 							</div>
 						</div>
-						{userType === 'RECRUITER' && (
+						{auth?.user?.id === offer?.offer?.user_id && (
 							<div className="col-12 col-md-6 d-flex align-items-center cmb-10 mb_btn_size">
 								<button
 									className="btn btn-danger"
@@ -114,8 +145,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 						<Tab.Content className="tab-content" id="myTabContent">
 							<Tab.Pane eventKey={'WRITTEN'} className="py-3">
 								<p className="form_title cmt-10">기본정보</p>
-								<div className="card cmb-30">
-									<div className="card-body">
+								<Card className="cmb-30">
+									<Card.Body>
 										<div className="row cmt-10">
 											<div className="col-12 col-md-auto color-greyish-two">
 												계약유형
@@ -135,11 +166,11 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 													계약기간
 												</div>
 												<div className="col-12 col-md-auto">
-													{moment(offer?.tour[0]?.start_at).format(
+													{moment(offer?.tour[0]?.started_at).format(
 														'YYYY-MM-DD',
 													)}{' '}
 													~{' '}
-													{moment(offer?.tour?.at(-1)?.end_at).format(
+													{moment(offer?.tour?.at(-1)?.ended_at).format(
 														'YYYY-MM-DD',
 													)}{' '}
 													총 {offer?.tour?.length}경기
@@ -164,27 +195,26 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 												style={{ whiteSpace: 'pre' }}
 											/>
 										</div>
-									</div>
-								</div>
+									</Card.Body>
+								</Card>
 
-								<p className="form_title">계약정보</p>
-								<BasicContractInfo
+								<ContractInfo
 									contract={offer?.offer}
 									incentives={offer?.incentive}
 								/>
 							</Tab.Pane>
 
 							<Tab.Pane eventKey={'OFFER'} className="py-3">
-								{userType === 'RECRUITER' && (
+								{auth?.user?.id === offer?.offer?.user_id && (
 									<React.Fragment>
 										<p className="form_title cmt-10">
-											받은 신청 {offer?.contracts?.length}개
+											받은 신청 {applies?.length}개
 										</p>
 										<div className="row align-items-center cmb-30">
-											<div className="col-12 col-md-6 cmb-10">
-												{offer?.contracts?.map((contract) => (
+											{applies?.map((apply) => (
+												<div className="col-12 col-md-6 cmb-10">
 													<Link
-														to={`'/mypages/contract-process/${contract?.id}'`}>
+														to={`'/mypages/contract-process/${apply?.contract?.id}'`}>
 														<div className="card">
 															<div className="d-flex">
 																<div className="cardImage_caddie">
@@ -199,90 +229,126 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 																			<p className="font-R00 fontSize-13 color-greyish-two mb-1">
 																				{getMatchTypeOptions(
 																					userTypes,
-																					contract?.user
+																					apply?.user
 																						?.userType,
 																				)}
 																			</p>
 																			<p className="font-SB00 fontSize-17 color-black mb-2">
-																				이슬희
+																				{apply?.user?.name}
 																			</p>
 																		</div>
 																	</div>
 																	<p className="font-L00 fontSize-15 color-greyish-two">
 																		소속
 																		<span className="color-greyish-brown ms-2">
-																			없음
+																			{apply?.user?.club ||
+																				'없음'}
 																		</span>
 																	</p>
-																	<div>
-																		<button className="btn btn-light form_titleSubButton radius-5">
-																			제안금액 / $
-																			{formattingPrice(
-																				contract?.weekly_salary,
-																			)}{' '}
-																			원
-																		</button>
-																	</div>
-																	<p></p>
+																	{[
+																		'single',
+																		'long_term',
+																	].includes(
+																		apply?.contract
+																			?.contract_type,
+																	) && (
+																		<p className="font-L00 fontSize-16 color-greyish-two">
+																			제안한 주급
+																			<button className="btn btn-light form_titleSubButton radius-5">
+																				컷통과{' '}
+																				{formattingPrice(
+																					apply?.contract
+																						?.weekly_salary,
+																				)}{' '}
+																				원
+																			</button>
+																			<button className="btn btn-light form_titleSubButton radius-5">
+																				컷탈락{' '}
+																				{formattingPrice(
+																					apply?.contract
+																						?.weekly_salary_f,
+																				)}{' '}
+																				원
+																			</button>
+																		</p>
+																	)}
+
+																	{[
+																		'year_first_half',
+																		'year_second_half',
+																	].includes(
+																		apply?.contract
+																			?.contract_type,
+																	) && (
+																		<p className="font-L00 fontSize-16 color-greyish-two">
+																			제안한 연봉
+																			<button className="btn btn-light form_titleSubButton radius-5">
+																				{formattingPrice(
+																					apply?.contract
+																						?.weekly_salary,
+																				)}{' '}
+																				원
+																			</button>
+																		</p>
+																	)}
 																</div>
 															</div>
 														</div>
 													</Link>
-												))}
-												<Link to={`/mypages/offers/requester`}>
-													<div className="card">
-														<div className="d-flex">
-															<div className="cardImage_caddie">
-																<img
-																	src={`/images/noImg02.png`}
-																	alt="profileImage"
-																/>
-															</div>
-															<div className="card-body">
-																<div className="d-flex justify-content-between">
-																	<div>
-																		<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																			투어캐디
-																		</p>
-																		<p className="font-SB00 fontSize-17 color-black mb-2">
-																			이슬희
-																		</p>
-																	</div>
-																	<div className="pe-none">
-																		<img
-																			src={`
-																'/images/pro-main-001-like-01.png'
-															`}
-																			alt="thumbup"
-																			className="button_thumup"
-																		/>
-																	</div>
-																</div>
-																<p className="font-L00 fontSize-15 color-greyish-two">
-																	소속
-																	<span className="color-greyish-brown ms-2">
-																		없음
-																	</span>
-																</p>
-																<div>
-																	<button className="btn btn-light form_titleSubButton radius-5">
-																		제안금액 / 900,000 원
-																	</button>
-																</div>
-																<p></p>
-															</div>
-														</div>
-													</div>
-												</Link>
-											</div>
+												</div>
+											))}
+											{/*<Link to={`/mypages/proposals/1234`}>*/}
+											{/*	<div className="card">*/}
+											{/*		<div className="d-flex">*/}
+											{/*			<div className="cardImage_caddie">*/}
+											{/*				<img*/}
+											{/*					src={`/images/noImg02.png`}*/}
+											{/*					alt="profileImage"*/}
+											{/*				/>*/}
+											{/*			</div>*/}
+											{/*			<div className="card-body">*/}
+											{/*				<div className="d-flex justify-content-between">*/}
+											{/*					<div>*/}
+											{/*						<p className="font-R00 fontSize-13 color-greyish-two mb-1">*/}
+											{/*							투어캐디*/}
+											{/*						</p>*/}
+											{/*						<p className="font-SB00 fontSize-17 color-black mb-2">*/}
+											{/*							이슬희*/}
+											{/*						</p>*/}
+											{/*					</div>*/}
+											{/*					<div className="pe-none">*/}
+											{/*						<img*/}
+											{/*							src={`*/}
+											{/*					'/images/pro-main-001-like-01.png'*/}
+											{/*				`}*/}
+											{/*							alt="thumbup"*/}
+											{/*							className="button_thumup"*/}
+											{/*						/>*/}
+											{/*					</div>*/}
+											{/*				</div>*/}
+											{/*				<p className="font-L00 fontSize-15 color-greyish-two">*/}
+											{/*					소속*/}
+											{/*					<span className="color-greyish-brown ms-2">*/}
+											{/*						없음*/}
+											{/*					</span>*/}
+											{/*				</p>*/}
+											{/*				<div>*/}
+											{/*					<button className="btn btn-light form_titleSubButton radius-5">*/}
+											{/*						제안금액 / 900,000 원*/}
+											{/*					</button>*/}
+											{/*				</div>*/}
+											{/*				<p></p>*/}
+											{/*			</div>*/}
+											{/*		</div>*/}
+											{/*	</div>*/}
+											{/*</Link>*/}
 										</div>
 									</React.Fragment>
 								)}
-								{userType === 'JOB_SEEKER' && (
-									<BasicContractInfo
-										contract={offer?.contracts?.find(
-											(contract) => contract?.user_id === auth?.user?.id,
-										)}
+								{auth?.user?.id !== offer?.offer?.user_id && (
+									<ContractInfo
+										contract={apply?.offer}
+										incentives={contractIncentives}
 									/>
 								)}
 							</Tab.Pane>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import { useNavigate, useParams } from 'react-router-dom'
-import { BasicContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
+import { ContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
@@ -20,14 +20,14 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const { offerId } = useParams()
 
 	const [offer, setOffer] = useState([])
-	const [userType, setUserType] = useState('RECRUITER')
+	const [isApplied, setIsApplied] = useState(false)
 	const [tourListVisible, setTourListVisible] = useState(false)
 	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const [suggestionFields, setSuggestionFields] = useState({})
 
 	useEffect(() => {
-		fetchOffer()
+		Promise.all([fetchOffer(), fetchApplies()])
 	}, [])
 
 	const fetchOffer = async () => {
@@ -37,13 +37,23 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType =
-					auth?.user?.id === result?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
-
 				setOffer(result)
-				setUserType(userType)
 			})
 			.catch((errors) => setOffer([]))
+	}
+
+	const fetchApplies = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/offer/apply/${offerId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const applies = result?.filter((item) => item?.offer?.user_id)
+
+				applies?.length > 0 && setIsApplied(true)
+			})
+			.catch((errors) => setOffer({}))
 	}
 
 	const createContract = async ({ incentives, ...input }) => {
@@ -169,7 +179,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
 						{moment(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
-						{offer?.offer?.user?.name} ({offer?.offer?.user?.phone})
+						{offer?.user?.name} ({offer?.user?.phone})
 					</div>
 					<p className="form_title cmt-10">기본정보</p>
 					<Card className="cmb-30">
@@ -189,8 +199,8 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										{moment(offer?.tour[0]?.start_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(offer?.tour?.at(-1)?.end_at).format('YYYY-MM-DD')}{' '}
+										{moment(offer?.tour[0]?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(offer?.tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}{' '}
 										총 {offer?.tour?.length}경기
 										<button
 											className="btn btn-light form_titleSubButton text-nowrap"
@@ -214,12 +224,14 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<p className="form_title cmb-30">계약정보</p>
-					<BasicContractInfo contract={offer?.offer} incentives={offer?.incentive} />
+					<ContractInfo contract={offer?.offer} incentives={offer?.incentive} />
 
-					{userType === 'JOB_SEEKER' && (
+					{auth?.user?.id !== offer?.offer?.user_id && !isApplied && (
 						<div className="row">
-							<div className={auth?.user?.userType !== 'houseCaddie' ? 'col-6': 'col-12'}>
+							<div
+								className={
+									auth?.user?.userType !== 'houseCaddie' ? 'col-6' : 'col-12'
+								}>
 								<button
 									disabled={offer?.offer?.contract_status !== 'PRE'}
 									className="btn btn-success nextPageButton"
