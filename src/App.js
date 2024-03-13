@@ -53,6 +53,7 @@ import {
 	PaymentCompletedView,
 	RecruitAnnualTypeSelectView,
 	AnnualRecruitInfoFormView,
+	SponsorshipListView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -81,6 +82,10 @@ function APP() {
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
+					<Route
+						path="/sponsorship"
+						element={<SponsorshipListView API_ENDPOINT={API_ENDPOINT} />}
+					/>
 
 					<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />

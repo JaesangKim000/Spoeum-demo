@@ -1,15 +1,27 @@
 import React, { useEffect, useState } from 'react'
-import Tab from 'react-bootstrap/Tab'
-import Nav from 'react-bootstrap/Nav'
-import Modal from 'react-bootstrap/Modal'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
+import { Tab, Nav, Modal, Card } from 'react-bootstrap'
 import moment from 'moment/moment'
+import { REG_PHONE } from '../../utils'
 
 export const SponsorshipListView = ({ ...props }) => {
+	const [sponsorshipInquiries, setSponsorshipInquiries] = useState([])
+
 	const [tabKey, setTabKey] = useState('LIST')
 	const [searchKeyword, setSearchKeyword] = useState('')
+	const [selectedInquiry, setSelectedInquiry] = useState({})
+	const [confirmFormVisible, setConfirmFormVisible] = useState(false)
 
-	const handleSponsorshipTabSelect = (key) => {
+	const fetchSponsorshipInquiries = async () => {}
+
+	const confirmSponsorshipInquiry = async () => {}
+
+	const handleSponsorshipTabSelect = async (key) => {
+		if (key === 'LIST') {
+			await fetchSponsorshipInquiries()
+		}
+
 		setTabKey(key)
 	}
 
@@ -17,7 +29,16 @@ export const SponsorshipListView = ({ ...props }) => {
 		setSearchKeyword(event.target.value)
 	}
 
-	const searchSponsorship = async (event) => {}
+	const searchSponsorshipInquiry = async (event) => {}
+
+	const handleConfirmModalOpen = (inquiry) => (event) => {
+		setSelectedInquiry(inquiry)
+		setConfirmFormVisible(true)
+	}
+	const handleConfirmModalClose = () => {
+		setSelectedInquiry({})
+		setConfirmFormVisible(false)
+	}
 
 	return (
 		<div className="wrap traning_page">
@@ -51,15 +72,17 @@ export const SponsorshipListView = ({ ...props }) => {
 
 							<Tab.Pane eventKey={'LIST'} className="py-3">
 								<div className="row align-items-center cmb-30">
-									<div className="col-1">
-										<button className="btn btn-lg btn-secondary btnDownload">
-											문의 접수
-										</button>
+									<div className="col-12 col-md-2">
+										<Link to="/sponsorship/create">
+											<button className="btn btn-lg btn-secondary btnDownload">
+												문의 접수
+											</button>
+										</Link>
 									</div>
 
-									<div className="col-6">
-										<div className="card py-0">
-											<div className="card-body" style={{ padding: '1rem' }}>
+									<div className="col-12 col-md-6">
+										<Card className="py-0">
+											<Card.Body style={{ padding: '1rem' }}>
 												<div className="row align-items-center">
 													<div className="col">
 														<input
@@ -73,14 +96,14 @@ export const SponsorshipListView = ({ ...props }) => {
 													</div>
 													<div
 														className="col-auto"
-														onClick={searchSponsorship}>
+														onClick={searchSponsorshipInquiry}>
 														<i
 															className="fas fa-search color-white-three"
 															aria-hidden="true"></i>
 													</div>
 												</div>
-											</div>
-										</div>
+											</Card.Body>
+										</Card>
 									</div>
 								</div>
 
@@ -98,9 +121,9 @@ export const SponsorshipListView = ({ ...props }) => {
 												<th>작성일</th>
 											</tr>
 										</thead>
-										<tbody id="pointTableBody">
-											{sponsorship?.map((item) => (
-												<tr>
+										<tbody id="inquiryTableBody">
+											{sponsorshipInquiries?.map((item) => (
+												<tr onClick={handleConfirmModalOpen(item)}>
 													<th></th>
 													<th></th>
 													<th></th>
@@ -121,6 +144,105 @@ export const SponsorshipListView = ({ ...props }) => {
 					</Tab.Container>
 				</div>
 			</div>
+
+			<ModalConfirmPhone
+				modalVisible={confirmFormVisible}
+				onClose={handleConfirmModalClose}
+			/>
 		</div>
+	)
+}
+
+const ModalConfirmPhone = ({ modalVisible, onClose, ...props }) => {
+	const { register, getValues, setError, reset, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
+
+	const onSubmit = async (data) => {
+		console.log('onSubmit', data)
+	}
+
+	const onInvalid = (errors) => {
+		console.log('onInvalid', errors)
+	}
+
+	return (
+		<Modal
+			id="payModal"
+			backdrop="static"
+			centered={true}
+			tabIndex="-1"
+			aria-labelledby="payModalLabel"
+			aria-hidden="true"
+			show={modalVisible}
+			onHide={onClose}>
+			<Modal.Header className="border-0">
+				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
+					연락처 확인
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<p className="fontSize-20 font-L00 color-greyish-brown">
+					문의 글을 등록 시 입력한 연락처의 전체를 입력해주세요.
+				</p>
+
+				<div>
+					<form onSubmit={handleSubmit(onSubmit, onInvalid)}>
+						<label htmlFor="phoneNumber" className="form-label">
+							* 휴대폰 번호
+						</label>
+						<div className="d-flex justify-content-between align-items-end cmb-30 w-100">
+							<div className="w-100 me-2">
+								<div className="d-flex align-items-center inputText pe-0">
+									<input
+										type="tel"
+										id="phoneNumber"
+										name="prePw"
+										className="form-control underbarInput"
+										{...register('phone', {
+											required: true,
+											pattern: {
+												value: REG_PHONE,
+												message: '휴대폰 번호를 정확히 입력하세요.',
+											},
+											onChange: (event) => {
+												event.target.value = event.target.value
+													.replace(/[^0-9]/g, '')
+													.replace(
+														/^(\d{0,3})(\d{0,4})(\d{0,4})$/g,
+														'$1-$2-$3',
+													)
+													.replace(/(\-{1,2})$/g, '')
+											},
+										})}
+									/>
+								</div>
+							</div>
+						</div>
+
+						<div className="row cmb-20">
+							<div className="col-6">
+								<button
+									type="button"
+									aria-label="Close"
+									className="btn btn-danger registerNextButton w-100 pb-3 pt-3 cmb-10"
+									onClick={onClose}>
+									취소
+								</button>
+							</div>
+							<div className="col-6">
+								<button
+									type="submit"
+									className="btn btn-dark registerNextButton w-100 pb-3 pt-3 cmb-10"
+									onClick={() => {}}>
+									확인
+								</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</Modal.Body>
+		</Modal>
 	)
 }

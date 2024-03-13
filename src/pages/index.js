@@ -12,3 +12,5 @@ export * from './board'
 
 export * from './payment'
 export * from './point'
+
+export * from './sponsorship'
