@@ -1,3 +1,50 @@
+import { convertObjectPropertiesSnakeCaseToCamelCase, convertSnakeCaseToCamelCase } from './prams'
+import isArray from 'lodash/isArray'
+
+export const formInitState = {
+	contractInput: {
+		userId: '',
+		targetUserId: '',
+		contractGroupId: '',
+		contractType: '',
+		isTaxIncluded: true,
+		isIncentiveTaxIncluded: true,
+		weeklySalary: 0,
+		weeklySalaryF: 0,
+		percentage: 0,
+		expenseReimbursementJeju: 0,
+		wearSponsoredHat: true,
+		contractStatus: 'PRE',
+		etc: 'string',
+		tourId: '',
+	},
+	offerInput: {
+		userId: '',
+		contractType: '',
+		isTaxIncluded: true,
+		isIncentiveTaxIncluded: true,
+		weeklySalary: 0,
+		weeklySalaryF: 0,
+		percentage: 0,
+		expenseReimbursementJeju: 0,
+		wearSponsoredHat: true,
+		contractStatus: 'PRE',
+		postTitle: '',
+		postDetail: '',
+		tours: [], //  ['tourId', ...]
+		incentive: [],
+	},
+}
+
+// actions
+export const initFormState = (state, payload) => {
+	return { ...formInitState }
+}
+
+export const updateFormInput = (state, payload) => {
+	return { ...state, ...payload }
+}
+
 // refExp
 export const REG_EMAIL =
 	/^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i
@@ -62,4 +109,32 @@ export const validateInput = (target, prop) => {
           }
       `)
 	}
+}
+
+export const parseFields = (obj) => {
+	if (!obj) return {}
+
+	const fields = {}
+
+	for (const [key, value] of Object.entries(obj)) {
+		const camelCaseKey = convertSnakeCaseToCamelCase(key)
+
+		if (!isEmpty(value)) {
+			if (typeof value === 'boolean') {
+				fields[camelCaseKey] = value.toString()
+			} else if (typeof value === 'object' && !('value' in value)) {
+				if (isArray(value)) {
+					fields[key] = value?.map((item) =>
+						convertObjectPropertiesSnakeCaseToCamelCase(item),
+					)
+				} else {
+					fields[key] = convertObjectPropertiesSnakeCaseToCamelCase(value)
+				}
+			} else {
+				fields[camelCaseKey] = value
+			}
+		}
+	}
+
+	return fields
 }

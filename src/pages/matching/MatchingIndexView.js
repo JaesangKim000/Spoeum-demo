@@ -2,7 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar } from '../../components'
 import { Accordion } from 'react-bootstrap'
-import { FETCH_HEADER_OPTIONS, getMatchTypeOptions, useAuthStatus, userTypes } from '../../utils'
+import {
+	contractTypes,
+	FETCH_HEADER_OPTIONS,
+	formattingPrice,
+	getMatchTypeOptions,
+	useAuthStatus,
+	userTypes,
+} from '../../utils'
+import moment from 'moment'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -10,18 +18,20 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [players, setPlayers] = useState([])
 	const [caddies, setCaddies] = useState([])
 	const [favoredUserIds, setFavoredUserIds] = useState([])
+	const [tours, setTours] = useState([])
+	const [offers, setOffers] = useState([])
 
 	useEffect(() => {
 		fetchUserInfo()
 
-		if (['tourPro', 'agency'].includes(auth.user.userType)) fetchTourCaddies()
-		if (['tourCaddie', 'houseCaddie'].includes(auth.user.userType)) fetchPlayers()
+		if (['tourPro', 'agency'].includes(auth?.user?.userType)) fetchTourCaddies()
+		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType)) fetchPlayers()
 
-		fetchFavoredUserIds()
+		Promise.all([fetchFavoredUserIds(), fetchTours(), fetchOffers()])
 	}, [])
 
 	const fetchUserInfo = async () => {
-		return await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}`)
+		return await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -57,7 +67,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const fetchFavoredUserIds = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -68,6 +78,54 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 				setFavoredUserIds(ids)
 			})
 			.catch((errors) => setFavoredUserIds([]))
+	}
+
+	const fetchTours = async () =>
+		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				const color = (type) => {
+					if (type === 'KPGA') return '#6495ed'
+					else if (type === 'KLPGA') return '#ecdae3'
+				}
+
+				const tours = result.map((item) => {
+					return {
+						id: item.id,
+						seq: item.id,
+						title: item.name,
+						start: item.startedAt,
+						end: item.endedAt,
+						color: color(item.type),
+					}
+				})
+				setTours(tours)
+			})
+			.catch((errors) => console.log(errors))
+
+	const fetchOffers = async (contractType = 'ALL') => {
+		await fetch(`${API_ENDPOINT}/contract/offer/list`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const offers =
+					contractType === 'ALL'
+						? result
+						: result?.filter((item) => item?.contract_type === contractType)
+
+				setOffers(offers)
+			})
+			.catch((errors) => {
+				console.log(errors)
+				setOffers([])
+			})
 	}
 
 	const searchUser = () => {}
@@ -109,7 +167,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 							{/*full calendar*/}
 							<div className="card card-boxShadow h-100">
 								<div className="card-body">
-									<Calendar events={[]} />
+									<Calendar events={tours} />
 								</div>
 							</div>
 						</div>
@@ -143,7 +201,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					{['tourPro', 'agency'].includes(auth.user.userType) && (
+					{['tourPro', 'agency'].includes(auth?.user?.userType) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -215,7 +273,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					)}
 
-					{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) && (
+					{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) && (
 						<div className="row cmb-30">
 							<div className="col-12 col-md-6 cmb-10">
 								<div className="card card-link">
@@ -330,13 +388,14 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						<div className="col-12 col-md">
 							<p className="neoR00_18_rouge">
 								이달의 추천{' '}
-								{['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+								{['tourPro', 'agency'].includes(auth?.user?.userType) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) &&
 									'프로'}
 							</p>
 							<p className="neoM00_25_greyish-brown">
-								아직 {['tourPro', 'agency'].includes(auth.user.userType) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+								아직{' '}
+								{['tourPro', 'agency'].includes(auth?.user?.userType) && '캐디'}
+								{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) &&
 									'프로'}
 								를 구하지 못했다면?{' '}
 								<span className="neoR00_18_rouge mobiletxt">지금 계약 가능!</span>
@@ -345,7 +404,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						{['tourPro', 'agency'].includes(auth.user.userType) &&
+						{['tourPro', 'agency'].includes(auth?.user?.userType) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
 									<React.Fragment>
@@ -549,7 +608,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 								</div>
 							))}
 
-						{['tourCaddie', 'houseCaddie'].includes(auth.user.userType) &&
+						{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) &&
 							(players.length > 0 ? (
 								players.map((player) => (
 									<React.Fragment>
@@ -720,7 +779,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 
 					{/*<div className="d-flex justify-content-center cmb-30">*/}
-					{/*	{['tourPro', 'agency'].includes(auth.auth.user.userType) && (*/}
+					{/*	{['tourPro', 'agency'].includes(auth.auth?.user?.userType) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
@@ -729,7 +788,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					{/*		</Link>*/}
 					{/*	)}*/}
 
-					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.auth.user.userType) && (*/}
+					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.auth?.user?.userType) && (*/}
 					{/*		<Link*/}
 					{/*			to="agency_caddie_list_001.php"*/}
 					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
@@ -741,12 +800,70 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 
 					{/*구인공고 리스트*/}
 					<p className="indexScheduleTitle">구인공고 리스트</p>
-					{/*[D] 공고내용 없는 경우*/}
 					<div className="card cmb-30">
 						<div className="card-body">
-							<div className="text-center">공고가 없습니다.</div>
+							{offers?.length > 0 ? (
+								offers?.map((offer) => (
+									<Link to={`/recruits/${offer?.id}`} key={offer?.id}>
+										<div className="row cmb-10">
+											<div className="col-12 col-md-8 cmb-10">
+												<p className="fontSize-14 font-R00 color-greyish-two">
+													{moment(offer?.created_at).format('YYYY-MM-DD')}{' '}
+													{offer?.user?.name}
+												</p>
+												<p className="fontSize-16 font-M00">
+													{offer?.post_title}
+												</p>
+												<p className="fontSize-14 font-R00 color-greyish-two">
+													메뉴톡 KPGA 오픈
+												</p>
+											</div>
+											<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
+												<p className="fontSize-20 font-M00 color-greyish-two">
+													{getMatchTypeOptions(
+														contractTypes,
+														offer?.contract_type,
+													)}{' '}
+													<span className="fontSize-20 font-SB00 color-warm-pink">
+														{['single', 'long_term'].includes(
+															offer?.contract_type,
+														) && (
+															<React.Fragment>
+																컷통과{' '}
+																{formattingPrice(
+																	offer?.weekly_salary,
+																)}{' '}
+																원
+																<br />
+																컷탈락{' '}
+																{formattingPrice(
+																	offer?.weekly_salary_f,
+																)}{' '}
+																원
+															</React.Fragment>
+														)}
+
+														{[
+															'year_first_half',
+															'year_second_half',
+														].includes(offer?.contract_type) &&
+															`${formattingPrice(
+																offer?.weekly_salary,
+															)} 원`}
+													</span>
+												</p>
+											</div>
+
+											<div className="w-100 border-bottom"></div>
+										</div>
+									</Link>
+								))
+							) : (
+								<div className="text-center">공고가 없습니다.</div>
+							)}
 						</div>
 					</div>
+
 					{/*[D] 공고내용 있는 경우*/}
 					{/*<div className="card cmb-30">*/}
 					{/*	<div className="card-body">*/}

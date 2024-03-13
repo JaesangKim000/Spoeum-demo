@@ -1,193 +1,348 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { Card } from 'react-bootstrap'
+import { useNavigate, useParams } from 'react-router-dom'
+import { BasicContractInfo, ModalSuggestionForm, ModalContractTourList } from '../../components'
+import {
+	contractTypes,
+	FETCH_HEADER_OPTIONS,
+	getMatchTypeOptions,
+	parseFields,
+	useAuthStatus,
+} from '../../utils'
+import moment from 'moment'
+import Modal from 'react-bootstrap/Modal'
 
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
+	const navigate = useNavigate()
+
+	const { offerId } = useParams()
+
+	const [offer, setOffer] = useState([])
+	const [userType, setUserType] = useState('RECRUITER')
+	const [tourListVisible, setTourListVisible] = useState(false)
+	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
+	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
+	const [suggestionFields, setSuggestionFields] = useState({})
+
+	useEffect(() => {
+		fetchOffer()
+	}, [])
+
+	const fetchOffer = async () => {
+		await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const userType =
+					auth?.user?.id === result?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
+
+				setOffer(result)
+				setUserType(userType)
+			})
+			.catch((errors) => setOffer([]))
+	}
+
+	const createContract = async ({ incentives, ...input }) => {
+		await fetch(`${API_ENDPOINT}/contract/contract`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (incentives?.length > 0) {
+					const incentivesInput = incentives?.map((item) => {
+						return {
+							...item,
+							contractId: result?.id,
+							contractGroupId: result?.contract_group_id,
+						}
+					})
+
+					await createContractIncentives(incentivesInput)
+				}
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const createContractIncentives = async (input) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const createContractList = async (input) => {
+		const inputList = offer?.tour?.map((item) => {
+			if (offer?.offer?.contract_type === 'long_term') {
+				return {
+					...input,
+					tourId: item?.id,
+					contractGroupId: `${input?.userId}${Date.now()}`,
+				}
+			} else if (offer?.offer?.contract_type === 'single') {
+				return { ...input, tourId: item?.id }
+			} else {
+				return { input }
+			}
+		})
+
+		await Promise.all(inputList?.map((contractInput) => createContract(contractInput)))
+			.then(() => {
+				navigate('/mypages/proposals')
+			})
+			.catch((error) => {
+				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
+			})
+	}
+
+	const applyOffer = async () => {
+		const { user_id, post_title, post_detail, ...offerInfo } = offer
+		const contractInput = parseFields(offerInfo)
+
+		const input = {
+			...contractInput,
+			userId: auth?.user?.id,
+			targetUserId: user_id,
+			contractType: 'PRE',
+		}
+
+		await createContract(input).then(() => {
+			// TODO : 지원 성공 안내
+			handleApplyModalModalClose()
+		})
+	}
+
+	const handleTourListModalModalOpen = () => setTourListVisible(true)
+	const handleTourListModalModalClose = () => setTourListVisible(false)
+
+	const handleSuggestionModalModalOpen = () => {
+		const { id, user_id, post_title, post_detail, created_at, ...offerInfo } = offer?.offer
+		const incentives = offer?.incentive
+			?.map((item) => {
+				const { id, contract_post_id, ...info } = item
+
+				return info
+			})
+			.sort((a, b) => {
+				return a?.startRank - b?.startRank
+			})
+
+		const fields = parseFields({
+			...offerInfo,
+			incentives,
+			userId: auth?.user?.id,
+			targetUserId: user_id,
+			postId: id,
+		})
+
+		setSuggestionFields(fields)
+		setSuggestionModalVisible(true)
+	}
+	const handleSuggestionModalModalClose = () => {
+		setSuggestionFields({})
+		setSuggestionModalVisible(false)
+	}
+
+	const handleApplyModalModalOpen = () => setApplyOfferVisible(true)
+	const handleApplyModalModalClose = () => setApplyOfferVisible(false)
+
 	return (
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="fontSize-30 font-SB00 cmb-10">re_test_01</div>
+					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-						2023-10-08 / 김진성 (01050238680)
+						{moment(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
+						{offer?.offer?.user?.name} ({offer?.offer?.user?.phone})
 					</div>
 					<p className="form_title cmt-10">기본정보</p>
-					<div className="card cmb-30">
-						<div className="card-body">
-							<div className="row">
-								<div className="col-12 col-md-auto color-greyish-two">모집캐디</div>
-								<div className="col-12 col-md-auto">투어캐디</div>
-							</div>
+					<Card className="cmb-30">
+						<Card.Body>
 							<div className="row cmt-10">
 								<div className="col-12 col-md-auto color-greyish-two">계약유형</div>
-								<div className="col-12 col-md-auto">단일계약</div>
-							</div>
-							<div className="row cmt-10">
-								<div className="col-12 col-md-auto color-greyish-two">계약기간</div>
 								<div className="col-12 col-md-auto">
-									2023-11-02 ~ 2023-11-05 총1경기
-									<button
-										className="btn btn-light form_titleSubButton text-nowrap"
-										type="button"
-										data-bs-toggle="modal"
-										data-bs-target="#challengeListModal">
-										대회목록보기
-									</button>
+									{getMatchTypeOptions(
+										contractTypes,
+										offer?.offer?.contract_type,
+									)}
 								</div>
 							</div>
+							{['single', 'long_term'].includes(offer?.offer?.contract_type) && (
+								<div className="row cmt-10">
+									<div className="col-12 col-md-auto color-greyish-two">
+										계약기간
+									</div>
+									<div className="col-12 col-md-auto">
+										{moment(offer?.tour[0]?.start_at).format('YYYY-MM-DD')} ~{' '}
+										{moment(offer?.tour?.at(-1)?.end_at).format('YYYY-MM-DD')}{' '}
+										총 {offer?.tour?.length}경기
+										<button
+											className="btn btn-light form_titleSubButton text-nowrap"
+											type="button"
+											onClick={handleTourListModalModalOpen}>
+											대회목록보기
+										</button>
+									</div>
+								</div>
+							)}
 							<div className="row cmt-10">
 								<div className="col-12 col-md-auto color-greyish-two">공고내용</div>
-								<div className="col-12 col-md-auto"></div>
+								<div
+									className="col-12 col-md-auto"
+									dangerouslySetInnerHTML={{
+										__html: offer?.offer?.post_detail,
+									}}
+									style={{ whiteSpace: 'pre' }}
+								/>
 							</div>
+						</Card.Body>
+					</Card>
 
-							{/*<div className="row cmt-10">*/}
-							{/*    <div className="col-12 col-md-auto color-greyish-two">기타사항</div>*/}
-							{/*    <div className="col-12 col-md-auto">없음</div>*/}
-							{/*</div>*/}
+					<p className="form_title cmb-30">계약정보</p>
+					<BasicContractInfo contract={offer?.offer} incentives={offer?.incentive} />
+
+					{userType === 'JOB_SEEKER' && (
+						<div className="row">
+							<div className={auth?.user?.userType !== 'houseCaddie' ? 'col-6': 'col-12'}>
+								<button
+									disabled={offer?.offer?.contract_status !== 'PRE'}
+									className="btn btn-success nextPageButton"
+									onClick={handleApplyModalModalOpen}>
+									현재 조건으로 지원하기
+								</button>
+							</div>
+							{auth?.user?.userType !== 'houseCaddie' && (
+								<div className="col-6">
+									<button
+										disabled={offer?.offer?.contract_status !== 'PRE'}
+										className="btn btn-primary nextPageButton"
+										onClick={handleSuggestionModalModalOpen}>
+										다른 조건으로 지원하기
+									</button>
+								</div>
+							)}
 						</div>
-					</div>
-					<p className="form_title">계약정보 (투어캐디모집정보)</p>
-					<div className="card cmb-30">
-						<div className="row border">
-							{/*<div className="col">*/}
-							<div className="row">
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10 cm-border-right">
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											임금 세금포함 여부
-											<span style={{ fontSize: '0.875rem' }}>
-												원천징수3.3%
-											</span>
-										</div>
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											세후
-										</div>
-									</div>
-								</div>
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											인센티브 세금포함 여부
-											<span style={{ fontSize: '0.875rem' }}>
-												원천징수,협회별 특별회비(KLPGA: 6%, KPGA: 6.7%)
-											</span>
-										</div>
-										<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											세전
-										</div>
-									</div>
-								</div>
+					)}
+				</div>
+			</div>
+
+			<ModalContractTourList
+				modalVisible={tourListVisible}
+				tours={offer?.tour}
+				onClose={handleTourListModalModalClose}
+			/>
+
+			<ModalApplyOffer
+				modalVisible={applyOfferVisible}
+				applyOffer={applyOffer}
+				onClose={handleApplyModalModalClose}
+			/>
+
+			<ModalSuggestionForm
+				modalVisible={suggestionModalVisible}
+				modalTitle="다른 조건으로 지원하기"
+				fieldValues={suggestionFields}
+				contractType={offer?.offer?.contract_type}
+				createContractList={createContractList}
+				onClose={handleSuggestionModalModalClose}
+			/>
+		</div>
+	)
+}
+
+const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
+	const [agreeChecked, setAgreeChecked] = useState(false)
+
+	const onClickAgreeCheck = (event) => {
+		setAgreeChecked(event.target.checked)
+	}
+
+	return (
+		<Modal
+			id="applyContract"
+			show={modalVisible}
+			size="lg"
+			backdrop="static"
+			tabIndex={-1}
+			centered
+			aria-labelledby="applyContract"
+			aria-hidden="true"
+			className="wrap register_page form_page re_form">
+			<Modal.Header class="border-0">
+				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
+					지원하기
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<div className="request_checkbox_outer">
+					<input
+						type="checkbox"
+						id="request_agree"
+						checked={agreeChecked}
+						onClick={onClickAgreeCheck}
+						className="d-none request_checkbox cmb-30"
+					/>
+					<label htmlFor="request_agree" className="w-100">
+						<div className="row align-items-center cmb-20">
+							<div className="col cmb-10">
+								<p
+									className="fontSize-28 font-L00 color-greyish-brown me-2"
+									style={{ wordBreak: 'keep-all' }}>
+									상대 정보와 구인 제안서를 모두 확인했으며,
+								</p>
+								<p className="fontSize-28 font-M00 color-greyish-brown">
+									구인 내용에 동의합니다.
+								</p>
 							</div>
-							<div className="row">
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10 cm-border-right">
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											임금 지급 방식
-										</div>
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											경기당
-										</div>
-									</div>
-								</div>
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											주급
-										</div>
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-spruce text-lg-end text-sm-left">
-											900,000원
-										</div>
-									</div>
-								</div>
-							</div>
-							<div className="row">
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10 cm-border-right">
-										<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											인센티브
-										</div>
-										<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											우승: 10%, TOP2~10: 5%, CUT 통과: 0%
-										</div>
-									</div>
-								</div>
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											업무 외 비용
-										</div>
-										<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											제주 대회 출전시: 300,000원
-										</div>
-									</div>
-								</div>
-							</div>
-							<div className="row">
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10 cm-border-right">
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											입회년도
-										</div>
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left"></div>
-									</div>
-								</div>
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											선수 스폰서 모자 착용 가능 여부
-										</div>
-										<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											미착용
-										</div>
-									</div>
-								</div>
-							</div>
-							<div className="row">
-								<div className="col-12 col-md-6 cm-border-right">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											미팅 희망 시간
-											<span style={{ fontSize: '0.875rem' }}>
-												티타임 전 기준
-											</span>
-										</div>
-										<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											90분
-										</div>
-									</div>
-								</div>
-								<div className="col-12 col-md-6">
-									<div className="row mbcmb-10">
-										<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-											미팅 장소
-										</div>
-										<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-											골프연습장
-										</div>
-									</div>
-								</div>
+							<div className="col-auto cmb-10">
+								<div className="request_checkbox_img" />
 							</div>
 						</div>
+					</label>
+
+					<div className="fontSize-20 font-L00 color-greyish-brown cmb-30">
+						<p>구인자에게 제안서가 발송됩니다.</p>
+						<p>정말 진행하시겠습니까?</p>
 					</div>
+
 					<div className="row">
-						<div className="col-6">
+						<div className="col-12 col-md-6">
 							<button
-								className="btn btn-success nextPageButton"
-								data-bs-toggle="modal"
-								data-bs-target="#offeracceptModal">
-								현재 조건으로 지원하기
+								type="button"
+								className="btn btn-danger pb-4 pt-4 w-100 cmb-10"
+								onClick={onClose}>
+								취소
 							</button>
 						</div>
-						<div className="col-6">
+						<div className="col-12 col-md-6">
 							<button
-								className="btn btn-primary nextPageButton"
-								data-bs-toggle="modal"
-								data-bs-target="#reofferModal"
-								onclick="reoffer(139)">
-								다른 조건으로 지원하기
+								id="noticeaccept"
+								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
+								disabled={!agreeChecked}
+								onClick={applyOffer}>
+								확인
 							</button>
 						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			</Modal.Body>
+		</Modal>
 	)
 }

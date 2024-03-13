@@ -5,8 +5,25 @@ export const userTypes = [
 	{ label: '에이전시', value: 'agency' },
 ]
 
-export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) =>
-	types.find((type) => type[options.valueProp] === currentType)
+// contract
+export const contractTypes = [
+	{ label: '단일계약', value: 'single' },
+	{ label: '장기계약', value: 'long_term' },
+	{ label: '상반기 연봉계약', value: 'year_first_half' },
+	{ label: '하반기 연봉계약', value: 'year_second_half' },
+]
+
+export const contractStatusTypes = [
+	{ label: '계약전', value: 'PRE' },
+	{ label: '계약중', value: 'PROCEEDING' },
+	{ label: '계약취소', value: 'CANCEL' },
+	{ label: '미입금', value: 'NOTPAY' },
+	{ label: '입금완료', value: 'END' },
+]
+
+export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) => {
+	return types.find((type) => type[options.valueProp] === currentType)?.label
+}
 
 export const parseStringToBool = (value) => {
 	if (value && typeof value === 'string') {

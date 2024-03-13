@@ -3,27 +3,19 @@ import { useFieldArray, useForm } from 'react-hook-form'
 import {
 	changeStyleColor,
 	formattingPrice,
-	getFileExt,
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
-	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
-import { useNavigate } from 'react-router-dom'
 
 export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
-	const [auth, onChangeAuthStatus] = useAuthStatus()
-
-	const navigate = useNavigate()
-
 	const [clubs, setClubs] = useState([])
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
 	const {
 		control,
 		register,
-		getValues,
 		setValue,
 		watch,
 		handleSubmit,
@@ -49,10 +41,6 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	useEffect(() => {
-		if (auth.isAuthentication) {
-			navigate('/')
-		}
-
 		fetchClubs()
 	}, [])
 
@@ -216,36 +204,36 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 									<div className="row cmt-20 cmb-20">
 										<div className="col cmb-10">
 											<input
-												id="rgTour_paymentTax_1"
+												id="is_weekly_1"
 												type="radio"
 												className="btn-check"
 												autoComplete="off"
 												value="true"
-												{...register('isSalaryTaxIncluded', {
+												{...register('isWeekly', {
 													required: true,
 												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTax_1">
-												세전
+												htmlFor="is_weekly_1">
+												주급
 											</label>
 										</div>
 										<div className="col cmb-10">
 											<input
-												id="rgTour_paymentTax_2"
+												id="is_weekly_2"
 												type="radio"
 												className="btn-check"
 												autoComplete="off"
 												value="false"
-												{...register('isSalaryTaxIncluded', {
+												{...register('isWeekly', {
 													required: true,
 												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgTour_paymentTax_2">
-												세후
+												htmlFor="is_weekly_2">
+												연간계약
 											</label>
 										</div>
 									</div>
@@ -412,8 +400,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_1">
-												세전
-												<p>(상금 표시액)</p>
+												상금 표시액
 											</label>
 										</div>
 										<div className="col">
@@ -429,8 +416,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 											<label
 												className="btn btn-light btn-whiteShadow"
 												htmlFor="rgTour_incentiveTax_2">
-												세후
-												<p>(실 수령액)</p>
+												상금 실수령액
 											</label>
 										</div>
 									</div>

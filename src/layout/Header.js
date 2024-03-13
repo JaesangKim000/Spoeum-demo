@@ -166,11 +166,13 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/contract-info'}>
-												<div className="rfm_subMenuItem">
-													<p>계약 정보 수정</p>
-												</div>
-											</Link>
+											{auth?.user?.userType === 'tourCaddie' && (
+												<Link to={'/mypages/contract-info'}>
+													<div className="rfm_subMenuItem">
+														<p>계약 정보 수정</p>
+													</div>
+												</Link>
+											)}
 
 											<Link to={'/mypages/account'}>
 												<div className="rfm_subMenuItem">
@@ -316,11 +318,13 @@ export const Header = ({ ...props }) => {
 												</div>
 											</Link>
 
-											<Link to={'/mypages/contract-info'}>
-												<div className="msm_subMenuItem">
-													<p>계약 정보 수정</p>
-												</div>
-											</Link>
+											{auth?.user?.userType === 'tourCaddie' && (
+												<Link to={'/mypages/contract-info'}>
+													<div className="msm_subMenuItem">
+														<p>계약 정보 수정</p>
+													</div>
+												</Link>
+											)}
 
 											<Link to={'/mypages/account'}>
 												<div className="msm_subMenuItem">
