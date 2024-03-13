@@ -20,14 +20,14 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const { offerId } = useParams()
 
 	const [offer, setOffer] = useState([])
-	const [userType, setUserType] = useState('RECRUITER')
+	const [isApplied, setIsApplied] = useState(false)
 	const [tourListVisible, setTourListVisible] = useState(false)
 	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const [suggestionFields, setSuggestionFields] = useState({})
 
 	useEffect(() => {
-		fetchOffer()
+		Promise.all([fetchOffer(), fetchApplies()])
 	}, [])
 
 	const fetchOffer = async () => {
@@ -37,13 +37,23 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const userType =
-					auth?.user?.id === result?.offer?.user_id ? 'RECRUITER' : 'JOB_SEEKER'
-
 				setOffer(result)
-				setUserType(userType)
 			})
 			.catch((errors) => setOffer([]))
+	}
+
+	const fetchApplies = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/offer/apply/${offerId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const applies = result?.filter((item) => item?.offer?.user_id)
+
+				applies?.length > 0 && setIsApplied(true)
+			})
+			.catch((errors) => setOffer({}))
 	}
 
 	const createContract = async ({ incentives, ...input }) => {
@@ -216,7 +226,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					<ContractInfo contract={offer?.offer} incentives={offer?.incentive} />
 
-					{userType === 'JOB_SEEKER' && (
+					{auth?.user?.id !== offer?.offer?.user_id && !isApplied && (
 						<div className="row">
 							<div
 								className={
