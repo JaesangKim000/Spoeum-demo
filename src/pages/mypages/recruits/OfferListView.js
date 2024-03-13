@@ -123,7 +123,7 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 										applies?.map((apply) => (
 											<ApplyCard
 												key={apply?.offer?.id}
-												apply={apply?.offer}
+												apply={apply}
 											/>
 										))
 									) : (
@@ -177,16 +177,16 @@ const OfferCard = ({ offer, ...props }) => {
 
 const ApplyCard = ({ apply, ...props }) => {
 	return (
-		<Link to={`/mypages/offers/${apply?.post_id}`}>
+		<Link to={`/mypages/offers/${apply?.post?.id}`}>
 			<div className="row cmb-20 position-relative">
 				<div className="col-12">
 					<div className="border bg-white-two">
 						<div className="text-center pt-3 fontSize-16 color-greyish-two">
-							{moment(apply?.created_at).format('YYYY-MM-DD')}
+							{moment(apply?.post?.created_at).format('YYYY-MM-DD')}
 						</div>
 						<div className="row align-items-center">
 							<div className="col-auto w-100 text-center">
-								<span className="fontSize-20 mb-1 mt-1">{apply?.post_title}</span>
+								<span className="fontSize-20 mb-1 mt-1">{apply?.post?.post_title}</span>
 								{/*<button*/}
 								{/*	type="button"*/}
 								{/*	className="btn btn-secondary rounded-pill"*/}
@@ -196,7 +196,7 @@ const ApplyCard = ({ apply, ...props }) => {
 							</div>
 						</div>
 						<div className="text-center fontSize-18 pb-3 color-spruce">
-							#{getMatchTypeOptions(contractTypes, apply?.contract_type)}
+							#{getMatchTypeOptions(contractTypes, apply?.post?.contract_type)}
 						</div>
 					</div>
 				</div>

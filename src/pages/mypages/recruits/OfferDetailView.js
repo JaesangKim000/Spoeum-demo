@@ -12,7 +12,7 @@ import {
 	userTypes,
 } from '../../../utils'
 import moment from 'moment/moment'
-import {Card} from "react-bootstrap";
+import { Card } from 'react-bootstrap'
 
 export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -23,6 +23,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const [offer, setOffer] = useState({})
 	const [applies, setApplies] = useState([])
+	const [apply, setApply] = useState({})
+	const [contractIncentives, setContractIncentives] = useState([])
 
 	const [tabKey, setTabKey] = useState('WRITTEN')
 	const [destroyModalVisible, setDestroyModalVisible] = useState(false)
@@ -59,9 +61,29 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw new Error(result.massage)
 
-				setApplies(result)
+				if (auth?.user?.id !== offer?.offer?.user_id) {
+					const apply = result?.find((item) => item?.offer?.user_id === auth?.user?.id)
+
+					await fetchContractIncentives(apply?.offer?.id)
+
+					setApply(apply)
+				} else {
+					setApplies(result)
+				}
 			})
 			.catch((errors) => setOffer({}))
+	}
+
+	const fetchContractIncentives = async (contractId) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/detail/incentive/${contractId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setContractIncentives(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	const handleOfferTabSelect = async (key) => {
@@ -325,9 +347,8 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 								)}
 								{auth?.user?.id !== offer?.offer?.user_id && (
 									<ContractInfo
-										contract={offer?.contracts?.find(
-											(contract) => contract?.user_id === auth?.user?.id,
-										)}
+										contract={apply?.offer}
+										incentives={contractIncentives}
 									/>
 								)}
 							</Tab.Pane>
