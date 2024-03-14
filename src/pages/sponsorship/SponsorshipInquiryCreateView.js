@@ -53,9 +53,17 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	return (
-		<div className="wrap notice_page form_page">
+		<div className="wrap traning_page form_page">
 			<div className="content_area">
-				<div className="container mainWrap">
+				<div className="container tpContainer">
+					<p className="topTitleText">스폰서쉽</p>
+					<p className="topSubTitleText">
+						스폰서십 소개글 입력영역 입니다. 적용될 내용을 알려주시면 반영하도록
+						하겠습니다. 스폰서십 소개글 입력영역 입니다. 적용될 내용을 알려주 시면
+						반영하도록 하겠습니다. 스폰서십 소개글 입력영역 입니다. 적용될 내용을
+						알려주시면 반영하도록 하겠습니다.
+					</p>
+
 					<Tab.Container defaultActiveKey={tabKey} onSelect={handleSponsorshipTabSelect}>
 						<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
 							<Nav.Item className="w-50" role="presentation">
