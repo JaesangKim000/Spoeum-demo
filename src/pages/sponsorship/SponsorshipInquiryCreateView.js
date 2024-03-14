@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Tab, Nav, Card } from 'react-bootstrap'
 import { REG_EMAIL, REG_PHONE } from '../../utils'
@@ -19,6 +19,9 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 		mode: 'onBlur',
 	})
 
+	const inputFile = useRef(null)
+	const [businessLicense, setBusinessLicense] = useState(null)
+
 	const [tabKey, setTabKey] = useState('LIST')
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
@@ -27,6 +30,12 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 
 	const onInvalid = (errors) => {
 		handleMessageModalOpen()
+	}
+
+	const handleUploadedFile = (event) => {
+		const file = event.target.files[0]
+
+		setBusinessLicense(file)
 	}
 
 	const handleSponsorshipTabSelect = async (key) => {
@@ -125,7 +134,7 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 															type="text"
 															id="email"
 															className="border-0 w-100 form-control no-focus form_inputText"
-															placeholder="답변 받을 이메일 주소를 입력해 주세요"
+															placeholder="답변 받을 이메일 주소를 입력해 주세요."
 															{...register('email', {
 																required: true,
 																pattern: {
@@ -190,11 +199,43 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 													</div>
 													<div className="d-flex justify-content-end align-items-center border-bottom">
 														<input
-															type="text"
-															id="email"
+															type="file"
+															id="uploadFile"
 															className="border-0 w-100 form-control no-focus form_inputText"
-															placeholder="답변 받을 이메일 주소를 입력해 주세요"
+															placeholder="파일을 직접 등록해주세요."
+															{...register('businessLicense')}
 														/>
+
+														{/*<label*/}
+														{/*	className="form-label d-flex w-100"*/}
+														{/*	htmlFor="uploadFile">*/}
+														{/*	<div className="col-12 col-md-10">*/}
+														{/*		<input*/}
+														{/*			type="text"*/}
+														{/*			id="uploadTextInput"*/}
+														{/*			className="border-0 w-100 form-control no-focus form_inputText"*/}
+														{/*			placeholder="파일 찾아보기"*/}
+														{/*			readOnly*/}
+														{/*			value={*/}
+														{/*				!!businessLicense*/}
+														{/*					? businessLicense.name*/}
+														{/*					: ''*/}
+														{/*			}*/}
+														{/*			style={{ background: '#fff' }}*/}
+														{/*		/>*/}
+														{/*	</div>*/}
+														{/*	<div className="col-12 col-md-2">*/}
+														{/*		<button*/}
+														{/*			type="button"*/}
+														{/*			className="btn btn-outline-dark"*/}
+														{/*			style={{ width: '100%' }}*/}
+														{/*			onClick={() => {*/}
+														{/*				inputFile.current.click()*/}
+														{/*			}}>*/}
+														{/*			업로드*/}
+														{/*		</button>*/}
+														{/*	</div>*/}
+														{/*</label>*/}
 													</div>
 												</div>
 											</div>
