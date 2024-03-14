@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { SponsorshipForm } from '../../components'
 import { parseFields } from '../../utils'
 
-export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
+export const SponsorshipInquiryUpdateView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const { sponsorshipId } = useParams()

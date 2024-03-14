@@ -54,7 +54,7 @@ import {
 	RecruitAnnualTypeSelectView,
 	AnnualRecruitInfoFormView,
 	SponsorshipListView,
-	SponsorshipInquiryCreateView,
+	SponsorshipInquiryCreateView, SponsorshipInquiryDetailView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -93,7 +93,15 @@ function APP() {
 						}
 					/>
 					<Route
+						path="/sponsorship/:sponsorshipId"
+						element={<SponsorshipInquiryDetailView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
 						path="/sponsorship/create"
+						element={<SponsorshipInquiryCreateView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/sponsorship/update/:sponsorshipId"
 						element={<SponsorshipInquiryCreateView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
