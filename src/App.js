@@ -61,6 +61,7 @@ import {
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth } from './utils'
+import { NiceTestView } from './pages/NiceTestView'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -83,6 +84,8 @@ function APP() {
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
 				<Routes>
+					<Route path="/nice" element={<NiceTestView />} />
+
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
