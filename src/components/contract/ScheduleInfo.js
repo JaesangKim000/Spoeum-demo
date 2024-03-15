@@ -135,6 +135,9 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 							<p className="fontSize-16 neoL00_16_greyish-two">인센티브</p>
 							<p className="neoL00_16_greyish-brown ms-4">
 								{incentives
+									?.sort((a, b) => {
+										return a?.startRank - b?.startRank
+									})
 									?.map((item, index) => {
 										if (item?.endRank === 1) {
 											return <span>우승: {item?.percentage}%</span>
