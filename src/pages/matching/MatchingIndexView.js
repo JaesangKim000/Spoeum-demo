@@ -113,14 +113,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success === false) throw new Error(result.massage)
+				console.log(result)
 
-				const offers =
-					contractType === 'ALL'
-						? result
-						: result?.filter((item) => item?.contract_type === contractType)
-
-				setOffers(offers)
+				setOffers(result)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -297,7 +292,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 												</p>
 											</div>
 											<div className="col-auto ms-4">
-												<Link to={''}>바로가기 &gt;</Link>
+												<a href="#matching-list">바로가기 &gt;</a>
 											</div>
 										</div>
 									</div>
@@ -384,14 +379,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					</div>
 					{/*광고끝*/}
 
-					<div className="row align-items-center cmb-30">
+					<div id="matching-list" className="row align-items-center cmb-10">
 						<div className="col-12 col-md">
-							<p className="neoR00_18_rouge">
-								이달의 추천{' '}
-								{['tourPro', 'agency'].includes(auth?.user?.userType) && '캐디'}
-								{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) &&
-									'프로'}
-							</p>
 							<p className="neoM00_25_greyish-brown">
 								아직{' '}
 								{['tourPro', 'agency'].includes(auth?.user?.userType) && '캐디'}
@@ -799,45 +788,58 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					{/*</div>*/}
 
 					{/*구인공고 리스트*/}
-					<p className="indexScheduleTitle">구인공고 리스트</p>
+
+					<div id="matching-list" className="row align-items-center cmb-10">
+						<div className="col-12 col-md">
+							<p className="neoM00_25_greyish-brown">구인공고 리스트</p>
+						</div>
+					</div>
 					<div className="card cmb-30">
 						<div className="card-body">
 							{offers?.length > 0 ? (
 								offers?.map((offer) => (
-									<Link to={`/recruits/${offer?.id}`} key={offer?.id}>
+									<Link
+										to={`/recruits/${offer?.offer?.id}`}
+										key={offer?.offer?.id}>
 										<div className="row cmb-10">
 											<div className="col-12 col-md-8 cmb-10">
 												<p className="fontSize-14 font-R00 color-greyish-two">
-													{moment(offer?.created_at).format('YYYY-MM-DD')}{' '}
+													{moment(offer?.offer?.created_at).format(
+														'YYYY-MM-DD',
+													)}
+												</p>
+												<p className="fontSize-14 font-R00 color-greyish-two">
 													{offer?.user?.name}
 												</p>
 												<p className="fontSize-16 font-M00">
-													{offer?.post_title}
+													{offer?.offer?.post_title}
 												</p>
-												<p className="fontSize-14 font-R00 color-greyish-two">
-													메뉴톡 KPGA 오픈
-												</p>
+												{/*<p className="fontSize-14 font-R00 color-greyish-two">*/}
+												{/*	메뉴톡 KPGA 오픈*/}
+												{/*</p>*/}
 											</div>
 											<div className="col-12 col-md-4 d-flex justify-content-end align-items-center cmb-10 cumbjc">
-												<p className="fontSize-20 font-M00 color-greyish-two">
+												<p
+													className="fontSize-16 font-M00 color-greyish-two"
+													style={{ textAlign: 'right' }}>
 													{getMatchTypeOptions(
 														contractTypes,
-														offer?.contract_type,
-													)}{' '}
-													<span className="fontSize-20 font-SB00 color-warm-pink">
+														offer?.offer?.contract_type,
+													)}
+													<br />
+													<span className="fontSize-16 font-SB00 color-warm-pink">
 														{['single', 'long_term'].includes(
-															offer?.contract_type,
+															offer?.offer?.contract_type,
 														) && (
 															<React.Fragment>
 																컷통과{' '}
 																{formattingPrice(
-																	offer?.weekly_salary,
+																	offer?.offer?.weekly_salary,
 																)}{' '}
-																원
-																<br />
+																원<br />
 																컷탈락{' '}
 																{formattingPrice(
-																	offer?.weekly_salary_f,
+																	offer?.offer?.weekly_salary_f,
 																)}{' '}
 																원
 															</React.Fragment>
@@ -846,9 +848,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 														{[
 															'year_first_half',
 															'year_second_half',
-														].includes(offer?.contract_type) &&
+														].includes(offer?.offer?.contract_type) &&
 															`${formattingPrice(
-																offer?.weekly_salary,
+																offer?.offer?.weekly_salary,
 															)} 원`}
 													</span>
 												</p>
@@ -966,18 +968,6 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 								{user?.user_tour_pro?.agency_name}
 							</p>
 						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">TOP10</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_pro?.incentive_1}
-							</p>
-						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">CUT통과</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_pro?.incentive_21}
-							</p>
-						</div>
 					</React.Fragment>
 				)
 			case 'tourCaddie':
@@ -994,18 +984,6 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
 								{user?.user_tour_caddie?.club}
-							</p>
-						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">TOP10</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_caddie?.preferred_incentive_1}
-							</p>
-						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">CUT통과</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_caddie?.preferred_incentive_2}
 							</p>
 						</div>
 					</React.Fragment>
@@ -1035,10 +1013,6 @@ const MyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 							<p className="neoM00_16_greyish-brown ms-4">
 								{user?.user_agency?.players?.length}명
 							</p>
-						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">계약 취소 요청</p>
-							<p className="neoM00_16_greyish-brown ms-4">-건</p>
 						</div>
 					</React.Fragment>
 				)
