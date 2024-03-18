@@ -138,9 +138,14 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 						createTourCaddieIncentives(result?.user_id, incentives),
 					]).then(async () => {
 						localStorage.clear()
-						await SignIn({ email: input?.id, password: input?.password }).catch(
-							(errors) => handleMessageModalOpen('로그인에 실패했습니다.'),
-						)
+						await SignIn({ email: input?.id, password: input?.password })
+							.then((userInfo) => {
+								onChangeAuthStatus(userInfo)
+								navigate('/matching')
+							})
+							.catch((errors) => {
+								handleMessageModalOpen('로그인에 실패했습니다.')
+							})
 					})
 				}
 			})
@@ -154,7 +159,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			return !!errors[field] ? field : a
 		}, null)
 		setFocus(firstError)
-		console.log(firstError)
 
 		if (
 			[

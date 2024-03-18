@@ -84,9 +84,14 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 					localStorage.clear()
 
-					await SignIn({ email: input?.email, password: input?.password }).catch((errors) =>
-						handleMessageModalOpen('로그인에 실패했습니다.'),
-					)
+					await SignIn({ email: input?.email, password: input?.password })
+						.then((userInfo) => {
+							onChangeAuthStatus(userInfo)
+							navigate('/matching')
+						})
+						.catch((errors) => {
+							handleMessageModalOpen('로그인에 실패했습니다.')
+						})
 				}
 			})
 			.catch((errors) => {
@@ -114,9 +119,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			const golfzoneList = await response.json()
 
 			setValue('club', golfzoneList[0]?.id)
-
-			console.log(golfzoneList)
-
 			setGolfZones(golfzoneList)
 		})
 	}
@@ -175,63 +177,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									</div>
 
-									<div className="row cmt-30">
-										<div className="col-24 col-md-24 cmb-30">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													일급
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														300,000 원
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div className="row cmb-20">
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													인센티브
-												</div>
-												<div className="col-auto form_subTitle text-end">
-													우승
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														7 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end" />
-												<div className="col-auto form_subTitle text-end">
-													TOP 2~5
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														5 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end" />
-												<div className="col-auto form_subTitle text-end">
-													TOP 6~10
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														3 %
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
 									<div className="cmb-30">
 										<div className="form_title cmb-10">소속 골프장</div>
 										<div>

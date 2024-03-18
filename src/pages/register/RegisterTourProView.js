@@ -29,7 +29,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		}
 
 		Promise.all([fetchSponsors(), fetchAgencies()])
-	}, [])
+	}, [auth])
 
 	const onSubmit = async (data) => {
 		// input format
@@ -71,17 +71,18 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success === false) {
-					throw new Error('회원가입 실패')
-				} else {
-					await uploadS3(result.id, 'profile', convertedProfile)
+				await uploadS3(result.id, 'profile', convertedProfile)
 
-					localStorage.clear()
+				localStorage.clear()
 
-					await SignIn({ email: input?.id, password: input?.password }).catch((errors) =>
-						handleMessageModalOpen('로그인에 실패했습니다.'),
-					)
-				}
+				await SignIn({ email: input?.id, password: input?.password })
+					.then((userInfo) => {
+						onChangeAuthStatus(userInfo)
+						navigate('/matching')
+					})
+					.catch((errors) => {
+						handleMessageModalOpen('로그인에 실패했습니다.')
+					})
 			})
 			.catch((errors) => {
 				console.log(errors)

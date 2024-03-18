@@ -46,10 +46,7 @@ export const useAuthStatus = () => {
 }
 
 export const SignIn = async (input) => {
-	const [auth, onChangeAuthStatus] = useAuthStatus()
-	const navigate = useNavigate()
-
-	await fetch(`${API_ENDPOINT}/auth/signin`, {
+	return await fetch(`${API_ENDPOINT}/auth/signin`, {
 		method: 'POST',
 		headers: {
 			'Content-Type': 'application/json',
@@ -58,13 +55,7 @@ export const SignIn = async (input) => {
 	})
 		.then(async (response) => {
 			const result = await response.json()
-
-			if (result.success === false) {
-				throw new Error('로그인 실패')
-			} else {
-				onChangeAuthStatus(JSON.stringify(result.user))
-				navigate('/matching')
-			}
+			return result?.user
 		})
 		.catch((errors) => {
 			console.log(errors)
