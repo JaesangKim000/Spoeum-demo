@@ -5,12 +5,12 @@ import {
 	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	getFileExt,
-	parsePriceToNumber,
 	parseStringToBool,
-	rangeYears,
+	SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -53,7 +53,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 		null
 		// 	]
 		// }
-
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
 		const additionalFields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
@@ -84,12 +83,19 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
-					navigate('/login')
+
+					await SignIn({ email: input?.email, password: input?.password }).catch((errors) =>
+						handleMessageModalOpen('로그인에 실패했습니다.'),
+					)
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const oninvalid = (errors) => {
+		console.log(errors)
 	}
 
 	const fetchGolfzones = async () => {
@@ -115,6 +121,24 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		})
 	}
 
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
+	}
+
 	return (
 		<div className="wrap form_page re_form">
 			<div className="content_area">
@@ -124,7 +148,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, oninvalid)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -235,9 +259,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 													id="golfzoneName"
 													className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 													placeholder="골프장 이름을 검색해 보세요."
-													{...register('golfzoneName', {
-														required: true,
-													})}
+													{...register('golfzoneName')}
 												/>
 											</div>
 											<div className="col-auto">
@@ -262,6 +284,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

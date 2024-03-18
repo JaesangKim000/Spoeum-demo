@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
-
 import {
 	changeStyleColor,
 	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	getFileExt,
+	SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
@@ -28,8 +28,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/')
 		}
 
-		fetchSponsors()
-		fetchAgencies()
+		Promise.all([fetchSponsors(), fetchAgencies()])
 	}, [])
 
 	const onSubmit = async (data) => {
@@ -78,7 +77,10 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
-					navigate('/login')
+
+					await SignIn({ email: input?.id, password: input?.password }).catch((errors) =>
+						handleMessageModalOpen('로그인에 실패했습니다.'),
+					)
 				}
 			})
 			.catch((errors) => {
@@ -124,17 +126,24 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	// modal
-
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 	const [fullMembershipNumberModalVisible, setFullMembershipNumberModalVisible] = useState(false)
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
 	const handleMessageModalClose = () => {
 		setMessageModalContent('')
 		setMessageModalVisible(false)
 	}
-	const handleMessageModalOpen = () => setMessageModalVisible(true)
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
+	}
 
 	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
 	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
@@ -323,6 +332,13 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 				modalVisible={businessLicenseModalVisible}
 				setSBPR={setValue}
 				onClose={handleBusinessLicenseModalClose}
+			/>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleMessageModalClose}
 			/>
 		</div>
 	)

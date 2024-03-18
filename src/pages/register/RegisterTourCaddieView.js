@@ -9,7 +9,7 @@ import {
 	getFileExt,
 	parsePriceToNumber,
 	parseStringToBool,
-	rangeYears,
+	rangeYears, SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
@@ -135,9 +135,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					await Promise.all([
 						uploadS3(result.id, 'profile', convertedProfile),
 						createTourCaddieIncentives(result?.user_id, incentives),
-					]).then(() => {
+					]).then(async () => {
 						localStorage.clear()
-						navigate('/login')
+						await SignIn({ email: input?.id, password: input?.password }).catch((errors) =>
+							handleMessageModalOpen('로그인에 실패했습니다.'),
+						)
 					})
 				}
 			})
@@ -227,13 +229,18 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
 	const handleMessageModalClose = () => {
 		setMessageModalContent('')
 		setMessageModalVisible(false)
 	}
-	const handleMessageModalOpen = (message) => {
-		setMessageModalContent(message)
-		setMessageModalVisible(true)
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
 	}
 
 	return (
@@ -835,6 +842,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
 			/>
 		</div>
