@@ -1,15 +1,20 @@
 import React, { useState, useEffect } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import {
-	changeStyleColor,
+	changeStyleColor, FETCH_HEADER_OPTIONS,
 	formattingPrice,
+	parseFields,
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
+	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
 
 export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
+	const [fieldValues, setFieldValues] = useState({})
 	const [clubs, setClubs] = useState([])
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
 
@@ -18,6 +23,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 		register,
 		setValue,
 		watch,
+		setFocus,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
@@ -32,6 +38,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			preferredTour: [],
 			club: '',
 		},
+		values: fieldValues,
 		mode: 'onBlur',
 	})
 	const { fields, append, insert, remove } = useFieldArray({
@@ -41,8 +48,30 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	})
 
 	useEffect(() => {
-		fetchClubs()
-	}, [])
+		if (auth?.isAuthentication) {
+			Promise.all([fetchUserInfo(auth?.user?.id), fetchTourCaddieIncentives(auth?.user?.id)])
+				.then(([caddieInfo, caddieIncentives, clubs]) => {
+					const incentives = caddieIncentives
+						?.map((item) => {
+							const { id, user_id, ...incentiveInfo } = item
+
+							return incentiveInfo
+						})
+						?.sort((a, b) => {
+							return a?.startRank - b?.startRank < 0
+						})
+
+					const fields = parseFields({ ...caddieInfo, incentives })
+
+					setFieldValues(fields)
+					setClubs(clubs)
+				})
+				.catch((errors) => {
+					setFieldValues({})
+					setClubs([])
+				})
+		}
+	}, [auth])
 
 	const onSubmit = async (data) => {
 		// TODO: update contract info
@@ -68,37 +97,66 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			expenseReimbursementJeju,
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
+
+		// TODO: updateTourCaddie api
+		await fetch(`${API_ENDPOINT}/users/`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		}).then(async response => {}).catch(
+
+		)
 	}
 
 	const onInvalid = (errors) => {
+		const firstError = Object.keys(errors).reduce((field, a) => {
+			return !!errors[field] ? field : a
+		}, null)
+		setFocus(firstError)
+
 		if (
-			!!errors.weeklySalaryForKPGA ||
-			!!errors.weeklySalaryForKLPGA ||
-			!!errors.weeklySalaryFailForKPGA ||
-			!!errors.weeklySalaryFailForKLPGA
+			[
+				'weeklySalaryForKPGA',
+				'weeklySalaryForKLPGA',
+				'weeklySalaryFailForKPGA',
+				'weeklySalaryFailForKLPGA',
+			].includes(firstError)
 		) {
 			handleMessageModalOpen('금액을 입력해주세요.')
+		} else if (firstError === 'incentives') {
+			handleMessageModalOpen('인센티브를 입력해주세요.')
 		}
-		// else if (!!errors.incentives) {
-		// 	handleMessageModalOpen('인센티브를 입력해주세요.')
-		// }
-
-		console.log(errors)
 	}
 
-	const fetchClubs = async () => {
-		await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
+	const fetchUserInfo = async (caddieId) => {
+		return await fetch(`${API_ENDPOINT}/users/my-page/${caddieId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result.success) {
-					throw new Error('Fail fetch')
-				} else {
-					setClubs(result)
-				}
+				return result?.user_tour_caddie
 			})
 			.catch((errors) => {
-				setClubs([])
+				return {}
+			})
+	}
+
+	const fetchTourCaddieIncentives = async (caddieId) => {
+		return await fetch(`${API_ENDPOINT}/users/tourcaddie/incentive/${caddieId}`)
+			.then(async (response) => {
+				return await response.json()
+			})
+			.catch((errors) => {
+				return []
+			})
+	}
+
+	const fetchClubs = async () => {
+		return await fetch(`${API_ENDPOINT}/admin/db-manage/club`)
+			.then(async (response) => {
+				return await response.json()
+			})
+			.catch((errors) => {
+				return []
 			})
 	}
 
@@ -460,6 +518,10 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																	className="border-0 border-bottom no-focus text-end p-0"
 																	placeholder="등수"
 																	style={{
+																		display:
+																			field?.endRank === 0
+																				? 'none'
+																				: 'auto',
 																		width: '40px',
 																	}}
 																	{...register(
@@ -469,6 +531,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																		},
 																	)}
 																/>
+																{field?.endRank === 0 && ' CUT'}
 															</div>
 															{index === 0 && '우승'}
 														</div>
@@ -618,7 +681,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 													<option value="" disabled hidden>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
-													{clubs.map((club, index) => (
+													{clubs?.map((club, index) => (
 														<option
 															key={club.id}
 															value={club.id}
