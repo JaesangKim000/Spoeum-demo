@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	getCookie,
-	getMatchTypeOptions, useAuthStatus,
+	getCurrentYear,
+	getMatchTypeOptions,
+	useAuthStatus,
 	userTypes,
 } from '../../utils'
 
@@ -44,7 +46,7 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 		)
 	}
 
-	const currentYear = new Date().getFullYear()
+	const currentYear = getCurrentYear()
 
 	return (
 		<div className="wrap pro_form form_page">

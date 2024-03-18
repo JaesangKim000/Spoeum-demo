@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { ModalContractCancelModal } from './ModalContractCancelModal'
-import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
+import {contractTypes, formattingPrice, getCurrentYear, getMatchTypeOptions} from '../../utils'
 import moment from 'moment'
 
 export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, ...props }) => {
 	const [selectedContract, setSelectedContract] = useState(null)
 	const [contractCancelModelVisible, setContractCancelModelVisible] = useState(false)
 
-	const currentYear = new Date().getFullYear()
+	const currentYear = getCurrentYear()
 
 	const onOpenCancelModal = () => {
 		setContractCancelModelVisible(true)
