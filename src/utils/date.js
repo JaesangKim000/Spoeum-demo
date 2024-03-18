@@ -1,4 +1,4 @@
-export const getToday = () => formattedDate(new Date())
+export const getToday = () => new Date()
 export const getCurrentYear = () => {
 	return new Date().getFullYear()
 }
