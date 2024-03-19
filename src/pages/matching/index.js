@@ -1,5 +1,3 @@
 export * from './MatchingIndexView'
-export * from './MatchingProDetailView'
-export * from './MatchingCaddieDetailView'
-export * from './MatchingAgencyDetailView'
+export * from './MatchingHumanResourceDetailView'
 export * from './MatchingCompleteView'

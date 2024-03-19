@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import React from 'react'
+import { Routes, Route } from 'react-router-dom'
 import { StateMachineProvider, createStore } from 'little-state-machine'
 import { SpoeumLayout } from './layout'
 import {
@@ -39,9 +39,7 @@ import {
 	RecruitTypeSelectView,
 	RecruitListView,
 	MatchingIndexView,
-	MatchingCaddieDetailView,
-	MatchingProDetailView,
-	MatchingAgencyDetailView,
+	MatchingHumanResourceDetailView,
 	MatchingCompleteView,
 	ProposalTourSelectView,
 	ProposalTypeSelectView,
@@ -289,30 +287,17 @@ function APP() {
 						}
 					/>
 					<Route
-						path="/matching/caddie/:userId"
+						path="/matching/:userId"
 						element={
 							<RequireAuth>
-								<MatchingCaddieDetailView API_ENDPOINT={API_ENDPOINT} />
+								<MatchingHumanResourceDetailView
+									API_ENDPOINT={API_ENDPOINT}
+									PROFILE_BUCKET={PROFILE_BUCKET}
+								/>
 							</RequireAuth>
 						}
 					/>
-					<Route
-						path="/matching/pro/:userId"
-						element={
-							<RequireAuth>
-								<MatchingProDetailView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
-						}
-					/>
-					<Route
-						path="/matching/agency/:userId"
-						element={
-							<RequireAuth>
-								<MatchingAgencyDetailView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
-						}
-					/>
-					{/*<Route path="/matching/suggesstion" element={<MatchingCompleteView API_ENDPOINT={API_ENDPOINT} />} />*/}
+
 					<Route
 						path="/matching/completed"
 						element={

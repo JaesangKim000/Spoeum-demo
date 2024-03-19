@@ -6,6 +6,7 @@ export const ContractDetailView = ({ ...props }) => {
 					<p className="mainTitle">용역제공계약서 (투어 캐디 단일 세후)</p>
 
 					<p className="mb-5">
+						{/* TODO */}
 						<span>김진성(계약자 값)</span>(이하 '선수'라 한다)와/과
 						<span>테스터(계약자값)</span>(이하 '캐디'라 한다)은/는 선수가 캐디에게
 						주식회사 스포이음(이하 '회사'라 한다)이 운영하는 플랫폼을 통하여 위탁한 캐디
@@ -55,6 +56,7 @@ export const ContractDetailView = ({ ...props }) => {
 
 					<p className="title">제 3조 (본건 업무의 제공기간)</p>
 					<p className="ms-3 mb-3">
+						{/* TODO */}
 						<b>&lt;단기계약 - 단일대회&gt;</b>
 					</p>
 					<p className="ms-3 mb-3">
@@ -65,6 +67,7 @@ export const ContractDetailView = ({ ...props }) => {
 					</p>
 					{/*gameName*/}
 					<p className="ms-3 mb-5">
+						{/* TODO */}
 						<b>대회명: </b>제네시스 챔피언십
 					</p>
 
@@ -75,6 +78,7 @@ export const ContractDetailView = ({ ...props }) => {
 							한다.
 						</li>
 						<p className="ms-5 mb-3">
+							{/* TODO */}
 							<b>용역비용:</b> 900,000 원 (3.3% 포함)
 						</p>
 						<li>
@@ -86,23 +90,28 @@ export const ContractDetailView = ({ ...props }) => {
 							<tbody>
 								<tr>
 									<td rowSpan="2">
+										{/* TODO */}
 										<b>단기계약</b>
 									</td>
 									<td>
+										{/* TODO */}
 										<b>용역비용</b>
 									</td>
 									<td rowSpan="2">대회 종료일로 부터 3일 이내</td>
 								</tr>
 								<tr>
 									<td>
+										{/* TODO */}
 										<b>인센티브</b>
 									</td>
 								</tr>
 								<tr>
 									<td rowSpan="2">
+										{/* TODO */}
 										<b>장기계약</b>
 									</td>
 									<td>
+										{/* TODO */}
 										<b>용역비용</b>
 									</td>
 									<td rowSpan="2">
@@ -116,20 +125,24 @@ export const ContractDetailView = ({ ...props }) => {
 								</tr>
 								<tr>
 									<td>
+										{/* TODO */}
 										<b>인센티브</b>
 									</td>
 								</tr>
 								<tr>
 									<td rowSpan="2">
+										{/* TODO */}
 										<b>년 계약</b>
 									</td>
 									<td>
+										{/* TODO */}
 										<b>용역비용</b>
 									</td>
 									<td rowSpan="2">선수와 캐디 간 개별 약정에 따른다.</td>
 								</tr>
 								<tr>
 									<td>
+										{/* TODO */}
 										<b>인센티브</b>
 									</td>
 								</tr>
@@ -137,6 +150,7 @@ export const ContractDetailView = ({ ...props }) => {
 						</table>
 						<li>제 1항에서 캐디가 지정하는 계좌에 대한 정보는 아래와 같다.</li>
 						<p className="ms-5 mb-3">
+							{/* TODO */}
 							<b>계좌정보:</b> (, 예금주: )
 						</p>
 						<li>
@@ -530,6 +544,7 @@ export const ContractDetailView = ({ ...props }) => {
 							<img src="/images/sign.png" style={{ width: '100%' }} />
 						</div>
 					</div>
+					{/* TODO: 주소 주민번호 제거 후 페이지 인쇄 가능하게끔 */}
 					<p className="mb-3">주소:</p>
 					<p className="mb-3">주민등록번호:</p>
 					<p className="mb-5">연락처: 01050238680</p>

@@ -10,6 +10,7 @@ import {
 	parsePriceToNumber,
 	parseStringToBool,
 	rangeYears,
+	SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
@@ -26,9 +27,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		control,
 		register,
-		getValues,
 		setValue,
 		watch,
+		setFocus,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
@@ -135,9 +136,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					await Promise.all([
 						uploadS3(result.id, 'profile', convertedProfile),
 						createTourCaddieIncentives(result?.user_id, incentives),
-					]).then(() => {
+					]).then(async () => {
 						localStorage.clear()
-						navigate('/login')
+						await SignIn({ email: input?.id, password: input?.password })
+							.then((userInfo) => {
+								onChangeAuthStatus(userInfo)
+								navigate('/matching')
+							})
+							.catch((errors) => {
+								handleMessageModalOpen('로그인에 실패했습니다.')
+							})
 					})
 				}
 			})
@@ -147,19 +155,23 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onInvalid = (errors) => {
+		const firstError = Object.keys(errors).reduce((field, a) => {
+			return !!errors[field] ? field : a
+		}, null)
+		setFocus(firstError)
+
 		if (
-			!!errors.weeklySalaryForKPGA ||
-			!!errors.weeklySalaryForKLPGA ||
-			!!errors.weeklySalaryFailForKPGA ||
-			!!errors.weeklySalaryFailForKLPGA
+			[
+				'weeklySalaryForKPGA',
+				'weeklySalaryForKLPGA',
+				'weeklySalaryFailForKPGA',
+				'weeklySalaryFailForKLPGA',
+			].includes(firstError)
 		) {
 			handleMessageModalOpen('금액을 입력해주세요.')
+		} else if (firstError === 'incentives') {
+			handleMessageModalOpen('인센티브를 입력해주세요.')
 		}
-		// else if (!!errors.incentives) {
-		// 	handleMessageModalOpen('인센티브를 입력해주세요.')
-		// }
-
-		console.log(errors)
 	}
 
 	const createTourCaddieIncentives = async (tourCaddieId, incentives) => {
@@ -227,13 +239,18 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
 	const handleMessageModalClose = () => {
 		setMessageModalContent('')
 		setMessageModalVisible(false)
 	}
-	const handleMessageModalOpen = (message) => {
-		setMessageModalContent(message)
-		setMessageModalVisible(true)
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
 	}
 
 	return (
@@ -351,7 +368,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weeklySalaryForKPGA"
-															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															className="border-0 form-control regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register('weeklySalaryForKPGA', {
 																required: true,
@@ -381,7 +398,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<div className="d-flex justify-content-end align-items-center underbarInput">
 														<input
 															id="weeklySalaryFailForKPGA"
-															className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+															className="border-0 form-control regUnderbarInput"
 															placeholder="금액을 입력해 주세요."
 															{...register(
 																'weeklySalaryFailForKPGA',
@@ -536,7 +553,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																}}>
 																<input
 																	type="number"
-																	className="border-0 border-bottom no-focus text-end p-0"
+																	className="border-0 border-bottom text-end p-0"
 																	placeholder="등수"
 																	style={{
 																		width: '40px',
@@ -553,7 +570,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																~
 																<input
 																	type="number"
-																	className="border-0 border-bottom no-focus text-end p-0"
+																	className="border-0 border-bottom text-end p-0"
 																	placeholder="등수"
 																	style={{
 																		display:
@@ -835,6 +852,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
 			/>
 		</div>

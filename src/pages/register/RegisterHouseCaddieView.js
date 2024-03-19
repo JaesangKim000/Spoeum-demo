@@ -5,12 +5,12 @@ import {
 	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	getFileExt,
-	parsePriceToNumber,
 	parseStringToBool,
-	rangeYears,
+	SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -53,7 +53,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 		null
 		// 	]
 		// }
-
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
 		const additionalFields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
@@ -84,12 +83,24 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
-					navigate('/login')
+
+					await SignIn({ email: input?.email, password: input?.password })
+						.then((userInfo) => {
+							onChangeAuthStatus(userInfo)
+							navigate('/matching')
+						})
+						.catch((errors) => {
+							handleMessageModalOpen('로그인에 실패했습니다.')
+						})
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const oninvalid = (errors) => {
+		console.log(errors)
 	}
 
 	const fetchGolfzones = async () => {
@@ -108,11 +119,26 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			const golfzoneList = await response.json()
 
 			setValue('club', golfzoneList[0]?.id)
-
-			console.log(golfzoneList)
-
 			setGolfZones(golfzoneList)
 		})
+	}
+
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
 	}
 
 	return (
@@ -124,7 +150,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, oninvalid)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -151,63 +177,6 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									</div>
 
-									<div className="row cmt-30">
-										<div className="col-24 col-md-24 cmb-30">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													일급
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														300,000 원
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div className="row cmb-20">
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													인센티브
-												</div>
-												<div className="col-auto form_subTitle text-end">
-													우승
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														7 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end" />
-												<div className="col-auto form_subTitle text-end">
-													TOP 2~5
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														5 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end" />
-												<div className="col-auto form_subTitle text-end">
-													TOP 6~10
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														3 %
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
 									<div className="cmb-30">
 										<div className="form_title cmb-10">소속 골프장</div>
 										<div>
@@ -235,9 +204,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 													id="golfzoneName"
 													className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
 													placeholder="골프장 이름을 검색해 보세요."
-													{...register('golfzoneName', {
-														required: true,
-													})}
+													{...register('golfzoneName')}
 												/>
 											</div>
 											<div className="col-auto">
@@ -262,6 +229,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

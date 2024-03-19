@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { ModalContractCancelModal } from './ModalContractCancelModal'
-import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
+import {contractTypes, formattingPrice, getCurrentYear, getMatchTypeOptions} from '../../utils'
 import moment from 'moment'
 
 export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, ...props }) => {
 	const [selectedContract, setSelectedContract] = useState(null)
 	const [contractCancelModelVisible, setContractCancelModelVisible] = useState(false)
 
-	const currentYear = new Date().getFullYear()
+	const currentYear = getCurrentYear()
 
 	const onOpenCancelModal = () => {
 		setContractCancelModelVisible(true)
@@ -135,6 +135,9 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 							<p className="fontSize-16 neoL00_16_greyish-two">인센티브</p>
 							<p className="neoL00_16_greyish-brown ms-4">
 								{incentives
+									?.sort((a, b) => {
+										return a?.startRank - b?.startRank
+									})
 									?.map((item, index) => {
 										if (item?.endRank === 1) {
 											return <span>우승: {item?.percentage}%</span>

@@ -1,8 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { convertURLtoFile, getFileExt, REG_EMAIL, uploadS3, useAuthStatus } from '../../utils'
+import {
+	convertURLtoFile,
+	getFileExt,
+	REG_EMAIL,
+	SignIn,
+	uploadS3,
+	useAuthStatus,
+} from '../../utils'
 import Modal from 'react-bootstrap/Modal'
+import { MessageModal } from '../../components'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -80,7 +88,14 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('회원가입 실패')
 				} else {
 					localStorage.clear()
-					navigate('/login')
+					await SignIn({ email: input?.id, password: input?.password })
+						.then((userInfo) => {
+							onChangeAuthStatus(userInfo)
+							navigate('/matching')
+						})
+						.catch((errors) => {
+							handleMessageModalOpen('로그인에 실패했습니다.')
+						})
 				}
 			})
 			.catch((errors) => {
@@ -111,6 +126,22 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 
 	// modal
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
+	}
 
 	const handleBusinessLicenseModalOpen = () => setBusinessLicenseModalVisible(true)
 	const handleBusinessLicenseModalClose = () => setBusinessLicenseModalVisible(false)
@@ -330,6 +361,13 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 				modalVisible={businessLicenseModalVisible}
 				setSBPR={setValue}
 				onClose={handleBusinessLicenseModalClose}
+			/>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleMessageModalClose}
 			/>
 		</div>
 	)
