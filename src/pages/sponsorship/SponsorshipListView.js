@@ -1,17 +1,23 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { Tab, Nav, Modal, Card } from 'react-bootstrap'
 import moment from 'moment/moment'
-import { REG_PHONE } from '../../utils'
+import { isEmpty, REG_PHONE } from '../../utils'
 
 export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
+	const navigate = useNavigate()
+
 	const [sponsorships, setSponsorships] = useState([])
 
 	const [tabKey, setTabKey] = useState('LIST')
 	const [searchKeyword, setSearchKeyword] = useState('')
 	const [selectedSponsorship, setSelectedSponsorship] = useState({})
 	const [confirmFormVisible, setConfirmFormVisible] = useState(false)
+
+	useEffect(() => {
+		fetchSponsorships()
+	}, [])
 
 	const fetchSponsorships = async () => {
 		await fetch(`${API_ENDPOINT}/admin/sponsor/list`)
@@ -23,9 +29,12 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => setSponsorships([]))
 	}
 
-	const confirmSponsorship = async ({ postId, phone }) => {
-		await fetch(`${API_ENDPOINT}/admin/sponsor/${postId}/${phone}`)
-			.then(async (response) => {})
+	const confirmSponsorship = async ({ phone }) => {
+		await fetch(`${API_ENDPOINT}/admin/sponsor/${selectedSponsorship?.id}/${phone}`)
+			.then((response) => {
+				handleConfirmModalClose()
+				navigate(`/sposorship/${selectedSponsorship?.id}`)
+			})
 			.catch((errors) => {})
 	}
 
@@ -58,6 +67,33 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 	const handleConfirmModalClose = () => {
 		setSelectedSponsorship({})
 		setConfirmFormVisible(false)
+	}
+
+	const maskingName = (name) => {
+		if (isEmpty(name)) {
+			return ''
+		}
+
+		if (name?.length <= 2) {
+			return name?.replace(name?.substring(0, 1), '*')
+		} else {
+			return (
+				name?.[0] +
+				'*'.repeat(name?.substring(1, name?.length - 1)?.length) +
+				name[name?.length - 1]
+			)
+		}
+	}
+
+	const maskingPhone = (phone) => {
+		if (isEmpty(phone)) {
+			return ''
+		}
+
+		const values = phone?.split('-')
+		values[1] = '*'.repeat(values?.[1]?.length)
+
+		return values.join('-')
 	}
 
 	return (
@@ -144,11 +180,11 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 										<tbody id="sponsorshipTableBody">
 											{sponsorships?.map((item) => (
 												<tr onClick={handleConfirmModalOpen(item)}>
+													<th>{item?.id}</th>
+													<th>{maskingName(item?.name)}</th>
+													<th>{maskingPhone(item?.phone)}</th>
 													<th></th>
-													<th></th>
-													<th></th>
-													<th></th>
-													<th></th>
+													<th>{item?.title}</th>
 													<th>
 														{moment(item?.created_at).format(
 															'YYYY-MM-DD HH:mm:ss',
@@ -167,19 +203,22 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 
 			<ModalConfirmPhone
 				modalVisible={confirmFormVisible}
+				confirmSponsorship={confirmSponsorship}
 				onClose={handleConfirmModalClose}
 			/>
 		</div>
 	)
 }
 
-const ModalConfirmPhone = ({ modalVisible, onClose, ...props }) => {
-	const { register, getValues, setError, reset, handleSubmit } = useForm({
+const ModalConfirmPhone = ({ modalVisible, confirmSponsorship, onClose, ...props }) => {
+	const { register, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
 
 	const onSubmit = async (data) => {
 		console.log('onSubmit', data)
+
+		confirmSponsorship(data)
 	}
 
 	const onInvalid = (errors) => {
@@ -203,7 +242,7 @@ const ModalConfirmPhone = ({ modalVisible, onClose, ...props }) => {
 				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>
 			<Modal.Body>
-				<p className="fontSize-20 font-L00 color-greyish-brown">
+				<p className="fontSize-20 font-L00 color-greyish-brown cmb-20">
 					문의 글을 등록 시 입력한 연락처의 전체를 입력해주세요.
 				</p>
 
