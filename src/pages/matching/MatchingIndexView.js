@@ -389,29 +389,29 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	년차
 																</span>
 															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
+															<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
 																구단
 																<span className="color-greyish-brown ms-2">
 																	{caddie.club || '없음'}
 																</span>
 															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																TOP10
-																<span className="color-greyish-brown ms-2 me-3">
-																	{caddie.preferred_incentive_1}{' '}
-																	회
-																</span>{' '}
-																/{' '}
-																<span className="font-L00 fontSize-15 color-greyish-two">
-																	CUT통과
-																	<span className="color-greyish-brown ms-2 me-3">
-																		{
-																			caddie.preferred_incentive_2
-																		}
-																		%{' '}
-																	</span>{' '}
-																</span>
-															</p>
+															{/*<p className="font-L00 fontSize-15 color-greyish-two">*/}
+															{/*	TOP10*/}
+															{/*	<span className="color-greyish-brown ms-2 me-3">*/}
+															{/*		{caddie.preferred_incentive_1}{' '}*/}
+															{/*		회*/}
+															{/*	</span>{' '}*/}
+															{/*	/{' '}*/}
+															{/*	<span className="font-L00 fontSize-15 color-greyish-two">*/}
+															{/*		CUT통과*/}
+															{/*		<span className="color-greyish-brown ms-2 me-3">*/}
+															{/*			{*/}
+															{/*				caddie.preferred_incentive_2*/}
+															{/*			}*/}
+															{/*			%{' '}*/}
+															{/*		</span>{' '}*/}
+															{/*	</span>*/}
+															{/*</p>*/}
 															{/*<p className="font-L00 fontSize-15 color-greyish-two">CUT통과<span className="color-greyish-brown ms-2 me-3">33% </span></p>*/}
 															{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
 															<button className="btn btn-light form_titleSubButton radius-5">
@@ -595,33 +595,33 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 																	{player.agency_name || '없음'}
 																</span>
 															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																TOP10
-																<span className="color-greyish-brown ms-2 me-3">
-																	{player.incentive_1} 회
-																</span>{' '}
-																/{' '}
-																<span className="font-L00 fontSize-15 color-greyish-two">
-																	CUT통과
-																	<span className="color-greyish-brown ms-2 me-3">
-																		{player.incentive_2}%{' '}
-																	</span>{' '}
-																</span>
-															</p>
-															<button className="btn btn-light form_titleSubButton radius-5">
-																공식경기 /{' '}
-																{
-																	player.daily_salary_per_official_match
-																}{' '}
-																원
-															</button>{' '}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																연습경기 /{' '}
-																{
-																	player.daily_salary_per_practice_match
-																}{' '}
-																원
-															</button>
+															{/*<p className="font-L00 fontSize-15 color-greyish-two">*/}
+															{/*	TOP10*/}
+															{/*	<span className="color-greyish-brown ms-2 me-3">*/}
+															{/*		{player.incentive_1} 회*/}
+															{/*	</span>{' '}*/}
+															{/*	/{' '}*/}
+															{/*	<span className="font-L00 fontSize-15 color-greyish-two">*/}
+															{/*		CUT통과*/}
+															{/*		<span className="color-greyish-brown ms-2 me-3">*/}
+															{/*			{player.incentive_2}%{' '}*/}
+															{/*		</span>{' '}*/}
+															{/*	</span>*/}
+															{/*</p>*/}
+															{/*<button className="btn btn-light form_titleSubButton radius-5">*/}
+															{/*	공식경기 /{' '}*/}
+															{/*	{*/}
+															{/*		player.daily_salary_per_official_match*/}
+															{/*	}{' '}*/}
+															{/*	원*/}
+															{/*</button>{' '}*/}
+															{/*<button className="btn btn-light form_titleSubButton radius-5">*/}
+															{/*	연습경기 /{' '}*/}
+															{/*	{*/}
+															{/*		player.daily_salary_per_practice_match*/}
+															{/*	}{' '}*/}
+															{/*	원*/}
+															{/*</button>*/}
 														</div>
 													</div>
 												</div>
