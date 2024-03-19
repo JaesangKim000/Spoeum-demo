@@ -22,8 +22,8 @@ export const contractStatusTypes = [
 ]
 
 export const sponsorshipTypes = [
-	{ label: '타이틀', value: 'TITLE' },
-	{ label: '서브', value: 'SUB' },
+	{ label: '타이틀', value: 'title' },
+	{ label: '서브', value: 'sub' },
 ]
 
 export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) => {

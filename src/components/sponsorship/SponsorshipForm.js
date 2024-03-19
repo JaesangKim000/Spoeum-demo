@@ -2,15 +2,14 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { Card } from 'react-bootstrap'
-import { REG_EMAIL, REG_PHONE } from '../../utils'
+import { REG_EMAIL, REG_PHONE, uploadS3 } from '../../utils'
 import { ModalServiceAlert, ModalTerm } from '../modal'
 import { MessageModal } from '../MessageModal'
 
-export const SponsorshipForm = ({ fields, ...props }) => {
+export const SponsorshipForm = ({ fields, createSponsorship, ...props }) => {
 	const {
 		register,
-		getValues,
-		reset,
+		setFocus,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
@@ -18,13 +17,18 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 		mode: 'onBlur',
 	})
 
-	const [businessLicense, setBusinessLicense] = useState(null)
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
-	const onSubmit = ({ checkAgree, ...input }) => {}
+	const onSubmit = ({ check_agree, ...input }) => {
+		createSponsorship(input)
+	}
 
 	const onInvalid = (errors) => {
+		const firstError = Object.keys(errors).reduce((field, a) => {
+			return !!errors[field] ? field : a
+		}, null)
+
 		const fieldValidMessage = (
 			<span>
 				필수 입력 항목을 입력 또는 선택하지 않으셨습니다.
@@ -40,17 +44,13 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 			</span>
 		)
 
-		if (!!errors.checkAgree) {
+		setFocus(firstError)
+
+		if (firstError === 'check_agree') {
 			handleMessageModalOpen(checkAgreeMessage)
 		} else {
 			handleMessageModalOpen(fieldValidMessage)
 		}
-	}
-
-	const handleUploadedFile = (event) => {
-		const file = event.target.files[0]
-
-		setBusinessLicense(file)
 	}
 
 	const handleMessageModalOpen = (message) => {
@@ -80,7 +80,7 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 										id="writter"
 										className="border-0 w-100 form-control no-focus form_inputText"
 										placeholder="작성자를 입력해주세요."
-										{...register('phone', {
+										{...register('name', {
 											required: true,
 										})}
 									/>
@@ -96,7 +96,7 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 								<div className="d-flex justify-content-end align-items-center border-bottom">
 									<input
 										type="text"
-										id="phoneNum"
+										id="phone"
 										className="border-0 w-100 form-control no-focus form_inputText"
 										placeholder="연락처를 입력해 주세요"
 										{...register('phone', {
@@ -167,11 +167,11 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 										aria-label="Default select example"
 										className="form-select"
 										placeholder="유형을 선택하세요."
-										{...register('sponsorshipType', {
+										{...register('type', {
 											required: true,
 										})}>
-										<option value="TITLE">타이틀 스폰서</option>
-										<option value="SUB">서브 스폰서</option>
+										<option value="title">타이틀 스폰서</option>
+										<option value="sub">서브 스폰서</option>
 									</select>
 								</div>
 							</div>
@@ -190,39 +190,8 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 										id="uploadFile"
 										className="border-0 w-100 form-control no-focus form_inputText"
 										placeholder="파일을 직접 등록해주세요."
-										{...register('businessLicense')}
+										{...register('business_license')}
 									/>
-
-									{/*<label*/}
-									{/*	className="form-label d-flex w-100"*/}
-									{/*	htmlFor="uploadFile">*/}
-									{/*	<div className="col-12 col-md-10">*/}
-									{/*		<input*/}
-									{/*			type="text"*/}
-									{/*			id="uploadTextInput"*/}
-									{/*			className="border-0 w-100 form-control no-focus form_inputText"*/}
-									{/*			placeholder="파일 찾아보기"*/}
-									{/*			readOnly*/}
-									{/*			value={*/}
-									{/*				!!businessLicense*/}
-									{/*					? businessLicense.name*/}
-									{/*					: ''*/}
-									{/*			}*/}
-									{/*			style={{ background: '#fff' }}*/}
-									{/*		/>*/}
-									{/*	</div>*/}
-									{/*	<div className="col-12 col-md-2">*/}
-									{/*		<button*/}
-									{/*			type="button"*/}
-									{/*			className="btn btn-outline-dark"*/}
-									{/*			style={{ width: '100%' }}*/}
-									{/*			onClick={() => {*/}
-									{/*				inputFile.current.click()*/}
-									{/*			}}>*/}
-									{/*			업로드*/}
-									{/*		</button>*/}
-									{/*	</div>*/}
-									{/*</label>*/}
 								</div>
 							</div>
 						</div>
@@ -287,12 +256,12 @@ export const SponsorshipForm = ({ fields, ...props }) => {
 									<input
 										type="checkbox"
 										className="d-none"
-										id="checkAgree"
-										{...register('agree', {
+										id="check_agree"
+										{...register('check_agree', {
 											required: true,
 										})}
 									/>
-									<label htmlFor="checkAgree" className="checkCustom" />
+									<label htmlFor="check_agree" className="checkCustom" />
 								</div>
 							</div>
 						</div>

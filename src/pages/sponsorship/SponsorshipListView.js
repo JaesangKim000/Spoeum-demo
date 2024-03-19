@@ -5,21 +5,43 @@ import { Tab, Nav, Modal, Card } from 'react-bootstrap'
 import moment from 'moment/moment'
 import { REG_PHONE } from '../../utils'
 
-export const SponsorshipListView = ({ ...props }) => {
-	const [sponsorshipInquiries, setSponsorshipInquiries] = useState([])
+export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
+	const [sponsorships, setSponsorships] = useState([])
 
 	const [tabKey, setTabKey] = useState('LIST')
 	const [searchKeyword, setSearchKeyword] = useState('')
-	const [selectedInquiry, setSelectedInquiry] = useState({})
+	const [selectedSponsorship, setSelectedSponsorship] = useState({})
 	const [confirmFormVisible, setConfirmFormVisible] = useState(false)
 
-	const fetchSponsorshipInquiries = async () => {}
+	const fetchSponsorships = async () => {
+		await fetch(`${API_ENDPOINT}/admin/sponsor/list`)
+			.then(async (response) => {
+				const result = await response.json()
 
-	const confirmSponsorshipInquiry = async () => {}
+				setSponsorships(result)
+			})
+			.catch((errors) => setSponsorships([]))
+	}
+
+	const confirmSponsorship = async ({ postId, phone }) => {
+		await fetch(`${API_ENDPOINT}/admin/sponsor/${postId}/${phone}`)
+			.then(async (response) => {})
+			.catch((errors) => {})
+	}
+
+	const searchSponsorship = async () => {
+		await fetch(`${API_ENDPOINT}/admin/sponsor/list`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				setSponsorships(result)
+			})
+			.catch((errors) => setSponsorships([]))
+	}
 
 	const handleSponsorshipTabSelect = async (key) => {
 		if (key === 'LIST') {
-			await fetchSponsorshipInquiries()
+			await fetchSponsorships()
 		}
 
 		setTabKey(key)
@@ -29,14 +51,12 @@ export const SponsorshipListView = ({ ...props }) => {
 		setSearchKeyword(event.target.value)
 	}
 
-	const searchSponsorshipInquiry = async (event) => {}
-
-	const handleConfirmModalOpen = (inquiry) => (event) => {
-		setSelectedInquiry(inquiry)
+	const handleConfirmModalOpen = (sponsorship) => (event) => {
+		setSelectedSponsorship(sponsorship)
 		setConfirmFormVisible(true)
 	}
 	const handleConfirmModalClose = () => {
-		setSelectedInquiry({})
+		setSelectedSponsorship({})
 		setConfirmFormVisible(false)
 	}
 
@@ -80,7 +100,7 @@ export const SponsorshipListView = ({ ...props }) => {
 										</Link>
 									</div>
 
-									<div className="col-12 col-md-6">
+									<div className="col-12 col-md-6 offset-md-4">
 										<Card className="py-0">
 											<Card.Body style={{ padding: '1rem' }}>
 												<div className="row align-items-center">
@@ -94,12 +114,12 @@ export const SponsorshipListView = ({ ...props }) => {
 															onChange={onChangeSearchKeyword}
 														/>
 													</div>
-													<div
-														className="col-auto"
-														onClick={searchSponsorshipInquiry}>
+													<div className="col-auto">
 														<i
 															className="fas fa-search color-white-three"
-															aria-hidden="true"></i>
+															aria-hidden="true"
+															onClick={searchSponsorship}
+														/>
 													</div>
 												</div>
 											</Card.Body>
@@ -121,8 +141,8 @@ export const SponsorshipListView = ({ ...props }) => {
 												<th>작성일</th>
 											</tr>
 										</thead>
-										<tbody id="inquiryTableBody">
-											{sponsorshipInquiries?.map((item) => (
+										<tbody id="sponsorshipTableBody">
+											{sponsorships?.map((item) => (
 												<tr onClick={handleConfirmModalOpen(item)}>
 													<th></th>
 													<th></th>

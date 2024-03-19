@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SponsorshipForm, MessageModal } from '../../components'
+import { FETCH_HEADER_OPTIONS, uploadS3 } from '../../utils'
 
 export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -8,8 +9,26 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
-	const createSponsorship = async () => {
-		handleMessageModalOpen('문의가 정상적으로 접수되었습니다.')
+	const createSponsorship = async ({ business_license, ...data }) => {
+		const businessLicenseFileName = business_license?.[0]?.name || ''
+
+		const input = { ...data, business_license: businessLicenseFileName }
+
+		console.log(input)
+
+		await fetch(`${API_ENDPOINT}/admin/sponsor/create`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				// await uploadS3(result?.id, 'business', business_license)
+
+				handleMessageModalOpen('문의가 정상적으로 접수되었습니다.')
+			})
+			.catch((errors) => console.log(errors))
 	}
 
 	const onClickOk = (sponsorshipId) => {
@@ -38,7 +57,7 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 						알려주시면 반영하도록 하겠습니다.
 					</p>
 
-					<SponsorshipForm />
+					<SponsorshipForm fields={{}} createSponsorship={createSponsorship} />
 				</div>
 			</div>
 

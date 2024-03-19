@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { SponsorshipForm } from '../../components'
-import { parseFields } from '../../utils'
+import { FETCH_HEADER_OPTIONS, parseFields } from '../../utils'
 
 export const SponsorshipInquiryUpdateView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -28,9 +28,23 @@ export const SponsorshipInquiryUpdateView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => console.log(errors))
 	}
 
-	const updateSponsorship = async () => {
-		await fetch(``)
+	const updateSponsorship = async ({ business_license, ...data }) => {
+		const businessLicenseFileName = business_license?.[0]?.name || ''
+
+		const input = { ...data, business_license: businessLicenseFileName }
+
+		console.log(input)
+
+		await fetch(`${API_ENDPOINT}/admin/sponsor/update/${sponsorshipId}`, {
+			method: 'PATCH',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
 			.then(async (response) => {
+				const result = await response.json()
+
+				// await uploadS3(result?.id, 'business', business_license)
+
 				navigate(`/sponsorship/${sponsorshipId}`)
 			})
 			.catch((errors) => console.log(errors))
