@@ -19,6 +19,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [tours, setTours] = useState([])
 	const [offers, setOffers] = useState([])
 
+	const [searchKeyword, setSearchKeyword] = useState('')
+
 	useEffect(() => {
 		fetchUserInfo()
 
@@ -54,6 +56,30 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 
 	const fetchTourCaddies = async () => {
 		await fetch(`${API_ENDPOINT}/users/tourcaddie`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setCaddies(result)
+			})
+			.catch((errors) => setCaddies([]))
+	}
+
+	const searchPlayers = async (keyword) => {
+		await fetch(`${API_ENDPOINT}/users/user/pro/search/${keyword}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				setPlayers(result)
+			})
+			.catch((errors) => setPlayers([]))
+	}
+
+	const searchCaddies = async (keyword) => {
+		await fetch(`${API_ENDPOINT}/users/user/caddie/search/${keyword}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -119,10 +145,16 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			})
 	}
 
-	const searchUser = () => {}
+	const searchUser = () => {
+		if (['tourPro', 'agency'].includes(auth?.user?.userType)) searchCaddies(searchKeyword)
+		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType))
+			searchPlayers(searchKeyword)
+	}
 
 	const onChangeKeyword = async (event) => {
 		const keyword = event.target.value
+
+		setSearchKeyword(keyword)
 	}
 
 	const onClickFavored = (favoredUserId) => async (event) => {
