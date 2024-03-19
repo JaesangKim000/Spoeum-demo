@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Card, Nav, Tab } from 'react-bootstrap'
+import { DesiredContractInfo } from './DesiredContractInfo'
 import { Calendar } from '../Calendar'
 import { GradeItem } from './GradeItem'
 import { getCurrentYear, getMatchTypeOptions, getToday, userTypes } from '../../utils'
-import { ContractInfo } from '../contract'
 
 export const MatchingCaddieInfo = ({
 	API_ENDPOINT,
@@ -24,6 +24,8 @@ export const MatchingCaddieInfo = ({
 	useEffect(() => {
 		if (user?.user_type === 'tourCaddie') {
 			fetchTourCaddieIncentives(user?.id)
+
+			console.log(user)
 		}
 	}, [user])
 
@@ -151,8 +153,8 @@ export const MatchingCaddieInfo = ({
 					{user?.user_type === 'tourCaddie' && (
 						<Tab.Pane eventKey={'CONTRACT'} className="py-3">
 							<p className="form_title cmb-30">계약정보</p>
-							<ContractInfo
-								contract={user?.user_tour_caddie}
+							<DesiredContractInfo
+								caddieInfo={user?.user_tour_caddie}
 								incentives={contractIncentives}
 							/>
 						</Tab.Pane>
