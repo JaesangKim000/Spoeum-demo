@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Card } from 'react-bootstrap'
 import { formattingPrice, getCurrentYear, getMatchTypeOptions, userTypes } from '../../utils'
 
@@ -14,25 +15,31 @@ export const MatchingUserCard = ({
 			<div className="col-12 col-md-6 cmb-10 onlyPc">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Card.Img
-							src={
-								user?.profile_type
-									? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
-									: `/images/noImg.png`
-							}
-							alt={user?.name}
-							className="cardImage_caddie"
-						/>
+						<Link to={`/matching/${user?.id}`}>
+							<Card.Img
+								src={
+									user?.profile_type
+										? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
+										: `/images/noImg.png`
+								}
+								alt={user?.name}
+								className="cardImage_caddie"
+							/>
+						</Link>
 						<Card.Body>
 							<div className="d-flex justify-content-between">
-								<div>
-									<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-										{getMatchTypeOptions(userTypes, user?.user_type)?.label}
-									</p>
-									<p className="font-SB00 fontSize-17 color-black mb-2">
-										{user?.name}
-									</p>
-								</div>
+								<Link to={`/matching/${user?.id}`}>
+									<div>
+										<p className="font-R00 fontSize-13 color-greyish-two">
+											{getMatchTypeOptions(userTypes, user?.user_type)}
+										</p>
+										<p className="font-SB00 fontSize-17 color-black mb-2">
+											{user?.name}
+										</p>
+
+										{renderUserInfoByType(user)}
+									</div>
+								</Link>
 
 								<div>
 									<img
@@ -48,8 +55,6 @@ export const MatchingUserCard = ({
 									/>
 								</div>
 							</div>
-
-							{renderUserInfoByType(user)}
 						</Card.Body>
 					</div>
 				</Card>
@@ -57,26 +62,32 @@ export const MatchingUserCard = ({
 			<div className="col-12 col-md-6 cmb-10 onlyMobile">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Card.Img
-							src={
-								user?.profile_type
-									? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
-									: `/images/noImg.png`
-							}
-							alt={user?.name}
-							className="cardImage_caddie_mb"
-						/>
+						<Link to={`/matching/${user?.id}`}>
+							<Card.Img
+								src={
+									user?.profile_type
+										? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
+										: `/images/noImg.png`
+								}
+								alt={user?.name}
+								className="cardImage_caddie_mb"
+							/>
+						</Link>
+
 						<Card.Body className="mobile-card-body">
 							<div className="d-flex justify-content-between">
-								<div>
-									<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-										{getMatchTypeOptions(userTypes, user?.user_type)?.label}
-									</p>
-									<p className="font-SB00 fontSize-17 color-black mb-2">
-										{user?.name}
-									</p>
-								</div>
+								<Link to={`/matching/${user?.id}`}>
+									<div>
+										<p className="font-R00 fontSize-13 color-greyish-two">
+											{getMatchTypeOptions(userTypes, user?.user_type)}
+										</p>
+										<p className="font-SB00 fontSize-17 color-black mb-2">
+											{user?.name}
+										</p>
 
+										{renderUserInfoByType(user)}
+									</div>
+								</Link>
 								<div>
 									<img
 										src={`/images/${
@@ -91,8 +102,6 @@ export const MatchingUserCard = ({
 									/>
 								</div>
 							</div>
-
-							{renderUserInfoByType(user)}
 						</Card.Body>
 					</div>
 				</Card>
