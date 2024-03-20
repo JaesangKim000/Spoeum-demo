@@ -113,13 +113,13 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						메인스폰서
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.main_sponsor}
+							{user?.user_tour_pro?.main_sponsor || '없음'}
 						</span>
 					</p>
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						에이전시
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.agency_name}
+							{user?.user_tour_pro?.agency_name || '없음'}
 						</span>
 					</p>
 				</React.Fragment>

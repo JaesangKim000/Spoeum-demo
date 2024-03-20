@@ -7,7 +7,7 @@ import {
 	MatchingOfferList,
 	MatchingUserCard,
 } from '../../components'
-import { FETCH_HEADER_OPTIONS, getCurrentYear, useAuthStatus } from '../../utils'
+import { FETCH_HEADER_OPTIONS, getCurrentYear, isEmpty, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
@@ -44,7 +44,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const searchPlayers = async (keyword) => {
-		await fetch(`${API_ENDPOINT}/users/user/pro/search/${keyword}`)
+		await fetch(`${API_ENDPOINT}/users/user/pro/search${isEmpty(keyword) ? '' : `/${keyword}`}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -56,7 +56,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const searchCaddies = async (keyword) => {
-		await fetch(`${API_ENDPOINT}/users/user/caddie/search/${keyword}`)
+		await fetch(
+			`${API_ENDPOINT}/users/user/caddie/search/${isEmpty(keyword) ? '' : `/${keyword}`}`,
+		)
 			.then(async (response) => {
 				const result = await response.json()
 
