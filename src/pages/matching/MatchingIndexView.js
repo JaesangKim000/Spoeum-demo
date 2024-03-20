@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calendar, MatchingListMyInfo, MatchingListAd, MatchingOfferList } from '../../components'
 import {
-	FETCH_HEADER_OPTIONS,
-	getCurrentYear,
-	getMatchTypeOptions,
-	useAuthStatus,
-	userTypes,
-} from '../../utils'
+	Calendar,
+	MatchingListMyInfo,
+	MatchingListAd,
+	MatchingOfferList,
+	MatchingUserCard,
+} from '../../components'
+import { FETCH_HEADER_OPTIONS, getCurrentYear, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
@@ -24,8 +24,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	useEffect(() => {
 		fetchUserInfo()
 
-		if (['tourPro', 'agency'].includes(auth?.user?.userType)) fetchTourCaddies()
-		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType)) fetchPlayers()
+		if (['tourPro', 'agency'].includes(auth?.user?.userType)) searchPlayers(searchKeyword)
+		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType))
+			searchPlayers(searchKeyword)
 
 		Promise.all([fetchFavoredUserIds(), fetchTours(), fetchOffers()])
 	}, [auth])
@@ -40,30 +41,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			.catch((errors) => {
 				console.log(errors)
 			})
-	}
-
-	const fetchPlayers = async () => {
-		await fetch(`${API_ENDPOINT}/users/player`)
-			.then(async (response) => {
-				const result = await response.json()
-
-				if (result.success === false) throw new Error(result.massage)
-
-				setPlayers(result)
-			})
-			.catch((errors) => setPlayers([]))
-	}
-
-	const fetchTourCaddies = async () => {
-		await fetch(`${API_ENDPOINT}/users/tourcaddie`)
-			.then(async (response) => {
-				const result = await response.json()
-
-				if (result.success === false) throw new Error(result.massage)
-
-				setCaddies(result)
-			})
-			.catch((errors) => setCaddies([]))
 	}
 
 	const searchPlayers = async (keyword) => {
@@ -325,422 +302,39 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						{['tourPro', 'agency'].includes(auth?.user?.userType) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
-									<React.Fragment>
-										<div className="col-12 col-md-6 cmb-10 onlyPc">
-											<Link to={`/matching/${caddie?.user_id}`}>
-												<div
-													className="card"
-													data-id={caddie.user.email}
-													style={{ cursor: 'pointer' }}>
-													<div className="d-flex">
-														<div className="cardImage_caddie">
-															<img
-																src={
-																	caddie.user.profile_type
-																		? PROFILE_BUCKET +
-																		  caddie.user.id +
-																		  '.' +
-																		  caddie.user.profile_type
-																		: `/images/noImg.png`
-																}
-																alt={caddie.user.name}
-															/>
-														</div>
-														<div className="card-body mobile-card-body">
-															<div className="d-flex justify-content-between">
-																<div>
-																	<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																		{
-																			getMatchTypeOptions(
-																				userTypes,
-																				caddie.user
-																					.user_type,
-																			).label
-																		}
-																	</p>
-																	<p className="font-SB00 fontSize-17 color-black mb-2">
-																		{caddie.user.name}
-																	</p>
-																</div>
-																<div>
-																	<img
-																		src={`/images/${
-																			favoredUserIds.includes(
-																				caddie.user_id,
-																			)
-																				? 'pro-main-001-like-02.png'
-																				: 'pro-main-001-like-01.png'
-																		}`}
-																		alt="thumbup"
-																		className="button_thumup"
-																		id="thumb-130"
-																		onClick={onClickFavored(
-																			caddie.user_id,
-																		)}
-																	/>
-																</div>
-															</div>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																경력
-																<span className="color-greyish-brown ms-2 me-3">
-																	{currentYear -
-																		caddie.employment_year +
-																		1}{' '}
-																	년차
-																</span>
-															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
-																구단
-																<span className="color-greyish-brown ms-2">
-																	{caddie.club || '없음'}
-																</span>
-															</p>
-															{/*<p className="font-L00 fontSize-15 color-greyish-two">*/}
-															{/*	TOP10*/}
-															{/*	<span className="color-greyish-brown ms-2 me-3">*/}
-															{/*		{caddie.preferred_incentive_1}{' '}*/}
-															{/*		회*/}
-															{/*	</span>{' '}*/}
-															{/*	/{' '}*/}
-															{/*	<span className="font-L00 fontSize-15 color-greyish-two">*/}
-															{/*		CUT통과*/}
-															{/*		<span className="color-greyish-brown ms-2 me-3">*/}
-															{/*			{*/}
-															{/*				caddie.preferred_incentive_2*/}
-															{/*			}*/}
-															{/*			%{' '}*/}
-															{/*		</span>{' '}*/}
-															{/*	</span>*/}
-															{/*</p>*/}
-															{/*<p className="font-L00 fontSize-15 color-greyish-two">CUT통과<span className="color-greyish-brown ms-2 me-3">33% </span></p>*/}
-															{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																KPGA /{' '}
-																{caddie.weekly_salary_for_KPGA} 원
-															</button>{' '}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																KLPGA /{' '}
-																{caddie.weekly_salary_for_KLPGA} 원
-															</button>
-														</div>
-													</div>
-													{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
-												</div>
-											</Link>
-										</div>
-										<div className="col-12 col-md-6 cmb-10 onlyMobile">
-											{/*<div className="card" data-id="tahgon@naver.com" onClick="modalOpen(this,'suggest')">*/}
-											<Link to={`/matching/${caddie?.user_id}`}>
-												<div
-													className="card"
-													data-id={caddie.user.email}
-													style={{ cursor: 'pointer' }}>
-													<div className="d-flex">
-														<div className="cardImage_caddie_mb">
-															<img
-																src={
-																	caddie.user.profile_type
-																		? PROFILE_BUCKET +
-																		  caddie.user.id +
-																		  '.' +
-																		  caddie.user.profile_type
-																		: `/images/noImg.png`
-																}
-																alt={caddie.user.name}
-															/>
-														</div>
-														<div className="card-body mobile-card-body">
-															<div className="d-flex justify-content-between">
-																<div>
-																	<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-																		{
-																			getMatchTypeOptions(
-																				userTypes,
-																				caddie.user
-																					.user_type,
-																			).label
-																		}
-																	</p>
-																	<p className="font-SB00 fontSize-17 color-black mb-2">
-																		{caddie.user.name}
-																	</p>
-																</div>
-																<div>
-																	<img
-																		src={`/images/${
-																			favoredUserIds.includes(
-																				caddie.user_id,
-																			)
-																				? 'pro-main-001-like-02.png'
-																				: 'pro-main-001-like-01.png'
-																		}`}
-																		alt="thumbup"
-																		className="button_thumup"
-																		id="thumb-130"
-																		onClick={onClickFavored(
-																			caddie.user_id,
-																		)}
-																	/>
-																</div>
-															</div>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																경력
-																<span className="color-greyish-brown ms-2 me-3">
-																	{currentYear -
-																		caddie.employment_year +
-																		1}{' '}
-																	년차
-																</span>
-															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																구단
-																<span className="color-greyish-brown ms-2">
-																	{caddie.club || '없음'}
-																</span>
-															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																TOP10
-																<span className="color-greyish-brown ms-2 me-3">
-																	{caddie.preferred_incentive_1}{' '}
-																	회
-																</span>{' '}
-																/{' '}
-																<span className="font-L00 fontSize-15 color-greyish-two">
-																	CUT통과
-																	<span className="color-greyish-brown ms-2 me-3">
-																		{
-																			caddie.preferred_incentive_2
-																		}
-																		%{' '}
-																	</span>{' '}
-																</span>
-															</p>
-															{/*<p className="font-L00 fontSize-15 color-greyish-two mb-2">CUT통과<span className="color-greyish-brown">95%</span></p>*/}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																KPGA /{' '}
-																{caddie.weekly_salary_for_KPGA} 원
-															</button>{' '}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																KLPGA /{' '}
-																{caddie.weekly_salary_for_KLPGA} 원
-															</button>
-														</div>
-													</div>
-													{/*<a href="caddie_request_detail_001_01.php?id=tahgon@naver.com" className="stretched-link"></a>*/}
-												</div>
-											</Link>
-										</div>
-									</React.Fragment>
+									<MatchingUserCard
+										PROFILE_BUCKET={PROFILE_BUCKET}
+										user={caddie}
+										favoredUserIds={favoredUserIds}
+										onClickFavored={onClickFavored}
+									/>
 								))
 							) : (
-								<div className="card cmb-30">
-									<div className="card-body">
+								<Card className="cmb-30">
+									<Card.Body>
 										<div className="text-center">캐디가 없습니다.</div>
-									</div>
-								</div>
+									</Card.Body>
+								</Card>
 							))}
 
 						{['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType) &&
 							(players.length > 0 ? (
 								players.map((player) => (
-									<React.Fragment>
-										<div className="col-12 col-md-6 cmb-10 onlyPc">
-											<Link to={`/matching/${player?.user_id}`}>
-												<div
-													className="card"
-													data-id={player.user.email}
-													style={{ cursor: 'pointer' }}>
-													<div className="d-flex">
-														<div className="cardImage_caddie">
-															<img
-																src={
-																	player.user.profile_type
-																		? PROFILE_BUCKET +
-																		  player.user.id +
-																		  '.' +
-																		  player.user.profile_type
-																		: `/images/noImg.png`
-																}
-																alt={player.user.name}
-															/>
-														</div>
-														<div className="card-body mobile-card-body">
-															<div className="d-flex justify-content-between">
-																<div>
-																	<p className="font-SB00 fontSize-17 color-black mb-2">
-																		{player.user.name}
-																	</p>
-																</div>
-																<div className="">
-																	<img
-																		src={`/images/${
-																			favoredUserIds.includes(
-																				player.user_id,
-																			)
-																				? 'pro-main-001-like-02.png'
-																				: 'pro-main-001-like-01.png'
-																		}`}
-																		alt="thumbup"
-																		className="button_thumup"
-																		id="thumb-130"
-																		onClick={onClickFavored(
-																			player.user_id,
-																		)}
-																	/>
-																</div>
-															</div>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																에이전시
-																<span className="color-greyish-brown ms-2">
-																	{player.agency_name || '없음'}
-																</span>
-															</p>
-															{/*<p className="font-L00 fontSize-15 color-greyish-two">*/}
-															{/*	TOP10*/}
-															{/*	<span className="color-greyish-brown ms-2 me-3">*/}
-															{/*		{player.incentive_1} 회*/}
-															{/*	</span>{' '}*/}
-															{/*	/{' '}*/}
-															{/*	<span className="font-L00 fontSize-15 color-greyish-two">*/}
-															{/*		CUT통과*/}
-															{/*		<span className="color-greyish-brown ms-2 me-3">*/}
-															{/*			{player.incentive_2}%{' '}*/}
-															{/*		</span>{' '}*/}
-															{/*	</span>*/}
-															{/*</p>*/}
-															{/*<button className="btn btn-light form_titleSubButton radius-5">*/}
-															{/*	공식경기 /{' '}*/}
-															{/*	{*/}
-															{/*		player.daily_salary_per_official_match*/}
-															{/*	}{' '}*/}
-															{/*	원*/}
-															{/*</button>{' '}*/}
-															{/*<button className="btn btn-light form_titleSubButton radius-5">*/}
-															{/*	연습경기 /{' '}*/}
-															{/*	{*/}
-															{/*		player.daily_salary_per_practice_match*/}
-															{/*	}{' '}*/}
-															{/*	원*/}
-															{/*</button>*/}
-														</div>
-													</div>
-												</div>
-											</Link>
-										</div>
-
-										<div className="col-12 col-md-6 cmb-10 onlyMobile">
-											<Link to={`/matching/${player?.user_id}`}>
-												<div
-													className="card"
-													data-id={player.user.email}
-													style={{ cursor: 'pointer' }}>
-													<div className="d-flex">
-														<div className="cardImage_caddie_mb">
-															<img
-																src={
-																	player.user.profile_type
-																		? PROFILE_BUCKET +
-																		  player.user.id +
-																		  '.' +
-																		  player.user.profile_type
-																		: `/images/noImg.png`
-																}
-																alt={player.user.name}
-															/>
-														</div>
-														<div className="card-body mobile-card-body">
-															<div className="d-flex justify-content-between">
-																<div>
-																	<p className="font-SB00 fontSize-17 color-black mb-2">
-																		{player.user.name}
-																	</p>
-																</div>
-																<div className="">
-																	<img
-																		src={`/images/${
-																			favoredUserIds.includes(
-																				player.user_id,
-																			)
-																				? 'pro-main-001-like-02.png'
-																				: 'pro-main-001-like-01.png'
-																		}`}
-																		alt="thumbup"
-																		className="button_thumup"
-																		id="thumb-130"
-																		onClick={onClickFavored(
-																			player.user_id,
-																		)}
-																	/>
-																</div>
-															</div>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																에이전시
-																<span className="color-greyish-brown ms-2">
-																	{player.agency_name || '없음'}
-																</span>
-															</p>
-															<p className="font-L00 fontSize-15 color-greyish-two">
-																TOP10
-																<span className="color-greyish-brown ms-2 me-3">
-																	{player.incentive_1} 회
-																</span>{' '}
-																/{' '}
-																<span className="font-L00 fontSize-15 color-greyish-two">
-																	CUT통과
-																	<span className="color-greyish-brown ms-2 me-3">
-																		{player.incentive_2}%{' '}
-																	</span>{' '}
-																</span>
-															</p>
-															<button className="btn btn-light form_titleSubButton radius-5">
-																공식경기 /{' '}
-																{
-																	player.daily_salary_per_official_match
-																}{' '}
-																원
-															</button>{' '}
-															<button className="btn btn-light form_titleSubButton radius-5">
-																연습경기 /{' '}
-																{
-																	player.daily_salary_per_practice_match
-																}{' '}
-																원
-															</button>
-														</div>
-													</div>
-												</div>
-											</Link>
-										</div>
-									</React.Fragment>
+									<MatchingUserCard
+										PROFILE_BUCKET={PROFILE_BUCKET}
+										user={player}
+										favoredUserIds={favoredUserIds}
+										onClickFavored={onClickFavored}
+									/>
 								))
 							) : (
-								<div className="card cmb-30">
-									<div className="card-body">
+								<Card className="cmb-30">
+									<Card.Body>
 										<div className="text-center">프로가 없습니다.</div>
-									</div>
-								</div>
+									</Card.Body>
+								</Card>
 							))}
 					</div>
-
-					{/*<div className="d-flex justify-content-center cmb-30">*/}
-					{/*	{['tourPro', 'agency'].includes(auth.auth?.user?.userType) && (*/}
-					{/*		<Link*/}
-					{/*			to="agency_caddie_list_001.php"*/}
-					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
-					{/*			<span className="font-SB00">{caddies.length}명의 캐디</span>{' '}*/}
-					{/*			전체보기*/}
-					{/*		</Link>*/}
-					{/*	)}*/}
-
-					{/*	{['tourCaddie', 'houseCaddie'].includes(auth.auth?.user?.userType) && (*/}
-					{/*		<Link*/}
-					{/*			to="agency_caddie_list_001.php"*/}
-					{/*			className="btn btn-dark border border-greyish-brown font-L00 pb-2 pt-2 fontSize-18 color-white w-100">*/}
-					{/*			<span className="font-SB00">{players.length}명의 프로</span>{' '}*/}
-					{/*			전체보기*/}
-					{/*		</Link>*/}
-					{/*	)}*/}
-					{/*</div>*/}
 
 					{/*구인공고 리스트*/}
 					<MatchingOfferList offers={offers} />
