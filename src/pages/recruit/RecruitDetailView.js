@@ -27,8 +27,6 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		Promise.all([fetchOffer(), fetchApplies()]).then(([offer, applies]) => {
-			console.log(offer)
-
 			// 작성자와 같은 사람인지
 			const isSameUser = offer?.user?.id !== auth?.user?.id
 			// 지원 이력이 있는지

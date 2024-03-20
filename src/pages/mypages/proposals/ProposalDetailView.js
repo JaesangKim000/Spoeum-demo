@@ -8,6 +8,7 @@ import {
 	getMatchTypeOptions,
 	parseFields,
 	useAuthStatus,
+	userTypes,
 } from '../../../utils'
 import { ContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
 import moment from 'moment'
@@ -189,8 +190,6 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			targetUserId: proposal?.user?.id,
 		})
 
-		console.log(fields)
-
 		setSuggestionFields(fields)
 		setSuggestionModalVisible(true)
 	}
@@ -207,6 +206,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row cmb-30">
+						<div className="fontSize-20 font-R00 color-greyish-two">
+							{matchContractUserType() === 'TARGET' &&
+								getMatchTypeOptions(userTypes, proposal?.user?.user_type)}
+							{matchContractUserType() === 'USER' &&
+								getMatchTypeOptions(userTypes, proposal?.targetUser?.user_type)}
+						</div>
 						<div className="fontSize-30 font-SB00 cmb-10">
 							{matchContractUserType() === 'USER' &&
 								`${proposal?.targetUser?.name} (${proposal?.targetUser?.phone})`}
@@ -259,10 +264,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<ContractInfo
-						contract={proposal?.contract}
-						incentives={proposalIncentives}
-					/>
+					<ContractInfo contract={proposal?.contract} incentives={proposalIncentives} />
 
 					{matchContractUserType() === 'TARGET' && (
 						<React.Fragment>
