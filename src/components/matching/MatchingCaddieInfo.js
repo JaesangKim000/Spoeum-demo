@@ -13,7 +13,7 @@ export const MatchingCaddieInfo = ({
 	onClickProposal,
 	...props
 }) => {
-	const [tabKey, setTabKey] = useState('SCHEDULE')
+	const [tabKey, setTabKey] = useState(user?.user_type === 'tourCaddie' ? 'CONTRACT' : 'SCHEDULE')
 	const [contractIncentives, setContractIncentives] = useState([])
 	const [contractSchedules, setContractSchedules] = useState([])
 	const [gradeList, setGradeList] = useState([])
@@ -24,8 +24,6 @@ export const MatchingCaddieInfo = ({
 	useEffect(() => {
 		if (user?.user_type === 'tourCaddie') {
 			fetchTourCaddieIncentives(user?.id)
-
-			console.log(user)
 		}
 	}, [user])
 
