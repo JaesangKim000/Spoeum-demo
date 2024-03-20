@@ -16,42 +16,52 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
-
 	const { offerId } = useParams()
 
 	const [offer, setOffer] = useState([])
-	const [isApplied, setIsApplied] = useState(false)
+	const [supportable, setSupportable] = useState(false)
 	const [tourListVisible, setTourListVisible] = useState(false)
 	const [applyOfferVisible, setApplyOfferVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const [suggestionFields, setSuggestionFields] = useState({})
 
 	useEffect(() => {
-		Promise.all([fetchOffer(), fetchApplies()])
-	}, [])
+		Promise.all([fetchOffer(), fetchApplies()]).then(([offer, applies]) => {
+			console.log(offer)
+
+			// 작성자와 같은 사람인지
+			const isSameUser = offer?.user?.id !== auth?.user?.id
+			// 지원 이력이 있는지
+			const isApplied =
+				applies?.filter((item) => item?.user?.id === auth?.user?.id)?.length > 0
+			// 작성자가 모집하는 유저 타입인지
+			const matched = matchedUserType(offer?.user?.user_type, auth?.user?.userType)
+
+			setOffer(offer)
+			setSupportable(isSameUser && isApplied && matched)
+		})
+	}, [auth])
 
 	const fetchOffer = async () => {
-		await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`)
+		return await fetch(`${API_ENDPOINT}/contract/offer/${offerId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
 				if (result.success === false) throw new Error(result.massage)
 
-				setOffer(result)
+				return result
 			})
-			.catch((errors) => setOffer([]))
+			.catch((errors) => setOffer({}))
 	}
 
 	const fetchApplies = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/offer/apply/${offerId}`)
+		return await fetch(`${API_ENDPOINT}/contract/contract/offer/apply/${offerId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
 				if (result.success === false) throw new Error(result.massage)
 
-				const applies = result?.filter((item) => item?.offer?.user_id)
-
-				applies?.length > 0 && setIsApplied(true)
+				return result
 			})
 			.catch((errors) => setOffer({}))
 	}
@@ -138,6 +148,14 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		})
 	}
 
+	const matchedUserType = (offerUserType, authUserType) => {
+		if (['tourPro', 'agency'].includes(offerUserType)) {
+			return ['tourCaddie', 'houseCaddie'].includes(authUserType)
+		} else if (['tourCaddie', 'houseCaddie'].includes(offerUserType)) {
+			return ['tourPro', 'agency'].includes(authUserType)
+		}
+	}
+
 	const handleTourListModalModalOpen = () => setTourListVisible(true)
 	const handleTourListModalModalClose = () => setTourListVisible(false)
 
@@ -176,6 +194,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap notice_page form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
+					<div className="fontSize-20 font-R00 color-greyish-two">{}</div>
 					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
 						{moment(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
@@ -226,7 +245,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					<ContractInfo contract={offer?.offer} incentives={offer?.incentive} />
 
-					{auth?.user?.id !== offer?.offer?.user_id && !isApplied && (
+					{supportable && (
 						<div className="row">
 							<div
 								className={
@@ -298,7 +317,7 @@ const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
 			className="wrap register_page form_page re_form">
 			<Modal.Header class="border-0">
 				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
-					지원하기
+					현재 조건으로 지원하기
 				</p>
 				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>
