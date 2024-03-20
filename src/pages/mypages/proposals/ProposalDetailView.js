@@ -29,10 +29,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		Promise.all([fetchProposal(), fetchProposalIncentives(proposalId)]).then()
-	}, [])
+	}, [auth])
 
 	const fetchProposal = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/detail/${proposalId}`)
+		await fetch(`${API_ENDPOINT}/contract/detail/${proposalId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -48,9 +48,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
 		)
 			.then(async (response) => {
-				const result = await response.json()
-
-				return result
+				return await response.json()
 			})
 			.catch((errors) => {
 				console.log(errors)

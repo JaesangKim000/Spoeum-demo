@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import { ContractInfo } from '../../../components'
-import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
+import { contractTypes, getMatchTypeOptions, useAuthStatus, userTypes } from '../../../utils'
 import moment from 'moment/moment'
 
 export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
@@ -17,12 +17,14 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		Promise.all([fetchContract(), fetchContractIncentives(contractId)]).then()
-	}, [])
+	}, [auth])
 
 	const fetchContract = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/detail/${contractId}`)
+		await fetch(`${API_ENDPOINT}/contract/detail/${contractId}`)
 			.then(async (response) => {
 				const result = await response.json()
+
+				if (result?.success === false) throw result
 
 				setContract(result)
 			})
@@ -57,13 +59,17 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		setPaymentInfoVisible(false)
 	}
 
-	console.log(contract)
-
 	return (
 		<div className="wrap form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row cmb-30">
+						<div className="fontSize-20 font-R00 color-greyish-two">
+							{matchContractUserType() === 'TARGET' &&
+								getMatchTypeOptions(userTypes, contract?.user?.user_type)}
+							{matchContractUserType() === 'USER' &&
+								getMatchTypeOptions(userTypes, contract?.targetUser?.user_type)}
+						</div>
 						<div className="fontSize-30 font-SB00 cmb-10">
 							{matchContractUserType() === 'USER' &&
 								`${contract?.targetUser?.name} (${contract?.targetUser?.phone})`}
@@ -84,10 +90,15 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 									계약유형
 								</div>
 								<div className="col-12 col-md-auto fontSize-18 font-R00">
-									{getMatchTypeOptions(contractTypes, contract?.contract?.contract_type)}
+									{getMatchTypeOptions(
+										contractTypes,
+										contract?.contract?.contract_type,
+									)}
 								</div>
 							</div>
-							{['single', 'long_term'].includes(contract?.contract?.contract_type) && (
+							{['single', 'long_term'].includes(
+								contract?.contract?.contract_type,
+							) && (
 								<div className="row cmt-10">
 									<div className="col-12 col-md-auto fontSize-18 font-R00 color-greyish-two">
 										계약기간
