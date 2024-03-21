@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
-import { contractTypes, formattingPrice, getMatchTypeOptions, useAuthStatus } from '../../../utils'
+import {
+	contractTypes,
+	downloadPDF,
+	formattingPrice,
+	getMatchTypeOptions,
+	printPdf,
+	useAuthStatus,
+} from '../../../utils'
 import { useParams } from 'react-router-dom'
 
 export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
@@ -58,6 +65,12 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const onClickDownloadBtn = async (event) => {
+		event.preventDefault()
+
+		downloadPDF(contractId, document)
 	}
 
 	return (
@@ -697,7 +710,7 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 					<button
 						className="btn btn-success"
 						style={{ marginBottom: '1rem', fontSize: '1.5rem', padding: '1rem 5rem' }}
-						onClick="saveImg()">
+						onClick={onClickDownloadBtn}>
 						저장
 					</button>
 				</div>
