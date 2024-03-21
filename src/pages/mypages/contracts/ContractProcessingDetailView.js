@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import { ContractInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus, userTypes } from '../../../utils'
@@ -63,22 +63,35 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 		<div className="wrap form_page">
 			<div className="content_area">
 				<div className="container mainWrap">
-					<div className="row cmb-30">
-						<div className="fontSize-20 font-R00 color-greyish-two">
-							{matchContractUserType() === 'TARGET' &&
-								getMatchTypeOptions(userTypes, contract?.user?.user_type)}
-							{matchContractUserType() === 'USER' &&
-								getMatchTypeOptions(userTypes, contract?.targetUser?.user_type)}
+					<div className="row align-items-end cmb-50">
+						<div className="col-12 col-md-6">
+							<div className="fontSize-20 font-R00 color-greyish-two">
+								{matchContractUserType() === 'TARGET' &&
+									getMatchTypeOptions(userTypes, contract?.user?.user_type)}
+								{matchContractUserType() === 'USER' &&
+									getMatchTypeOptions(userTypes, contract?.targetUser?.user_type)}
+							</div>
+							<div className="fontSize-30 font-SB00 cmb-10">
+								{matchContractUserType() === 'USER' &&
+									`${contract?.targetUser?.name} (${contract?.targetUser?.phone})`}
+								{matchContractUserType() === 'TARGET' &&
+									`${contract?.user?.name} (${contract?.user?.phone})`}
+							</div>
+							<div className="fontSize-20 font-R00 color-greyish-two">
+								{moment(contract?.contract?.created_at).format('YYYY-MM-DD')} /{' '}
+								{getMatchTypeOptions(
+									contractTypes,
+									contract?.contract?.contract_type,
+								)}
+							</div>
 						</div>
-						<div className="fontSize-30 font-SB00 cmb-10">
-							{matchContractUserType() === 'USER' &&
-								`${contract?.targetUser?.name} (${contract?.targetUser?.phone})`}
-							{matchContractUserType() === 'TARGET' &&
-								`${contract?.user?.name} (${contract?.user?.phone})`}
-						</div>
-						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-							{moment(contract?.contract?.created_at).format('YYYY-MM-DD')} /{' '}
-							{getMatchTypeOptions(contractTypes, contract?.contract?.contract_type)}
+
+						<div className="col-12 col-md-4 offset-md-2">
+							<Link to={`/mypages/contract/docs/${contractId}`} target="_blank">
+								<button className="btn btn-dark pb-3 pt-3 w-100">
+									계약서 보기
+								</button>
+							</Link>
 						</div>
 					</div>
 
