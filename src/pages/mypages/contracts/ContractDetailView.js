@@ -70,7 +70,7 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 	const onClickDownloadBtn = async (event) => {
 		event.preventDefault()
 
-		downloadPDF(contractId, document)
+		await downloadPDF(contractId, document)
 	}
 
 	return (
