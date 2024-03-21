@@ -6,6 +6,7 @@ import {
 	contractStatusTypes,
 	contractTypes,
 	getMatchTypeOptions,
+	parseStringToBool,
 	useAuthStatus,
 } from '../../../utils'
 
@@ -14,25 +15,29 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const [contracts, setContracts] = useState([])
+	const [groupedContracts, setGroupedContracts] = useState({})
 	const [contractTypeFilter, setContractTypeFilter] = useState('ALL')
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
 
 	useEffect(() => {
 		fetchContracts()
-	}, [])
+	}, [auth])
 
 	const fetchContracts = async () => {
 		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
-				const contracts =
-					contractTypeFilter === 'ALL'
-						? result
-						: result?.filter(
-								(item) => item?.contract?.contract_status === contractTypeFilter,
-						  )
 
-				setContracts(contracts)
+				const groupedContracts = contractStatusTypes?.reduce((acc, data, index) => {
+					acc[data?.value] = result?.filter(
+						(item) => item?.contract?.contract_status === data?.value,
+					)
+
+					return acc
+				}, {})
+				groupedContracts['ALL'] = result
+
+				setGroupedContracts(groupedContracts)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -130,7 +135,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckAll">
-								전체 ({contracts?.length})
+								전체 ({groupedContracts['ALL']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -152,13 +157,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckPre">
-								계약전 (
-								{
-									contracts?.filter(
-										(item) => item?.contract?.contract_status === 'PRE',
-									)?.length
-								}
-								)
+								계약전 ({groupedContracts['PRE']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -180,13 +179,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckProceeding">
-								계약중 (
-								{
-									contracts?.filter(
-										(item) => item?.contract?.contract_status === 'PROCEEDING',
-									)?.length
-								}
-								)
+								계약중 ({groupedContracts['PROCEEDING']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -208,15 +201,10 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckNotpay">
-								미입금 (
-								{
-									contracts?.filter(
-										(item) => item?.contract?.contract_status === 'NOTPAY',
-									)?.length
-								}
-								)
+								미입금 ({groupedContracts['NOTPAY']?.length})
 							</label>
 						</div>
+
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
@@ -236,13 +224,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckEnd">
-								입금완료 (
-								{
-									contracts?.filter(
-										(item) => item?.contract?.contract_status === 'END',
-									)?.length
-								}
-								)
+								입금완료 ({groupedContracts['END']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
@@ -264,19 +246,15 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckCancel">
-								계약취소 (
-								{
-									contracts?.filter(
-										(item) => item?.contract?.contract_status === 'CANCEL',
-									)?.length
-								}
-								)
+								계약취소 ({groupedContracts['CANCEL']?.length})
 							</label>
 						</div>
 					</div>
 
 					<div className="row align-items-center cmb-30">
-						<table className="table table-hover text-center" style={{overflowX: 'scroll'}}>
+						<table
+							className="table table-hover text-center"
+							style={{ overflowX: 'scroll' }}>
 							<thead>
 								<tr>
 									<th>상태</th>
@@ -287,7 +265,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00" id="hrefTrs">
-								{contracts.map((contract) => (
+								{groupedContracts[contractTypeFilter]?.map((contract) => (
 									<tr
 										className="padding-top"
 										onClick={onClickContract(contract?.contract?.id)}>
@@ -311,7 +289,8 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 										<td>
 											{auth?.user?.id === contract?.contract?.user_id &&
 												contract?.targetUser?.name}
-											{auth?.user?.id === contract?.contract?.target_user_id &&
+											{auth?.user?.id ===
+												contract?.contract?.target_user_id &&
 												contract?.user?.name}
 										</td>
 										<td>
@@ -326,13 +305,13 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 							</tbody>
 						</table>
 
-						{contracts.length === 0 && (
-							<div className="col">
-								<div className="cmb-30">
+						{groupedContracts[contractTypeFilter]?.length === 0 && (
+							<React.Fragment>
+								<div className="cmt-30 cmb-30">
 									<p className="contract_contentText">새로운 알림이 없습니다.</p>
 								</div>
-								<div className="border-bottom w-100"></div>
-							</div>
+								<div className="border-bottom w-100" />
+							</React.Fragment>
 						)}
 					</div>
 				</div>
