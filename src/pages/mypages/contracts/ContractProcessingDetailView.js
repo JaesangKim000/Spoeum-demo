@@ -87,11 +87,15 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 
 						<div className="col-12 col-md-4 offset-md-2">
-							<Link to={`/mypages/contract/docs/${contractId}`} target="_blank">
-								<button className="btn btn-dark pb-3 pt-3 w-100">
-									계약서 보기
-								</button>
-							</Link>
+							{['PROCEEDING', 'CANCEL', 'NOTPAY', 'END'].includes(
+								contract?.contract?.contract_status,
+							) && (
+								<Link to={`/mypages/contract/docs/${contractId}`} target="_blank">
+									<button className="btn btn-dark pb-3 pt-3 w-100">
+										계약서 보기
+									</button>
+								</Link>
+							)}
 						</div>
 					</div>
 
