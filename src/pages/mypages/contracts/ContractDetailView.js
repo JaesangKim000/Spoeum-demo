@@ -125,8 +125,9 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 								{/* TODO */}
 								<b>
 									&lt;
-									{getMatchTypeOptions(contractTypes, contract?.contract_type)} -
-									단일대회&gt;
+									{getMatchTypeOptions(contractTypes, contract?.contract_type)}
+									{/*- 단일대회*/}
+									&gt;
 								</b>
 							</p>
 							<p className="ms-3 mb-3">
