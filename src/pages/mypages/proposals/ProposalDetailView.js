@@ -68,14 +68,23 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const acceptProposal = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/PROCEEDING`)
+		await fetch(
+			`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/PROCEEDING`,
+			{
+				method: 'PATCH',
+				headers: FETCH_HEADER_OPTIONS,
+			},
+		)
 			.then(async (response) => {
 				const result = await response.json()
 
-				setProposal(result)
+				if (result?.success === false) throw result
+
+				navigate(`/mypages/contract-process/${result?.id}`)
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
 			})
 	}
 
