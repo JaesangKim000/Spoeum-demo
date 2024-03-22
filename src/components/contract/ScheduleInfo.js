@@ -157,13 +157,6 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 						</div>
 
 						<div className="d-flex align-items-start cmb-30">
-							<p className="neoL00_16_greyish-two text-nowrap">대회장소</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{contract?.tour?.venue?.address} ( {contract?.tour?.venue?.name} )
-							</p>
-						</div>
-
-						<div className="d-flex align-items-start cmb-30">
 							<p className="neoL00_16_greyish-two text-nowrap">계약대회</p>
 							<p className="neoM00_16_greyish-brown ms-4">{contract?.tour?.name}</p>
 						</div>

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTourSelectForm } from '../../components'
-import { updateFormInput } from '../../utils'
+import {getToday, updateFormInput} from '../../utils'
+import moment from "moment";
 
 export const RecruitTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -36,8 +37,10 @@ export const RecruitTourSelectView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error(result.message)
 				}
+				const today = getToday()
+				const tours = result?.filter((item) => moment(item?.startedAt).isAfter(today))
 
-				setTours(result)
+				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
 
