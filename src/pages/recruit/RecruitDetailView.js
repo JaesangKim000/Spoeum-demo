@@ -7,6 +7,7 @@ import {
 	FETCH_HEADER_OPTIONS,
 	getMatchTypeOptions,
 	parseFields,
+	parseStringToBool,
 	useAuthStatus,
 } from '../../utils'
 import moment from 'moment'
@@ -18,6 +19,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 	const { offerId } = useParams()
 
+	const [serviceFeePercentages, setServiceFeePercentages] = useState([])
 	const [offer, setOffer] = useState([])
 	const [supportable, setSupportable] = useState(false)
 	const [tourListVisible, setTourListVisible] = useState(false)
@@ -26,18 +28,21 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [suggestionFields, setSuggestionFields] = useState({})
 
 	useEffect(() => {
-		Promise.all([fetchOffer(), fetchApplies()]).then(([offer, applies]) => {
-			// 작성자와 같은 사람인지
-			const isSameUser = offer?.user?.id !== auth?.user?.id
-			// 지원 이력이 있는지
-			const isApplied =
-				applies?.filter((item) => item?.user?.id === auth?.user?.id)?.length > 0
-			// 작성자가 모집하는 유저 타입인지
-			const matched = matchedUserType(offer?.user?.user_type, auth?.user?.userType)
+		Promise.all([fetchOffer(), fetchApplies(), fetchServiceFeePercentages()]).then(
+			([offer, applies, percentages]) => {
+				// 작성자와 같은 사람인지
+				const isSameUser = offer?.user?.id !== auth?.user?.id
+				// 지원 이력이 있는지
+				const isApplied =
+					applies?.filter((item) => item?.user?.id === auth?.user?.id)?.length > 0
+				// 작성자가 모집하는 유저 타입인지
+				const matched = matchedUserType(offer?.user?.user_type, auth?.user?.userType)
 
-			setOffer(offer)
-			setSupportable(isSameUser && isApplied && matched)
-		})
+				setOffer(offer)
+				setSupportable(isSameUser && !isApplied && matched)
+				setServiceFeePercentages(percentages)
+			},
+		)
 	}, [auth])
 
 	const fetchOffer = async () => {
@@ -64,6 +69,20 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => setOffer({}))
 	}
 
+	const fetchServiceFeePercentages = async () => {
+		return await fetch(`${API_ENDPOINT}/admin/payment-manage/pro/incentive`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				return result
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
 	const createContract = async ({ incentives, ...input }) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
 			method: 'POST',
@@ -72,6 +91,8 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		})
 			.then(async (response) => {
 				const result = await response.json()
+
+				if (result.success === false) throw result
 
 				if (incentives?.length > 0) {
 					const incentivesInput = incentives?.map((item) => {
@@ -105,19 +126,30 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const createContractList = async (input) => {
-		const inputList = offer?.tour?.map((item) => {
-			if (offer?.offer?.contract_type === 'long_term') {
-				return {
-					...input,
-					tourId: item?.id,
-					contractGroupId: `${input?.userId}${Date.now()}`,
-				}
-			} else if (offer?.offer?.contract_type === 'single') {
-				return { ...input, tourId: item?.id }
-			} else {
-				return { input }
-			}
-		})
+		const inputList = ['year_first_half', 'year_second_half'].includes(
+			offer?.offer?.contract_type,
+		)
+			? [{ ...input, percentage: 0, postId: offer?.offer?.id, isOffer: true }]
+			: offer?.tour?.map((item) => {
+					if (offer?.offer?.contract_type === 'long_term') {
+						return {
+							...input,
+							tourId: item?.id,
+							contractGroupId: `${input?.userId}${Date.now()}`,
+							percentage: matchedServiceFeePercentage(),
+							postId: offer?.offer?.id,
+							isOffer: true,
+						}
+					} else if (offer?.offer?.contract_type === 'single') {
+						return {
+							...input,
+							tourId: item?.id,
+							percentage: 0,
+							postId: offer?.offer?.id,
+							isOffer: true,
+						}
+					}
+			  })
 
 		await Promise.all(inputList?.map((contractInput) => createContract(contractInput)))
 			.then(() => {
@@ -130,17 +162,31 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const applyOffer = async () => {
-		const { user_id, post_title, post_detail, ...offerInfo } = offer
+		const {
+			id,
+			user_id,
+			post_title,
+			post_detail,
+			created_at,
+			is_incentive_tax_included,
+			is_tax_included,
+			wear_sponsored_hat,
+			...offerInfo
+		} = offer?.offer
 		const contractInput = parseFields(offerInfo)
 
 		const input = {
 			...contractInput,
 			userId: auth?.user?.id,
-			targetUserId: user_id,
-			contractType: 'PRE',
+			targetUserId: offer?.user?.id,
+			isIncentiveTaxIncluded: parseStringToBool(is_incentive_tax_included),
+			isTaxIncluded: parseStringToBool(is_tax_included),
+			wearSponsoredHat: parseStringToBool(wear_sponsored_hat),
+			tourId: '',
+			etc: '',
 		}
 
-		await createContract(input).then(() => {
+		await createContractList(input).then(() => {
 			// TODO : 지원 성공 안내
 			handleApplyModalModalClose()
 		})
@@ -152,6 +198,16 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 		} else if (['tourCaddie', 'houseCaddie'].includes(offerUserType)) {
 			return ['tourPro', 'agency'].includes(authUserType)
 		}
+	}
+
+	const matchedServiceFeePercentage = () => {
+		const tourLength = offer?.tour?.length
+
+		const percentageItem = serviceFeePercentages?.find(
+			(item) => item?.startRank <= tourLength && item?.endRank >= tourLength,
+		)
+
+		return percentageItem?.percentage
 	}
 
 	const handleTourListModalModalOpen = () => setTourListVisible(true)
@@ -297,6 +353,10 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
 	const [agreeChecked, setAgreeChecked] = useState(false)
+
+	useEffect(() => {
+		setAgreeChecked(false)
+	}, [modalVisible])
 
 	const onClickAgreeCheck = (event) => {
 		setAgreeChecked(event.target.checked)

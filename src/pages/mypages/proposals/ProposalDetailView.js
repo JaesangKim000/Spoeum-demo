@@ -44,15 +44,17 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const fetchProposalList = async () => {
-		return await fetch(
-			`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
-		)
-			.then(async (response) => {
-				return await response.json()
-			})
-			.catch((errors) => {
-				console.log(errors)
-			})
+		return !!proposal?.contract?.contract_group_id
+			? await fetch(
+					`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
+			  )
+					.then(async (response) => {
+						return await response.json()
+					})
+					.catch((errors) => {
+						console.log(errors)
+					})
+			: []
 	}
 
 	const fetchProposalIncentives = async () => {
@@ -129,21 +131,23 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const createContractList = async (input) => {
-		const proposalList = await fetchProposalList()
+		const inputList = []
 
-		const inputList = proposalList?.map((item) => {
-			if (proposal?.contract?.contract_type === 'long_term') {
-				return {
+		if (proposal?.contract?.contract_type === 'long_term') {
+			const proposalList = await fetchProposalList()
+
+			proposalList?.map((item) => {
+				inputList.push({
 					...input,
-					tourId: item?.tour_id,
+					tourId: item?.tour?.id,
 					contractGroupId: `${input?.userId}${Date.now()}`,
-				}
-			} else if (proposal?.contract?.contract_type === 'single') {
-				return { ...input, tourId: item?.tour_id }
-			} else {
-				return { input }
-			}
-		})
+				})
+			})
+		} else if (proposal?.contract?.contract_type === 'single') {
+			inputList.push({ ...input, tourId: proposal?.tour?.id })
+		} else {
+			inputList.push({ ...input })
+		}
 
 		await Promise.all(inputList?.map((input) => createContract(input)))
 			.then(async () => {
