@@ -37,32 +37,34 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 					else return '#aeaeae'
 				}
 
-				const events = result?.map((item) => {
-					if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
-						return {
-							id: item?.contract?.id,
-							seq: item?.contract?.id,
-							title: item?.tour?.name,
-							start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-							end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
-							purse: item?.purse,
-							color: color(item?.tour?.type),
+				const events = result
+					?.filter((item) => item?.contract?.contract_status === 'PROCEEDING')
+					?.map((item) => {
+						if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
+							return {
+								id: item?.contract?.id,
+								seq: item?.contract?.id,
+								title: item?.tour?.name,
+								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
+								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								purse: item?.purse,
+								color: color(item?.tour?.type),
+							}
+						} else {
+							return {
+								id: item?.contract?.id,
+								seq: item?.contract?.id,
+								title: getMatchTypeOptions(
+									contractTypes,
+									item?.contract?.contract_type,
+								),
+								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
+								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								purse: item?.tour?.purse,
+								color: color(item?.tour?.type),
+							}
 						}
-					} else {
-						return {
-							id: item?.contract?.id,
-							seq: item?.contract?.id,
-							title: getMatchTypeOptions(
-								contractTypes,
-								item?.contract?.contract_type,
-							),
-							start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-							end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
-							purse: item?.tour?.purse,
-							color: color(item?.tour?.type),
-						}
-					}
-				})
+					})
 
 				setContracts(result)
 				setContractEvents(events)
