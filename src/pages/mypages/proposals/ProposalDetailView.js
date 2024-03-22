@@ -75,6 +75,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			{
 				method: 'PATCH',
 				headers: FETCH_HEADER_OPTIONS,
+				input: { contractedAt: new Date() },
 			},
 		)
 			.then(async (response) => {
