@@ -103,6 +103,10 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const oninvalid = (errors) => {
+		handleMessageModalOpen('필수 값을 입력해주세요.')
+	}
+
 	const onChangePlayerAddForm = (fieldKey) => (event) => {
 		const fieldValue = event.target.value
 
@@ -155,7 +159,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, oninvalid)}>
 							<p className="form_topTitle">회원가입</p>
 							<div className="card" style={{ display: 'flex' }}>
 								<div className="card-body">
