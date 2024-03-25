@@ -75,6 +75,9 @@ export const Header = ({ ...props }) => {
 							<Link to="/training-program" className="nav-link">
 								투어캐디 아카데미
 							</Link>
+							{/*<Link to="/sponsorship" className="nav-link">*/}
+							{/*	스폰서쉽*/}
+							{/*</Link>*/}
 							<Link to="/recruits" className="nav-link">
 								구인 / 구직
 							</Link>

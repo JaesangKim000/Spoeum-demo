@@ -21,6 +21,11 @@ export const contractStatusTypes = [
 	{ label: '입금완료', value: 'END' },
 ]
 
+export const sponsorshipTypes = [
+	{ label: '타이틀', value: 'title' },
+	{ label: '서브', value: 'sub' },
+]
+
 export const getMatchTypeOptions = (types, currentType, options = { valueProp: 'value' }) => {
 	return types.find((type) => type[options.valueProp] === currentType)?.label
 }

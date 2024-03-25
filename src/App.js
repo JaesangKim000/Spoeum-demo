@@ -53,6 +53,10 @@ import {
 	PaymentCompletedView,
 	RecruitAnnualTypeSelectView,
 	AnnualRecruitInfoFormView,
+	SponsorshipListView,
+	SponsorshipInquiryCreateView,
+	SponsorshipInquiryDetailView,
+	SponsorshipInquiryUpdateView,
 } from './pages'
 import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -61,6 +65,7 @@ import { formInitState, RequireAuth } from './utils'
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
+const BUSINESS_BUCKET = process.env.REACT_APP_S3_BUSINESS_BUCKET
 
 const TEST_PAYMENT_URL = process.env.REACT_APP_TEST_PAYMENT_URL
 const TEST_PAYMENT_SCRIPT = process.env.REACT_APP_TEST_PAYMENT_SCRIPT
@@ -81,6 +86,22 @@ function APP() {
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
+					<Route
+						path="/sponsorship"
+						element={<SponsorshipListView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/sponsorship/:sponsorshipId"
+						element={<SponsorshipInquiryDetailView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/sponsorship/create"
+						element={<SponsorshipInquiryCreateView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/sponsorship/update/:sponsorshipId"
+						element={<SponsorshipInquiryUpdateView API_ENDPOINT={API_ENDPOINT} />}
+					/>
 
 					<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
