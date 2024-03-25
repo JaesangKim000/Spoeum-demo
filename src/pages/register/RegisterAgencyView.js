@@ -88,7 +88,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('회원가입 실패')
 				} else {
 					localStorage.clear()
-					await SignIn({ email: input?.id, password: input?.password })
+					await SignIn({ email: input?.email, password: input?.password })
 						.then((userInfo) => {
 							onChangeAuthStatus(userInfo)
 							navigate('/matching')
