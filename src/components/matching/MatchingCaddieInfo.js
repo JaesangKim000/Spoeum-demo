@@ -62,7 +62,14 @@ export const MatchingCaddieInfo = ({
 					<Card>
 						<div className="d-flex">
 							<div className="cardImage_caddie">
-								<img src="../images/profile_test.jpeg" alt="profileIma" />
+								<img
+									src={
+										!!user?.profile_type
+											? PROFILE_BUCKET + user?.id + '.' + user?.profile_type
+											: `/images/noImg.png`
+									}
+									alt="pfImage"
+								/>
 							</div>
 							<Card.Body>
 								<div className="d-flex justify-content-between">
