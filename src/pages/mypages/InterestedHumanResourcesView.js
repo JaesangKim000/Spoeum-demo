@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
+	formattingPrice,
 	getCookie,
-	getMatchTypeOptions, useAuthStatus,
+	getCurrentYear,
+	getMatchTypeOptions,
+	useAuthStatus,
 	userTypes,
 } from '../../utils'
 
-export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
+export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [hrList, setHrList] = useState([])
 	const [unlikedHRList, setUnlikedHRList] = useState([])
@@ -43,8 +46,6 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 			},
 		)
 	}
-
-	const currentYear = new Date().getFullYear()
 
 	return (
 		<div className="wrap pro_form form_page">
@@ -99,17 +100,27 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 
 					<div className="row align-items-center cmb-30" id="caddieList">
-						{hrList?.map((caddie) => (
+						{hrList?.map((item) => (
 							<div className={`col-12 col-md-6 cmb-10 onlyPc`}>
 								{/*<div className="col-12 col-md-6 cmb-10 onlyMobile">*/}
 								<div
 									className="card"
-									data-id={caddie.id}
+									data-id={item?.id}
 									onClick="location.href = 'matching_caddie_detail.html'"
 									style={{ cursor: 'pointer' }}>
 									<div className="d-flex">
 										<div className="cardImage_caddie">
-											<img src={caddie.profileImg} alt="profileImage" />
+											<img
+												src={
+													item?.favored?.profile_type
+														? PROFILE_BUCKET +
+														  item?.favored?.id +
+														  '.' +
+														  item?.favored?.profile_type
+														: `/images/noImg.png`
+												}
+												alt={item?.favored?.name}
+											/>
 										</div>
 										<div className="card-body mobile-card-body">
 											<div className="d-flex justify-content-between">
@@ -117,50 +128,30 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 													<p className="font-R00 fontSize-13 color-greyish-two mb-1">
 														{getMatchTypeOptions(
 															userTypes,
-															caddie.userType,
+															item?.favored?.user_type,
 														)}
 													</p>
 													<p className="font-SB00 fontSize-17 color-black mb-2">
-														{caddie.name}
+														{item?.favored?.name}
 													</p>
 												</div>
 												<div>
 													<img
 														src={`/images/${
-															unlikedHRList.includes(caddie.id)
+															unlikedHRList.includes(
+																item?.favored?.id,
+															)
 																? 'pro-main-001-like-01.png'
 																: 'pro-main-001-like-02.png'
 														}`}
 														alt="thumbup"
 														className="button_thumup"
 														id="thumb-6"
-														onClick={unlikeUser(caddie.id)}
+														onClick={unlikeUser(item?.favored?.id)}
 													/>
 												</div>
 											</div>
-											<p className="font-L00 fontSize-15 color-greyish-two">
-												경력
-												<span className="color-greyish-brown ms-2 me-3">
-													{currentYear - caddie.employmentYear + 1} 년차
-												</span>
-											</p>
-											<p className="font-L00 fontSize-15 color-greyish-two">
-												구단
-												<span className="color-greyish-brown ms-2">
-													{caddie.club}
-												</span>
-											</p>
-											<br />
-											{!!caddie.weeklySalaryForKPGA && (
-												<button className="btn btn-light form_titleSubButton radius-5">
-													KPGA / {caddie.weeklySalaryForKPGA} 원
-												</button>
-											)}
-											{!!caddie.weeklySalaryForKLPGA && (
-												<button className="btn btn-light form_titleSubButton radius-5">
-													KLPGA / {caddie.weeklySalaryForKLPGA} 원
-												</button>
-											)}
+											{renderInfoByType(item?.favored)}
 										</div>
 									</div>
 								</div>
@@ -171,4 +162,89 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, ...props }) => {
 			</div>
 		</div>
 	)
+}
+
+const renderInfoByType = (user) => {
+	const userType = user?.user_type
+
+	const currentYear = getCurrentYear()
+
+	switch (userType) {
+		case 'tourPro':
+			return (
+				<React.Fragment>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						메인스폰서
+						<span className="color-greyish-brown ms-2 me-3">
+							{user?.user_tour_pro?.main_sponsor}
+						</span>
+					</p>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						에이전시
+						<span className="color-greyish-brown ms-2 me-3">
+							{user?.user_tour_pro?.agency_name}
+						</span>
+					</p>
+				</React.Fragment>
+			)
+		case 'tourCaddie':
+			return (
+				<React.Fragment>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						경력
+						<span className="color-greyish-brown ms-2 me-3">
+							{currentYear - user.user_tour_caddie?.employment_year + 1} 년차
+						</span>
+					</p>
+					<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
+						구단
+						<span className="color-greyish-brown ms-2">
+							{user.user_tour_caddie?.club || '없음'}
+						</span>
+					</p>
+					{!!user?.user_tour_caddie?.weekly_salary_for_KPGA && (
+						<button className="btn btn-light form_titleSubButton radius-5">
+							KPGA / {formattingPrice(user?.user_tour_caddie?.weekly_salary_for_KPGA)}{' '}
+							원
+						</button>
+					)}
+					{!!user?.user_tour_caddie?.weekly_salary_for_KLPGA && (
+						<button className="btn btn-light form_titleSubButton radius-5">
+							KLPGA /{' '}
+							{formattingPrice(user?.user_tour_caddie?.weekly_salary_for_KLPGA)} 원
+						</button>
+					)}
+				</React.Fragment>
+			)
+		case 'houseCaddie':
+			return (
+				<React.Fragment>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						소속
+						<span className="color-greyish-brown ms-2">
+							{user.user_house_caddie?.club || '없음'}
+						</span>
+					</p>
+				</React.Fragment>
+			)
+		case 'agency':
+			return (
+				<React.Fragment>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						법인명
+						<span className="color-greyish-brown ms-2">
+							{user?.user_agency?.corporate_name}
+						</span>
+					</p>
+					<p className="font-L00 fontSize-15 color-greyish-two">
+						현재 소속 프로
+						<span className="color-greyish-brown ms-2">
+							{user?.user_agency?.players?.length}명
+						</span>
+					</p>
+				</React.Fragment>
+			)
+		default:
+			return
+	}
 }

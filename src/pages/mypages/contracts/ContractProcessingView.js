@@ -2,28 +2,55 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import moment from 'moment'
-import { useAuthStatus } from '../../../utils'
+import {
+	contractStatusTypes,
+	contractTypes,
+	getMatchTypeOptions,
+	parseStringToBool,
+	useAuthStatus,
+} from '../../../utils'
 
 export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const navigate = useNavigate()
 
-	const [contractNotices, setContractNotices] = useState([])
+	const [contracts, setContracts] = useState([])
+	const [groupedContracts, setGroupedContracts] = useState({})
+	const [contractTypeFilter, setContractTypeFilter] = useState('ALL')
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
 
 	useEffect(() => {
-		fetchContractNotices()
-	}, [])
+		fetchContracts()
+	}, [auth])
 
-	const fetchContractNotices = async () => {
-		const res = await fetch(`${API_ENDPOINT}/users/my-contract/notification/${auth.user.id}`)
-		const contractNotices = await res.json()
+	const fetchContracts = async () => {
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
 
-		setContractNotices(contractNotices)
+				const groupedContracts = contractStatusTypes?.reduce((acc, data, index) => {
+					acc[data?.value] = result?.filter(
+						(item) => item?.contract?.contract_status === data?.value,
+					)
+
+					return acc
+				}, {})
+				groupedContracts['ALL'] = result
+
+				setGroupedContracts(groupedContracts)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
-	const onClickContract = () => {
-		navigate('/mypages/contract-process/detail')
+	const onClickContract = (contractId) => (event) => {
+		navigate(`/mypages/contract-process/${contractId}`)
+	}
+
+	const onClickFilter = async (event) => {
+		setContractTypeFilter(event?.target?.value)
+		await fetchContracts()
 	}
 
 	const handleInfoModalOpen = () => setInfoModalVisible(true)
@@ -92,12 +119,12 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
-								className="btn-check"
-								name="contract"
 								id="contractcheckAll"
+								className="btn-check"
 								autoComplete="off"
-								value="전체"
-								checked=""
+								value="ALL"
+								checked={contractTypeFilter === 'ALL'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -108,17 +135,18 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									padding: 'unset',
 								}}
 								htmlFor="contractcheckAll">
-								전체 (0)
+								전체 ({groupedContracts['ALL']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckPre"
 								className="btn-check"
-								name="contract"
-								id="contractcheck3"
 								autoComplete="off"
-								value="미입금"
+								value="PRE"
+								checked={contractTypeFilter === 'PRE'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -128,18 +156,19 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck3">
-								미입금 (0)
+								htmlFor="contractcheckPre">
+								계약전 ({groupedContracts['PRE']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckProceeding"
 								className="btn-check"
-								name="contract"
-								id="contractcheck2"
 								autoComplete="off"
-								value="입금완료"
+								value="PROCEEDING"
+								checked={contractTypeFilter === 'PROCEEDING'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -149,18 +178,19 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck2">
-								입금완료 (0)
+								htmlFor="contractcheckProceeding">
+								계약중 ({groupedContracts['PROCEEDING']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckNotpay"
 								className="btn-check"
-								name="contract"
-								id="contractcheckWorking"
 								autoComplete="off"
-								value="진행중"
+								value="NOTPAY"
+								checked={contractTypeFilter === 'NOTPAY'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -170,22 +200,20 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheckWorking">
-								진행중 (0)
+								htmlFor="contractcheckNotpay">
+								미입금 ({groupedContracts['NOTPAY']?.length})
 							</label>
-							{/*<input type="radio" className="btn-check" name="contract" id="contractcheckWorking" autocomplete="off">*/}
-							{/*제플린 적용사항(큰버튼)*/}
-							{/*<label className="d-flex justify-content-center  btn-whiteShadow  contract_testb"  for="contractcheckWorking">진행중 (12)</label>*/}
 						</div>
 
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckEnd"
 								className="btn-check"
-								name="contract"
-								id="contractcheck6"
 								autoComplete="off"
-								value="만료됨"
+								value="END"
+								checked={contractTypeFilter === 'END'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -195,18 +223,19 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck6">
-								만료됨 (0)
+								htmlFor="contractcheckEnd">
+								입금완료 ({groupedContracts['END']?.length})
 							</label>
 						</div>
 						<div className="col-auto cmb-10">
 							<input
 								type="radio"
+								id="contractcheckCancel"
 								className="btn-check"
-								name="contract"
-								id="contractcheck4"
 								autoComplete="off"
-								value="갱신필요"
+								value="CANCEL"
+								checked={contractTypeFilter === 'CANCEL'}
+								onClick={onClickFilter}
 							/>
 							<label
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -216,68 +245,73 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								htmlFor="contractcheck4">
-								갱신필요 (0)
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								className="btn-check"
-								name="contract"
-								id="contractcheck5"
-								autoComplete="off"
-								value="취소파기"
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheck5">
-								취소파기 (0)
+								htmlFor="contractcheckCancel">
+								계약취소 ({groupedContracts['CANCEL']?.length})
 							</label>
 						</div>
 					</div>
 
 					<div className="row align-items-center cmb-30">
-						<table className="table table-hover text-center">
+						<table
+							className="table table-hover text-center"
+							style={{ overflowX: 'scroll' }}>
 							<thead>
 								<tr>
 									<th>상태</th>
 									<th>날짜</th>
-									<th>대회명</th>
+									<th>계약종류</th>
 									<th>계약상대</th>
 									<th>계약 승인일</th>
 								</tr>
 							</thead>
 							<tbody className="fontSize-16 font-M00" id="hrefTrs">
-								{contractNotices.map((contractNotice) => (
-									<tr className="padding-top" onClick={onClickContract}>
-										<td>{contractNotice.status}</td>
+								{groupedContracts[contractTypeFilter]?.map((contract) => (
+									<tr
+										className="padding-top"
+										onClick={onClickContract(contract?.contract?.id)}>
 										<td>
-											{moment(contractNotice.createdAt).format(
+											{getMatchTypeOptions(
+												contractStatusTypes,
+												contract?.contract?.contract_status,
+											)}
+										</td>
+										<td>
+											{moment(contract?.contract?.created_at).format(
 												'YYYY.MM.DD HH:mm:ss',
 											)}
 										</td>
-										<td>{contractNotice.challenge}</td>
-										<td>{contractNotice.related}</td>
-										<td>―</td>
+										<td>
+											{getMatchTypeOptions(
+												contractTypes,
+												contract?.contract?.contract_type,
+											)}
+										</td>
+										<td>
+											{auth?.user?.id === contract?.contract?.user_id &&
+												contract?.targetUser?.name}
+											{auth?.user?.id ===
+												contract?.contract?.target_user_id &&
+												contract?.user?.name}
+										</td>
+										<td>
+											{!!contract?.contract_date
+												? moment(contract?.contract?.contract_date).format(
+														'YYYY.MM.DD HH:mm:ss',
+												  )
+												: '-'}
+										</td>
 									</tr>
 								))}
 							</tbody>
 						</table>
 
-						{contractNotices.length === 0 && (
-							<div className="col">
-								<div className="cmb-30">
+						{groupedContracts[contractTypeFilter]?.length === 0 && (
+							<React.Fragment>
+								<div className="cmt-30 cmb-30">
 									<p className="contract_contentText">새로운 알림이 없습니다.</p>
 								</div>
-								<div className="border-bottom w-100"></div>
-							</div>
+								<div className="border-bottom w-100" />
+							</React.Fragment>
 						)}
 					</div>
 				</div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
 	useAuthStatus,
 	REG_EMAIL,
@@ -14,14 +14,13 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
+	const location = useLocation()
 
 	const { register, handleSubmit } = useForm({ mode: 'onBlur' })
 
-	useEffect(() => {
-		if (auth.isAuthentication) {
-			navigate('/')
-		}
-	}, [])
+	if (auth.isAuthentication) {
+		navigate(location.state)
+	}
 
 	const onSubmit = async (data) => {
 		const input = { ...data }

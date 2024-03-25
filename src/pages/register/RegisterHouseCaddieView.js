@@ -5,12 +5,12 @@ import {
 	convertURLtoFile,
 	FETCH_HEADER_OPTIONS,
 	getFileExt,
-	parsePriceToNumber,
 	parseStringToBool,
-	rangeYears,
+	SignIn,
 	uploadS3,
 	useAuthStatus,
 } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -21,10 +21,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 	const { register, getValues, setValue, resetField, watch, handleSubmit } = useForm({
 		defaultValues: {
-			preferredMeetingTime: '',
-			preferredMeetingPlace: '',
 			club: '',
-			career: [],
 		},
 		mode: 'onBlur',
 	})
@@ -34,7 +31,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/')
 		}
 
-		fetchGolfzones()
+		// fetchGolfzones()
 	}, [])
 
 	const onSubmit = async (data) => {
@@ -48,18 +45,14 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		// 	"phone": "string",
 		// 	"notification": true,
 		// 	"userType": "tourPro",
-		// 	"preferredMeetingTime": "string",
-		// 	"preferredMeetingPlace": "string",
+		// 	"profileType": "string",
 		// 	"club": "string",
 		// 	"employmentYear": "string",
-		// 	"currentContractEndedAt": "2023-11-09T14:39:55.455Z",
-		// 	"dailySalaryPerOfficialMatch": 0,
-		// 	"dailySalaryPerPracticeMatch": 0
+		// 	"currentContractEndedAt": "2024-02-19T08:48:08.023Z",
 		// 	"career": [
 		// 		null
 		// 	]
 		// }
-
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
 		const additionalFields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
@@ -68,20 +61,12 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		}, {})
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		const dailySalaryPerOfficialMatch = parsePriceToNumber(
-			additionalFields.dailySalaryPerOfficialMatch,
-		)
-		const dailySalaryPerPracticeMatch = parsePriceToNumber(
-			additionalFields.dailySalaryPerPracticeMatch,
-		)
 
 		const input = {
 			userType: 'houseCaddie',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
 			...basicFields,
 			...additionalFields,
-			dailySalaryPerOfficialMatch,
-			dailySalaryPerPracticeMatch,
 		}
 
 		await fetch(`${API_ENDPOINT}/users/housecaddie`, {
@@ -98,12 +83,24 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					await uploadS3(result.id, 'profile', convertedProfile)
 
 					localStorage.clear()
-					navigate('/login')
+
+					await SignIn({ email: input?.email, password: input?.password })
+						.then((userInfo) => {
+							onChangeAuthStatus(userInfo)
+							navigate('/matching')
+						})
+						.catch((errors) => {
+							handleMessageModalOpen('로그인에 실패했습니다.')
+						})
 				}
 			})
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const oninvalid = (errors) => {
+		console.log(errors)
 	}
 
 	const fetchGolfzones = async () => {
@@ -113,14 +110,36 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		setGolfZones(golfzoneList)
 	}
 
-	const addCareer = (value) => {
-		const originValue = getValues('career') || []
-		originValue.push(value)
+	const onSearchGolfzone = async () => {
+		const searchKeyword = getValues('golfzoneName')
 
-		setValue('career', originValue)
+		await fetch(`${API_ENDPOINT}/admin/db-manage/golf-course/search?keyword=${searchKeyword}`, {
+			method: 'POST',
+		}).then(async (response) => {
+			const golfzoneList = await response.json()
+
+			setValue('club', golfzoneList[0]?.id)
+			setGolfZones(golfzoneList)
+		})
 	}
 
-	const years = rangeYears()
+	// modal
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
+
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+
+	const onClickMessageModalOk = () => {
+		navigate('/login')
+	}
 
 	return (
 		<div className="wrap form_page re_form">
@@ -131,7 +150,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 							className="needs-validation"
 							id="form_registorTour"
 							noValidate
-							onSubmit={handleSubmit(onSubmit)}>
+							onSubmit={handleSubmit(onSubmit, oninvalid)}>
 							<p className="form_topTitle">회원가입</p>
 
 							<div
@@ -139,263 +158,22 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 								id="register_house2_card"
 								style={{ display: 'flex' }}>
 								<div className="card-body">
-									<span className="regInfoText">
+									<span className="regInfoText cmb-30">
 										※ 매칭 서비스 이용에 필요한 부가 정보입니다.
 										<br />
 										바로 회원가입 버튼을 누르시면 생략 가능하며, 서비스 이용 때
 										다시 입력할 수 있습니다.
 									</span>
-									<p className="form_title cmt-30">
-										일급
-										<span className="form_titleInfo">
-											※일급은 세전 주급방식으로 지급됩니다.
-										</span>
-									</p>
-									<div className="row">
-										<div className="col-12 col-md-6 cmb-30">
+
+									{/*대회별 일급 및 인센티브가 아직 설정되지 않은 경우 의 표시처리*/}
+									<div className="row cmt-30">
+										<div className="col-24 col-md-24 cmb-30">
 											<div className="row align-items-center">
-												{/*공식대회 및 공식연습은 고정값이라 하드코딩으로 value를 입력*/}
-												<div className="col-auto">
-													<span className="form_subTitle">공식대회</span>
-												</div>
-												<div className="col">
-													<div className="d-flex border-bottom">
-														<p className="text-nowrap text-danger form_inputTextLabel ps-2">
-															(고정)
-														</p>
-														<input
-															type="text"
-															className="form_inputText text-center border-0 pe-0"
-															id="reg_house_official_compPay"
-															value="300,000"
-															readOnly
-															{...register(
-																'dailySalaryPerOfficialMatch',
-															)}
-														/>
-														<p className="form_inputTextLabel">원</p>
-													</div>
+												<div className="col form_subTitle text-center">
+													스포이음 본사에서 직접 주급 및 인센티브를
+													대회별로 설정합니다.
 												</div>
 											</div>
-										</div>
-										<div className="col-12 col-md-6 cmb-30">
-											<div className="row align-items-center">
-												<div className="col-auto">
-													<span className="form_subTitle">공식연습</span>
-												</div>
-												<div className="col">
-													<div className="d-flex border-bottom">
-														<p className="text-nowrap text-danger form_inputTextLabel ps-2">
-															(고정)
-														</p>
-
-														<input
-															type="text"
-															className="form_inputText text-center border-0 pe-0"
-															id="reg_house_official_pracPay"
-															value="200,000"
-															readOnly
-															{...register(
-																'dailySalaryPerPracticeMatch',
-															)}
-														/>
-														<p className="form_inputTextLabel">원</p>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<p className="form_title cmb-10">
-										인센티브 세금포함 여부{' '}
-										<span className="form_titleInfo">
-											원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA :
-											6.7%)
-										</span>
-									</p>
-									<div className="row cmb-20">
-										<div className="col cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="radioTax2"
-												id="rgPro003_radioTax2_1"
-												autoComplete="off"
-												value="true"
-												disabled
-												readOnly
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgPro003_radioTax2_1">
-												세전
-												<p>(상금 표시액)</p>
-											</label>
-										</div>
-										<div className="col cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="radioTax2"
-												id="rgPro003_radioTax2_2"
-												autoComplete="off"
-												value="false"
-												checked
-												readOnly
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="rgPro003_radioTax2_2">
-												세후
-												<p>(실 수령액)</p>
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">인센티브</p>
-									<div className="row cmb-20">
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													우승
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														7 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													TOP 2~5
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														5 %
-													</div>
-												</div>
-											</div>
-										</div>
-										<div className="col-12 col-md-12 cmb-10">
-											<div className="row align-items-center">
-												<div className="col-auto form_subTitle text-end">
-													TOP 6~10
-												</div>
-												<div className="col">
-													<div className="d-flex justify-content-end align-items-center border-bottom">
-														3 %
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<p className="form_title">
-										미팅 희망 시간{' '}
-										<span className="form_titleInfo">(티타임 전 기준)</span>
-									</p>
-									<div className="row cmb-20">
-										<div className="col cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingTime"
-												id="reg_house_meetingTime_30"
-												autoComplete="off"
-												value="30"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingTime_30">
-												30분
-											</label>
-										</div>
-										<div className="col cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingTime"
-												id="reg_house_meetingTime_60"
-												autoComplete="off"
-												value="60"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingTime_60">
-												60분
-											</label>
-										</div>
-										<div className="col cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingTime"
-												id="reg_house_meetingTime_90"
-												autoComplete="off"
-												value="90"
-												{...register('preferredMeetingTime')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingTime_90">
-												90분
-											</label>
-										</div>
-									</div>
-
-									<p className="form_title">미팅 희망 장소</p>
-									<div className="row cmb-20">
-										<div className="col-12 col-md-4 cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingPlace"
-												id="reg_house_meetingPlace_clubhouse"
-												autoComplete="off"
-												value="클럽하우스"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingPlace_clubhouse">
-												클럽하우스
-											</label>
-										</div>
-										<div className="ol-12 col-md-4 cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingPlace"
-												id="reg_house_meetingPlace_exgreen"
-												autoComplete="off"
-												value="연습그린"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingPlace_exgreen">
-												연습그린
-											</label>
-										</div>
-										<div className="ol-12 col-md-4 cmb-10">
-											<input
-												type="radio"
-												className="btn-check"
-												name="meetingPlace"
-												id="reg_house_meetingPlace_ex"
-												autoComplete="off"
-												value="골프연습장"
-												{...register('preferredMeetingPlace')}
-											/>
-											<label
-												className="btn btn-light btn-whiteShadow"
-												htmlFor="reg_house_meetingPlace_ex">
-												골프연습장
-											</label>
 										</div>
 									</div>
 
@@ -420,41 +198,25 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												))}
 											</select>
 										</div>
-									</div>
-
-									<div className="row align-items-center cmb-30">
-										<div className="col-auto w-100" style={{ height: '35px' }}>
-											<span className="form_title">근무 시작 년도</span>
+										<div className="row align-items-center cmt-10">
+											<div className="col underbarInput">
+												<input
+													id="golfzoneName"
+													className="border-0 w-100 form-control no-focus form_inputText regUnderbarInput"
+													placeholder="골프장 이름을 검색해 보세요."
+													{...register('golfzoneName')}
+												/>
+											</div>
+											<div className="col-auto">
+												<button
+													type="button"
+													className="btn btn-dark w-100"
+													onClick={onSearchGolfzone}>
+													검색
+												</button>
+											</div>
 										</div>
-										<select
-											name="year"
-											id="reg_house_yearStartWork"
-											className="form-control underbarInput"
-											style={{ paddingTop: '11px' }}
-											{...register('employmentYear')}>
-											{years.map((year) => (
-												<option
-													key={year.toString()}
-													value={year.toString()}>
-													{year}
-												</option>
-											))}
-										</select>
 									</div>
-
-									{/*경력 추가시 데이터 입출력지점. 나중에 제대로 된 데이터 들어오면 수정해야한다. 순위 같은 추가 데이터가 들어가야함*/}
-									{/*        해당 모달창은 방식이 바뀌어서 비활성화*/}
-									{/*        <p className="form_title cmb-10">경력</p>*/}
-									{/*        <p className="cmb-10" id="career" name="career" style="font-size:0.875rem; color:#aeaeae">※경력은 최근 3년의 캐디 경력을 입력해주시고, 그 외에는 본인의 우승경력을 입력해주세요.</p>*/}
-									{/*        <button className="btn btn-light btn-white cmb-20" type="button" data-bs-toggle="modal" data-bs-target="#chkCareerModal">+경력 추가</button>*/}
-									{/*        <div className="row cmb-20 carrerDiv">*/}
-									{/*        </div>*/}
-
-									<CareerForm
-										career={watch('career') || []}
-										addCareer={addCareer}
-									/>
-
 									<button
 										type="submit"
 										className="btn btn-dark nextPageButton"
@@ -467,141 +229,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
-		</div>
-	)
-}
 
-const CareerForm = ({ career, addCareer, ...props }) => {
-	const { register, getValues, reset, handleSubmit } = useForm({
-		mode: 'onBlur',
-	})
-
-	const onSubmit = (event) => {
-		event.preventDefault()
-		event.stopPropagation()
-
-		const career = getValues()
-
-		addCareer(career)
-	}
-
-	const years = rangeYears()
-
-	return (
-		<div className="rg002_inputBox">
-			<p className="form_title cmb-10">경력</p>
-
-			<div className="row align-items-center w-100 cmb-30">
-				<p
-					className="cmb-10"
-					id="career"
-					name="career"
-					style={{ fontSize: '0.875rem', color: '#aeaeae' }}>
-					※경력은 최근 3년의 캐디 경력을 입력해주시고, 그 외에는 본인의 우승경력을
-					입력해주세요.
-				</p>
-
-				<div className="col-10">
-					<div className="d-flex">
-						<select
-							className="rgAgen001_memberAddSelect"
-							id="tourType"
-							{...register(`tourType`, { value: 'KPGA' })}>
-							{/*onchange="changeStyleColor(this, 'var(--greyish-brown');"*/}
-							<option key="KPGA" value="KPGA" className="text-greyish-brown">
-								KPGA
-							</option>
-							<option key="KLPGA" value="KLPGA" className="text-greyish-brown">
-								KLPGA
-							</option>
-						</select>
-
-						<select
-							name="house_year"
-							id="house_year"
-							className="form-control underbarInput rgAgen001_name me-2"
-							{...register(`challengeYear`, {
-								value: new Date().getFullYear().toString(),
-							})}>
-							{years.map((year) => (
-								<option key={year.toString()} value={year.toString()}>
-									{year}
-								</option>
-							))}
-						</select>
-
-						<input
-							type="text"
-							name="comp_name"
-							id="comp_name"
-							className="form-control underbarInput rgAgen001_name me-2"
-							placeholder="대회명"
-							{...register(`challengeName`)}
-						/>
-						<button
-							id="comp_addBtn"
-							type="button"
-							style={{ width: '50%' }}
-							className="btn btn-dark rgAgen001_memberAddBtn"
-							onClick={onSubmit}>
-							추가
-						</button>
-					</div>
-				</div>
-				<div className="col">
-					<div className="d-flex">
-						<input
-							type="date"
-							id="comp_sdt"
-							className="form-control underbarInput rgAgen001_name me-2"
-							placeholder="시작날짜"
-							{...register(`startAt`)}
-						/>
-						<input
-							type="date"
-							id="comp_edt"
-							className="form-control underbarInput rgAgen001_name me-2"
-							placeholder="종료날짜"
-							{...register(`endAt`)}
-						/>
-						<input
-							type="number"
-							id="comp_grade"
-							className="form-control underbarInput rgAgen001_memNum me-2"
-							placeholder="순위"
-							{...register(`grade`)}
-						/>
-					</div>
-				</div>
-			</div>
-			<div className="d-flex w-100">
-				<table className="table table-hover text-center rgAgen001_table" id="comp_table">
-					<thead>
-						<tr>
-							<th>투어</th>
-							<th>연도</th>
-							<th>대회명</th>
-							<th>날짜</th>
-							<th>순위</th>
-							<th>관리</th>
-						</tr>
-					</thead>
-					<tbody className="proTbody">
-						{career.map((item, index) => (
-							<tr key={`career-${index}`}>
-								<td>{item.tourType}</td>
-								<td>{item.challengeYear}</td>
-								<td>{item.challengeName}</td>
-								<td>
-									{item.startAt} ~ {item.endAt}
-								</td>
-								<td>{item.grade}</td>
-								<td></td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }

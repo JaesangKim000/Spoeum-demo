@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useContext, createContext } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, setCookie } from './cookies'
 import { isEmpty } from './form'
+
+const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 const AuthStateContext = createContext(undefined)
 
@@ -8,6 +11,12 @@ export const AuthProvider = ({ children }) => {
 	const [authState, setAuthState] = useState({
 		state: 'loading',
 	})
+
+	useEffect(() => {
+		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
+
+		onChange(user)
+	}, [])
 
 	const onChange = (user) => {
 		if (!isEmpty(user)) {
@@ -20,12 +29,6 @@ export const AuthProvider = ({ children }) => {
 	const setError = (error) => {
 		setAuthState({ state: 'error', error })
 	}
-
-	useEffect(() => {
-		const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
-
-		onChange(user)
-	}, [])
 
 	return (
 		<AuthStateContext.Provider value={[authState, onChange]}>
@@ -40,4 +43,21 @@ export const useAuthStatus = () => {
 	if (!authStatus) throw new Error('AuthProvider not found')
 
 	return [authStatus, onChange]
+}
+
+export const SignIn = async (input) => {
+	return await fetch(`${API_ENDPOINT}/auth/signin`, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify(input),
+	})
+		.then(async (response) => {
+			const result = await response.json()
+			return result?.user
+		})
+		.catch((errors) => {
+			console.log(errors)
+		})
 }

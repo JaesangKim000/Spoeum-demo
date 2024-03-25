@@ -274,7 +274,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 										<input
 											id="rg002_password"
 											type="password"
-											placeholder="비밀번호를 입력해 주세요."
+											placeholder="6~16자 영문 대/소문자, 숫자, 특수문자(!,@,#,$,%,^,&,*,?,_)를 조합해서 사용하세요."
 											className={`form-control underbarInput mb-3 ${
 												!!errors['password']
 													? errors['password']
@@ -283,10 +283,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('password', {
-												required: '비밀번호는 6~16글자로 입력해 주세요.',
+												required:
+													'6~16자 영문 대/소문자, 숫자, 특수문자(!,@,#,$,%,^,&,*,?,_)를 조합해서 사용하세요.',
 												pattern: {
 													value: REG_PASSWORD,
-													message: '비밀번호는 6~16글자로 입력해 주세요.',
+													message:
+														'6~16자 영문 대/소문자, 숫자, 특수문자(!,@,#,$,%,^,&,*,?,_)를 조합해서 사용하세요.',
 												},
 											})}
 										/>
@@ -302,10 +304,12 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 													: ''
 											}`}
 											{...register('checkedPassword', {
-												required: '비밀번호는 6~16글자로 입력해 주세요.',
+												required:
+													'6~16자 영문 대/소문자, 숫자, 특수문자(!,@,#,$,%,^,&,*,?,_)를 조합해서 사용하세요.',
 												pattern: {
 													value: REG_PASSWORD,
-													message: '비밀번호는 6~16글자로 입력해 주세요.',
+													message:
+														'6~16자 영문 대/소문자, 숫자, 특수문자(!,@,#,$,%,^,&,*,?,_)를 조합해서 사용하세요.',
 												},
 												validate: (checkedPassword) => {
 													if (!getValues('password')) return
@@ -378,6 +382,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																		'영문 성을 입력해 주세요.',
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
+																		message:
+																			'영문으로 입력해주세요.',
 																	},
 																	onChange:
 																		onChangeEngName('lastName'),
@@ -399,6 +405,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																{...register('firstName', {
 																	pattern: {
 																		value: /^[A-Za-z+]*$/,
+																		message:
+																			'영문으로 입력해주세요.',
 																	},
 																	onChange:
 																		onChangeEngName(
@@ -558,13 +566,20 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 									)}
 
 									<div className="rg002_agreeBox">
-										<button
-											className="btn btn-link"
-											type="button"
-											data-bs-toggle="modal"
-											data-bs-target="#serviceAlertModal">
-											서비스 알림 동의
-										</button>
+										<div>
+											<button
+												className="btn btn-link"
+												type="button"
+												data-bs-toggle="modal"
+												data-bs-target="#serviceAlertModal">
+												서비스 알림 동의
+											</button>
+											<p className="regInfoText">
+												프로 및 캐디의 다양한 정보 및 스케줄을 받으시기 위해
+												추가를 추천드립니다.
+											</p>
+										</div>
+
 										<div className="form-check form-switch d-flex align-items-center">
 											<input
 												id="rg002_checkServiceAgreeInput"

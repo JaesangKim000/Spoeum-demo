@@ -2,10 +2,11 @@ module.exports = {
 	apps: [
 		{
 			name: 'spoeum_client_fe',
-			script: 'node_modules/react-scripts/scripts/start.js',
+			script: 'npm',
+			args: 'run start:dev',
 			exec_mode: 'fork',
 			instances: 1,
-			env_development: {
+			env: {
 				PORT: 3000,
 				NODE_ENV: 'development',
 			},
@@ -18,4 +19,16 @@ module.exports = {
 			error: './logs/consoleError.log',
 		},
 	],
+	deploy: {
+		production: {
+			user: 'SSH_USERNAME',
+			host: 'SSH_HOSTMACHINE',
+			ref: 'origin/master',
+			repo: 'GIT_REPOSITORY',
+			path: 'DESTINATION_PATH',
+			'pre-deploy-local': '',
+			'post-deploy': 'npm install && pm2 reload ecosystem.config.js --env production',
+			'pre-setup': '',
+		},
+	},
 }

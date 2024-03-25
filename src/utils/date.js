@@ -1,4 +1,7 @@
-export const getToday = () => formattedDate(new Date())
+export const getToday = () => new Date()
+export const getCurrentYear = () => {
+	return new Date().getFullYear()
+}
 
 export const formattedDate = (date) => {
 	const parseYear = date.getFullYear(),
@@ -9,10 +12,10 @@ export const formattedDate = (date) => {
 }
 
 export const rangeYears = () => {
-	const currentYear = new Date().getFullYear()
+	const currentYear = getCurrentYear()
 	const result = []
 
-	for (let i = currentYear + 1; i > currentYear - 52; --i) {
+	for (let i = currentYear; i > currentYear - 51; --i) {
 		result.push(i)
 	}
 

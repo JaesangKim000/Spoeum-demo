@@ -117,11 +117,7 @@ export const RequesterDetailView = ({ ...props }) => {
 											<div className="col-12 col-md-6">
 												<div className="row mbcmb-10">
 													<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-														인센티브 세금포함 여부{' '}
-														<span style={{ fontSize: '0.875rem' }}>
-															원천징수,협회별 특별회비(KLPGA: 6%,
-															KPGA: 6.7%)
-														</span>
+														인센티브 방식
 													</div>
 													<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 														세후

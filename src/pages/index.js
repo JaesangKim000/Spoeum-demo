@@ -1,9 +1,16 @@
 export * from './landing'
+
 export * from './auth'
 export * from './register'
 export * from './mypages'
-export * from './point'
-export * from './recruit'
+
 export * from './matching'
+export * from './proposal'
+export * from './recruit'
+
 export * from './board'
+
 export * from './payment'
+export * from './point'
+
+export * from './sponsorship'
