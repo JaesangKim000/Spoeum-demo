@@ -6,7 +6,7 @@ import { REG_EMAIL, REG_PHONE, uploadS3 } from '../../utils'
 import { ModalServiceAlert, ModalTerm } from '../modal'
 import { MessageModal } from '../MessageModal'
 
-export const SponsorshipForm = ({ fields, createSponsorship, ...props }) => {
+export const SponsorshipForm = ({ fields, createSponsorship, onSubmitHandle, ...props }) => {
 	const {
 		register,
 		setFocus,
@@ -21,7 +21,7 @@ export const SponsorshipForm = ({ fields, createSponsorship, ...props }) => {
 	const [messageModalContent, setMessageModalContent] = useState('')
 
 	const onSubmit = ({ check_agree, ...input }) => {
-		createSponsorship(input)
+		onSubmitHandle(input)
 	}
 
 	const onInvalid = (errors) => {

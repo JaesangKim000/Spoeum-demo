@@ -17,7 +17,7 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const fetchSponsorship = async () => {
-		await fetch(`${API_ENDPOINT}/sponsorship/detail/${sponsorshipId}`)
+		await fetch(`${API_ENDPOINT}/admin/sponsor/${sponsorshipId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -56,7 +56,7 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 										<span className="form_subTitle me-3 fontSize-18 color-greyish-brown-two">
 											작성자
 										</span>
-										<span>{sponsorship?.writer || '-'}</span>
+										<span>{sponsorship?.name || '-'}</span>
 									</div>
 								</div>
 								<div className="col-12 col-md-6">
@@ -76,7 +76,7 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 										<span className="form_subTitle me-3 fontSize-18 color-greyish-brown-two">
 											이메일
 										</span>
-										<span>{sponsorship?.writer || '-'}</span>
+										<span>{sponsorship?.email || '-'}</span>
 									</div>
 								</div>
 							</div>
@@ -87,7 +87,7 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 										<span className="form_subTitle me-3 fontSize-18 color-greyish-brown-two">
 											스폰서쉽 문의대상
 										</span>
-										<span>{sponsorship?.targetName || '-'}</span>
+										<span>{sponsorship?.proName || '-'}</span>
 									</div>
 								</div>
 								<div className="col-12 col-md-6">
@@ -111,7 +111,7 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 										<span className="form_subTitle me-3 fontSize-18 color-greyish-brown-two">
 											사업자 등록증
 										</span>
-										<span>{sponsorship?.businessLicense || '-'}</span>
+										<span>{sponsorship?.business_license || '-'}</span>
 									</div>
 								</div>
 							</div>
@@ -141,28 +141,50 @@ export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 								</div>
 							</div>
+
+							{sponsorship?.is_answer && (
+								<div className="row align-items-center cmb-20">
+									<div className="col-12">
+										<div className="d-flex w-100">
+											<div className="form_subTitle me-3 fontSize-18 color-greyish-brown-two">
+												답변 내용
+											</div>
+											<div
+												dangerouslySetInnerHTML={{
+													__html: sponsorship?.answer_detail || '-',
+												}}
+												style={{ whiteSpace: 'pre' }}
+											/>
+										</div>
+									</div>
+								</div>
+							)}
 						</Card.Body>
 					</Card>
 
 					<div className="row justify-content-end align-items-center cmb-20">
-						<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
-							<Link
-								to={`/sponsorship/update/${sponsorshipId}`}
-								className="btn btn-spruce pb-3 pt-3"
-								style={{ width: '100%' }}>
-								수정
-							</Link>
-						</div>
+						{!sponsorship?.is_answer && (
+							<React.Fragment>
+								<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
+									<Link
+										to={`/sponsorship/update/${sponsorshipId}`}
+										className="btn btn-spruce pb-3 pt-3"
+										style={{ width: '100%' }}>
+										수정
+									</Link>
+								</div>
 
-						<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
-							<button
-								type="submit"
-								className="btn btn-danger pb-3 pt-3"
-								style={{ width: '100%' }}
-								onClick={destroySponsorship}>
-								삭제
-							</button>
-						</div>
+								<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
+									<button
+										type="submit"
+										className="btn btn-danger pb-3 pt-3"
+										style={{ width: '100%' }}
+										onClick={destroySponsorship}>
+										삭제
+									</button>
+								</div>
+							</React.Fragment>
+						)}
 
 						<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
 							<Link

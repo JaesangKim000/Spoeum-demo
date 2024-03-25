@@ -13,17 +13,16 @@ export const SponsorshipInquiryUpdateView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		// TODO : sponsorship 정보 불러오기
-		fetchSponsorship().then((response) => {
-			parseFields(sponsorship)
-		})
+		fetchSponsorship()
 	}, [])
 
 	const fetchSponsorship = async () => {
-		await fetch(``)
+		await fetch(`${API_ENDPOINT}/admin/sponsor/${sponsorshipId}`)
 			.then(async (response) => {
 				const result = await response.json()
+				const fields = parseFields(result)
 
-				setSponsorship(result)
+				setFields(fields)
 			})
 			.catch((errors) => console.log(errors))
 	}
@@ -62,7 +61,7 @@ export const SponsorshipInquiryUpdateView = ({ API_ENDPOINT, ...props }) => {
 						알려주시면 반영하도록 하겠습니다.
 					</p>
 
-					<SponsorshipForm fields={fields} />
+					<SponsorshipForm fields={fields} onSubmitHandle={updateSponsorship} />
 				</div>
 			</div>
 		</div>

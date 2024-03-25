@@ -57,7 +57,7 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 						알려주시면 반영하도록 하겠습니다.
 					</p>
 
-					<SponsorshipForm fields={{}} createSponsorship={createSponsorship} />
+					<SponsorshipForm fields={{}} onSubmitHandle={createSponsorship} />
 				</div>
 			</div>
 

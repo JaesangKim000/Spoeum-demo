@@ -39,7 +39,7 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result === true) {
 					handleConfirmModalClose()
-					navigate(`/sposorship/${selectedSponsorship?.id}`)
+					navigate(`/sponsorship/${selectedSponsorship?.id}`)
 				} else if (result === false) {
 					handleConfirmModalClose()
 					handleMessageModalOpen(
