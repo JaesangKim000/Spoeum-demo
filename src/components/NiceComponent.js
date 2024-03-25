@@ -1,4 +1,4 @@
-import axios from 'axios'
+import React from 'react'
 import { getEncryptionToken } from '../utils'
 
 export const NiceComponent = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
@@ -9,10 +9,8 @@ export const NiceComponent = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 		const option = `width=500, height=550, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no`
 		// const returnUrl = `${API_ENDPOINT}/api/nice` // 본인인증 결과를 전달받을 api url
 
-		const returnUrl = `${CDN_ENDPOINT}/user/checkplus_success?type=login`
-		const errorUrl = `${CDN_ENDPOINT}/user/checkplus_fail?type=logins`
 
-		// 위에서 언급했던 token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
+		// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
 		const token = await getEncryptionToken()
 
 		if (form && token) {
