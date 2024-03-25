@@ -14,8 +14,7 @@ export const MessageModal = ({ modalVisible, content, onClickOk, onClose, ...pro
 			show={modalVisible}
 			onHide={onClose}
 			size="sm">
-			{/* <Modal.Body>텍스트가 들어오는 부분 테스트</Modal.Body> */}
-			<Modal.Body>{content}</Modal.Body>
+			<Modal.Body className="text-center">{content}</Modal.Body>
 			<Modal.Footer className="py-1">
 				<Button variant="warning" size="sm" onClick={onClickOk || onClose}>
 					확인

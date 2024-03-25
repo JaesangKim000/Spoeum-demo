@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { Tab, Nav, Modal, Card } from 'react-bootstrap'
 import moment from 'moment/moment'
 import { isEmpty, REG_PHONE } from '../../utils'
+import { MessageModal } from '../../components'
 
 export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -14,6 +15,8 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 	const [searchKeyword, setSearchKeyword] = useState('')
 	const [selectedSponsorship, setSelectedSponsorship] = useState({})
 	const [confirmFormVisible, setConfirmFormVisible] = useState(false)
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
 
 	useEffect(() => {
 		fetchSponsorships()
@@ -31,9 +34,21 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 
 	const confirmSponsorship = async ({ phone }) => {
 		await fetch(`${API_ENDPOINT}/admin/sponsor/${selectedSponsorship?.id}/${phone}`)
-			.then((response) => {
-				handleConfirmModalClose()
-				navigate(`/sposorship/${selectedSponsorship?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result === true) {
+					handleConfirmModalClose()
+					navigate(`/sposorship/${selectedSponsorship?.id}`)
+				} else if (result === false) {
+					handleConfirmModalClose()
+					handleMessageModalOpen(
+						<span>
+							문의 글에 입력된 연락처와 일치하지 않습니다.
+							<br /> 확인 후, 다시 시도해 주세요.
+						</span>,
+					)
+				}
 			})
 			.catch((errors) => {})
 	}
@@ -69,6 +84,16 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 		setConfirmFormVisible(false)
 	}
 
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
+	}
+
 	const maskingName = (name) => {
 		if (isEmpty(name)) {
 			return ''
@@ -95,8 +120,6 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 
 		return values.join('-')
 	}
-
-	console.log(sponsorships)
 
 	return (
 		<div className="wrap traning_page">
@@ -185,7 +208,11 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 													<th>{item?.id}</th>
 													<th>{maskingName(item?.name)}</th>
 													<th>{maskingPhone(item?.phone)}</th>
-													<th>{item?.is_answer ? '답변 완료':'답변 필요'}</th>
+													<th>
+														{item?.is_answer
+															? '답변 완료'
+															: '답변 필요'}
+													</th>
 													<th>{item?.title}</th>
 													<th>
 														{moment(item?.created_at).format(
@@ -208,23 +235,29 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 				confirmSponsorship={confirmSponsorship}
 				onClose={handleConfirmModalClose}
 			/>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }
 
 const ModalConfirmPhone = ({ modalVisible, confirmSponsorship, onClose, ...props }) => {
-	const { register, handleSubmit } = useForm({
+	const { register, reset, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
 
 	const onSubmit = async (data) => {
-		console.log('onSubmit', data)
-
 		confirmSponsorship(data)
+		onCloseModal()
 	}
 
-	const onInvalid = (errors) => {
-		console.log('onInvalid', errors)
+	const onCloseModal = () => {
+		onClose()
+		reset()
 	}
 
 	return (
@@ -236,12 +269,17 @@ const ModalConfirmPhone = ({ modalVisible, confirmSponsorship, onClose, ...props
 			aria-labelledby="payModalLabel"
 			aria-hidden="true"
 			show={modalVisible}
-			onHide={onClose}>
+			onHide={onCloseModal}>
 			<Modal.Header className="border-0">
 				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
 					연락처 확인
 				</p>
-				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+				<button
+					type="button"
+					className="btn-close"
+					aria-label="Close"
+					onClick={onCloseModal}
+				/>
 			</Modal.Header>
 			<Modal.Body>
 				<p className="fontSize-20 font-L00 color-greyish-brown cmb-20">
@@ -249,7 +287,7 @@ const ModalConfirmPhone = ({ modalVisible, confirmSponsorship, onClose, ...props
 				</p>
 
 				<div>
-					<form onSubmit={handleSubmit(onSubmit, onInvalid)}>
+					<form onSubmit={handleSubmit(onSubmit)}>
 						<label htmlFor="phoneNumber" className="form-label">
 							* 휴대폰 번호
 						</label>
@@ -288,15 +326,14 @@ const ModalConfirmPhone = ({ modalVisible, confirmSponsorship, onClose, ...props
 									type="button"
 									aria-label="Close"
 									className="btn btn-danger registerNextButton w-100 pb-3 pt-3 cmb-10"
-									onClick={onClose}>
+									onClick={onCloseModal}>
 									취소
 								</button>
 							</div>
 							<div className="col-6">
 								<button
 									type="submit"
-									className="btn btn-dark registerNextButton w-100 pb-3 pt-3 cmb-10"
-									onClick={() => {}}>
+									className="btn btn-dark registerNextButton w-100 pb-3 pt-3 cmb-10">
 									확인
 								</button>
 							</div>
