@@ -39,7 +39,7 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const searchSponsorship = async () => {
-		await fetch(`${API_ENDPOINT}/admin/sponsor/list`)
+		await fetch(`${API_ENDPOINT}/admin/sponsor/search/${searchKeyword}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -95,6 +95,8 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 
 		return values.join('-')
 	}
+
+	console.log(sponsorships)
 
 	return (
 		<div className="wrap traning_page">
@@ -183,7 +185,7 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 													<th>{item?.id}</th>
 													<th>{maskingName(item?.name)}</th>
 													<th>{maskingPhone(item?.phone)}</th>
-													<th></th>
+													<th>{item?.is_answer ? '답변 완료':'답변 필요'}</th>
 													<th>{item?.title}</th>
 													<th>
 														{moment(item?.created_at).format(
