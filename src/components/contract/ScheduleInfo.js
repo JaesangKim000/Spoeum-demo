@@ -167,7 +167,9 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 								<span>
 									제주대회 출전 시{' '}
 									{contract?.contract?.expense_reimbursement_jeju > 0
-										? `${contract?.contract?.expense_reimbursement_jeju}원`
+										? `${formattingPrice(
+												contract?.contract?.expense_reimbursement_jeju,
+										  )}원`
 										: '미지원'}
 								</span>
 								<br />
@@ -186,7 +188,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 					<p className="fontSize-16 neoL00_16_greyish-two">대회 결과 발표 전 입니다</p>
 				</div>
 
-				{contract?.contract?.contract_status === 'PROCEEDING' &&
+				{contract?.contract?.contract_status === 'PROCEEDING' && (
 					<div
 						className="d-flex justify-content-center cmb-20"
 						id="cancleBox"
@@ -197,7 +199,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 							계약 취소하기
 						</button>
 					</div>
-				}
+				)}
 			</div>
 
 			<ModalContractCancelModal
