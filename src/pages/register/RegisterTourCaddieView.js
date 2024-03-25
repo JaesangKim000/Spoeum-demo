@@ -138,7 +138,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 						createTourCaddieIncentives(result?.user_id, incentives),
 					]).then(async () => {
 						localStorage.clear()
-						await SignIn({ email: input?.id, password: input?.password })
+						await SignIn({ email: input?.email, password: input?.password })
 							.then((userInfo) => {
 								onChangeAuthStatus(userInfo)
 								navigate('/matching')
