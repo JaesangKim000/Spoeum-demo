@@ -20,7 +20,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		fetchContracts()
-	}, [])
+	}, [auth])
 
 	const fetchContracts = async () => {
 		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`).then(
@@ -37,29 +37,34 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 					else return '#aeaeae'
 				}
 
-				const events = result?.map((item) => {
-					if (['single', 'long_term'].includes(item?.contractType)) {
-						return {
-							id: item?.id,
-							seq: item?.id,
-							title: item?.tour?.name,
-							start: item?.tour?.started_at,
-							end: item?.tour?.ended_at,
-							purse: item?.purse,
-							color: color(item?.tour?.type),
+				const events = result
+					?.filter((item) => item?.contract?.contract_status === 'PROCEEDING')
+					?.map((item) => {
+						if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
+							return {
+								id: item?.contract?.id,
+								seq: item?.contract?.id,
+								title: item?.tour?.name,
+								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
+								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								purse: item?.purse,
+								color: color(item?.tour?.type),
+							}
+						} else {
+							return {
+								id: item?.contract?.id,
+								seq: item?.contract?.id,
+								title: getMatchTypeOptions(
+									contractTypes,
+									item?.contract?.contract_type,
+								),
+								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
+								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								purse: item?.tour?.purse,
+								color: color(item?.tour?.type),
+							}
 						}
-					} else {
-						return {
-							id: item?.id,
-							seq: item?.id,
-							title: getMatchTypeOptions(contractTypes, item?.contractType),
-							start: item?.tour?.started_at,
-							end: item?.tour?.ended_at,
-							purse: item?.purse,
-							color: color(item?.tour?.type),
-						}
-					}
-				})
+					})
 
 				setContracts(result)
 				setContractEvents(events)
@@ -98,7 +103,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickEvent = async (info) => {
 		const selectedEventId = info?.event?.id
-		const selectedContract = contracts?.find((item) => item?.id === selectedEventId)
+		const selectedContract = contracts?.find((item) => item?.contract?.id === selectedEventId)
 
 		await fetchContractIncentives(selectedEventId)
 

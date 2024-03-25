@@ -12,7 +12,11 @@ import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
 
 // 투어캐디 === User || Target
-export const TourSuggestionInfoForm = ({ createContract, createContractList, ...props }) => {
+export const TourSuggestionInfoForm = ({
+	serviceFeePercentages,
+	createContract,
+	...props
+}) => {
 	const navigate = useNavigate()
 
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
@@ -58,16 +62,17 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 		}
 
 		if (contractInput?.contractType === 'single') {
-			await createContract({ ...input, tourId: tours[0]?.id }).then(() => {
+			await createContract({ ...input, tourId: tours[0]?.id, percentage: 0 }).then(() => {
 				actions.initFormState()
 				navigate('/mypages/proposals')
 			})
 		} else if (contractInput?.contractType === 'long_term') {
 			const contractGroupId = `${contractInput?.userId}${Date.now()}`
+			const percentage = matchedServiceFeePercentage()
 
 			await Promise.all(
 				tours?.map((tour) =>
-					createContract({ ...input, contractGroupId, tourId: tour?.id }),
+					createContract({ ...input, contractGroupId, tourId: tour?.id, percentage }),
 				),
 			)
 				.then(() => {
@@ -79,6 +84,16 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 					console.log(error)
 				})
 		}
+	}
+
+	const matchedServiceFeePercentage = () => {
+		const tourLength = state?.contractInput?.tours?.length
+
+		const percentageItem = serviceFeePercentages?.find(
+			(item) => item?.startRank <= tourLength && item?.endRank >= tourLength,
+		)
+
+		return percentageItem?.percentage
 	}
 
 	const onKeyupPrice = (key) => (event) => {
@@ -268,15 +283,7 @@ export const TourSuggestionInfoForm = ({ createContract, createContractList, ...
 						</div>
 
 						<p className="form_title">
-							인센티브 세금포함 여부
-							<span
-								style={{
-									marginLeft: '0.625rem',
-									fontSize: '0.75rem',
-									color: '#aeaeae',
-								}}>
-								원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA : 6.7%)
-							</span>
+							인센티브 방식
 						</p>
 						<div className="row cmb-30">
 							<div className="col">

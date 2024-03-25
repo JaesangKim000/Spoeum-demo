@@ -14,10 +14,10 @@ export const ProposalListView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => 
 
 	useEffect(() => {
 		fetchProposals()
-	}, [])
+	}, [auth])
 
 	const fetchProposals = async (contractType = 'ALL') => {
-		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}`)
+		await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}/PRE`)
 			.then(async (response) => {
 				const result = await response.json()
 

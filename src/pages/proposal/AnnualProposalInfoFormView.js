@@ -19,8 +19,10 @@ export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 		const input = {
 			...state?.contractInput,
 			...others,
+			tour_id: '',
 			isTaxIncluded: parseStringToBool(isTaxIncluded),
 			weeklySalary: parsePriceToNumber(weeklySalary),
+			percentage: 0,
 		}
 
 		await createContract(input)

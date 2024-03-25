@@ -14,7 +14,7 @@ import {
 import moment from 'moment/moment'
 import { Card } from 'react-bootstrap'
 
-export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
+export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
@@ -59,7 +59,9 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (result.success === false) throw new Error(result.massage)
+				if (result.success === false) throw result
+
+				console.log(result)
 
 				if (auth?.user?.id !== offer?.offer?.user_id) {
 					const apply = result?.find((item) => item?.offer?.user_id === auth?.user?.id)
@@ -214,23 +216,30 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 											{applies?.map((apply) => (
 												<div className="col-12 col-md-6 cmb-10">
 													<Link
-														to={`'/mypages/contract-process/${apply?.contract?.id}'`}>
-														<div className="card">
+														to={`/mypages/contract-process/${apply?.offer?.id}`}>
+														<Card className="card">
 															<div className="d-flex">
-																<div className="cardImage_caddie">
-																	<img
-																		src={`/images/noImg02.png`}
-																		alt="profileImage"
-																	/>
-																</div>
-																<div className="card-body">
+																<Card.Header
+																	src={
+																		!!apply?.user?.profile_type
+																			? PROFILE_BUCKET +
+																			  apply?.user?.id +
+																			  '.' +
+																			  apply?.user
+																					?.profile_type
+																			: `/images/noImg.png`
+																	}
+																	alt="profileImage"
+																	className="cardImage_caddie"
+																/>
+																<Card.Body className="card-body">
 																	<div className="d-flex justify-content-between">
 																		<div>
 																			<p className="font-R00 fontSize-13 color-greyish-two mb-1">
 																				{getMatchTypeOptions(
 																					userTypes,
 																					apply?.user
-																						?.userType,
+																						?.user_type,
 																				)}
 																			</p>
 																			<p className="font-SB00 fontSize-17 color-black mb-2">
@@ -249,15 +258,14 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 																		'single',
 																		'long_term',
 																	].includes(
-																		apply?.contract
-																			?.contract_type,
+																		apply?.offer?.contract_type,
 																	) && (
 																		<p className="font-L00 fontSize-16 color-greyish-two">
 																			제안한 주급
 																			<button className="btn btn-light form_titleSubButton radius-5">
 																				컷통과{' '}
 																				{formattingPrice(
-																					apply?.contract
+																					apply?.offer
 																						?.weekly_salary,
 																				)}{' '}
 																				원
@@ -265,7 +273,7 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 																			<button className="btn btn-light form_titleSubButton radius-5">
 																				컷탈락{' '}
 																				{formattingPrice(
-																					apply?.contract
+																					apply?.offer
 																						?.weekly_salary_f,
 																				)}{' '}
 																				원
@@ -277,23 +285,22 @@ export const OfferDetailView = ({ API_ENDPOINT, ...props }) => {
 																		'year_first_half',
 																		'year_second_half',
 																	].includes(
-																		apply?.contract
-																			?.contract_type,
+																		apply?.offer?.contract_type,
 																	) && (
 																		<p className="font-L00 fontSize-16 color-greyish-two">
 																			제안한 연봉
 																			<button className="btn btn-light form_titleSubButton radius-5">
 																				{formattingPrice(
-																					apply?.contract
+																					apply?.offer
 																						?.weekly_salary,
 																				)}{' '}
 																				원
 																			</button>
 																		</p>
 																	)}
-																</div>
+																</Card.Body>
 															</div>
-														</div>
+														</Card>
 													</Link>
 												</div>
 											))}

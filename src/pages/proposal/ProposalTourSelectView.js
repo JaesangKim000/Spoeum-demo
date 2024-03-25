@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTourSelectForm } from '../../components'
-import { updateFormInput } from '../../utils'
+import { getToday, updateFormInput } from '../../utils'
 import { useNavigate } from 'react-router-dom'
+import moment from 'moment/moment'
 
 export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -17,7 +18,7 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	}, [])
 
 	const onSubmit = (data) => {
-		const tours = data.tours?.map(item => JSON.parse(item))
+		const tours = data.tours?.map((item) => JSON.parse(item))
 
 		const payload = {
 			contractInput: { ...state.contractInput, tours },
@@ -37,7 +38,10 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error(result.message)
 				}
 
-				setTours(result)
+				const today = getToday()
+				const tours = result?.filter((item) => moment(item?.startedAt).isAfter(today))
+
+				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
 

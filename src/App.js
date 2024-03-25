@@ -270,7 +270,7 @@ function APP() {
 						}
 					/>
 					<Route
-						path={'/mypages/contract-detail'}
+						path={'/mypages/contract/docs/:contractId'}
 						element={
 							<RequireAuth>
 								<ContractDetailView API_ENDPOINT={API_ENDPOINT} />

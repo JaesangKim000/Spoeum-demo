@@ -209,10 +209,7 @@ export const ModalSuggestionForm = ({
 					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
 							<p className="form_title">
-								인센티브 세금포함 여부
-								<span className="regTaxText">
-									원천징수 3.3% , 협회별 특별회비 ( KLPGA : 6%, KPGA : 6.7%)
-								</span>
+								인센티브 방식
 							</p>
 							<div className="row cmb-30">
 								<div className="col">

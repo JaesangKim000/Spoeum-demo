@@ -8,6 +8,7 @@ import {
 	getMatchTypeOptions,
 	parseFields,
 	useAuthStatus,
+	userTypes,
 } from '../../../utils'
 import { ContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
 import moment from 'moment'
@@ -28,10 +29,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		Promise.all([fetchProposal(), fetchProposalIncentives(proposalId)]).then()
-	}, [])
+	}, [auth])
 
 	const fetchProposal = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/detail/${proposalId}`)
+		await fetch(`${API_ENDPOINT}/contract/detail/${proposalId}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -43,17 +44,17 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const fetchProposalList = async () => {
-		return await fetch(
-			`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
-		)
-			.then(async (response) => {
-				const result = await response.json()
-
-				return result
-			})
-			.catch((errors) => {
-				console.log(errors)
-			})
+		return !!proposal?.contract?.contract_group_id
+			? await fetch(
+					`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
+			  )
+					.then(async (response) => {
+						return await response.json()
+					})
+					.catch((errors) => {
+						console.log(errors)
+					})
+			: []
 	}
 
 	const fetchProposalIncentives = async () => {
@@ -69,14 +70,24 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const acceptProposal = async () => {
-		await fetch(`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/PROCEEDING`)
+		await fetch(
+			`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/PROCEEDING`,
+			{
+				method: 'PATCH',
+				headers: FETCH_HEADER_OPTIONS,
+				input: { contractedAt: new Date() },
+			},
+		)
 			.then(async (response) => {
 				const result = await response.json()
 
-				setProposal(result)
+				if (result?.success === false) throw result
+
+				navigate(`/mypages/contract-process/${result?.id}`)
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
+				console.log(error)
 			})
 	}
 
@@ -121,21 +132,23 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const createContractList = async (input) => {
-		const proposalList = await fetchProposalList()
+		const inputList = []
 
-		const inputList = proposalList?.map((item) => {
-			if (proposal?.contract?.contract_type === 'long_term') {
-				return {
+		if (proposal?.contract?.contract_type === 'long_term') {
+			const proposalList = await fetchProposalList()
+
+			proposalList?.map((item) => {
+				inputList.push({
 					...input,
-					tourId: item?.tour_id,
+					tourId: item?.tour?.id,
 					contractGroupId: `${input?.userId}${Date.now()}`,
-				}
-			} else if (proposal?.contract?.contract_type === 'single') {
-				return { ...input, tourId: item?.tour_id }
-			} else {
-				return { input }
-			}
-		})
+				})
+			})
+		} else if (proposal?.contract?.contract_type === 'single') {
+			inputList.push({ ...input, tourId: proposal?.tour?.id })
+		} else {
+			inputList.push({ ...input })
+		}
 
 		await Promise.all(inputList?.map((input) => createContract(input)))
 			.then(async () => {
@@ -189,8 +202,6 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			targetUserId: proposal?.user?.id,
 		})
 
-		console.log(fields)
-
 		setSuggestionFields(fields)
 		setSuggestionModalVisible(true)
 	}
@@ -207,6 +218,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			<div className="content_area">
 				<div className="container mainWrap">
 					<div className="row cmb-30">
+						<div className="fontSize-20 font-R00 color-greyish-two">
+							{matchContractUserType() === 'TARGET' &&
+								getMatchTypeOptions(userTypes, proposal?.user?.user_type)}
+							{matchContractUserType() === 'USER' &&
+								getMatchTypeOptions(userTypes, proposal?.targetUser?.user_type)}
+						</div>
 						<div className="fontSize-30 font-SB00 cmb-10">
 							{matchContractUserType() === 'USER' &&
 								`${proposal?.targetUser?.name} (${proposal?.targetUser?.phone})`}
@@ -259,10 +276,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 						</Card.Body>
 					</Card>
 
-					<ContractInfo
-						contract={proposal?.contract}
-						incentives={proposalIncentives}
-					/>
+					<ContractInfo contract={proposal?.contract} incentives={proposalIncentives} />
 
 					{matchContractUserType() === 'TARGET' && (
 						<React.Fragment>
