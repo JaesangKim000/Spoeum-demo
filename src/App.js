@@ -84,7 +84,12 @@ function APP() {
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
 				<Routes>
-					<Route path="/nice" element={<NiceTestView />} />
+					<Route
+						path="/nice"
+						element={
+							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
+						}
+					/>
 
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
