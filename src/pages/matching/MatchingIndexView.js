@@ -24,7 +24,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	useEffect(() => {
 		fetchUserInfo()
 
-		if (['tourPro', 'agency'].includes(auth?.user?.userType)) searchPlayers(searchKeyword)
+		if (['tourPro', 'agency'].includes(auth?.user?.userType)) searchCaddies(searchKeyword)
 		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType))
 			searchPlayers(searchKeyword)
 
