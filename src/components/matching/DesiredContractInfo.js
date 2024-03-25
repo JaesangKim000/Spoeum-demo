@@ -18,8 +18,8 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 						<div className="col-12 col-md-6 cm-border-right">
 							<div className="row mbcmb-10 ">
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-									임금 세금포함 여부
-									<span style={{ fontSize: '0.875rem' }}>원천징수3.3%</span>
+									임금 세금포함 여부{' '}
+									<span style={{ fontSize: '0.875rem' }}>(원천징수3.3%)</span>
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 									{caddieInfo?.is_tax_included ? '포함' : '미포함'}
