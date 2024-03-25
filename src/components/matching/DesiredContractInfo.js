@@ -7,8 +7,6 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 		return a?.startRank - b?.startRank
 	})
 
-	console.log(caddieInfo)
-
 	return (
 		<React.Fragment>
 			<p className="form_title">계약정보</p>
