@@ -15,7 +15,7 @@ export const rangeYears = () => {
 	const currentYear = getCurrentYear()
 	const result = []
 
-	for (let i = currentYear + 1; i > currentYear - 52; --i) {
+	for (let i = currentYear; i > currentYear - 51; --i) {
 		result.push(i)
 	}
 
