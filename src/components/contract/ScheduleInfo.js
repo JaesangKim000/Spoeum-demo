@@ -78,10 +78,10 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 						<p className="neoM00_16_greyish-brown ms-4">
 							{contract?.contract?.contract_type === 'year_first_half'
 								? '계약일'
-								: '설정일'}{' '}
+								: '상반기 대회 종료일'}{' '}
 							~{' '}
 							{contract?.contract?.contract_type === 'year_second_half'
-								? '설정일'
+								? '하반기 대회 종료일'
 								: '계약일'}
 						</p>
 					)}
