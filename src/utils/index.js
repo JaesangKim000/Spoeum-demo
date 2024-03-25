@@ -14,4 +14,6 @@ export * from './numbers'
 export * from './date'
 export * from './prams'
 
+export * from './niceApi'
+
 export * from './style'
