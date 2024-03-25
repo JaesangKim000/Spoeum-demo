@@ -7,6 +7,8 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 		return a?.startRank - b?.startRank
 	})
 
+	console.log(caddieInfo)
+
 	return (
 		<React.Fragment>
 			<p className="form_title">계약정보</p>
@@ -41,13 +43,13 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<p>
 										{caddieInfo?.is_weekly ? '컷통과' : '상반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_f_for_KPGA)} 원
 										</span>
 									</p>
 									<p>
 										{caddieInfo?.is_weekly ? '컷탈락' : '하반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_for_KPGA)} 원
 										</span>
 									</p>
 								</div>
@@ -60,13 +62,13 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<p>
 										{caddieInfo?.is_weekly ? '컷통과' : '상반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_for_KLPGA)} 원
 										</span>
 									</p>
 									<p>
 										{caddieInfo?.is_weekly ? '컷탈락' : '하반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_f_for_KLPGA)} 원
 										</span>
 									</p>
 								</div>
