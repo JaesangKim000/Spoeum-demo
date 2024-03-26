@@ -23,7 +23,7 @@ export const ModalSuggestionForm = ({
 	})
 
 	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
-		fieldValues?.expenseReimbursementJeju > 0,
+		getValues('expenseReimbursementJeju') > 0,
 	)
 
 	const onSubmit = async (data) => {

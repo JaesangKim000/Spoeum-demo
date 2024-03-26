@@ -119,7 +119,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const createContractIncentives = async (contractId, input) => {
+	const createContractIncentives = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

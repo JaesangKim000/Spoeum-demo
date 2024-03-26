@@ -29,11 +29,19 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
+				if (result.success === false) throw result
 
-				await createContractIncentives(result?.id, incentives)
+				if (incentives?.length > 0) {
+					const incentivesInput = incentives?.map((item) => {
+						return {
+							...item,
+							contractId: result?.id,
+							contractGroupId: result?.contract_group_id,
+						}
+					})
+
+					await createContractIncentives(incentivesInput)
+				}
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
@@ -41,7 +49,7 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const createContractIncentives = async (contractId, input) => {
+	const createContractIncentives = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -50,9 +58,7 @@ export const TourProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
+				if (result.success === false) throw result
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
