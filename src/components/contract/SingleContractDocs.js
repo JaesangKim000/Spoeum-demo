@@ -1,6 +1,5 @@
 import React from 'react'
 import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
-import moment from 'moment/moment'
 
 export const SingleContractDocs = ({ contract, contractIncentives, ...props }) => {
 	return (
