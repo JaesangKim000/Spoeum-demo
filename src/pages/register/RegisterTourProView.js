@@ -50,18 +50,21 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { businessLicense, businessLicenseFileName, ...additionalFields } = data
+		const { businessLicense, ...additionalFields } = data
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		!!businessLicense && (await uploadS3(businessLicenseFileName, 'business', businessLicense))
+		!!businessLicense &&
+			(await uploadS3(data?.fullMembershipNumber, 'business', businessLicense))
 
 		const input = {
 			userType: 'tourPro',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			businessLicence: businessLicenseFileName + '.pdf',
+			businessLicence: data?.fullMembershipNumber + '.pdf',
 			...basicFields,
 			...additionalFields,
 		}
+
+		console.log(data, input)
 
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
@@ -71,7 +74,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				await uploadS3(result.id, 'profile', convertedProfile)
+				await uploadS3(result?.user_id, 'profile', convertedProfile)
 
 				localStorage.clear()
 
@@ -87,6 +90,10 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const onInvalid = (errors) => {
+		console.log(errors)
 	}
 
 	const fetchSponsors = async () => {
@@ -160,7 +167,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
+						onSubmit={handleSubmit(onSubmit, onInvalid)}>
 						<div
 							className="container register002 registerPro002"
 							id="rgPro002Container"
@@ -282,7 +289,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										{/*	</select>*/}
 										{/*</div>*/}
 									</div>
-									<div className="rgPro002_title d-flex align-items-center">
+									<div className="rgPro002_title d-flex align-items-center cmb-30">
 										사업자 등록증
 										<button
 											type="button"
@@ -297,14 +304,6 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 											{...register('businessLicense')}
 										/>
 									</div>
-									<input
-										type="text"
-										className="form-control underbarInput w-100 mb-5"
-										id="rgPro002_ceoName"
-										name="ceoName"
-										{...register('businessLicenseFileName')}
-										placeholder="대표자 이름을 입력해 주세요."
-									/>
 									<div className="col-12">
 										<button
 											type="submit"

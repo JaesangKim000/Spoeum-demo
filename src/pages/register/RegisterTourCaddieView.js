@@ -139,7 +139,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('회원가입 실패')
 				} else {
 					await Promise.all([
-						uploadS3(result.id, 'profile', convertedProfile),
+						uploadS3(result.user_id, 'profile', convertedProfile),
 						createTourCaddieIncentives(result?.user_id, incentives),
 					]).then(async () => {
 						localStorage.clear()
