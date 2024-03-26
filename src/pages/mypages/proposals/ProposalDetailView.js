@@ -5,6 +5,7 @@ import { Modal, Card } from 'react-bootstrap'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
+	formattingPrice,
 	getMatchTypeOptions,
 	parseFields,
 	useAuthStatus,
@@ -201,12 +202,16 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			incentives,
 			userId: auth?.user?.id,
 			targetUserId: proposal?.user?.id,
+			weeklySalary: formattingPrice(proposalInput?.weekly_salary),
+			weeklySalaryF: formattingPrice(proposalInput?.weekly_salary_f),
+			expenseReimbursementJeju: formattingPrice(proposalInput?.expense_reimbursement_jeju),
 		})
 
 		setSuggestionFields(fields)
 		setSuggestionModalVisible(true)
 	}
 	const handleSuggestionModalModalClose = () => {
+		setSuggestionFields({})
 		setSuggestionModalVisible(false)
 	}
 
