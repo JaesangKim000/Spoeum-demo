@@ -58,7 +58,7 @@ import {
 	SponsorshipInquiryUpdateView,
 } from './pages'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { formInitState, RequireAuth } from './utils'
+import {formInitState, RequireAuth, ScrollToTop} from './utils'
 import { NiceTestView } from './pages/NiceTestView'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -81,6 +81,7 @@ function APP() {
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
+				<ScrollToTop />
 				<Routes>
 					<Route
 						path="/nice"

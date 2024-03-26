@@ -16,4 +16,5 @@ export * from './prams'
 
 export * from './niceApi'
 
+export * from './scroll'
 export * from './style'
