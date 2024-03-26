@@ -120,13 +120,13 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						메인스폰서
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.main_sponsor || '없음'}
+							{user?.user_tour_pro?.main_sponsor || '-'}
 						</span>
 					</p>
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						에이전시
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.agency_name || '없음'}
+							{user?.user_tour_pro?.agency_name || '-'}
 						</span>
 					</p>
 				</React.Fragment>
@@ -143,7 +143,7 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
 						구단
 						<span className="color-greyish-brown ms-2">
-							{user.user_tour_caddie?.club || '없음'}
+							{user.user_tour_caddie?.club || '-'}
 						</span>
 					</p>
 					{!!user?.user_tour_caddie?.weekly_salary_for_KPGA && (
@@ -166,7 +166,7 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						소속
 						<span className="color-greyish-brown ms-2">
-							{user?.user_house_caddie?.club || '없음'}
+							{user?.user_house_caddie?.club || '-'}
 						</span>
 					</p>
 				</React.Fragment>

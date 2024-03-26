@@ -251,7 +251,7 @@ export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 																		소속
 																		<span className="color-greyish-brown ms-2">
 																			{apply?.user?.club ||
-																				'없음'}
+																				'-'}
 																		</span>
 																	</p>
 																	{[

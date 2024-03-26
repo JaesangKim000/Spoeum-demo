@@ -152,7 +152,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 												}
 											})
 											?.join(', ')
-									: '없음'}
+									: '-'}
 							</p>
 						</div>
 
