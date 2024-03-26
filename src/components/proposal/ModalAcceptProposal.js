@@ -75,7 +75,7 @@ export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...
 								id="noticeaccept"
 								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
 								disabled={!agreeChecked}
-								onClick={acceptContract}>
+								onClick={acceptContract('PROCEEDING')}>
 								확인
 							</button>
 						</div>
