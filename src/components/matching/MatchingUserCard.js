@@ -12,10 +12,10 @@ export const MatchingUserCard = ({
 }) => {
 	return (
 		<React.Fragment>
-			<div className="col-12 col-md-6 cmb-10 onlyPc">
+			<div key={`pc-${user?.id}`} className="col-12 col-md-6 cmb-10 onlyPc">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Link to={`/matching/${user?.id}`}>
+						<Link to={`/matching/${user?.id}`} className="cardImage_caddie">
 							<Card.Img
 								src={
 									user?.profile_type
@@ -23,7 +23,6 @@ export const MatchingUserCard = ({
 										: `/images/noImg.png`
 								}
 								alt={user?.name}
-								className="cardImage_caddie"
 							/>
 						</Link>
 						<Card.Body>
@@ -59,10 +58,10 @@ export const MatchingUserCard = ({
 					</div>
 				</Card>
 			</div>
-			<div className="col-12 col-md-6 cmb-10 onlyMobile">
+			<div key={`mobile-${user?.id}`} className="col-12 col-md-6 cmb-10 onlyMobile">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Link to={`/matching/${user?.id}`}>
+						<Link to={`/matching/${user?.id}`} className="cardImage_caddie_mb">
 							<Card.Img
 								src={
 									user?.profile_type
@@ -70,7 +69,6 @@ export const MatchingUserCard = ({
 										: `/images/noImg.png`
 								}
 								alt={user?.name}
-								className="cardImage_caddie_mb"
 							/>
 						</Link>
 
