@@ -5,3 +5,5 @@ export * from './BasicContractInfoForm'
 export * from './AnnualContractInfoForm'
 
 export * from './ModalContractTourList'
+
+export * from './SingleContractDocs'
