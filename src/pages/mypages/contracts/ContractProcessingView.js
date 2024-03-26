@@ -6,15 +6,14 @@ import {
 	contractStatusTypes,
 	contractTypes,
 	getMatchTypeOptions,
-	parseStringToBool,
 	useAuthStatus,
 } from '../../../utils'
 
 export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
+
 	const navigate = useNavigate()
 
-	const [contracts, setContracts] = useState([])
 	const [groupedContracts, setGroupedContracts] = useState({})
 	const [contractTypeFilter, setContractTypeFilter] = useState('ALL')
 	const [infoModalVisible, setInfoModalVisible] = useState(false)
@@ -138,117 +137,31 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 								전체 ({groupedContracts['ALL']?.length})
 							</label>
 						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								id="contractcheckPre"
-								className="btn-check"
-								autoComplete="off"
-								value="PRE"
-								checked={contractTypeFilter === 'PRE'}
-								onClick={onClickFilter}
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheckPre">
-								계약전 ({groupedContracts['PRE']?.length})
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								id="contractcheckProceeding"
-								className="btn-check"
-								autoComplete="off"
-								value="PROCEEDING"
-								checked={contractTypeFilter === 'PROCEEDING'}
-								onClick={onClickFilter}
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheckProceeding">
-								계약중 ({groupedContracts['PROCEEDING']?.length})
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								id="contractcheckNotpay"
-								className="btn-check"
-								autoComplete="off"
-								value="NOTPAY"
-								checked={contractTypeFilter === 'NOTPAY'}
-								onClick={onClickFilter}
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheckNotpay">
-								미입금 ({groupedContracts['NOTPAY']?.length})
-							</label>
-						</div>
 
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								id="contractcheckEnd"
-								className="btn-check"
-								autoComplete="off"
-								value="END"
-								checked={contractTypeFilter === 'END'}
-								onClick={onClickFilter}
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheckEnd">
-								입금완료 ({groupedContracts['END']?.length})
-							</label>
-						</div>
-						<div className="col-auto cmb-10">
-							<input
-								type="radio"
-								id="contractcheckCancel"
-								className="btn-check"
-								autoComplete="off"
-								value="CANCEL"
-								checked={contractTypeFilter === 'CANCEL'}
-								onClick={onClickFilter}
-							/>
-							<label
-								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-								style={{
-									width: '7rem',
-									height: '38px',
-									alignItems: 'center',
-									padding: 'unset',
-								}}
-								htmlFor="contractcheckCancel">
-								계약취소 ({groupedContracts['CANCEL']?.length})
-							</label>
-						</div>
+						{contractStatusTypes?.map((item) => (
+							<div className="col-auto cmb-10">
+								<input
+									type="radio"
+									id={`contractcheck${item?.value}`}
+									className="btn-check"
+									autoComplete="off"
+									value={item?.value}
+									checked={contractTypeFilter === item?.value}
+									onClick={onClickFilter}
+								/>
+								<label
+									className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
+									style={{
+										width: '7rem',
+										height: '38px',
+										alignItems: 'center',
+										padding: 'unset',
+									}}
+									htmlFor={`contractcheck${item?.value}`}>
+									{item?.label} ({groupedContracts[item?.value]?.length})
+								</label>
+							</div>
+						))}
 					</div>
 
 					<div className="row align-items-center cmb-30">

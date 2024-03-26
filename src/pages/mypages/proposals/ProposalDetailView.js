@@ -444,7 +444,7 @@ const ModalRefusalProposal = ({ modalVisible, refusalContract, onClose, ...props
 						<button
 							id="noticeaccept"
 							className="btn btn-danger pb-4 pt-4 w-100 cmb-10"
-							onClick={refusalContract('REFUSAL')}>
+							onClick={refusalContract('REFUSE')}>
 							확인
 						</button>
 					</div>
