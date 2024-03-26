@@ -38,7 +38,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
-
+			wearSponsoredHat: 'true',
 			club: '',
 		},
 		values: fieldValues,

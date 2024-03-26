@@ -15,6 +15,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
+			wearSponsoredHat: 'true'
 		},
 		mode: 'onBlur',
 	})

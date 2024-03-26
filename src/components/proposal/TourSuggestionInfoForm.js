@@ -27,6 +27,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
+			wearSponsoredHat: 'true'
 		},
 		mode: 'onBlur',
 	})
