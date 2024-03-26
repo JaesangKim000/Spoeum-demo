@@ -80,7 +80,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					await uploadS3(result.id, 'profile', convertedProfile)
+					await uploadS3(result.user_id, 'profile', convertedProfile)
 
 					localStorage.clear()
 

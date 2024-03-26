@@ -14,13 +14,13 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">메인스폰서</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_pro?.main_sponsor}
+								{user?.user_tour_pro?.main_sponsor || '-'}
 							</p>
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">에이전시</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_pro?.agency_name}
+								{user?.user_tour_pro?.agency_name || '-'}
 							</p>
 						</div>
 					</React.Fragment>
@@ -38,7 +38,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_caddie?.club}
+								{user?.user_tour_caddie?.club || '-'}
 							</p>
 						</div>
 					</React.Fragment>
@@ -49,7 +49,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_house_caddie?.club}
+								{user?.user_house_caddie?.club || '-'}
 							</p>
 						</div>
 					</React.Fragment>
@@ -63,12 +63,12 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 								{user?.user_agency?.corporate_name}
 							</p>
 						</div>
-						<div className="d-flex align-items-start cmb-15">
-							<p className="neoL00_16_greyish-two">현재 소속 프로</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_agency?.players?.length}명
-							</p>
-						</div>
+						{/*<div className="d-flex align-items-start cmb-15">*/}
+						{/*	<p className="neoL00_16_greyish-two">현재 소속 프로</p>*/}
+						{/*	<p className="neoM00_16_greyish-brown ms-4">*/}
+						{/*		{user?.user_agency?.players?.length}명*/}
+						{/*	</p>*/}
+						{/*</div>*/}
 					</React.Fragment>
 				)
 			default:
@@ -153,7 +153,9 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 
 					{/*에이전시 일 경우*/}
 					<div className="col cmb-30">
-						<p className="neoM00_20_greyish-brown mb-4">{user?.name}</p>
+						<p className="neoM00_20_greyish-brown mb-4">
+							{user?.name} ({user?.first_name} {user?.last_name})
+						</p>
 
 						{infoColumns(user?.user_type)}
 					</div>

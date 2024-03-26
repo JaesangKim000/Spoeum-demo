@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice, parsePriceToNumber, parseStringToBool } from '../../utils'
@@ -12,7 +12,7 @@ export const ModalSuggestionForm = ({
 	onClose,
 	...props
 }) => {
-	const { control, register, getValues, setValue, handleSubmit } = useForm({
+	const { control, register, getValues, setValue, watch, handleSubmit } = useForm({
 		values: fieldValues,
 		mode: 'onBlur',
 	})
@@ -22,9 +22,11 @@ export const ModalSuggestionForm = ({
 		rules: { maxLength: 10 },
 	})
 
-	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
-		fieldValues?.expenseReimbursementJeju > 0,
-	)
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
+
+	useEffect(() => {
+		setExpenseReimbursementJejuVisible(parseInt(fieldValues?.expenseReimbursementJeju) > 0)
+	}, [modalVisible])
 
 	const onSubmit = async (data) => {
 		const input = {

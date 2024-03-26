@@ -27,6 +27,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
+			wearSponsoredHat: 'true'
 		},
 		mode: 'onBlur',
 	})
@@ -152,7 +153,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 											)}{' '}
 											~{' '}
 											{moment(
-												state.contractInput?.tours?.slice(-1).end,
+												state.contractInput?.tours?.slice(-1)[0].end,
 											).format('YYYY-MM-DD')}
 										</span>
 									</p>

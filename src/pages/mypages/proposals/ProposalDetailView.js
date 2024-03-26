@@ -5,6 +5,7 @@ import { Modal, Card } from 'react-bootstrap'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
+	formattingPrice,
 	getMatchTypeOptions,
 	parseFields,
 	useAuthStatus,
@@ -23,6 +24,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [proposal, setProposal] = useState(null)
 	const [proposalIncentives, setProposalIncentives] = useState([])
 
+	const [refusalModalVisible, setRefusalModalVisible] = useState(false)
 	const [acceptModalVisible, setAcceptModalVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const [suggestionFields, setSuggestionFields] = useState({})
@@ -69,9 +71,9 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const acceptProposal = async () => {
+	const updateProposal = (status) => async (event) => {
 		await fetch(
-			`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/PROCEEDING`,
+			`${API_ENDPOINT}/contract/contract/update/${proposal?.contract?.id}/${status}`,
 			{
 				method: 'PATCH',
 				headers: FETCH_HEADER_OPTIONS,
@@ -118,7 +120,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const createContractIncentives = async (contractId, input) => {
+	const createContractIncentives = async (input) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/incentive`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -200,18 +202,26 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			incentives,
 			userId: auth?.user?.id,
 			targetUserId: proposal?.user?.id,
+			weeklySalary: formattingPrice(proposalInput?.weekly_salary),
+			weeklySalaryF: formattingPrice(proposalInput?.weekly_salary_f),
+			expenseReimbursementJeju: formattingPrice(proposalInput?.expense_reimbursement_jeju),
 		})
 
 		setSuggestionFields(fields)
 		setSuggestionModalVisible(true)
 	}
 	const handleSuggestionModalModalClose = () => {
+		setSuggestionFields({})
 		setSuggestionModalVisible(false)
 	}
 
 	const handleAcceptModalModalOpen = () => setAcceptModalVisible(true)
 
 	const handleAcceptModalModalClose = () => setAcceptModalVisible(false)
+
+	const handleRefuseModalOpen = () => setRefusalModalVisible(true)
+
+	const handleRefuseModalClose = () => setRefusalModalVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -287,9 +297,9 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 									}`}>
 									<button
 										disabled={proposal?.contract?.contract_status !== 'PRE'}
-										className="btn btn-success nextPageButton"
-										onClick={handleAcceptModalModalOpen}>
-										현재 조건으로 수락하기
+										className="btn btn-danger nextPageButton"
+										onClick={handleRefuseModalOpen}>
+										제안 거절하기
 									</button>
 								</div>
 								{auth?.user?.userType !== 'houseCaddie' && (
@@ -302,15 +312,33 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										</button>
 									</div>
 								)}
+
+								<div
+									className={`${
+										auth?.user?.userType === 'houseCaddie' ? 'col-6' : 'col-12'
+									}`}>
+									<button
+										disabled={proposal?.contract?.contract_status !== 'PRE'}
+										className="btn btn-success nextPageButton"
+										onClick={handleAcceptModalModalOpen}>
+										현재 조건으로 수락하기
+									</button>
+								</div>
 							</div>
 						</React.Fragment>
 					)}
 				</div>
 			</div>
 
+			<ModalRefusalProposal
+				modalVisible={refusalModalVisible}
+				refusalContract={updateProposal}
+				onClose={handleRefuseModalClose}
+			/>
+
 			<ModalAcceptProposal
 				modalVisible={acceptModalVisible}
-				acceptContract={acceptProposal}
+				acceptContract={updateProposal}
 				onClose={handleAcceptModalModalClose}
 			/>
 
@@ -372,34 +400,35 @@ const CancelProposalModal = ({ modalVisible, cancelProposal, onClose, ...props }
 	)
 }
 
-const RefusalProposalModal = ({ modalVisible, refusalProposal, onClose, ...props }) => {
-	const { register, getValues, watch, reset, handleSubmit } = useForm({
-		mode: 'onBlur',
-	})
-
-	useEffect(() => {
-		reset()
-	}, [modalVisible])
-
-	const onSubmit = (data) => refusalProposal(data)
+const ModalRefusalProposal = ({ modalVisible, refusalContract, onClose, ...props }) => {
+	// const { register, getValues, watch, reset, handleSubmit } = useForm({
+	// 	mode: 'onBlur',
+	// })
+	//
+	// useEffect(() => {
+	// 	reset()
+	// }, [modalVisible])
+	//
+	// const onSubmit = (data) => refusalProposal(data)
 
 	return (
 		<Modal
 			id="refusalModal"
+			show={modalVisible}
+			size="lg"
 			backdrop="static"
-			centered={true}
 			tabIndex="-1"
+			centered
 			aria-labelledby="refusalModalLabel"
 			aria-hidden="true"
-			show={modalVisible}
-			onHide={onClose}>
+			className="wrap register_page form_page re_form">
 			<Modal.Header className="border-0">
+				<p className="modal-title w-100 text-center font-bold" id="staticBackdropLabel">
+					제안 거절
+				</p>
 				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
 			</Modal.Header>
 			<Modal.Body>
-				<p className="fontSize-25 font-M00 color-greyish-brown text-center cmb-30">
-					제안 거절
-				</p>
 				<p className="fontSize-20 font-L00 color-greyish-brown">
 					받은 제안서를 거절하시겠습니까?
 				</p>
@@ -407,50 +436,69 @@ const RefusalProposalModal = ({ modalVisible, refusalProposal, onClose, ...props
 					거절 결과는 상대방에게 전달되며, 취소할 수 없습니다.
 				</p>
 
-				<form id="refusal-proposal" noValidate onSubmit={handleSubmit(onSubmit)}>
-					<div className="col-12 cmb-10">
-						<select
-							id="rejectSelect"
-							className="form-select"
-							aria-label="Default select example"
-							{...register('refusalReason', {
-								required: true,
-							})}>
-							<option selected disabled>
-								거절 사유를 선택해주세요.
-							</option>
-							<option value="1">
-								제안 감사합니다. 다만 다른분과 먼저 계약하였습니다.
-							</option>
-							<option value="2">
-								제안 감사하오나, 상황이 달라져 새로운 조건으로 작성할 예정입니다.
-							</option>
-							<option value="3">
-								개인 사정으로 구인 공고를 취소하게 되었습니다. 죄송합니다.
-							</option>
-							<option value="4">직접 입력</option>
-						</select>
+				<div className="row">
+					<div className="col-12 col-md-6">
+						<button
+							type="button"
+							className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
+							onClick={onClose}>
+							취소
+						</button>
 					</div>
-					{watch('refusalReason') === '4' && (
-						<div className="col-12 cmb-30">
-							<input
-								type="text"
-								id="rejectInput"
-								className="border w-100 pb-2 pt-2 d-none"
-								placeholder="내용을 입력해 주세요."
-								{...register('refusalReasonDetail', {
-									required: true,
-								})}
-							/>
-						</div>
-					)}
-					<button
-						type="submit"
-						id="offercaddiebtn"
-						className="btn btn-danger registerNextButton w-100 pb-3 pt-3">
-						거절하기
-					</button>
-				</form>
+					<div className="col-12 col-md-6">
+						<button
+							id="noticeaccept"
+							className="btn btn-danger pb-4 pt-4 w-100 cmb-10"
+							onClick={refusalContract('REFUSE')}>
+							확인
+						</button>
+					</div>
+				</div>
+
+				{/*<form id="refusal-proposal" noValidate onSubmit={handleSubmit(onSubmit)}>*/}
+				{/*	<div className="col-12 cmb-10">*/}
+				{/*		<select*/}
+				{/*			id="rejectSelect"*/}
+				{/*			className="form-select"*/}
+				{/*			aria-label="Default select example"*/}
+				{/*			{...register('refusalReason', {*/}
+				{/*				required: true,*/}
+				{/*			})}>*/}
+				{/*			<option selected disabled>*/}
+				{/*				거절 사유를 선택해주세요.*/}
+				{/*			</option>*/}
+				{/*			<option value="1">*/}
+				{/*				제안 감사합니다. 다만 다른분과 먼저 계약하였습니다.*/}
+				{/*			</option>*/}
+				{/*			<option value="2">*/}
+				{/*				제안 감사하오나, 상황이 달라져 새로운 조건으로 작성할 예정입니다.*/}
+				{/*			</option>*/}
+				{/*			<option value="3">*/}
+				{/*				개인 사정으로 구인 공고를 취소하게 되었습니다. 죄송합니다.*/}
+				{/*			</option>*/}
+				{/*			<option value="4">직접 입력</option>*/}
+				{/*		</select>*/}
+				{/*	</div>*/}
+				{/*	{watch('refusalReason') === '4' && (*/}
+				{/*		<div className="col-12 cmb-30">*/}
+				{/*			<input*/}
+				{/*				type="text"*/}
+				{/*				id="rejectInput"*/}
+				{/*				className="border w-100 pb-2 pt-2 d-none"*/}
+				{/*				placeholder="내용을 입력해 주세요."*/}
+				{/*				{...register('refusalReasonDetail', {*/}
+				{/*					required: true,*/}
+				{/*				})}*/}
+				{/*			/>*/}
+				{/*		</div>*/}
+				{/*	)}*/}
+				{/*	<button*/}
+				{/*		type="submit"*/}
+				{/*		id="offercaddiebtn"*/}
+				{/*		className="btn btn-danger registerNextButton w-100 pb-3 pt-3">*/}
+				{/*		거절하기*/}
+				{/*	</button>*/}
+				{/*</form>*/}
 			</Modal.Body>
 		</Modal>
 	)

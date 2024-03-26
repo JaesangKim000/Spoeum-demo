@@ -404,6 +404,8 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('firstName', {
+																	required:
+																		'영문 이름을 입력해 주세요.',
 																	pattern: {
 																		value: /\b[A-Z][a-z+]*$/,
 																		message:

@@ -11,7 +11,6 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
-import { getValue } from '@testing-library/user-event/dist/utils'
 
 export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -39,7 +38,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
-
+			wearSponsoredHat: 'true',
 			club: '',
 		},
 		values: fieldValues,
@@ -69,11 +68,25 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 							return a?.startRank - b?.startRank < 0
 						})
 
-					const fields = parseFields({ ...caddieInfo, incentives })
+					const {
+						preferred_tour,
+						weekly_salary_for_KPGA,
+						weekly_salary_for_KLPGA,
+						weekly_salary_f_for_KPGA,
+						weekly_salary_f_for_KLPGA,
+						...info
+					} = caddieInfo
+
+					const fields = parseFields({
+						...info,
+						weeklySalaryForKPGA: weekly_salary_for_KPGA,
+						weeklySalaryForKLPGA: weekly_salary_for_KLPGA,
+						weeklySalaryFailForKPGA: weekly_salary_f_for_KPGA,
+						weeklySalaryFailForKLPGA: weekly_salary_f_for_KLPGA,
+						incentives,
+					})
 					fields['preferredTour'] =
-						caddieInfo?.preferredTour === 'both'
-							? ['KPGA', 'KLPGA']
-							: [caddieInfo?.preferredTour]
+						preferred_tour === 'both' ? ['KPGA', 'KLPGA'] : [preferred_tour]
 
 					setFieldValues(fields)
 					setClubs(clubs)
@@ -110,8 +123,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			preferredTour: preferredTour?.length > 1 ? 'both' : preferredTour[0],
 		}
 
-		// TODO: updateTourCaddie api
-		await fetch(`${API_ENDPOINT}/users/`, {
+		await fetch(`${API_ENDPOINT}/users/caddie/updateContract/${auth?.user?.id}`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
@@ -181,6 +193,16 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	const removeIncentive = (index) => (event) => {
 		event.preventDefault()
 		remove(index)
+	}
+
+	const onChangePreferredTour = (event) => {
+		if (!watch('preferredTour')?.includes('KPGA')) {
+			setValue('weeklySalaryForKPGA', 0)
+			setValue('weeklySalaryFailForKPGA', 0)
+		} else if (!watch('preferredTour')?.includes('KLPGA')) {
+			setValue('weeklySalaryForKLPGA', 0)
+			setValue('weeklySalaryFailForKLPGA', 0)
+		}
 	}
 
 	const onClickExpenseReimbursementJeju = (value) => (event) => {
@@ -321,7 +343,10 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												autoComplete="off"
 												value="KPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -335,7 +360,10 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 												type="checkbox"
 												className="btn-check"
 												value="KLPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"

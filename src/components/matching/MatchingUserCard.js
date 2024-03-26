@@ -12,10 +12,10 @@ export const MatchingUserCard = ({
 }) => {
 	return (
 		<React.Fragment>
-			<div className="col-12 col-md-6 cmb-10 onlyPc">
+			<div key={`pc-${user?.id}`} className="col-12 col-md-6 cmb-10 onlyPc">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Link to={`/matching/${user?.id}`}>
+						<Link to={`/matching/${user?.id}`} className="cardImage_caddie">
 							<Card.Img
 								src={
 									user?.profile_type
@@ -23,7 +23,6 @@ export const MatchingUserCard = ({
 										: `/images/noImg.png`
 								}
 								alt={user?.name}
-								className="cardImage_caddie"
 							/>
 						</Link>
 						<Card.Body>
@@ -59,10 +58,10 @@ export const MatchingUserCard = ({
 					</div>
 				</Card>
 			</div>
-			<div className="col-12 col-md-6 cmb-10 onlyMobile">
+			<div key={`mobile-${user?.id}`} className="col-12 col-md-6 cmb-10 onlyMobile">
 				<Card style={{ cursor: 'pointer' }}>
 					<div className="d-flex">
-						<Link to={`/matching/${user?.id}`}>
+						<Link to={`/matching/${user?.id}`} className="cardImage_caddie_mb">
 							<Card.Img
 								src={
 									user?.profile_type
@@ -70,7 +69,6 @@ export const MatchingUserCard = ({
 										: `/images/noImg.png`
 								}
 								alt={user?.name}
-								className="cardImage_caddie_mb"
 							/>
 						</Link>
 
@@ -122,13 +120,13 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						메인스폰서
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.main_sponsor || '없음'}
+							{user?.user_tour_pro?.main_sponsor || '-'}
 						</span>
 					</p>
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						에이전시
 						<span className="color-greyish-brown ms-2 me-3">
-							{user?.user_tour_pro?.agency_name || '없음'}
+							{user?.user_tour_pro?.agency_name || '-'}
 						</span>
 					</p>
 				</React.Fragment>
@@ -145,7 +143,7 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
 						구단
 						<span className="color-greyish-brown ms-2">
-							{user.user_tour_caddie?.club || '없음'}
+							{user.user_tour_caddie?.club || '-'}
 						</span>
 					</p>
 					{!!user?.user_tour_caddie?.weekly_salary_for_KPGA && (
@@ -168,7 +166,7 @@ const renderUserInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						소속
 						<span className="color-greyish-brown ms-2">
-							{user?.user_house_caddie?.club || '없음'}
+							{user?.user_house_caddie?.club || '-'}
 						</span>
 					</p>
 				</React.Fragment>

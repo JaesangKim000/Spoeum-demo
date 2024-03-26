@@ -43,7 +43,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
-
+			wearSponsoredHat: 'true',
 			club: '',
 		},
 		mode: 'onBlur',
@@ -139,7 +139,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('회원가입 실패')
 				} else {
 					await Promise.all([
-						uploadS3(result.id, 'profile', convertedProfile),
+						uploadS3(result.user_id, 'profile', convertedProfile),
 						createTourCaddieIncentives(result?.user_id, incentives),
 					]).then(async () => {
 						localStorage.clear()
@@ -227,6 +227,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const removeIncentive = (index) => (event) => {
 		event.preventDefault()
 		remove(index)
+	}
+
+	const onChangePreferredTour = (event) => {
+		if (!watch('preferredTour')?.includes('KPGA')) {
+			setValue('weeklySalaryForKPGA', 0)
+			setValue('weeklySalaryFailForKPGA', 0)
+		} else if (!watch('preferredTour')?.includes('KLPGA')) {
+			setValue('weeklySalaryForKLPGA', 0)
+			setValue('weeklySalaryFailForKLPGA', 0)
+		}
 	}
 
 	const onClickExpenseReimbursementJeju = (value) => (event) => {
@@ -368,7 +378,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												autoComplete="off"
 												value="KPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -382,7 +395,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												type="checkbox"
 												className="btn-check"
 												value="KLPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
