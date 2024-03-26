@@ -229,6 +229,16 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		remove(index)
 	}
 
+	const onChangePreferredTour = (event) => {
+		if (!watch('preferredTour')?.includes('KPGA')) {
+			setValue('weeklySalaryForKPGA', 0)
+			setValue('weeklySalaryFailForKPGA', 0)
+		} else if (!watch('preferredTour')?.includes('KLPGA')) {
+			setValue('weeklySalaryForKLPGA', 0)
+			setValue('weeklySalaryFailForKLPGA', 0)
+		}
+	}
+
 	const onClickExpenseReimbursementJeju = (value) => (event) => {
 		setValue('expenseReimbursementJeju', '0')
 		setExpenseReimbursementJejuVisible(value)
@@ -368,7 +378,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="btn-check"
 												autoComplete="off"
 												value="KPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
@@ -382,7 +395,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 												type="checkbox"
 												className="btn-check"
 												value="KLPGA"
-												{...register('preferredTour', { required: true })}
+												{...register('preferredTour', {
+													required: true,
+													onChange: onChangePreferredTour,
+												})}
 											/>
 											<label
 												className="btn btn-light btn-whiteShadow"
