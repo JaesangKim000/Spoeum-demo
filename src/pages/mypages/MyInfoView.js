@@ -25,18 +25,18 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const [previewProfileImg, setPreviewProfileImg] = useState(
-		!!auth.user.profile_type
-			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profile_type
+		!!auth?.user?.profileType
+			? PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType
 			: null,
 	)
 
 	useEffect(() => {
-		setValue('profileType', auth.user.profileType)
-		setValue('name', auth.user.name)
-		setValue('lastName', auth.user.lastName)
-		setValue('firstName', auth.user.firstName)
-		setValue('phone', auth.user.phone)
-	}, [])
+		setValue('profileType', auth?.user?.profileType)
+		setValue('name', auth?.user?.name)
+		setValue('lastName', auth?.user?.lastName)
+		setValue('firstName', auth?.user?.firstName)
+		setValue('phone', auth?.user?.phone)
+	}, [auth])
 
 	const fetchUserInfo = async (id) => {
 		return await fetch(`${API_ENDPOINT}/users/my-page/${id}`)
@@ -127,7 +127,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		const response = await fetch(`${API_ENDPOINT}/auth/signin`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
-			body: JSON.stringify({ email: auth.user.email, password: password }),
+			body: JSON.stringify({ email: auth?.user?.email, password: password }),
 		})
 			.then(async (response) => {
 				const result = await response.json()
@@ -234,7 +234,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 										<div className="border-bottom w-100 me-2">
 											<div className="d-flex align-items-center form-control border-0 inputText pe-0">
 												<p>
-													<span className="">{auth.user.email}</span>
+													<span className="">{auth?.user?.email}</span>
 												</p>
 											</div>
 										</div>
@@ -330,7 +330,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 									</div>
 
 									{/*[e/D] 프로 계정일 경우만 보임*/}
-									{auth.user.type === 'tourPro' && (
+									{auth?.user?.userType === 'tourPro' && (
 										<div className="rg002_agreeBox">
 											<button
 												className="btn btn-link"
