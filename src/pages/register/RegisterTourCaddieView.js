@@ -27,6 +27,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		control,
 		register,
+		getValues,
 		setValue,
 		watch,
 		setFocus,
@@ -37,7 +38,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			isSalaryTaxIncluded: 'true',
 			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+			incentives: [
+				{ startRank: 1, endRank: 1 },
+				{ endRank: 0, percentage: 0 },
+			],
 			preferredTour: [],
 			club: '',
 		},
@@ -215,7 +219,8 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
 
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 0 })
 	}
 	const removeIncentive = (index) => (event) => {
 		event.preventDefault()
@@ -490,9 +495,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 										)}
 									</div>
 
-									<p className="form_title">
-										인센티브 방식
-									</p>
+									<p className="form_title">인센티브 방식</p>
 									<div className="row cmb-30">
 										<div className="col">
 											<input
@@ -528,7 +531,6 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 									</div>
 
 									<p className="form_title">인센티브</p>
-
 									<div className="row" id="incenBox">
 										{fields.map((field, index) => {
 											return (
@@ -601,7 +603,10 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 																		{
 																			required: true,
 																			valueAsNumber: true,
-																			min: 1,
+																			min:
+																				field?.endRank === 0
+																					? 0
+																					: 1,
 																			max: 100,
 																		},
 																	)}

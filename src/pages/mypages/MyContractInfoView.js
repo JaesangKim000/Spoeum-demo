@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import {
-	changeStyleColor, FETCH_HEADER_OPTIONS,
+	changeStyleColor,
+	FETCH_HEADER_OPTIONS,
 	formattingPrice,
 	parseFields,
 	parsePriceToNumber,
@@ -10,6 +11,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { getValue } from '@testing-library/user-event/dist/utils'
 
 export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -21,6 +23,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	const {
 		control,
 		register,
+		getValues,
 		setValue,
 		watch,
 		setFocus,
@@ -32,8 +35,8 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			isWeekly: 'true',
 			isIncentiveTaxIncluded: 'true',
 			incentives: [
-				{ startRank: '1', endRank: '1', percentage: '' },
-				{ startRank: '', endRank: 'CUT', percentage: '' },
+				{ startRank: 1, endRank: 1 },
+				{ endRank: 0, percentage: 0 },
 			],
 			preferredTour: [],
 			club: '',
@@ -49,7 +52,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 
 	useEffect(() => {
 		if (auth?.isAuthentication) {
-			Promise.all([fetchUserInfo(auth?.user?.id), fetchTourCaddieIncentives(auth?.user?.id)])
+			Promise.all([fetchUserInfo(auth?.user?.id), fetchTourCaddieIncentives(auth?.user?.id), fetchClubs()])
 				.then(([caddieInfo, caddieIncentives, clubs]) => {
 					const incentives = caddieIncentives
 						?.map((item) => {
@@ -85,7 +88,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 		const weeklySalaryForKLPGA = parsePriceToNumber(fields.weeklySalaryForKLPGA)
 		const weeklySalaryFailForKPGA = parsePriceToNumber(fields.weeklySalaryFailForKPGA)
 		const weeklySalaryFailForKLPGA = parsePriceToNumber(fields.weeklySalaryFailForKLPGA)
-		const expenseReimbursementJeju = parsePriceToNumber('expenseReimbursementJeju')
+		const expenseReimbursementJeju = parsePriceToNumber(fields.expenseReimbursementJeju)
 		const preferredTour = fields.preferredTour
 
 		const input = {
@@ -103,9 +106,9 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
-		}).then(async response => {}).catch(
-
-		)
+		})
+			.then(async (response) => {})
+			.catch()
 	}
 
 	const onInvalid = (errors) => {
@@ -163,7 +166,8 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
 
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 0 })
 	}
 	const removeIncentive = (index) => (event) => {
 		event.preventDefault()
@@ -437,9 +441,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 										)}
 									</div>
 
-									<p className="form_title">
-										인센티브 방식
-									</p>
+									<p className="form_title">인센티브 방식</p>
 									<div className="row cmb-30">
 										<div className="col">
 											<input
@@ -495,7 +497,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																	flexWrap: 'nowrap',
 																}}>
 																<input
-																	type="text"
+																	type="number"
 																	className="border-0 border-bottom no-focus text-end p-0"
 																	placeholder="등수"
 																	style={{
@@ -505,12 +507,14 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																		`incentives.${index}.startRank`,
 																		{
 																			required: true,
+																			valueAsNumber: true,
+																			min: 0,
 																		},
 																	)}
 																/>
 																~
 																<input
-																	type="text"
+																	type="number"
 																	className="border-0 border-bottom no-focus text-end p-0"
 																	placeholder="등수"
 																	style={{
@@ -524,6 +528,8 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																		`incentives.${index}.endRank`,
 																		{
 																			required: true,
+																			valueAsNumber: true,
+																			min: 0,
 																		},
 																	)}
 																/>
@@ -544,9 +550,11 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 																		{
 																			required: true,
 																			valueAsNumber: true,
-																			maxLength: 2,
-																			setValueAs: (value) =>
-																				parseInt(value),
+																			min:
+																				field?.endRank === 0
+																					? 0
+																					: 1,
+																			max: 100,
 																		},
 																	)}
 																/>
