@@ -361,7 +361,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 										</div>
 									)}
 
-									<div className="row justify-content-between align-items-center cmb-30 ms-0 me-0">
+									<div className="row justify-content-center align-items-center cmb-30 ms-0 me-0">
 										<label
 											className="col-auto del_label p-0"
 											onClick={handleWithDrawModalOpen}>
