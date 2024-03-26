@@ -199,9 +199,9 @@ export const Header = ({ ...props }) => {
 									<div className="rfm_menuItem">
 										<p>계약 관리</p>
 										<div className="rfm_subMenu">
-											<Link to={'/mypages/contract-alarm'}>
+											<Link to={'/mypages/contract-process'}>
 												<div className="rfm_subMenuItem">
-													<p>계약 알림</p>
+													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -232,12 +232,6 @@ export const Header = ({ ...props }) => {
 													</div>
 												</Link>
 											)}
-
-											<Link to={'/mypages/contract-process'}>
-												<div className="rfm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
-												</div>
-											</Link>
 										</div>
 									</div>
 
@@ -358,9 +352,9 @@ export const Header = ({ ...props }) => {
 											계약 관리
 										</a>
 										<div className="msm_subMenu collapse" id="msm_subMenu_003">
-											<Link to={'/mypages/contract-alarm'}>
-												<div className="msm_subMenuItem">
-													<p>계약 알림</p>
+											<Link to={'/mypages/contract-process'}>
+												<div className="rfm_subMenuItem">
+													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -390,11 +384,6 @@ export const Header = ({ ...props }) => {
 													</div>
 												</Link>
 											)}
-											<Link to={'/mypages/contract-process'}>
-												<div className="msm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
-												</div>
-											</Link>
 										</div>
 									</div>
 									<Link to={'/mypages/schedule'}>
