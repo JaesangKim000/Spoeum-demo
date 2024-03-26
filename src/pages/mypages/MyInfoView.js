@@ -150,9 +150,10 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	}
 
 	const onChangeEngName = (key) => (event) => {
-		const engName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+		const engName = event.target.value
+		const parseName = engName?.charAt(0).toUpperCase() + engName.slice(1).toLowerCase()
 
-		setValue(key, engName)
+		setValue(key, parseName)
 	}
 
 	// moodal
@@ -292,7 +293,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 														{...register('lastName', {
 															required: true,
 															pattern: {
-																value: /^[A-Za-z+]*$/,
+																value: /\b[A-Z][a-z+]*$/,
 															},
 															onChange: onChangeEngName('lastName'),
 														})}
@@ -306,7 +307,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 														{...register('firstName', {
 															required: true,
 															pattern: {
-																value: /^[A-Za-z+]*$/,
+																value: /\b[A-Z][a-z+]*$/,
 															},
 															onChange: onChangeEngName('firstName'),
 														})}

@@ -67,7 +67,9 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 
 								{['single', 'long_term'].includes(contract?.contract_type) && (
 									<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-										{contract?.is_incentive_tax_included ? '상금 표기액' : '상금 실수령액'}
+										{contract?.is_incentive_tax_included
+											? '상금 표기액'
+											: '상금 실수령액'}
 									</div>
 								)}
 
@@ -135,7 +137,9 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 								{['single', 'long_term'].includes(contract?.contract_type) && (
 									<div className="col-12 col-md-8 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 										{contract?.expense_reimbursement_jeju > 0
-											? `${contract?.expense_reimbursement_jeju}원`
+											? `${formattingPrice(
+													contract?.expense_reimbursement_jeju,
+											  )}원`
 											: '미지원'}
 									</div>
 								)}

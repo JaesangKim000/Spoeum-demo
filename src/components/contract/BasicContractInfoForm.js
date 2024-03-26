@@ -11,7 +11,10 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 		defaultValues: {
 			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentive: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+			incentive: [
+				{ startRank: 1, endRank: 1 },
+				{ endRank: 0, percentage: 0 },
+			],
 		},
 		mode: 'onBlur',
 	})
@@ -31,7 +34,10 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
+
 	}
 
 	const removeIncentive = (index) => (event) => {
@@ -193,9 +199,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 						</div>
 					</div>
 
-					<p className="form_title">
-						인센티브 방식
-					</p>
+					<p className="form_title">인센티브 방식</p>
 					<div className="row cmb-30">
 						<div className="col">
 							<input
@@ -290,7 +294,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 													{...register(`incentive.${index}.percentage`, {
 														required: true,
 														valueAsNumber: true,
-														min: 1,
+														min: field?.endRank === 0 ? 0 : 1,
 														max: 100,
 													})}
 												/>

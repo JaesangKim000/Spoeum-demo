@@ -12,11 +12,7 @@ import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
 
 // 투어캐디 === User || Target
-export const TourSuggestionInfoForm = ({
-	serviceFeePercentages,
-	createContract,
-	...props
-}) => {
+export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, ...props }) => {
 	const navigate = useNavigate()
 
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
@@ -27,7 +23,10 @@ export const TourSuggestionInfoForm = ({
 		defaultValues: {
 			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+			incentives: [
+				{ startRank: 1, endRank: 1 },
+				{ endRank: 0, percentage: 0 },
+			],
 		},
 		mode: 'onBlur',
 	})
@@ -104,7 +103,9 @@ export const TourSuggestionInfoForm = ({
 
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 	}
 
 	const removeIncentive = (index) => (event) => {
@@ -282,9 +283,7 @@ export const TourSuggestionInfoForm = ({
 							</div>
 						</div>
 
-						<p className="form_title">
-							인센티브 방식
-						</p>
+						<p className="form_title">인센티브 방식</p>
 						<div className="row cmb-30">
 							<div className="col">
 								<input
@@ -389,7 +388,7 @@ export const TourSuggestionInfoForm = ({
 															{
 																required: true,
 																valueAsNumber: true,
-																min: 1,
+																min: field?.endRank === 0 ? 0 : 1,
 																max: 100,
 															},
 														)}

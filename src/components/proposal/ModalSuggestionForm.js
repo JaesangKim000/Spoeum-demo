@@ -48,7 +48,9 @@ export const ModalSuggestionForm = ({
 
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 	}
 
 	const removeIncentive = (index) => (event) => {
@@ -208,9 +210,7 @@ export const ModalSuggestionForm = ({
 
 					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
-							<p className="form_title">
-								인센티브 방식
-							</p>
+							<p className="form_title">인센티브 방식</p>
 							<div className="row cmb-30">
 								<div className="col">
 									<input
@@ -315,7 +315,10 @@ export const ModalSuggestionForm = ({
 																{
 																	required: true,
 																	valueAsNumber: true,
-																	min: 1,
+																	min:
+																		field?.endRank === 0
+																			? 0
+																			: 1,
 																	max: 100,
 																},
 															)}
