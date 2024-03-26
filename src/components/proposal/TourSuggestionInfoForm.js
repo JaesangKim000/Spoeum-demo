@@ -105,7 +105,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 		event.preventDefault()
 
 		const prevIncentive = getValues('incentives')[index - 1]
-		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 0 })
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 	}
 
 	const removeIncentive = (index) => (event) => {

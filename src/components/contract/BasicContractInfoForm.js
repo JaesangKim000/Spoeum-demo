@@ -36,7 +36,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 		event.preventDefault()
 
 		const prevIncentive = getValues('incentives')[index - 1]
-		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 0 })
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 
 	}
 
