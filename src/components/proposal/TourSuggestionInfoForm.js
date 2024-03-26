@@ -152,7 +152,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 											)}{' '}
 											~{' '}
 											{moment(
-												state.contractInput?.tours?.slice(-1).end,
+												state.contractInput?.tours?.slice(-1)[0].end,
 											).format('YYYY-MM-DD')}
 										</span>
 									</p>
