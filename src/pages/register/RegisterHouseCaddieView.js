@@ -86,7 +86,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 
 					await SignIn({ email: input?.email, password: input?.password })
 						.then((userInfo) => {
-							onChangeAuthStatus(userInfo)
+							onChangeAuthStatus(JSON.stringify(userInfo))
 							navigate('/matching')
 						})
 						.catch((errors) => {
