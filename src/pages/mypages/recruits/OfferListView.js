@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
 import moment from 'moment'
 
 export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
+	const [searchParams] = useSearchParams()
+
 	const [offers, setOffers] = useState([])
 	const [applies, setApplies] = useState([])
 
-	const [tabKey, setTabKey] = useState('JOB_POST')
+	const [tabKey, setTabKey] = useState(searchParams.get('tab') || 'JOB_POST')
 
 	useEffect(() => {
 		fetchOffers()
@@ -121,10 +123,7 @@ export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 								<Tab.Pane eventKey={'JOB_MATCH'} className="py-3">
 									{applies?.length > 0 ? (
 										applies?.map((apply) => (
-											<ApplyCard
-												key={apply?.offer?.id}
-												apply={apply}
-											/>
+											<ApplyCard key={apply?.offer?.id} apply={apply} />
 										))
 									) : (
 										<div className="row cmb-20 position-relative">
@@ -186,7 +185,9 @@ const ApplyCard = ({ apply, ...props }) => {
 						</div>
 						<div className="row align-items-center">
 							<div className="col-auto w-100 text-center">
-								<span className="fontSize-20 mb-1 mt-1">{apply?.post?.post_title}</span>
+								<span className="fontSize-20 mb-1 mt-1">
+									{apply?.post?.post_title}
+								</span>
 								{/*<button*/}
 								{/*	type="button"*/}
 								{/*	className="btn btn-secondary rounded-pill"*/}
