@@ -153,7 +153,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 
 		await Promise.all(inputList?.map((contractInput) => createContract(contractInput)))
 			.then(() => {
-				navigate('/mypages/proposals')
+				navigate('/mypages/proposals?tab=SENT')
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력

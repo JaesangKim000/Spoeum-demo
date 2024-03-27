@@ -64,7 +64,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 		if (contractInput?.contractType === 'single') {
 			await createContract({ ...input, tourId: tours[0]?.id, percentage: 0 }).then(() => {
 				actions.initFormState()
-				navigate('/mypages/proposals')
+				navigate('/mypages/proposals?tab=SENT')
 			})
 		} else if (contractInput?.contractType === 'long_term') {
 			const contractGroupId = `${contractInput?.userId}${Date.now()}`
@@ -77,7 +77,7 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 			)
 				.then(() => {
 					actions.initFormState()
-					navigate('/mypages/proposals')
+					navigate('/mypages/proposals?tab=SENT')
 				})
 				.catch((error) => {
 					// TODO : 에러메세지 관련 안내창 출력
