@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
-import {
-	contractTypes,
-	downloadPDF,
-	formattingPrice,
-	getMatchTypeOptions,
-	useAuthStatus,
-} from '../../../utils'
+import { downloadPDF, useAuthStatus } from '../../../utils'
 import { useParams } from 'react-router-dom'
 import moment from 'moment'
-import { SingleContractDocs } from '../../../components'
+import { SingleContractDocs, LongTermContractDocs, YearContractDocs } from '../../../components'
 
 export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -19,21 +13,27 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [contract, setContract] = useState(null)
 	const [contractIncentives, setContractIncentives] = useState([])
 
+	const [serviceConfig, setServiceConfig] = useState({})
+
 	useEffect(() => {
-		Promise.all([fetchContract(), fetchContractIncentives(contractId)]).then(
-			([contractInfo, incentives]) => {
-				const { contract, targetUser, user, tour } = contractInfo
+		Promise.all([
+			fetchContract(),
+			fetchContractIncentives(contractId),
+			fetchProServiceFees(),
+			fetchSettingContract(),
+		]).then(([contractInfo, incentives, proServiceFees, settingConfig]) => {
+			const { contract, targetUser, user, tour } = contractInfo
 
-				const users = [targetUser, user]
-				const pro = users?.find((user) => ['tourPro', 'agency'].includes(user?.user_type))
-				const caddie = users?.find((user) =>
-					['tourCaddie', 'houseCaddie'].includes(user?.user_type),
-				)
+			const users = [targetUser, user]
+			const pro = users?.find((user) => ['tourPro', 'agency'].includes(user?.user_type))
+			const caddie = users?.find((user) =>
+				['tourCaddie', 'houseCaddie'].includes(user?.user_type),
+			)
 
-				setContract({ ...contract, pro, caddie, tour })
-				setContractIncentives(incentives)
-			},
-		)
+			setContract({ ...contract, pro, caddie, tour })
+			setContractIncentives(incentives)
+			setServiceConfig({ proServiceFees, ...settingConfig })
+		})
 	}, [auth])
 
 	const fetchContract = async () => {
@@ -68,6 +68,34 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const fetchProServiceFees = async () => {
+		return await fetch(`${API_ENDPOINT}/admin/payment-manage/pro/incentive`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result?.success === false) throw result
+
+				result?.sort((a, b) => {
+					return a?.startRank - b?.startRank
+				})
+
+				return result
+			})
+			.catch((errors) => console.log(errors))
+	}
+
+	const fetchSettingContract = async () => {
+		return await fetch(`${API_ENDPOINT}/admin/payment-manage/admin/setting`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				return result
+			})
+			.catch((errors) => console.log(errors))
+	}
+
 	const onClickDownloadBtn = async (event) => {
 		event.preventDefault()
 
@@ -82,10 +110,31 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 						<Card.Body>
 							<p className="mainTitle">용역제공계약서</p>
 
-							<SingleContractDocs
-								contract={contract}
-								contractIncentives={contractIncentives}
-							/>
+							{contract?.contract_type === 'single' && (
+								<SingleContractDocs
+									contract={contract}
+									contractIncentives={contractIncentives}
+									serviceConfig={serviceConfig}
+								/>
+							)}
+
+							{contract?.contract_type === 'long_term' && (
+								<LongTermContractDocs
+									contract={contract}
+									contractIncentives={contractIncentives}
+									serviceConfig={serviceConfig}
+								/>
+							)}
+
+							{['year_first_half', 'year_second_half'].includes(
+								contract?.contract_type,
+							) && (
+								<YearContractDocs
+									contract={contract}
+									contractIncentives={contractIncentives}
+									serviceConfig={serviceConfig}
+								/>
+							)}
 
 							<p className="text-end mb-5">
 								{moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}

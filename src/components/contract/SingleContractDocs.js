@@ -1,8 +1,7 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
-import moment from 'moment/moment'
 
-export const SingleContractDocs = ({ contract, contractIncentives, ...props }) => {
+export const SingleContractDocs = ({ contract, contractIncentives, serviceConfig, ...props }) => {
 	return (
 		<React.Fragment>
 			<p className="mb-5">
@@ -187,26 +186,20 @@ export const SingleContractDocs = ({ contract, contractIncentives, ...props }) =
 								<b>단기계약</b>
 							</td>
 							<td>
-								용역비용의 11%
-								<br />
-								<small>(본 계약체결일로 부터 3일 이내)</small>
+								용역비용의 {serviceConfig?.proServiceFees[0]?.percentage || '00'}%
 							</td>
 						</tr>
 						<tr>
 							<td>
 								<b>장기계약</b>
 							</td>
-							<td>
-								용역비용의 11%
-								<br />
-								<small>(본 계약체결일로 부터 3일 이내)</small>
-							</td>
+							<td>용역비용의 00%</td>
 						</tr>
 						<tr>
 							<td>
 								<b>년 계약</b>
 							</td>
-							<td>선수와 캐디 간 개별 약정에 따른다.</td>
+							<td>용역비용의 00%</td>
 						</tr>
 					</tbody>
 				</table>
@@ -281,7 +274,7 @@ export const SingleContractDocs = ({ contract, contractIncentives, ...props }) =
 								<b>단기계약</b>
 							</td>
 							<td rowSpan="3">
-								총 주급 수수료의 00%
+								총 주급 수수료의 {serviceConfig?.refund || '00'}%
 								<br />
 								(이행한 대회 제외)
 							</td>
