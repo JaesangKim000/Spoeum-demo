@@ -96,7 +96,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
-			body: JSON.stringify(input),
+			body: JSON.stringify({ ...input, isOffer: false }),
 		})
 			.then(async (response) => {
 				const result = await response.json()
