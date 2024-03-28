@@ -12,6 +12,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { ModalLoginFail } from '../../components/modal'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -21,7 +22,9 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const [sponsors, setSponsors] = useState([])
 	const [agencies, setAgencies] = useState([])
 
-	const { register, getValues, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
+	const { register, getValues, setValue, watch, setFocus, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
 
 	useEffect(() => {
 		if (auth.isAuthentication) {
@@ -64,8 +67,6 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			...additionalFields,
 		}
 
-		console.log(data, input)
-
 		await fetch(`${API_ENDPOINT}/users/player`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -84,7 +85,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 						navigate('/matching')
 					})
 					.catch((errors) => {
-						handleMessageModalOpen('로그인에 실패했습니다.')
+						handleLoginFailModalOpen()
 					})
 			})
 			.catch((errors) => {
@@ -93,7 +94,16 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onInvalid = (errors) => {
-		console.log(errors)
+		const firstError = Object.keys(errors).reduce((field, a) => {
+			return !!errors[field] ? field : a
+		}, null)
+		setFocus(firstError)
+
+		if (firstError === 'tourType') {
+			handleMessageModalOpen('투어를 선택해주세요.')
+		} else if (firstError === 'fullMembershipNumber') {
+			handleMessageModalOpen('정회원 번호를 입력해주세요.')
+		}
 	}
 
 	const fetchSponsors = async () => {
@@ -136,6 +146,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	// modal
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
+
 	const [fullMembershipNumberModalVisible, setFullMembershipNumberModalVisible] = useState(false)
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 
@@ -149,9 +161,11 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickMessageModalOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
 	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
@@ -337,8 +351,13 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)
@@ -567,7 +586,7 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						<button
 							type="button"
 							className="btn btn-outline-dark"
-							style={{width: '8.125rem'}}
+							style={{ width: '8.125rem' }}
 							onClick={() => {
 								inputFile.current.click()
 							}}>

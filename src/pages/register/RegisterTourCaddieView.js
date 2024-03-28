@@ -15,6 +15,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { ModalLoginFail } from '../../components/modal'
 
 export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -150,7 +151,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 							})
 							.catch((errors) => {
 								console.log(errors)
-								handleMessageModalOpen('로그인에 실패했습니다.')
+								handleLoginFailModalOpen()
 							})
 					})
 				}
@@ -255,6 +256,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 	// modal
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
 
 	const handleMessageModalOpen = (message) => {
 		setMessageModalContent(message)
@@ -266,9 +268,11 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickLoginFailOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	return (
 		<div className="wrap register_page form_page re_form">
@@ -881,8 +885,13 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickLoginFailOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)
