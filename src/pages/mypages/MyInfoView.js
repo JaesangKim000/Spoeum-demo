@@ -156,6 +156,12 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setValue(key, parseName)
 	}
 
+	const onAgreeCheckboxClick = (fieldName) => (event) => {
+		const checked = getValues(fieldName)
+
+		setValue(fieldName, !checked)
+	}
+
 	// moodal
 	const [passwordChangeModalVisible, setPasswordChangeModalVisible] = useState()
 	const [phoneChangeModalVisible, setPhoneChangeModalVisible] = useState()
@@ -349,13 +355,14 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 													})}
 												/>
 												<img
+													id="rg002_checkServiceAgreeImg"
 													src={`/images/${
 														watch('notification')
 															? 'register-pro-001-checkbox-bk.png'
 															: 'register-pro-001-checkbox-gray.png'
 													}`}
 													alt="checkAgree"
-													id="rg002_checkServiceAgreeImg"
+													onClick={onAgreeCheckboxClick('notification')}
 												/>
 											</div>
 										</div>
