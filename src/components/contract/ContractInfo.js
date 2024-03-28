@@ -16,8 +16,8 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 						<div className="col-12 col-md-6 cm-border-right">
 							<div className="row mbcmb-10 ">
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-									임금 세금포함 여부
-									<span style={{ fontSize: '0.875rem' }}>원천징수3.3%</span>
+									임금 세금포함 여부{' '}
+									<span style={{ fontSize: '0.875rem' }}>(원천징수3.3%)</span>
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 									{contract?.is_tax_included ? '포함' : '미포함'}
@@ -61,12 +61,12 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 						</div>
 						<div className="col-12 col-md-6">
 							<div className="row mbcmb-10">
-								<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 									인센티브 방식
 								</div>
 
 								{['single', 'long_term'].includes(contract?.contract_type) && (
-									<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 										{contract?.is_incentive_tax_included
 											? '상금 표기액'
 											: '상금 실수령액'}
@@ -76,7 +76,7 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 								{['year_first_half', 'year_second_half'].includes(
 									contract?.contract_type,
 								) && (
-									<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 										해당없음
 									</div>
 								)}
