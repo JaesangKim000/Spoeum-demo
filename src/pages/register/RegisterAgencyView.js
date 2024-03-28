@@ -11,6 +11,7 @@ import {
 } from '../../utils'
 import Modal from 'react-bootstrap/Modal'
 import { MessageModal } from '../../components'
+import {ModalLoginFail} from "../../components/modal";
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -96,7 +97,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 							navigate('/matching')
 						})
 						.catch((errors) => {
-							handleMessageModalOpen('로그인에 실패했습니다.')
+							handleLoginFailModalOpen()
 						})
 				}
 			})
@@ -134,6 +135,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
 
 	const handleMessageModalOpen = (message) => {
 		setMessageModalContent(message)
@@ -145,9 +147,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickLoginFailOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	const handleBusinessLicenseModalOpen = () => setBusinessLicenseModalVisible(true)
 	const handleBusinessLicenseModalClose = () => setBusinessLicenseModalVisible(false)
@@ -378,8 +382,13 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickLoginFailOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)
@@ -409,8 +418,7 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 			tabIndex={-1}
 			size="lg"
 			aria-labelledby="addSBPRModalLabel"
-			aria-hidden="true"
-		>
+			aria-hidden="true">
 			<Modal.Header className="border-0">
 				<p className="modal-title w-100" id="staticBackdropLabel">
 					사업자 등록증 등록하기
@@ -443,7 +451,7 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						<button
 							type="button"
 							className="btn btn-outline-dark"
-							style={{width: '8.125rem'}}
+							style={{ width: '8.125rem' }}
 							onClick={() => {
 								inputFile.current.click()
 							}}>
