@@ -409,7 +409,8 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 			tabIndex={-1}
 			size="lg"
 			aria-labelledby="addSBPRModalLabel"
-			aria-hidden="true">
+			aria-hidden="true"
+		>
 			<Modal.Header className="border-0">
 				<p className="modal-title w-100" id="staticBackdropLabel">
 					사업자 등록증 등록하기
@@ -441,7 +442,8 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						/>
 						<button
 							type="button"
-							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							className="btn btn-outline-dark"
+							style={{width: '8.125rem'}}
 							onClick={() => {
 								inputFile.current.click()
 							}}>

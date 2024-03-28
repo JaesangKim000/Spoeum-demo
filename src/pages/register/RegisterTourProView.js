@@ -566,7 +566,8 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						/>
 						<button
 							type="button"
-							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							className="btn btn-outline-dark"
+							style={{width: '8.125rem'}}
 							onClick={() => {
 								inputFile.current.click()
 							}}>
