@@ -48,7 +48,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const fetchProposalList = async () => {
 		return !!proposal?.contract?.contract_group_id
 			? await fetch(
-					`${API_ENDPOINT}/contract/contract/group/${proposal?.contract?.contract_group_id}`,
+					`${API_ENDPOINT}/contract/group/${proposal?.contract?.contract_group_id}`,
 			  )
 					.then(async (response) => {
 						return await response.json()
