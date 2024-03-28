@@ -47,9 +47,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 	const fetchProposalList = async () => {
 		return !!proposal?.contract?.contract_group_id
-			? await fetch(
-					`${API_ENDPOINT}/contract/group/${proposal?.contract?.contract_group_id}`,
-			  )
+			? await fetch(`${API_ENDPOINT}/contract/group/${proposal?.contract?.contract_group_id}`)
 					.then(async (response) => {
 						return await response.json()
 					})
@@ -142,6 +140,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 				inputList.push({
 					...input,
 					tourId: item?.tour?.id,
+					percentage: proposal?.contract?.percentage,
 					contractGroupId: `${input?.userId}${Date.now()}`,
 				})
 			})
