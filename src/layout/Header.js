@@ -22,7 +22,6 @@ export const Header = ({ ...props }) => {
 	}, [])
 
 	useEffect(() => {
-		document.querySelector('body').classList.add('stopScrolling')
 		if (mobileSideMenu?.classList?.contains('actived')) {
 			closeMSM()
 		}
