@@ -77,12 +77,12 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 						</div>
 						<div className="col-12 col-md-6">
 							<div className="row mbcmb-10">
-								<div className="col-12 col-md-10 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
+								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
 									인센티브 방식
 								</div>
 
 								{caddieInfo?.is_weekly && (
-									<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 										{caddieInfo?.is_incentive_tax_included
 											? '상금 표기액'
 											: '상금 실수령액'}
@@ -90,7 +90,7 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 								)}
 
 								{!caddieInfo?.is_weekly && (
-									<div className="col-12 col-md-2 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
+									<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
 										해당없음
 									</div>
 								)}
