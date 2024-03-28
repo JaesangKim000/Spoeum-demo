@@ -353,7 +353,7 @@ export const Header = ({ ...props }) => {
 										</a>
 										<div className="msm_subMenu collapse" id="msm_subMenu_003">
 											<Link to={'/mypages/contract-process'}>
-												<div className="rfm_subMenuItem">
+												<div className="msm_subMenuItem">
 													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
@@ -387,12 +387,12 @@ export const Header = ({ ...props }) => {
 										</div>
 									</div>
 									<Link to={'/mypages/schedule'}>
-										<div className="rfm_menuItem">
+										<div className="msm_menuItem">
 											<p>일정 관리</p>
 										</div>
 									</Link>
 									<Link to={'/mypages/one-in-quire'}>
-										<div className="rfm_menuItem">
+										<div className="msm_menuItem">
 											<p>1:1 문의</p>
 										</div>
 									</Link>
