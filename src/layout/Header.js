@@ -407,12 +407,15 @@ export const Header = ({ ...props }) => {
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
 									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
-									<Link to={'/login'}>
-										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
-									</Link>
 								</div>
 							</div>
-							<div className="msm_menuBox"></div>
+							<div className="msm_menuBox">
+								<Link to={'/login'}>
+									<div className="msm_menuItem">
+										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
+									</div>
+								</Link>
+							</div>
 						</div>
 					)}
 				</div>
