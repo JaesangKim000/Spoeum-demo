@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 
 export const Header = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
+	const { pathname } = useLocation()
 
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
@@ -19,6 +20,13 @@ export const Header = ({ ...props }) => {
 		setMobileSideMenuOuter(mobileSideMenuOuterRef.current)
 		setMobileSideMenu(mobileSideMenuRef.current)
 	}, [])
+
+	useEffect(() => {
+		document.querySelector('body').classList.add('stopScrolling')
+		if (mobileSideMenu?.classList?.contains('actived')) {
+			closeMSM()
+		}
+	}, [pathname])
 
 	const showMSM = () => {
 		document.querySelector('body').classList.add('stopScrolling')
@@ -269,7 +277,7 @@ export const Header = ({ ...props }) => {
 					)}
 				</div>
 				<div className="m_menu">
-					<div ref={mobileSideMenuOuterRef} className="mobileSideMenuOuter"></div>
+					<div ref={mobileSideMenuOuterRef} className="mobileSideMenuOuter" />
 					{auth.isAuthentication ? (
 						<div ref={mobileSideMenuRef} className="mobileSideMenu">
 							<div className="msm_closedButton" onClick={closeMSM}>
