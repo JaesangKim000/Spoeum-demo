@@ -37,11 +37,10 @@ export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result?.success) {
-					throw new Error(result?.message)
-				}
+				if (result?.success === false) throw result
+
 				actions.initFormState()
-				navigate('/mypages/proposals')
+				navigate('/mypages/proposals?tab=SENT')
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력

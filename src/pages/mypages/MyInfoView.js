@@ -8,6 +8,7 @@ import {
 	ModalWithDrawMember,
 } from '../../components/modal'
 import {
+	convertObjectPropertiesSnakeCaseToCamelCase,
 	convertURLtoFile,
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
@@ -25,25 +26,26 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const { register, watch, getValues, setValue, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const [previewProfileImg, setPreviewProfileImg] = useState(
-		!!auth.user.profile_type
-			? PROFILE_BUCKET + auth.user.id + '.' + auth.user.profile_type
+		!!auth?.user?.profileType
+			? PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType
 			: null,
 	)
 
 	useEffect(() => {
-		setValue('profileType', auth.user.profileType)
-		setValue('name', auth.user.name)
-		setValue('lastName', auth.user.lastName)
-		setValue('firstName', auth.user.firstName)
-		setValue('phone', auth.user.phone)
-	}, [])
+		setValue('profileType', auth?.user?.profileType)
+		setValue('name', auth?.user?.name)
+		setValue('lastName', auth?.user?.lastName)
+		setValue('firstName', auth?.user?.firstName)
+		setValue('phone', auth?.user?.phone)
+	}, [auth])
 
 	const fetchUserInfo = async (id) => {
 		return await fetch(`${API_ENDPOINT}/users/my-page/${id}`)
 			.then(async (response) => {
 				const result = await response.json()
+				const userInfo = convertObjectPropertiesSnakeCaseToCamelCase(result)
 
-				onChangeAuth(JSON.stringify(result))
+				onChangeAuth(JSON.stringify(userInfo))
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -127,7 +129,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		const response = await fetch(`${API_ENDPOINT}/auth/signin`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
-			body: JSON.stringify({ email: auth.user.email, password: password }),
+			body: JSON.stringify({ email: auth?.user?.email, password: password }),
 		})
 			.then(async (response) => {
 				const result = await response.json()
@@ -150,9 +152,16 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	}
 
 	const onChangeEngName = (key) => (event) => {
-		const engName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+		const engName = event.target.value
+		const parseName = engName?.charAt(0).toUpperCase() + engName.slice(1).toLowerCase()
 
-		setValue(key, engName)
+		setValue(key, parseName)
+	}
+
+	const onAgreeCheckboxClick = (fieldName) => (event) => {
+		const checked = getValues(fieldName)
+
+		setValue(fieldName, !checked)
 	}
 
 	// moodal
@@ -233,7 +242,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 										<div className="border-bottom w-100 me-2">
 											<div className="d-flex align-items-center form-control border-0 inputText pe-0">
 												<p>
-													<span className="">{auth.user.email}</span>
+													<span className="">{auth?.user?.email}</span>
 												</p>
 											</div>
 										</div>
@@ -292,7 +301,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 														{...register('lastName', {
 															required: true,
 															pattern: {
-																value: /^[A-Za-z+]*$/,
+																value: /\b[A-Z][a-z+]*$/,
 															},
 															onChange: onChangeEngName('lastName'),
 														})}
@@ -306,7 +315,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 														{...register('firstName', {
 															required: true,
 															pattern: {
-																value: /^[A-Za-z+]*$/,
+																value: /\b[A-Z][a-z+]*$/,
 															},
 															onChange: onChangeEngName('firstName'),
 														})}
@@ -329,7 +338,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 									</div>
 
 									{/*[e/D] 프로 계정일 경우만 보임*/}
-									{auth.user.type === 'tourPro' && (
+									{auth?.user?.userType === 'tourPro' && (
 										<div className="rg002_agreeBox">
 											<button
 												className="btn btn-link"
@@ -348,19 +357,20 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 													})}
 												/>
 												<img
+													id="rg002_checkServiceAgreeImg"
 													src={`/images/${
 														watch('notification')
 															? 'register-pro-001-checkbox-bk.png'
 															: 'register-pro-001-checkbox-gray.png'
 													}`}
 													alt="checkAgree"
-													id="rg002_checkServiceAgreeImg"
+													onClick={onAgreeCheckboxClick('notification')}
 												/>
 											</div>
 										</div>
 									)}
 
-									<div className="row justify-content-between align-items-center cmb-30 ms-0 me-0">
+									<div className="row justify-content-center align-items-center cmb-30 ms-0 me-0">
 										<label
 											className="col-auto del_label p-0"
 											onClick={handleWithDrawModalOpen}>

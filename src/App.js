@@ -46,7 +46,6 @@ import {
 	ProposalAnnualTypeSelectView,
 	TourProposalInfoFormView,
 	AnnualProposalInfoFormView,
-	ContractAlarmListView,
 	PointChargeView,
 	FixPaymentView,
 	PaymentFailView,
@@ -58,9 +57,8 @@ import {
 	SponsorshipInquiryDetailView,
 	SponsorshipInquiryUpdateView,
 } from './pages'
-import { NegotiationDetailView } from './pages/mypages/NegotiationDetailView'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { formInitState, RequireAuth } from './utils'
+import {formInitState, RequireAuth, ScrollToTop} from './utils'
 import { NiceTestView } from './pages/NiceTestView'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -83,6 +81,7 @@ function APP() {
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
+				<ScrollToTop />
 				<Routes>
 					<Route
 						path="/nice"
@@ -192,15 +191,6 @@ function APP() {
 						element={
 							<RequireAuth>
 								<InterestedHumanResourcesView API_ENDPOINT={API_ENDPOINT} />
-							</RequireAuth>
-						}
-					/>
-
-					<Route
-						path={'/mypages/contract-alarm'}
-						element={
-							<RequireAuth>
-								<ContractAlarmListView API_ENDPOINT={API_ENDPOINT} />
 							</RequireAuth>
 						}
 					/>

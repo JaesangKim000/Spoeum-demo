@@ -11,6 +11,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { ModalLoginFail } from '../../components/modal'
 
 export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -80,17 +81,17 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
-					await uploadS3(result.id, 'profile', convertedProfile)
+					await uploadS3(result.user_id, 'profile', convertedProfile)
 
 					localStorage.clear()
 
 					await SignIn({ email: input?.email, password: input?.password })
 						.then((userInfo) => {
-							onChangeAuthStatus(userInfo)
+							onChangeAuthStatus(JSON.stringify(userInfo))
 							navigate('/matching')
 						})
 						.catch((errors) => {
-							handleMessageModalOpen('로그인에 실패했습니다.')
+							handleLoginFailModalOpen()
 						})
 				}
 			})
@@ -126,6 +127,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 	// modal
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
 
 	const handleMessageModalOpen = (message) => {
 		setMessageModalContent(message)
@@ -137,9 +139,11 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickLoginFailOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	return (
 		<div className="wrap form_page re_form">
@@ -184,10 +188,8 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 												className="form-select underbarSelect"
 												id="golfzone"
 												style={{ width: '100%' }}
-												{...register('club')}>
-												<option value="" disabled hidden>
-													소속 골프장이 있으면 추가해 주세요.
-												</option>
+												placeholder="소속 골프장이 있으면 추가해 주세요."
+												{...register('club', { required: true })}>
 												{golfZones.map((golfZone, index) => (
 													<option
 														key={golfZone.id}
@@ -233,8 +235,13 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickLoginFailOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)

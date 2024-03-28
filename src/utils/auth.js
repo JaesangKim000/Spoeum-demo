@@ -55,6 +55,9 @@ export const SignIn = async (input) => {
 	})
 		.then(async (response) => {
 			const result = await response.json()
+
+			if (result.success === false) throw result
+
 			return result?.user
 		})
 		.catch((errors) => {

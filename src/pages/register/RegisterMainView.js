@@ -144,9 +144,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const onChangeEngName = (key) => (event) => {
-		const engName = event.target.value.replace(/\b\w/g, (match) => match.toUpperCase())
+		const engName = event.target.value
+		const parseName = engName?.charAt(0).toUpperCase() + engName.slice(1).toLowerCase()
 
-		setValue(key, engName)
+		setValue(key, parseName)
 	}
 
 	const onClickCertification = () => {
@@ -381,7 +382,7 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																	required:
 																		'영문 성을 입력해 주세요.',
 																	pattern: {
-																		value: /^[A-Za-z+]*$/,
+																		value: /\b[A-Z][a-z+]*$/,
 																		message:
 																			'영문으로 입력해주세요.',
 																	},
@@ -403,8 +404,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 																}
 																`}
 																{...register('firstName', {
+																	required:
+																		'영문 이름을 입력해 주세요.',
 																	pattern: {
-																		value: /^[A-Za-z+]*$/,
+																		value: /\b[A-Z][a-z+]*$/,
 																		message:
 																			'영문으로 입력해주세요.',
 																	},

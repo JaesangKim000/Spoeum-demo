@@ -53,10 +53,12 @@ export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...
 					</label>
 
 					<div className="fontSize-20 font-L00 color-greyish-brown cmb-30">
-						<p>수수료를 지불하는 것으로 계약이 완료되며,</p>
-						<p>완료 즉시 계약 효과가 발휘됩니다. 이에 따라 추후 일방적</p>
-						<p>파기시 환불정책에 따라 위약금이 발생할 수 있습니다.</p>
-						<p>정말 진행하시겠습니까?</p>
+						<p>계약 완료 즉시 계약효과가 발휘 됩니다.</p>
+						<p>
+							이에 따라 추후 일방적 파기시 환불정책에 따른 위약금이 발생할 수
+							있습니다.
+						</p>
+						<p>진행하시겠습니까?</p>
 					</div>
 
 					<div className="row">
@@ -73,7 +75,7 @@ export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...
 								id="noticeaccept"
 								className="btn btn-dark pb-4 pt-4 w-100 cmb-10"
 								disabled={!agreeChecked}
-								onClick={acceptContract}>
+								onClick={acceptContract('PROCEEDING')}>
 								확인
 							</button>
 						</div>

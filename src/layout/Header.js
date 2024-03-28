@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 
 export const Header = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
+	const { pathname } = useLocation()
 
 	const mobileSideMenuOuterRef = useRef()
 	const mobileSideMenuRef = useRef()
@@ -19,6 +20,12 @@ export const Header = ({ ...props }) => {
 		setMobileSideMenuOuter(mobileSideMenuOuterRef.current)
 		setMobileSideMenu(mobileSideMenuRef.current)
 	}, [])
+
+	useEffect(() => {
+		if (mobileSideMenu?.classList?.contains('actived')) {
+			closeMSM()
+		}
+	}, [pathname])
 
 	const showMSM = () => {
 		document.querySelector('body').classList.add('stopScrolling')
@@ -199,9 +206,9 @@ export const Header = ({ ...props }) => {
 									<div className="rfm_menuItem">
 										<p>계약 관리</p>
 										<div className="rfm_subMenu">
-											<Link to={'/mypages/contract-alarm'}>
+											<Link to={'/mypages/contract-process'}>
 												<div className="rfm_subMenuItem">
-													<p>계약 알림</p>
+													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -232,12 +239,6 @@ export const Header = ({ ...props }) => {
 													</div>
 												</Link>
 											)}
-
-											<Link to={'/mypages/contract-process'}>
-												<div className="rfm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
-												</div>
-											</Link>
 										</div>
 									</div>
 
@@ -275,7 +276,7 @@ export const Header = ({ ...props }) => {
 					)}
 				</div>
 				<div className="m_menu">
-					<div ref={mobileSideMenuOuterRef} className="mobileSideMenuOuter"></div>
+					<div ref={mobileSideMenuOuterRef} className="mobileSideMenuOuter" />
 					{auth.isAuthentication ? (
 						<div ref={mobileSideMenuRef} className="mobileSideMenu">
 							<div className="msm_closedButton" onClick={closeMSM}>
@@ -358,9 +359,9 @@ export const Header = ({ ...props }) => {
 											계약 관리
 										</a>
 										<div className="msm_subMenu collapse" id="msm_subMenu_003">
-											<Link to={'/mypages/contract-alarm'}>
+											<Link to={'/mypages/contract-process'}>
 												<div className="msm_subMenuItem">
-													<p>계약 알림</p>
+													<p className="border-0">계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -390,20 +391,15 @@ export const Header = ({ ...props }) => {
 													</div>
 												</Link>
 											)}
-											<Link to={'/mypages/contract-process'}>
-												<div className="msm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
-												</div>
-											</Link>
 										</div>
 									</div>
 									<Link to={'/mypages/schedule'}>
-										<div className="rfm_menuItem">
+										<div className="msm_menuItem">
 											<p>일정 관리</p>
 										</div>
 									</Link>
 									<Link to={'/mypages/one-in-quire'}>
-										<div className="rfm_menuItem">
+										<div className="msm_menuItem">
 											<p>1:1 문의</p>
 										</div>
 									</Link>
@@ -418,12 +414,15 @@ export const Header = ({ ...props }) => {
 							<div className="msm_topBox">
 								<div className="msm_topWelcomingBox">
 									<img src={`/images/login-welcomeimg.png`} alt="welcoming" />
-									<Link to={'/login'}>
-										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
-									</Link>
 								</div>
 							</div>
-							<div className="msm_menuBox"></div>
+							<div className="msm_menuBox">
+								<Link to={'/login'}>
+									<div className="msm_menuItem">
+										<p className="rfm_welcomingText">로그인이 필요 합니다</p>
+									</div>
+								</Link>
+							</div>
 						</div>
 					)}
 				</div>

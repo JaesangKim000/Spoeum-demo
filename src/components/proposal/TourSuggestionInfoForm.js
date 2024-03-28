@@ -12,11 +12,7 @@ import { useStateMachine } from 'little-state-machine'
 import moment from 'moment'
 
 // 투어캐디 === User || Target
-export const TourSuggestionInfoForm = ({
-	serviceFeePercentages,
-	createContract,
-	...props
-}) => {
+export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, ...props }) => {
 	const navigate = useNavigate()
 
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
@@ -27,7 +23,11 @@ export const TourSuggestionInfoForm = ({
 		defaultValues: {
 			isTaxIncluded: 'true',
 			isIncentiveTaxIncluded: 'true',
-			incentives: [{ startRank: 1, endRank: 1 }, { endRank: 0 }],
+			incentives: [
+				{ startRank: 1, endRank: 1 },
+				{ endRank: 0, percentage: 0 },
+			],
+			wearSponsoredHat: 'true'
 		},
 		mode: 'onBlur',
 	})
@@ -64,7 +64,7 @@ export const TourSuggestionInfoForm = ({
 		if (contractInput?.contractType === 'single') {
 			await createContract({ ...input, tourId: tours[0]?.id, percentage: 0 }).then(() => {
 				actions.initFormState()
-				navigate('/mypages/proposals')
+				navigate('/mypages/proposals?tab=SENT')
 			})
 		} else if (contractInput?.contractType === 'long_term') {
 			const contractGroupId = `${contractInput?.userId}${Date.now()}`
@@ -77,7 +77,7 @@ export const TourSuggestionInfoForm = ({
 			)
 				.then(() => {
 					actions.initFormState()
-					navigate('/mypages/proposals')
+					navigate('/mypages/proposals?tab=SENT')
 				})
 				.catch((error) => {
 					// TODO : 에러메세지 관련 안내창 출력
@@ -104,7 +104,9 @@ export const TourSuggestionInfoForm = ({
 
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 	}
 
 	const removeIncentive = (index) => (event) => {
@@ -151,7 +153,7 @@ export const TourSuggestionInfoForm = ({
 											)}{' '}
 											~{' '}
 											{moment(
-												state.contractInput?.tours?.slice(-1).end,
+												state.contractInput?.tours?.slice(-1)[0].end,
 											).format('YYYY-MM-DD')}
 										</span>
 									</p>
@@ -282,9 +284,7 @@ export const TourSuggestionInfoForm = ({
 							</div>
 						</div>
 
-						<p className="form_title">
-							인센티브 방식
-						</p>
+						<p className="form_title">인센티브 방식</p>
 						<div className="row cmb-30">
 							<div className="col">
 								<input
@@ -389,7 +389,7 @@ export const TourSuggestionInfoForm = ({
 															{
 																required: true,
 																valueAsNumber: true,
-																min: 1,
+																min: field?.endRank === 0 ? 0 : 1,
 																max: 100,
 															},
 														)}

@@ -199,7 +199,7 @@ const renderInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two cmb-10">
 						구단
 						<span className="color-greyish-brown ms-2">
-							{user.user_tour_caddie?.club || '없음'}
+							{user.user_tour_caddie?.club || '-'}
 						</span>
 					</p>
 					{!!user?.user_tour_caddie?.weekly_salary_for_KPGA && (
@@ -222,7 +222,7 @@ const renderInfoByType = (user) => {
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						소속
 						<span className="color-greyish-brown ms-2">
-							{user.user_house_caddie?.club || '없음'}
+							{user.user_house_caddie?.club || '-'}
 						</span>
 					</p>
 				</React.Fragment>

@@ -12,6 +12,7 @@ import {
 	useAuthStatus,
 } from '../../utils'
 import { MessageModal } from '../../components'
+import { ModalLoginFail } from '../../components/modal'
 
 export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -21,7 +22,9 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	const [sponsors, setSponsors] = useState([])
 	const [agencies, setAgencies] = useState([])
 
-	const { register, getValues, setValue, watch, handleSubmit } = useForm({ mode: 'onBlur' })
+	const { register, getValues, setValue, watch, setFocus, handleSubmit } = useForm({
+		mode: 'onBlur',
+	})
 
 	useEffect(() => {
 		if (auth.isAuthentication) {
@@ -50,15 +53,16 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		// }
 
 		const { profileImg, ...basicFields } = JSON.parse(localStorage.getItem('basicInfo'))
-		const { businessLicense, businessLicenseFileName, ...additionalFields } = data
+		const { businessLicense, ...additionalFields } = data
 
 		const convertedProfile = await convertURLtoFile(profileImg)
-		!!businessLicense && (await uploadS3(businessLicenseFileName, 'business', businessLicense))
+		!!businessLicense &&
+			(await uploadS3(data?.fullMembershipNumber, 'business', businessLicense))
 
 		const input = {
 			userType: 'tourPro',
 			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			businessLicence: businessLicenseFileName + '.pdf',
+			businessLicence: data?.fullMembershipNumber + '.pdf',
 			...basicFields,
 			...additionalFields,
 		}
@@ -71,22 +75,35 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				await uploadS3(result.id, 'profile', convertedProfile)
+				await uploadS3(result?.user_id, 'profile', convertedProfile)
 
 				localStorage.clear()
 
 				await SignIn({ email: input?.email, password: input?.password })
 					.then((userInfo) => {
-						onChangeAuthStatus(userInfo)
+						onChangeAuthStatus(JSON.stringify(userInfo))
 						navigate('/matching')
 					})
 					.catch((errors) => {
-						handleMessageModalOpen('로그인에 실패했습니다.')
+						handleLoginFailModalOpen()
 					})
 			})
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const onInvalid = (errors) => {
+		const firstError = Object.keys(errors).reduce((field, a) => {
+			return !!errors[field] ? field : a
+		}, null)
+		setFocus(firstError)
+
+		if (firstError === 'tourType') {
+			handleMessageModalOpen('투어를 선택해주세요.')
+		} else if (firstError === 'fullMembershipNumber') {
+			handleMessageModalOpen('정회원 번호를 입력해주세요.')
+		}
 	}
 
 	const fetchSponsors = async () => {
@@ -129,6 +146,8 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	// modal
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
+
 	const [fullMembershipNumberModalVisible, setFullMembershipNumberModalVisible] = useState(false)
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 
@@ -142,9 +161,11 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickMessageModalOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	const handleFullMembershipNumberModalOpen = () => setFullMembershipNumberModalVisible(true)
 	const handleFullMembershipNumberModalClose = () => setFullMembershipNumberModalVisible(false)
@@ -160,7 +181,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 						className="needs-validation"
 						id="register002"
 						noValidate
-						onSubmit={handleSubmit(onSubmit)}>
+						onSubmit={handleSubmit(onSubmit, onInvalid)}>
 						<div
 							className="container register002 registerPro002"
 							id="rgPro002Container"
@@ -282,7 +303,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 										{/*	</select>*/}
 										{/*</div>*/}
 									</div>
-									<div className="rgPro002_title d-flex align-items-center">
+									<div className="rgPro002_title d-flex align-items-center cmb-30">
 										사업자 등록증
 										<button
 											type="button"
@@ -297,14 +318,6 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 											{...register('businessLicense')}
 										/>
 									</div>
-									<input
-										type="text"
-										className="form-control underbarInput w-100 mb-5"
-										id="rgPro002_ceoName"
-										name="ceoName"
-										{...register('businessLicenseFileName')}
-										placeholder="대표자 이름을 입력해 주세요."
-									/>
 									<div className="col-12">
 										<button
 											type="submit"
@@ -338,8 +351,13 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickMessageModalOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)
@@ -567,7 +585,8 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						/>
 						<button
 							type="button"
-							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							className="btn btn-outline-dark"
+							style={{ width: '8.125rem' }}
 							onClick={() => {
 								inputFile.current.click()
 							}}>

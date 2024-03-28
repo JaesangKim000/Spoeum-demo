@@ -11,6 +11,7 @@ import {
 } from '../../utils'
 import Modal from 'react-bootstrap/Modal'
 import { MessageModal } from '../../components'
+import {ModalLoginFail} from "../../components/modal";
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -84,17 +85,19 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
+				await uploadS3(result?.user_id, 'profile', convertedProfile)
+
 				if (result.success === false) {
 					throw new Error('회원가입 실패')
 				} else {
 					localStorage.clear()
 					await SignIn({ email: input?.email, password: input?.password })
 						.then((userInfo) => {
-							onChangeAuthStatus(userInfo)
+							onChangeAuthStatus(JSON.stringify(userInfo))
 							navigate('/matching')
 						})
 						.catch((errors) => {
-							handleMessageModalOpen('로그인에 실패했습니다.')
+							handleLoginFailModalOpen()
 						})
 				}
 			})
@@ -132,6 +135,7 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [businessLicenseModalVisible, setBusinessLicenseModalVisible] = useState(false)
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [loginFailModalVisible, setLoginFailModal] = useState(false)
 
 	const handleMessageModalOpen = (message) => {
 		setMessageModalContent(message)
@@ -143,9 +147,11 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 		setMessageModalVisible(false)
 	}
 
-	const onClickMessageModalOk = () => {
-		navigate('/login')
-	}
+	const onClickLoginFailOk = () => navigate('/login')
+
+	const handleLoginFailModalOpen = () => setLoginFailModal(true)
+
+	const handleLoginFailModalClose = () => setLoginFailModal(false)
 
 	const handleBusinessLicenseModalOpen = () => setBusinessLicenseModalVisible(true)
 	const handleBusinessLicenseModalClose = () => setBusinessLicenseModalVisible(false)
@@ -376,8 +382,13 @@ export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 			<MessageModal
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
-				onClickOk={onClickMessageModalOk}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalLoginFail
+				modalVisible={loginFailModalVisible}
+				onClickOk={onClickLoginFailOk}
+				onClose={handleLoginFailModalClose}
 			/>
 		</div>
 	)
@@ -439,7 +450,8 @@ const ModalAddSBPR = ({ API_ENDPOINT, modalVisible, setSBPR, onClose, ...props }
 						/>
 						<button
 							type="button"
-							className="btn btn-outline-dark rgPro002_uploadButton rgPro002_fileInput"
+							className="btn btn-outline-dark"
+							style={{ width: '8.125rem' }}
 							onClick={() => {
 								inputFile.current.click()
 							}}>

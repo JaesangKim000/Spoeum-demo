@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice, parsePriceToNumber, parseStringToBool } from '../../utils'
@@ -12,7 +12,7 @@ export const ModalSuggestionForm = ({
 	onClose,
 	...props
 }) => {
-	const { control, register, getValues, setValue, handleSubmit } = useForm({
+	const { control, register, getValues, setValue, watch, handleSubmit } = useForm({
 		values: fieldValues,
 		mode: 'onBlur',
 	})
@@ -22,9 +22,11 @@ export const ModalSuggestionForm = ({
 		rules: { maxLength: 10 },
 	})
 
-	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(
-		fieldValues?.expenseReimbursementJeju > 0,
-	)
+	const [expenseReimbursementJejuVisible, setExpenseReimbursementJejuVisible] = useState(false)
+
+	useEffect(() => {
+		setExpenseReimbursementJejuVisible(parseInt(fieldValues?.expenseReimbursementJeju) > 0)
+	}, [modalVisible])
 
 	const onSubmit = async (data) => {
 		const input = {
@@ -48,7 +50,9 @@ export const ModalSuggestionForm = ({
 
 	const addIncentive = (index) => (event) => {
 		event.preventDefault()
-		insert(index, { startRank: '', endRank: '', percentage: '' })
+
+		const prevIncentive = getValues('incentives')[index - 1]
+		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
 	}
 
 	const removeIncentive = (index) => (event) => {
@@ -208,9 +212,7 @@ export const ModalSuggestionForm = ({
 
 					{['single', 'long_term'].includes(contractType) && (
 						<React.Fragment>
-							<p className="form_title">
-								인센티브 방식
-							</p>
+							<p className="form_title">인센티브 방식</p>
 							<div className="row cmb-30">
 								<div className="col">
 									<input
@@ -315,7 +317,10 @@ export const ModalSuggestionForm = ({
 																{
 																	required: true,
 																	valueAsNumber: true,
-																	min: 1,
+																	min:
+																		field?.endRank === 0
+																			? 0
+																			: 1,
 																	max: 100,
 																},
 															)}
