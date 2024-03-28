@@ -8,6 +8,7 @@ import {
 	ModalWithDrawMember,
 } from '../../components/modal'
 import {
+	convertObjectPropertiesSnakeCaseToCamelCase,
 	convertURLtoFile,
 	DEFAULT_USER_SESSION_COOKIE_NAME,
 	FETCH_HEADER_OPTIONS,
@@ -42,8 +43,9 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		return await fetch(`${API_ENDPOINT}/users/my-page/${id}`)
 			.then(async (response) => {
 				const result = await response.json()
+				const userInfo = convertObjectPropertiesSnakeCaseToCamelCase(result)
 
-				onChangeAuth(JSON.stringify(result))
+				onChangeAuth(JSON.stringify(userInfo))
 			})
 			.catch((errors) => {
 				console.log(errors)
