@@ -9,9 +9,18 @@ export const NiceComponent = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 		const option = `width=500, height=550, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no`
 		// const returnUrl = `${API_ENDPOINT}/api/nice` // 본인인증 결과를 전달받을 api url
 
-
 		// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
-		const token = await getEncryptionToken()
+		const token = await fetch(`${API_ENDPOINT}/users/niceapi/token`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				return result
+			})
+			.catch((errors) => console.log(errors))
+
+		console.log(token)
 
 		if (form && token) {
 			const { tokenVersionId, encData, integrityValue } = token
