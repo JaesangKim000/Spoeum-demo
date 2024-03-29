@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
+	ModalAfterMove,
 	ModalPasswordChange,
 	ModalPhoneChange,
 	ModalServiceAlert,
@@ -79,7 +80,8 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				} else {
 					await uploadS3(auth.user.id, 'profile', convertedProfile)
 
-					handleMessageModalOpen('저장되었습니다.')
+					handleMoveModalOpen('저장되었습니다.')
+
 					fetchUserInfo(auth.user.id)
 				}
 			})
@@ -174,6 +176,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [moveLinkModal, setMoveLinkModal] = useState(false)
 
 	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
 	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
@@ -192,6 +195,17 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setMessageModalContent(message)
 		setMessageModalVisible(true)
 	}
+
+	const handleMoveModalClose = () => {
+		setMessageModalContent('')
+		setMoveLinkModal(false)
+	}
+	const handleMoveModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMoveLinkModal(true)
+	}
+
+	const onClickMoveOk = () => navigate('/matching')
 
 	return (
 		<div className="wrap form_page pro_form register_page">
@@ -413,6 +427,13 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalAfterMove
+				modalVisible={moveLinkModal}
+				content={messageModalContent}
+				onClickOk={onClickMoveOk}
+				onClose={handleMoveModalClose}
 			/>
 		</div>
 	)

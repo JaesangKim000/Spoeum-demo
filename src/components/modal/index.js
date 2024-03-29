@@ -7,3 +7,4 @@ export * from './ModalPhoneChange'
 export * from './ModalWithDrawMember'
 
 export * from './ModalLoginFail'
+export * from './ModalAfterMove'
