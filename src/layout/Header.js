@@ -349,6 +349,11 @@ export const Header = ({ ...props }) => {
 											</Link>
 										</div>
 									</div>
+									<Link to={'/matching'}>
+										<div className="msm_menuItem">
+											<p>매칭서비스</p>
+										</div>
+									</Link>
 									<div className="msm_menuItem">
 										<a
 											href="#msm_subMenu_003"
