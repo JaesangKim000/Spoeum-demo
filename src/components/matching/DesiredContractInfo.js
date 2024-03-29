@@ -41,14 +41,14 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<p>
 										{caddieInfo?.is_weekly ? '컷통과' : '상반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary_f_for_KPGA)}{' '}
-											원
+											{formattingPrice(caddieInfo?.weekly_salary_for_KPGA)} 원
 										</span>
 									</p>
 									<p>
 										{caddieInfo?.is_weekly ? '컷탈락' : '하반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary_for_KPGA)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_f_for_KPGA)}{' '}
+											원
 										</span>
 									</p>
 								</div>
