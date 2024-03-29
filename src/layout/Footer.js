@@ -20,7 +20,7 @@ export const Footer = ({ ...props }) => {
 									사업자등록번호 : 112-87-01910 | 통신판매업:
 									2023-성남분당A-0811호
 								</p>
-								<p>Fax : 0504-323-6890 | E-Mail : master@spoeum.com</p>
+								<p>Fax : 0504-024-6890 | E-Mail : master@spoeum.com</p>
 								<p>Copyright ©Spoeum. 2021 ~ All rights reserved</p>
 							</div>
 						</div>
