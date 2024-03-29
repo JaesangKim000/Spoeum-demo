@@ -12,7 +12,6 @@ export const certificationNice = async (returnUrl) => {
 
 			if (form && result) {
 				const { tokenVersionId, encData, integrityValue, ...certificationInfo } = result
-				window.sessionStorage.setItem('certification', JSON.stringify(certificationInfo))
 				window.open('', 'nicePopup', option)
 
 				form.target = 'nicePopup'
