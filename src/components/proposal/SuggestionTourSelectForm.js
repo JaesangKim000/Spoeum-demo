@@ -87,7 +87,6 @@ const SelectTourForm = ({ contractType, tours, filteredTours, parseEvent, onSubm
 		mode: 'onBlur',
 	})
 
-	const [checkAll, setCheckAll] = useState(false)
 	const [selectedTourType, setSelectedTourType] = useState('')
 
 	const parseInput = (data) => {
@@ -96,27 +95,11 @@ const SelectTourForm = ({ contractType, tours, filteredTours, parseEvent, onSubm
 		onSubmit(input)
 	}
 
-	const onCheckedAll = (event) => {
-		const checked = event.target.checked
-
-		if (checked) {
-			const selectedIds = filteredTours?.map((item) => item?.id)
-
-			setValue('tours', selectedIds)
-		} else {
-			setValue('tours', [])
-		}
-
-		setCheckAll(checked)
-	}
-
 	const onClickType = (key) => (event) => {
 		const filteredTours = tours.filter((tour) => tour.type === key)
 		parseEvent(filteredTours)
 
 		if (selectedTourType !== key) {
-			setCheckAll(false)
-
 			setValue('tours', [])
 		}
 
@@ -130,30 +113,6 @@ const SelectTourForm = ({ contractType, tours, filteredTours, parseEvent, onSubm
 			noValidate
 			onSubmit={handleSubmit(parseInput)}>
 			<div className="row cmb-20">
-				{contractType === 'long_term' && (
-					<div className="col-auto cmb-10">
-						<input
-							type="checkbox"
-							id="check_all"
-							className="btn-check"
-							name="challenge"
-							autoComplete="off"
-							checked={checkAll}
-							onChange={onCheckedAll}
-						/>
-						<label
-							className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
-							style={{
-								width: '7rem',
-								height: '38px',
-								alignItems: 'center',
-								padding: 'unset',
-							}}
-							htmlFor="check_all">
-							전체선택
-						</label>
-					</div>
-				)}
 				<div className="col-auto cmb-10">
 					<input
 						type="radio"
