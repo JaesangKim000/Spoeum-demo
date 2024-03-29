@@ -7,8 +7,8 @@ export const CompleteNiceView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	const queryString = location.search
 
 	const handleLoad = useCallback(async () => {
-		window.sessionStorage.setItem('isCertification', JSON.stringify(true))
 		window.opener.document.location = `${CDN_ENDPOINT}/register/main?status=true`
+		window.sessionStorage.setItem('isCertification', JSON.stringify(true))
 		window.close()
 	}, [CDN_ENDPOINT])
 

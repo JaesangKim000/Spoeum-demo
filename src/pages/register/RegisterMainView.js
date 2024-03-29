@@ -45,7 +45,6 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 		}
 		const userType = localStorage.getItem('userType')
 
-		setIsCertification(userType === 'agency')
 		setUserType(userType)
 	}, [])
 
