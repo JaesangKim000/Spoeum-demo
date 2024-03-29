@@ -248,11 +248,11 @@ export const Header = ({ ...props }) => {
 										</div>
 									</Link>
 
-									<Link to={'/mypages/one-in-quire'}>
-										<div className="rfm_menuItem">
-											<p>1:1 문의</p>
-										</div>
-									</Link>
+									{/*<Link to={'/mypages/one-in-quire'}>*/}
+									{/*	<div className="rfm_menuItem">*/}
+									{/*		<p>1:1 문의</p>*/}
+									{/*	</div>*/}
+									{/*</Link>*/}
 								</div>
 							</div>
 						</div>
@@ -403,11 +403,11 @@ export const Header = ({ ...props }) => {
 											<p>일정 관리</p>
 										</div>
 									</Link>
-									<Link to={'/mypages/one-in-quire'}>
-										<div className="msm_menuItem">
-											<p>1:1 문의</p>
-										</div>
-									</Link>
+									{/*<Link to={'/mypages/one-in-quire'}>*/}
+									{/*	<div className="msm_menuItem">*/}
+									{/*		<p>1:1 문의</p>*/}
+									{/*	</div>*/}
+									{/*</Link>*/}
 								</div>
 							</div>
 						</div>
