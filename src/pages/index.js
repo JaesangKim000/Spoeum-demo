@@ -14,3 +14,5 @@ export * from './payment'
 export * from './point'
 
 export * from './sponsorship'
+
+export * from './CompleteNiceView'

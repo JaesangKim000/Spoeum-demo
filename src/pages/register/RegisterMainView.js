@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import {useFetcher, useLoaderData, useNavigate, useSearchParams} from 'react-router-dom'
+import { useFetcher, useLoaderData, useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
 	REG_EMAIL,
@@ -16,8 +16,6 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 
 	const [searchParams, setSearchParams] = useSearchParams('enc_data')
-	const fetcher = useFetcher()
-	console.log(fetcher)
 
 	const navigate = useNavigate()
 	const {
@@ -49,6 +47,8 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 
 		setUserType(userType)
 	}, [])
+
+	useEffect(() => {}, [searchParams])
 
 	const onSubmit = (data) => {
 		const {
@@ -156,7 +156,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	}
 
 	const onClickCertification = async () => {
-		const returnUrl = `${CDN_ENDPOINT}/register/main`
+		const returnUrl = `${CDN_ENDPOINT}/certify/complete`
 
 		await certificationNice(returnUrl)
 	}

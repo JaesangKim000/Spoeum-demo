@@ -55,7 +55,7 @@ import {
 	SponsorshipListView,
 	SponsorshipInquiryCreateView,
 	SponsorshipInquiryDetailView,
-	SponsorshipInquiryUpdateView,
+	SponsorshipInquiryUpdateView, CompleteNiceView,
 } from './pages'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import {formInitState, RequireAuth, ScrollToTop} from './utils'
@@ -117,6 +117,7 @@ function APP() {
 						element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
+					<Route path="/certify/complete" element={<CompleteNiceView CDN_ENDPOINT={CDN_ENDPOINT} />}/>
 					<Route path="/register" element={<RegisterHomeView />} />
 					<Route
 						path="/register/main"
