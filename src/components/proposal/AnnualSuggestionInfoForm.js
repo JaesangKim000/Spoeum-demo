@@ -68,13 +68,11 @@ export const AnnualSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									</p>
 									<p>
 										<span className="text-nowrap me-1">
-											{state?.contractInput?.contract_type === 'year_first_half'
-												? '계약일'
-												: '상반기 대회 종료일'}{' '}
-											~{' '}
-											{state?.contractInput?.contract_type === 'year_second_half'
-												? '하반기 대회 종료일'
-												: '계약일'}
+											계약일 ~{' '}
+											{state?.contractInput?.contract_type ===
+												'year_first_half' && '상반기 대회 종료일'}
+											{state?.contractInput?.contract_type ===
+												'year_second_half' && '하반기 대회 종료일'}
 										</span>
 									</p>
 								</div>
