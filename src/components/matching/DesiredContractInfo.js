@@ -20,7 +20,7 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<span style={{ fontSize: '0.875rem' }}>(원천징수3.3%)</span>
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-									{caddieInfo?.is_tax_included ? '포함' : '미포함'}
+									{caddieInfo?.is_tax_included ? '세전' : '세후'}
 								</div>
 							</div>
 
