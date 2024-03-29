@@ -37,6 +37,8 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setValue('lastName', auth?.user?.lastName)
 		setValue('firstName', auth?.user?.firstName)
 		setValue('phone', auth?.user?.phone)
+
+		setPreviewProfileImg(PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType)
 	}, [auth])
 
 	const fetchUserInfo = async (id) => {
@@ -73,7 +75,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				const result = await response.json()
 
 				if (result.success === false) {
-					throw new Error('회원가입 실패')
+					throw result
 				} else {
 					await uploadS3(auth.user.id, 'profile', convertedProfile)
 

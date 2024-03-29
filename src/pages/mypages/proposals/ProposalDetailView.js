@@ -94,7 +94,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		await fetch(`${API_ENDPOINT}/contract/contract`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
-			body: JSON.stringify({ ...input, isOffer: false }),
+			body: JSON.stringify({ ...input, isOffer: false, postId: '' }),
 		})
 			.then(async (response) => {
 				const result = await response.json()
@@ -139,7 +139,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 			proposalList?.map((item) => {
 				inputList.push({
 					...input,
-					tourId: item?.tour?.id,
+					tourId: item?.tour_id,
 					percentage: proposal?.contract?.percentage,
 					contractGroupId: `${input?.userId}${Date.now()}`,
 				})
