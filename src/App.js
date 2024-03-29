@@ -120,7 +120,7 @@ function APP() {
 					<Route path="/register" element={<RegisterHomeView />} />
 					<Route
 						path="/register/main"
-						element={<RegisterMainView API_ENDPOINT={API_ENDPOINT} />}
+						element={<RegisterMainView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />}
 					/>
 					<Route
 						path="/register/tour-pro"

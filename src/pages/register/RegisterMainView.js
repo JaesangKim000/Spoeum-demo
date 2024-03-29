@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import {useFetcher, useLoaderData, useNavigate, useSearchParams} from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
 	REG_EMAIL,
@@ -7,12 +7,17 @@ import {
 	FETCH_HEADER_OPTIONS,
 	REG_PHONE,
 	useAuthStatus,
+	certificationNice,
 } from '../../utils'
 import { ModalPP, ModalServiceAlert, ModalTerm } from '../../components/modal'
 import { MessageModal } from '../../components'
 
-export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
+export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
+
+	const [searchParams, setSearchParams] = useSearchParams('enc_data')
+	const fetcher = useFetcher()
+	console.log(fetcher)
 
 	const navigate = useNavigate()
 	const {
@@ -150,8 +155,10 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 		setValue(key, parseName)
 	}
 
-	const onClickCertification = () => {
-		setIsCertificationVisible(true)
+	const onClickCertification = async () => {
+		const returnUrl = `${CDN_ENDPOINT}/register/main`
+
+		await certificationNice(returnUrl)
 	}
 
 	const onAgreeCheckboxClick = (fieldName) => (event) => {
@@ -460,13 +467,13 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 															},
 														})}
 													/>
-													{/*<button*/}
-													{/*	type="button"*/}
-													{/*	id="rg002_sendCerificationNumber"*/}
-													{/*	className="btn btn-outline-dark rg002_buttons"*/}
-													{/*	onClick={onClickCertification}>*/}
-													{/*	인증번호 전송*/}
-													{/*</button>*/}
+													<button
+														type="button"
+														id="rg002_sendCerificationNumber"
+														className="btn btn-outline-dark rg002_buttons"
+														onClick={onClickCertification}>
+														본인인증
+													</button>
 												</div>
 												{certificationVisible && (
 													<React.Fragment>
@@ -662,6 +669,19 @@ export const RegisterMainView = ({ API_ENDPOINT, ...props }) => {
 				content={messageModalContent}
 				onClose={handleMessageModalClose}
 			/>
+
+			<div>
+				{/*nice 서버에 submit할 form*/}
+				<form
+					name="form"
+					id="form"
+					action="https://nice.checkplus.co.kr/CheckPlusSafeModel/service.cb">
+					<input type="hidden" id="m" name="m" value="service" />
+					<input type="hidden" id="token_version_id" name="token_version_id" value="" />
+					<input type="hidden" id="enc_data" name="enc_data" />
+					<input type="hidden" id="integrity_value" name="integrity_value" />
+				</form>
+			</div>
 		</div>
 	)
 }
