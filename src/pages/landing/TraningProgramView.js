@@ -132,20 +132,19 @@ export const TraningProgramView = ({ ...props }) => {
 									모집 기간
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-5rem">
-									2023년 11월 ~ 2024년 1월 20일
+									2024년 10월 예정
 								</p>
 								<p className="tabContentText color-greyish-two text-left mb-3">
 									최종 선발인원
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-5rem">
-									10명
+									20명
 								</p>
 								<p className="tabContentText color-greyish-two text-left mb-3">
 									교육 일정
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-5rem">
-									2024년 02월 19일 ~ 2024년 03월 08일(3주간 진행 / 주말, 공휴일
-									제외)
+									2025년 2월 예정
 								</p>
 								<p className="tabContentText color-greyish-two text-left mb-3">
 									모집대상
