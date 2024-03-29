@@ -131,7 +131,7 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 
 							<div className="row mbcmb-10">
 								<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-									업무 외 비용
+									제주도 지원금
 								</div>
 
 								{['single', 'long_term'].includes(contract?.contract_type) && (
