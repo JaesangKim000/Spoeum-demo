@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import {
@@ -17,6 +17,12 @@ export const AnnualRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 
 	const { actions, state } = useStateMachine({ initFormState, updateFormInput })
+
+	const [serviceConfig, setServiceConfig] = useState({})
+
+	useEffect(() => {
+		fetchSettingContract()
+	}, [])
 
 	const onSubmit = async (data) => {
 		const { isTaxIncluded, weeklySalary, ...others } = data
@@ -51,6 +57,20 @@ export const AnnualRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const fetchSettingContract = async () => {
+		await fetch(`${API_ENDPOINT}/admin/payment-manage/admin/setting`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				setServiceConfig(result)
+			})
+			.catch((errors) => console.log(errors))
+	}
+
+	console.log(serviceConfig)
+
 	return (
 		<div className="wrap register_page form_page">
 			<div className="content_area">
@@ -66,7 +86,7 @@ export const AnnualRecruitInfoFormView = ({ API_ENDPOINT, ...props }) => {
 							항목을 선택하시면 제안서가 작성됩니다. 3/3
 						</p>
 
-						<AnnualContractInfoForm onSubmit={onSubmit} />
+						<AnnualContractInfoForm serviceConfig={serviceConfig} onSubmit={onSubmit} />
 					</div>
 				</div>
 			</div>

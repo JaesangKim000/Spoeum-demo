@@ -1,16 +1,10 @@
 import React from 'react'
 import { useStateMachine } from 'little-state-machine'
 import { useForm } from 'react-hook-form'
-import {
-	contractTypes,
-	formattingPrice,
-	getMatchTypeOptions,
-	parsePriceToNumber,
-	parseStringToBool,
-	updateFormInput,
-} from '../../utils'
+import { contractTypes, formattingPrice, getMatchTypeOptions, updateFormInput } from '../../utils'
+import moment from 'moment'
 
-export const AnnualSuggestionInfoForm = ({ onSubmit, ...props }) => {
+export const AnnualSuggestionInfoForm = ({ serviceConfig, onSubmit, ...props }) => {
 	const { state } = useStateMachine({ updateFormInput })
 
 	const { register, setValue, handleSubmit } = useForm({
@@ -68,11 +62,18 @@ export const AnnualSuggestionInfoForm = ({ onSubmit, ...props }) => {
 									</p>
 									<p>
 										<span className="text-nowrap me-1">
-											계약일 ~{' '}
-											{state?.contractInput?.contract_type ===
-												'year_first_half' && '상반기 대회 종료일'}
-											{state?.contractInput?.contract_type ===
-												'year_second_half' && '하반기 대회 종료일'}
+											(계약일 ~{' '}
+											{state?.contractInput?.contractType ===
+												'year_first_half' &&
+												moment(serviceConfig?.yearDate).format(
+													'YYYY.MM.DD',
+												)}
+											{state?.contractInput?.contractType ===
+												'year_second_half' &&
+												moment(
+													new Date(new Date().getFullYear(), 11, 31),
+												).format('YYYY.MM.DD')}
+											)
 										</span>
 									</p>
 								</div>

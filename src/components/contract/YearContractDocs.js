@@ -3,8 +3,6 @@ import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils
 import moment from 'moment'
 
 export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, ...props }) => {
-	console.log(serviceConfig)
-
 	return (
 		<React.Fragment>
 			<p className="mb-5">
