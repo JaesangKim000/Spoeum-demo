@@ -2,11 +2,9 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
-	const { register, handleSubmit } = useForm({
+	const { register, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
-
-	const today = new Date()
 
 	// TODO: 상반기, 하반기 버튼 출력 조건 렌더링 추가
 
@@ -20,7 +18,6 @@ export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
 				<div className="card-body">
 					<form
 						id="form_recruit"
-						action="recruit_request_02.html"
 						className="needs-validation form_mw-662 mx-auto"
 						noValidate
 						onSubmit={handleSubmit(onSubmit)}>
@@ -40,7 +37,9 @@ export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
 						<div className="row cmb-20 input-group-box align-items-stretch">
 							<div className="col-6 cmb-10">
 								<label
-									className="form-check-label partner_radioBox w-100 h-100"
+									className={`form-check-label partner_radioBox w-100 h-100 ${
+										watch('contractType') === 'year_first_half' ? 'actived' : null
+									}`}
 									htmlFor="contract_type_3">
 									<input
 										type="radio"
@@ -63,7 +62,9 @@ export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
 							</div>
 							<div className="col-6 cmb-10">
 								<label
-									className="form-check-label partner_radioBox w-100 h-100"
+									className={`form-check-label partner_radioBox w-100 h-100 ${
+										watch('contractType') === 'year_second_half' ? 'actived' : null
+									}`}
 									htmlFor="contract_type_4">
 									<input
 										type="radio"

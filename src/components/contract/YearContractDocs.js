@@ -26,15 +26,20 @@ export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, 
 				<li>
 					<b>본건 업무의 대상:</b>
 					{/* TODO */}
-					{moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터 ㅇㅇ년 ㅇㅇ월
-					ㅇㅇ일 까지의 대회(어드민 상 연계약 상반기 or 하반기 종료 입력한 일자) (이하
-					‘대회’라 한다. 장기계약, 연계약의 경우 2개 이상의 대회가 포함될 수 있으며, 제3조
-					본건 업무의 제공기간 내에 개최되는 대회가 모두 포함된다). 원칙적으로
-					공식연습일(본 대회가 시작되기 전에 해당 대회에 참가하는 선수들이 대회가 열리는
-					골프장 코스의 라운드를 하는 날을 의미)과 예비일(천재지변 등의 불가항력 사유로
-					인하여 대회가 축소될 경우 추가적으로 시합이 이루어지는 날을 의미)이 대회의
-					범위에 포함된다. 또한 대회가 공식대회로 인정되지 않고 축소되어 진행되는 경우도
-					동일하다.
+					{moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터{' '}
+					{contract?.contract_type === 'year_first_half' &&
+						moment(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
+					{contract?.contract_type === 'year_second_half' &&
+						moment(new Date(new Date().getFullYear(), 11, 31)).format(
+							'YYYY년 MM월 DD일',
+						)}
+					까지의 대회 (이하 ‘대회’라 한다. 장기계약, 연계약의 경우 2개 이상의 대회가
+					포함될 수 있으며, 제3조 본건 업무의 제공기간 내에 개최되는 대회가 모두
+					포함된다). 원칙적으로 공식연습일(본 대회가 시작되기 전에 해당 대회에 참가하는
+					선수들이 대회가 열리는 골프장 코스의 라운드를 하는 날을 의미)과 예비일(천재지변
+					등의 불가항력 사유로 인하여 대회가 축소될 경우 추가적으로 시합이 이루어지는 날을
+					의미)이 대회의 범위에 포함된다. 또한 대회가 공식대회로 인정되지 않고 축소되어
+					진행되는 경우도 동일하다.
 				</li>
 				<li>
 					<b>본건 업무의 내용:</b> 대회에서 선수의 전속 개인 캐디로서 수행하는 업무(선수의
