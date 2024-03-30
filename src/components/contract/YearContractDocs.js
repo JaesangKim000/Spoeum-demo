@@ -71,7 +71,13 @@ export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, 
 			<p className="ms-3 mb-5">
 				{/* TODO */}
 				<b>대회기간:</b> {moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터
-				ㅇㅇ년 ㅇㅇ월 ㅇㅇ일 까지의 대회(어드민 상 연계약 상반기 or 하반기 종료 입력한 일자)
+				{contract?.contract_type === 'year_first_half' &&
+					moment(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
+				{contract?.contract_type === 'year_second_half' &&
+					moment(new Date(new Date().getFullYear(), 11, 31)).format(
+						'YYYY년 MM월 DD일',
+					)}{' '}
+				까지의 대회
 			</p>
 
 			<p className="title">제 4조 (본건 업무에 대한 비용 지급)</p>
