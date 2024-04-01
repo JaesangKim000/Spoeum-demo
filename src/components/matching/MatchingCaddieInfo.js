@@ -9,6 +9,7 @@ export const MatchingCaddieInfo = ({
 	API_ENDPOINT,
 	PROFILE_BUCKET,
 	user,
+	favoredUserIds,
 	onClickFavored,
 	onClickProposal,
 	...props
@@ -83,7 +84,12 @@ export const MatchingCaddieInfo = ({
 									</div>
 									<div className="">
 										<img
-											src="../images/pro-main-001-like-01.png"
+											src={`
+											/images/${
+												favoredUserIds.includes(user?.id)
+													? 'pro-main-001-like-02.png'
+													: 'pro-main-001-like-01.png'
+											}`}
 											alt="thumbup"
 											className="button_thumup"
 											id="thumb-130"

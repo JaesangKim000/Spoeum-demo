@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
+	FETCH_HEADER_OPTIONS,
 	formattingPrice,
 	getCookie,
 	getCurrentYear,
@@ -8,20 +9,21 @@ import {
 	useAuthStatus,
 	userTypes,
 } from '../../utils'
+import { Link } from 'react-router-dom'
+import { Card } from 'react-bootstrap'
 
 export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [hrList, setHrList] = useState([])
-	const [unlikedHRList, setUnlikedHRList] = useState([])
 
 	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
 
 	useEffect(() => {
 		fetchHRList()
-	}, [])
+	}, [auth])
 
 	const fetchHRList = async () => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user.id}/favored`)
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -32,20 +34,23 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...
 			.catch((errors) => setHrList([]))
 	}
 
-	const unlikeUser = (caddieId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`, { method: 'DELETE' }).then(
-			async (response) => {
-				const result = await response.json
+	const unlikeUser = (favoredUserId) => async (event) => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`, {
+			method: 'DELETE',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify({ favoredUserId: favoredUserId }),
+		}).then(async (response) => {
+			const result = await response.json
 
-				if (result.success === false) {
-					throw new Error('관심인재 삭제 실패')
-				}
+			if (result.success === false) {
+				throw new Error('관심인재 삭제 실패')
+			}
 
-				const unlikedList = unlikedHRList.push(caddieId)
-				setUnlikedHRList(unlikedList)
-			},
-		)
+			await fetchHRList()
+		})
 	}
+
+	console.log(hrList)
 
 	return (
 		<div className="wrap pro_form form_page">
@@ -101,61 +106,109 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...
 
 					<div className="row align-items-center cmb-30" id="caddieList">
 						{hrList?.map((item) => (
-							<div className={`col-12 col-md-6 cmb-10 onlyPc`}>
-								{/*<div className="col-12 col-md-6 cmb-10 onlyMobile">*/}
+							<React.Fragment>
 								<div
-									className="card"
-									data-id={item?.id}
-									onClick="location.href = 'matching_caddie_detail.html'"
-									style={{ cursor: 'pointer' }}>
-									<div className="d-flex">
-										<div className="cardImage_caddie">
-											<img
-												src={
-													item?.favored?.profile_type
-														? PROFILE_BUCKET +
-														  item?.favored?.id +
-														  '.' +
-														  item?.favored?.profile_type
-														: `/images/noImg.png`
-												}
-												alt={item?.favored?.name}
-											/>
-										</div>
-										<div className="card-body mobile-card-body">
-											<div className="d-flex justify-content-between">
-												<div>
-													<p className="font-R00 fontSize-13 color-greyish-two mb-1">
-														{getMatchTypeOptions(
-															userTypes,
-															item?.favored?.user_type,
-														)}
-													</p>
-													<p className="font-SB00 fontSize-17 color-black mb-2">
-														{item?.favored?.name}
-													</p>
+									key={`pc-${item?.favored?.id}`}
+									className={`col-12 col-md-6 cmb-10 onlyPc`}>
+									<Card style={{ cursor: 'pointer' }}>
+										<div className="d-flex">
+											<Link
+												to={`/matching/${item?.favored?.id}`}
+												className="cardImage_caddie">
+												<Card.Img
+													src={
+														item?.favored?.profile_type
+															? PROFILE_BUCKET +
+															  item?.favored?.id +
+															  '.' +
+															  item?.favored?.profile_type
+															: `/images/noImg.png`
+													}
+													alt={user?.name}
+												/>
+											</Link>
+
+											<Card.Body>
+												<div className="d-flex justify-content-between">
+													<Link to={`/matching/${item?.favored?.id}`}>
+														<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+															{getMatchTypeOptions(
+																userTypes,
+																item?.favored?.user_type,
+															)}
+														</p>
+														<p className="font-SB00 fontSize-17 color-black mb-2">
+															{item?.favored?.name}
+														</p>
+
+														{renderInfoByType(item?.favored)}
+													</Link>
+													<div>
+														<img
+															src={`/images/pro-main-001-like-02.png`}
+															alt="thumbup"
+															className="button_thumup"
+															id="thumb-6"
+															onClick={unlikeUser(item?.favored?.id)}
+														/>
+													</div>
 												</div>
-												<div>
-													<img
-														src={`/images/${
-															unlikedHRList.includes(
-																item?.favored?.id,
-															)
-																? 'pro-main-001-like-01.png'
-																: 'pro-main-001-like-02.png'
-														}`}
-														alt="thumbup"
-														className="button_thumup"
-														id="thumb-6"
-														onClick={unlikeUser(item?.favored?.id)}
-													/>
-												</div>
-											</div>
-											{renderInfoByType(item?.favored)}
+											</Card.Body>
 										</div>
-									</div>
+									</Card>
 								</div>
-							</div>
+
+								<div
+									key={`mobile-${item?.favored?.id}`}
+									className={`col-12 col-md-6 cmb-10 onlyMobile`}>
+									<Card style={{ cursor: 'pointer' }}>
+										<div className="d-flex">
+											<Link
+												to={`/matching/${item?.favored?.id}`}
+												className="cardImage_caddie">
+												<Card.Img
+													src={
+														item?.favored?.profile_type
+															? PROFILE_BUCKET +
+															  item?.favored?.id +
+															  '.' +
+															  item?.favored?.profile_type
+															: `/images/noImg.png`
+													}
+													alt={user?.name}
+												/>
+											</Link>
+
+											<Card.Body>
+												<div className="d-flex justify-content-between">
+													<Link to={`/matching/${item?.favored?.id}`}>
+														<p className="font-R00 fontSize-13 color-greyish-two mb-1">
+															{getMatchTypeOptions(
+																userTypes,
+																item?.favored?.user_type,
+															)}
+														</p>
+														<p className="font-SB00 fontSize-17 color-black mb-2">
+															{item?.favored?.name}
+														</p>
+
+														{renderInfoByType(item?.favored)}
+													</Link>
+													<div>
+														<img
+															src={`/images/pro-main-001-like-02.png`}
+															alt="thumbup"
+															className="button_thumup"
+															id="thumb-6"
+															onClick={unlikeUser(item?.favored?.id)}
+														/>
+													</div>
+												</div>
+											</Card.Body>
+										</div>
+									</Card>
+								</div>
+							</React.Fragment>
 						))}
 					</div>
 				</div>

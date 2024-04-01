@@ -137,21 +137,24 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const onClickFavored = (favoredUserId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`, {
-			method: 'POST',
+		const isFavored = favoredUserIds.includes(favoredUserId)
+		const apiMethod = isFavored ? `DELETE` : 'POST'
+
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`, {
+			method: apiMethod,
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify({ favoredUserId: favoredUserId }),
-		})
-			.then(async (response) => {
-				const result = await response.json()
+		}).then(async (response) => {
+			const result = await response.json
 
-				if (result.success === false) {
-					throw new Error('관심인재 등록 실패')
-				}
-			})
-			.catch((errors) => {
-				console.log(errors)
-			})
+			if (result.success === false) {
+				throw new Error('관심인재 등록/삭제 실패')
+			}
+
+			fetchFavoredUserIds()
+		}).catch((errors) => {
+			console.log(errors)
+		})
 	}
 
 	const currentYear = getCurrentYear()
