@@ -110,8 +110,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 					}
 				})
 
-				console.log(tours)
-
 				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
@@ -149,17 +147,19 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			method: apiMethod,
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify({ favoredUserId: favoredUserId }),
-		}).then(async (response) => {
-			const result = await response.json
-
-			if (result.success === false) {
-				throw new Error('관심인재 등록/삭제 실패')
-			}
-
-			fetchFavoredUserIds()
-		}).catch((errors) => {
-			console.log(errors)
 		})
+			.then(async (response) => {
+				const result = await response.json
+
+				if (result.success === false) {
+					throw new Error('관심인재 등록/삭제 실패')
+				}
+
+				fetchFavoredUserIds()
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
 	}
 
 	return (
