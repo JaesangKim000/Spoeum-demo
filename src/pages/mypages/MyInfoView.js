@@ -57,16 +57,16 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	}
 
 	const onSubmit = async (data) => {
-		const { profileImg, password, ...basicFields } = data
+		const { profileImg, profileType, password, ...basicFields } = data
 
-		const convertedProfile = await convertURLtoFile(profileImg)
+		const convertedProfile = profileImg?.length > 0 && (await convertURLtoFile(profileImg))
+
 		const input = {
 			...basicFields,
-			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
+			profileType: profileImg?.length > 0 ? getFileExt(convertedProfile) : profileType,
 			password: password.length > 0 ? password : null,
 		}
 
-		// // TODO : updateUserInfo
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
 			headers: FETCH_HEADER_OPTIONS,
