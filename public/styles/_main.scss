@@ -1164,7 +1164,7 @@ input::placeholder {
 
 .cardImage_caddie {
 	width: 244px;
-	height: 203px;
+	//height: 203px;
 	border-radius: 5px;
 	display: flex;
 	justify-content: center;
@@ -1174,7 +1174,7 @@ input::placeholder {
 
 .cardImage_caddie_mb {
 	width: 35%;
-	/* height: 203px; */
+	//height: 203px;
 	border-radius: 5px;
 	display: flex;
 	justify-content: center;
@@ -1188,7 +1188,7 @@ input::placeholder {
 	min-height: 100%;
 	max-width: 100%;
 	max-height: 100%;
-	object-fit: cover;
+	object-fit: contain;
 }
 
 .cardImage_caddie_mb img {
@@ -1196,7 +1196,7 @@ input::placeholder {
 	min-height: 100%;
 	max-width: 100%;
 	max-height: 100%;
-	object-fit: cover;
+	object-fit: contain;
 }
 
 .supereum {
