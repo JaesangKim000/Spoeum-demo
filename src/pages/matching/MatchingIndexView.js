@@ -306,7 +306,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					<div className="row align-items-center cmb-30" id="caddieList">
+					<div className="row align-items-stretch cmb-30" id="caddieList">
 						{['tourPro', 'agency'].includes(auth?.user?.userType) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
