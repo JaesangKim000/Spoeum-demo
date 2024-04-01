@@ -9,6 +9,7 @@ export const MatchingAgencyInfo = ({
 	PROFILE_BUCKET,
 	user,
 	favoredUserIds,
+	fetchContractsByStatus,
 	onClickFavored,
 	onClickProposal,
 	...props
@@ -23,6 +24,9 @@ export const MatchingAgencyInfo = ({
 		switch (key) {
 			case 'SCHEDULE':
 				// TODO: 계약된 대회정보 불러오기
+				fetchContractsByStatus('PROCEEDING').then((response) => {
+					setContractSchedules(response)
+				})
 				break
 			case 'GRADE':
 				break

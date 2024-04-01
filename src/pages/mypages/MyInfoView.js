@@ -64,7 +64,10 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		const input = {
 			...basicFields,
 			profileType: profileImg?.length > 0 ? getFileExt(convertedProfile) : profileType,
-			password: password.length > 0 ? password : null,
+		}
+
+		if (password?.length > 0) {
+			input['password'] = password
 		}
 
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {

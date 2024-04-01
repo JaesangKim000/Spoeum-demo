@@ -10,6 +10,7 @@ export const MatchingCaddieInfo = ({
 	PROFILE_BUCKET,
 	user,
 	favoredUserIds,
+	fetchContractsByStatus,
 	onClickFavored,
 	onClickProposal,
 	...props
@@ -25,6 +26,10 @@ export const MatchingCaddieInfo = ({
 	useEffect(() => {
 		if (user?.user_type === 'tourCaddie') {
 			fetchTourCaddieIncentives(user?.id)
+		} else {
+			fetchContractsByStatus('PROCEEDING').then((response) => {
+				setContractSchedules(response)
+			})
 		}
 	}, [user])
 
@@ -47,6 +52,10 @@ export const MatchingCaddieInfo = ({
 				break
 			case 'SCHEDULE':
 				// TODO: 계약된 대회정보 불러오기
+				fetchContractsByStatus('PROCEEDING').then((response) => {
+					setContractSchedules(response)
+				})
+
 				break
 			case 'GRADE':
 				// TODO: 스포이음에서 계약된 경기 결과 내역
