@@ -46,7 +46,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								seq: item?.contract?.id,
 								title: item?.tour?.name,
 								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 								purse: item?.purse,
 								color: color(item?.tour?.type),
 							}
@@ -59,7 +59,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									item?.contract?.contract_type,
 								),
 								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 								purse: item?.tour?.purse,
 								color: color(item?.tour?.type),
 							}
