@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {
 	DEFAULT_USER_SESSION_COOKIE_NAME,
+	FETCH_HEADER_OPTIONS,
 	formattingPrice,
 	getCookie,
 	getCurrentYear,
@@ -33,18 +34,20 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...
 			.catch((errors) => setHrList([]))
 	}
 
-	const unlikeUser = (caddieId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${caddieId}/favored`, { method: 'DELETE' }).then(
-			async (response) => {
-				const result = await response.json
+	const unlikeUser = (favoredUserId) => async (event) => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`, {
+			method: 'DELETE',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify({ favoredUserId: favoredUserId }),
+		}).then(async (response) => {
+			const result = await response.json
 
-				if (result.success === false) {
-					throw new Error('관심인재 삭제 실패')
-				}
+			if (result.success === false) {
+				throw new Error('관심인재 삭제 실패')
+			}
 
-				await fetchHRList()
-			},
-		)
+			await fetchHRList()
+		})
 	}
 
 	console.log(hrList)

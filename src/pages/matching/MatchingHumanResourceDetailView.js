@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { MatchingAgencyInfo, MatchingCaddieInfo, MatchingProInfo } from '../../components'
 import { useStateMachine } from 'little-state-machine'
-import { updateFormInput, useAuthStatus } from '../../utils'
+import { FETCH_HEADER_OPTIONS, updateFormInput, useAuthStatus } from '../../utils'
 
 export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -12,9 +12,11 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 	const { actions, state } = useStateMachine({ updateFormInput })
 
 	const [user, setUser] = useState({})
+	const [favoredUserIds, setFavoredUserIds] = useState([])
 
 	useEffect(() => {
 		fetchUserInfo()
+		fetchFavoredUserIds()
 	}, [auth])
 
 	const fetchUserInfo = async () => {
@@ -30,8 +32,39 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 			})
 	}
 
-	const onClickFavored = (userId) => (event) => {
-		console.log(userId)
+	const fetchFavoredUserIds = async () => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw new Error(result.massage)
+
+				const ids = result.map((item) => item.favored_id)
+
+				setFavoredUserIds(ids)
+			})
+			.catch((errors) => setFavoredUserIds([]))
+	}
+
+	const onClickFavored = (favoredUserId) => async (event) => {
+		const isFavored = favoredUserIds.includes(favoredUserId)
+		const apiMethod = isFavored ? `DELETE` : 'POST'
+
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`, {
+			method: apiMethod,
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify({ favoredUserId: favoredUserId }),
+		}).then(async (response) => {
+			const result = await response.json
+
+			if (result.success === false) {
+				throw new Error('관심인재 등록/삭제 실패')
+			}
+
+			fetchFavoredUserIds()
+		}).catch((errors) => {
+			console.log(errors)
+		})
 	}
 
 	const onClickProposal = () => {
@@ -57,6 +90,7 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 							API_ENDPOINT={API_ENDPOINT}
 							PROFILE_BUCKET={PROFILE_BUCKET}
 							user={user}
+							favoredUserIds={favoredUserIds}
 							onClickFavored={onClickFavored}
 							onClickProposal={onClickProposal}
 						/>
@@ -67,6 +101,7 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 							API_ENDPOINT={API_ENDPOINT}
 							PROFILE_BUCKET={PROFILE_BUCKET}
 							user={user}
+							favoredUserIds={favoredUserIds}
 							onClickFavored={onClickFavored}
 							onClickProposal={onClickProposal}
 						/>
@@ -77,6 +112,7 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 							API_ENDPOINT={API_ENDPOINT}
 							PROFILE_BUCKET={PROFILE_BUCKET}
 							user={user}
+							favoredUserIds={favoredUserIds}
 							onClickFavored={onClickFavored}
 							onClickProposal={onClickProposal}
 						/>
