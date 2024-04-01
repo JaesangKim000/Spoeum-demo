@@ -124,7 +124,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 		}
 
 		await fetch(`${API_ENDPOINT}/users/caddie/updateContract/${auth?.user?.id}`, {
-			method: 'POST',
+			method: 'PATCH',
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
