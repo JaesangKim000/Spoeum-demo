@@ -9,6 +9,7 @@ import {
 } from '../../components'
 import { FETCH_HEADER_OPTIONS, getCurrentYear, isEmpty, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
+import moment from 'moment'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -102,11 +103,15 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: item.startedAt,
-						end: item.endedAt,
+						start: moment(item.startedAt).format('YYYY-MM-DD'),
+						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 						color: color(item.type),
+						allDay: true,
 					}
 				})
+
+				console.log(tours)
+
 				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
@@ -156,8 +161,6 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			console.log(errors)
 		})
 	}
-
-	const currentYear = getCurrentYear()
 
 	return (
 		<div className="wrap matching form_page">
