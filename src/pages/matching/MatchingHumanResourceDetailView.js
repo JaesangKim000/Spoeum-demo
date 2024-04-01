@@ -69,7 +69,6 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 
 				const schedules = result?.map((item) => {
 					if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
-						console.log(item?.tour)
 						return {
 							id: item?.tour?.id,
 							seq: item?.tour?.id,
