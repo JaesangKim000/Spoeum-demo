@@ -9,6 +9,7 @@ import {
 } from '../../components'
 import { FETCH_HEADER_OPTIONS, getCurrentYear, isEmpty, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
+import moment from 'moment'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -102,11 +103,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: item.startedAt,
-						end: item.endedAt,
+						start: moment(item.startedAt).format('YYYY-MM-DD'),
+						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 						color: color(item.type),
+						allDay: true,
 					}
 				})
+
 				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
@@ -144,20 +147,20 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			method: apiMethod,
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify({ favoredUserId: favoredUserId }),
-		}).then(async (response) => {
-			const result = await response.json
-
-			if (result.success === false) {
-				throw new Error('관심인재 등록/삭제 실패')
-			}
-
-			fetchFavoredUserIds()
-		}).catch((errors) => {
-			console.log(errors)
 		})
-	}
+			.then(async (response) => {
+				const result = await response.json
 
-	const currentYear = getCurrentYear()
+				if (result.success === false) {
+					throw new Error('관심인재 등록/삭제 실패')
+				}
+
+				fetchFavoredUserIds()
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
 
 	return (
 		<div className="wrap matching form_page">

@@ -24,8 +24,8 @@ export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...pro
 				id: item.id,
 				seq: item.id,
 				title: item.name,
-				start: item.startedAt,
-				end: item.endedAt,
+				start: moment(item.startedAt).format('YYYY-MM-DD'),
+				end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 				purse: item.purse,
 				color: color(item.type),
 			}
