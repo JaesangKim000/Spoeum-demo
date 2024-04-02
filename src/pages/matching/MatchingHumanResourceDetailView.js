@@ -56,7 +56,7 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 	}
 
 	const fetchContractsByStatus = async (status) => {
-		return await fetch(`${API_ENDPOINT}/contract/contract/${auth?.user?.id}/${status}`)
+		return await fetch(`${API_ENDPOINT}/contract/contract/${userId}/${status}`)
 			.then(async (response) => {
 				const result = await response.json()
 
