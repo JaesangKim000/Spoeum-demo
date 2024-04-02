@@ -300,7 +300,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 														key={agency.id}
 														value={agency.name}
 														className="text-greyish-brown">
-														{agency.agency_name}
+														{agency.name}
 													</option>
 												))}
 											</select>
