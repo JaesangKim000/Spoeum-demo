@@ -39,7 +39,11 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setValue('firstName', auth?.user?.firstName)
 		setValue('phone', auth?.user?.phone)
 
-		setPreviewProfileImg(PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType)
+		setPreviewProfileImg(
+			!!auth?.user?.profileType
+				? PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType
+				: null,
+		)
 	}, [auth])
 
 	const fetchUserInfo = async () => {
@@ -84,7 +88,8 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				if (result.success === false) {
 					throw result
 				} else {
-					profileImg?.length > 0 && await uploadS3(auth.user.id, 'profile', convertedProfile)
+					profileImg?.length > 0 &&
+						(await uploadS3(auth.user.id, 'profile', convertedProfile))
 
 					handleMoveModalOpen('정보 수정이 완료되었습니다.')
 
