@@ -123,7 +123,7 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const fetchAgencies = async () => {
-		await fetch(`${API_ENDPOINT}/users/agency`)
+		await fetch(`${API_ENDPOINT}/admin/db-manage/agency`)
 			.then(async (response) => {
 				const result = await response.json()
 
