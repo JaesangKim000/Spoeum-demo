@@ -65,7 +65,9 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 			...basicInfo
 		} = data
 
-		if (JSON.parse(searchParams.get('status'))) {
+		if (userType !== 'agency' && !JSON.parse(searchParams.get('status'))) {
+			handleMessageModalOpen('본인인증을 진행해주세요.')
+		} else {
 			const phone = formattedPhone.replace(/-/g, '')
 
 			localStorage.setItem('basicInfo', JSON.stringify({ ...basicInfo, phone }))
@@ -79,8 +81,6 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 			} else if (userType === 'agency') {
 				navigate('/register/agency')
 			}
-		} else {
-			handleMessageModalOpen('본인인증을 진행해주세요.')
 		}
 	}
 
