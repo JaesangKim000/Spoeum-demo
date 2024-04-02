@@ -98,7 +98,7 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 		}
 	}, [auth])
 
-	const onSubmit = async (data) => {
+	const onSubmit = async ({ incentives, ...data }) => {
 		// TODO: update contract info
 		const fields = Object.keys(data).reduce((acc, cv) => {
 			acc[cv] = parseStringToBool(data[cv])
@@ -128,7 +128,9 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify(input),
 		})
-			.then(async (response) => {})
+			.then(async (response) => {
+				createTourCaddieIncentives(auth?.user?.id, incentives)
+			})
 			.catch()
 	}
 
@@ -181,6 +183,28 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			})
 			.catch((errors) => {
 				return []
+			})
+	}
+
+	const createTourCaddieIncentives = async (tourCaddieId, incentives) => {
+		const input = incentives?.map((item) => {
+			return { ...item, userId: tourCaddieId }
+		})
+
+		await fetch(`${API_ENDPOINT}/users/tourcaddie/incentive`, {
+			method: 'POST',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error('회원가입 실패')
+				}
+			})
+			.catch((errors) => {
+				console.log(errors)
 			})
 	}
 
