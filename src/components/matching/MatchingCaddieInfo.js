@@ -121,10 +121,7 @@ export const MatchingCaddieInfo = ({
 									{user?.user_type === 'tourCaddie' && '구단'}
 									{user?.user_type === 'houseCaddie' && '소속'}
 									<span className="color-greyish-brown ms-2">
-										{user?.user_type === 'tourCaddie' &&
-											user?.user_tour_caddie?.club}
-										{user?.user_type === 'houseCaddie' &&
-											user?.user_house_caddie?.club}
+										{user?.club_name}
 									</span>
 								</p>
 							</Card.Body>

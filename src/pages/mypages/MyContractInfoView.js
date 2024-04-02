@@ -74,20 +74,25 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 						weekly_salary_for_KLPGA,
 						weekly_salary_f_for_KPGA,
 						weekly_salary_f_for_KLPGA,
+						expense_reimbursement_jeju,
 						...info
 					} = caddieInfo
 
 					const fields = parseFields({
 						...info,
-						weeklySalaryForKPGA: weekly_salary_for_KPGA,
-						weeklySalaryForKLPGA: weekly_salary_for_KLPGA,
-						weeklySalaryFailForKPGA: weekly_salary_f_for_KPGA,
-						weeklySalaryFailForKLPGA: weekly_salary_f_for_KLPGA,
+						weeklySalaryForKPGA: formattingPrice(weekly_salary_for_KPGA),
+						weeklySalaryForKLPGA: formattingPrice(weekly_salary_for_KLPGA),
+						weeklySalaryFailForKPGA: formattingPrice(weekly_salary_f_for_KPGA),
+						weeklySalaryFailForKLPGA: formattingPrice(weekly_salary_f_for_KLPGA),
+						expenseReimbursementJeju: formattingPrice(expense_reimbursement_jeju),
 						incentives,
 					})
 					fields['preferredTour'] =
 						preferred_tour === 'both' ? ['KPGA', 'KLPGA'] : [preferred_tour]
 
+					if (expense_reimbursement_jeju > 0) {
+						setExpenseReimbursementJejuVisible(true)
+					}
 					setFieldValues(fields)
 					setClubs(clubs)
 				})
@@ -790,21 +795,19 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 												<select
 													id="rgTour_clubName"
 													className="form-select underbarSelect"
+													placeholder="구단에 가입되어 있으면 추가해 주세요."
 													{...register('club', {
 														onChange:
 															changeStyleColor(
 																'var(--greyish-brown)',
 															),
 													})}>
-													<option value="" disabled hidden>
-														구단에 가입되어 있으면 추가해 주세요.
-													</option>
 													{clubs?.map((club, index) => (
 														<option
-															key={club.id}
-															value={club.id}
+															key={club?.id}
+															value={club?.id}
 															className="text-greyish-brown">
-															{club.name}
+															{club?.name}
 														</option>
 													))}
 												</select>

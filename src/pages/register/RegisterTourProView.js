@@ -281,27 +281,30 @@ export const RegisterTourProView = ({ API_ENDPOINT, ...props }) => {
 												))}
 											</select>
 										</div>
-										{/*<div className="col-12 col-md-6">*/}
-										{/*	<p>에이전시</p>*/}
-										{/*	<select*/}
-										{/*		className="form-select underbarSelect"*/}
-										{/*		id="rgPro002_agency"*/}
-										{/*		name="agency"*/}
-										{/*		{...register('agencyName')}*/}
-										{/*		onChange={changeStyleColor('var(--greyish-brown)')}>*/}
-										{/*		<option value={''} disabled hidden selected>*/}
-										{/*			선택해 주세요.*/}
-										{/*		</option>*/}
-										{/*		{agencies.map((agency) => (*/}
-										{/*			<option*/}
-										{/*				key={agency.id}*/}
-										{/*				value={agency.agency_name}*/}
-										{/*				className="text-greyish-brown">*/}
-										{/*				{agency.agency_name}*/}
-										{/*			</option>*/}
-										{/*		))}*/}
-										{/*	</select>*/}
-										{/*</div>*/}
+									</div>
+									<div className="row mb-4">
+										<div className="col-12 col-md-12">
+											<p>에이전시</p>
+											<select
+												className="form-select underbarSelect"
+												id="rgPro002_agency"
+												name="agency"
+												placeholder=""
+												{...register('agencyName')}
+												onChange={changeStyleColor('var(--greyish-brown)')}>
+												<option value={''} disabled hidden selected>
+													선택해 주세요.
+												</option>
+												{agencies.map((agency) => (
+													<option
+														key={agency.id}
+														value={agency.id}
+														className="text-greyish-brown">
+														{agency.agency_name}
+													</option>
+												))}
+											</select>
+										</div>
 									</div>
 									<div className="rgPro002_title d-flex align-items-center cmb-30">
 										사업자 등록증
