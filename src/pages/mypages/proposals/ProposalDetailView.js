@@ -234,9 +234,15 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 						</div>
 						<div className="fontSize-30 font-SB00 cmb-10">
 							{matchContractUserType() === 'USER' &&
-								`${proposal?.targetUser?.name} (${proposal?.targetUser?.last_name} ${proposal?.targetUser?.first_name})`}
+								`${proposal?.targetUser?.name} (${
+									proposal?.targetUser?.user_type !== 'agency' &&
+									`${proposal?.targetUser?.last_name} ${proposal?.targetUser?.first_name}`
+								})`}
 							{matchContractUserType() === 'TARGET' &&
-								`${proposal?.user?.name} (${proposal?.user?.last_name} ${proposal?.user?.first_name})`}
+								`${proposal?.user?.name} (${
+									proposal?.user?.user_type !== 'agency' &&
+									`${proposal?.user?.last_name} ${proposal?.user?.first_name}`
+								})`}
 						</div>
 						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
 							{moment(proposal?.contract?.created_at).format('YYYY-MM-DD')}

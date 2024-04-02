@@ -154,7 +154,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 					{/*에이전시 일 경우*/}
 					<div className="col cmb-30">
 						<p className="neoM00_20_greyish-brown mb-4">
-							{user?.name} ({user?.first_name} {user?.last_name})
+							{user?.name} {user?.user_type !=='agency' && `(${user?.first_name} ${user?.last_name})`}
 						</p>
 
 						{infoColumns(user?.user_type)}
