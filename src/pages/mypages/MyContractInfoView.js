@@ -133,7 +133,9 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result.success === false) throw result
 
-				createTourCaddieIncentives(auth?.user?.id, incentives)
+				await createTourCaddieIncentives(auth?.user?.id, incentives)
+
+				handleMessageModalOpen('정보 수정이 완료되었습니다.')
 			})
 			.catch((errors) => console.log(errors))
 	}
