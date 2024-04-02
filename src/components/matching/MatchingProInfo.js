@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, Nav, Tab } from 'react-bootstrap'
 import { Calendar } from '../Calendar'
 import { GradeItem } from './GradeItem'
@@ -20,11 +20,16 @@ export const MatchingProInfo = ({
 
 	const today = getToday()
 
-	const onSelectTab = (key) => {
+	useEffect(() => {
+		fetchContractsByStatus('PROCEEDING').then((response) => {
+			setContractSchedules(response)
+		})
+	}, [])
+
+	const onSelectTab = async (key) => {
 		switch (key) {
 			case 'SCHEDULE':
-				// TODO: 계약된 대회정보 불러오기
-				fetchContractsByStatus('PROCEEDING').then((response) => {
+				await fetchContractsByStatus('PROCEEDING').then((response) => {
 					setContractSchedules(response)
 				})
 				break

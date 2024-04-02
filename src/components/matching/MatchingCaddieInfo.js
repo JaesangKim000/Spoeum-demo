@@ -51,8 +51,7 @@ export const MatchingCaddieInfo = ({
 				await fetchTourCaddieIncentives(user?.id)
 				break
 			case 'SCHEDULE':
-				// TODO: 계약된 대회정보 불러오기
-				fetchContractsByStatus('PROCEEDING').then((response) => {
+				await fetchContractsByStatus('PROCEEDING').then((response) => {
 					setContractSchedules(response)
 				})
 

@@ -208,7 +208,7 @@ export const Header = ({ ...props }) => {
 										<div className="rfm_subMenu">
 											<Link to={'/mypages/contract-process'}>
 												<div className="rfm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
+													<p>계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -227,7 +227,7 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'agency' && (
 												<Link to={'/mypages/pro-management'}>
 													<div className="rfm_subMenuItem">
-														<p>소속 프로 관리</p>
+														<p className="border-0">소속 프로 관리</p>
 													</div>
 												</Link>
 											)}
@@ -235,7 +235,7 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'tourPro' && (
 												<Link to={'/mypages/agency-management'}>
 													<div className="rfm_subMenuItem">
-														<p>에이전시 계약관리</p>
+														<p className="border-0">에이전시 계약관리</p>
 													</div>
 												</Link>
 											)}
@@ -366,7 +366,7 @@ export const Header = ({ ...props }) => {
 										<div className="msm_subMenu collapse" id="msm_subMenu_003">
 											<Link to={'/mypages/contract-process'}>
 												<div className="msm_subMenuItem">
-													<p className="border-0">계약 진행 상황</p>
+													<p>계약 진행 상황</p>
 												</div>
 											</Link>
 
@@ -384,7 +384,7 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'agency' && (
 												<Link to={'/mypages/pro-management'}>
 													<div className="msm_subMenuItem">
-														<p>소속 프로 관리</p>
+														<p className="border-0">소속 프로 관리</p>
 													</div>
 												</Link>
 											)}
@@ -392,7 +392,9 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'tourPro' && (
 												<Link to={'/mypages/agency-management'}>
 													<div className="msm_subMenuItem">
-														<p>에이전시 계약관리</p>
+														<p className="border-0">
+															에이전시 계약관리
+														</p>
 													</div>
 												</Link>
 											)}
