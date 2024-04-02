@@ -1,9 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Accordion, Card } from 'react-bootstrap'
-import { getCurrentYear } from '../../utils'
+import { formattingPrice, getCurrentYear, isEmpty } from '../../utils'
+import moment from 'moment'
 
-export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
+export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, contract, selectedTour, ...props }) => {
 	const currentYear = getCurrentYear()
 
 	const infoColumns = (userType) => {
@@ -37,9 +38,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						</div>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.club_name || '-'}
-							</p>
+							<p className="neoM00_16_greyish-brown ms-4">{user?.club_name || '-'}</p>
 						</div>
 					</React.Fragment>
 				)
@@ -48,9 +47,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 					<React.Fragment>
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
-							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.club_name || '-'}
-							</p>
+							<p className="neoM00_16_greyish-brown ms-4">{user?.club_name || '-'}</p>
 						</div>
 					</React.Fragment>
 				)
@@ -83,6 +80,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 			houseCaddie: '계약된 프로 정보',
 			agency: '등록된 선수 계약 정보',
 		}
+
 		return (
 			<Accordion id="accordion_contractedcaddie" defaultActiveKey={'0'}>
 				<Accordion.Item eventKey="0" className="mb-3">
@@ -91,36 +89,64 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 					</Accordion.Header>
 
 					<Accordion.Body id="collapse_contractedcaddie_1" className="border-0">
-						{/*계약된 캐디가 없을 시*/}
-						<p className="neoM00_16_greyish-brown text-center">계약 정보가 없습니다.</p>
-						{/*계약된 캐디가 있을 시*/}
-						{/*<div className="row">*/}
-						{/*    <div className="col-12 col-md-auto cmb-10" onClick="modalOpen(this,'mycaddie')">*/}
-						{/*        <div className="pfBox_imageOuter">*/}
-						{/*            <div className="pfBox_imageCircle">*/}
-						{/*                <img src="/images/noImg.png" alt="pfImage">*/}
-						{/*            </div>*/}
-						{/*        </div>*/}
-						{/*    </div>*/}
-						{/*    <div className="col-12 col-md cmb-10">*/}
-						{/*        <p className="neoM00_20_greyish-brown mb-4" onClick="modalOpen(this,'mycaddie')">김프로<span className="neoL00_16_greyish-two"> / 12345678</span> ~ 김캐디<span className="neoL00_16_greyish-two"> / 6년</span></p>*/}
-						{/*        <div className="d-flex align-items-start cmb-15">*/}
-						{/*            <p className="neoL00_16_greyish-two">*/}
-						{/*                지급예정 임금*/}
-						{/*            </p>*/}
-						{/*            <a href="javascript::void(0)" className="neoM00_16_greyish-brown color-camel text-decoration-underline ms-4">123,123,123 원 (매달 31일)</a>*/}
-						{/*        </div>*/}
-						{/*        <div className="d-flex align-items-start">*/}
-						{/*            <p className="neoL00_16_greyish-two text-nowrap">*/}
-						{/*                계약정보*/}
-						{/*            </p>*/}
-						{/*            <p className="neoM00_16_greyish-brown ms-4">*/}
-						{/*                제 21회 KPGA 윈터 다이아몬드컵 외 2<br>*/}
-						{/*                2020.12.22~2020.12.25*/}
-						{/*            </p>*/}
-						{/*        </div>*/}
-						{/*    </div>*/}
-						{/*</div>*/}
+						{isEmpty(contract) ? (
+							<p className="neoM00_16_greyish-brown text-center">
+								계약 정보가 없습니다.
+							</p>
+						) : (
+							<div className="row">
+								<div
+									className="col-12 col-md-auto cmb-10"
+									onClick="modalOpen(this,'mycaddie')">
+									<div className="pfBox_imageOuter">
+										<div className="pfBox_imageCircle">
+											<img
+												src={
+													!!contract?.targetUser?.profile_type
+														? PROFILE_BUCKET +
+														  contract?.targetUser?.id +
+														  '.' +
+														  contract?.targetUser?.profile_type
+														: `/images/noImg.png`
+												}
+												alt="pfImage"
+											/>
+										</div>
+									</div>
+								</div>
+								<div className="col-12 col-md cmb-10">
+									<p
+										className="neoM00_20_greyish-brown mb-4"
+										onClick="modalOpen(this,'mycaddie')">
+										{contract?.targetUser?.name}{' '}
+										{contract?.targetUser?.user_type !== 'agency' && (
+											<span className="neoL00_16_greyish-two">
+												({contract?.targetUser?.first_name}{' '}
+												{contract?.targetUser?.last_name})
+											</span>
+										)}
+									</p>
+									<div className="d-flex align-items-start cmb-15">
+										<p className="neoL00_16_greyish-two text-nowrap">
+											계약정보
+										</p>
+										<p className="neoM00_16_greyish-brown ms-4">
+											{selectedTour?.title}
+											<br />
+											{moment(selectedTour?.start).format(
+												'YYYY. MM. DD',
+											)}~{moment(selectedTour?.end).subtract("day", 1).format('YYYY. MM. DD')}
+										</p>
+									</div>
+									<div className="d-flex align-items-center">
+										<p className="neoL00_16_greyish-two">계약 임금</p>
+										<a className="neoM00_16_greyish-brown color-camel text-decoration-underline ms-4">
+											{formattingPrice(contract?.weekly_salary)} 원
+										</a>
+									</div>
+								</div>
+							</div>
+						)}
 					</Accordion.Body>
 				</Accordion.Item>
 			</Accordion>
@@ -154,7 +180,9 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 					{/*에이전시 일 경우*/}
 					<div className="col cmb-30">
 						<p className="neoM00_20_greyish-brown mb-4">
-							{user?.name} {user?.user_type !=='agency' && `(${user?.first_name} ${user?.last_name})`}
+							{user?.name}{' '}
+							{user?.user_type !== 'agency' &&
+								`(${user?.first_name} ${user?.last_name})`}
 						</p>
 
 						{infoColumns(user?.user_type)}
