@@ -38,7 +38,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_tour_caddie?.club || '-'}
+								{user?.club_name || '-'}
 							</p>
 						</div>
 					</React.Fragment>
@@ -49,7 +49,7 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, ...props }) => {
 						<div className="d-flex align-items-start cmb-15">
 							<p className="neoL00_16_greyish-two">소속</p>
 							<p className="neoM00_16_greyish-brown ms-4">
-								{user?.user_house_caddie?.club || '-'}
+								{user?.club_name || '-'}
 							</p>
 						</div>
 					</React.Fragment>
