@@ -20,6 +20,9 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	const [tours, setTours] = useState([])
 	const [offers, setOffers] = useState([])
 
+	const [selectedTour, setSelectedTour] = useState()
+	const [contractByTour, setContractByTour] = useState(null)
+
 	const [searchKeyword, setSearchKeyword] = useState('')
 
 	useEffect(() => {
@@ -38,6 +41,23 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 				const result = await response.json()
 
 				setUser(result)
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
+	const fetchContractByTourId = async (tourId) => {
+		await fetch(`${API_ENDPOINT}/contract/search/${auth?.user?.id}/${tourId}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				const selectedTour = tours?.find((item) => item?.id === tourId)
+
+				setContractByTour(result)
+				setSelectedTour(selectedTour)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -127,6 +147,12 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 			})
 	}
 
+	const onClickTour = async (info) => {
+		const selectedEventId = info?.event?.id
+
+		await fetchContractByTourId(selectedEventId)
+	}
+
 	const searchUser = () => {
 		if (['tourPro', 'agency'].includes(auth?.user?.userType)) searchCaddies(searchKeyword)
 		if (['tourCaddie', 'houseCaddie'].includes(auth?.user?.userType))
@@ -168,14 +194,19 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 				<div className="container mainWrap">
 					<div className="row align-items-stretch">
 						<div className="col-12 col-md-6 cmb-40">
-							<MatchingListMyInfo PROFILE_BUCKET={PROFILE_BUCKET} user={user} />
+							<MatchingListMyInfo
+								PROFILE_BUCKET={PROFILE_BUCKET}
+								user={user}
+								contract={contractByTour}
+								selectedTour={selectedTour}
+							/>
 						</div>
 
 						<div className="col-12 col-md-6 cmb-40">
 							{/*full calendar*/}
 							<div className="card card-boxShadow h-100">
 								<div className="card-body">
-									<Calendar events={tours} />
+									<Calendar events={tours} onClickEvent={onClickTour} />
 								</div>
 							</div>
 						</div>
