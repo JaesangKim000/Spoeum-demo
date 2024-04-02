@@ -42,10 +42,13 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setPreviewProfileImg(PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType)
 	}, [auth])
 
-	const fetchUserInfo = async (id) => {
-		return await fetch(`${API_ENDPOINT}/users/my-page/${id}`)
+	const fetchUserInfo = async () => {
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
+
+				if (result.success === false) throw result
+
 				const userInfo = convertObjectPropertiesSnakeCaseToCamelCase(result)
 
 				onChangeAuth(JSON.stringify(userInfo))
@@ -81,11 +84,11 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				if (result.success === false) {
 					throw result
 				} else {
-					await uploadS3(auth.user.id, 'profile', convertedProfile)
+					profileImg?.length > 0 && await uploadS3(auth.user.id, 'profile', convertedProfile)
 
-					handleMoveModalOpen('저장되었습니다.')
+					handleMoveModalOpen('정보 수정이 완료되었습니다.')
 
-					fetchUserInfo(auth.user.id)
+					fetchUserInfo()
 				}
 			})
 			.catch((errors) => {
