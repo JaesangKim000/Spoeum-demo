@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 export const SuggestionTypeForm = ({ onSubmit, ...props }) => {
-	const { register, handleSubmit } = useForm({
+	const { register, watch, handleSubmit } = useForm({
 		mode: 'onBlur',
 	})
 
 	return (
-		<div className="container">
+		<div className="container register002">
 			<p className="form_topTitle fw-bold">
 				계약 유형을{' '}
 				<span className="text-nowrap" style={{ fontWeight: 'normal' }}>
@@ -37,7 +37,9 @@ export const SuggestionTypeForm = ({ onSubmit, ...props }) => {
 						<div className="row cmb-20 input-group-box align-items-stretch">
 							<div className="col-4 cmb-10">
 								<label
-									className="form-check-label partner_radioBox w-100 h-100"
+									className={`form-check-label partner_radioBox w-100 h-100 ${
+										watch('contractType') === 'single' ? 'actived' : null
+									}`}
 									htmlFor="contract_1">
 									<input
 										type="radio"
@@ -60,7 +62,9 @@ export const SuggestionTypeForm = ({ onSubmit, ...props }) => {
 							</div>
 							<div className="col-4 cmb-10">
 								<label
-									className="form-check-label partner_radioBox w-100 h-100"
+									className={`form-check-label partner_radioBox w-100 h-100 ${
+										watch('contractType') === 'long_term' ? 'actived' : null
+									}`}
 									htmlFor="contract_2">
 									<input
 										type="radio"
@@ -78,7 +82,9 @@ export const SuggestionTypeForm = ({ onSubmit, ...props }) => {
 							</div>
 							<div className="col-4 cmb-10">
 								<label
-									className="form-check-label partner_radioBox w-100 h-100"
+									className={`form-check-label partner_radioBox w-100 h-100 ${
+										watch('contractType') === 'year' ? 'actived' : null
+									}`}
 									htmlFor="contract_3">
 									<input
 										type="radio"

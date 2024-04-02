@@ -17,9 +17,11 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const [selectedContract, setSelectedContract] = useState(null)
 	const [contractIncentives, setContractIncentives] = useState([])
 	const [contractEvents, setContractEvents] = useState([])
+	const [serviceConfig, setServiceConfig] = useState({})
 
 	useEffect(() => {
 		fetchContracts()
+		fetchSettingContract()
 	}, [auth])
 
 	const fetchContracts = async () => {
@@ -46,7 +48,9 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								seq: item?.contract?.id,
 								title: item?.tour?.name,
 								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
+								end: moment(item?.tour?.ended_at)
+									.add('days', 1)
+									.format('YYYY-MM-DD'),
 								purse: item?.purse,
 								color: color(item?.tour?.type),
 							}
@@ -58,10 +62,17 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									contractTypes,
 									item?.contract?.contract_type,
 								),
-								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: moment(item?.tour?.ended_at).format('YYYY-MM-DD'),
-								purse: item?.tour?.purse,
+								start: moment(item?.contracted_at).format('YYYY-MM-DD'),
+								end:
+									item?.contract?.contract_type === 'year_first_half'
+										? moment(serviceConfig?.yearDate)
+												.add('days', 1)
+												.format('YYYY-MM-DD')
+										: moment(new Date(new Date().getFullYear(), 11, 31))
+												.add('days', 1)
+												.format('YYYY년 MM월 DD일'),
 								color: color(item?.tour?.type),
+								allDay: true,
 							}
 						}
 					})
@@ -99,6 +110,18 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => {
 				console.log(errors)
 			})
+	}
+
+	const fetchSettingContract = async () => {
+		return await fetch(`${API_ENDPOINT}/admin/payment-manage/admin/setting`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				setServiceConfig(result)
+			})
+			.catch((errors) => console.log(errors))
 	}
 
 	const onClickEvent = async (info) => {

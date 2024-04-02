@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import {
+	ModalAfterMove,
 	ModalPasswordChange,
 	ModalPhoneChange,
 	ModalServiceAlert,
@@ -37,6 +38,8 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setValue('lastName', auth?.user?.lastName)
 		setValue('firstName', auth?.user?.firstName)
 		setValue('phone', auth?.user?.phone)
+
+		setPreviewProfileImg(PROFILE_BUCKET + auth?.user?.id + '.' + auth?.user?.profileType)
 	}, [auth])
 
 	const fetchUserInfo = async (id) => {
@@ -54,16 +57,19 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	}
 
 	const onSubmit = async (data) => {
-		const { profileImg, password, ...basicFields } = data
+		const { profileImg, profileType, password, ...basicFields } = data
 
-		const convertedProfile = await convertURLtoFile(profileImg)
+		const convertedProfile = profileImg?.length > 0 && (await convertURLtoFile(profileImg))
+
 		const input = {
 			...basicFields,
-			profileType: !!convertedProfile ? getFileExt(convertedProfile) : null,
-			password: password.length > 0 ? password : null,
+			profileType: profileImg?.length > 0 ? getFileExt(convertedProfile) : profileType,
 		}
 
-		// // TODO : updateUserInfo
+		if (password?.length > 0) {
+			input['password'] = password
+		}
+
 		await fetch(`${API_ENDPOINT}/users/${auth.user.id}`, {
 			method: 'PATCH',
 			headers: FETCH_HEADER_OPTIONS,
@@ -73,11 +79,12 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				const result = await response.json()
 
 				if (result.success === false) {
-					throw new Error('회원가입 실패')
+					throw result
 				} else {
 					await uploadS3(auth.user.id, 'profile', convertedProfile)
 
-					handleMessageModalOpen('저장되었습니다.')
+					handleMoveModalOpen('저장되었습니다.')
+
 					fetchUserInfo(auth.user.id)
 				}
 			})
@@ -172,6 +179,7 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
+	const [moveLinkModal, setMoveLinkModal] = useState(false)
 
 	const handlePasswordChangeModalOpen = () => setPasswordChangeModalVisible(true)
 	const handlePasswordChangeModalClose = () => setPasswordChangeModalVisible(false)
@@ -190,6 +198,17 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 		setMessageModalContent(message)
 		setMessageModalVisible(true)
 	}
+
+	const handleMoveModalClose = () => {
+		setMessageModalContent('')
+		setMoveLinkModal(false)
+	}
+	const handleMoveModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMoveLinkModal(true)
+	}
+
+	const onClickMoveOk = () => navigate('/matching')
 
 	return (
 		<div className="wrap form_page pro_form register_page">
@@ -411,6 +430,13 @@ export const MyInfoView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 				modalVisible={messageModalVisible}
 				content={messageModalContent}
 				onClose={handleMessageModalClose}
+			/>
+
+			<ModalAfterMove
+				modalVisible={moveLinkModal}
+				content={messageModalContent}
+				onClickOk={onClickMoveOk}
+				onClose={handleMoveModalClose}
 			/>
 		</div>
 	)

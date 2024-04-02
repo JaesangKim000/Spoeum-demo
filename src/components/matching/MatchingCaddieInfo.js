@@ -9,6 +9,8 @@ export const MatchingCaddieInfo = ({
 	API_ENDPOINT,
 	PROFILE_BUCKET,
 	user,
+	favoredUserIds,
+	fetchContractsByStatus,
 	onClickFavored,
 	onClickProposal,
 	...props
@@ -24,6 +26,10 @@ export const MatchingCaddieInfo = ({
 	useEffect(() => {
 		if (user?.user_type === 'tourCaddie') {
 			fetchTourCaddieIncentives(user?.id)
+		} else {
+			fetchContractsByStatus('PROCEEDING').then((response) => {
+				setContractSchedules(response)
+			})
 		}
 	}, [user])
 
@@ -45,7 +51,10 @@ export const MatchingCaddieInfo = ({
 				await fetchTourCaddieIncentives(user?.id)
 				break
 			case 'SCHEDULE':
-				// TODO: 계약된 대회정보 불러오기
+				await fetchContractsByStatus('PROCEEDING').then((response) => {
+					setContractSchedules(response)
+				})
+
 				break
 			case 'GRADE':
 				// TODO: 스포이음에서 계약된 경기 결과 내역
@@ -83,7 +92,12 @@ export const MatchingCaddieInfo = ({
 									</div>
 									<div className="">
 										<img
-											src="../images/pro-main-001-like-01.png"
+											src={`
+											/images/${
+												favoredUserIds.includes(user?.id)
+													? 'pro-main-001-like-02.png'
+													: 'pro-main-001-like-01.png'
+											}`}
 											alt="thumbup"
 											className="button_thumup"
 											id="thumb-130"

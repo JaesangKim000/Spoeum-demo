@@ -20,7 +20,7 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<span style={{ fontSize: '0.875rem' }}>(원천징수3.3%)</span>
 								</div>
 								<div className="col-12 col-md-6 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 text-lg-end text-sm-left">
-									{caddieInfo?.is_tax_included ? '포함' : '미포함'}
+									{caddieInfo?.is_tax_included ? '세전' : '세후'}
 								</div>
 							</div>
 
@@ -41,14 +41,14 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 									<p>
 										{caddieInfo?.is_weekly ? '컷통과' : '상반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary_f_for_KPGA)}{' '}
-											원
+											{formattingPrice(caddieInfo?.weekly_salary_for_KPGA)} 원
 										</span>
 									</p>
 									<p>
 										{caddieInfo?.is_weekly ? '컷탈락' : '하반기'}{' '}
 										<span className="color-spruce">
-											{formattingPrice(caddieInfo?.weekly_salary_for_KPGA)} 원
+											{formattingPrice(caddieInfo?.weekly_salary_f_for_KPGA)}{' '}
+											원
 										</span>
 									</p>
 								</div>
@@ -145,7 +145,7 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 
 							<div className="row mbcmb-10">
 								<div className="col-12 col-md-4 pt-lg-2 pt-sm-0 pb-lg-2 pb-sm-0 color-greyish-two">
-									업무 외 비용
+									제주도 지원금
 								</div>
 
 								{caddieInfo?.is_weekly && (

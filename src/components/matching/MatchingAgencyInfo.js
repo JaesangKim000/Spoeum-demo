@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, {useEffect, useState} from 'react'
 import { Card, Nav, Tab } from 'react-bootstrap'
 import { Calendar } from '../Calendar'
 import { GradeItem } from './GradeItem'
@@ -8,6 +8,8 @@ export const MatchingAgencyInfo = ({
 	API_ENDPOINT,
 	PROFILE_BUCKET,
 	user,
+	favoredUserIds,
+	fetchContractsByStatus,
 	onClickFavored,
 	onClickProposal,
 	...props
@@ -18,10 +20,18 @@ export const MatchingAgencyInfo = ({
 
 	const today = getToday()
 
-	const onSelectTab = (key) => {
+	useEffect(() => {
+		fetchContractsByStatus('PROCEEDING').then((response) => {
+			setContractSchedules(response)
+		})
+	}, []);
+
+	const onSelectTab = async (key) => {
 		switch (key) {
 			case 'SCHEDULE':
-				// TODO: 계약된 대회정보 불러오기
+				await fetchContractsByStatus('PROCEEDING').then((response) => {
+					setContractSchedules(response)
+				})
 				break
 			case 'GRADE':
 				break
@@ -59,7 +69,12 @@ export const MatchingAgencyInfo = ({
 									</div>
 									<div className="">
 										<img
-											src="../images/pro-main-001-like-01.png"
+											src={`
+											/images/${
+												favoredUserIds.includes(user?.id)
+													? 'pro-main-001-like-02.png'
+													: 'pro-main-001-like-01.png'
+											}`}
 											alt="thumbup"
 											className="button_thumup"
 											id="thumb-130"

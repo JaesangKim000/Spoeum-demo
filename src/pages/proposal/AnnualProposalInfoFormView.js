@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import {
@@ -12,6 +12,12 @@ import { AnnualSuggestionInfoForm } from '../../components'
 export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
 	const { actions, state } = useStateMachine({ initFormState })
+
+	const [serviceConfig, setServiceConfig] = useState({})
+
+	useEffect(() => {
+		fetchSettingContract()
+	}, [])
 
 	const onSubmit = async (data) => {
 		const { isTaxIncluded, weeklySalary, ...others } = data
@@ -48,11 +54,23 @@ export const AnnualProposalInfoFormView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
+	const fetchSettingContract = async () => {
+		await fetch(`${API_ENDPOINT}/admin/payment-manage/admin/setting`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				setServiceConfig(result)
+			})
+			.catch((errors) => console.log(errors))
+	}
+
 	return (
 		<div className="wrap register_page form_page">
 			<div className="content_area">
 				<div className="bgWrap">
-					<AnnualSuggestionInfoForm onSubmit={onSubmit} />
+					<AnnualSuggestionInfoForm serviceConfig={serviceConfig} onSubmit={onSubmit} />
 				</div>
 			</div>
 		</div>

@@ -9,6 +9,7 @@ import {
 } from '../../components'
 import { FETCH_HEADER_OPTIONS, getCurrentYear, isEmpty, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
+import moment from 'moment'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -102,11 +103,13 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: item.startedAt,
-						end: item.endedAt,
+						start: moment(item.startedAt).format('YYYY-MM-DD'),
+						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 						color: color(item.type),
+						allDay: true,
 					}
 				})
+
 				setTours(tours)
 			})
 			.catch((errors) => console.log(errors))
@@ -137,24 +140,27 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 	}
 
 	const onClickFavored = (favoredUserId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/users/my-page/${user.id}/favored`, {
-			method: 'POST',
+		const isFavored = favoredUserIds.includes(favoredUserId)
+		const apiMethod = isFavored ? `DELETE` : 'POST'
+
+		await fetch(`${API_ENDPOINT}/users/my-page/${auth?.user?.id}/favored`, {
+			method: apiMethod,
 			headers: FETCH_HEADER_OPTIONS,
 			body: JSON.stringify({ favoredUserId: favoredUserId }),
 		})
 			.then(async (response) => {
-				const result = await response.json()
+				const result = await response.json
 
 				if (result.success === false) {
-					throw new Error('관심인재 등록 실패')
+					throw new Error('관심인재 등록/삭제 실패')
 				}
+
+				fetchFavoredUserIds()
 			})
 			.catch((errors) => {
 				console.log(errors)
 			})
 	}
-
-	const currentYear = getCurrentYear()
 
 	return (
 		<div className="wrap matching form_page">
@@ -300,7 +306,7 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						</div>
 					</div>
 
-					<div className="row align-items-center cmb-30" id="caddieList">
+					<div className="row align-items-stretch cmb-30" id="caddieList">
 						{['tourPro', 'agency'].includes(auth?.user?.userType) &&
 							(caddies.length > 0 ? (
 								caddies.map((caddie) => (
