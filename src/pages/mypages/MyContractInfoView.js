@@ -129,9 +129,13 @@ export const MyContractInfoView = ({ API_ENDPOINT, ...props }) => {
 			body: JSON.stringify(input),
 		})
 			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
 				createTourCaddieIncentives(auth?.user?.id, incentives)
 			})
-			.catch()
+			.catch((errors) => console.log(errors))
 	}
 
 	const onInvalid = (errors) => {
