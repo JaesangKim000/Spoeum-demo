@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
-import { ContractInfo } from '../../../components'
+import { ContractInfo, ModalPayServiceFeeInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus, userTypes } from '../../../utils'
 import dayjs from 'dayjs'
 
@@ -149,7 +149,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 
 					<ContractInfo contract={contract?.contract} incentives={contractIncentives} />
 
-					{contract?.contract_type === 'NOTPAY' && (
+					{contract?.contract_status === 'NOTPAY' && (
 						<div className="row cmt-30">
 							<div className="col-12">
 								<button
@@ -163,60 +163,10 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 				</div>
 			</div>
 
-			<ModalContractPay
+			<ModalPayServiceFeeInfo
 				modalVisible={paymentInfoVisible}
 				onClose={handlePaymentInfoModalModalClose}
 			/>
 		</div>
-	)
-}
-
-const ModalContractPay = ({ modalVisible, payServiceFee, onClose, ...props }) => {
-	return (
-		<Modal
-			id="payModal"
-			backdrop="static"
-			centered={true}
-			tabIndex="-1"
-			aria-labelledby="payModalLabel"
-			aria-hidden="true"
-			show={modalVisible}
-			onHide={onClose}>
-			<Modal.Header className="border-0">
-				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
-			</Modal.Header>
-			<Modal.Body>
-				<p className="fontSize-25 font-M00 color-greyish-brown text-center cmb-30">
-					결제하기
-				</p>
-				<p className="fontSize-20 font-L00 color-greyish-brown">대회는 잘 마치셨나요?</p>
-				<p className="fontSize-20 font-L00 color-greyish-brown cmb-30">
-					용역 비용과 서비스 이용료를 지불해 주세요.
-				</p>
-				<p className="fontSize-20 font-L00 color-greyish-brown">
-					총 결제 필요 금액: 2,379,188 원
-				</p>
-
-				<div className="row cmb-20">
-					<div className="col-6">
-						<button
-							type="button"
-							aria-label="Close"
-							className="btn btn-danger registerNextButton w-100 pb-3 pt-3 cmb-10"
-							onClick={onClose}>
-							취소
-						</button>
-					</div>
-					<div className="col-6">
-						<button
-							type="button"
-							className="btn btn-dark registerNextButton w-100 pb-3 pt-3 cmb-10"
-							onClick={payServiceFee}>
-							확인
-						</button>
-					</div>
-				</div>
-			</Modal.Body>
-		</Modal>
 	)
 }
