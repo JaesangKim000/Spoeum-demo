@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { Calendar, ScheduleInfo } from '../../components'
-
-import moment from 'moment'
 import {
 	contractTypes,
 	FETCH_HEADER_OPTIONS,
@@ -9,6 +7,7 @@ import {
 	isEmpty,
 	useAuthStatus,
 } from '../../utils'
+import moment from 'moment'
 
 export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
