@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Controller, useFieldArray, useForm } from 'react-hook-form'
+import { useFieldArray, useForm } from 'react-hook-form'
 import {
 	changeStyleColor,
 	convertURLtoFile,
@@ -61,7 +61,7 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 		}
 
 		fetchClubs()
-	}, [])
+	}, [auth])
 
 	const onSubmit = async ({ incentives, ...data }) => {
 		// input format
@@ -208,11 +208,9 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 			.then(async (response) => {
 				const result = await response.json()
 
-				if (!result.success) {
-					throw new Error('Fail fetch')
-				} else {
-					setClubs(result)
-				}
+				if (result.success === false) throw result
+
+				setClubs(result)
 			})
 			.catch((errors) => {
 				setClubs([])
@@ -806,12 +804,12 @@ export const RegisterTourCaddieView = ({ API_ENDPOINT, ...props }) => {
 													<option value="" disabled hidden>
 														구단에 가입되어 있으면 추가해 주세요.
 													</option>
-													{clubs.map((club, index) => (
+													{clubs?.map((club, index) => (
 														<option
-															key={club.id}
-															value={club.id}
+															key={club?.id}
+															value={club?.id}
 															className="text-greyish-brown">
-															{club.name}
+															{club?.name}
 														</option>
 													))}
 												</select>

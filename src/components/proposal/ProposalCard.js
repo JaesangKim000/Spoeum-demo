@@ -5,7 +5,7 @@ import { contractTypes, formattingPrice, getMatchTypeOptions, userTypes } from '
 import { Card, CardBody } from 'react-bootstrap'
 
 export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => {
-	const { user, targetUser, contract } = proposal
+	const { user, targetUser, contract, tour } = proposal
 
 	const userInfo = tabKey === 'RECEIVED' ? user : targetUser
 
@@ -64,20 +64,15 @@ export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => 
 										<p className="font-L00 fontSize-16 color-greyish-two">
 											계약기간
 											<span className="color-greyish-brown ms-2 me-3">
-												{moment(contract?.tour?.start_at).format(
-													'YYYY-MM-DD',
-												)}{' '}
-												~{' '}
-												{moment(contract?.tour?.end_at).format(
-													'YYYY-MM-DD',
-												)}
+												{moment(tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+												{moment(tour?.ended_at).format('YYYY-MM-DD')}
 												(총 1경기)
 											</span>
 										</p>
 										<p className="font-L00 fontSize-16 color-greyish-two">
 											계약대회
 											<span className="color-greyish-brown ms-2 me-3">
-												{contract?.tour?.name}
+												{tour?.name}
 											</span>
 										</p>
 									</div>
