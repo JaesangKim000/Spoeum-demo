@@ -39,7 +39,7 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 						seq: item.id,
 						title: item.name,
 						start: dayjs(item.startedAt).format('YYYY-MM-DD'),
-						end: dayjs(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
+						end: dayjs(item.endedAt).add(1, 'days').format('YYYY-MM-DD'),
 						color: color(item.type),
 					}
 				})

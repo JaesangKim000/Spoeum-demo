@@ -48,7 +48,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								title: item?.tour?.name,
 								start: dayjs(item?.tour?.started_at).format('YYYY-MM-DD'),
 								end: dayjs(item?.tour?.ended_at)
-									.add('days', 1)
+									.add(1, 'days')
 									.format('YYYY-MM-DD'),
 								purse: item?.purse,
 								color: color(item?.tour?.type),
@@ -65,10 +65,10 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								end:
 									item?.contract?.contract_type === 'year_first_half'
 										? dayjs(serviceConfig?.yearDate)
-												.add('days', 1)
+												.add(1, 'days')
 												.format('YYYY-MM-DD')
 										: dayjs(new Date(new Date().getFullYear(), 11, 31))
-												.add('days', 1)
+												.add(1, 'days')
 												.format('YYYY년 MM월 DD일'),
 								color: color(item?.tour?.type),
 								allDay: true,

@@ -74,7 +74,7 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 							seq: item?.contract?.id,
 							title: item?.tour?.name,
 							start: dayjs(item?.tour?.started_at).format('YYYY-MM-DD'),
-							end: dayjs(item?.tour?.ended_at).add('days', 1).format('YYYY-MM-DD'),
+							end: dayjs(item?.tour?.ended_at).add(1, 'days').format('YYYY-MM-DD'),
 							color: color(item?.tour?.type),
 							allDay: true,
 						}
@@ -94,10 +94,10 @@ export const MatchingHumanResourceDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, 
 							end:
 								item?.contract?.contract_type === 'year_first_half'
 									? dayjs(serviceConfig?.yearDate)
-											.add('days', 1)
+											.add(1, 'days')
 											.format('YYYY-MM-DD')
 									: dayjs(new Date(new Date().getFullYear(), 11, 31))
-											.add('days', 1)
+											.add(1, 'days')
 											.format('YYYY년 MM월 DD일'),
 							color: color(item?.tour?.type),
 							allDay: true,
