@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import { downloadPDF, useAuthStatus } from '../../../utils'
 import { useParams } from 'react-router-dom'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { SingleContractDocs, LongTermContractDocs, YearContractDocs } from '../../../components'
 
 export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
@@ -137,7 +137,7 @@ export const ContractDetailView = ({ API_ENDPOINT, ...props }) => {
 							)}
 
 							<p className="text-end mb-5">
-								{moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}
+								{dayjs(contract?.contracted_at).format('YYYY년 MM월 DD일')}
 							</p>
 
 							<p className="title">'선수'</p>

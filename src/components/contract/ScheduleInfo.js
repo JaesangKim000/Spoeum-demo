@@ -4,12 +4,12 @@ import {
 	contractTypes,
 	formattingPrice,
 	getCurrentYear,
-	getMatchTypeOptions,
+	getMatchTypeOptions, getToday,
 	isEmpty,
 } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
-export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, ...props }) => {
+export const ScheduleInfo = ({ serviceConfig={serviceConfig}, userType, contract, incentives, cancelContract, ...props }) => {
 	const [contractCancelModelVisible, setContractCancelModelVisible] = useState(false)
 
 	const currentYear = getCurrentYear()
@@ -20,6 +20,8 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 	const onCloseCancelModal = () => {
 		setContractCancelModelVisible(false)
 	}
+
+	const isStartedTour = ['single', 'long_term'].includes(contract?.contract?.contract_type) ? dayjs(contract?.tour?.started_at).isBefore(getToday()) : dayjs(serviceConfig?.yearDate).isBefore(getToday())
 
 	return (
 		<div className="card">
@@ -74,8 +76,8 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 					<p className="neoL00_16_greyish-two text-nowrap">계약기간</p>
 					{['single', 'long_term'].includes(contract?.contract?.contract_type) && (
 						<p className="neoM00_16_greyish-brown ms-4">
-							{moment(contract?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
-							{moment(contract?.tour?.ended_at).format('YYYY-MM-DD')}
+							{dayjs(contract?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+							{dayjs(contract?.tour?.ended_at).format('YYYY-MM-DD')}
 						</p>
 					)}
 					{['year_first_half', 'year_second_half'].includes(
@@ -203,7 +205,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 					</React.Fragment>
 				)}
 
-				{contract?.contract?.contract_status === 'PROCEEDING' && (
+				{isStartedTour && contract?.contract?.contract_status === 'PROCEEDING' && (
 					<div
 						className="d-flex justify-content-center cmb-20"
 						id="cancleBox"
@@ -216,7 +218,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 					</div>
 				)}
 
-				{contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
+				{isStartedTour && contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
 					<div
 						className="d-flex justify-content-center cmb-20"
 						id="cancleBox"

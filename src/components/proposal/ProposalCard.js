@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { contractTypes, formattingPrice, getMatchTypeOptions, userTypes } from '../../utils'
 import { Card, CardBody } from 'react-bootstrap'
 
@@ -64,8 +64,8 @@ export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => 
 										<p className="font-L00 fontSize-16 color-greyish-two">
 											계약기간
 											<span className="color-greyish-brown ms-2 me-3">
-												{moment(tour?.started_at).format('YYYY-MM-DD')} ~{' '}
-												{moment(tour?.ended_at).format('YYYY-MM-DD')}
+												{dayjs(tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+												{dayjs(tour?.ended_at).format('YYYY-MM-DD')}
 												(총 1경기)
 											</span>
 										</p>

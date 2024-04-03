@@ -12,7 +12,7 @@ import {
 	userTypes,
 } from '../../../utils'
 import { ContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -245,7 +245,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 								})`}
 						</div>
 						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-							{moment(proposal?.contract?.created_at).format('YYYY-MM-DD')}
+							{dayjs(proposal?.contract?.created_at).format('YYYY-MM-DD')}
 						</div>
 					</div>
 
@@ -269,8 +269,8 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										{moment(proposal?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(proposal?.tour?.ended_at).format('YYYY-MM-DD')} 총
+										{dayjs(proposal?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{dayjs(proposal?.tour?.ended_at).format('YYYY-MM-DD')} 총
 										1경기
 										<br />
 										{proposal?.tour?.name}

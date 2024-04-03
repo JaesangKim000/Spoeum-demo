@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { MessageModal } from '../../components'
 import { encryptAES, getCardOption, getPktHash, REG_EMAIL, SETTLE_PG } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const FixPaymentView = ({
 	PAYMENT_URL,
@@ -27,8 +27,8 @@ export const FixPaymentView = ({
 		} else {
 			const { mchtCustNm, email } = data
 
-			const trdDt = moment().format('YYYYMMDD')
-			const trdTm = moment().format('HHmmss')
+			const trdDt = dayjs().format('YYYYMMDD')
+			const trdTm = dayjs().format('HHmmss')
 			const current = trdDt + trdTm
 
 			console.log(PAYMENT_HASH_KEY)

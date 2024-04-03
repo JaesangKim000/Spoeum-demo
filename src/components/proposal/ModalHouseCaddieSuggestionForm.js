@@ -3,7 +3,7 @@ import { useFieldArray, useForm } from 'react-hook-form'
 import Modal from 'react-bootstrap/Modal'
 import { formattingPrice } from '../../utils'
 import { Calendar } from '../Calendar'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const ModalHouseCaddieSuggestionForm = ({
 	modalVisible,
@@ -54,8 +54,8 @@ export const ModalHouseCaddieSuggestionForm = ({
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: moment(item.startedAt).format('YYYY-MM-DD'),
-						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
+						start: dayjs(item.startedAt).format('YYYY-MM-DD'),
+						end: dayjs(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
 						color: color(item.type),
 					}
 				})
@@ -172,11 +172,11 @@ export const ModalHouseCaddieSuggestionForm = ({
 													<div className="d-flex">
 														<div className="indexScheduleBoardDateLeftBar"></div>
 														<p className="indexScheduleBoardDate">
-															{moment(item?.startAt).format(
+															{dayjs(item?.startAt).format(
 																'YYYY-MM-DD',
 															)}{' '}
 															~{' '}
-															{moment(item?.endAt).format(
+															{dayjs(item?.endAt).format(
 																'YYYY-MM-DD',
 															)}
 														</p>

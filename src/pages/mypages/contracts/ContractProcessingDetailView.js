@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
 import { ContractInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus, userTypes } from '../../../utils'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 
 export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -84,7 +84,7 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 									})`}
 							</div>
 							<div className="fontSize-20 font-R00 color-greyish-two">
-								{moment(contract?.contract?.created_at).format('YYYY-MM-DD')} /{' '}
+								{dayjs(contract?.contract?.created_at).format('YYYY-MM-DD')} /{' '}
 								{getMatchTypeOptions(
 									contractTypes,
 									contract?.contract?.contract_type,
@@ -127,8 +127,8 @@ export const ContractProcessingDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto fontSize-18 font-R00 me-2">
-										{moment(contract?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(contract?.tour?.ended_at).format('YYYY-MM-DD')}
+										{dayjs(contract?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{dayjs(contract?.tour?.ended_at).format('YYYY-MM-DD')}
 										(총 1경기) {contract?.tour?.name}
 									</div>
 								</div>

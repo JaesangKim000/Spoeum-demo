@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { MessageModal } from '../../components'
 import { encryptAES, getCardOption, REG_EMAIL, SETTLE_PG } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { Link } from 'react-router-dom'
 
 export const PaymentFailView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
