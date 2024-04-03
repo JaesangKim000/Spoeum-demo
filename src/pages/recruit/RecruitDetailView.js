@@ -386,7 +386,7 @@ const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
 						id="request_agree"
 						checked={agreeChecked}
 						onClick={onClickAgreeCheck}
-						className="d-none request_checkbox cmb-30"
+						className="d-none request_checkbox"
 					/>
 					<label htmlFor="request_agree" className="w-100">
 						<div className="row align-items-center cmb-20">

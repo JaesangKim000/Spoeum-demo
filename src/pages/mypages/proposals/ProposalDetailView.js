@@ -87,14 +87,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result?.success === false) throw result
 
-				if(status === 'REFUSE') {
+				if (status === 'REFUSE') {
 					navigate(`/mypages/contract-process/${result?.id}`)
-				} else if(status === 'PROCEEDING') {
+				} else if (status === 'PROCEEDING') {
 					handleAcceptModalModalClose()
 					handleAcceptCompleteModalModalOpen()
 				}
-
-
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
@@ -363,12 +361,6 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 				contractType={proposal?.contract?.contract_type}
 				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}
-			/>
-
-			<ModalAcceptProposal
-				modalVisible={acceptModalVisible}
-				acceptContract={updateProposal}
-				onClose={handleAcceptModalModalClose}
 			/>
 
 			<ModalAcceptProposal
