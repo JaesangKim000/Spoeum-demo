@@ -9,7 +9,7 @@ import {
 } from '../../components'
 import { FETCH_HEADER_OPTIONS, getCurrentYear, isEmpty, useAuthStatus } from '../../utils'
 import { Card } from 'react-bootstrap'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -123,8 +123,8 @@ export const MatchingIndexView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) =>
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: moment(item.startedAt).format('YYYY-MM-DD'),
-						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
+						start: dayjs(item.startedAt).format('YYYY-MM-DD'),
+						end: dayjs(item.endedAt).add(1, 'days').format('YYYY-MM-DD'),
 						color: color(item.type),
 						allDay: true,
 					}

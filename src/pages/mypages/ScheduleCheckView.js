@@ -7,7 +7,7 @@ import {
 	isEmpty,
 	useAuthStatus,
 } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -46,9 +46,9 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 								id: item?.contract?.id,
 								seq: item?.contract?.id,
 								title: item?.tour?.name,
-								start: moment(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: moment(item?.tour?.ended_at)
-									.add('days', 1)
+								start: dayjs(item?.tour?.started_at).format('YYYY-MM-DD'),
+								end: dayjs(item?.tour?.ended_at)
+									.add(1, 'days')
 									.format('YYYY-MM-DD'),
 								purse: item?.purse,
 								color: color(item?.tour?.type),
@@ -61,14 +61,14 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									contractTypes,
 									item?.contract?.contract_type,
 								),
-								start: moment(item?.contracted_at).format('YYYY-MM-DD'),
+								start: dayjs(item?.contracted_at).format('YYYY-MM-DD'),
 								end:
 									item?.contract?.contract_type === 'year_first_half'
-										? moment(serviceConfig?.yearDate)
-												.add('days', 1)
+										? dayjs(serviceConfig?.yearDate)
+												.add(1, 'days')
 												.format('YYYY-MM-DD')
-										: moment(new Date(new Date().getFullYear(), 11, 31))
-												.add('days', 1)
+										: dayjs(new Date(new Date().getFullYear(), 11, 31))
+												.add(1, 'days')
 												.format('YYYY년 MM월 DD일'),
 								color: color(item?.tour?.type),
 								allDay: true,
@@ -143,7 +143,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									{auth?.user?.name || '-'} 님의 일정관리
 								</div>
 								<div className="col-auto fontSize-20 color-greyish-two cmb-10">
-									{moment().format('YYYY-MM-DD')}
+									{dayjs().format('YYYY-MM-DD')}
 								</div>
 							</div>
 						</div>
@@ -183,6 +183,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 										</div>
 									) : (
 										<ScheduleInfo
+											serviceConfig={serviceConfig}
 											userType={auth?.user?.userType}
 											contract={selectedContract}
 											incentives={contractIncentives}

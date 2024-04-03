@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Modal from 'react-bootstrap/Modal'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import {
 	contractStatusTypes,
 	contractTypes,
@@ -189,7 +189,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 											)}
 										</td>
 										<td>
-											{moment(contract?.contract?.created_at).format(
+											{dayjs(contract?.contract?.created_at).format(
 												'YYYY.MM.DD HH:mm:ss',
 											)}
 										</td>
@@ -208,7 +208,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 										</td>
 										<td>
 											{!!contract?.contract_date
-												? moment(contract?.contract?.contract_date).format(
+												? dayjs(contract?.contract?.contracted_at).format(
 														'YYYY.MM.DD HH:mm:ss',
 												  )
 												: '-'}

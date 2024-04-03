@@ -10,7 +10,7 @@ import {
 	parseStringToBool,
 	useAuthStatus,
 } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import Modal from 'react-bootstrap/Modal'
 
 export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
@@ -251,7 +251,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					<div className="fontSize-20 font-R00 color-greyish-two">{}</div>
 					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-						{moment(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
+						{dayjs(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
 						{offer?.user?.name} {offer?.user?.user_type !=='agency' && `(${offer?.user?.first_name} ${offer?.user?.last_name})`}
 					</div>
 					<p className="form_title cmt-10">기본정보</p>
@@ -272,8 +272,8 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										{moment(offer?.tour[0]?.started_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(offer?.tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}{' '}
+										{dayjs(offer?.tour[0]?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{dayjs(offer?.tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}{' '}
 										총 {offer?.tour?.length}경기
 										<button
 											className="btn btn-light form_titleSubButton text-nowrap"
@@ -386,7 +386,7 @@ const ModalApplyOffer = ({ modalVisible, applyOffer, onClose, ...props }) => {
 						id="request_agree"
 						checked={agreeChecked}
 						onClick={onClickAgreeCheck}
-						className="d-none request_checkbox cmb-30"
+						className="d-none request_checkbox"
 					/>
 					<label htmlFor="request_agree" className="w-100">
 						<div className="row align-items-center cmb-20">

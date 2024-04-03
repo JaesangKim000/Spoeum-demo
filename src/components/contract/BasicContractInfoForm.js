@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { formattingPrice, updateFormInput } from '../../utils'
 import { useStateMachine } from 'little-state-machine'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 	const { actions, state } = useStateMachine({ updateFormInput })
@@ -68,11 +68,11 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 								<p>
 									<span></span>
 									<span className="text-nowrap me-1">
-										{moment(state?.offerInput?.tours?.[0]?.start).format(
+										{dayjs(state?.offerInput?.tours?.[0]?.start).format(
 											'YYYY-MM-DD',
 										)}{' '}
 										~{' '}
-										{moment(state?.offerInput?.tours?.at(-1)?.end).format(
+										{dayjs(state?.offerInput?.tours?.at(-1)?.end).format(
 											'YYYY-MM-DD',
 										)}
 									</span>

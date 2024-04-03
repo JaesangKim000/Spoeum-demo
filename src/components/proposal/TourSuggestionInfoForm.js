@@ -9,7 +9,7 @@ import {
 	updateFormInput,
 } from '../../utils'
 import { useStateMachine } from 'little-state-machine'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 // 투어캐디 === User || Target
 export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, ...props }) => {
@@ -148,11 +148,11 @@ export const TourSuggestionInfoForm = ({ serviceFeePercentages, createContract, 
 									id="contractTotal">
 									<p>
 										<span className="text-nowrap me-1">
-											{moment(state.contractInput?.tours[0].start).format(
+											{dayjs(state.contractInput?.tours[0].start).format(
 												'YYYY-MM-DD',
 											)}{' '}
 											~{' '}
-											{moment(
+											{dayjs(
 												state.contractInput?.tours?.slice(-1)[0].end,
 											).format('YYYY-MM-DD')}
 										</span>

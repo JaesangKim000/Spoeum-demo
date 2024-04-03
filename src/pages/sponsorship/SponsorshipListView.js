@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { Tab, Nav, Modal, Card } from 'react-bootstrap'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 import { isEmpty, REG_PHONE } from '../../utils'
 import { MessageModal } from '../../components'
 
@@ -215,7 +215,7 @@ export const SponsorshipListView = ({ API_ENDPOINT, ...props }) => {
 													</th>
 													<th>{item?.title}</th>
 													<th>
-														{moment(item?.created_at).format(
+														{dayjs(item?.created_at).format(
 															'YYYY-MM-DD HH:mm:ss',
 														)}
 													</th>

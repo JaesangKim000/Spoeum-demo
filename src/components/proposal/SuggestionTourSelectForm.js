@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { formattingPrice } from '../../utils'
 import { Calendar } from '../Calendar'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...props }) => {
 	const [filteredTours, setFilteredTours] = useState([])
@@ -24,8 +24,8 @@ export const SuggestionTourSelectForm = ({ contractType, tours, onSubmit, ...pro
 				id: item.id,
 				seq: item.id,
 				title: item.name,
-				start: moment(item.startedAt).format('YYYY-MM-DD'),
-				end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
+				start: dayjs(item.startedAt).format('YYYY-MM-DD'),
+				end: dayjs(item.endedAt).add(1, 'days').format('YYYY-MM-DD'),
 				purse: item.purse,
 				color: color(item.type),
 			}
@@ -216,8 +216,8 @@ const TourItem = ({ contractType, tour, register, ...props }) => {
 						<div className="d-flex">
 							<div className="indexScheduleBoardDateLeftBar"></div>
 							<p className="indexScheduleBoardDate">
-								{moment(tour?.start).format('YYYY-MM-DD')} ~{' '}
-								{moment(tour?.end).format('YYYY-MM-DD')}
+								{dayjs(tour?.start).format('YYYY-MM-DD')} ~{' '}
+								{dayjs(tour?.end).format('YYYY-MM-DD')}
 							</p>
 						</div>
 						<p className="indexScheduleBoardTitle">{tour?.title}</p>

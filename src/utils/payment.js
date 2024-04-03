@@ -1,6 +1,6 @@
 import CryptoJS from 'crypto-js'
 
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -46,8 +46,8 @@ export const getPktHash = (
 }
 
 export const getCardOption = (paymentId, product) => {
-	const trdDt = moment().format('YYYYMMDD')
-	const trdTm = moment().format('HHmmss')
+	const trdDt = dayjs().format('YYYYMMDD')
+	const trdTm = dayjs().format('HHmmss')
 	const hash = getPktHash(
 		{
 			mchtId: 'nxca_jt_il',
