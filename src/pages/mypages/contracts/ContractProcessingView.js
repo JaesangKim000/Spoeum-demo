@@ -208,7 +208,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 										</td>
 										<td>
 											{!!contract?.contract_date
-												? dayjs(contract?.contract?.contract_date).format(
+												? dayjs(contract?.contract?.contracted_at).format(
 														'YYYY.MM.DD HH:mm:ss',
 												  )
 												: '-'}
