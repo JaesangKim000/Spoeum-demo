@@ -1,6 +1,12 @@
 import React, { useState } from 'react'
 import { ModalContractCancelModal } from './ModalContractCancelModal'
-import { contractTypes, formattingPrice, getCurrentYear, getMatchTypeOptions } from '../../utils'
+import {
+	contractTypes,
+	formattingPrice,
+	getCurrentYear,
+	getMatchTypeOptions,
+	isEmpty,
+} from '../../utils'
 import moment from 'moment'
 
 export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, ...props }) => {
@@ -12,7 +18,7 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 		setContractCancelModelVisible(true)
 	}
 	const onCloseCancelModal = () => {
-		setContractCancelModelVisible(true)
+		setContractCancelModelVisible(false)
 	}
 
 	return (
@@ -179,14 +185,23 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 								</span>
 							</p>
 						</div>
+
+						<p className="fontSize-20 color-greyish-brown cmd-30">경기 결과</p>
+
+						<div className="w-100 border-bottom cmb-30"></div>
+						<div className="d-flex align-items-start cmb-15">
+							{isEmpty(contract?.contract?.ranking) ? (
+								<p className="fontSize-16 neoL00_16_greyish-two">
+									대회 결과 발표 전 입니다
+								</p>
+							) : (
+								<p className="fontSize-16 neoL00_16_greyish-two">
+									{contract?.contract?.ranking}
+								</p>
+							)}
+						</div>
 					</React.Fragment>
 				)}
-				<p className="fontSize-20 color-greyish-brown cmd-30">경기 결과</p>
-
-				<div className="w-100 border-bottom cmb-30"></div>
-				<div className="d-flex align-items-start cmb-15">
-					<p className="fontSize-16 neoL00_16_greyish-two">대회 결과 발표 전 입니다</p>
-				</div>
 
 				{contract?.contract?.contract_status === 'PROCEEDING' && (
 					<div
@@ -200,12 +215,26 @@ export const ScheduleInfo = ({ userType, contract, incentives, cancelContract, .
 						</button>
 					</div>
 				)}
+
+				{contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
+					<div
+						className="d-flex justify-content-center cmb-20"
+						id="cancleBox"
+						style={{ display: 'block' }}>
+						<button
+							className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
+							onClick={onOpenCancelModal}>
+							계약 취소 요청 수락하기
+						</button>
+					</div>
+				)}
 			</div>
 
 			<ModalContractCancelModal
 				modalVisible={contractCancelModelVisible}
 				userType={userType}
 				contractId={contract?.id}
+				contractStatus={contract?.contract?.contract_status}
 				cancelContract={cancelContract}
 				onClose={onCloseCancelModal}
 			/>

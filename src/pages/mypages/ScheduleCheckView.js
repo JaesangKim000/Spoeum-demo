@@ -95,8 +95,8 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const cancelContract = (contractId) => async (event) => {
-		await fetch(`${API_ENDPOINT}/contract/contract/update/${contractId}/CANCEL`, {
+	const cancelContract = (contractId, updatedStatus) => async (event) => {
+		await fetch(`${API_ENDPOINT}/contract/contract/update/${contractId}/${updatedStatus}`, {
 			method: 'PATCH',
 			headers: FETCH_HEADER_OPTIONS,
 		})
