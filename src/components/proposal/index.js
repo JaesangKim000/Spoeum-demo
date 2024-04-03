@@ -7,5 +7,6 @@ export * from './SuggestionAnnualTypeSelectForm'
 export * from './AnnualSuggestionInfoForm'
 
 export * from './ModalAcceptProposal'
+export * from './ModalCompleteAcceptProposal'
 export * from './ModalSuggestionForm'
 export * from './ModalHouseCaddieSuggestionForm'
