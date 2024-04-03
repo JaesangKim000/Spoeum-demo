@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
 import { Modal, Card } from 'react-bootstrap'
 import {
 	contractTypes,
@@ -11,8 +10,13 @@ import {
 	useAuthStatus,
 	userTypes,
 } from '../../../utils'
-import { ContractInfo, ModalAcceptProposal, ModalSuggestionForm } from '../../../components'
-import moment from 'moment'
+import {
+	ContractInfo,
+	ModalAcceptProposal,
+	ModalCompleteAcceptProposal,
+	ModalSuggestionForm,
+} from '../../../components'
+import dayjs from 'dayjs'
 
 export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -25,9 +29,10 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 	const [proposalIncentives, setProposalIncentives] = useState([])
 
 	const [refusalModalVisible, setRefusalModalVisible] = useState(false)
-	const [acceptModalVisible, setAcceptModalVisible] = useState(false)
 	const [suggestionModalVisible, setSuggestionModalVisible] = useState(false)
 	const [suggestionFields, setSuggestionFields] = useState({})
+	const [acceptModalVisible, setAcceptModalVisible] = useState(false)
+	const [acceptCompleteModalVisible, setAcceptCompleteModalVisible] = useState(false)
 
 	useEffect(() => {
 		Promise.all([fetchProposal(), fetchProposalIncentives(proposalId)]).then()
@@ -82,7 +87,12 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 
 				if (result?.success === false) throw result
 
-				navigate(`/mypages/contract-process/${result?.id}`)
+				if (status === 'REFUSE') {
+					navigate(`/mypages/contract-process/${result?.id}`)
+				} else if (status === 'PROCEEDING') {
+					handleAcceptModalModalClose()
+					handleAcceptCompleteModalModalOpen()
+				}
 			})
 			.catch((error) => {
 				// TODO : 에러메세지 관련 안내창 출력
@@ -213,13 +223,17 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 		setSuggestionModalVisible(false)
 	}
 
+	const handleRefuseModalOpen = () => setRefusalModalVisible(true)
+
+	const handleRefuseModalClose = () => setRefusalModalVisible(false)
+
 	const handleAcceptModalModalOpen = () => setAcceptModalVisible(true)
 
 	const handleAcceptModalModalClose = () => setAcceptModalVisible(false)
 
-	const handleRefuseModalOpen = () => setRefusalModalVisible(true)
+	const handleAcceptCompleteModalModalOpen = () => setAcceptCompleteModalVisible(true)
 
-	const handleRefuseModalClose = () => setRefusalModalVisible(false)
+	const handleAcceptCompleteModalModalClose = () => setAcceptCompleteModalVisible(false)
 
 	return (
 		<div className="wrap notice_page form_page">
@@ -245,7 +259,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 								})`}
 						</div>
 						<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-							{moment(proposal?.contract?.created_at).format('YYYY-MM-DD')}
+							{dayjs(proposal?.contract?.created_at).format('YYYY-MM-DD')}
 						</div>
 					</div>
 
@@ -269,8 +283,8 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 										계약기간
 									</div>
 									<div className="col-12 col-md-auto">
-										{moment(proposal?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
-										{moment(proposal?.tour?.ended_at).format('YYYY-MM-DD')} 총
+										{dayjs(proposal?.tour?.started_at).format('YYYY-MM-DD')} ~{' '}
+										{dayjs(proposal?.tour?.ended_at).format('YYYY-MM-DD')} 총
 										1경기
 										<br />
 										{proposal?.tour?.name}
@@ -310,7 +324,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 									<div className="col-6">
 										<button
 											disabled={proposal?.contract?.contract_status !== 'PRE'}
-											className="btn btn-primary nextPageButton"
+											className="btn btn-success nextPageButton"
 											onClick={handleSuggestionModalModalOpen}>
 											다른 조건으로 제안하기
 										</button>
@@ -323,7 +337,7 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 									}`}>
 									<button
 										disabled={proposal?.contract?.contract_status !== 'PRE'}
-										className="btn btn-success nextPageButton"
+										className="btn btn-dark nextPageButton"
 										onClick={handleAcceptModalModalOpen}>
 										현재 조건으로 수락하기
 									</button>
@@ -340,12 +354,6 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 				onClose={handleRefuseModalClose}
 			/>
 
-			<ModalAcceptProposal
-				modalVisible={acceptModalVisible}
-				acceptContract={updateProposal}
-				onClose={handleAcceptModalModalClose}
-			/>
-
 			<ModalSuggestionForm
 				modalVisible={suggestionModalVisible}
 				modalTitle="다른 조건으로 제안하기"
@@ -353,6 +361,17 @@ export const ProposalDetailView = ({ API_ENDPOINT, ...props }) => {
 				contractType={proposal?.contract?.contract_type}
 				createContractList={createContractList}
 				onClose={handleSuggestionModalModalClose}
+			/>
+
+			<ModalAcceptProposal
+				modalVisible={acceptModalVisible}
+				acceptContract={updateProposal}
+				onClose={handleAcceptModalModalClose}
+			/>
+
+			<ModalCompleteAcceptProposal
+				modalVisible={acceptCompleteModalVisible}
+				onClose={handleAcceptCompleteModalModalClose}
 			/>
 		</div>
 	)

@@ -1,6 +1,6 @@
 import React from 'react'
 import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, ...props }) => {
 	return (
@@ -26,11 +26,11 @@ export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, 
 				<li>
 					<b>본건 업무의 대상:</b>
 					{/* TODO */}
-					{moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터{' '}
+					{dayjs(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터{' '}
 					{contract?.contract_type === 'year_first_half' &&
-						moment(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
+						dayjs(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
 					{contract?.contract_type === 'year_second_half' &&
-						moment(new Date(new Date().getFullYear(), 11, 31)).format(
+						dayjs(new Date(new Date().getFullYear(), 11, 31)).format(
 							'YYYY년 MM월 DD일',
 						)}
 					까지의 대회 (이하 ‘대회’라 한다. 장기계약, 연계약의 경우 2개 이상의 대회가
@@ -70,11 +70,11 @@ export const YearContractDocs = ({ contract, contractIncentives, serviceConfig, 
 			</p>
 			<p className="ms-3 mb-5">
 				{/* TODO */}
-				<b>대회기간:</b> {moment(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터
+				<b>대회기간:</b> {dayjs(contract?.contracted_at).format('YYYY년 MM월 DD일')}부터
 				{contract?.contract_type === 'year_first_half' &&
-					moment(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
+					dayjs(serviceConfig?.yearDate).format('YYYY년 MM월 DD일')}
 				{contract?.contract_type === 'year_second_half' &&
-					moment(new Date(new Date().getFullYear(), 11, 31)).format(
+					dayjs(new Date(new Date().getFullYear(), 11, 31)).format(
 						'YYYY년 MM월 DD일',
 					)}{' '}
 				까지의 대회

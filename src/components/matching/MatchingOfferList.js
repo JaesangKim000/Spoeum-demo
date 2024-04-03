@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from 'react-bootstrap'
 import { contractTypes, formattingPrice, getMatchTypeOptions } from '../../utils'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 
 export const MatchingOfferList = ({ offers, ...props }) => {
 	return (
@@ -21,7 +21,7 @@ export const MatchingOfferList = ({ offers, ...props }) => {
 								<div className="row cmb-10">
 									<div className="col-12 col-md-8 cmb-10">
 										<p className="fontSize-14 font-R00 color-greyish-two">
-											{moment(offer?.offer?.created_at).format('YYYY-MM-DD')}
+											{dayjs(offer?.offer?.created_at).format('YYYY-MM-DD')}
 										</p>
 										<p className="fontSize-14 font-R00 color-greyish-two">
 											{offer?.user?.name}

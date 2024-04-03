@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useStateMachine } from 'little-state-machine'
 import { contractTypes, formattingPrice, getMatchTypeOptions, updateFormInput } from '../../utils'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 
 export const AnnualContractInfoForm = ({ serviceConfig, onSubmit, ...props }) => {
 	const { state } = useStateMachine({ updateFormInput })
@@ -53,9 +53,9 @@ export const AnnualContractInfoForm = ({ serviceConfig, onSubmit, ...props }) =>
 									<span className="text-nowrap me-1">
 										(계약일 ~{' '}
 										{state?.offerInput?.contractType === 'year_first_half' &&
-											moment(serviceConfig?.yearDate).format('YYYY.MM.DD')}
+											dayjs(serviceConfig?.yearDate).format('YYYY.MM.DD')}
 										{state?.offerInput?.contractType === 'year_second_half' &&
-											moment(
+											dayjs(
 												new Date(new Date().getFullYear(), 11, 31),
 											).format('YYYY.MM.DD')}
 										)

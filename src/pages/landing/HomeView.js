@@ -4,7 +4,7 @@ import { useAuthStatus } from '../../utils'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
-import moment from "moment/moment";
+import dayjs from "dayjs";
 
 export const HomeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -38,8 +38,8 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 						id: item.id,
 						seq: item.id,
 						title: item.name,
-						start: moment(item.startedAt).format('YYYY-MM-DD'),
-						end: moment(item.endedAt).add('days', 1).format('YYYY-MM-DD'),
+						start: dayjs(item.startedAt).format('YYYY-MM-DD'),
+						end: dayjs(item.endedAt).add(1, 'days').format('YYYY-MM-DD'),
 						color: color(item.type),
 					}
 				})

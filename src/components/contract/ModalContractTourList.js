@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { formattingPrice } from '../../utils'
 
 export const ModalContractTourList = ({ modalVisible, tours = [], onClose, ...props }) => {
@@ -36,8 +36,8 @@ export const ModalContractTourList = ({ modalVisible, tours = [], onClose, ...pr
 							<div className="d-flex">
 								<div className="indexScheduleBoardDateLeftBar"></div>
 								<p className="indexScheduleBoardDate">
-									{moment(item?.started_at).format('YYYY-MM-DD')} ~
-									{moment(item?.ended_at).format('YYYY-MM-DD')}
+									{dayjs(item?.started_at).format('YYYY-MM-DD')} ~
+									{dayjs(item?.ended_at).format('YYYY-MM-DD')}
 								</p>
 							</div>
 							<p className="indexScheduleBoardTitle">{item?.name}</p>

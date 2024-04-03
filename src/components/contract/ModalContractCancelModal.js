@@ -31,7 +31,7 @@ export const ModalContractCancelModal = ({
 			show={modalVisible}
 			onHide={onClose}>
 			<Modal.Header className="border-0">
-				{['tourPro', 'agency'].includes(userType) && (
+				{contractStatus === 'PROCEEDING' && (
 					<p
 						id="staticBackdropLabel"
 						className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
@@ -39,11 +39,11 @@ export const ModalContractCancelModal = ({
 					</p>
 				)}
 
-				{['tourCaddie', 'houseCaddie'].includes(userType) && (
+				{contractStatus === 'CANCEL_REQUEST' && (
 					<p
 						id="staticBackdropLabel"
 						className="modal-title w-100 fontSize-25 color-greyish-brown font-M00 text-center">
-						계약 취소 확인
+						계약 취소 요청 확인
 					</p>
 				)}
 				<button type="button" className="btn-close" onClick={onClose} />

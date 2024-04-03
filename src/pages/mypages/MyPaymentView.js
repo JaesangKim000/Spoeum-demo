@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, useAuthStatus } from '../../utils'
-import moment from "moment";
+import dayjs from "dayjs";
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -150,7 +150,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 									<tr>
 										<th>포인트 충전</th>
 										<th>
-											{moment(item?.created_at).format('YYYY-MM-DD HH:mm:ss')}
+											{dayjs(item?.created_at).format('YYYY-MM-DD HH:mm:ss')}
 										</th>
 										<th></th>
 										<th>구매</th>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { contractTypes, formattingPrice, getMatchTypeOptions, useAuthStatus } from '../../utils'
 
 export const RecruitListView = ({ API_ENDPOINT, ...props }) => {
@@ -101,13 +101,13 @@ const OfferListCard = ({ offer, ...props }) => {
 			<div className="row cmb-10">
 				<div className="col-12 col-md-8 cmb-10">
 					<p className="fontSize-14 font-R00 color-greyish-two">
-						{moment(offerInfo?.created_at).format('YYYY-MM-DD')}
+						{dayjs(offerInfo?.created_at).format('YYYY-MM-DD')}
 					</p>
 					<p className="fontSize-14 font-R00 color-greyish-two">{user?.name}</p>
 					<p className="fontSize-20 font-M00">{offerInfo?.post_title}</p>
 					<p className="fontSize-16 font-R00 color-greyish-two">
-						{moment(tour?.at(0)?.started_at).format('YYYY-MM-DD')} ~{' '}
-						{moment(tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}
+						{dayjs(tour?.at(0)?.started_at).format('YYYY-MM-DD')} ~{' '}
+						{dayjs(tour?.at(-1)?.ended_at).format('YYYY-MM-DD')}
 						{['single', 'long_term'].includes(offerInfo?.contract_type) && (
 							<span style={{ marginLeft: '4px' }}>
 								(총 {tour?.length || 0}

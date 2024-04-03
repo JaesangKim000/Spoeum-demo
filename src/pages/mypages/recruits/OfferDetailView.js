@@ -11,7 +11,7 @@ import {
 	useAuthStatus,
 	userTypes,
 } from '../../../utils'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 import { Card } from 'react-bootstrap'
 
 export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
@@ -114,7 +114,7 @@ export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 								{offer?.offer?.post_title}
 							</div>
 							<div className="col-auto fontSize-20 color-greyish-two cmb-10">
-								{moment(offer?.offer?.created_at).format('YYYY-MM-DD')}
+								{dayjs(offer?.offer?.created_at).format('YYYY-MM-DD')}
 							</div>
 						</div>
 						{auth?.user?.id === offer?.offer?.user_id && (
@@ -168,11 +168,11 @@ export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 													계약기간
 												</div>
 												<div className="col-12 col-md-auto">
-													{moment(offer?.tour[0]?.started_at).format(
+													{dayjs(offer?.tour[0]?.started_at).format(
 														'YYYY-MM-DD',
 													)}{' '}
 													~{' '}
-													{moment(offer?.tour?.at(-1)?.ended_at).format(
+													{dayjs(offer?.tour?.at(-1)?.ended_at).format(
 														'YYYY-MM-DD',
 													)}{' '}
 													총 {offer?.tour?.length}경기

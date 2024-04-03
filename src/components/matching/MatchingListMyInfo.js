@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Accordion, Card } from 'react-bootstrap'
 import { formattingPrice, getCurrentYear, isEmpty } from '../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, contract, selectedTour, ...props }) => {
 	const currentYear = getCurrentYear()
@@ -133,9 +133,9 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, contract, selectedTou
 										<p className="neoM00_16_greyish-brown ms-4">
 											{selectedTour?.title}
 											<br />
-											{moment(selectedTour?.start).format(
+											{dayjs(selectedTour?.start).format(
 												'YYYY. MM. DD',
-											)}~{moment(selectedTour?.end).subtract("day", 1).format('YYYY. MM. DD')}
+											)}~{dayjs(selectedTour?.end).subtract("day", 1).format('YYYY. MM. DD')}
 										</p>
 									</div>
 									<div className="d-flex align-items-center">

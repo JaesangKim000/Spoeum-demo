@@ -3,7 +3,7 @@ import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
 import { Link, useSearchParams } from 'react-router-dom'
 import { contractTypes, getMatchTypeOptions, useAuthStatus } from '../../../utils'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const OfferListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -151,7 +151,7 @@ const OfferCard = ({ offer, ...props }) => {
 				<div className="col-12">
 					<div className="border bg-white-two">
 						<div className="text-center pt-3 fontSize-16 color-greyish-two">
-							{moment(offer?.created_at).format('YYYY-MM-DD')}
+							{dayjs(offer?.created_at).format('YYYY-MM-DD')}
 						</div>
 						<div className="row align-items-center">
 							<div className="col-auto w-100 text-center">
@@ -181,7 +181,7 @@ const ApplyCard = ({ apply, ...props }) => {
 				<div className="col-12">
 					<div className="border bg-white-two">
 						<div className="text-center pt-3 fontSize-16 color-greyish-two">
-							{moment(apply?.post?.created_at).format('YYYY-MM-DD')}
+							{dayjs(apply?.post?.created_at).format('YYYY-MM-DD')}
 						</div>
 						<div className="row align-items-center">
 							<div className="col-auto w-100 text-center">

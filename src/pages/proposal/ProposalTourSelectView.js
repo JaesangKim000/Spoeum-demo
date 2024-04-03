@@ -3,7 +3,7 @@ import { useStateMachine } from 'little-state-machine'
 import { SuggestionTourSelectForm } from '../../components'
 import { getToday, updateFormInput } from '../../utils'
 import { useNavigate } from 'react-router-dom'
-import moment from 'moment/moment'
+import dayjs from 'dayjs'
 
 export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -39,7 +39,7 @@ export const ProposalTourSelectView = ({ API_ENDPOINT, ...props }) => {
 				}
 
 				const today = getToday()
-				const tours = result?.filter((item) => moment(item?.startedAt).isAfter(today))
+				const tours = result?.filter((item) => dayjs(item?.startedAt).isAfter(today))
 
 				setTours(tours)
 			})
