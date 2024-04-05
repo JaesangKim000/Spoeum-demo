@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import dayjs from 'dayjs'
-import { contractTypes, formattingPrice, getMatchTypeOptions, userTypes } from '../../utils'
+import {contractTypes, formattingPrice, getMatchTypeOptions, isEmpty, userTypes} from '../../utils'
 import { Card, CardBody } from 'react-bootstrap'
 
 export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => {
@@ -32,7 +32,7 @@ export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => 
 				<div className="d-flex">
 					<Card.Img
 						src={
-							!!user?.profile_type
+							!isEmpty(userInfo?.profile_type)
 								? PROFILE_BUCKET + userInfo?.id + '.' + userInfo?.profile_type
 								: `/images/noImg.png`
 						}
