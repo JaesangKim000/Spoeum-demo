@@ -42,14 +42,15 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 					?.filter((item) => item?.contract?.contract_status === 'PROCEEDING')
 					?.map((item) => {
 						if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
+							const startedAt = item?.tour?.started_at?.substring(0, 10)
+							const endedAt = item?.tour?.ended_at?.substring(0, 10)
+
 							return {
 								id: item?.contract?.id,
 								seq: item?.contract?.id,
 								title: item?.tour?.name,
-								start: dayjs(item?.tour?.started_at).format('YYYY-MM-DD'),
-								end: dayjs(item?.tour?.ended_at)
-									.add(1, 'days')
-									.format('YYYY-MM-DD'),
+								start: dayjs(startedAt).format('YYYY-MM-DD'),
+								end: dayjs(endedAt).add(1, 'days').format('YYYY-MM-DD'),
 								purse: item?.purse,
 								color: color(item?.tour?.type),
 							}
