@@ -4,12 +4,20 @@ import {
 	contractTypes,
 	formattingPrice,
 	getCurrentYear,
-	getMatchTypeOptions, getToday,
+	getMatchTypeOptions,
+	getToday,
 	isEmpty,
 } from '../../utils'
 import dayjs from 'dayjs'
 
-export const ScheduleInfo = ({ serviceConfig={serviceConfig}, userType, contract, incentives, cancelContract, ...props }) => {
+export const ScheduleInfo = ({
+	serviceConfig = { serviceConfig },
+	userType,
+	contract,
+	incentives,
+	cancelContract,
+	...props
+}) => {
 	const [contractCancelModelVisible, setContractCancelModelVisible] = useState(false)
 
 	const currentYear = getCurrentYear()
@@ -21,7 +29,11 @@ export const ScheduleInfo = ({ serviceConfig={serviceConfig}, userType, contract
 		setContractCancelModelVisible(false)
 	}
 
-	const isStartedTour = ['single', 'long_term'].includes(contract?.contract?.contract_type) ? dayjs(contract?.tour?.started_at).isBefore(getToday()) : dayjs(serviceConfig?.yearDate).isBefore(getToday())
+	const isStartedTour = ['single', 'long_term'].includes(contract?.contract?.contract_type)
+		? dayjs(getToday()).isBefore(contract?.tour?.started_at)
+		: dayjs(getToday()).isBefore(serviceConfig?.yearDate)
+
+	console.log(isStartedTour)
 
 	return (
 		<div className="card">
