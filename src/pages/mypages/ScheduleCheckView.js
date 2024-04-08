@@ -95,7 +95,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 			})
 	}
 
-	const cancelContract = (contractId, updatedStatus) => async (event) => {
+	const cancelContract = async (contractId, updatedStatus) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/update/${contractId}/${updatedStatus}`, {
 			method: 'PATCH',
 			headers: FETCH_HEADER_OPTIONS,
@@ -106,6 +106,8 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error(result.message)
 				}
+
+				await fetchContracts()
 			})
 			.catch((errors) => {
 				console.log(errors)

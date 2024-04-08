@@ -173,6 +173,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 									<th>상태</th>
 									<th>날짜</th>
 									<th>계약종류</th>
+									<th>계약대회</th>
 									<th>계약상대</th>
 									<th>계약 승인일</th>
 								</tr>
@@ -199,6 +200,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 												contract?.contract?.contract_type,
 											)}
 										</td>
+										<td>{contract?.tour?.name || '-'}</td>
 										<td>
 											{auth?.user?.id === contract?.contract?.user_id &&
 												contract?.targetUser?.name}
@@ -207,7 +209,7 @@ export const ContractProcessingView = ({ API_ENDPOINT, ...props }) => {
 												contract?.user?.name}
 										</td>
 										<td>
-											{!!contract?.contract_date
+											{!!contract?.contract?.contracted_at
 												? dayjs(contract?.contract?.contracted_at).format(
 														'YYYY.MM.DD HH:mm:ss',
 												  )
