@@ -33,7 +33,7 @@ export const ScheduleInfo = ({
 		? dayjs(getToday()).isBefore(contract?.tour?.started_at)
 		: dayjs(getToday()).isBefore(serviceConfig?.yearDate)
 
-	console.log(isStartedTour)
+	console.log(contract?.contract?.contract_status)
 
 	return (
 		<div className="card">

@@ -106,6 +106,8 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error(result.message)
 				}
+
+				await fetchContracts()
 			})
 			.catch((errors) => {
 				console.log(errors)
