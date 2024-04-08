@@ -114,6 +114,13 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				setSelectedContract({})
 
 				await fetchContracts()
+
+				const selectedContract = contracts?.find(
+					(item) => item?.contract?.id === result?.id,
+				)
+				await fetchContractIncentives(result?.id)
+
+				setSelectedContract(selectedContract)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -138,6 +145,13 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				setSelectedContract({})
 
 				await fetchContracts()
+
+				const selectedContract = contracts?.find(
+					(item) => item?.contract?.id === result?.id,
+				)
+				await fetchContractIncentives(result?.id)
+
+				setSelectedContract(selectedContract)
 			})
 			.catch((errors) => {
 				console.log(errors)
