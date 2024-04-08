@@ -172,6 +172,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 
 	const onClickEvent = async (info) => {
 		const selectedEventId = info?.event?.id
+
 		const selectedContract = contracts?.find((item) => item?.contract?.id === selectedEventId)
 
 		await fetchContractIncentives(selectedEventId)
@@ -231,7 +232,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									) : (
 										<ScheduleInfo
 											serviceConfig={serviceConfig}
-											userId={auth?.user?.userId}
+											userId={auth?.user?.id}
 											userType={auth?.user?.userType}
 											contract={selectedContract}
 											incentives={contractIncentives}
