@@ -19,6 +19,11 @@ export const ModalContractCancelModal = ({
 		}
 	}, [modalVisible])
 
+	const onCancelContract = () => {
+		cancelContract(contractId, updatedStatus)
+		onClose()
+	}
+
 	return (
 		<Modal
 			id="challengeCancelModal"
@@ -104,7 +109,7 @@ export const ModalContractCancelModal = ({
 					type="button"
 					id="canclebtn"
 					className="btn btn-danger pb-2 pt-2 w-100 cmb-20"
-					onClick={cancelContract(contractId, updatedStatus)}>
+					onClick={onCancelContract}>
 					예, 계약을 취소 합니다.
 				</button>
 				<button
