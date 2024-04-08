@@ -247,7 +247,7 @@ export const ScheduleInfo = ({
 			<ModalContractCancelModal
 				modalVisible={contractCancelModelVisible}
 				userType={userType}
-				contractId={contract?.id}
+				contractId={contract?.contract?.id}
 				contractStatus={contract?.contract?.contract_status}
 				cancelContract={cancelContract}
 				onClose={onCloseCancelModal}
