@@ -17,6 +17,7 @@ export const contractStatusTypes = [
 	{ label: '계약전', value: 'PRE' },
 	{ label: '계약거절', value: 'REFUSE' },
 	{ label: '계약중', value: 'PROCEEDING' },
+	{ label: '계약취소요청', value: 'CANCEL_REQUEST' },
 	{ label: '계약취소', value: 'CANCEL' },
 	{ label: '미입금', value: 'NOTPAY' },
 	{ label: '입금완료', value: 'END' },
