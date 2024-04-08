@@ -39,7 +39,11 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				}
 
 				const events = result
-					?.filter((item) => item?.contract?.contract_status === 'PROCEEDING')
+					?.filter(
+						(item) =>
+							item?.contract?.contract_status === 'PROCEEDING' ||
+							item?.contract?.contract_status === 'CANCEL_REQUEST',
+					)
 					?.map((item) => {
 						if (['single', 'long_term'].includes(item?.contract?.contract_type)) {
 							const startedAt = item?.tour?.started_at?.substring(0, 10)
@@ -106,6 +110,32 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error(result.message)
 				}
+
+				setSelectedContract({})
+
+				await fetchContracts()
+			})
+			.catch((errors) => {
+				console.log(errors)
+			})
+	}
+
+	const cancelRequestContract = async (contractId, updatedStatus) => {
+		await fetch(
+			`${API_ENDPOINT}/contract/contract/rejact/${contractId}/${updatedStatus}/${auth?.user?.id}`,
+			{
+				method: 'PATCH',
+				headers: FETCH_HEADER_OPTIONS,
+			},
+		)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) {
+					throw new Error(result.message)
+				}
+
+				setSelectedContract({})
 
 				await fetchContracts()
 			})
@@ -187,9 +217,11 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 									) : (
 										<ScheduleInfo
 											serviceConfig={serviceConfig}
+											userId={auth?.user?.userId}
 											userType={auth?.user?.userType}
 											contract={selectedContract}
 											incentives={contractIncentives}
+											cancelRequestContract={cancelRequestContract}
 											cancelContract={cancelContract}
 										/>
 									)}

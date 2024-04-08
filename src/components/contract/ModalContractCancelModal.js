@@ -6,6 +6,7 @@ export const ModalContractCancelModal = ({
 	userType,
 	contractStatus,
 	contractId,
+	cancelRequestContract,
 	cancelContract,
 	onClose,
 	...props
@@ -20,7 +21,9 @@ export const ModalContractCancelModal = ({
 	}, [modalVisible])
 
 	const onCancelContract = () => {
-		cancelContract(contractId, updatedStatus)
+		if (contractStatus === 'PROCEEDING') cancelRequestContract(contractId, updatedStatus)
+		else if (contractStatus === 'CANCEL_REQUEST') cancelContract(contractId, updatedStatus)
+
 		onClose()
 	}
 
