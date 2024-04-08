@@ -11,10 +11,12 @@ import {
 import dayjs from 'dayjs'
 
 export const ScheduleInfo = ({
-	serviceConfig = { serviceConfig },
+	serviceConfig,
+	userId,
 	userType,
 	contract,
 	incentives,
+	cancelRequestContract,
 	cancelContract,
 	...props
 }) => {
@@ -32,8 +34,6 @@ export const ScheduleInfo = ({
 	const isStartedTour = ['single', 'long_term'].includes(contract?.contract?.contract_type)
 		? dayjs(getToday()).isBefore(contract?.tour?.started_at)
 		: dayjs(getToday()).isBefore(serviceConfig?.yearDate)
-
-	console.log(contract?.contract?.contract_status)
 
 	return (
 		<div className="card">
@@ -96,13 +96,12 @@ export const ScheduleInfo = ({
 						contract?.contract?.contract_type,
 					) && (
 						<p className="neoM00_16_greyish-brown ms-4">
+							{dayjs(contract?.contract?.contracted_at).format('YYYY-MM-DD')} ~{' '}
 							{contract?.contract?.contract_type === 'year_first_half'
-								? '계약일'
-								: '상반기 대회 종료일'}{' '}
-							~{' '}
-							{contract?.contract?.contract_type === 'year_second_half'
-								? '하반기 대회 종료일'
-								: '계약일'}
+								? dayjs(serviceConfig?.yearDate).format('YYYY-MM-DD')
+								: dayjs(new Date(new Date().getFullYear(), 11, 31)).format(
+										'YYYY년 MM월 DD일',
+								  )}
 						</p>
 					)}
 				</div>
@@ -230,18 +229,20 @@ export const ScheduleInfo = ({
 					</div>
 				)}
 
-				{isStartedTour && contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
-					<div
-						className="d-flex justify-content-center cmb-20"
-						id="cancleBox"
-						style={{ display: 'block' }}>
-						<button
-							className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
-							onClick={onOpenCancelModal}>
-							계약 취소 요청 수락하기
-						</button>
-					</div>
-				)}
+				{isStartedTour &&
+					contract?.contract?.cancel_request_user !== userId &&
+					contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
+						<div
+							className="d-flex justify-content-center cmb-20"
+							id="cancleBox"
+							style={{ display: 'block' }}>
+							<button
+								className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
+								onClick={onOpenCancelModal}>
+								계약 취소 요청 수락하기
+							</button>
+						</div>
+					)}
 			</div>
 
 			<ModalContractCancelModal
@@ -249,6 +250,7 @@ export const ScheduleInfo = ({
 				userType={userType}
 				contractId={contract?.contract?.id}
 				contractStatus={contract?.contract?.contract_status}
+				cancelRequestContract={cancelRequestContract}
 				cancelContract={cancelContract}
 				onClose={onCloseCancelModal}
 			/>
