@@ -11,7 +11,7 @@ import {
 import dayjs from 'dayjs'
 
 export const ScheduleInfo = ({
-	serviceConfig = { serviceConfig },
+	serviceConfig,
 	userId,
 	userType,
 	contract,
@@ -96,13 +96,12 @@ export const ScheduleInfo = ({
 						contract?.contract?.contract_type,
 					) && (
 						<p className="neoM00_16_greyish-brown ms-4">
+							{dayjs(contract?.contract?.contracted_at).format('YYYY-MM-DD')} ~{' '}
 							{contract?.contract?.contract_type === 'year_first_half'
-								? '계약일'
-								: '상반기 대회 종료일'}{' '}
-							~{' '}
-							{contract?.contract?.contract_type === 'year_second_half'
-								? '하반기 대회 종료일'
-								: '계약일'}
+								? dayjs(serviceConfig?.yearDate).format('YYYY-MM-DD')
+								: dayjs(new Date(new Date().getFullYear(), 11, 31)).format(
+										'YYYY년 MM월 DD일',
+								  )}
 						</p>
 					)}
 				</div>

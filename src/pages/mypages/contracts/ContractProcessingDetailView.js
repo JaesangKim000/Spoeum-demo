@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import Modal from 'react-bootstrap/Modal'
 import { ContractInfo, ModalPayServiceFeeInfo } from '../../../components'
 import { contractTypes, getMatchTypeOptions, useAuthStatus, userTypes } from '../../../utils'
 import dayjs from 'dayjs'
