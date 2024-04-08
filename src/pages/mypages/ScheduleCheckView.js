@@ -29,7 +29,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				if (result.success === false) {
-					throw new Error(result.message)
+					throw result
 				}
 
 				const color = (type) => {
@@ -87,6 +87,20 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 		)
 	}
 
+	const fetchContract = async (id) => {
+		await fetch(`${API_ENDPOINT}/contract/detail/${id}`).then(async (response) => {
+			const result = await response.json()
+
+			if (result.success === false) {
+				throw result
+			}
+
+			await fetchContractIncentives(id)
+
+			setSelectedContract(result)
+		})
+	}
+
 	const fetchContractIncentives = async (contractId) => {
 		await fetch(`${API_ENDPOINT}/contract/contract/detail/incentive/${contractId}`)
 			.then(async (response) => {
@@ -108,19 +122,12 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 				const result = await response.json()
 
 				if (result.success === false) {
-					throw new Error(result.message)
+					throw new result()
 				}
-
-				setSelectedContract({})
 
 				await fetchContracts()
 
-				const selectedContract = contracts?.find(
-					(item) => item?.contract?.id === result?.id,
-				)
-				await fetchContractIncentives(result?.id)
-
-				setSelectedContract(selectedContract)
+				setSelectedContract({})
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -142,16 +149,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error(result.message)
 				}
 
-				setSelectedContract({})
-
-				await fetchContracts()
-
-				const selectedContract = contracts?.find(
-					(item) => item?.contract?.id === result?.id,
-				)
-				await fetchContractIncentives(result?.id)
-
-				setSelectedContract(selectedContract)
+				await fetchContract(result?.id)
 			})
 			.catch((errors) => {
 				console.log(errors)
@@ -173,11 +171,7 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	const onClickEvent = async (info) => {
 		const selectedEventId = info?.event?.id
 
-		const selectedContract = contracts?.find((item) => item?.contract?.id === selectedEventId)
-
-		await fetchContractIncentives(selectedEventId)
-
-		setSelectedContract(selectedContract)
+		await fetchContract(selectedEventId)
 	}
 
 	return (
