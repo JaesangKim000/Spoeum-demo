@@ -202,7 +202,7 @@ export const ScheduleInfo = ({
 						<p className="fontSize-20 color-greyish-brown cmd-30">경기 결과</p>
 
 						<div className="w-100 border-bottom cmb-30"></div>
-						<div className="d-flex align-items-start cmb-15">
+						<div className="d-flex align-items-start cmb-30">
 							{isEmpty(contract?.contract?.ranking) ? (
 								<p className="fontSize-16 neoL00_16_greyish-two">
 									대회 결과 발표 전 입니다
@@ -228,6 +228,22 @@ export const ScheduleInfo = ({
 						</button>
 					</div>
 				)}
+
+				{isStartedTour &&
+					contract?.contract?.cancel_request_user === userId &&
+					contract?.contract?.contract_status === 'CANCEL_REQUEST' && (
+						<div
+							className="d-flex justify-content-center cmb-20"
+							id="cancleBox"
+							style={{ display: 'block' }}>
+							<button
+								disabled
+								className="btn btn-dark border border-greyish-brown font-R00 fontSize-20 color-white w-100 pb-2 pt-2"
+								onClick={onOpenCancelModal}>
+								계약 취소 요청 중
+							</button>
+						</div>
+					)}
 
 				{isStartedTour &&
 					contract?.contract?.cancel_request_user !== userId &&
