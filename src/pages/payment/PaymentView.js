@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
 import { formattingPrice, getPaymentOption, isEmpty, SETTLE_PG, useAuthStatus } from '../../utils'
-import dayjs from 'dayjs'
 
 export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
