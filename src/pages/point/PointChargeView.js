@@ -1,11 +1,6 @@
 import React, { useState } from 'react'
 import { MessageModal } from '../../components'
-import {
-	FETCH_HEADER_OPTIONS,
-	useAuthStatus,
-	getCardOption,
-	SETTLE_PG,
-} from '../../utils'
+import { FETCH_HEADER_OPTIONS, useAuthStatus, getCardOption, SETTLE_PG } from '../../utils'
 
 export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -161,41 +156,6 @@ export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
 										type="button">
 										500,000 원
-									</button>
-								</div>
-							</div>
-
-							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
-								<div className="col-6">
-									<input type="radio" name="point" id="point700" value="700000" />
-									<label htmlFor="point700">700,000 포인트 ( 700,000 P )</label>
-								</div>
-								<div className="col-6 d-flex justify-content-end">
-									<button
-										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
-										type="button">
-										700,000 원
-									</button>
-								</div>
-							</div>
-
-							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
-								<div className="col-6">
-									<input
-										type="radio"
-										name="point"
-										id="point1000"
-										value="1000000"
-									/>
-									<label htmlFor="point1000">
-										1,000,000 포인트 ( 1,000,000 P )
-									</label>
-								</div>
-								<div className="col-6 d-flex justify-content-end">
-									<button
-										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
-										type="button">
-										1,000,000 원
 									</button>
 								</div>
 							</div>
