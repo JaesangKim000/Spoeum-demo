@@ -15,7 +15,7 @@ const BASIC_OPTION = {
 	mchtName: '(주)스포이음',
 	mchtEName: 'SPOEUM',
 	notiUrl: `${API_ENDPOINT}/payment/tour/noti`,
-	nextUrl: `${CDN_ENDPOINT}/payment/completed`,
+	nextUrl: `${CDN_ENDPOINT}/mypages/payment`,
 	cancUrl: `${CDN_ENDPOINT}/payment/fail`,
 	custAcntSumry: '(주)스포이음',
 	ui: {

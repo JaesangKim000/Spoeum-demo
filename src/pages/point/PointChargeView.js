@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { MessageModal } from '../../components'
 import {
 	FETCH_HEADER_OPTIONS,
 	useAuthStatus,
-	useScript,
 	getCardOption,
 	SETTLE_PG,
 } from '../../utils'
