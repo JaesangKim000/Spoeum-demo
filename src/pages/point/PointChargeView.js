@@ -100,7 +100,7 @@ export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 					<div className="card">
 						<div className="card-body">
 							<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
-								현재 보유 포인트 : {auth.user.point} P
+								현재 보유 포인트 : {auth?.user?.point} P
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
