@@ -1,37 +1,37 @@
 import React, { useState, useEffect } from 'react'
 import { MessageModal } from '../../components'
-import {
-	formattingPrice,
-	getPaymentOption,
-	isEmpty,
-	SETTLE_PG,
-	useAuthStatus,
-} from '../../utils'
+import { formattingPrice, getPaymentOption, isEmpty, SETTLE_PG, useAuthStatus } from '../../utils'
 import dayjs from 'dayjs'
 
 export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
-	const [payment, setPayment] = useState(null)
+	const [paymentTotal, setPaymentTotal] = useState('0')
 	const [paymentMethod, setPaymentMethod] = useState(null)
 	const [checkedAgree, setCheckedAgree] = useState(false)
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
 
 	useEffect(() => {
-		fetchPayment()
+		fetchPaymentTotal()
 	}, [auth])
 
-	const fetchPayment = async () => {
+	const fetchPaymentTotal = async () => {
 		await fetch(`${API_ENDPOINT}/payment/tour/payment/${auth?.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
 				if (result.success === false) throw result
 
-				setPayment(result)
+				const total = result?.reduce((total, item, index) => {
+					total += item.amount
+
+					return total
+				}, 0)
+
+				setPaymentTotal(total.toString())
 			})
-			.catch((errors) => setPayment([]))
+			.catch((errors) => setPaymentTotal('0'))
 	}
 
 	const onClickPayment = async () => {
@@ -40,10 +40,6 @@ export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 		} else if (!checkedAgree) {
 			handleMessageModalOpen('결제 내용을 동의 하셔야합니다.')
 		} else {
-			const trdDt = dayjs().format('YYYYMMDD')
-			const trdTm = dayjs().format('HHmmss')
-			const current = trdDt + trdTm
-
 			// const hash = getPktHash(
 			// 	{
 			// 		mchtId: 'spoeum',
@@ -82,7 +78,7 @@ export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 				name: auth?.user?.name,
 				email: auth?.user?.email,
 				method: paymentMethod,
-				price: '10000',
+				price: paymentTotal,
 			})
 
 			SETTLE_PG.pay(options, function (rsp) {
@@ -121,7 +117,7 @@ export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 							<div className="card">
 								<div className="card-body">
 									<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
-										결제 금액 : {formattingPrice(payment)}원
+										결제 금액 : {formattingPrice(paymentTotal)}원
 									</p>
 									<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
