@@ -25,7 +25,7 @@ const BASIC_OPTION = {
 
 const BASIC_CARD_OPTION = {
 	env: PAYMENT_URL,
-	mchtId: 'nxca_jt_il',
+	mchtId: process.env.NODE_ENV === 'production' ? 'spoeum' : 'nxca_jt_il',
 	method: 'card',
 	mchtName: '(주)스포이음',
 	mchtEName: 'SPOEUM',
@@ -33,9 +33,7 @@ const BASIC_CARD_OPTION = {
 	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
 	cancUrl: `${CDN_ENDPOINT}/mypages/points`,
 	ui: {
-		type: 'popup',
-		width: '430',
-		height: '660',
+		type: 'self',
 	},
 }
 
@@ -59,7 +57,7 @@ export const getCardOption = (paymentId, product) => {
 	const trdTm = dayjs().format('HHmmss')
 	const hash = getPktHash(
 		{
-			mchtId: 'nxca_jt_il',
+			mchtId: BASIC_CARD_OPTION?.mchtId,
 			method: 'card',
 			mchtTrdNo: paymentId,
 			trdDt,

@@ -1,11 +1,6 @@
 import React, { useState } from 'react'
 import { MessageModal } from '../../components'
-import {
-	FETCH_HEADER_OPTIONS,
-	useAuthStatus,
-	getCardOption,
-	SETTLE_PG,
-} from '../../utils'
+import { FETCH_HEADER_OPTIONS, useAuthStatus, getCardOption, SETTLE_PG } from '../../utils'
 
 export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -105,7 +100,7 @@ export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 					<div className="card">
 						<div className="card-body">
 							<p className="fontSize-18 font-M00 color-greyish-brown-two cmt-30 cmb-30">
-								현재 보유 포인트 : {auth.user.point} P
+								현재 보유 포인트 : {auth?.user?.point} P
 							</p>
 							<div className="border-bottom border-d8d8d8 w-100 cmb-30"></div>
 
@@ -161,41 +156,6 @@ export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
 										type="button">
 										500,000 원
-									</button>
-								</div>
-							</div>
-
-							<div className="row cmb-20" onClick={onSelectProduct('700000')}>
-								<div className="col-6">
-									<input type="radio" name="point" id="point700" value="700000" />
-									<label htmlFor="point700">700,000 포인트 ( 700,000 P )</label>
-								</div>
-								<div className="col-6 d-flex justify-content-end">
-									<button
-										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
-										type="button">
-										700,000 원
-									</button>
-								</div>
-							</div>
-
-							<div className="row cmb-20" onClick={onSelectProduct('1000000')}>
-								<div className="col-6">
-									<input
-										type="radio"
-										name="point"
-										id="point1000"
-										value="1000000"
-									/>
-									<label htmlFor="point1000">
-										1,000,000 포인트 ( 1,000,000 P )
-									</label>
-								</div>
-								<div className="col-6 d-flex justify-content-end">
-									<button
-										className="btn btn-sm btn-light border neoR00_14_greyish-brown-two"
-										type="button">
-										1,000,000 원
 									</button>
 								</div>
 							</div>
