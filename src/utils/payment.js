@@ -5,15 +5,29 @@ import dayjs from 'dayjs'
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 
-const PAYMENT_URL = process.env.REACT_APP_TEST_PAYMENT_URL
-const PAYMENT_AES256_KEY = process.env.REACT_APP_TEST_PAYMENT_AES256_KEY
-const PAYMENT_HASH_KEY = process.env.REACT_APP_TEST_PAYMENT_HASH_KEY
+const PAYMENT_URL = process.env.REACT_APP_PAYMENT_URL
+const PAYMENT_AES256_KEY = process.env.REACT_APP_PAYMENT_AES256_KEY
+const PAYMENT_HASH_KEY = process.env.REACT_APP_PAYMENT_HASH_KEY
 
 const BASIC_OPTION = {
 	env: PAYMENT_URL,
+	mchtId: process.env.NODE_ENV === 'production' ? 'spoeum' : 'nxca_jt_il',
+	mchtName: '(주)스포이음',
+	mchtEName: 'SPOEUM',
+	notiUrl: `${API_ENDPOINT}/payment/tour/noti`,
+	nextUrl: `${CDN_ENDPOINT}/payment/completed`,
+	cancUrl: `${CDN_ENDPOINT}/payment/fail`,
+	custAcntSumry: '(주)스포이음',
+	ui: {
+		type: 'self',
+	},
+}
+
+const BASIC_CARD_OPTION = {
+	env: PAYMENT_URL,
 	mchtId: 'nxca_jt_il',
 	method: 'card',
-	mchtName: '스포이음',
+	mchtName: '(주)스포이음',
 	mchtEName: 'SPOEUM',
 	notiUrl: `${API_ENDPOINT}/payment/pg-credit`,
 	nextUrl: `${CDN_ENDPOINT}/mypages/points`,
@@ -25,21 +39,16 @@ const BASIC_OPTION = {
 	},
 }
 
-export const encryptAES = (value, aesKey) => {
-	const encrypted = CryptoJS.AES.encrypt(value, CryptoJS.enc.Utf8.parse(aesKey), {
+export const encryptAES = (value) => {
+	const encrypted = CryptoJS.AES.encrypt(value, CryptoJS.enc.Utf8.parse(PAYMENT_AES256_KEY), {
 		mode: CryptoJS.mode.ECB,
 	})
 
 	return CryptoJS.enc.Base64.stringify(encrypted.ciphertext)
 }
 
-export const getPktHash = (
-	{ mchtId = 'nxca_jt_il', method, mchtTrdNo, trdDt, trdTm, trdAmt },
-	hashKey,
-) => {
-	// 신용카드 요청 전문 해쉬
+export const getPktHash = ({ mchtId, method, mchtTrdNo, trdDt, trdTm, trdAmt }, hashKey) => {
 	// 상점아이디(mchtId) + 결제수단(method) + 상점주문번호(mchtTrdNo) + 요청일자(trdDt) + 요청시간(trdTm) + 거래금액(trdAmt, 평문) + 해쉬키
-
 	const data = mchtId + method + mchtTrdNo + trdDt + trdTm + trdAmt + hashKey
 
 	return CryptoJS.SHA256(data).toString()
@@ -61,13 +70,44 @@ export const getCardOption = (paymentId, product) => {
 	)
 
 	return {
-		...BASIC_OPTION,
+		...BASIC_CARD_OPTION,
 		trdDt,
 		trdTm,
 		mchtTrdNo: paymentId,
 		pmtPrdtNm: product + ' 포인트',
-		trdAmt: encryptAES(product, PAYMENT_AES256_KEY),
+		trdAmt: encryptAES(product),
 		mchtParam: `paymentId=${paymentId}`,
+		pktHash: hash,
+	}
+}
+
+export const getPaymentOption = (data) => {
+	const trdDt = dayjs().format('YYYYMMDD')
+	const trdTm = dayjs().format('HHmmss')
+	const current = trdDt + trdTm
+
+	const hash = getPktHash(
+		{
+			mchtId: BASIC_OPTION?.mchtId,
+			method: data?.method,
+			mchtTrdNo: current,
+			trdDt,
+			trdTm,
+			trdAmt: data?.price,
+		},
+		PAYMENT_HASH_KEY,
+	)
+
+	return {
+		...BASIC_OPTION,
+		method: data?.method,
+		trdDt,
+		trdTm,
+		mchtTrdNo: current,
+		mchtCustNm: encryptAES(data?.name),
+		email: encryptAES(data?.email),
+		pmtPrdtNm: '서비스 수수료',
+		trdAmt: encryptAES(data?.price),
 		pktHash: hash,
 	}
 }
@@ -217,7 +257,7 @@ export const SETTLE_PG = {
 	},
 
 	deleteDim: function () {
-		var el = document.getElementById(this._SETTLE_AREA_ID)
+		let el = document.getElementById(this._SETTLE_AREA_ID)
 		if (el != null) {
 			if (el.parentNode) {
 				el.parentNode.removeChild(el)
@@ -228,7 +268,7 @@ export const SETTLE_PG = {
 	pay: function (obj, callback) {
 		this._CALLBACK = callback
 
-		var isError = false
+		let isError = false
 
 		try {
 			if (!this.isNull(obj.env)) {
@@ -245,9 +285,9 @@ export const SETTLE_PG = {
 				if (this.isNull(obj.ui.height)) this._LAYER_HEIGHT = this._DEFAULT_LAYER_HEIGHT
 				else this._LAYER_HEIGHT = obj.ui.height
 
-				var validation = this.validation(obj)
+				let validation = this.validation(obj)
 
-				if (obj.method == 'card') {
+				if (obj.method === 'card') {
 					if (obj.methodSub === 'direct') {
 						// 카드 인증창 직호출
 						this._PG_URL = '/card/cardDirect.do'
@@ -255,9 +295,9 @@ export const SETTLE_PG = {
 						// 카드 일반
 						this._PG_URL = '/card/main.do'
 					}
-				} else if (obj.method == 'bank') {
+				} else if (obj.method === 'bank') {
 					this._PG_URL = '/bank/main.do'
-				} else if (obj.method == 'vbank') {
+				} else if (obj.method === 'vbank') {
 					if (obj.methodSub === 'escro') {
 						//무신사 전용(에스크로UI)
 						this._PG_URL = '/vbank/escro.do'
@@ -265,9 +305,9 @@ export const SETTLE_PG = {
 						//일반
 						this._PG_URL = '/vbank/main.do'
 					}
-				} else if (obj.method == 'vbank010') {
+				} else if (obj.method === 'vbank010') {
 					this._PG_URL = '/vbank010/main.do'
-				} else if (obj.method == 'mobile') {
+				} else if (obj.method === 'mobile') {
 					if (obj.methodSub === 'mtype') {
 						//무신사 전용
 						this._PG_URL = '/mobile/m/main.do'
@@ -275,43 +315,43 @@ export const SETTLE_PG = {
 						//일반
 						this._PG_URL = '/mobile/main.do'
 					}
-				} else if (obj.method == 'teencash') {
+				} else if (obj.method === 'teencash') {
 					this._PG_URL = '/gift/teenCash/main.do'
-				} else if (obj.method == 'happymoney') {
+				} else if (obj.method === 'happymoney') {
 					this._PG_URL = '/gift/happyMoney/main.do'
-				} else if (obj.method == 'culturecash') {
+				} else if (obj.method === 'culturecash') {
 					this._PG_URL = '/gift/cultureCash/main.do'
-				} else if (obj.method == 'smartcash') {
+				} else if (obj.method === 'smartcash') {
 					this._PG_URL = '/gift/smartCash/main.do'
-				} else if (obj.method == 'booknlife') {
+				} else if (obj.method === 'booknlife') {
 					this._PG_URL = '/gift/booknlife/main.do'
-				} else if (obj.method == 'tmoney') {
+				} else if (obj.method === 'tmoney') {
 					this._PG_URL = '/tmoney/main.do'
-				} else if (obj.method == 'point') {
+				} else if (obj.method === 'point') {
 					this._PG_URL = '/point/main.do'
-				} else if (obj.method == 'corp') {
+				} else if (obj.method === 'corp') {
 					this._PG_URL = '/corp/main.do'
 				} else {
 					this._PG_URL = 'undefined'
 				}
 
 				if (validation.isSeccess) {
-					var type = obj.ui.type
+					let type = obj.ui.type
 
-					if (type == 'iframe') {
+					if (type === 'iframe') {
 						// iframe
 						SETTLE_PG.makeArea()
 						SETTLE_PG.makeDim()
 						SETTLE_PG.makeIframe()
 						SETTLE_PG.makeForm(obj)
-					} else if (type == 'popup') {
+					} else if (type === 'popup') {
 						// popup
 						SETTLE_PG.makeForm(obj)
 						SETTLE_PG.makePopup()
-					} else if (type == 'self') {
+					} else if (type === 'self') {
 						// 현재창
 						SETTLE_PG.makeForm(obj)
-					} else if (type == 'blank') {
+					} else if (type === 'blank') {
 						// 새로운창
 						SETTLE_PG.makeForm(obj)
 					}
@@ -335,20 +375,19 @@ export const SETTLE_PG = {
 		if (!isError) SETTLE_PG.makeFormSubmit()
 	},
 	isNull: function (obj) {
-		if (obj == undefined || obj == '') return true
-		else return false
+		return obj === undefined || obj === ''
 	},
 
 	validation: function (obj) {
-		var result = new Object()
+		let result = {}
 		result.isSeccess = true
 
-		var uiType = obj.ui
+		let uiType = obj.ui
 
 		if (!this.isNull(uiType)) {
 			// callback url 파라미터 체크
-			if (uiType.type != 'iframe') {
-				for (var i = 0; i < this._VALIDATION_CALLBACK_PARAMS.length; i++) {
+			if (uiType.type !== 'iframe') {
+				for (let i = 0; i < this._VALIDATION_CALLBACK_PARAMS.length; i++) {
 					if (this.isNull(obj[this._VALIDATION_CALLBACK_PARAMS[i]])) {
 						result.isSeccess = false
 						result.errMsg = this._VALIDATION_CALLBACK_PARAMS[i] + ' is null'
@@ -357,13 +396,13 @@ export const SETTLE_PG = {
 				}
 			}
 
-			for (var i = 0; i < this._VALIDATION_MANDATORY_PARAMS.length; i++) {
+			for (let i = 0; i < this._VALIDATION_MANDATORY_PARAMS.length; i++) {
 				// method 속성 체크
-				if (this._VALIDATION_MANDATORY_PARAMS[i] == 'method') {
-					var isFlag = false
-					for (var j = 0; j < this._VALIDATION_METHOD_PARAMS.length; j++) {
+				if (this._VALIDATION_MANDATORY_PARAMS[i] === 'method') {
+					let isFlag = false
+					for (let j = 0; j < this._VALIDATION_METHOD_PARAMS.length; j++) {
 						if (
-							this._VALIDATION_METHOD_PARAMS[j] ==
+							this._VALIDATION_METHOD_PARAMS[j] ===
 							obj[this._VALIDATION_MANDATORY_PARAMS[i]]
 						) {
 							isFlag = true
@@ -392,9 +431,9 @@ export const SETTLE_PG = {
 	},
 
 	makeIframe: function () {
-		var el = document.getElementById(this._SETTLE_AREA_ID)
+		let el = document.getElementById(this._SETTLE_AREA_ID)
 		if (Util.isMobile()) {
-			var style = document.createElement('iframe')
+			let style = document.createElement('iframe')
 			style.setAttribute('frameborder', '0')
 			style.setAttribute('scrolling', 'no')
 			style.setAttribute('id', this._IFRAME_ID)
@@ -404,7 +443,7 @@ export const SETTLE_PG = {
 			style.setAttribute('align', 'center')
 			style.setAttribute('scrolling', 'yes')
 
-			var ifrDiv = document.createElement('div')
+			let ifrDiv = document.createElement('div')
 			ifrDiv.setAttribute('id', this._IFRAME_DIV_ID)
 			ifrDiv.setAttribute(
 				'style',
@@ -412,15 +451,15 @@ export const SETTLE_PG = {
 			)
 			ifrDiv.appendChild(style)
 		} else {
-			var _W = window.width
-			var w = Math.floor(_W / 2 - this._LAYER_WIDTH / 2 + window.scrollLeft)
+			let _W = window.width
+			let w = Math.floor(_W / 2 - this._LAYER_WIDTH / 2 + window.scrollLeft)
 
-			var _T = window.innerHeight
+			let _T = window.innerHeight
 			if (this.isNull(_T)) _T = window.height()
 
-			var t = Math.floor((_T - this._LAYER_HEIGHT) / 2)
+			let t = Math.floor((_T - this._LAYER_HEIGHT) / 2)
 
-			var style = document.createElement('iframe')
+			let style = document.createElement('iframe')
 			style.setAttribute('frameborder', '0')
 			style.setAttribute('scrolling', 'no')
 			style.setAttribute('id', this._IFRAME_ID)
@@ -457,15 +496,15 @@ export const SETTLE_PG = {
 	},
 
 	iframeResize: function () {
-		var el = document.getElementById(SETTLE_PG._IFRAME_DIV_ID)
+		let el = document.getElementById(SETTLE_PG._IFRAME_DIV_ID)
 		if (el != null) {
-			var _W = window.width
-			var w = Math.floor(_W / 2 - SETTLE_PG._LAYER_WIDTH / 2 + window.scrollLeft)
+			let _W = window.width
+			let w = Math.floor(_W / 2 - SETTLE_PG._LAYER_WIDTH / 2 + window.scrollLeft)
 
-			var _T = window.innerHeight
+			let _T = window.innerHeight
 			if (this.isNull(_T)) _T = window.height()
 
-			var t = Math.floor((_T - SETTLE_PG._LAYER_HEIGHT) / 2)
+			let t = Math.floor((_T - SETTLE_PG._LAYER_HEIGHT) / 2)
 			el.style.top = (t / _T) * 100 + '%'
 			el.style.left = (w / _W) * 100 + '%'
 		}
@@ -485,7 +524,7 @@ export const SETTLE_PG = {
 
 	resizeIframe: function (data) {
 		this._LAYER_WIDTH = data.width
-		var el = document.getElementById(this._IFRAME_ID)
+		let el = document.getElementById(this._IFRAME_ID)
 		el.setAttribute('width', this._LAYER_WIDTH)
 
 		this.iframeResize()
@@ -493,44 +532,44 @@ export const SETTLE_PG = {
 
 	returnSizeIframe: function () {
 		this._LAYER_WIDTH = this._DEFAULT_LAYER_WIDTH
-		var el = document.getElementById(this._IFRAME_ID)
+		let el = document.getElementById(this._IFRAME_ID)
 		el.setAttribute('width', this._LAYER_WIDTH)
 
 		this.iframeResize()
 	},
 
 	makeForm: function (obj) {
-		var el = document.getElementById(this._IFRAME_ID)
+		let el = document.getElementById(this._IFRAME_ID)
 
 		el = document.getElementsByTagName('body')[0]
 
-		var settleForm = document.createElement('form')
+		let settleForm = document.createElement('form')
 		settleForm.setAttribute('id', this._FORM_ID)
 		settleForm.setAttribute('name', this._FORM_ID)
 		settleForm.setAttribute('method', 'POST')
 		settleForm.setAttribute('action', this._SERVER_CONTEXT + this._PG_URL)
 
-		var type = obj.ui.type
+		let type = obj.ui.type
 
-		if (type == 'iframe') {
+		if (type === 'iframe') {
 			// iframe
 			settleForm.setAttribute('target', this._IFRAME_ID)
 			settleForm.appendChild(this.makeFormInput('height', this._LAYER_HEIGHT))
-		} else if (type == 'popup') {
+		} else if (type === 'popup') {
 			// popup
 			settleForm.setAttribute('target', this._POPUP_ID)
-		} else if (type == 'self') {
+		} else if (type === 'self') {
 			// 현재창
 			settleForm.setAttribute('target', '_self')
-		} else if (type == 'blank') {
+		} else if (type === 'blank') {
 			// 새로운창
 			settleForm.setAttribute('target', '_blank')
 		}
 
 		settleForm.appendChild(this.makeFormInput('type', type))
 
-		for (var i = 0; i < this._PARAMS.length; i++) {
-			var tmp = obj[this._PARAMS[i]]
+		for (let i = 0; i < this._PARAMS.length; i++) {
+			let tmp = obj[this._PARAMS[i]]
 			if (this.isNull(tmp)) tmp = ''
 
 			settleForm.appendChild(this.makeFormInput(this._PARAMS[i], tmp))
@@ -540,7 +579,7 @@ export const SETTLE_PG = {
 	},
 
 	makeFormInput: function (name, value) {
-		var settleInput = document.createElement('input')
+		let settleInput = document.createElement('input')
 
 		settleInput.setAttribute('type', 'hidden')
 		settleInput.setAttribute('name', name)
@@ -550,7 +589,7 @@ export const SETTLE_PG = {
 	},
 
 	makeFormSubmit: function () {
-		var el = document.getElementById(this._FORM_ID)
+		let el = document.getElementById(this._FORM_ID)
 		if (el != null) {
 			el.submit()
 
@@ -563,11 +602,11 @@ export const SETTLE_PG = {
 	},
 
 	makePopup: function () {
-		var userAgent = new String(navigator.userAgent)
-		var windowStatus = ''
+		let userAgent = String(navigator.userAgent)
+		let windowStatus = ''
 
-		var xpos = (window.screen.width - this._LAYER_WIDTH) / 2
-		var ypos = (window.screen.width - this._LAYER_HEIGHT) / 6
+		let xpos = (window.screen.width - this._LAYER_WIDTH) / 2
+		let ypos = (window.screen.width - this._LAYER_HEIGHT) / 6
 
 		if (userAgent.indexOf('Trident') > 0) {
 			if (userAgent.indexOf('Trident/4.0') > 0) {
@@ -593,7 +632,7 @@ export const SETTLE_PG = {
 					this._LAYER_WIDTH +
 					', location=no, menubar=no, scrollbars=yes, status=no, titlebar=no, toolbar=no, resizable=no'
 			}
-		} else if (userAgent.indexOf('AppleWebKit') > 0 && userAgent.indexOf('Chrome') == -1) {
+		} else if (userAgent.indexOf('AppleWebKit') > 0 && userAgent.indexOf('Chrome') === -1) {
 			windowStatus =
 				'left=' +
 				xpos +
@@ -622,7 +661,7 @@ export const SETTLE_PG = {
 				', location=no, menubar=no, scrollbars=auto, status=no, titlebar=no, toolbar=no, resizable=no'
 		}
 
-		var payPopup = window.open('', this._POPUP_ID, windowStatus)
+		let payPopup = window.open('', this._POPUP_ID, windowStatus)
 
 		setTimeout(function () {
 			if (payPopup == null) {
