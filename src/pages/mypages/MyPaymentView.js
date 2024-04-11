@@ -13,11 +13,9 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 
 	const [payments, setPayments] = useState([])
 
-	const user = getCookie(DEFAULT_USER_SESSION_COOKIE_NAME)
-
 	useEffect(() => {
 		fetchPayments()
-	}, [])
+	}, [auth])
 
 	const fetchPayments = async () => {
 		await fetch(`${API_ENDPOINT}/users/my-page/${auth.user?.id}/payment`)
