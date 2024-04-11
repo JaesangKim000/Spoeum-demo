@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuthStatus } from '../../utils'
+import { formattingPrice, useAuthStatus } from '../../utils'
 import { Calendar, Collapse } from '../../components'
 
 import Modal from 'react-bootstrap/Modal'
-import dayjs from "dayjs";
+import dayjs from 'dayjs'
 
 export const HomeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -12,12 +12,39 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 
 	// const [popUpVisible, setPopUpVisible] = useState(true)
 
+	const [paymentTotal, setPaymentTotal] = useState('0')
 	const [tours, setTours] = useState([])
 	const [noticeList, setNoticeList] = useState([])
 
+	const [paymentPopupVisible, setPaymentPopupVisible] = useState(false)
+
 	useEffect(() => {
 		Promise.all([fetchTours(), fetchNotices()])
-	}, [])
+
+		if (auth?.isAuthentication) {
+			fetchPaymentTotal()
+		}
+	}, [auth])
+
+	const fetchPaymentTotal = async () => {
+		await fetch(`${API_ENDPOINT}/payment/tour/payment/${auth?.user?.id}`)
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				const total = result?.reduce((total, item, index) => {
+					total += item.amount
+
+					return total
+				}, 0)
+
+				if (total > 0) setPaymentPopupVisible(true)
+
+				setPaymentTotal(total.toString())
+			})
+			.catch((errors) => setPaymentTotal('0'))
+	}
 
 	const fetchTours = async () =>
 		await fetch(`${API_ENDPOINT}/admin/db-manage/tours`)
@@ -58,6 +85,8 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	// const handleClosePopup = () => setPopUpVisible(false)
+
+	const handleClosePaymentPopup = () => setPaymentPopupVisible(false)
 
 	return (
 		<div className="wrap index_page notice_page">
@@ -307,8 +336,62 @@ export const HomeView = ({ API_ENDPOINT, ...props }) => {
 				</section>
 			</div>
 
+			<ModalPaymentInfo
+				modalVisible={paymentPopupVisible}
+				paymentTotal={paymentTotal}
+				onClose={handleClosePaymentPopup}
+			/>
+
 			{/*<ModalPopup modalVisible={popUpVisible} onClose={handleClosePopup} />*/}
 		</div>
+	)
+}
+
+const ModalPaymentInfo = ({ modalVisible, paymentTotal, onClose, ...props }) => {
+	const navigate = useNavigate()
+
+	return (
+		<Modal
+			id="messageModal"
+			backdrop="static"
+			centered={true}
+			tabIndex="-1"
+			show={modalVisible}
+			onHide={onClose}
+			size="md"
+			className="wrap register_page form_page re_form">
+			<Modal.Header className="modal-title">
+				<p className="w-100 text-center" id="staticBackdropLabel">
+					미결제 안내
+				</p>
+				<button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
+			</Modal.Header>
+			<Modal.Body>
+				<div className="text-center">
+					<div className="cmb-30">
+						<p className="fontSize-20 cmb-30">
+							대회는 잘 마치셨나요?
+							<br />
+							캐디와의 용역 비용과 서비스 이용료를 지불해 주세요.
+						</p>
+						<p className="fontSize-20">
+							총 결제 필요 금액 :{' '}
+							<span className="font-B00">{formattingPrice(paymentTotal)}</span> 원
+						</p>
+					</div>
+
+					<div className="row">
+						<div className="col-12">
+							<button
+								className="btn btn-dark w-100 cmb-10"
+								onClick={() => navigate(`/payment`)}>
+								<span className="fontSize-20">결제 바로가기</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</Modal.Body>
+		</Modal>
 	)
 }
 

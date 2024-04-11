@@ -227,7 +227,7 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'agency' && (
 												<Link to={'/mypages/pro-management'}>
 													<div className="rfm_subMenuItem">
-														<p className="border-0">소속 프로 관리</p>
+														<p>소속 프로 관리</p>
 													</div>
 												</Link>
 											)}
@@ -235,10 +235,18 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'tourPro' && (
 												<Link to={'/mypages/agency-management'}>
 													<div className="rfm_subMenuItem">
-														<p className="border-0">에이전시 계약관리</p>
+														<p>
+															에이전시 계약관리
+														</p>
 													</div>
 												</Link>
 											)}
+
+											<Link to={'/payment'}>
+												<div className="rfm_subMenuItem">
+													<p className="border-0">결제하기</p>
+												</div>
+											</Link>
 										</div>
 									</div>
 
@@ -384,7 +392,7 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'agency' && (
 												<Link to={'/mypages/pro-management'}>
 													<div className="msm_subMenuItem">
-														<p className="border-0">소속 프로 관리</p>
+														<p>소속 프로 관리</p>
 													</div>
 												</Link>
 											)}
@@ -392,12 +400,16 @@ export const Header = ({ ...props }) => {
 											{auth.user.userType === 'tourPro' && (
 												<Link to={'/mypages/agency-management'}>
 													<div className="msm_subMenuItem">
-														<p className="border-0">
-															에이전시 계약관리
-														</p>
+														<p>에이전시 계약관리</p>
 													</div>
 												</Link>
 											)}
+
+											<Link to={'/payment'}>
+												<div className="msm_subMenuItem">
+													<p className="border-0">결제하기</p>
+												</div>
+											</Link>
 										</div>
 									</div>
 									<Link to={'/mypages/schedule'}>

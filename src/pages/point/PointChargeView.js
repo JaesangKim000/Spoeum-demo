@@ -1,16 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { MessageModal } from '../../components'
 import {
 	FETCH_HEADER_OPTIONS,
 	useAuthStatus,
-	useScript,
 	getCardOption,
 	SETTLE_PG,
 } from '../../utils'
 
-export const PointChargeView = ({ PAYMENT_URL, PAYMENT_SCRIPT, API_ENDPOINT, ...props }) => {
+export const PointChargeView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
-	const [loading, error] = useScript(PAYMENT_SCRIPT)
 
 	const [selectedProduct, setSelectedProduct] = useState('')
 	const [checkedAgree, setCheckedAgree] = useState(false)
