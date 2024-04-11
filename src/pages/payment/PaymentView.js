@@ -210,6 +210,7 @@ export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 									</div>
 
 									<button
+										disabled={parseInt(paymentTotal) === 0}
 										className="btn btn-dark nextPageButton cmb-30"
 										onClick={onClickPayment}>
 										결제하기
