@@ -106,6 +106,7 @@ export const getPaymentOption = (data) => {
 		email: encryptAES(data?.email),
 		pmtPrdtNm: '서비스 수수료',
 		trdAmt: encryptAES(data?.price),
+		mchtParam: `userId=${data?.userId}`,
 		pktHash: hash,
 	}
 }
