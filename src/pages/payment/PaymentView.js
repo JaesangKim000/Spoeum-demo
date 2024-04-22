@@ -74,6 +74,7 @@ export const PaymentView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 			// }
 
 			const options = getPaymentOption({
+				userId: auth?.user?.id,
 				name: auth?.user?.name,
 				email: auth?.user?.email,
 				method: paymentMethod,
