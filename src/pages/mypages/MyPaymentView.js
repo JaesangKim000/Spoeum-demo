@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { FETCH_HEADER_OPTIONS, formattingPrice, useAuthStatus } from '../../utils'
+import { FETCH_HEADER_OPTIONS, formattingPrice, isEmpty, useAuthStatus } from '../../utils'
 import { useDownloadExcel } from 'react-export-table-to-excel'
 import dayjs from 'dayjs'
 
@@ -148,7 +148,11 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 									<tr>
 										<th>수수료 결제</th>
 										<th>
-											{dayjs(item?.payed_at).format('YYYY-MM-DD HH:mm:ss')}
+											{isEmpty(item?.payed_at)
+												? '-'
+												: dayjs(item?.payed_at).format(
+														'YYYY-MM-DD HH:mm:ss',
+												  )}
 										</th>
 										<th>{item?.tour?.name}</th>
 										<th>서비스 이용료</th>
