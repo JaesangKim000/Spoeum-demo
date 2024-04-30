@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, Nav, Tab } from 'react-bootstrap'
 import { Calendar } from '../Calendar'
 import { GradeItem } from './GradeItem'
@@ -24,7 +24,7 @@ export const MatchingAgencyInfo = ({
 		fetchContractsByStatus('PROCEEDING').then((response) => {
 			setContractSchedules(response)
 		})
-	}, []);
+	}, [])
 
 	const onSelectTab = async (key) => {
 		switch (key) {

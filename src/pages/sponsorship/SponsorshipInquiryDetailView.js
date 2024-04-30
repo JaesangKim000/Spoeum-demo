@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { SponsorshipForm } from '../../components'
-import { getMatchTypeOptions, parseFields, REG_PHONE, sponsorshipTypes } from '../../utils'
+import { getMatchTypeOptions, sponsorshipTypes } from '../../utils'
 import { Card } from 'react-bootstrap'
 
 export const SponsorshipInquiryDetailView = ({ API_ENDPOINT, ...props }) => {

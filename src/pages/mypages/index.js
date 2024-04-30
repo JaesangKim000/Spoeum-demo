@@ -1,6 +1,7 @@
 export * from './contracts'
 export * from './proposals'
 export * from './recruits'
+export * from './one-in-quires'
 
 export * from './MyInfoView'
 export * from './MyContractInfoView'
@@ -20,4 +21,3 @@ export * from './recruits/OfferDetailView'
 export * from './RequesterDetailView'
 
 export * from './ScheduleCheckView'
-export * from './OneInQuireView'

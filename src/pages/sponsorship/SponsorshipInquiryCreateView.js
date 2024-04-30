@@ -14,8 +14,6 @@ export const SponsorshipInquiryCreateView = ({ API_ENDPOINT, ...props }) => {
 
 		const input = { ...data, business_license: businessLicenseFileName }
 
-		console.log(input)
-
 		await fetch(`${API_ENDPOINT}/admin/sponsor/create`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,

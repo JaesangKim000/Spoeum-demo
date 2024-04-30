@@ -163,9 +163,7 @@ const renderUserInfoByType = (user) => {
 				<React.Fragment>
 					<p className="font-L00 fontSize-15 color-greyish-two">
 						소속
-						<span className="color-greyish-brown ms-2">
-							{user?.club_name || '-'}
-						</span>
+						<span className="color-greyish-brown ms-2">{user?.club_name || '-'}</span>
 					</p>
 				</React.Fragment>
 			)

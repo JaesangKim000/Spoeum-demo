@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
-import {initFormState, updateFormInput} from '../../utils'
+import { initFormState, updateFormInput } from '../../utils'
 import { SuggestionTypeForm } from '../../components'
 
 export const RecruitTypeSelectView = ({ ...props }) => {

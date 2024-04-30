@@ -15,7 +15,7 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 				{ startRank: 1, endRank: 1 },
 				{ endRank: 0, percentage: 0 },
 			],
-			wearSponsoredHat: 'true'
+			wearSponsoredHat: 'true',
 		},
 		mode: 'onBlur',
 	})
@@ -38,7 +38,6 @@ export const BasicContractInfoForm = ({ onSubmit, ...props }) => {
 
 		const prevIncentive = getValues('incentives')[index - 1]
 		insert(index, { startRank: prevIncentive?.endRank + 1, percentage: 1 })
-
 	}
 
 	const removeIncentive = (index) => (event) => {
