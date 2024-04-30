@@ -1,19 +1,22 @@
-import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import {
-	DEFAULT_USER_SESSION_COOKIE_NAME,
-	formattingPrice,
-	getCookie,
-	useAuthStatus,
-} from '../../utils'
+import { formattingPrice, useAuthStatus } from '../../utils'
+import { useDownloadExcel } from 'react-export-table-to-excel'
 import dayjs from 'dayjs'
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 
+	const tableRef = useRef(null)
+
 	const { register, watch, setValue, resetField, handleSubmit } = useForm({
 		mode: 'onBlur',
+	})
+
+	const { onDownload } = useDownloadExcel({
+		currentTableRef: tableRef.current,
+		filename: `스포이음 결제내역_${auth?.user?.name}`,
+		sheet: '결제내역',
 	})
 
 	const [payments, setPayments] = useState([])
@@ -34,10 +37,6 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 
 	const searchPayment = (data) => {
 		console.log(data)
-	}
-
-	const downloadExcel = () => {
-		// TODO: excel 추출
 	}
 
 	return (
@@ -72,7 +71,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 								}}
 								name="point"
 								id="pointcheck"
-								onClick={handleSubmit(searchPayment)}>
+								onClick={searchPayment}>
 								기간설정
 							</button>
 						</div>
@@ -105,7 +104,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 									alignItems: 'center',
 									padding: 'unset',
 								}}
-								onClick={downloadExcel}>
+								onClick={onDownload}>
 								엑셀 다운로드
 							</button>
 						</div>
@@ -113,7 +112,10 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 
 					<div style={{ width: '100%', float: 'right', display: 'block' }}></div>
 					<div className="row align-items-center cmb-30">
-						<table className="table table-hover text-center" id="zero-config">
+						<table
+							className="table table-hover text-center"
+							id="zero-config"
+							ref={tableRef}>
 							<thead>
 								<tr>
 									<th>유형</th>
