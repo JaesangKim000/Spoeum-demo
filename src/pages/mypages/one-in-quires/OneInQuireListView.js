@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import Tab from 'react-bootstrap/Tab'
 import Nav from 'react-bootstrap/Nav'
+import { MessageModal } from '../../../components'
 import {
 	FETCH_HEADER_OPTIONS,
 	useAuthStatus,
@@ -16,6 +17,7 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
+	const [searchParams] = useSearchParams()
 
 	const {
 		register,
@@ -27,7 +29,7 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 	})
 	const [oneInQuireList, setOneInQuireList] = useState([])
 
-	const [tabKey, setTabKey] = useState('FORM')
+	const [tabKey, setTabKey] = useState(searchParams.get('tab') || 'FORM')
 
 	const [messageModalVisible, setMessageModalVisible] = useState(false)
 	const [messageModalContent, setMessageModalContent] = useState('')
@@ -37,7 +39,6 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 	}, [tabKey])
 
 	const onSubmit = async ({ check_agree, ...input }) => {
-		// TODO : 1:1문의 생상
 		await fetch(`${API_ENDPOINT}/admin/db-manage/question`, {
 			method: 'POST',
 			headers: FETCH_HEADER_OPTIONS,
@@ -50,10 +51,12 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 					throw result
 				}
 
+				await handleTabSelect('LIST')
 				reset()
 			})
 			.catch((errors) => {
 				console.log(errors)
+				handleMessageModalOpen('저장에 실패했습니다.')
 			})
 	}
 
@@ -101,7 +104,7 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 						1:1 문의
 					</div>
 
-					<Tab.Container defaultActiveKey={tabKey} onSelect={handleTabSelect}>
+					<Tab.Container activeKey={tabKey} onSelect={handleTabSelect}>
 						<Nav className="nav-tabs nav-tabs-camel" id="myTab" role="tablist">
 							<Nav.Item className="w-50" role="presentation">
 								<Nav.Link eventKey={'FORM'} className="cumbw-100 tab-camel">
@@ -331,6 +334,12 @@ export const OneInQuireListView = ({ API_ENDPOINT, ...props }) => {
 					</Tab.Container>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }
