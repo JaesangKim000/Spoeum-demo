@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { formattingPrice, useAuthStatus } from '../../utils'
+import { FETCH_HEADER_OPTIONS, formattingPrice, useAuthStatus } from '../../utils'
 import { useDownloadExcel } from 'react-export-table-to-excel'
 import dayjs from 'dayjs'
 
@@ -26,7 +26,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	}, [auth])
 
 	const fetchPayments = async () => {
-		await fetch(`${API_ENDPOINT}/payment/paymentList/{userId}${auth.user?.id}`)
+		await fetch(`${API_ENDPOINT}/payment/paymentList/${auth.user?.id}`)
 			.then(async (response) => {
 				const result = await response.json()
 
@@ -35,8 +35,25 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 			.catch((errors) => console.log(errors))
 	}
 
-	const searchPayment = (data) => {
-		console.log(data)
+	const searchPayment = async (data) => {
+		const input = {
+			startedAt: dayjs(data?.startedAt).format('YYYY-MM-DDT00:00:00.00') + '9Z',
+			endedAt: dayjs(data?.endedAt).format('YYYY-MM-DDT23:59:59.59') + '9Z',
+		}
+
+		await fetch(`${API_ENDPOINT}/payment/paymentList/search/${auth.user?.id}`, {
+			method: 'PATCH',
+			headers: FETCH_HEADER_OPTIONS,
+			body: JSON.stringify(input),
+		})
+			.then(async (response) => {
+				const result = await response.json()
+
+				if (result.success === false) throw result
+
+				setPayments(result)
+			})
+			.catch((errors) => console.log(errors))
 	}
 
 	return (
@@ -60,6 +77,24 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 						{/*	</select>*/}
 						{/*</div>*/}
 
+						<div className="col-auto cmb-10" style={{ paddingBottom: '0.3rem' }}>
+							<input
+								id="start"
+								type="date"
+								className="underbarInput"
+								min="2021-01-01"
+								{...register('startedAt')}
+							/>
+							<span>~</span>
+							<input
+								id="end"
+								type="date"
+								className="underbarInput"
+								min="2021-01-01"
+								{...register('endedAt')}
+							/>
+						</div>
+
 						<div className="col-auto cmb-10">
 							<button
 								className="d-flex justify-content-center btn btn-light btn-whiteShadow rounded-pill"
@@ -71,26 +106,9 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 								}}
 								name="point"
 								id="pointcheck"
-								onClick={searchPayment}>
+								onClick={handleSubmit(searchPayment)}>
 								기간설정
 							</button>
-						</div>
-						<div className="col-auto cmb-10" style={{ paddingBottom: '0.3rem' }}>
-							<input
-								id="start"
-								type="date"
-								className="underbarInput"
-								min="2021-01-01"
-								{...register('startAt')}
-							/>
-							<span>~</span>
-							<input
-								id="end"
-								type="date"
-								className="underbarInput"
-								min="2021-01-01"
-								{...register('endAt')}
-							/>
 						</div>
 
 						<div className="col-auto cmb-10">
