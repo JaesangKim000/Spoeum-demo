@@ -133,9 +133,10 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, contract, selectedTou
 										<p className="neoM00_16_greyish-brown ms-4">
 											{selectedTour?.title}
 											<br />
-											{dayjs(selectedTour?.start).format(
-												'YYYY. MM. DD',
-											)}~{dayjs(selectedTour?.end).subtract("day", 1).format('YYYY. MM. DD')}
+											{dayjs(selectedTour?.start).format('YYYY. MM. DD')}~
+											{dayjs(selectedTour?.end)
+												.subtract('day', 1)
+												.format('YYYY. MM. DD')}
 										</p>
 									</div>
 									<div className="d-flex align-items-center">

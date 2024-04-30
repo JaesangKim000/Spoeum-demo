@@ -38,7 +38,9 @@ export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
 							<div className="col-6 cmb-10">
 								<label
 									className={`form-check-label partner_radioBox w-100 h-100 ${
-										watch('contractType') === 'year_first_half' ? 'actived' : null
+										watch('contractType') === 'year_first_half'
+											? 'actived'
+											: null
 									}`}
 									htmlFor="contract_type_3">
 									<input
@@ -63,7 +65,9 @@ export const SuggestionAnnualTypeSelectForm = ({ onSubmit, ...props }) => {
 							<div className="col-6 cmb-10">
 								<label
 									className={`form-check-label partner_radioBox w-100 h-100 ${
-										watch('contractType') === 'year_second_half' ? 'actived' : null
+										watch('contractType') === 'year_second_half'
+											? 'actived'
+											: null
 									}`}
 									htmlFor="contract_type_4">
 									<input

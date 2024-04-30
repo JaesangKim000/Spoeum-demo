@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {useAuthStatus} from "../../utils"
+import { useAuthStatus } from '../../utils'
 
 export const RegisterHomeView = ({ ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
