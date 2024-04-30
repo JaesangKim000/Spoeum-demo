@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getMatchTypeOptions, oneInquireTypes } from '../../../utils'
 import { Card } from 'react-bootstrap'
+import { MessageModal } from '../../../components'
 
 export const OneInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()
@@ -9,6 +10,9 @@ export const OneInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 	const { oneInquireId } = useParams()
 
 	const [oneInquire, setOneInQuire] = useState({})
+
+	const [messageModalVisible, setMessageModalVisible] = useState(false)
+	const [messageModalContent, setMessageModalContent] = useState('')
 
 	useEffect(() => {
 		// TODO : oneInquire 정보 불러오기
@@ -40,9 +44,22 @@ export const OneInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 					throw result
 				}
 
-				navigate(`/mypages/one-in-quire`)
+				navigate(`/mypages/one-in-quire?tab=LIST`)
 			})
-			.catch((errors) => console.log(errors))
+			.catch((errors) => {
+				console.log(errors)
+				handleMessageModalOpen('삭제에 실패했습니다.')
+			})
+	}
+
+	const handleMessageModalOpen = (message) => {
+		setMessageModalContent(message)
+		setMessageModalVisible(true)
+	}
+
+	const handleMessageModalClose = () => {
+		setMessageModalContent('')
+		setMessageModalVisible(false)
 	}
 
 	return (
@@ -125,7 +142,7 @@ export const OneInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 
 						<div className="col-4 col-md-2 d-flex align-items-center cmb-10 mb_btn_size">
 							<Link
-								to={'/mypages/one-in-quire'}
+								to={'/mypages/one-in-quire?tab=LIST'}
 								className="btn btn-white-three pb-3 pt-3"
 								style={{ width: '100%' }}>
 								이전
@@ -134,6 +151,12 @@ export const OneInquiryDetailView = ({ API_ENDPOINT, ...props }) => {
 					</div>
 				</div>
 			</div>
+
+			<MessageModal
+				modalVisible={messageModalVisible}
+				content={messageModalContent}
+				onClose={handleMessageModalClose}
+			/>
 		</div>
 	)
 }
