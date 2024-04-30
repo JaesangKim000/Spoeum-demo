@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStateMachine } from 'little-state-machine'
 import { SuggestionTourSelectForm } from '../../components'
-import {getToday, updateFormInput} from '../../utils'
-import dayjs from "dayjs";
+import { getToday, updateFormInput } from '../../utils'
+import dayjs from 'dayjs'
 
 export const RecruitTourSelectView = ({ API_ENDPOINT, ...props }) => {
 	const navigate = useNavigate()

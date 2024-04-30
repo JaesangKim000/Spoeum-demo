@@ -16,9 +16,7 @@ export const NiceComponent = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 		const returnUrl = encodeURIComponent(`${CDN_ENDPOINT}/nice`) // 본인인증 결과를 전달받을 api url
 
 		// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
-		await fetch(
-			`https://www.spoeum.com:3095/api/users/niceapi/token/${returnUrl}`,
-		)
+		await fetch(`https://www.spoeum.com:3095/api/users/niceapi/token/${returnUrl}`)
 			.then(async (response) => {
 				const result = await response.json()
 

@@ -65,9 +65,7 @@ export const AnnualSuggestionInfoForm = ({ serviceConfig, onSubmit, ...props }) 
 											(계약일 ~{' '}
 											{state?.contractInput?.contractType ===
 												'year_first_half' &&
-												dayjs(serviceConfig?.yearDate).format(
-													'YYYY.MM.DD',
-												)}
+												dayjs(serviceConfig?.yearDate).format('YYYY.MM.DD')}
 											{state?.contractInput?.contractType ===
 												'year_second_half' &&
 												dayjs(

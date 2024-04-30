@@ -28,7 +28,7 @@ import {
 	ProposalListView,
 	ProposalDetailView,
 	ProManagementView,
-	OneInQuireView,
+	OneInQuireListView,
 	InterestedHumanResourcesView,
 	AgencyManagementView,
 	ContractProcessingDetailView,
@@ -58,6 +58,7 @@ import {
 	SponsorshipInquiryUpdateView,
 	CompleteNiceView,
 	PaymentView,
+	OneInquiryDetailView,
 } from './pages'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
@@ -288,7 +289,15 @@ function APP() {
 						path={'/mypages/one-in-quire'}
 						element={
 							<RequireAuth>
-								<OneInQuireView API_ENDPOINT={API_ENDPOINT} />
+								<OneInQuireListView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path={'/mypages/one-in-quire/:oneInquireId'}
+						element={
+							<RequireAuth>
+								<OneInquiryDetailView API_ENDPOINT={API_ENDPOINT} />
 							</RequireAuth>
 						}
 					/>

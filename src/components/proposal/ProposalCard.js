@@ -1,7 +1,13 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import dayjs from 'dayjs'
-import {contractTypes, formattingPrice, getMatchTypeOptions, isEmpty, userTypes} from '../../utils'
+import {
+	contractTypes,
+	formattingPrice,
+	getMatchTypeOptions,
+	isEmpty,
+	userTypes,
+} from '../../utils'
 import { Card, CardBody } from 'react-bootstrap'
 
 export const ProposalCard = ({ PROFILE_BUCKET, tabKey, proposal, ...props }) => {

@@ -114,10 +114,13 @@ export const ScheduleCheckView = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	const cancelContract = async (contractId, updatedStatus) => {
-		await fetch(`${API_ENDPOINT}/contract/contract/rejactResponse/${contractId}/${updatedStatus}`, {
-			method: 'PATCH',
-			headers: FETCH_HEADER_OPTIONS,
-		})
+		await fetch(
+			`${API_ENDPOINT}/contract/contract/rejactResponse/${contractId}/${updatedStatus}`,
+			{
+				method: 'PATCH',
+				headers: FETCH_HEADER_OPTIONS,
+			},
+		)
 			.then(async (response) => {
 				const result = await response.json()
 

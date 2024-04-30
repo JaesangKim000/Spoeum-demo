@@ -1,15 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { DEFAULT_USER_SESSION_COOKIE_NAME, REG_PASSWORD, setCookie } from "../../utils";
+import { DEFAULT_USER_SESSION_COOKIE_NAME, REG_PASSWORD, setCookie } from '../../utils'
 
 export const ResetPasswordView = ({ ...props }) => {
 	const navigate = useNavigate()
-	const {
-		register,
-		getValues,
-		handleSubmit,
-	} = useForm({ mode: 'onBlur' })
+	const { register, getValues, handleSubmit } = useForm({ mode: 'onBlur' })
 
 	const onSubmit = async (data) => {
 		console.log(data)

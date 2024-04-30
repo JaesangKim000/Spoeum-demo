@@ -4,5 +4,3 @@ export const FETCH_HEADER_OPTIONS = {
 	'Content-Type': 'application/json',
 	'Access-Control-Allow-Credentials': true,
 }
-
-

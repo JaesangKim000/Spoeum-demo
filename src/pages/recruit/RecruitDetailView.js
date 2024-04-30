@@ -251,8 +251,9 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 					<div className="fontSize-20 font-R00 color-greyish-two">{}</div>
 					<div className="fontSize-30 font-SB00 cmb-10">{offer?.offer?.post_title}</div>
 					<div className="fontSize-20 font-R00 color-greyish-two cmb-30">
-						{dayjs(offer?.offer?.created_at).format('YYYY-MM-DD')} /{' '}
-						{offer?.user?.name} {offer?.user?.user_type !=='agency' && `(${offer?.user?.first_name} ${offer?.user?.last_name})`}
+						{dayjs(offer?.offer?.created_at).format('YYYY-MM-DD')} / {offer?.user?.name}{' '}
+						{offer?.user?.user_type !== 'agency' &&
+							`(${offer?.user?.first_name} ${offer?.user?.last_name})`}
 					</div>
 					<p className="form_title cmt-10">기본정보</p>
 					<Card className="cmb-30">

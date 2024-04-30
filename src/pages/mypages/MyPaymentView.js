@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, getCookie, useAuthStatus } from '../../utils'
-import dayjs from "dayjs";
+import dayjs from 'dayjs'
 
 export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()

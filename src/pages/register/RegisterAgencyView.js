@@ -11,7 +11,7 @@ import {
 } from '../../utils'
 import Modal from 'react-bootstrap/Modal'
 import { MessageModal } from '../../components'
-import {ModalLoginFail} from "../../components/modal";
+import { ModalLoginFail } from '../../components/modal'
 
 export const RegisterAgencyView = ({ API_ENDPOINT, ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()

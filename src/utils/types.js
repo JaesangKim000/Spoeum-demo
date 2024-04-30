@@ -23,6 +23,13 @@ export const contractStatusTypes = [
 	{ label: '입금완료', value: 'END' },
 ]
 
+export const oneInquireTypes = [
+	{ label: '앱 사용 문의', value: 'app' },
+	{ label: '결제 관련 문의', value: 'payment' },
+	{ label: '계약 관련 문의', value: 'contract' },
+	{ label: '기타 문의', value: 'etc' },
+]
+
 export const sponsorshipTypes = [
 	{ label: '타이틀', value: 'title' },
 	{ label: '서브', value: 'sub' },

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { Collapse } from '../../components'
-import {useAuthStatus} from "../../utils"
+import { useAuthStatus } from '../../utils'
 
 export const FaqListView = ({ API_ENDPOINT, ...props }) => {
-	const auth= useAuthStatus()
+	const auth = useAuthStatus()
 
 	const [faqList, setFaqList] = useState([])
 	const [searchKeyword, setSearchKeyword] = useState('')

@@ -39,7 +39,7 @@ export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...
 							<div className="col cmb-10">
 								<p
 									className="fontSize-28 font-L00 color-greyish-brown me-2"
-									style={{wordBreak: 'keep-all'}}>
+									style={{ wordBreak: 'keep-all' }}>
 									상대 정보와 계약제안서를 모두 확인했으며,
 								</p>
 								<p className="fontSize-28 font-M00 color-greyish-brown">
@@ -47,11 +47,10 @@ export const ModalAcceptProposal = ({ modalVisible, acceptContract, onClose, ...
 								</p>
 							</div>
 							<div className="col-auto cmb-10">
-								<div className="request_checkbox_img"/>
+								<div className="request_checkbox_img" />
 							</div>
 						</div>
 					</label>
-
 
 					<div className="fontSize-20 font-L00 color-greyish-brown cmb-30">
 						<p>계약 완료 즉시 계약효과가 발휘 됩니다.</p>
