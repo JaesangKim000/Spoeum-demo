@@ -148,9 +148,9 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 									<tr>
 										<th>수수료 결제</th>
 										<th>
-											{isEmpty(item?.payed_at)
+											{isEmpty(item?.payment?.payed_at)
 												? '-'
-												: dayjs(item?.payed_at).format(
+												: dayjs(item?.payment?.payed_at).format(
 														'YYYY-MM-DD HH:mm:ss',
 												  )}
 										</th>
