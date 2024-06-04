@@ -32,7 +32,7 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 			navigate('/')
 		}
 
-		// fetchGolfzones()
+		fetchGolfzones()
 	}, [])
 
 	const onSubmit = async (data) => {
