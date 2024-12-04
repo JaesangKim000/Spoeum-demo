@@ -132,7 +132,7 @@ export const TraningProgramView = ({ ...props }) => {
 									모집 기간
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-5rem">
-									2024년 10월 예정
+									2024.12.01 - 충원시 마감
 								</p>
 								<p className="tabContentText color-greyish-two text-left mb-3">
 									최종 선발인원
@@ -144,7 +144,7 @@ export const TraningProgramView = ({ ...props }) => {
 									교육 일정
 								</p>
 								<p className="tabContentText color-greyish-brown text-left mb-5rem">
-									2025년 2월 예정
+									2025년 2월 / 3주간 예정(추후공지)
 								</p>
 								<p className="tabContentText color-greyish-two text-left mb-3">
 									모집대상
@@ -193,7 +193,7 @@ export const TraningProgramView = ({ ...props }) => {
 
 								<div className="col-12 col-md-8">
 									<img
-										src={`/images/applyEducation.jpeg`}
+										src={`/images/applyEducation.png`}
 										alt="img"
 										className="w-100 mb-5rem"
 									/>
@@ -203,7 +203,7 @@ export const TraningProgramView = ({ ...props }) => {
 							<div className="row align-items-center">
 								<div className="col-12 col-md-4  offset-md-2" offset-md-2>
 									<a
-										href="https://docs.google.com/forms/d/1zNOdYkDf6Mw7jV7-oIeKermZN7Zop4vkhuZRX7edvN4/edit "
+										href="https://docs.google.com/forms/d/14YcwOztGULY0zUaFwYJa1QN1tzzoz6JuP5P52FFBoVw/edit"
 										target="_blank"
 										className="btn btn-lg btn-secondary btnDownload">
 										참가 신청하기
