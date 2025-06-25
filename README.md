@@ -7,6 +7,7 @@
 스포이음은 대한민국 골프시장의 기준을 제시하는 플랫폼으로, KPGA, KLPGA 투어프로에게 필요한 전문인력을 1:1 매칭 서비스를 제공합니다.
 
 ### 주요 기능
+
 - 투어프로와 전문인력 매칭 서비스
 - 표준 계약서 제공 및 법적 보호
 - 에이전시 기능 강화
@@ -19,8 +20,8 @@
 - **Routing**: React Router DOM 6.18.0
 - **UI Library**: React Bootstrap 2.9.1
 - **Styling**: SCSS (node-sass 9.0.0)
-- **State Management**: 
-- **Form Handling**: 
+- **State Management**:
+- **Form Handling**:
 - **HTTP Client**:
 - **Calendar**: FullCalendar 6.1.9
 - **Date Handling**: Day.js 1.11.10
@@ -30,10 +31,12 @@
 ## 설치 및 실행
 
 ### 필수 요구사항
+
 - Node.js (버전 14 이상)
 - npm 또는 yarn
 
 ### 설치
+
 ```bash
 npm install
 # 또는
@@ -41,6 +44,7 @@ yarn install
 ```
 
 ### 개발 환경 실행
+
 ```bash
 # 개발 환경 (HTTP)
 npm run start:dev
@@ -50,6 +54,7 @@ npm run https:start:dev
 ```
 
 ### 프로덕션 환경 실행
+
 ```bash
 # 프로덕션 환경
 npm run start:prod
@@ -58,11 +63,13 @@ npm run start:prod
 ## 빌드
 
 ### 개발용 빌드
+
 ```bash
 npm run build:dev
 ```
 
 ### 프로덕션용 빌드
+
 ```bash
 npm run build:prod
 ```
@@ -70,6 +77,7 @@ npm run build:prod
 ## 배포
 
 ### PM2를 사용한 배포
+
 ```bash
 # 개발 환경 배포
 npm run deploy:dev:pm2
@@ -79,6 +87,7 @@ npm run deploy:pm2
 ```
 
 ### 정적 파일 서빙
+
 ```bash
 npm run serve
 ```
@@ -86,6 +95,7 @@ npm run serve
 ## 환경 설정
 
 프로젝트는 환경별로 다른 설정 파일을 사용합니다:
+
 - `.env`: 개발 환경 설정
 - `.env.production`: 프로덕션 환경 설정
 
@@ -115,38 +125,43 @@ src/
 ## 주요 라이브러리
 
 ### UI/UX
+
 - **React Bootstrap**: Bootstrap 기반 UI 컴포넌트
 - **FullCalendar**: 캘린더 기능
 - **jsPDF**: PDF 생성 및 출력
 
 ### 개발 도구
+
 - **React Hook Form**: 폼 상태 관리
 - **Axios**: HTTP 요청 처리
 - **Day.js**: 날짜 처리
 - **Lodash**: 유틸리티 함수
 
 ### 보안/인증
+
 - **js-cookie**: 쿠키 관리
 - **crypto-js**: 암호화
 
 ## 스크립트 명령어
 
-| 명령어 | 설명 |
-|--------|------|
-| `npm run start:dev` | 개발 환경 실행 (HTTP) |
+| 명령어                    | 설명                   |
+| ------------------------- | ---------------------- |
+| `npm run start:dev`       | 개발 환경 실행 (HTTP)  |
 | `npm run https:start:dev` | 개발 환경 실행 (HTTPS) |
-| `npm run start:prod` | 프로덕션 환경 실행 |
-| `npm run build:dev` | 개발용 빌드 |
-| `npm run build:prod` | 프로덕션용 빌드 |
-| `npm run deploy:pm2` | PM2 프로덕션 배포 |
+| `npm run start:prod`      | 프로덕션 환경 실행     |
+| `npm run build:dev`       | 개발용 빌드            |
+| `npm run build:prod`      | 프로덕션용 빌드        |
+| `npm run deploy:pm2`      | PM2 프로덕션 배포      |
 
 ## 브라우저 지원
 
 ### 프로덕션
+
 - Chrome, Firefox, Safari, Edge (최신 2개 버전)
 - IE 지원하지 않음
 
 ### 개발
+
 - Chrome, Firefox, Safari (최신 버전)
 
 ## 라이선스
