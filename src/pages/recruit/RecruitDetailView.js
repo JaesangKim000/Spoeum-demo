@@ -149,7 +149,7 @@ export const RecruitDetailView = ({ API_ENDPOINT, ...props }) => {
 							isOffer: true,
 						}
 					}
-				})
+			  })
 
 		await Promise.all(inputList?.map((contractInput) => createContract(contractInput)))
 			.then(() => {

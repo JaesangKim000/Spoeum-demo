@@ -119,9 +119,9 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...
 													src={
 														item?.favored?.profile_type
 															? PROFILE_BUCKET +
-																item?.favored?.id +
-																'.' +
-																item?.favored?.profile_type
+															  item?.favored?.id +
+															  '.' +
+															  item?.favored?.profile_type
 															: `/images/noImg.png`
 													}
 													alt={user?.name}
@@ -170,9 +170,9 @@ export const InterestedHumanResourcesView = ({ API_ENDPOINT, PROFILE_BUCKET, ...
 													src={
 														item?.favored?.profile_type
 															? PROFILE_BUCKET +
-																item?.favored?.id +
-																'.' +
-																item?.favored?.profile_type
+															  item?.favored?.id +
+															  '.' +
+															  item?.favored?.profile_type
 															: `/images/noImg.png`
 													}
 													alt={user?.name}

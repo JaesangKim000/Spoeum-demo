@@ -153,7 +153,7 @@ export const DesiredContractInfo = ({ caddieInfo, incentives, ...props }) => {
 										{caddieInfo?.expense_reimbursement_jeju > 0
 											? `${formattingPrice(
 													caddieInfo?.expense_reimbursement_jeju,
-												)}원`
+											  )}원`
 											: '미지원'}
 									</div>
 								)}

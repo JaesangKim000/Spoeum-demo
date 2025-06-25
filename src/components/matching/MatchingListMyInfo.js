@@ -104,9 +104,9 @@ export const MatchingListMyInfo = ({ PROFILE_BUCKET, user, contract, selectedTou
 												src={
 													!!contract?.targetUser?.profile_type
 														? PROFILE_BUCKET +
-															contract?.targetUser?.id +
-															'.' +
-															contract?.targetUser?.profile_type
+														  contract?.targetUser?.id +
+														  '.' +
+														  contract?.targetUser?.profile_type
 														: `/images/noImg.png`
 												}
 												alt="pfImage"

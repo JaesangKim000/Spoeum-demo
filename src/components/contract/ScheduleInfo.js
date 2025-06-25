@@ -101,7 +101,7 @@ export const ScheduleInfo = ({
 								? dayjs(serviceConfig?.yearDate).format('YYYY-MM-DD')
 								: dayjs(new Date(new Date().getFullYear(), 11, 31)).format(
 										'YYYY년 MM월 DD일',
-									)}
+								  )}
 						</p>
 					)}
 				</div>
@@ -188,7 +188,7 @@ export const ScheduleInfo = ({
 									{contract?.contract?.expense_reimbursement_jeju > 0
 										? `${formattingPrice(
 												contract?.contract?.expense_reimbursement_jeju,
-											)}원`
+										  )}원`
 										: '미지원'}
 								</span>
 								<br />

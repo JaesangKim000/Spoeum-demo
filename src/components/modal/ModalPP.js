@@ -642,8 +642,7 @@ export const ModalPP = () => {
 										fontFamily: '나눔스퀘어',
 									}}>
 									이용자에 대하여 관계 법령 위반에 따른 수사 · 조사 등이 진행중인
-									경우<span lang="EN-US">: </span>해당 수사 · 조사 종료
-									시까지{' '}
+									경우<span lang="EN-US">: </span>해당 수사 · 조사 종료 시까지{' '}
 								</span>
 							</p>
 

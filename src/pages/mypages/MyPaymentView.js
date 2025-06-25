@@ -152,7 +152,7 @@ export const MyPaymentView = ({ API_ENDPOINT, ...props }) => {
 												? '-'
 												: dayjs(item?.payment?.payed_at).format(
 														'YYYY-MM-DD HH:mm:ss',
-													)}
+												  )}
 										</th>
 										<th>{item?.tour?.name}</th>
 										<th>서비스 이용료</th>

@@ -433,7 +433,7 @@ export const RegisterMainView = ({ API_ENDPOINT, CDN_ENDPOINT, ...props }) => {
 																			!!errors['firstName']
 																				? errors[
 																						'firstName'
-																					]
+																				  ]
 																					? 'is-invalid'
 																					: 'is-valid'
 																				: ''
