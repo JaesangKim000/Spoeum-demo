@@ -11,11 +11,17 @@
     "build:prod": "env-cmd -f .env.production react-scripts build",
     "deploy:dev:pm2": "pm2 start ecosystem.config.js --only spoeum_client_fe",
     "deploy:pm2": "yarn build:prod && pm2 serve build/ 3000 --name \"spoeum_client_fe\" --spa",
-    "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000"
+    "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000",
+    "prepare": "husky",
+    "postinstall": "husky install",
+    "format": "prettier --cache --write .",
+    "lint": "eslint --cache ."
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "prettier": "^2.5.1"
+    "husky": "^9.1.7",
+    "prettier": "^2.5.1",
+    "sass": "^1.89.2"
   },
   "dependencies": {
     "@fullcalendar/bootstrap5": "^6.1.9",
@@ -37,7 +43,6 @@
     "jspdf": "^2.5.1",
     "little-state-machine": "^4.8.0",
     "lodash": "^4.17.21",
-    "node-sass": "^9.0.0",
     "numeral": "^2.0.6",
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
