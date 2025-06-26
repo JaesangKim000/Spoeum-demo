@@ -139,7 +139,7 @@ export const ContractInfo = ({ contract, incentives, ...props }) => {
 										{contract?.expense_reimbursement_jeju > 0
 											? `${formattingPrice(
 													contract?.expense_reimbursement_jeju,
-											  )}원`
+												)}원`
 											: '미지원'}
 									</div>
 								)}

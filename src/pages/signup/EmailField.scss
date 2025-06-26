@@ -1,0 +1,30 @@
+.duplicate-check-btn {
+	display: flex;
+	flex-direction: row; // 가로 흐름
+	justify-content: center;
+	align-items: center;
+	width: fit-content;
+	max-width: 58px; // 허그 너비
+	height: fit-content;
+	max-height: 28px; // 허그 높이
+	padding: 8px;
+	gap: 2px;
+	border-radius: 4px;
+	border: 1px solid #ccc;
+	font-family: 'Pretendard', sans-serif;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: nowrap; // 줄바꿈 방지
+	color: #333;
+	background-color: #f8f8f8;
+	cursor: pointer;
+}
+
+.validation-msg {
+	font-size: 12px;
+	color: red;
+	margin-top: 1px;
+	display: block;
+}
