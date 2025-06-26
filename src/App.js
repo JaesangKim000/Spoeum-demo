@@ -72,7 +72,7 @@ const BUSINESS_BUCKET = process.env.REACT_APP_S3_BUSINESS_BUCKET
 
 // form input state
 createStore(formInitState)
-
+// JaesangKim 주석 추가 1
 function APP() {
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>

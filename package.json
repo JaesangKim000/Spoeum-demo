@@ -15,7 +15,10 @@
     "deploy:dev:pm2": "pm2 start ecosystem.config.js --only spoeum_client_fe",
     "deploy:pm2": "yarn build:prod && pm2 serve build/ 3000 --name \"spoeum_client_fe\" --spa",
     "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "husky install",
+    "format": "prettier --cache --write .",
+    "lint": "eslint --cache ."
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
@@ -24,7 +27,8 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-prettier": "^5.5.0",
     "husky": "^9.1.7",
-    "prettier": "^3.6.0"
+    "prettier": "^3.6.0",
+    "sass": "^1.89.2"
   },
   "dependencies": {
     "@fullcalendar/bootstrap5": "^6.1.9",
