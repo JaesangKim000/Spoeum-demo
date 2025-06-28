@@ -1,4 +1,4 @@
-.genderContainer {
+.toggleContainer {
 	display: flex;
 	width: 100%;
 	box-sizing: border-box;
@@ -6,13 +6,13 @@
 	justify-content: space-between;
 }
 
-.buttonGender {
+.buttonToggle {
 	box-sizing: border-box;
 	height: 100%;
 	width: 170px;
 }
 
-.buttonGender:disabled {
+.buttonToggle:disabled {
 	cursor: default;
 }
 

@@ -14,20 +14,16 @@ const ToggleButtonGroup = ({ toggleFieldLabel, toggleFieldVariable, toggleOption
 	}
 
 	return (
-		<div>
-			<div>{toggleFieldLabel}</div>
-			<div className={styles.genderContainer}>
+		<div className={styles.toggleContainer}>
+			{toggleOption.map(({ label, value }) => (
 				<button
-					className={`${styles.buttonGender} ${toggleFieldVariable === toggleOption[0].value ? styles.active : ''}`}
-					onClick={() => onClick(toggleFieldVariable, toggleOption[0].value)}>
-					{toggleOption[0].label}
+					className={`${styles.buttonToggle} ${
+						toggleFieldVariable === value ? styles.active : ''
+					}`}
+					onClick={() => onClick(toggleFieldVariable, value)}>
+					{label}
 				</button>
-				<button
-					className={`${styles.buttonGender} ${toggleFieldVariable === toggleOption[1].value ? styles.active : ''}`}
-					onClick={() => onClick(toggleFieldVariable, toggleOption[1].value)}>
-					{toggleOption[1].label}
-				</button>
-			</div>
+			))}
 		</div>
 	)
 }
