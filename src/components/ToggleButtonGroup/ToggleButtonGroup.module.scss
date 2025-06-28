@@ -1,0 +1,22 @@
+.genderContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 60px;
+	justify-content: space-between;
+}
+
+.buttonGender {
+	box-sizing: border-box;
+	height: 100%;
+	width: 170px;
+}
+
+.buttonGender:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: black;
+	color: white;
+}

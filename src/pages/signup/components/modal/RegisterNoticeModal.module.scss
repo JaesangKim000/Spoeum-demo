@@ -1,4 +1,8 @@
-.modal_container {
+.borderBox {
+	box-sizing: border-box;
+}
+
+.modalContainer {
 	width: 328px;
 	height: 264px;
 	box-sizing: border-box;
@@ -13,7 +17,7 @@
 	background-color: white;
 }
 
-.modal_overlay {
+.modalOverlay {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -26,14 +30,14 @@
 	z-index: 1000;
 }
 
-.image_holder {
+.imageHolder {
 	width: 64px;
 	height: 64px;
 	box-sizing: border-box;
 	background-color: gray;
 }
 
-.text_box {
+.textBox {
 	width: 296px;
 	height: 66px;
 	display: flex;
@@ -57,7 +61,7 @@
 	box-sizing: border-box;
 }
 
-.close_modal_btn {
+.closeModalBtn {
 	margin-top: 24px;
 	width: 296px;
 	height: 38px;
