@@ -63,7 +63,7 @@ import {
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
-import TourproSignup2 from './pages/signup/components/TourproSignup2/TourproSignup2'
+import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -80,7 +80,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="signup/tour-pro" element={<TourproSignup2 />}></Route>
+					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"

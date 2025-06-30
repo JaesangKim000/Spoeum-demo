@@ -1,17 +1,17 @@
 import React from 'react'
-import styles from './TourproSignup2.module.scss'
-import SelfVerification from '../SelfVerification/SelfVerification'
+import styles from './SignupVerificationForm.module.scss'
+import SelfVerification from './components/SelfVerification/SelfVerification'
 import { useState } from 'react'
-import ToggleButtonGroup from '../../../../components/ToggleButtonGroup/ToggleButtonGroup'
-import MembershipNumber from '../MembershipNumber/MembershipNumber'
-import RegisterNoticeModal from '../modal/RegisterNoticeModal'
+import ToggleButtonGroup from '../../components/ToggleButtonGroup/ToggleButtonGroup'
+import MembershipNumber from './components/MembershipNumber/MembershipNumber'
+import RegisterNoticeModal from './components/modal/RegisterNoticeModal'
 // import { certificationNice } from '../../../../utils/niceApi'
-import { certificationNice } from '../../../../utils'
+import { certificationNice } from '../../utils'
 import { useForm, Controller } from 'react-hook-form'
 import { useCallback, useEffect } from 'react'
-import ToggleButtonGroupController from '../../../../components/ToggleButtonGroup/ToggleButtonGroupController'
+import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
 
-const TourproSignup2 = () => {
+const SignupVerificationForm = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	const [memberNumStatus, setMemberNumStatus] = useState('notTried')
@@ -192,4 +192,4 @@ const TourproSignup2 = () => {
 	)
 }
 
-export default TourproSignup2
+export default SignupVerificationForm
