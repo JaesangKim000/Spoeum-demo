@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Calendar } from './Calendar';
+import axios from 'axios';
 
 export const TourSection = ({ API_ENDPOINT }) => {
   const [tourList, setTourList] = useState([]);
@@ -20,24 +21,36 @@ export const TourSection = ({ API_ENDPOINT }) => {
 
   const getTourList = async () => {
     try {
-      const response = await fetch(`${API_ENDPOINT}/admin/db-manage/tours`);
-      if (!response.ok) throw new Error(`HTTP 에러! 상태: ${response.status}`);
-      const result = await response.json();
+        const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`);
+        // axios는 응답 데이터를 자동으로 JSON으로 파싱하여 response.data에 담습니다.
+        const result = response.data; 
 
-      const updatedTourList = result.map(tour => {
-        let color = tourColorMap.current.get(tour.id);
-        if (!color) {
-          const count = tourColorMap.current.size;
-          color = colorPalette[count % colorPalette.length];
-          tourColorMap.current.set(tour.id, color);
+        const updatedTourList = result.map(tour => {
+            let color = tourColorMap.current.get(tour.id);
+            if (!color) {
+                const count = tourColorMap.current.size;
+                color = colorPalette[count % colorPalette.length];
+                tourColorMap.current.set(tour.id, color);
+            }
+            return { ...tour, assignedColor: color };
+        });
+
+        setTourList(updatedTourList);
+        setCurrentView('list');
+    } catch (error) { // axios는 에러 객체를 반환합니다.
+        console.error("대회 목록을 가져오는 중 오류 발생:", error);
+        // axios 에러의 경우, response가 있다면 상세 정보를 확인할 수 있습니다.
+        if (error.response) {
+            console.error("Axios 에러 응답:", error.response.data);
+            console.error("Axios 에러 상태:", error.response.status);
+            console.error("Axios 에러 헤더:", error.response.headers);
+        } else if (error.request) {
+            // 요청이 만들어졌지만 응답을 받지 못했습니다.
+            console.error("Axios 에러 요청:", error.request);
+        } else {
+            // 요청 설정 중 문제가 발생했습니다.
+            console.error("Axios 에러 메시지:", error.message);
         }
-        return { ...tour, assignedColor: color };
-      });
-
-      setTourList(updatedTourList);
-      setCurrentView('list');
-    } catch (errors) {
-      console.error("대회 목록을 가져오는 중 오류 발생:", errors);
     }
   };
 
