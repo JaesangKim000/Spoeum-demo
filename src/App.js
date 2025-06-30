@@ -63,6 +63,8 @@ import {
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
+import SignupVerificationForm from './pages/signup/SignupVerificationForm'
+import CertifyComplete from './pages/signup/CertifyComplete'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -78,6 +80,8 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
+					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
+					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
 						element={
@@ -112,10 +116,10 @@ function APP() {
 						element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route
+					{/* <Route
 						path="/certify/complete"
 						element={<CompleteNiceView CDN_ENDPOINT={CDN_ENDPOINT} />}
-					/>
+					/> */}
 					<Route path="/register" element={<RegisterHomeView />} />
 					<Route
 						path="/register/main"

@@ -1,0 +1,22 @@
+.toggleContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 60px;
+	justify-content: space-between;
+}
+
+.buttonToggle {
+	box-sizing: border-box;
+	height: 100%;
+	width: 170px;
+}
+
+.buttonToggle:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: black;
+	color: white;
+}

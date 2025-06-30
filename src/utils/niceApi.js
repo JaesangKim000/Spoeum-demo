@@ -5,6 +5,7 @@ export const certificationNice = async (returnUrl) => {
 
 	// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
 	await fetch(`https://www.spoeum.com:3095/api/users/niceapi/token/${parsedReturnUrl}`)
+		// await fetch(`https://15.164.255.185:3001/api/users/niceapi/token/${parsedReturnUrl}`)
 		.then(async (response) => {
 			const result = await response.json()
 

@@ -1,0 +1,70 @@
+.borderBox {
+	box-sizing: border-box;
+}
+
+.modalContainer {
+	width: 328px;
+	height: 264px;
+	box-sizing: border-box;
+	padding-top: 24px;
+	padding-bottom: 24px;
+	padding-left: 16px;
+	padding-right: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	border: 1px solid black;
+	background-color: white;
+}
+
+.modalOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.6);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+}
+
+.imageHolder {
+	width: 64px;
+	height: 64px;
+	box-sizing: border-box;
+	background-color: gray;
+}
+
+.textBox {
+	width: 296px;
+	height: 66px;
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+	margin-top: 24px;
+}
+
+.text1 {
+	text-align: center;
+	font-size: 18px;
+}
+
+.text2 {
+	text-align: center;
+	font-size: 14px;
+	width: 296px;
+	height: 40px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+}
+
+.closeModalBtn {
+	margin-top: 24px;
+	width: 296px;
+	height: 38px;
+	background-color: black;
+	color: white;
+}
