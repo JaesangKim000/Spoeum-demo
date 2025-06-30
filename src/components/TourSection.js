@@ -2,13 +2,15 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Calendar } from './Calendar';
 import axios from 'axios';
 
-export const TourSection = ({ API_ENDPOINT }) => {
+export const TourSection = ({ API_ENDPOINT, TourCount }) => {
   const [tourList, setTourList] = useState([]);
   const [selectedTourIds, setSelectedTourIds] = useState([]);
   const [currentView, setCurrentView] = useState('list');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateTours, setSelectedDateTours] = useState([]);
   const [modalDate, setModalDate] = useState('');
+  const [showTourCount, setShowTourCount] = useState(false);
+  const [selectedTourCount, setSelectedTourCount] = useState('');
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -22,7 +24,6 @@ export const TourSection = ({ API_ENDPOINT }) => {
   const getTourList = async () => {
     try {
         const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`);
-        // axios는 응답 데이터를 자동으로 JSON으로 파싱하여 response.data에 담습니다.
         const result = response.data; 
 
         const updatedTourList = result.map(tour => {
@@ -37,18 +38,15 @@ export const TourSection = ({ API_ENDPOINT }) => {
 
         setTourList(updatedTourList);
         setCurrentView('list');
-    } catch (error) { // axios는 에러 객체를 반환합니다.
+    } catch (error) {
         console.error("대회 목록을 가져오는 중 오류 발생:", error);
-        // axios 에러의 경우, response가 있다면 상세 정보를 확인할 수 있습니다.
         if (error.response) {
             console.error("Axios 에러 응답:", error.response.data);
             console.error("Axios 에러 상태:", error.response.status);
             console.error("Axios 에러 헤더:", error.response.headers);
         } else if (error.request) {
-            // 요청이 만들어졌지만 응답을 받지 못했습니다.
             console.error("Axios 에러 요청:", error.request);
         } else {
-            // 요청 설정 중 문제가 발생했습니다.
             console.error("Axios 에러 메시지:", error.message);
         }
     }
@@ -61,6 +59,11 @@ export const TourSection = ({ API_ENDPOINT }) => {
         : [...prev, tourId]
     );
   };
+
+  useEffect(() => {
+    setSelectedTourIds
+    setSelectedTourCount(selectedTourIds.length);
+  }, [selectedTourIds]); // 의존성 배열에 selectedTourIds를 추가
 
   const handleDateClick = (info) => {
     const clickedDate = info.dateStr;
@@ -117,8 +120,13 @@ export const TourSection = ({ API_ENDPOINT }) => {
   return (
     <div className="tour-list">
       <div className="select-domestic-overseas">
-        <div className="domestic">국내</div>
-        <div className="overseas">해외</div>
+        {TourCount && (
+          <div>대회를 선택해 주세요. 총{selectedTourCount}경기</div>
+        )}
+        <div className='domestic-or-overseas'>
+          <div className="domestic">국내</div>
+          <div className="overseas">해외</div>
+        </div>
       </div>
 
       <div className="view-container">

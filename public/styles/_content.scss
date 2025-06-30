@@ -3128,6 +3128,8 @@
 .tour-list {
     .select-domestic-overseas {
         display: flex;
+		justify-content: space-between;
+		align-items: center;
         gap: 5px;
 
         .domestic {
@@ -3467,6 +3469,11 @@
 			line-height: 1.2;
 			color: #A0A0A0;
 		}
+	}
+
+	.domestic-or-overseas {
+		display: flex;
+		gap: 10px;
 	}
 
 }
