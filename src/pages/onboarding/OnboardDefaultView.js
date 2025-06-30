@@ -39,10 +39,10 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
             />
 
             <div className='process-selector'>
-                <div>
+                <div className='skip'>
                     Skip
                 </div>
-                <div>
+                <div className='next'>
                     다음
                 </div>
             </div>
