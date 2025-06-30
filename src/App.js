@@ -59,6 +59,7 @@ import {
 	CompleteNiceView,
 	PaymentView,
 	OneInquiryDetailView,
+	OnboardDefaultView,
 } from './pages'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
@@ -88,7 +89,7 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-
+					<Route path="/test/OnboardDefaultView" element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
