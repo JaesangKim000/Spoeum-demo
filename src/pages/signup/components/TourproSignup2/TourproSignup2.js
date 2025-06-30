@@ -9,6 +9,7 @@ import RegisterNoticeModal from '../modal/RegisterNoticeModal'
 import { certificationNice } from '../../../../utils'
 import { useForm, Controller } from 'react-hook-form'
 import { useCallback, useEffect } from 'react'
+import ToggleButtonGroupController from '../../../../components/ToggleButtonGroup/ToggleButtonGroupController'
 
 const TourproSignup2 = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
@@ -117,7 +118,7 @@ const TourproSignup2 = () => {
 					toggleFieldVariable={association}
 					toggleOption={toggleOption}
 					onChange={setAssociation}></ToggleButtonGroup> */}
-				<Controller
+				{/* <Controller
 					name="association" // react-hook-form에 등록할 필드 이름
 					control={control} // useForm에서 받은 control 객체 전달
 					render={(
@@ -130,7 +131,12 @@ const TourproSignup2 = () => {
 							onChange={field.onChange} // ToggleButtonGroup의 onChange prop으로 field.onChange 전달
 						/>
 					)}
-				/>
+				/> */}
+				<ToggleButtonGroupController
+					control={control}
+					name="association"
+					label="소속협회"
+					toggleOption={toggleOption}></ToggleButtonGroupController>
 				<SelfVerification
 					verifiedStatus={verifiedStatus}
 					changeVerifiedStatus={setVerifiedStatus}
