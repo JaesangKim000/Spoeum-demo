@@ -3,6 +3,7 @@ import styles from './Onboarding2.module.scss'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
+import Overseas from './Components/Overseas'
 
 const Onboarding2 = () => {
 	const {
@@ -12,15 +13,19 @@ const Onboarding2 = () => {
 		watch,
 		getValues,
 		formState: { errors, isValid },
-	} = useForm({ mode: 'onSubmit', defaultValues: { applyTax: 'before', payPeriod: 'week' } })
+	} = useForm({
+		mode: 'onSubmit',
+		defaultValues: { applyTax: 'before', payPeriod: 'week', jejudo: true, sponsorCap: true },
+	})
 
 	const isDomestic = watch('isDomestic')
 	const applyTax = watch('applyTax')
 	const payPeriod = watch('payPeriod')
+	const jejudo = watch('jejudo')
 
 	const isDomesticOption = [
 		{ label: '국내', value: true },
-		{ label: '해외', value: 'false' },
+		{ label: '해외', value: false },
 	]
 
 	const applyTaxOption = [
@@ -31,6 +36,16 @@ const Onboarding2 = () => {
 	const payPeriodOption = [
 		{ label: '주급', value: 'week' },
 		{ label: '일시불제(기간계약)', value: 'single' },
+	]
+
+	const jejudoOption = [
+		{ label: '지원', value: true },
+		{ label: '미지원', value: false },
+	]
+
+	const sponsorCapOption = [
+		{ label: '착용', value: true },
+		{ label: '미착용', value: false },
 	]
 
 	return (
@@ -73,6 +88,34 @@ const Onboarding2 = () => {
 						name="cutOut"
 						inputLabel="컷탈락"
 						inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"></SimpleInputController>
+				</div>
+				<div className={styles.incentive}>
+					인센티브
+					<button>입력하기</button>
+				</div>
+				<div className={`${styles.jejudo} ${isDomestic ? '' : styles.none}`}>
+					<ToggleButtonGroupController
+						control={control}
+						name="jejudo"
+						toggleFieldLabel="제주대회 출전 시"
+						toggleOption={jejudoOption}></ToggleButtonGroupController>
+					<div className={`${jejudo ? '' : styles.none}`}>
+						<SimpleInputController
+							control={control}
+							name="jejudoMoney"
+							inputPlaceholder="제주대회 지원금액을 입력해주세요"></SimpleInputController>
+					</div>
+				</div>
+				<div
+					className={`${styles.overseas} ${isDomestic || isDomestic === undefined ? styles.none : ''}`}>
+					<Overseas></Overseas>
+				</div>
+				<div className={styles.sponsorCap}>
+					<ToggleButtonGroupController
+						control={control}
+						name="sponsorCap"
+						toggleFieldLabel="선수 스폰서 모자 착용"
+						toggleOption={sponsorCapOption}></ToggleButtonGroupController>
 				</div>
 			</div>
 		</div>

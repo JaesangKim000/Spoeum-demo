@@ -47,12 +47,52 @@
 
 .applyTax {
 	margin-top: 16px;
+	box-sizing: border-box;
 }
 
 .cutPass {
 	margin-top: 18px;
+	box-sizing: border-box;
 }
 
 .cutOut {
+	margin-top: 18px;
+	box-sizing: border-box;
+}
+
+.incentive {
+	margin-top: 18px;
+	box-sizing: border-box;
+	border: 1px solid black;
+	height: 44px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-collapse: collapse;
+
+	button {
+		width: 58px;
+		height: 28px;
+		color: white;
+		background-color: black;
+		font-size: 12px;
+	}
+}
+
+.jejudo {
+	margin-top: 18px;
+	display: flex;
+	flex-direction: column;
+}
+
+.none {
+	display: none;
+}
+
+.sponsorCap {
+	margin-top: 18px;
+}
+
+.overseas {
 	margin-top: 18px;
 }
