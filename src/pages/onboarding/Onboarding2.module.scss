@@ -1,0 +1,58 @@
+.container {
+	max-width: 100vw;
+	display: flex;
+	justify-content: center;
+	box-sizing: border-box;
+	margin-top: 100px;
+	margin-bottom: 388px;
+}
+
+.mainForm {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 360px;
+	border-collapse: collapse;
+	gap: 10px;
+}
+
+.contractType {
+	height: 16px;
+	font-size: 16px;
+	margin-bottom: 24px;
+}
+
+.toggleContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 29px;
+	gap: 4px;
+}
+
+.buttonToggle {
+	box-sizing: border-box;
+	height: 100%;
+	width: 47px;
+}
+
+.buttonToggle:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: black;
+	color: white;
+}
+
+.applyTax {
+	margin-top: 16px;
+}
+
+.cutPass {
+	margin-top: 18px;
+}
+
+.cutOut {
+	margin-top: 18px;
+}
