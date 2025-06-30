@@ -1,0 +1,54 @@
+.info-box {
+	display: flex;
+	flex-direction: column; // 세로 흐름
+	width: 100%; // 채우기
+	max-width: 360px; // 제한 너비
+	height: fit-content; // 내용 높이에 맞춤
+	max-height: 66px; // 최대 높이
+	gap: 8px; // 요소 간 간격
+}
+
+.info-label {
+	font-family: 'Pretendard', sans-serif;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 1; // 100%
+	letter-spacing: 0;
+}
+
+.fillin-box {
+	display: flex;
+	flex-direction: row; // 가로 흐름
+	justify-content: space-between; // 양쪽 정렬
+	align-items: center; // 수직 정렬 보정
+	width: 360px; // 고정 너비
+	height: fit-content; // 허그 높이
+	max-height: 44px; // 허그 제한값
+	padding: 8px 8px 8px 12px; // 상 우 하 좌
+	border: 1px solid #ccc; // 테두리 1px
+	border-radius: 8px; // 반경
+	box-sizing: border-box;
+}
+
+.fillin-input {
+	font-family: 'Pretendard', sans-serif;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 1; // 100%
+	letter-spacing: 0;
+	border: none;
+	background: none;
+	outline: none;
+	width: 100%;
+}
+
+.choice {
+	width: 30px;
+	height: 12px;
+	font-family: 'Pretendard', sans-serif;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0;
+	color: #085e4b;
+}

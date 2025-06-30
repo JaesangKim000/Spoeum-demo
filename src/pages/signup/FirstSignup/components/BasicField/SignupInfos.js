@@ -1,0 +1,60 @@
+import EmailField from '../EmailField/EmailField'
+
+const SignupInfos = [
+	{
+		name: 'email',
+		component: EmailField,
+		label: '이메일',
+		placeholder: '이메일@email.com',
+		validationType: 'email', // validation 묶기
+		showCheckButton: true,
+		/*
+		onCheck: { handleEmailCheck },
+		checkResult: { emailCheckResult },
+        */
+	},
+	{
+		name: 'password',
+		label: '비밀번호',
+		placeholder: '비밀번호를 입력해주세요',
+		validationType: 'password',
+	},
+	{
+		name: 'lastname',
+		label: '영문 성(Last name)',
+		placeholder: '대회에 사용되는 영어 성을 입력해주세요',
+		validationType: 'english',
+	},
+	{
+		name: 'firstname',
+		label: '영문 이름(First name)',
+		placeholder: '대회에 사용되는 영어 이름을 입력해주세요',
+		validationType: 'english',
+	},
+	{
+		name: 'mainSponsor',
+		label: '메인스폰서',
+		type: 'dropdown',
+		optional: true,
+		placeholder: '메인스폰서를 선택해주세요',
+		validationType: 'optional',
+	},
+	{
+		name: 'agency',
+		label: '에이전시',
+		type: 'dropdown',
+		optional: true,
+		placeholder: '에이전시를 선택해주세요',
+		validationType: 'optional',
+	},
+	{
+		name: 'businessLicense',
+		label: '사업자등록증',
+		type: 'file',
+		optional: true,
+		placeholder: '파일을 업로드해주세요',
+		validationType: 'optional',
+	},
+]
+
+export default SignupInfos

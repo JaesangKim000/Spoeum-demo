@@ -60,7 +60,7 @@ import {
 	PaymentView,
 	OneInquiryDetailView,
 } from './pages'
-import { TourproSignup1 } from './pages/signup/TourproSignup1'
+import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
@@ -79,7 +79,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="signup/tour-pro" element={<TourproSignup1 />} />
+					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
 					<Route
 						path="/nice"
 						element={
