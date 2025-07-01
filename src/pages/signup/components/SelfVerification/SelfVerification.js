@@ -29,8 +29,9 @@ const SelfVerification = ({
 
 	const handleVerification = async () => {
 		try {
-			const returnURL = 'https://52.78.108.20:3000/certify/complete'
-			const result = await certification() // 나중에 백엔드 연동할 부분
+			const returnURL = 'http://localhost:3000/certify/complete'
+			console.log('시도중')
+			const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
 			// const result = await randomCheckVerification()
 
 			if (result.success) {
@@ -39,8 +40,9 @@ const SelfVerification = ({
 				changeVerifiedStatus('success')
 				setMessage('본인인증에 성공했습니다')
 				onVerificationSuccess(newInfo)
+				console.log('성공')
 			} else {
-				setInfo({ name: '', phoneNumber: '' })
+				setInfo({ classNameame: '', phoneNumber: '' })
 				changeVerifiedStatus('failed')
 				setMessage('본인인증에 실패했어요')
 			}

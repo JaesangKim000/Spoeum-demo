@@ -10,6 +10,7 @@ import { certificationNice } from '../../utils'
 import { useForm, Controller } from 'react-hook-form'
 import { useCallback, useEffect } from 'react'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
+const returnURL = 'http://localhost:3000/certify/complete'
 
 const SignupVerificationForm = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
@@ -66,7 +67,7 @@ const SignupVerificationForm = () => {
 					verifiedStatus={verifiedStatus}
 					changeVerifiedStatus={setVerifiedStatus}
 					onVerificationSuccess={handleVerificationSuccess}
-					certification={certificationNice}></SelfVerification>
+					certification={() => certificationNice(returnURL)}></SelfVerification>
 				<MembershipNumber
 					verifiedStatus={verifiedStatus}
 					association={association}

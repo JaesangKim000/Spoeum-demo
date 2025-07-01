@@ -2,6 +2,7 @@ import React, { useEffect, useCallback } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const CertifyComplete = () => {
+	console.log('들어옴')
 	const location = useLocation()
 
 	const processCertificationResult = useCallback(async () => {
@@ -34,21 +35,27 @@ const CertifyComplete = () => {
 			return
 		}
 
-		const apiUrl = `https://www.spoeum.com:3095/api/users/niceapi/get/decipher`
+		const apiUrl = `http://15.164.255.185:3001/api/users/niceapi/get/decipher`
 		const queryParams = new URLSearchParams()
 		queryParams.append('token_version_id', tokenVersionId)
 		queryParams.append('enc_data', encData)
 		queryParams.append('integrity_value', integrityValue)
+		console.log('tokenid :', tokenVersionId)
+		console.log('encData:', encData)
+		console.log('iv: ', integrityValue)
 
 		let status = 'failed'
 		let message = '본인인증 처리 실패: 알 수 없는 오류'
 		let userInfo = null
 
 		try {
+			// console.log('tokenid :', tokenVersionId)
+			// console.log('encData:', encData)
+			// console.log('iv: ', integrityValue)
 			const response = await fetch(`${apiUrl}?${queryParams.toString()}`, {
 				method: 'GET',
 			})
-
+			console.log(`일로 보내는중:${apiUrl}?${queryParams.toString()}`)
 			if (!response.ok) {
 				let errorDetails = '알 수 없는 백엔드 응답 오류'
 				try {
