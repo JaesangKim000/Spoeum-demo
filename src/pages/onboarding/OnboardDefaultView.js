@@ -1,9 +1,29 @@
-import React, { useState } from 'react'; // useEffect, useMemo는 이제 TourSection에서 사용
-import { TourSection } from '../../components/TourSection'; // TourSection 컴포넌트 경로 확인
+import React, { useRef, useState } from 'react';
+import { TourSection } from '../../components/TourSection';
+import { uploadS3 } from '../../utils'
 
 export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
-    // profileImage 상태만 OnboardDefaultView에 남습니다.
     const [profileImage, setProfileImage] = useState("/images/Onboard-default-image.png");
+    const fileInputRef = useRef(null);
+
+    const handleImageChangeClick = () => {
+        fileInputRef.current.click();
+    };
+
+    const handleFileChange = async (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const userId = 'currentUserId'; // 후에 실제 유저 ID 사용해야 한다.
+
+            const imageUrl = await uploadS3(userId, 'profile', file);
+
+            if (imageUrl) {
+                setProfileImage(imageUrl);
+            } else {
+                throw new Error()
+            }
+        }
+    };
 
     return (
         <div className='Onboard-default-container'>
@@ -12,9 +32,16 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
                     <div className='profile-image-container'>
                         <img src={profileImage} alt="프로필 이미지" className='profile-image'/>
                     </div>
-                    <div className='change-image-container'>
+                    <div className='change-image-container' onClick={handleImageChangeClick}>
                         <img src="/images/pencil-icon.png" className='change-image'/>
                     </div>
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        style={{ display: 'none' }}
+                        accept="image/*"
+                        onChange={handleFileChange}
+                    />
                 </div>
                 <div className='regist-complete-message'>
                     <div>김프로님</div>
