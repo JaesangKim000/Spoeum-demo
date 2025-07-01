@@ -59,6 +59,7 @@ import {
 	CompleteNiceView,
 	PaymentView,
 	OneInquiryDetailView,
+	OnboardDefaultView,
 } from './pages'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -66,6 +67,7 @@ import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
 import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
+import Onboarding2 from './pages/onboarding/Onboarding2'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -82,7 +84,8 @@ function APP() {
 				<ScrollToTop />
 				<Routes>
 					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
-					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
+					<Route path="/onboarding2" element={<Onboarding2 />} />
+					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
@@ -90,7 +93,10 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-
+					<Route
+						path="/test/OnboardDefaultView"
+						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+					/>
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
