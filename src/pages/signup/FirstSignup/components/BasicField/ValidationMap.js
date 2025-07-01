@@ -1,15 +1,13 @@
 const ValidationMap = {
 	email: {
 		required: '이메일은 필수 입력입니다.',
+		maxLength: {
+			value: 254,
+			message: '이메일은 254자 이내여야 합니다.',
+		},
 		pattern: {
-			maxLength: {
-				value: 254,
-				message: '이메일은 254자 이내여야 합니다.',
-			},
-			pattern: {
-				value: /^(?!.*\.\.)(?!\.)(?!.*\.$)[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/,
-				message: '이메일 형식이 올바르지 않습니다.',
-			},
+			value: /^(?!.*\.\.)(?!\.)(?!.*\.$)[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/,
+			message: '이메일 형식이 올바르지 않습니다.',
 		},
 	},
 	password: {

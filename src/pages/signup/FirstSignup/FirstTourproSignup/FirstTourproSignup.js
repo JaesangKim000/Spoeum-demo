@@ -12,11 +12,11 @@ const FirstTourproSignup = () => {
 		console.log(data)
 	}
 
-	const HandleGoBack = () => {
+	const handleGoBack = () => {
 		navigate(-1)
 	}
 
-	const HandleNext = () => {
+	const handleNext = () => {
 		methods.handleSubmit((data) => {
 			console.log('Submitted Data:', data) // 저장된 폼 데이터 확인용
 			navigate('/next-page') // 다음 페이지 경로로 이동
@@ -27,7 +27,7 @@ const FirstTourproSignup = () => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit)}>
 				<div className="signup-wrapper">
-					<button className="back-button" onClick={HandleGoBack}>
+					<button className="back-button" onClick={handleGoBack}>
 						← 뒤로
 					</button>
 					<div className="signup-box">
@@ -45,7 +45,9 @@ const FirstTourproSignup = () => {
 							)
 						})}
 
-						<button className="next-button" onClick={HandleNext}>
+						{/* <BasicField label={'이메일'} validation={ValidationMap['email']} /> */}
+
+						<button className="next-button" onClick={handleNext}>
 							다음
 						</button>
 					</div>
