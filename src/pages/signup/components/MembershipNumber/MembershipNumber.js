@@ -72,6 +72,15 @@ const MembershipNumber = ({
 		}
 	}
 
+	useEffect(() => {
+		// 컴포넌트가 처음 마운트될 때는 실행하지 않고, 'association' 값이 변경될 때만 실행
+		// memberNumStatus가 이미 'notTried' 상태가 아니라면 초기화
+		if (memberNumStatus !== 'notTried') {
+			setMemberNumStatus('notTried')
+			setMessage('')
+		}
+	}, [association]) // 의존성 배열에 association을 추가
+
 	const handleNotHaveNum = useCallback(() => {
 		setMemberNumStatus('unknown')
 	}, [])
