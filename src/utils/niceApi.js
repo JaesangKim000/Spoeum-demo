@@ -1,3 +1,5 @@
+import axios from 'axios'
+
 export const certificationNice = async (returnUrl) => {
 	const { form } = document
 	const option = `width=500, height=550, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no`
@@ -6,7 +8,9 @@ export const certificationNice = async (returnUrl) => {
 	// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
 	try {
 		const response = await axios.get(
-			`https://www.spoeum.com:3095/api/users/niceapi/token/${parsedReturnUrl}`,
+
+			`${process.env.REACT_APP_API_ENDPOINT}/users/niceapi/token/${parsedReturnUrl}`,
+
 		)
 		const result = response.data
 
