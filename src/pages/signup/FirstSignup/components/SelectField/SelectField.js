@@ -3,10 +3,7 @@ import './SelectField.scss'
 import BasicField from '../BasicField/BasicField'
 
 const SelectField = ({ name, label, optional, placeholder, validation, options }) => {
-	const {
-		control,
-		formState: { errors },
-	} = useFormContext()
+	const { control } = useFormContext()
 	return (
 		<Controller
 			name={name}

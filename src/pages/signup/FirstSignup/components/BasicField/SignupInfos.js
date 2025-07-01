@@ -1,4 +1,5 @@
 import EmailField from '../EmailField/EmailField'
+import BusinessLicenseField from '../FileUploadField/BusinessLicenseField'
 import SelectField from '../SelectField/SelectField'
 const SignupInfos = [
 	{
@@ -54,6 +55,7 @@ const SignupInfos = [
 	{
 		name: 'businessLicense',
 		label: '사업자등록증',
+		component: BusinessLicenseField,
 		type: 'file',
 		optional: true,
 		placeholder: '파일을 업로드해주세요',
