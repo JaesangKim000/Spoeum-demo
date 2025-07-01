@@ -3165,7 +3165,7 @@
             align-items: center;
             width: 47px;
             height: 29px;
-            border: 1px solid black;
+            border: 1px solid #F2F2F2;
 			border-radius: 5px;
         }
 
@@ -3177,13 +3177,13 @@
             align-items: center;
             width: 47px;
             height: 29px;
-            border: 1px solid black;
+            border: 1px solid #F2F2F2;
 			border-radius: 5px;
         }
     }
 
     .view-container {
-        border: 1px solid black;
+        border: 1px solid #C9C9C9;
         border-radius: 5px;
         margin-top: 10px;
 
@@ -3225,8 +3225,8 @@
 
         .tour-list-container {
             margin-top: 10px;
-            min-height: 300px;
-            max-height: 300px;
+            min-height: 400px;
+            max-height: 400px;
             overflow-y: auto;
             overflow-x: hidden;
 
@@ -3533,5 +3533,101 @@
 
 	.target-count, .target-one-count {
 		color:#C5995C;
+	}
+}
+
+.contract-post-long-second-step-container {
+	width: 520px;
+	height: 580px;
+	margin: auto;
+
+	.title {
+		font-family: Pretendard-Regular;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progress-bar {
+		width: 520px;
+        height: 4px;
+        margin-top: 20px;
+		margin-bottom: 20px;
+        background: linear-gradient(to right, black 50%, #F2F2F2 50%, #F2F2F2 100%);
+        border: 1px solid #F2F2F2;
+        border-radius: 5px;
+	}
+
+	.select-next {
+		width: 100px;
+		display: flex;
+		gap: 10px;
+		margin-left: auto;
+	}
+
+	.select-next div {
+		font-family: Pretendard-Regular;
+		font-size: 12px;
+		font-weight: 600;
+		padding-top: 5px;
+		padding-bottom: 5px;
+		padding-left: 10px;
+		padding-right: 10px;
+		margin-top: 10px;
+		border-radius: 5px;
+		border: 1px solid #F2F2F2;
+	}
+
+	.select-next div:first-child {
+		color: #A0A0A0;
+	}
+
+	.select-next div:last-child {
+		background-color: black;
+		color: white;
+	}
+}
+
+.contract-post-short-second-step-container {
+	width: 520px;
+	height: 580px;
+	margin: auto;
+
+	.title {
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progress-bar {
+		width: 520px;
+        height: 4px;
+        margin-top: 20px;
+		margin-bottom: 20px;
+        background: linear-gradient(to right, black 50%, transparent 50%);
+        border: 1px solid black;
+        border-radius: 5px;
+	}
+
+	.select-next {
+		width: 100px;
+		display: flex;
+		gap: 10px;
+		margin-left: auto;
+	}
+
+	.select-next div {
+		font-size: 12px;
+		font-weight: 600;
+		padding-top: 5px;
+		padding-bottom: 5px;
+		padding-left: 10px;
+		padding-right: 10px;
+		margin-top: 10px;
+		border-radius: 5px;
+		border: 1px solid black;
+	}
+
+	.select-next div:last-child {
+		background-color: black;
+		color: white;
 	}
 }

@@ -18,3 +18,5 @@ export * from './sponsorship'
 export * from './CompleteNiceView'
 
 export * from './onboarding'
+
+export * from './contract_post'
