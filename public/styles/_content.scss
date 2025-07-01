@@ -3072,12 +3072,15 @@
 
     .contract-announcement {
         font-size: 14px;
+		margin-top: 20px;
+		margin-bottom: 20px;
         font-weight: 700;
         text-align: center;
     }
 
     .contract-comment {
         display: flex;
+		border-radius: 5px;
         justify-content: center;
         align-items: center;
         width: 360px;
@@ -3090,7 +3093,8 @@
     .select-bar {
         width: 360px;
         height: 4px;
-        margin-top: 5px;
+        margin-top: 20px;
+		margin-bottom: 20px;
         background: linear-gradient(to right, black 50%, transparent 50%);
         border: 1px solid black;
         border-radius: 5px;
@@ -3099,12 +3103,33 @@
     .tour-check-message {
         font-size: 16px;
         font-weight: 600;
+		margin-bottom: 10px;
     }
 
     .process-selector {
+		margin-top: 15px;
         display: flex;
         justify-content: space-between;
     }
+
+	.skip {
+		padding-top: 5px;
+		padding-bottom: 5px;
+		padding-left: 10px;
+		padding-right: 10px;
+		border: 1px solid black;
+		border-radius: 5px;
+	}
+
+	.next {
+		padding-top: 5px;
+		padding-bottom: 5px;
+		padding-left: 10px;
+		padding-right: 10px;
+		background-color: black;
+		color: white;
+		border-radius: 5px;
+	}
 }
 
 // FullCalendar 주말(토, 일) 기본 배경색 초기화
@@ -3133,21 +3158,27 @@
         gap: 5px;
 
         .domestic {
+			font-size: 13px;
+			font-weight: 600;
             display: flex;
             justify-content: center;
             align-items: center;
             width: 47px;
             height: 29px;
             border: 1px solid black;
+			border-radius: 5px;
         }
 
         .overseas {
+			font-size: 13px;
+			font-weight: 600;
             display: flex;
             justify-content: center;
             align-items: center;
             width: 47px;
             height: 29px;
             border: 1px solid black;
+			border-radius: 5px;
         }
     }
 
@@ -3168,6 +3199,8 @@
                 gap: 10px;
                 border-radius: 15px;
                 padding: 5px;
+				padding-left: 10px;
+				padding-right: 10px;
                 text-align: center;
                 cursor: pointer;
                 background-color: #f9f9f9;
@@ -3178,7 +3211,8 @@
                 &.active-view {
                     background-color: #F2F2F2;
                     border-radius: 15px;
-                    padding: 5px;
+                    padding-left: 10px;
+					padding-right: 10px;
                     color: black;
                     font-weight: bold;
                 }
@@ -3195,15 +3229,19 @@
             max-height: 300px;
             overflow-y: auto;
             overflow-x: hidden;
-            padding-right: 10px;
 
             .tour-item {
                 display: flex;
                 gap: 10px;
                 align-items: flex-start;
-                margin-left: 10px;
-                margin-bottom: 15px;
+                padding-left: 10px;
+                padding-bottom: 15px;
                 border-radius: 50px;
+
+				&:has(.tour-checkbox:checked) {
+					background-color: #FBFBFB;
+					border-radius: 5px;
+				}
 
                 .tour-checkbox {
                     position: absolute;
@@ -3394,7 +3432,6 @@
     display: flex;
     gap: 10px; /* 기존 tour-item의 gap과 유사하게 */
     align-items: flex-start;
-    margin-bottom: 15px; // 필요에 따라 조정 (tour-item과 modal-tour-item에서 모두 사용)
 
 		.tour-checkbox {
 			position: absolute;
@@ -3438,6 +3475,11 @@
 			background-repeat: no-repeat;
 			box-shadow: none;
 			border: none;
+		}
+
+		.tour-checkbox:checked + .tour-details {
+			background-color: #FBFBFB;
+			border-radius: 5px;
 		}
 
 		// 목록과 모달 아이템의 내부 텍스트 스타일은 기존대로 유지
