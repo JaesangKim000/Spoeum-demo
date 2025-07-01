@@ -27,6 +27,9 @@ export const certificationNice = async (returnUrl) => {
 			form.submit()
 		}
 	} catch (error) {
+
+
 		console.error('본인인증 요청 중 오류 발생:', error)
+
 	}
 }

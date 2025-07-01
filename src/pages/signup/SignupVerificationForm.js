@@ -60,7 +60,7 @@ const SignupVerificationForm = () => {
 				<ToggleButtonGroupController
 					control={control}
 					name="association"
-					label="소속협회"
+					toggleFieldLabel="소속협회"
 					toggleOption={toggleOption}></ToggleButtonGroupController>
 				<SelfVerification
 					verifiedStatus={verifiedStatus}
