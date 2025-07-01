@@ -1,53 +1,97 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import styles from './MembershipNumber.module.scss'
 import { useState } from 'react'
 
-const checkMemberNum = (changeMemberNumStatus) => {
+const randomCheckMemNum = async () => {
+	// 백엔드 연동 없는 함수
 	const randomNumber = Math.random()
+	let result
 	if (randomNumber < 0.5) {
-		changeMemberNumStatus('success')
+		result = true
 	} else {
-		changeMemberNumStatus('failed')
+		result = false
 	}
+	return result
 }
 
-const notHaveNum = (changeMemberNumStatus) => {
-	changeMemberNumStatus('unknown')
-}
-
-const waitRegister = (changeIsModalOpened) => {
-	changeIsModalOpened(true)
+const checkMemberNumberApI = async (memberNumber) => {
+	// 백엔드 연동
+	console.log(`Checking member number : ${memberNumber}`)
+	const result = await randomCheckMemNum() // 백엔드 연동 없는 함수
+	if (result) {
+		return { success: true, message: '인증이 완료되었어요' }
+	} else {
+		return {
+			success: false,
+			message: '등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요',
+		}
+	}
 }
 
 const MembershipNumber = ({
 	verifiedStatus,
 	association,
-	memberNumStatus,
-	changeMemberNumStatus,
-	isModalOpened,
+	memberNumberValue,
 	changeIsModalOpened,
 	register,
-	getValues,
 	isValid,
 	errors,
+	trigger,
 }) => {
-	const verifiedStatusClassname = styles[memberNumStatus]
+	const [memberNumStatus, setMemberNumStatus] = useState('notTried')
 	const [message, setMessage] = useState('')
+	const [isLoading, setIsLoading] = useState(false)
+
+	const memberNumStatusClassname = styles[memberNumStatus]
+	const handleCheckMemNum = async () => {
+		const isFieldValid = await trigger('memberNumber')
+
+		if (!isFieldValid) {
+			// 유효성 검사 실패시 api 호출 중단
+			// setMessage(errors.memberNumber?.message || '유효성 검사에 실패했습니다.')
+			return
+		}
+
+		setIsLoading(true)
+
+		try {
+			const result = await checkMemberNumberApI(memberNumberValue)
+			if (result.success) {
+				setMemberNumStatus('success')
+				setMessage(result.message)
+			} else {
+				setMemberNumStatus('failed')
+				setMessage(result.message)
+			}
+		} catch (error) {
+			setMemberNumStatus('failed')
+			setMessage('인증중 오류가 발생했습니다')
+			console.log('회원번호 인증 오류: ', error)
+		} finally {
+			setIsLoading(false)
+		}
+	}
+
+	const handleNotHaveNum = useCallback(() => {
+		setMemberNumStatus('unknown')
+	}, [])
+
+	const handleWaitRegister = useCallback(() => {
+		changeIsModalOpened(true)
+	}, [changeIsModalOpened])
 
 	useEffect(() => {
-		if (memberNumStatus === 'not_tried') setMessage('')
-		else if (memberNumStatus === 'success') setMessage('인증이 완료되었어요')
-		else if (memberNumStatus === 'failed')
-			setMessage('등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요')
+		if (memberNumStatus === 'notTried') setMessage('')
+		else if (memberNumStatus === 'unknwon')
+			setMessage('회원번호를 입력하지 않고 가입을 진행합니다.') //
 	}, [memberNumStatus])
 
+	const errorMessage = errors.memberNumber?.message
 	return (
 		<div className={`${styles.flexCol} ${verifiedStatus === 'success' ? '' : styles.none}`}>
 			<div className={styles.member}>
 				<a>회원번호</a>
-				<span
-					className={styles.notMemberNum}
-					onClick={() => notHaveNum(changeMemberNumStatus)}>
+				<span className={styles.notMemberNum} onClick={handleNotHaveNum}>
 					회원번호가 없어요
 				</span>
 			</div>
@@ -62,7 +106,7 @@ const MembershipNumber = ({
 							{...register}
 							// value={inputMemNum}
 						></input>
-						<button type="button" onClick={() => checkMemberNum(changeMemberNumStatus)}>
+						<button type="button" onClick={handleCheckMemNum} disabled={isLoading}>
 							인증하기
 						</button>
 					</>
@@ -78,22 +122,20 @@ const MembershipNumber = ({
 							// onChange={(e) => onChangeKPGA(e, setInputMemNum)}
 							// value={inputMemNum}
 							{...register}></input>
-						<button type="button" onClick={() => checkMemberNum(changeMemberNumStatus)}>
+						<button type="button" onClick={handleCheckMemNum} disabled={isLoading}>
 							인증하기
 						</button>
 					</>
 				)}
 			</div>
-			<div className={`${verifiedStatusClassname}`}>{message}</div>
+			{errorMessage && <div className={styles.error}>{errorMessage}</div>}
+			<div className={`${memberNumStatusClassname}`}>{message}</div>
 			<div
 				className={`${styles.afterMemberNumCheckContainer} ${memberNumStatus === 'success' || memberNumStatus === 'failed' || memberNumStatus == 'unknown' ? '' : styles.none}`}>
 				{memberNumStatus === 'unknown' || memberNumStatus === 'failed' ? (
 					<div className={styles.pendingRegisteration}>
 						<button type="button">이전</button>
-						<button
-							type="button"
-							className={styles.next}
-							onClick={() => waitRegister(changeIsModalOpened)}>
+						<button type="button" className={styles.next} onClick={handleWaitRegister}>
 							가입 대기하기
 						</button>
 						<div className={styles.showDetail}>

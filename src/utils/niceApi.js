@@ -1,3 +1,5 @@
+import axios from 'axios'
+
 export const certificationNice = async (returnUrl) => {
 	const { form } = document
 	const option = `width=500, height=550, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no`

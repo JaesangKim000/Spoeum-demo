@@ -1,43 +1,60 @@
 import React, { useState } from 'react'
 import styles from './SelfVerification.module.scss'
 import InformationDisplay from '../../../../components/InformationDisplay/InformationDisplay'
-const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
-const checkVerification = async (changeVerifiedStatus, setMessage, changeInfo, certification) => {
-	const randomNumber = Math.random()
-	if (randomNumber < 0.5) {
-		changeVerifiedStatus('success')
-		setMessage('인증이 완료되었어요')
-		changeInfo({ name: '익명1', phoneNumber: '000-0000-0000' })
-	} else {
-		changeVerifiedStatus('failed')
-		setMessage('인증에 실패했습니다')
-		changeInfo({ name: '', phoneNumber: '' })
-	}
-}
 
-// const checkVerification = async (changeVerifiedStatus, setMessage, changeInfo, certification) => {
-// 	// const returnUrl = 'https://52.78.108.20:3000/certify/complete'
-// 	// const returnUrl = 'http://52.78.108.20:3001/certify/complete'
-// 	// const returnUrl = 'http://localhost:3001/certify/complete'
-// 	const returnUrl = 'http://localhost:3000/certify/complete'
-// 	// const returnUrl = `${CDN_ENDPOINT}/certify/complete`
-// 	// const returnUrl = 'http://15.164.255.185:3001/certify/complete'
-// 	const result = await certification(returnUrl)
-// }
+const randomCheckVerification = async () => {
+	// 백엔드 연동 없이 사용할 함수
+	const randomNumber = Math.random()
+	let result = { success: '' }
+	if (randomNumber < 0.5) {
+		result.success = true
+		result.name = '홍길동'
+		result.phoneNumber = '010-1234-5678'
+	} else {
+		result.success = false
+	}
+	return result
+}
 
 const SelfVerification = ({
 	verifiedStatus,
 	changeVerifiedStatus,
-	info,
-	changeInfo,
-	certification,
+	onVerificationSuccess, // 콜백함수 -> form 의 데이터 채우기
+	certification, // 나중에 백엔드 연동할 부분
 }) => {
 	const [message, setMessage] = useState('')
 	const verifiedStatusClassname = styles[verifiedStatus]
-	const { name, phoneNumber } = info
+	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
+	// 상태 관리를 굳이 부모 컴포넌트에서 할 필요 없음 -> form 사용
+
+	const handleVerification = async () => {
+		try {
+			const returnURL = 'https://52.78.108.20:3000/certify/complete'
+			// const result = await certification()   // 나중에 백엔드 연동할 부분
+			const result = await randomCheckVerification()
+
+			if (result.success) {
+				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
+				setInfo(newInfo)
+				changeVerifiedStatus('success')
+				setMessage('본인인증에 성공했습니다')
+				onVerificationSuccess(newInfo)
+			} else {
+				setInfo({ name: '', phoneNumber: '' })
+				changeVerifiedStatus('failed')
+				setMessage('본인인증에 실패했어요')
+			}
+		} catch (error) {
+			setInfo({ name: '', phoneNumber: '' })
+			changeVerifiedStatus('failed')
+			setMessage('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
+			console.error('인증 오류:', error)
+		}
+	}
+
 	const infoList = [
-		{ label: '이름', value: name },
-		{ label: '휴대폰번호', value: phoneNumber },
+		{ label: '이름', value: info.name },
+		{ label: '휴대폰번호', value: info.phoneNumber },
 	]
 
 	return (
@@ -46,14 +63,8 @@ const SelfVerification = ({
 				본인인증
 				<button
 					className={styles.selfAuth}
-					onClick={() =>
-						checkVerification(
-							changeVerifiedStatus,
-							setMessage,
-							changeInfo,
-							certification,
-						)
-					}>
+					type="button"
+					onClick={() => handleVerification()}>
 					인증하기
 				</button>
 			</div>
