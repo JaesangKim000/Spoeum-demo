@@ -30,8 +30,8 @@ const SelfVerification = ({
 	const handleVerification = async () => {
 		try {
 			const returnURL = 'https://52.78.108.20:3000/certify/complete'
-			// const result = await certification()   // 나중에 백엔드 연동할 부분
-			const result = await randomCheckVerification()
+			const result = await certification() // 나중에 백엔드 연동할 부분
+			// const result = await randomCheckVerification()
 
 			if (result.success) {
 				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
