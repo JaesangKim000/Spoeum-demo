@@ -8,7 +8,9 @@ export const certificationNice = async (returnUrl) => {
 	// token api가 요청 데이터를 암호화한 후 표준창 호출에 필요한 데이터를 응답해준다.
 	try {
 		const response = await axios.get(
+
 			`${process.env.REACT_APP_API_ENDPOINT}/users/niceapi/token/${parsedReturnUrl}`,
+
 		)
 		const result = response.data
 
