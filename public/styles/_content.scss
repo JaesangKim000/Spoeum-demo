@@ -3476,4 +3476,20 @@
 		gap: 10px;
 	}
 
+	.disabled-tour-item .tour-details .tour-name {
+		color: #C9C9C9 !important;
+	}
+
+	.disabled-tour-item .tour-details .tour-purse {
+		color: #C9C9C9 !important;
+	}
+
+	.tour-select-message, .one-tour-select-message {
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.target-count, .target-one-count {
+		color:#C5995C;
+	}
 }

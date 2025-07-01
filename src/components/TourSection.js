@@ -1,16 +1,18 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
-import { Calendar } from './Calendar';
+import { Calendar } from './Calendar'; // Calendar 컴포넌트가 './Calendar' 경로에 있다고 가정합니다.
 import axios from 'axios';
 
-export const TourSection = ({ API_ENDPOINT, TourCount }) => {
+export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   const [tourList, setTourList] = useState([]);
   const [selectedTourIds, setSelectedTourIds] = useState([]);
   const [currentView, setCurrentView] = useState('list');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateTours, setSelectedDateTours] = useState([]);
   const [modalDate, setModalDate] = useState('');
-  const [showTourCount, setShowTourCount] = useState(false);
+  const [showTourCount, setShowTourCount] = useState(TourCount);
   const [selectedTourCount, setSelectedTourCount] = useState('');
+  // selectOnlyOne 프롭을 초기값으로 사용하고, 변수명을 명확히 selectedOneTour로 변경
+  const [selectedOneTour, setSelectedOneTour] = useState(selectOnlyOne);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -23,45 +25,53 @@ export const TourSection = ({ API_ENDPOINT, TourCount }) => {
 
   const getTourList = async () => {
     try {
-        const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`);
-        const result = response.data; 
+      const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`);
+      const result = response.data;
 
-        const updatedTourList = result.map(tour => {
-            let color = tourColorMap.current.get(tour.id);
-            if (!color) {
-                const count = tourColorMap.current.size;
-                color = colorPalette[count % colorPalette.length];
-                tourColorMap.current.set(tour.id, color);
-            }
-            return { ...tour, assignedColor: color };
-        });
-
-        setTourList(updatedTourList);
-        setCurrentView('list');
-    } catch (error) {
-        console.error("대회 목록을 가져오는 중 오류 발생:", error);
-        if (error.response) {
-            console.error("Axios 에러 응답:", error.response.data);
-            console.error("Axios 에러 상태:", error.response.status);
-            console.error("Axios 에러 헤더:", error.response.headers);
-        } else if (error.request) {
-            console.error("Axios 에러 요청:", error.request);
-        } else {
-            console.error("Axios 에러 메시지:", error.message);
+      const updatedTourList = result.map(tour => {
+        let color = tourColorMap.current.get(tour.id);
+        if (!color) {
+          const count = tourColorMap.current.size;
+          color = colorPalette[count % colorPalette.length];
+          tourColorMap.current.set(tour.id, color);
         }
+        return { ...tour, assignedColor: color };
+      });
+
+      setTourList(updatedTourList);
+      setCurrentView('list');
+    } catch (error) {
+      console.error("대회 목록을 가져오는 중 오류 발생:", error);
+      if (error.response) {
+        console.error("Axios 에러 응답:", error.response.data);
+        console.error("Axios 에러 상태:", error.response.status);
+        console.error("Axios 에러 헤더:", error.response.headers);
+      } else if (error.request) {
+        console.error("Axios 에러 요청:", error.request);
+      } else {
+        console.error("Axios 에러 메시지:", error.message);
+      }
     }
   };
 
+  // 단일 선택 모드에 따른 체크박스 토글 로직 수정
   const handleCheckboxToggle = (tourId) => {
-    setSelectedTourIds(prev =>
-      prev.includes(tourId)
-        ? prev.filter(id => id !== tourId)
-        : [...prev, tourId]
-    );
+    if (selectedOneTour) {
+      // selectedOneTour가 true일 때는 단 하나의 항목만 선택 가능
+      setSelectedTourIds(prev =>
+        prev.includes(tourId) ? [] : [tourId] // 이미 선택되어 있으면 선택 해제, 아니면 해당 tourId만 선택
+      );
+    } else {
+      // selectedOneTour가 false일 때는 다중 선택 가능 (기존 로직 유지)
+      setSelectedTourIds(prev =>
+        prev.includes(tourId)
+          ? prev.filter(id => id !== tourId)
+          : [...prev, tourId]
+      );
+    }
   };
 
   useEffect(() => {
-    setSelectedTourIds
     setSelectedTourCount(selectedTourIds.length);
   }, [selectedTourIds]); // 의존성 배열에 selectedTourIds를 추가
 
@@ -120,8 +130,11 @@ export const TourSection = ({ API_ENDPOINT, TourCount }) => {
   return (
     <div className="tour-list">
       <div className="select-domestic-overseas">
-        {TourCount && (
-          <div>대회를 선택해 주세요. 총{selectedTourCount}경기</div>
+        {showTourCount && ( // TourCount 프롭 대신 showTourCount 상태를 사용
+          <div className='tour-select-message'>대회를 선택해 주세요. 총<span className='target-count'>{selectedTourCount}</span>경기</div>
+        )}
+        {selectedOneTour && (
+          <div className='one-tour-select-message'>대회를 선택해 주세요. (<span className='target-one-count'>{selectedTourCount}</span>/1)</div>
         )}
         <div className='domestic-or-overseas'>
           <div className="domestic">국내</div>
@@ -150,29 +163,34 @@ export const TourSection = ({ API_ENDPOINT, TourCount }) => {
         {currentView === 'list' ? (
           <div className="tour-list-container">
             {thisYearTourList.length > 0 ? (
-              thisYearTourList.map((tour) => (
-                <div
-                  key={tour.id}
-                  className="tour-item custom-checkbox-container"
-                  onClick={() => handleCheckboxToggle(tour.id)}
-                >
-                  <input
-                    type="checkbox"
-                    id={`tour-${tour.id}`}
-                    checked={selectedTourIds.includes(tour.id)}
-                    readOnly
-                    className="tour-checkbox"
-                  />
-                  <div className="tour-details">
-                    <div className="tour-date-container">
-                      <div className="date-bar"></div>
-                      <div className="tour-dates">{tour.startedAt} ~ {tour.endedAt}</div>
+              thisYearTourList.map((tour) => {
+                const isCheckboxDisabled = selectedOneTour && selectedTourIds.length > 0 && !selectedTourIds.includes(tour.id);
+
+                return (
+                  <div
+                    key={tour.id}
+                    className={`tour-item custom-checkbox-container ${isCheckboxDisabled ? 'disabled-tour-item' : ''}`}
+                    onClick={() => !isCheckboxDisabled && handleCheckboxToggle(tour.id)}
+                  >
+                    <input
+                      type="checkbox"
+                      id={`tour-${tour.id}`}
+                      checked={selectedTourIds.includes(tour.id)}
+                      readOnly
+                      className="tour-checkbox"
+                      disabled={isCheckboxDisabled}
+                    />
+                    <div className="tour-details">
+                      <div className="tour-date-container">
+                        <div className="date-bar"></div>
+                        <div className="tour-dates">{tour.startedAt} ~ {tour.endedAt}</div>
+                      </div>
+                      <div className="tour-name">{tour.name}</div>
+                      <div className="tour-purse">총상금 {tour.purse.toLocaleString('ko-KR')}원</div>
                     </div>
-                    <div className="tour-name">{tour.name}</div>
-                    <div className="tour-purse">총상금 {tour.purse.toLocaleString('ko-KR')}원</div>
                   </div>
-                </div>
-              ))
+                );
+              })
             ) : (
               <div className="no-tours-message">올해 대회 목록이 없거나, 불러오는 중입니다.</div>
             )}
@@ -192,29 +210,34 @@ export const TourSection = ({ API_ENDPOINT, TourCount }) => {
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h2>{modalDate}의 대회</h2>
             {selectedDateTours.length > 0 ? (
-              selectedDateTours.map((tour) => (
-                <div
-                  key={tour.id}
-                  className="modal-tour-item custom-checkbox-container"
-                  onClick={() => handleCheckboxToggle(tour.id)}
-                >
-                  <input
-                    type="checkbox"
-                    id={`modal-tour-${tour.id}`}
-                    checked={selectedTourIds.includes(tour.id)}
-                    readOnly
-                    className="tour-checkbox"
-                  />
-                  <div className="tour-details">
-                    <div className="tour-date-container">
-                      <div className="date-bar"></div>
-                      <div className="tour-dates">{tour.startedAt} ~ {tour.endedAt}</div>
+              selectedDateTours.map((tour) => {
+                const isCheckboxDisabled = selectedOneTour && selectedTourIds.length > 0 && !selectedTourIds.includes(tour.id);
+
+                return (
+                  <div
+                    key={tour.id}
+                    className={`modal-tour-item custom-checkbox-container ${isCheckboxDisabled ? 'disabled-tour-item' : ''}`}
+                    onClick={() => !isCheckboxDisabled && handleCheckboxToggle(tour.id)}
+                  >
+                    <input
+                      type="checkbox"
+                      id={`modal-tour-${tour.id}`}
+                      checked={selectedTourIds.includes(tour.id)}
+                      readOnly
+                      className="tour-checkbox"
+                      disabled={isCheckboxDisabled}
+                    />
+                    <div className="tour-details">
+                      <div className="tour-date-container">
+                        <div className="date-bar"></div>
+                        <div className="tour-dates">{tour.startedAt} ~ {tour.endedAt}</div>
+                      </div>
+                      <div className="tour-name">{tour.name}</div>
+                      <div className="tour-purse">총상금 {tour.purse.toLocaleString('ko-KR')}원</div>
                     </div>
-                    <div className="tour-name">{tour.name}</div>
-                    <div className="tour-purse">총상금 {tour.purse.toLocaleString('ko-KR')}원</div>
                   </div>
-                </div>
-              ))
+                );
+              })
             ) : (
               <p>이 날짜에는 대회가 없습니다.</p>
             )}

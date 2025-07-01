@@ -36,6 +36,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
             <TourSection
                 API_ENDPOINT={API_ENDPOINT}
 				TourCount={false}
+                selectOnlyOne={true}
             />
 
             <div className='process-selector'>
