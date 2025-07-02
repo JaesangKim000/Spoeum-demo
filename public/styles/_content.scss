@@ -3229,6 +3229,14 @@
 			}
 		}
 
+		.tour-variation-man div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-man div:last-child {
+			border-top-right-radius: 5px;
+		}
+
 		.tour-variation-man .active {
     		border-bottom: 2px solid black;
 			color: #1B1B1B;
@@ -3240,7 +3248,6 @@
 			font-size: 13px;
 			font-weight: 600;
 			padding-bottom: 5px;
-			padding-top: 5px;
 		}
 
 		.tour-variation-woman div {
@@ -3249,10 +3256,20 @@
 			text-align: center;
 			padding-left: 16.35px;
 			padding-right: 16.35px;
+			padding-top: 5px;
+			padding-bottom: 5px;
 
 			&:hover {
 				background-color: #F2F2F2;
 			}
+		}
+
+		.tour-variation-woman div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-woman div:last-child {
+			border-top-right-radius: 5px;
 		}
 
 		.tour-variation-woman .active {
