@@ -23,6 +23,10 @@
 
 	button {
 		flex: 1;
+
+		:disabled {
+			cursor: default;
+		}
 	}
 }
 
@@ -40,10 +44,10 @@
 		:disabled {
 			cursor: default;
 		}
-
-		.active {
-			background-color: black;
-			color: white;
-		}
 	}
+}
+
+.active {
+	background-color: black;
+	color: white;
 }
