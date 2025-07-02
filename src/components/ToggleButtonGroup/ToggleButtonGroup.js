@@ -21,10 +21,11 @@ const ToggleButtonGroup = ({
 
 	return (
 		<div>
-			<div>{toggleFieldLabel}</div>
+			<div className={styleMode.label}>{toggleFieldLabel}</div>
 			<div className={styleMode.toggleContainer}>
 				{toggleOption.map(({ label, value }) => (
 					<button
+						type="button"
 						className={`${styleMode.buttonToggle} ${
 							toggleFieldVariable === value ? styleMode.active : ''
 						}`}

@@ -1,3 +1,4 @@
+import axios from 'axios'
 import React, { useEffect, useCallback } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -34,8 +35,8 @@ const CertifyComplete = () => {
 			window.close()
 			return
 		}
+		const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
 
-		const apiUrl = `http://15.164.255.185:3001/api/users/niceapi/get/decipher`
 		const queryParams = new URLSearchParams()
 		queryParams.append('token_version_id', tokenVersionId)
 		queryParams.append('enc_data', encData)
@@ -52,8 +53,10 @@ const CertifyComplete = () => {
 			// console.log('tokenid :', tokenVersionId)
 			// console.log('encData:', encData)
 			// console.log('iv: ', integrityValue)
-			const response = await fetch(`${apiUrl}?${queryParams.toString()}`, {
-				method: 'GET',
+			const response = await axios.post(apiUrl, {
+				encData: encData,
+				key: tokenVersionId,
+				// iv:integrityValue
 			})
 			console.log(`일로 보내는중:${apiUrl}?${queryParams.toString()}`)
 			if (!response.ok) {
@@ -120,7 +123,7 @@ const CertifyComplete = () => {
 				}
 
 				window.close()
-			}, 60000)
+			}, 100000)
 		}
 	}, [location.search])
 

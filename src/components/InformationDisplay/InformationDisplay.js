@@ -9,7 +9,7 @@ const InformationDisplay = ({ infoList }) => {
 		<>
 			{infoList.map(({ label, value }) => (
 				<>
-					<div>{label}</div>
+					<div className={styles.label}>{label}</div>
 					<div className={styles.displayBox}>{value}</div>
 				</>
 			))}
