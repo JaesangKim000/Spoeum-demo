@@ -19,13 +19,13 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateTours, setSelectedDateTours] = useState([]);
   const [modalDate, setModalDate] = useState('');
-  const [showTourCount] = useState(TourCount); // setShowTourCount는 사용되지 않으므로 제거
+  const [showTourCount] = useState(TourCount);
   const [selectedTourCount, setSelectedTourCount] = useState('');
-  const [selectedOneTour] = useState(selectOnlyOne); // setSelectedOneTour는 사용되지 않으므로 제거
+  const [selectedOneTour] = useState(selectOnlyOne);
   const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC);
   const [selectedTourCategory, setSelectedTourCategory] = useState(null);
 
-  const [selectedGender, setSelectedGender] = useState(Gender.FEMALE);
+  const [selectedGender, setSelectedGender] = useState(Gender.MALE);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -81,8 +81,6 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     setSelectedTourIds(newSelectedTourIds);
 
     if (onSelectedToursChange && typeof onSelectedToursChange === 'function') {
-        // 이 부분도 수정합니다. `newSelectedTourIds`는 이미 다음 상태를 나타내는 배열이므로,
-        // `(selectedTourIds)`를 붙여서 함수를 호출하는 것이 아니라 바로 전달해야 합니다.
         onSelectedToursChange(newSelectedTourIds); 
     }
   };
@@ -198,11 +196,9 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     });
   }, [tourList, currentYear, selectedRegion, selectedGender, selectedTourCategory]);
 
-  // --- onNoToursAvailable 로직 수정 시작 ---
   useEffect(() => {
     if (onNoToursAvailable) {
       const hasParticipatableTours = tourList.some(tour => {
-        // 현재 연도와 일치하는지 확인 (선택 사항이지만 일관성을 위해 포함)
         const tourYear = new Date(tour.startedAt).getFullYear();
         if (tourYear !== currentYear) return false;
 
@@ -225,7 +221,6 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
       onNoToursAvailable(!hasParticipatableTours);
     }
   }, [tourList, selectedGender, currentYear, onNoToursAvailable]); // currentYear도 의존성 배열에 추가
-  // --- onNoToursAvailable 로직 수정 끝 ---
 
   const convertToursToCalendarEvents = (tours) => {
     return tours.map(tour => {

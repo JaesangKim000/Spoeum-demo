@@ -3130,9 +3130,15 @@
 		padding-bottom: 5px;
 		padding-left: 10px;
 		padding-right: 10px;
-		border: 1px solid black;
+		border: 1px solid #E4E4E4;
+		font-size: 12px;
+		font-weight: 600;
 		font-family: Pretendard-Regulard;
 		border-radius: 5px;
+
+		&:hover {
+			color: black;
+		}
 	}
 
 	.next {
@@ -3142,6 +3148,8 @@
 		padding-right: 10px;
 		background-color: black;
 		color: white;
+		font-size: 12px;
+		font-weight: 600;
 		font-family: Pretendard-Regular;
 		border-radius: 5px;
 	}
