@@ -3113,6 +3113,11 @@
 		margin-top: 15px;
         display: flex;
         justify-content: space-between;
+
+		.disabled {
+			color: #FFFFFF;
+			background-color: #E4E4E4;
+		}
     }
 
 	.skip {

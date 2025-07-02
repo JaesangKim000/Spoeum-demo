@@ -9,6 +9,8 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const fileInputRef = useRef(null);
     const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
 
+    const isNextButtonDisabled = toursCheckedByChild.length === 0;
+
     const handleImageChangeClick = () => {
         fileInputRef.current.click();
     };
@@ -97,7 +99,16 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
                 <Link to='/onboarding2' state={{ selectedTourIds: [] }} className='skip'>
                     Skip
                 </Link>
-                <Link to='/onboarding2' state={{ selectedTourIds: toursCheckedByChild }} className='next'>
+                <Link 
+                to='/onboarding2' 
+                state={{ selectedTourIds: toursCheckedByChild }} 
+                className={`next ${isNextButtonDisabled ? 'disabled' : ''}`}
+                onClick={(e) => {
+                        if (isNextButtonDisabled) {
+                            e.preventDefault();
+                        }
+                    }}
+                >
                     다음
                 </Link>
             </div>
