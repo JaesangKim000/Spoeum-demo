@@ -3114,8 +3114,13 @@
         display: flex;
         justify-content: space-between;
 
-		.disabled {
+		.disabled-next {
 			color: #FFFFFF;
+			background-color: #E4E4E4;
+		}
+
+		.disabled-skip {
+			color: #C9C9C9;
 			background-color: #E4E4E4;
 		}
     }

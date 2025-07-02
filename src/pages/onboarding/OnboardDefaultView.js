@@ -8,17 +8,22 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const [profileImage, setProfileImage] = useState("/images/Onboard-default-image.png");
     const fileInputRef = useRef(null);
     const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
+    const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false);
 
-    const isNextButtonDisabled = toursCheckedByChild.length === 0;
+    const isNextButtonDisabled = toursCheckedByChild.length === 0 && !noToursForSelectedGender;
 
     const handleImageChangeClick = () => {
         fileInputRef.current.click();
     };
 
+    const handleNoToursAvailable = (isNoTours) => {
+        setNoToursForSelectedGender(isNoTours);
+    };
+
     const handleFileChange = async (event) => {
         const file = event.target.files[0];
         if (file) {
-            const userId = '01db6307-276c-47b4-9dd7-ebff9ff64083'; // 현재는 임시값, 실제 유저 ID로 교체 필요
+            const userId = '01db6307-276c-47b4-9dd7-ebff9ff64083';
 
             try {
                 const imageUrl = await uploadS3(userId, 'profile', file);
@@ -50,7 +55,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 
     const handleSelectedToursFromChild = (selectedIds) => {
         setToursCheckedByChild(selectedIds);
-        console.log("TourSection에서 선택된 ID:", selectedIds); // 확인용
+        console.log("TourSection에서 선택된 ID:", selectedIds);
     };
 
     return (
@@ -93,16 +98,26 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 				TourCount={false}
                 selectOnlyOne={false}
                 onSelectedToursChange={handleSelectedToursFromChild}
+                onNoToursAvailable={handleNoToursAvailable}
             />
 
             <div className='process-selector'>
-                <Link to='/onboarding2' state={{ selectedTourIds: [] }} className='skip'>
+                <Link
+                    to='/onboarding2'
+                    state={{ selectedTourIds: [] }}
+                    className={`skip ${noToursForSelectedGender ? 'disabled-skip' : ''}`}
+                    onClick={(e) => {
+                    if (noToursForSelectedGender) {
+                        e.preventDefault();
+                    }
+                    }}
+                >
                     Skip
                 </Link>
                 <Link 
                 to='/onboarding2' 
                 state={{ selectedTourIds: toursCheckedByChild }} 
-                className={`next ${isNextButtonDisabled ? 'disabled' : ''}`}
+                className={`next ${isNextButtonDisabled ? 'disabled-next' : ''}`}
                 onClick={(e) => {
                         if (isNextButtonDisabled) {
                             e.preventDefault();

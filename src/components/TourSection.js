@@ -12,20 +12,20 @@ const Gender = {
   FEMALE: 'FEMALE',
 };
 
-export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelectedToursChange }) => {
+export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelectedToursChange, onNoToursAvailable }) => {
   const [tourList, setTourList] = useState([]);
   const [selectedTourIds, setSelectedTourIds] = useState([]);
   const [currentView, setCurrentView] = useState('list');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateTours, setSelectedDateTours] = useState([]);
   const [modalDate, setModalDate] = useState('');
-  const [showTourCount, setShowTourCount] = useState(TourCount);
+  const [showTourCount] = useState(TourCount); // setShowTourCount는 사용되지 않으므로 제거
   const [selectedTourCount, setSelectedTourCount] = useState('');
-  const [selectedOneTour, setSelectedOneTour] = useState(selectOnlyOne);
+  const [selectedOneTour] = useState(selectOnlyOne); // setSelectedOneTour는 사용되지 않으므로 제거
   const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC);
   const [selectedTourCategory, setSelectedTourCategory] = useState(null);
 
-  const [selectedGender, setSelectedGender] = useState(Gender.MALE);
+  const [selectedGender, setSelectedGender] = useState(Gender.FEMALE);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -81,7 +81,9 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     setSelectedTourIds(newSelectedTourIds);
 
     if (onSelectedToursChange && typeof onSelectedToursChange === 'function') {
-        onSelectedToursChange(newSelectedTourIds(selectedTourIds));
+        // 이 부분도 수정합니다. `newSelectedTourIds`는 이미 다음 상태를 나타내는 배열이므로,
+        // `(selectedTourIds)`를 붙여서 함수를 호출하는 것이 아니라 바로 전달해야 합니다.
+        onSelectedToursChange(newSelectedTourIds); 
     }
   };
 
@@ -130,7 +132,6 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         
         isCategoryMatch = genderSpecificCategories.includes(tour.TourCategory);
 
-        
         if (selectedTourCategory) {
           isCategoryMatch = isCategoryMatch && tour.TourCategory === selectedTourCategory;
         }
@@ -138,9 +139,9 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         isCategoryMatch = !selectedTourCategory || tour.TourCategory === selectedTourCategory;
 
         if (selectedGender === Gender.MALE) {
-          isTypeMatch = tour.type === 'KPGA';
+          isTypeMatch = tour.type === 'KPGA'; // 국내 남성은 type이 KPGA
         } else if (selectedGender === Gender.FEMALE) {
-          isTypeMatch = tour.type === 'KLPGA';
+          isTypeMatch = tour.type === 'KLPGA'; // 국내 여성은 type이 KLPGA
         }
       }
       return isDateMatch && isRegionMatch && isCategoryMatch && isTypeMatch;
@@ -183,7 +184,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         if (selectedTourCategory) {
           isCategoryMatch = isCategoryMatch && tour.TourCategory === selectedTourCategory;
         }
-      } else {
+      } else { // 국내 (DOMESTIC)
         isCategoryMatch = !selectedTourCategory || tour.TourCategory === selectedTourCategory;
 
         if (selectedGender === Gender.MALE) {
@@ -196,6 +197,35 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
       return year === currentYear && isRegionMatch && isCategoryMatch && isTypeMatch;
     });
   }, [tourList, currentYear, selectedRegion, selectedGender, selectedTourCategory]);
+
+  // --- onNoToursAvailable 로직 수정 시작 ---
+  useEffect(() => {
+    if (onNoToursAvailable) {
+      const hasParticipatableTours = tourList.some(tour => {
+        // 현재 연도와 일치하는지 확인 (선택 사항이지만 일관성을 위해 포함)
+        const tourYear = new Date(tour.startedAt).getFullYear();
+        if (tourYear !== currentYear) return false;
+
+        // 남성일 경우:
+        if (selectedGender === Gender.MALE) {
+          // 국내 투어 (type이 'KPGA') 또는 해외 투어 (TourCategory가 남성 카테고리 중 하나)
+          const maleCategories = ['KPGA', 'ASIAN', 'DP', 'JGTO', 'PGA_tour', 'KORNFERRY'];
+          return tour.type === 'KPGA' || maleCategories.includes(tour.TourCategory);
+        } 
+        // 여성일 경우:
+        else if (selectedGender === Gender.FEMALE) {
+          // 국내 투어 (type이 'KLPGA') 또는 해외 투어 (TourCategory가 여성 카테고리 중 하나)
+          const femaleCategories = ['KLPGA', 'LPGA', 'JLPGA', 'LET'];
+          return tour.type === 'KLPGA' || femaleCategories.includes(tour.TourCategory);
+        }
+        return false; // 성별이 일치하지 않는 경우
+      });
+      // onNoToursAvailable은 '투어가 없을 때'를 의미하므로,
+      // hasParticipatableTours가 false일 때 true를 전달합니다.
+      onNoToursAvailable(!hasParticipatableTours);
+    }
+  }, [tourList, selectedGender, currentYear, onNoToursAvailable]); // currentYear도 의존성 배열에 추가
+  // --- onNoToursAvailable 로직 수정 끝 ---
 
   const convertToursToCalendarEvents = (tours) => {
     return tours.map(tour => {
@@ -241,7 +271,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
           <div
             className={`overseas ${selectedRegion === TourRegion.INTERNATIONAL ? 'active' : ''}`}
             onClick={() => handleRegionChange(TourRegion.INTERNATIONAL)}
-          >
+            >
             해외
           </div>
         </div>
