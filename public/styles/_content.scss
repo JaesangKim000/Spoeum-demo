@@ -3054,6 +3054,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+		cursor: pointer;
     }
 
     .change-image {
@@ -3124,6 +3125,10 @@
 		.disabled-skip {
 			color: #C9C9C9;
 			background-color: #E4E4E4;
+
+			&:hover {
+				color: #C9C9C9;
+			}
 		}
     }
 
@@ -3137,6 +3142,10 @@
 		font-weight: 600;
 		font-family: Pretendard-Regulard;
 		border-radius: 5px;
+
+		&:hover {
+			color: initial;
+		}
 	}
 
 	.next {
@@ -3198,6 +3207,7 @@
             height: 29px;
             border: 1px solid #B6B6B6;
 			border-radius: 5px;
+			cursor: pointer;
 
 			&:hover {
 				background-color: #F2F2F2;
@@ -3215,6 +3225,7 @@
             height: 29px;
             border: 1px solid #B6B6B6;
 			border-radius: 5px;
+			cursor: pointer;
 
 			&:hover {
 				background-color: #F2F2F2;
@@ -3248,6 +3259,7 @@
 			padding-top: 7px;
 			padding-bottom: 7px;
 			padding-right: 4.39px;
+			cursor: pointer;
 
 			&:hover {
 				background-color: #F2F2F2;
