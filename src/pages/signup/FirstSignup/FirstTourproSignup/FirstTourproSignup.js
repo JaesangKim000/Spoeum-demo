@@ -24,6 +24,8 @@ const FirstTourproSignup = () => {
 			navigate('/next-page') // 다음 페이지 경로로 이동
 		})()
 	}
+	
+	const handleAgreeCheck
 
 	return (
 		<FormProvider {...methods}>
@@ -50,45 +52,73 @@ const FirstTourproSignup = () => {
 						{/* <BasicField label={'이메일'} validation={ValidationMap['email']} /> */}
 						<form>
 							<div>
-								전체 동의
-								<button className="right">
-									<FaCircleCheck />
+								<button onClick={() => handleAgreeCheck('allYes')}>
+									<input
+										type="hidden"
+										name="allYes"
+										id="allYes"
+										{...methods.register('allYes', {
+											required: {
+												valueAsBoolean: true,
+											},
+										})}></input>
+									전체 동의{' '}
+									<span className="right">
+										<FaCircleCheck />
+									</span>
 								</button>
 							</div>
 							<div>
-								개인정보 처리 방침{' '}
-								<button>
-									내용보기 <MdArrowForwardIos />
-								</button>
-								<button className="right">
-									<FaCircleCheck />
-								</button>
-							</div>
-							<div>
-								서비스 알림 수신 동의{' '}
-								<button>
-									내용보기 <MdArrowForwardIos />
-								</button>
-								<button className="right">
-									<FaCircleCheck />
-								</button>
-							</div>
-							<div>
-								개인정보 처리 방침{' '}
-								<button>
-									내용보기 <MdArrowForwardIos />
-								</button>
-								<button className="right">
-									<FaCircleCheck />
+								<button onClick={() => handleAgreeCheck('allYes')}>
+									<input
+										type="hidden"
+										name="termYes"
+										id="termYes"
+										{...methods.register('termYes', {
+											required: {
+												valueAsBoolean: true,
+											},
+										})}></input>
+									개인정보 처리 방침{' '}
+									<button>
+										내용보기 <MdArrowForwardIos />
+									</button>
+									<span className="right">
+										<FaCircleCheck />
+									</span>
 								</button>
 							</div>
 							<div>
-								개인정보 처리 방침{' '}
 								<button>
-									내용보기 <MdArrowForwardIos />
+									서비스 이용약관{' '}
+									<button>
+										내용보기 <MdArrowForwardIos />
+									</button>
+									<span className="right">
+										<FaCircleCheck />
+									</span>
 								</button>
-								<button className="right">
-									<FaCircleCheck />
+							</div>
+							<div>
+								<button htmlFor="termsYes">
+									전자 금융거래 이용 동의서{' '}
+									<button>
+										내용보기 <MdArrowForwardIos />
+									</button>
+									<span className="right">
+										<FaCircleCheck />
+									</span>
+								</button>
+							</div>
+							<div>
+								<button htmlFor="optYes">
+									서비스 알림 수신동의{' '}
+									<button>
+										내용보기 <MdArrowForwardIos />
+									</button>
+									<span className="right">
+										<FaCircleCheck />
+									</span>
 								</button>
 							</div>
 						</form>

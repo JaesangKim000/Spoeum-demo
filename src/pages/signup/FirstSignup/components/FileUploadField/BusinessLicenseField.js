@@ -40,9 +40,9 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 						placeholder="파일 업로드"
 						//<input type="file"에 두가지 ref를 동시에 적용하기 위한 테크닉
 						ref={(e) => {
-							//e가 돔 요소이고, 해당 요소가 마운트 될때마다 ref에 주어진 콜백함수가 실행된다.
+							//e가 돔 요소이고, 해당 요소가 마운트(할당?) 될때마다 ref에 주어진 콜백함수가 실행된다.
 							fileInputRef.current = e
-							register('file').ref(e) //파일을 등록하고 el을 참조한다? 리액트 훅 폼에게 이 인풋 여기있다! 라고 알려주는 역할
+							register('file').ref(e) //파일을 등록하고 e을 참조한다? 리액트 훅 폼에게 이 인풋 여기있다! 라고 알려주는 역할
 						}}
 						style={{ display: 'none' }}
 					/>
