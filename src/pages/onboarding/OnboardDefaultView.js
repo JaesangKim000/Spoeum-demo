@@ -2,10 +2,12 @@ import React, { useRef, useState } from 'react';
 import { TourSection } from '../../components/TourSection';
 import { uploadS3 } from '../../utils'
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const [profileImage, setProfileImage] = useState("/images/Onboard-default-image.png");
     const fileInputRef = useRef(null);
+    const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
 
     const handleImageChangeClick = () => {
         fileInputRef.current.click();
@@ -42,6 +44,11 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
                 alert("프로필 이미지 변경 중 오류가 발생했습니다. 다시 시도해주세요.");
             }
         }
+    };
+
+    const handleSelectedToursFromChild = (selectedIds) => {
+        setToursCheckedByChild(selectedIds);
+        console.log("TourSection에서 선택된 ID:", selectedIds); // 확인용
     };
 
     return (
@@ -83,15 +90,16 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
                 API_ENDPOINT={API_ENDPOINT}
 				TourCount={false}
                 selectOnlyOne={false}
+                onSelectedToursChange={handleSelectedToursFromChild}
             />
 
             <div className='process-selector'>
-                <div className='skip'>
+                <Link to='/onboarding2' state={{ selectedTourIds: [] }} className='skip'>
                     Skip
-                </div>
-                <div className='next'>
+                </Link>
+                <Link to='/onboarding2' state={{ selectedTourIds: toursCheckedByChild }} className='next'>
                     다음
-                </div>
+                </Link>
             </div>
         </div>
     );

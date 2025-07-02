@@ -3039,8 +3039,8 @@
     }
 
     .profile-image {
-        width: 45.6px;
-        height: 45.6px;
+        width: 55px;
+        height: 55px;
     }
 
     .change-image-container {
@@ -3068,6 +3068,7 @@
         flex-direction: column;
         font-size: 24px;
         font-weight: 700;
+		font-family: Pretendard-Regular;
     }
 
     .contract-announcement {
@@ -3076,6 +3077,7 @@
 		margin-bottom: 20px;
         font-weight: 700;
         text-align: center;
+		font-family: Pretendard-Regular;
     }
 
     .contract-comment {
@@ -3088,6 +3090,7 @@
         font-size: 12px;
         font-weight: 700;
         border: 1px solid black;
+		font-family: Pretendard-Regular;
     } 
 
     .select-bar {
@@ -3095,14 +3098,14 @@
         height: 4px;
         margin-top: 20px;
 		margin-bottom: 20px;
-        background: linear-gradient(to right, black 50%, transparent 50%);
-        border: 1px solid black;
+        background: linear-gradient(to right, black 50%, #F2F2F2 50%, #F2F2F2 100%);
         border-radius: 5px;
     }
 
     .tour-check-message {
         font-size: 16px;
         font-weight: 600;
+		font-family: Pretendard-Regular;
 		margin-bottom: 10px;
     }
 
@@ -3118,6 +3121,7 @@
 		padding-left: 10px;
 		padding-right: 10px;
 		border: 1px solid black;
+		font-family: Pretendard-Regulard;
 		border-radius: 5px;
 	}
 
@@ -3128,11 +3132,15 @@
 		padding-right: 10px;
 		background-color: black;
 		color: white;
+		font-family: Pretendard-Regular;
 		border-radius: 5px;
 	}
 
 	.watch-content-list, .watch-content-calendar {
 		position: relative;
+		font-size: 12px;
+		font-weight: 600;
+		font-family: Pretendard-Regular;
 		top: 1.5px;
 	}
 }
@@ -3171,30 +3179,32 @@
         .domestic {
 			font-size: 13px;
 			font-weight: 600;
+			font-family: Pretendard-Regular;
             display: flex;
             justify-content: center;
             align-items: center;
             width: 47px;
             height: 29px;
-            border: 1px solid black;
+            border: 1px solid #B6B6B6;
 			border-radius: 5px;
         }
 
         .overseas {
 			font-size: 13px;
 			font-weight: 600;
+			font-family: Pretendard-Regular;
             display: flex;
             justify-content: center;
             align-items: center;
             width: 47px;
             height: 29px;
-            border: 1px solid black;
+            border: 1px solid #B6B6B6;
 			border-radius: 5px;
         }
     }
 
     .view-container {
-        border: 1px solid black;
+        border: 1px solid #B6B6B6;
         border-radius: 5px;
         margin-top: 10px;
 
@@ -3203,8 +3213,6 @@
 			justify-content: space-around;
 			font-size: 13px;
 			font-weight: 600;
-			padding-bottom: 5px;
-			padding-top: 5px;
 		}
 
 		.tour-variation-man div {
@@ -3212,7 +3220,13 @@
 			border-bottom: 1px solid #B6B6B6;
 			text-align: center;
 			padding-left: 4.39px;
+			padding-top: 7px;
+			padding-bottom: 7px;
 			padding-right: 4.39px;
+
+			&:hover {
+				background-color: #F2F2F2;
+			}
 		}
 
 		.tour-variation-man .active {
@@ -3235,6 +3249,10 @@
 			text-align: center;
 			padding-left: 16.35px;
 			padding-right: 16.35px;
+
+			&:hover {
+				background-color: #F2F2F2;
+			}
 		}
 
 		.tour-variation-woman .active {
@@ -3355,6 +3373,7 @@
 
                 .tour-dates {
                     font-size: 13px;
+					font-family: Pretendard-Regular;
                     color: #C5995C;
                     margin-bottom: 3px;
                     line-height: 1.2;
@@ -3362,6 +3381,7 @@
 
                 .tour-name {
                     font-size: 16px;
+					font-family: Pretendard-Regular;
                     font-weight: 600;
                     color: #333;
                     margin-bottom: 3px;
@@ -3370,6 +3390,7 @@
 
                 .tour-purse {
                     font-size: 12px;
+					font-family: Pretendard-Regular;
                     font-weight: 500;
                     line-height: 1.2;
                     color: #A0A0A0;
@@ -3380,6 +3401,10 @@
     } // .view-container
 
     .no-tours-message {
+		font-size: 12px;
+		font-weight: 600;
+		color: #A0A0A0;
+		font-family: Pretendard-Regular;
         text-align: center;
         margin-top: 30%;
     }
@@ -3411,7 +3436,9 @@
         z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
 
         h2 {
-            margin-top: 0;
+            text-align: center;
+			font-family: Pretendard-Regular;
+			font-weight: 600;
             color: #333;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
@@ -3450,6 +3477,7 @@
 
         p { /* 대회가 없을 때 메시지 */
             color: #666;
+			font-family: Pretendard-Regular;
             text-align: center;
             padding: 20px 0;
         }
@@ -3457,17 +3485,18 @@
         button {
             margin-top: 20px;
             padding: 10px 15px;
-            background-color: #007bff;
+            background-color: black;
             color: white;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             font-size: 16px;
+			font-family: Pretendard-Regular;
             width: 100%;
 
-            &:hover {
-                background-color: #0056b3;
-            }
+			&:hover {
+				background-color: #666;
+			}
         }
     }
 

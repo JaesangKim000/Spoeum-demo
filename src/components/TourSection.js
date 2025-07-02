@@ -12,7 +12,7 @@ const Gender = {
   FEMALE: 'FEMALE',
 };
 
-export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
+export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelectedToursChange }) => {
   const [tourList, setTourList] = useState([]);
   const [selectedTourIds, setSelectedTourIds] = useState([]);
   const [currentView, setCurrentView] = useState('list');
@@ -68,16 +68,20 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   };
 
   const handleCheckboxToggle = (tourId) => {
+    let newSelectedTourIds;
     if (selectedOneTour) {
-      setSelectedTourIds(prev =>
-        prev.includes(tourId) ? [] : [tourId]
-      );
+      newSelectedTourIds = prev => (prev.includes(tourId) ? [] : [tourId]);
     } else {
-      setSelectedTourIds(prev =>
+      newSelectedTourIds = prev => (
         prev.includes(tourId)
           ? prev.filter(id => id !== tourId)
           : [...prev, tourId]
       );
+    }
+    setSelectedTourIds(newSelectedTourIds);
+
+    if (onSelectedToursChange && typeof onSelectedToursChange === 'function') {
+        onSelectedToursChange(newSelectedTourIds(selectedTourIds));
     }
   };
 
@@ -368,7 +372,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
                 );
               })
             ) : (
-              <div className="no-tours-message">선택된 지역/성별/카테고리에 해당하는 올해 대회 목록이 없거나, 불러오는 중입니다.</div>
+              <div className="no-tours-message">현재 예정된 대회 목록이 없어요.<br></br>추후 대회 일정이 업데이트 되면, 알려드릴게요!</div>
             )}
           </div>
         ) : (
@@ -384,7 +388,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
       {isModalOpen && (
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h2>{modalDate}의 대회</h2>
+            <h2 className='modal-day-title'>{modalDate}일 대회 목록</h2>
             {selectedDateTours.length > 0 ? (
               selectedDateTours.map((tour) => {
                 const isCheckboxDisabled = selectedOneTour && selectedTourIds.length > 0 && !selectedTourIds.includes(tour.id);
