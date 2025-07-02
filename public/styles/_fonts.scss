@@ -1,4 +1,5 @@
 @charset "utf-8";
+
 @font-face {
 	font-family: AppleSDGothicNeoH00;
 	src: url('../fonts/AppleSDGothicNeoH.ttf') format('truetype');
@@ -27,6 +28,7 @@
 	font-family: AppleSDGothicNeoUL00;
 	src: url('../fonts/AppleSDGothicNeoUL.ttf') format('truetype');
 }
+// pretendard variants
 
 @font-face {
 	font-family: 'Pretendard'; // 모든 굵기에 동일한 패밀리 이름 사용 (핵심!)
