@@ -1,6 +1,16 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
-import { Calendar } from './Calendar'; // Calendar 컴포넌트가 './Calendar' 경로에 있다고 가정합니다.
+import { Calendar } from './Calendar';
 import axios from 'axios';
+
+const TourRegion = {
+  DOMESTIC: 'DOMESTIC',
+  INTERNATIONAL: 'INTERNATIONAL',
+};
+
+const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+};
 
 export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   const [tourList, setTourList] = useState([]);
@@ -11,8 +21,11 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   const [modalDate, setModalDate] = useState('');
   const [showTourCount, setShowTourCount] = useState(TourCount);
   const [selectedTourCount, setSelectedTourCount] = useState('');
-  // selectOnlyOne 프롭을 초기값으로 사용하고, 변수명을 명확히 selectedOneTour로 변경
   const [selectedOneTour, setSelectedOneTour] = useState(selectOnlyOne);
+  const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC);
+  const [selectedTourCategory, setSelectedTourCategory] = useState(null);
+
+  const [selectedGender, setSelectedGender] = useState(Gender.MALE);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -54,15 +67,12 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
     }
   };
 
-  // 단일 선택 모드에 따른 체크박스 토글 로직 수정
   const handleCheckboxToggle = (tourId) => {
     if (selectedOneTour) {
-      // selectedOneTour가 true일 때는 단 하나의 항목만 선택 가능
       setSelectedTourIds(prev =>
-        prev.includes(tourId) ? [] : [tourId] // 이미 선택되어 있으면 선택 해제, 아니면 해당 tourId만 선택
+        prev.includes(tourId) ? [] : [tourId]
       );
     } else {
-      // selectedOneTour가 false일 때는 다중 선택 가능 (기존 로직 유지)
       setSelectedTourIds(prev =>
         prev.includes(tourId)
           ? prev.filter(id => id !== tourId)
@@ -73,15 +83,64 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
 
   useEffect(() => {
     setSelectedTourCount(selectedTourIds.length);
-  }, [selectedTourIds]); // 의존성 배열에 selectedTourIds를 추가
+    console.log(selectedTourIds);
+  }, [selectedTourIds]);
+
+  const handleRegionChange = (region) => {
+    setSelectedRegion(region);
+    setSelectedTourCategory(null);
+  };
+
+  const handleGenderChange = (gender) => {
+    setSelectedGender(gender);
+    setSelectedTourCategory(null);
+  };
+
+  const handleTourCategoryClick = (categoryString) => {
+    setSelectedTourCategory(prevCategory => (prevCategory === categoryString ? null : categoryString));
+  };
 
   const handleDateClick = (info) => {
     const clickedDate = info.dateStr;
     setModalDate(clickedDate);
 
-    const matched = tourList.filter(tour =>
-      clickedDate >= tour.startedAt && clickedDate <= tour.endedAt
-    );
+    const matched = tourList.filter(tour => {
+      const isDateMatch = clickedDate >= tour.startedAt && clickedDate <= tour.endedAt;
+      const isRegionMatch = tour.region === selectedRegion;
+      let isCategoryMatch = true;
+      let isTypeMatch = true;
+
+      if (selectedRegion === TourRegion.INTERNATIONAL) {
+        let genderSpecificCategories = [];
+        if (selectedGender === Gender.MALE) {
+          genderSpecificCategories = [
+            'KPGA', 'ASIAN', 'DP',
+            'JGTO', 'PGA_tour', 'KORNFERRY'
+          ];
+        } else if (selectedGender === Gender.FEMALE) {
+          genderSpecificCategories = [
+            'KLPGA', 'LPGA', 'JLPGA',
+            'LET'
+          ];
+        }
+        
+        isCategoryMatch = genderSpecificCategories.includes(tour.TourCategory);
+
+        
+        if (selectedTourCategory) {
+          isCategoryMatch = isCategoryMatch && tour.TourCategory === selectedTourCategory;
+        }
+      } else { 
+        isCategoryMatch = !selectedTourCategory || tour.TourCategory === selectedTourCategory;
+
+        if (selectedGender === Gender.MALE) {
+          isTypeMatch = tour.type === 'KPGA';
+        } else if (selectedGender === Gender.FEMALE) {
+          isTypeMatch = tour.type === 'KLPGA';
+        }
+      }
+      return isDateMatch && isRegionMatch && isCategoryMatch && isTypeMatch;
+    });
     setSelectedDateTours(matched);
     setIsModalOpen(true);
   };
@@ -99,9 +158,40 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   const thisYearTourList = useMemo(() => {
     return tourList.filter(tour => {
       const year = new Date(tour.startedAt).getFullYear();
-      return year === currentYear;
+      const isRegionMatch = tour.region === selectedRegion;
+      let isCategoryMatch = true;
+      let isTypeMatch = true; 
+
+      if (selectedRegion === TourRegion.INTERNATIONAL) {
+        if (selectedGender === Gender.MALE) {
+          const maleCategories = [
+            'KPGA', 'ASIAN', 'DP',
+            'JGTO', 'PGA_tour', 'KORNFERRY'
+          ];
+          isCategoryMatch = maleCategories.includes(tour.TourCategory);
+        } else if (selectedGender === Gender.FEMALE) {
+          const femaleCategories = [
+            'KLPGA', 'LPGA', 'JLPGA',
+            'LET'
+          ];
+          isCategoryMatch = femaleCategories.includes(tour.TourCategory);
+        }
+        if (selectedTourCategory) {
+          isCategoryMatch = isCategoryMatch && tour.TourCategory === selectedTourCategory;
+        }
+      } else {
+        isCategoryMatch = !selectedTourCategory || tour.TourCategory === selectedTourCategory;
+
+        if (selectedGender === Gender.MALE) {
+          isTypeMatch = tour.type === 'KPGA';
+        } else if (selectedGender === Gender.FEMALE) {
+          isTypeMatch = tour.type === 'KLPGA';
+        }
+      }
+
+      return year === currentYear && isRegionMatch && isCategoryMatch && isTypeMatch;
     });
-  }, [tourList, currentYear]);
+  }, [tourList, currentYear, selectedRegion, selectedGender, selectedTourCategory]);
 
   const convertToursToCalendarEvents = (tours) => {
     return tours.map(tour => {
@@ -119,7 +209,8 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
         extendedProps: {
           purse: tour.purse,
           venue: tour.venue,
-          type: tour.type
+          type: tour.type, 
+          TourCategory: tour.TourCategory 
         }
       };
     });
@@ -130,33 +221,118 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
   return (
     <div className="tour-list">
       <div className="select-domestic-overseas">
-        {showTourCount && ( // TourCount 프롭 대신 showTourCount 상태를 사용
+        {showTourCount && (
           <div className='tour-select-message'>대회를 선택해 주세요. 총<span className='target-count'>{selectedTourCount}</span>경기</div>
         )}
         {selectedOneTour && (
           <div className='one-tour-select-message'>대회를 선택해 주세요. (<span className='target-one-count'>{selectedTourCount}</span>/1)</div>
         )}
         <div className='domestic-or-overseas'>
-          <div className="domestic">국내</div>
-          <div className="overseas">해외</div>
+          <div
+            className={`domestic ${selectedRegion === TourRegion.DOMESTIC ? 'active' : ''}`}
+            onClick={() => handleRegionChange(TourRegion.DOMESTIC)}
+          >
+            국내
+          </div>
+          <div
+            className={`overseas ${selectedRegion === TourRegion.INTERNATIONAL ? 'active' : ''}`}
+            onClick={() => handleRegionChange(TourRegion.INTERNATIONAL)}
+          >
+            해외
+          </div>
         </div>
       </div>
 
       <div className="view-container">
+        {selectedRegion === TourRegion.INTERNATIONAL && (
+          <div>
+            {selectedGender === Gender.MALE ? (
+            <div className='tour-variation-man'>
+              <>
+                <div
+                  className={selectedTourCategory === 'KPGA' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('KPGA')}
+                >
+                  KPGA 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'ASIAN' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('ASIAN')}
+                >
+                  아시안 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'DP' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('DP')}
+                >
+                  DP 월드 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'JGTO' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('JGTO')}
+                >
+                  JGTO
+                </div>
+                <div
+                  className={selectedTourCategory === 'PGA_tour' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('PGA_tour')}
+                >
+                  PGA
+                </div>
+                <div
+                  className={selectedTourCategory === 'KORNFERRY' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('KORNFERRY')}
+                >
+                  KORNFERRY
+                </div>
+              </>
+            </div>
+            ) : (
+            <div className='tour-variation-woman'>
+              <>
+                <div
+                  className={selectedTourCategory === 'KLPGA' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('KLPGA')}
+                >
+                  KLPGA 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'LPGA' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('LPGA')}
+                >
+                  LPGA 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'JLPGA' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('JLPGA')}
+                  >
+                  JLPGA 투어
+                </div>
+                <div
+                  className={selectedTourCategory === 'LET' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('LET')}
+                >
+                  LET 투어
+                </div>
+              </>
+            </div>
+            )}
+          </div>
+        )}
         <div className="watch-method">
           <div
             className={`view-toggle ${currentView === 'list' ? 'active-view' : ''}`}
             onClick={() => setCurrentView('list')}
           >
             <img src="/images/register-hamburger.svg" alt="icon" className="register-hamburger-icon" />
-            <div className="watch-content1">목록으로 보기</div>
+            <div className="watch-content-list">목록으로 보기</div>
           </div>
           <div
             className={`view-toggle ${currentView === 'calendar' ? 'active-view' : ''}`}
             onClick={() => setCurrentView('calendar')}
           >
             <img src="/images/register-calender.svg" alt="icon" className="register-calendar-icon" />
-            달력으로 보기
+            <div className='watch-content-calendar'>달력으로 보기</div>
           </div>
         </div>
 
@@ -192,7 +368,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
                 );
               })
             ) : (
-              <div className="no-tours-message">올해 대회 목록이 없거나, 불러오는 중입니다.</div>
+              <div className="no-tours-message">선택된 지역/성별/카테고리에 해당하는 올해 대회 목록이 없거나, 불러오는 중입니다.</div>
             )}
           </div>
         ) : (
