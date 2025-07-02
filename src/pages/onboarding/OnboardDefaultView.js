@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { TourSection } from '../../components/TourSection';
 import { uploadS3 } from '../../utils'
+import axios from 'axios';
 
 export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const [profileImage, setProfileImage] = useState("/images/Onboard-default-image.png");
@@ -13,14 +14,32 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const handleFileChange = async (event) => {
         const file = event.target.files[0];
         if (file) {
-            const userId = 'currentUserId'; // 후에 실제 유저 ID 사용해야 한다.
+            const userId = '01db6307-276c-47b4-9dd7-ebff9ff64083'; // 현재는 임시값, 실제 유저 ID로 교체 필요
 
-            const imageUrl = await uploadS3(userId, 'profile', file);
+            try {
+                const imageUrl = await uploadS3(userId, 'profile', file);
 
-            if (imageUrl) {
-                setProfileImage(imageUrl);
-            } else {
-                throw new Error()
+                if (imageUrl) {
+                    setProfileImage(imageUrl);
+
+                    const updateProfileResponse = await axios.patch(`${API_ENDPOINT}/users/${userId}`, { 
+                        profileType: imageUrl
+                    });
+
+                    if (updateProfileResponse.status === 200) {
+                        console.log("프로필 이미지가 데이터베이스에 성공적으로 저장되었습니다:", imageUrl);
+                    } else {
+                        console.error("프로필 이미지 URL DB 저장 실패:", updateProfileResponse.data);
+                        throw new Error("Failed to save image URL to database.");
+                    }
+
+                } else {
+                    console.error("S3 이미지 업로드 실패: imageUrl이 반환되지 않았습니다.");
+                    throw new Error("Failed to upload image to S3.");
+                }
+            } catch (error) {
+                console.error("이미지 변경 중 오류 발생:", error);
+                alert("프로필 이미지 변경 중 오류가 발생했습니다. 다시 시도해주세요.");
             }
         }
     };
