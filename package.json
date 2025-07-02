@@ -15,10 +15,7 @@
     "deploy:dev:pm2": "pm2 start ecosystem.config.js --only spoeum_client_fe",
     "deploy:pm2": "yarn build:prod && pm2 serve build/ 3000 --name \"spoeum_client_fe\" --spa",
     "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000",
-    "prepare": "husky",
-    "postinstall": "husky install",
-    "format": "prettier --cache --write .",
-    "lint": "eslint --cache ."
+    "prepare": "husky"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
@@ -57,6 +54,7 @@
     "react-dom": "^18.2.0",
     "react-export-table-to-excel": "^1.0.6",
     "react-hook-form": "^7.58.1",
+    "react-icons": "^5.5.0",
     "react-router-dom": "^6.18.0",
     "react-scripts": "5.0.1",
     "sanitize-html": "^2.11.0",

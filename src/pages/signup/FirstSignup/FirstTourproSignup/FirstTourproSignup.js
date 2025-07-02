@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import BasicField from '../components/BasicField/BasicField'
 import SignupInfos from '../components/BasicField/SignupInfos'
 import ValidationMap from '../components/BasicField/ValidationMap'
+import { MdArrowForwardIos } from 'react-icons/md'
+import { FaCircleCheck } from 'react-icons/fa6'
 
 const FirstTourproSignup = () => {
 	const navigate = useNavigate()
@@ -46,7 +48,50 @@ const FirstTourproSignup = () => {
 						})}
 
 						{/* <BasicField label={'이메일'} validation={ValidationMap['email']} /> */}
-
+						<form>
+							<div>
+								전체 동의
+								<button className="right">
+									<FaCircleCheck />
+								</button>
+							</div>
+							<div>
+								개인정보 처리 방침{' '}
+								<button>
+									내용보기 <MdArrowForwardIos />
+								</button>
+								<button className="right">
+									<FaCircleCheck />
+								</button>
+							</div>
+							<div>
+								서비스 알림 수신 동의{' '}
+								<button>
+									내용보기 <MdArrowForwardIos />
+								</button>
+								<button className="right">
+									<FaCircleCheck />
+								</button>
+							</div>
+							<div>
+								개인정보 처리 방침{' '}
+								<button>
+									내용보기 <MdArrowForwardIos />
+								</button>
+								<button className="right">
+									<FaCircleCheck />
+								</button>
+							</div>
+							<div>
+								개인정보 처리 방침{' '}
+								<button>
+									내용보기 <MdArrowForwardIos />
+								</button>
+								<button className="right">
+									<FaCircleCheck />
+								</button>
+							</div>
+						</form>
 						<button className="next-button" onClick={handleNext}>
 							다음
 						</button>
