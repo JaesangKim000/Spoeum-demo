@@ -3148,6 +3148,10 @@
 		}
 	}
 
+	.skip:not(.disabled-skip):hover {
+		background-color: #e4e4e4;
+	}
+
 	.next {
 		padding-top: 5px;
 		padding-bottom: 5px;
@@ -3159,6 +3163,10 @@
 		font-weight: 600;
 		font-family: Pretendard-Regular;
 		border-radius: 5px;
+	}
+
+	.next:not(.disabled-next):hover {
+		background-color: #C5995C;
 	}
 
 	.watch-content-list, .watch-content-calendar {
