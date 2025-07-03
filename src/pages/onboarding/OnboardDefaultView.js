@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { TourSection } from '../../components/TourSection';
-import { uploadS3 } from '../../utils'
+import { uploadS3, useAuthStatus } from '../../utils'
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
@@ -9,6 +9,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const fileInputRef = useRef(null);
     const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
     const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false);
+    const [auth, onChangeAuthStatus] = useAuthStatus()
 
     const isNextButtonDisabled = toursCheckedByChild.length === 0 && !noToursForSelectedGender;
 
@@ -23,7 +24,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     const handleFileChange = async (event) => {
         const file = event.target.files[0];
         if (file) {
-            const userId = '01db6307-276c-47b4-9dd7-ebff9ff64083';
+            const userId = auth.user?.id;
 
             try {
                 const imageUrl = await uploadS3(userId, 'profile', file);
