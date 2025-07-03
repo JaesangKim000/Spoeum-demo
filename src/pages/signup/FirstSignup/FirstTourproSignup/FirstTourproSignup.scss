@@ -7,3 +7,12 @@
 .right {
 	justify-content: flex-end;
 }
+
+.terms-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer; // 클릭 가능한 커서
+	padding: 12px;
+	border-radius: 4px;
+}
