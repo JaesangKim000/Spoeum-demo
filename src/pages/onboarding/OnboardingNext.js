@@ -4,6 +4,8 @@ import ToggleButtonGroupController from '../../components/ToggleButtonGroup/Togg
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import Overseas from './Components/Overseas'
+import { useState } from 'react'
+import IncentiveModal from './IncentiveModal'
 
 const OnboardingNext = () => {
 	const {
@@ -48,6 +50,16 @@ const OnboardingNext = () => {
 		{ label: '미착용', value: false },
 	]
 
+	const [isModalOpen, setIsModalOpen] = useState(false)
+
+	const handleModalOpen = () => {
+		setIsModalOpen(true)
+	}
+
+	const handleFinishSubmit = () => {}
+
+	const handleReturn = () => {}
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.mainForm}>
@@ -91,7 +103,9 @@ const OnboardingNext = () => {
 				</div>
 				<div className={styles.incentive}>
 					인센티브
-					<button>입력하기</button>
+					<button type="button" onClick={() => handleModalOpen()}>
+						입력하기
+					</button>
 				</div>
 				<div className={`${styles.jejudo} ${isDomestic ? '' : styles.none}`}>
 					<ToggleButtonGroupController
@@ -99,10 +113,11 @@ const OnboardingNext = () => {
 						name="jejudo"
 						toggleFieldLabel="제주대회 출전 시"
 						toggleOption={jejudoOption}></ToggleButtonGroupController>
-					<div className={`${jejudo ? '' : styles.none}`}>
+					<div className={`${jejudo ? styles.jejudoInput : styles.none}`}>
 						<SimpleInputController
 							control={control}
 							name="jejudoMoney"
+							isLabel={false}
 							inputPlaceholder="제주대회 지원금액을 입력해주세요"></SimpleInputController>
 					</div>
 				</div>
@@ -117,6 +132,10 @@ const OnboardingNext = () => {
 						toggleFieldLabel="선수 스폰서 모자 착용"
 						toggleOption={sponsorCapOption}></ToggleButtonGroupController>
 				</div>
+				<IncentiveModal
+					isModalOpen={isModalOpen}
+					onFinish={handleFinishSubmit}
+					onReturn={handleReturn}></IncentiveModal>
 			</div>
 		</div>
 	)

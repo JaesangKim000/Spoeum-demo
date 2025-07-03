@@ -1,3 +1,4 @@
+@import '../../../public/styles/variables';
 .flexCol {
 	display: flex;
 	box-sizing: border-box;
@@ -13,6 +14,8 @@
 	height: 22px;
 	box-sizing: border-box;
 	font-size: 14px;
+	color: $grey-09;
+	font-weight: 600;
 }
 
 .inputBox {
@@ -20,10 +23,11 @@
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	border: 1px solid black;
+	border: 1px solid $grey-02;
 	padding-left: 12px;
 	padding-right: 12px;
 	justify-content: space-between;
+	border-radius: 8px;
 
 	input {
 		height: 14px;
@@ -38,5 +42,17 @@
 	.suffix {
 		font-size: 14px;
 		box-sizing: border-box;
+		font-weight: 500;
+		color: $grey-07;
 	}
+}
+
+input::placeholder {
+	font-size: 14px;
+	font-weight: 500;
+	color: $grey-04;
+}
+
+.none {
+	display: none;
 }
