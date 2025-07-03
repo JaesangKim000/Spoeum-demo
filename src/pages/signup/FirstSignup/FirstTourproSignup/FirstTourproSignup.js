@@ -1,5 +1,6 @@
 import './FirstTourproSignup.scss' // 스타일 분리
-import { useForm, FormProvider } from 'react-hook-form'
+import React from 'react'
+import { useForm, FormProvider, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import BasicField from '../components/BasicField/BasicField'
 import SignupInfos from '../components/BasicField/SignupInfos'
@@ -24,8 +25,6 @@ const FirstTourproSignup = () => {
 			navigate('/next-page') // 다음 페이지 경로로 이동
 		})()
 	}
-	
-	const handleAgreeCheck
 
 	return (
 		<FormProvider {...methods}>
