@@ -25,7 +25,31 @@ const FirstTourproSignup = () => {
 			navigate('/next-page') // 다음 페이지 경로로 이동
 		})()
 	}
-
+	const handleCheck = (e, target) => {
+		if (e.currentTarget.checked) {
+			methods.setValue(target, true)
+		} else {
+			methods.setValue(`fullTerms`, false)
+			methods.setValue(target, false)
+		}
+	}
+	const handleAllCheck = () => {
+		if (watchedTerms.some((val) => val === true)) {
+			methods.setValue(`protection`, false)
+			methods.setValue(`useTerms`, false)
+			methods.setValue(`message`, false)
+			methods.setValue(`cash`, false)
+		} else {
+			methods.setValue(`protection`, true)
+			methods.setValue(`useTerms`, true)
+			methods.setValue(`message`, true)
+			methods.setValue(`cash`, true)
+		}
+	}
+	const watchedTerms = useWatch({
+		control: methods.control,
+		name: ['protection', 'useTerms', 'message', 'cash'],
+	})
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit)}>
@@ -49,78 +73,109 @@ const FirstTourproSignup = () => {
 						})}
 
 						{/* <BasicField label={'이메일'} validation={ValidationMap['email']} /> */}
-						<form>
+						<div>
 							<div>
-								<button onClick={() => handleAgreeCheck('allYes')}>
-									<input
-										type="hidden"
-										name="allYes"
-										id="allYes"
-										{...methods.register('allYes', {
-											required: {
-												valueAsBoolean: true,
-											},
-										})}></input>
-									전체 동의{' '}
+								<input
+									type="checkbox"
+									id="fullTerms"
+									style={{ display: 'none' }}
+									onClick={handleAllCheck}
+								/>
+								<label htmlFor="fullTerms" className="terms-label">
+									전체 동의
 									<span className="right">
-										<FaCircleCheck />
+										<FaCircleCheck
+											style={{
+												opacity: watchedTerms.every(Boolean) ? 1 : 0.3,
+											}}
+										/>
 									</span>
-								</button>
+								</label>
 							</div>
 							<div>
-								<button onClick={() => handleAgreeCheck('allYes')}>
-									<input
-										type="hidden"
-										name="termYes"
-										id="termYes"
-										{...methods.register('termYes', {
-											required: {
-												valueAsBoolean: true,
-											},
-										})}></input>
+								<input
+									type="checkbox"
+									id="protection"
+									{...methods.register('protection')}
+									style={{ display: 'none' }}
+									onClick={(e) => handleCheck(e, `protection`)}
+								/>
+								<label htmlFor="protection" className="terms-label">
 									개인정보 처리 방침{' '}
 									<button>
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
-										<FaCircleCheck />
+										<FaCircleCheck
+											style={{
+												opacity: methods.watch('protection') ? 1 : 0.3,
+											}}
+										/>
 									</span>
-								</button>
+								</label>
 							</div>
 							<div>
-								<button>
+								<input
+									type="checkbox"
+									id="useTerms"
+									{...methods.register('useTerms')}
+									style={{ display: 'none' }}
+									onClick={(e) => handleCheck(e, `useTerms`)}
+								/>
+								<label htmlFor="useTerms" className="terms-label">
 									서비스 이용약관{' '}
 									<button>
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
-										<FaCircleCheck />
+										<FaCircleCheck
+											style={{ opacity: methods.watch('useTerms') ? 1 : 0.3 }}
+										/>
 									</span>
-								</button>
+								</label>
 							</div>
 							<div>
-								<button htmlFor="termsYes">
-									전자 금융거래 이용 동의서{' '}
+								<input
+									type="checkbox"
+									id="message"
+									{...methods.register('message')}
+									style={{ display: 'none' }}
+									onClick={(e) => handleCheck(e, `message`)}
+								/>
+								<label htmlFor="message" className="terms-label">
+									서비스 알림 수신 동의{' '}
 									<button>
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
-										<FaCircleCheck />
+										<FaCircleCheck
+											style={{ opacity: methods.watch('message') ? 1 : 0.3 }}
+										/>
 									</span>
-								</button>
+								</label>
 							</div>
 							<div>
-								<button htmlFor="optYes">
-									서비스 알림 수신동의{' '}
+								<input
+									type="checkbox"
+									id="cash"
+									{...methods.register('cash')}
+									style={{ display: 'none' }}
+									onClick={(e) => handleCheck(e, `cash`)}
+								/>
+								<label htmlFor="cash" className="terms-label">
+									전자금융거래 이용 동의서{' '}
 									<button>
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
-										<FaCircleCheck />
+										<FaCircleCheck
+											style={{ opacity: methods.watch('cash') ? 1 : 0.3 }}
+										/>
 									</span>
-								</button>
+								</label>
 							</div>
-						</form>
+						</div>
+						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}
 						<button className="next-button" onClick={handleNext}>
 							다음
 						</button>
