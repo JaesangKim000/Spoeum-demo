@@ -44,6 +44,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
       const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
         params: {
           userId: auth.user?.id
+          //userId: "86f9ce4d-a757-4209-92a4-cb864268fd5c"
         }
       });
       if(response.data.playerType === "KLPGA") {

@@ -22,31 +22,49 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
     };
 
     const handleFileChange = async (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const userId = auth.user?.id;
+    const file = event.target.files[0];
 
-            try {
-                const imageUrl = await uploadS3(userId, 'profile', file);
+    if (file) {
+        // 1. 파일 확장자 유효성 검사 (JPG, PNG만 허용)
+        const allowedTypes = ['image/jpeg', 'image/png'];
+        if (!allowedTypes.includes(file.type)) {
+            alert("JPG 및 PNG 이미지 형식만 허용됩니다.");
+            return;
+        }
 
-                if (imageUrl) {
-                    setProfileImage(imageUrl);
+        // 2. 파일 크기 유효성 검사 (5MB 이하만 허용)
+        const maxSize = 5 * 1024 * 1024;
+        if (file.size > maxSize) {
+            alert("파일 크기는 5MB 이하여야 합니다.");
+            return;
+        }
 
-                    const updateProfileResponse = await axios.patch(`${API_ENDPOINT}/users/${userId}`, { 
-                        profileType: imageUrl
-                    });
+        const userId = auth.user?.id;
 
-                    if (updateProfileResponse.status === 200) {
-                        console.log("프로필 이미지가 데이터베이스에 성공적으로 저장되었습니다:", imageUrl);
-                    } else {
-                        console.error("프로필 이미지 URL DB 저장 실패:", updateProfileResponse.data);
-                        throw new Error("Failed to save image URL to database.");
-                    }
+        try {
+            // S3에 이미지 업로드
+            const imageUrl = await uploadS3(userId, 'profile', file);
 
+            if (imageUrl) {
+                // 프로필 이미지 상태 업데이트 (UI에 즉시 반영)
+                setProfileImage(imageUrl);
+
+                // 데이터베이스에 이미지 URL 저장
+                const updateProfileResponse = await axios.patch(`${API_ENDPOINT}/users/${userId}`, {
+                    profileType: imageUrl // 'profileType' 필드에 이미지 URL 저장
+                });
+
+                if (updateProfileResponse.status === 200) {
+                    console.log("프로필 이미지가 데이터베이스에 성공적으로 저장되었습니다:", imageUrl);
                 } else {
-                    console.error("S3 이미지 업로드 실패: imageUrl이 반환되지 않았습니다.");
-                    throw new Error("Failed to upload image to S3.");
+                    console.error("프로필 이미지 URL DB 저장 실패:", updateProfileResponse.data);
+                    throw new Error("Failed to save image URL to database.");
                 }
+
+            } else {
+                console.error("S3 이미지 업로드 실패: imageUrl이 반환되지 않았습니다.");
+                throw new Error("Failed to upload image to S3.");
+            }
             } catch (error) {
                 console.error("이미지 변경 중 오류 발생:", error);
                 alert("프로필 이미지 변경 중 오류가 발생했습니다. 다시 시도해주세요.");
