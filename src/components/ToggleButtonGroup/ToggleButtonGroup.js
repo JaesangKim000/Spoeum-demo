@@ -25,6 +25,7 @@ const ToggleButtonGroup = ({
 			<div className={styleMode.toggleContainer}>
 				{toggleOption.map(({ label, value }) => (
 					<button
+						key={label}
 						type="button"
 						className={`${styleMode.buttonToggle} ${
 							toggleFieldVariable === value ? styleMode.active : ''
