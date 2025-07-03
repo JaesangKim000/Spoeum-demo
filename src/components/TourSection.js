@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Calendar } from './Calendar';
 import axios from 'axios';
+import { useAuthStatus } from '../utils';
 
 const TourRegion = {
   DOMESTIC: 'DOMESTIC',
@@ -24,8 +25,9 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
   const [selectedOneTour] = useState(selectOnlyOne);
   const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC);
   const [selectedTourCategory, setSelectedTourCategory] = useState(null);
+  const [auth, onChangeAuthStatus] = useAuthStatus()
 
-  const [selectedGender, setSelectedGender] = useState(Gender.MALE);
+  const [selectedGender, setSelectedGender] = useState(null);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const tourColorMap = useRef(new Map());
@@ -35,6 +37,26 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     '#6f42c1', '#fd7e14', '#20c997', '#6c757d',
     '#00FFFF', '#FF00FF', '#ADFF2F', '#FFD700'
   ], []);
+
+  const sendPlayerType = async () => {
+    try {
+      const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
+        params: {
+          userId: auth.user?.id
+        }
+      });
+      if(response.data.playerType === "KLPGA") {
+        setSelectedGender(Gender.FEMALE);
+      } else {
+        setSelectedGender(Gender.MALE);
+      }
+    } catch (error) {
+      console.error("플레이어 타입 가져오기 실패:", error);
+      if (error.response) {
+        console.error("에러 응답:", error.response.data);
+      }
+    }
+  };
 
   const getTourList = async () => {
     try {
@@ -119,7 +141,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         if (selectedGender === Gender.MALE) {
           genderSpecificCategories = [
             'KPGA', 'ASIAN', 'DP',
-            'JGTO', 'PGA_tour', 'KORNFERRY'
+            'JGTO', 'PGA', 'KORNFERRY'
           ];
         } else if (selectedGender === Gender.FEMALE) {
           genderSpecificCategories = [
@@ -155,8 +177,11 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
   };
 
   useEffect(() => {
+    if (auth.user && auth.user.id) {
+      sendPlayerType(auth.user.id);
+    }
     getTourList();
-  }, [API_ENDPOINT]);
+  }, [API_ENDPOINT, auth.user?.id]);
 
   const thisYearTourList = useMemo(() => {
     return tourList.filter(tour => {
@@ -169,7 +194,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         if (selectedGender === Gender.MALE) {
           const maleCategories = [
             'KPGA', 'ASIAN', 'DP',
-            'JGTO', 'PGA_tour', 'KORNFERRY'
+            'JGTO', 'PGA', 'KORNFERRY'
           ];
           isCategoryMatch = maleCategories.includes(tour.TourCategory);
         } else if (selectedGender === Gender.FEMALE) {
@@ -205,7 +230,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         // 남성일 경우:
         if (selectedGender === Gender.MALE) {
           // 국내 투어 (type이 'KPGA') 또는 해외 투어 (TourCategory가 남성 카테고리 중 하나)
-          const maleCategories = ['KPGA', 'ASIAN', 'DP', 'JGTO', 'PGA_tour', 'KORNFERRY'];
+          const maleCategories = ['KPGA', 'ASIAN', 'DP', 'JGTO', 'PGA', 'KORNFERRY'];
           return tour.type === 'KPGA' || maleCategories.includes(tour.TourCategory);
         } 
         // 여성일 경우:
@@ -303,8 +328,8 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
                   JGTO
                 </div>
                 <div
-                  className={selectedTourCategory === 'PGA_tour' ? 'active' : ''}
-                  onClick={() => handleTourCategoryClick('PGA_tour')}
+                  className={selectedTourCategory === 'PGA' ? 'active' : ''}
+                  onClick={() => handleTourCategoryClick('PGA')}
                 >
                   PGA
                 </div>
