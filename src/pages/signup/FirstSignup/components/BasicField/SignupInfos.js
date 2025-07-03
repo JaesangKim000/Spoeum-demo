@@ -59,7 +59,7 @@ const SignupInfos = [
 		type: 'file',
 		optional: true,
 		placeholder: '파일을 업로드해주세요',
-		validationType: 'optional',
+		validationType: 'businessLicense',
 	},
 ]
 

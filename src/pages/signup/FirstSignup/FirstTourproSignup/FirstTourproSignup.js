@@ -101,7 +101,7 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="protection" className="terms-label">
 									개인정보 처리 방침{' '}
-									<button>
+									<button type="button">
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
@@ -123,7 +123,7 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="useTerms" className="terms-label">
 									서비스 이용약관{' '}
-									<button>
+									<button type="button">
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
@@ -143,7 +143,7 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="message" className="terms-label">
 									서비스 알림 수신 동의{' '}
-									<button>
+									<button type="button">
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
@@ -163,7 +163,7 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="cash" className="terms-label">
 									전자금융거래 이용 동의서{' '}
-									<button>
+									<button type="button">
 										내용보기 <MdArrowForwardIos />
 									</button>
 									<span className="right">
