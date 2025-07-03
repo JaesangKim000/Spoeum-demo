@@ -28,7 +28,7 @@ const BasicField = ({
 				) : (
 					<input
 						className="fillin-input"
-						type="text"
+						type={name === 'password' ? 'password' : 'text'}
 						placeholder={placeholder}
 						{...register(name, validation)}
 					/>

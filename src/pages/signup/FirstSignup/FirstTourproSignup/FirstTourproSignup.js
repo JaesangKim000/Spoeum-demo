@@ -19,12 +19,11 @@ const FirstTourproSignup = () => {
 		navigate(-1)
 	}
 
-	const handleNext = () => {
-		methods.handleSubmit((data) => {
-			console.log('Submitted Data:', data) // 저장된 폼 데이터 확인용
-			navigate('/next-page') // 다음 페이지 경로로 이동
-		})()
-	}
+	const handleNext = methods.handleSubmit((data) => {
+		console.log('제출된 데이터:', data)
+		navigate('/next-page')
+	})
+
 	const handleCheck = (e, target) => {
 		if (e.currentTarget.checked) {
 			methods.setValue(target, true)

@@ -3,6 +3,7 @@ import './EmailField.scss'
 import { set, useFormContext } from 'react-hook-form'
 import ValidationMap from '../BasicField/ValidationMap'
 import axiosURL from 'axios'
+import MessageModal from '../../../components/modal/MessageModal'
 
 const EmailField = ({ name = 'email' }) => {
 	const {
@@ -13,16 +14,23 @@ const EmailField = ({ name = 'email' }) => {
 	} = useFormContext() /*register,formState*/
 
 	const [emailCheckResult, setEmailCheckResult] = useState(null)
+	const [isModalOpen, setIsModalOpen] = useState(false)
 
 	async function handleEmailCheck({ name, getValues, setEmailCheckResult }) {
 		const value = getValues(name)
-		axiosURL.post('/users/duplicatecheck', { email: value }).then((response) => {
-			if (response.success === false) {
+		try {
+			await axiosURL.post('http://15.164.255.185:3001/api/users/duplicatecheck', {
+				email: value,
+			})
+			setEmailCheckResult('available')
+		} catch (error) {
+			if (error?.response?.status === 409) {
 				setEmailCheckResult('exists')
+				setIsModalOpen(true)
 			} else {
-				setEmailCheckResult('available')
+				console.error('예상치 못한 오류:', error)
 			}
-		})
+		}
 	}
 
 	return (
@@ -82,6 +90,7 @@ const EmailField = ({ name = 'email' }) => {
 						<small className="validation-msg" style={{ color: 'red' }}>
 							이미 존재하는 계정입니다.
 						</small>
+						<MessageModal isOpen={isModalOpen} changeIsModalOpened={setIsModalOpen} />
 					</div>
 				)}
 			</div>
