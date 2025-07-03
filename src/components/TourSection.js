@@ -40,6 +40,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
 
   const sendPlayerType = async () => {
     try {
+      console.log(auth.user);
       const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
         params: {
           userId: auth.user?.id
@@ -298,7 +299,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
       </div>
 
       <div className="view-container">
-        {selectedRegion === TourRegion.INTERNATIONAL && (
+        {thisYearTourList.length > 0 && selectedRegion === TourRegion.INTERNATIONAL && (
           <div>
             {selectedGender === Gender.MALE ? (
             <div className='tour-variation-man'>
@@ -373,25 +374,27 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
             )}
           </div>
         )}
-        <div className="watch-method">
-          <div
-            className={`view-toggle ${currentView === 'list' ? 'active-view' : ''}`}
-            onClick={() => setCurrentView('list')}
-          >
-            <img src="/images/register-hamburger.svg" alt="icon" className="register-hamburger-icon" />
-            <div className="watch-content-list">목록으로 보기</div>
+        {thisYearTourList.length > 0 && ( 
+          <div className="watch-method">
+            <div
+              className={`view-toggle ${currentView === 'list' ? 'active-view' : ''}`}
+              onClick={() => setCurrentView('list')}
+            >
+              <img src="/images/register-hamburger.svg" alt="icon" className="register-hamburger-icon" />
+              <div className="watch-content-list">목록으로 보기</div>
+            </div>
+            <div
+              className={`view-toggle ${currentView === 'calendar' ? 'active-view' : ''}`}
+              onClick={() => setCurrentView('calendar')}
+            >
+              <img src="/images/register-calender.svg" alt="icon" className="register-calendar-icon" />
+              <div className='watch-content-calendar'>달력으로 보기</div>
+            </div>
           </div>
-          <div
-            className={`view-toggle ${currentView === 'calendar' ? 'active-view' : ''}`}
-            onClick={() => setCurrentView('calendar')}
-          >
-            <img src="/images/register-calender.svg" alt="icon" className="register-calendar-icon" />
-            <div className='watch-content-calendar'>달력으로 보기</div>
-          </div>
-        </div>
+        )}
 
         {currentView === 'list' ? (
-          <div className="tour-list-container">
+          <div className={`tour-list-container ${thisYearTourList.length === 0 ? 'no-tours-background' : ''}`}> {/* <-- 이 부분 변경 */}
             {thisYearTourList.length > 0 ? (
               thisYearTourList.map((tour) => {
                 const isCheckboxDisabled = selectedOneTour && selectedTourIds.length > 0 && !selectedTourIds.includes(tour.id);

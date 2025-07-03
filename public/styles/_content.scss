@@ -3360,7 +3360,7 @@
         }
 
         .tour-list-container {
-            margin-top: 10px;
+            padding-top: 10px;
             min-height: 300px;
             max-height: 300px;
             overflow-y: auto;
@@ -3460,6 +3460,10 @@
             } // .tour-item
 			
         } // .tour-list-container
+		
+		.no-tours-background {
+			background-color: #ECECEC;
+		}
     } // .view-container
 
     .no-tours-message {
