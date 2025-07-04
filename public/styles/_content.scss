@@ -3120,11 +3120,13 @@
 		.disabled-next {
 			color: #FFFFFF;
 			background-color: #E4E4E4;
+			cursor: default;
 		}
 
 		.disabled-skip {
 			color: #C9C9C9;
 			background-color: #E4E4E4;
+			cursor: default;
 
 			&:hover {
 				color: #C9C9C9;
@@ -3292,7 +3294,6 @@
 			justify-content: space-around;
 			font-size: 13px;
 			font-weight: 600;
-			padding-bottom: 5px;
 		}
 
 		.tour-variation-woman div {
@@ -3328,6 +3329,7 @@
             font-size: 12px;
             padding-top: 5px;
 			padding-left: 5px;
+			padding-bottom: 5px;
             gap: 10px;
 
             .view-toggle {

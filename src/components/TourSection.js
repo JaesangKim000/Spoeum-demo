@@ -40,7 +40,6 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
 
   const sendPlayerType = async () => {
     try {
-      console.log(auth.user);
       const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
         params: {
           userId: auth.user?.id
@@ -111,7 +110,6 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
 
   useEffect(() => {
     setSelectedTourCount(selectedTourIds.length);
-    console.log(selectedTourIds);
   }, [selectedTourIds]);
 
   const handleRegionChange = (region) => {
@@ -300,7 +298,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
       </div>
 
       <div className="view-container">
-        {thisYearTourList.length > 0 && selectedRegion === TourRegion.INTERNATIONAL && (
+        {selectedRegion === TourRegion.INTERNATIONAL && (
           <div>
             {selectedGender === Gender.MALE ? (
             <div className='tour-variation-man'>

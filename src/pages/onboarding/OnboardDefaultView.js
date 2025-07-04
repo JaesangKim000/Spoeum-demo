@@ -74,7 +74,6 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 
     const handleSelectedToursFromChild = (selectedIds) => {
         setToursCheckedByChild(selectedIds);
-        console.log("TourSection에서 선택된 ID:", selectedIds);
     };
 
     return (
