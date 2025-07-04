@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import './BusinessLicenseField.scss'
 import BasicField from '../BasicField/BasicField'
 import ButtonWithInput from '../../../components/Button/ButtonWithInput'
+import GraphemeSplitter from 'grapheme-splitter'
 
 const BusinessLicenseField = ({ name, label, optional, placeholder, validation }) => {
 	const {
@@ -13,13 +14,25 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 		clearErrors,
 		formState: { errors },
 	} = useFormContext()
+	const [fileName, setFileName] = React.useState('')
 	const fileInputRef = React.useRef(null) //입력된 파일의 ref
 	//파일 업로드 버튼 클릭시 파일 입력 요소에 대해 클릭하는 이벤트 발생
-	const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf']
 
 	const handleButtonClick = () => {
 		fileInputRef.current.click()
 	}
+
+	function truncateFileName(filename, maxLength = 20) {
+		const ext = filename.slice(filename.lastIndexOf('.'))
+		const base = filename.slice(0, filename.length - ext.length)
+
+		const splitter = new GraphemeSplitter()
+		const chars = splitter.splitGraphemes(base)
+
+		const truncated = chars.slice(0, maxLength - 3).join('')
+		return `${truncated}...${ext}`
+	}
+
 	// ✅ S3 업로드 함수
 	const uploadToS3 = async (file) => {
 		try {
@@ -51,10 +64,27 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 			validation={validation}>
 			<ButtonWithInput text="파일 업로드">
 				{/*버튼 스타일 컴포넌트*/}
-				{/*파일 입력 엘레멘트를 숨긴다? 무슨소리일까 <input type="file">일때 나오는 ui를 숨긴다는 뜻*/}
-				<button type="button" onClick={handleButtonClick}>
-					파일 업로드
-				</button>
+				{fileName ? (
+					<div className="uploaded-file-box">
+						<span className="file-name">{truncateFileName(fileName)}</span>
+						<button
+							type="button"
+							onClick={() => {
+								setFileName('')
+								setValue(name, null)
+								fileInputRef.current.value = ''
+							}}>
+							❌
+						</button>
+						<button type="button" onClick={handleButtonClick}>
+							파일 업로드
+						</button>
+					</div>
+				) : (
+					<button type="button" onClick={handleButtonClick}>
+						파일 업로드
+					</button>
+				)}
 				{/*실제 파일 입력 요소*/}
 				<input
 					type="file"
@@ -79,10 +109,12 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 							})
 							setValue(name, null)
 							e.target.value = ''
+							setFileName('')
 							return
 						}
 
 						clearErrors(name)
+						setFileName(file.name)
 						uploadToS3(file)
 					}}
 					style={{ display: 'none' }}

@@ -11,18 +11,25 @@ import { FaCircleCheck } from 'react-icons/fa6'
 const FirstTourproSignup = () => {
 	const navigate = useNavigate()
 	const methods = useForm()
-	const onSubmit = (data) => {
-		console.log(data)
-	}
+	const [emailCheckResult, setEmailCheckResult] = React.useState(null)
 
 	const handleGoBack = () => {
 		navigate(-1)
 	}
 
-	const handleNext = methods.handleSubmit((data) => {
+	const handleNext = async (data) => {
+		// 중복 확인 결과가 'available'이 아니면 에러 띄우고 중단
+		if (emailCheckResult !== 'available') {
+			methods.setError('email', {
+				type: 'manual',
+				message: '이메일 중복 확인이 필요합니다.',
+			})
+			return
+		}
+
 		console.log('제출된 데이터:', data)
 		navigate('/next-page')
-	})
+	}
 
 	const handleCheck = (e, target) => {
 		if (e.currentTarget.checked) {
@@ -51,11 +58,8 @@ const FirstTourproSignup = () => {
 	})
 	return (
 		<FormProvider {...methods}>
-			<form onSubmit={methods.handleSubmit(onSubmit)}>
+			<form onSubmit={methods.handleSubmit(handleNext)}>
 				<div className="signup-wrapper">
-					<button className="back-button" onClick={handleGoBack}>
-						← 뒤로
-					</button>
 					<div className="signup-box">
 						<div className="strong-title">투어프로 회원가입</div>
 						{SignupInfos.map((info) => {
@@ -66,6 +70,8 @@ const FirstTourproSignup = () => {
 										name={info.name}
 										{...info}
 										validation={ValidationMap[info.validationType]}
+										emailCheckResult={emailCheckResult}
+										setEmailCheckResult={setEmailCheckResult}
 									/>
 								)
 							)
@@ -175,7 +181,7 @@ const FirstTourproSignup = () => {
 							</div>
 						</div>
 						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}
-						<button className="next-button" onClick={handleNext}>
+						<button className="next-button" type="submit">
 							다음
 						</button>
 					</div>

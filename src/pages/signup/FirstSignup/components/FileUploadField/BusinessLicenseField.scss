@@ -1,0 +1,34 @@
+/* 파일명 div에 적용 */
+.file-name-display {
+	white-space: nowrap; // 줄바꿈 방지 or 필요시 normal로 변경
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 200px; // 적당히 제한
+	font-family: sans-serif; // 한글 지원 폰트 사용
+}
+
+.upload-box {
+	display: flex;
+	align-items: center;
+	padding: 0.5rem 1rem;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+
+	.file-name {
+		color: #555;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 200px;
+		font-family: sans-serif;
+	}
+
+	.upload-button {
+		margin-left: auto;
+		background-color: black;
+		color: white;
+		padding: 0.5rem 1rem;
+		border-radius: 6px;
+		cursor: pointer;
+	}
+}

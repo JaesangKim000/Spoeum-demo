@@ -1,20 +1,18 @@
-import { useState } from 'react'
-import './EmailField.scss'
-import { set, useFormContext } from 'react-hook-form'
-import ValidationMap from '../BasicField/ValidationMap'
 import axiosURL from 'axios'
-import MessageModal from '../../../components/modal/MessageModal'
+import './EmailField.scss'
+import { useFormContext } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
 
-const EmailField = ({ name = 'email' }) => {
+const EmailField = ({ name = 'email', validation, emailCheckResult, setEmailCheckResult }) => {
 	const {
 		register,
+		setError,
+		clearErrors,
 		formState: { errors },
 		trigger,
 		getValues,
 	} = useFormContext() /*register,formState*/
-
-	const [emailCheckResult, setEmailCheckResult] = useState(null)
-	const [isModalOpen, setIsModalOpen] = useState(false)
+	const navigate = useNavigate()
 
 	async function handleEmailCheck({ name, getValues, setEmailCheckResult }) {
 		const value = getValues(name)
@@ -23,12 +21,17 @@ const EmailField = ({ name = 'email' }) => {
 				email: value,
 			})
 			setEmailCheckResult('available')
+			clearErrors(name) // 성공한 경우만 clear
 		} catch (error) {
 			if (error?.response?.status === 409) {
 				setEmailCheckResult('exists')
-				setIsModalOpen(true)
+				setError(name, {
+					type: 'manual',
+					message: '이미 존재하는 이메일입니다.',
+				})
 			} else {
-				console.error('예상치 못한 오류:', error)
+				// 네트워크 오류 등 기타 예외 처리
+				console.error(error)
 			}
 		}
 	}
@@ -41,7 +44,7 @@ const EmailField = ({ name = 'email' }) => {
 				{/*fillin-box의 클래스 이름은 해당 필드에 에러가 났거나 이메일 체크 리절트가 '존재한다'로 나오면 에러를 갖다 붙여지게 된다*/}
 				<input
 					//name이라는 이름으로 input을 react hook form에 등록,유효성 검사 조건도 동시에 등록. 이 안에서 name이 email인 validationMap의 필드에서 required, pattern등으로 유효성 검사를 시행한다. 시행후 검증조건중 한가지에 걸리면 그것이 errors객체에 저장된다.
-					{...register(name, ValidationMap.email)}
+					{...register(name, validation)}
 					className="fillin-input"
 					type="text"
 					placeholder="이메일@email.com"
@@ -74,23 +77,25 @@ const EmailField = ({ name = 'email' }) => {
 						<small className="validation-msg" style={{ color: 'red' }}>
 							{errors[name].message}
 						</small>
+						{emailCheckResult === 'exists' && (
+							<small
+								style={{
+									textDecoration: 'underline',
+									cursor: 'pointer',
+									marginLeft: '8px',
+								}}
+								onClick={() => navigate('/login')}>
+								로그인 하러가기
+							</small>
+						)}
 					</div>
 				)}
-
 				{/* 중복 확인 메시지 */}
 				{emailCheckResult === 'available' && !errors[name] && (
 					<div style={{ height: '1.5em' }}>
 						<small className="validation-msg" style={{ color: 'green' }}>
 							사용 가능한 계정입니다.
 						</small>
-					</div>
-				)}
-				{emailCheckResult === 'exists' && !errors[name] && (
-					<div style={{ height: '1.5em' }}>
-						<small className="validation-msg" style={{ color: 'red' }}>
-							이미 존재하는 계정입니다.
-						</small>
-						<MessageModal isOpen={isModalOpen} changeIsModalOpened={setIsModalOpen} />
 					</div>
 				)}
 			</div>
