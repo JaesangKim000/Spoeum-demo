@@ -10,7 +10,7 @@ const SimpleInput = ({
 	styleMode = defaultStyles,
 }) => {
 	const handleChange = (e) => {
-		onChange(e.target.value)
+		onChange(e)
 	}
 
 	return (

@@ -137,6 +137,30 @@ const OnboardingNext = () => {
 
 	const isOverallFormValid = isLocalValid || isGlobalValid
 
+	const formatNumberWithCommas = (value) => {
+		if (value === null || value === undefined || value === '') return ''
+		// 숫자가 아닌 문자를 모두 제거하여 순수 숫자 문자열만 남깁니다.
+		const numericValue = String(value).replace(/[^0-9]/g, '')
+		if (numericValue === '') return ''
+
+		// 숫자로 변환 후, 한국 로케일 기준으로 천 단위 쉼표 추가
+		return new Intl.NumberFormat('ko-KR').format(Number(numericValue))
+	}
+
+	const handlePriceInputChange = (event, rkHookFormOnChange) => {
+		const inputValue = event.target.value // 사용자가 input에 입력한 원본 값
+
+		// 숫자만 허용하도록 입력 값 정제 (숫자가 아닌 문자 제거)
+		const sanitizedValue = inputValue.replace(/[^0-9]/g, '')
+
+		//  정제된 값에 천 원 단위 쉼표 포맷팅 적용
+		const formattedValue = formatNumberWithCommas(sanitizedValue)
+
+		//  react-hook-form의 field.onChange를 호출하여 폼 상태 업데이트
+		//      이때, UI에 표시될 포맷팅된 값을 넘겨줍니다.
+		rkHookFormOnChange(formattedValue)
+	}
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.mainForm}>
@@ -178,6 +202,7 @@ const OnboardingNext = () => {
 								rules={{ required: '컷 통과 금액을 입력해주세요' }}
 								inputLabel="컷통과"
 								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
 							/>
 						</div>
 						<div className={styles.cutOut}>
@@ -187,6 +212,7 @@ const OnboardingNext = () => {
 								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
 								inputLabel="컷탈락"
 								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
 							/>
 						</div>
 						<div className={styles.incentive}>
@@ -255,6 +281,7 @@ const OnboardingNext = () => {
 									name="local.jejudoMoney"
 									isLabel={false}
 									inputPlaceholder="제주대회 지원금액을 입력해주세요"
+									onChange={handlePriceInputChange}
 									rules={{
 										validate: (value) => {
 											if (jejudo) {
