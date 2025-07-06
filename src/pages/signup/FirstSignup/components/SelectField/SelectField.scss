@@ -1,3 +1,4 @@
+@import '../../../../../../public/styles/fonts';
 .custom-select__control {
 	display: flex !important;
 	flex-direction: row !important; // 가로 흐름
@@ -10,6 +11,7 @@
 	border-radius: 8px !important; // 반경
 	box-sizing: border-box;
 	margin-top: 8px !important;
+	font-family: Pretendard-Regular !important;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 14px;
@@ -19,21 +21,27 @@
 
 .custom-select__control--menu-is-open {
 	border: 1px solid #a0a0a0 !important; // 검은색, 원래 두께
+	font-family: Pretendard-Regular !important;
 	box-shadow: none !important;
 }
 .custom-select__control--menu-is-open.custom-select__control--is-focused {
 	border: 1px solid #a0a0a0 !important;
+	font-family: Pretendard-Regular !important;
 }
 .custom-select__control--is-focused {
 	border: 1px solid #a0a0a0 !important;
 	box-shadow: none !important;
+	font-family: Pretendard-Regular !important;
 }
 
 .custom-select__control--is-focused:not(.custom-select__control--menu-is-open) {
 	border: 1px solid #a0a0a0 !important;
+	font-family: Pretendard-Regular !important;
 }
 
 .custom-select__placeholder {
+	font-family: Pretendard-Regular !important;
+
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 14px;
@@ -42,7 +50,9 @@
 }
 
 .custom-select__indicator-separator {
-	display: none;
+	font-family: Pretendard-Regular !important;
+
+	display: none !important;
 }
 
 .custom-select__control--menu-is-open .custom-select__indicator {
@@ -50,6 +60,7 @@
 }
 
 .custom-select__menu {
+	font-family: Pretendard-Regular !important;
 	box-shadow: 0px 4px 24px 0px #0000001f !important;
 	border-radius: 8px !important;
 	margin-top: 1px !important;
@@ -58,6 +69,7 @@
 .custom-select__menu-list {
 	padding: 0 !important;
 	border-radius: 8px !important;
+	font-family: Pretendard-Regular !important;
 }
 .custom-select__option {
 	display: flex !important;
@@ -66,6 +78,8 @@
 	height: 38px !important;
 	align-items: center !important;
 	background-color: white !important;
+	font-family: Pretendard-Regular !important;
+
 	font-weight: 500 !important;
 	font-style: Medium !important;
 	font-size: 14px !important;
@@ -80,6 +94,8 @@
 	height: 38px !important;
 	align-items: center !important;
 	background-color: white !important;
+	font-family: Pretendard-Regular !important;
+
 	font-weight: 500 !important;
 	font-style: Medium !important;
 	font-size: 14px !important;
@@ -90,6 +106,8 @@
 .custom-select__option--is-selected {
 	background-color: white !important;
 	color: #656364 !important;
+	font-family: Pretendard-Regular !important;
+
 	font-weight: 500 !important;
 	font-style: Medium !important;
 	font-size: 14px !important;
@@ -98,17 +116,23 @@
 }
 
 .custom-select__option:hover {
+	font-family: Pretendard-Regular !important;
+
 	background-color: #fbfbfb !important;
 	color: #656364 !important;
 }
 
 .custom-select__option:last-child {
+	font-family: Pretendard-Regular !important;
+
 	border-bottom: none; // 마지막 항목은 선 없애기
 }
 // select 전용 처리
 select.fillin-input {
 	width: 100%;
 	background-color: transparent;
+	font-family: Pretendard-Regular !important;
+
 	border: none;
 	font-size: 14px;
 }

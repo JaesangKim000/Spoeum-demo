@@ -6,7 +6,7 @@
 	margin-bottom: 100px;
 	width: 360px;
 	height: 870px;
-	font-family: 'Pretendard-Regular';
+	font-family: Pretendard-Regular;
 	font-weight: 700;
 	font-style: Bold;
 	font-size: 18px;
@@ -20,6 +20,7 @@ input::placeholder {
 }
 
 .signup-box {
+	font-family: Pretendard-Regular;
 	display: flex;
 	flex-direction: column;
 	gap: 18px;
@@ -34,6 +35,7 @@ input::placeholder {
 .show-content {
 	all: unset;
 	display: flex;
+	font-family: Pretendard-Regular;
 	font-weight: 500;
 	font-size: 12px;
 	line-height: 1;
@@ -42,6 +44,7 @@ input::placeholder {
 }
 .choice {
 	width: 30px;
+	font-family: Pretendard-Regular;
 	height: 12px;
 	font-weight: 500;
 	font-size: 12px;
@@ -54,6 +57,7 @@ input::placeholder {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	font-family: Pretendard-Regular;
 	cursor: pointer;
 	padding-top: 12px;
 	padding-bottom: 12px;
@@ -61,11 +65,13 @@ input::placeholder {
 }
 .label-left {
 	display: flex;
+	font-family: Pretendard-Regular;
 	max-width: 45px;
 	row-gap: 8px;
 	align-items: center;
 }
 .right {
+	font-family: Pretendard-Regular;
 	margin-left: auto;
 	justify-content: flex-end;
 	background-color: transparent;
@@ -74,6 +80,7 @@ input::placeholder {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	font-family: Pretendard-Regular;
 	cursor: pointer;
 	padding-top: 12px;
 	padding-bottom: 12px;
@@ -81,6 +88,7 @@ input::placeholder {
 .label-show {
 	display: flex;
 	column-gap: 8px;
+	font-family: Pretendard-Regular;
 	align-items: center;
 }
 
@@ -92,6 +100,7 @@ input::placeholder {
 	border-radius: 4px;
 	padding: 8px;
 	border: none;
+	font-family: Pretendard-Regular;
 	font-weight: 600;
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;
@@ -111,6 +120,7 @@ input::placeholder {
 	border-radius: 4px;
 	padding: 12px 16px 12px 16px;
 	border: none;
+	font-family: Pretendard-Regular;
 	font-weight: 600;
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;

@@ -7,6 +7,8 @@
 }
 
 .info-label {
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+
 	font-weight: 600;
 	font-size: 14px;
 	line-height: 1; // 100%
@@ -15,6 +17,8 @@
 
 .fillin-box {
 	display: flex;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+
 	flex-direction: row; // 가로 흐름
 	justify-content: space-between; // 양쪽 정렬
 	align-items: center; // 수직 정렬 보정
@@ -32,11 +36,13 @@
 
 .fillin-box.error {
 	border: 1px solid red;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
 }
 
 .upload-placeholder {
 	font-size: 16px;
 	color: #444;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
 }
 
 .fillin-input {
@@ -54,6 +60,8 @@
 
 .fillin-input::placeholder {
 	color: #999; // 글자색
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+
 	font-size: 14px; // 폰트 크기
 	font-weight: 400; // 폰트 굵기
 	opacity: 1; // 투명도 (기본값이 낮음 주의)
@@ -62,6 +70,7 @@
 .choice {
 	width: 30px;
 	height: 12px;
+
 	font-weight: 500;
 	font-size: 12px;
 	line-height: 1;
@@ -69,11 +78,15 @@
 	color: #085e4b;
 }
 .validation-msg-group {
+	font-family: Pretendard-Regular;
+
 	display: flex;
 	align-items: flex-end;
 	row-gap: 4px;
 }
 .validation-msg {
+	font-family: Pretendard-Regular;
+
 	display: flex;
 	color: red;
 	margin-top: 4px;
@@ -88,6 +101,8 @@
 	border-radius: 4px;
 	padding: 8px;
 	border: none;
+	font-family: Pretendard-Regular;
+
 	font-weight: 600;
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;

@@ -1,4 +1,4 @@
-/* 파일명 div에 적용 */
+@import '../../../../../../public/styles/fonts';
 .file-name-display {
 	white-space: nowrap; // 줄바꿈 방지 or 필요시 normal로 변경
 	overflow: hidden;
@@ -19,7 +19,7 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 200px;
-	font-family: Pretendard;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 14px;
@@ -34,6 +34,8 @@
 	border-radius: 4px;
 	padding: 8px;
 	border: none;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+
 	font-weight: 600;
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;
@@ -49,6 +51,8 @@
 	font-size: 14px;
 	letter-spacing: 0;
 	border: none;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+
 	background: none;
 	outline: none;
 	width: 100%;
