@@ -6,8 +6,20 @@ import SimpleInputController from '../../components/simpleInput/SimpleInputContr
 import Overseas from './Components/Overseas'
 import { useState, useEffect } from 'react'
 import IncentiveModal from './IncentiveModal'
+import { useLocation } from 'react-router-dom'
 
 const OnboardingNext = () => {
+	const location = useLocation()
+	const { selectedTourIds } = location.state
+
+	useEffect(() => {
+		if (location.state) {
+			console.log('이전 페이지에서 전달받은 state:', location.state)
+		} else {
+			console.log('이 페이지로 직접 접근했거나, state가 전달되지 않았습니다.')
+		}
+	}, [location.state])
+
 	const {
 		control,
 		handleSubmit,

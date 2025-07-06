@@ -135,7 +135,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 					Skip
 				</Link>
 				<Link
-					to="/onboarding2"
+					to="/onboarding/next"
 					state={{ selectedTourIds: toursCheckedByChild }}
 					className={`next ${isNextButtonDisabled ? 'disabled-next' : ''}`}
 					onClick={(e) => {
