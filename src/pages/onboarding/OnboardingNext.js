@@ -6,9 +6,10 @@ import SimpleInputController from '../../components/simpleInput/SimpleInputContr
 import Overseas from './Components/Overseas'
 import { useState, useEffect } from 'react'
 import IncentiveModal from './IncentiveModal'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const OnboardingNext = () => {
+	const navigate = useNavigate()
 	const location = useLocation()
 	const { selectedTourIds } = location.state
 
@@ -379,7 +380,12 @@ const OnboardingNext = () => {
 						Skip
 					</button>
 					<div className={styles.beforeSuccess}>
-						<button className={styles.before}>이전</button>
+						<button
+							className={styles.before}
+							type="button"
+							onClick={() => navigate(-1)}>
+							이전
+						</button>
 						<button
 							className={styles.success}
 							type="submit"
