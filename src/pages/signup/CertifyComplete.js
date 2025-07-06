@@ -50,13 +50,13 @@ const CertifyComplete = () => {
 		let userInfo = null
 
 		try {
-			// console.log('tokenid :', tokenVersionId)
-			// console.log('encData:', encData)
+			console.log('tokenid :', tokenVersionId)
+			console.log('encData:', encData)
 			// console.log('iv: ', integrityValue)
 			const response = await axios.post(apiUrl, {
 				encData: encData,
-				key: tokenVersionId,
-				// iv:integrityValue
+				tokenVersionId: tokenVersionId,
+				// iv: integrityValue,
 			})
 			console.log(`일로 보내는중:${apiUrl}?${queryParams.toString()}`)
 			if (!response.ok) {
