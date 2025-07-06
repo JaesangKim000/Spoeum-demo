@@ -7,6 +7,9 @@ import Overseas from './Components/Overseas'
 import { useState, useEffect } from 'react'
 import IncentiveModal from './IncentiveModal'
 import { useLocation, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+
+const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 const OnboardingNext = () => {
 	const navigate = useNavigate()
@@ -115,22 +118,22 @@ const OnboardingNext = () => {
 	]
 
 	const [isModalOpen, setIsModalOpen] = useState(false)
-
+	// 인센티브 입력하기 -> 인센티브 모달 창 팝업
 	const handleModalOpen = () => {
 		setIsModalOpen(true)
 	}
-
+	// 인센티브 모달 뒤로가기
 	const handleReturn = () => {
 		setIsModalOpen(false)
 	}
-
+	// 인센티브 모달 완료시
 	const handleFinishSubmit = (option, settingsData) => {
 		setValue(`${preferWhere}.incentiveOption`, option)
 		setValue(`${preferWhere}.incentiveSettings`, settingsData, { shouldValidate: true })
 		setIsModalOpen(false)
 	}
 
-	const onSubmit = (data) => {
+	const onSubmit = async (data) => {
 		const transformedData = { ...data }
 
 		// 1. local.cutPass 변환
@@ -167,7 +170,110 @@ const OnboardingNext = () => {
 			)
 		}
 
-		console.log('제출할 최종 데이터 (변환 후):', transformedData)
+		// console.log('데이터 입력 완료 : ', transformedData)
+
+		const domesticContractData = {
+			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			isTaxIncluded:
+				transformedData.local.applyTax !== ''
+					? transformedData.local.applyTax === 'after'
+						? true
+						: false
+					: null,
+			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			payrollCycles:
+				transformedData.local.payPeriod !== ''
+					? transformedData.local.payPeriod === 'week'
+						? 'weekly'
+						: 'perGame'
+					: null,
+			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			expenseReimbursementJeju: transformedData.local.jejudo
+				? Number(transformedData.local.jejudoMoney)
+				: 0, // 미지원 하면 0으로 일단 설정함
+			wearSponsoredHat: transformedData.local.sponsorCap,
+			incentives: transformedData.local.incentiveSettings.map((option) => ({
+				startRank: option.start,
+				endRank: option.end,
+				percentage: option.percentage,
+			})),
+			// incentiveOption 누락 : 상금 표기액 , 상금 실수령액 선택 조건
+		}
+
+		const overseasContractData = {
+			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			isTaxIncluded:
+				transformedData.global.applyTax !== ''
+					? transformedData.global.applyTax === 'after'
+						? true
+						: false
+					: null,
+			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			payrollCycles:
+				transformedData.global.payPeriod !== ''
+					? transformedData.global.payPeriod === 'week'
+						? 'weekly'
+						: 'perGame'
+					: null,
+			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			abroadAirfare: transformedData.global.overseasSupport.airplane,
+			abroadLodging: transformedData.global.overseasSupport.accomodation,
+			abroadMeal: transformedData.global.overseasSupport.food,
+			abroadInsurance: transformedData.global.overseasSupport.insurance,
+			abroadEtc: transformedData.global.overseasSupport.etc.isEtc,
+			abroadEtcDetail: transformedData.global.overseasSupport.etc.value,
+			wearSponsoredHat: transformedData.local.sponsorCap,
+			incentives: transformedData.global.incentiveSettings.map((option) => ({
+				startRank: option.start,
+				endRank: option.end,
+				percentage: option.percentage,
+			})),
+			// incentiveOption 누락 : 상금 표기액, 상금 실수령액 선택 조건
+		}
+
+		const dataReadyToSubmit = {
+			userId: 'string', // auth 에서 받기
+			membershipNumber: 'string', // auth 에서 받기
+			englishName: 'string', // auth 에서 받기 (아마도?)
+			englishDescription: 'string', // auth 에서 받기 (아마도?)
+			domesticContract: domesticContractData,
+			overseasContract: overseasContractData,
+			selectedTournaments: selectedTourIds,
+			// 컷통과 금액, 컷 패스 금액 누락
+		}
+
+		console.log('서버에 전송할 최종 데이터 : ', dataReadyToSubmit)
+
+		try {
+			console.log(API_ENDPOINT)
+			const response = await axios.post(
+				`${API_ENDPOINT}/users/save-preferred-contract`,
+				dataReadyToSubmit,
+			)
+		} catch (error) {
+			// await 중 에러가 발생하면 이 부분이 실행됩니다.
+			console.error('데이터 전송 실패:', error)
+
+			// 에러 상세 정보 출력 및 사용자에게 피드백 제공
+			if (error.response) {
+				console.error(
+					'서버 응답 에러 (데이터, 상태):',
+					error.response.data,
+					error.response.status,
+				)
+				alert(
+					`데이터 저장 실패: ${error.response.data.message || '알 수 없는 서버 오류입니다.'}`,
+				)
+			} else if (error.request) {
+				console.error('응답 없음 (네트워크 오류?):', error.request)
+				alert('네트워크 오류: 서버에 연결할 수 없습니다.')
+			} else {
+				console.error('요청 설정 중 오류:', error.message)
+				alert('요청 중 문제가 발생했습니다.')
+			}
+		}
 	}
 
 	const isOverallFormValid = isLocalValid || isGlobalValid
