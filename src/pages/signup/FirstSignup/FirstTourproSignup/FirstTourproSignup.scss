@@ -1,15 +1,22 @@
+@import '../../../../../public/styles/fonts';
+
 .signup-wrapper {
 	margin: auto;
 	margin-top: 100px;
 	margin-bottom: 100px;
 	width: 360px;
 	height: 870px;
-	font-family: Pretendard-Regular;
+	font-family: 'Pretendard-Regular';
 	font-weight: 700;
 	font-style: Bold;
 	font-size: 18px;
 	line-height: 100%;
 	letter-spacing: 0%;
+}
+input::placeholder {
+	font-family: Pretendard-Regular;
+	font-size: 14px;
+	color: #a0a0a0; // 예시 색상
 }
 
 .signup-box {
@@ -17,7 +24,6 @@
 	flex-direction: column;
 	gap: 18px;
 	margin-top: 24px;
-	font-family: Pretendard-Regular;
 	font-weight: 600;
 	font-style: SemiBold;
 	font-size: 14px;
@@ -52,18 +58,17 @@
 	padding-top: 12px;
 	padding-bottom: 12px;
 	border-bottom: 1px #ececec solid;
-
-	.label-left {
-		display: flex;
-		max-width: 45px;
-		row-gap: 8px;
-		align-items: center;
-	}
-
-	.right {
-		margin-left: auto;
-		justify-content: flex-end;
-	}
+}
+.label-left {
+	display: flex;
+	max-width: 45px;
+	row-gap: 8px;
+	align-items: center;
+}
+.right {
+	margin-left: auto;
+	justify-content: flex-end;
+	background-color: transparent;
 }
 .terms-label {
 	display: flex;
@@ -72,16 +77,11 @@
 	cursor: pointer;
 	padding-top: 12px;
 	padding-bottom: 12px;
-
-	.label-show {
-		display: flex;
-		column-gap: 8px;
-		align-items: center;
-	}
-
-	.right {
-		margin-left: auto;
-	}
+}
+.label-show {
+	display: flex;
+	column-gap: 8px;
+	align-items: center;
 }
 
 .btn-with-input {
@@ -96,8 +96,28 @@
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;
 	color: white;
-	background-color: black;
+	background-color: #1b1b1b;
 	line-height: 100%;
 	letter-spacing: 0px;
+	margin-left: auto;
+	width: fit-content;
+	white-space: nowrap; // ✅ 줄바꿈 방지
+}
+.next-button {
+	display: flex;
+	align-items: center; // 안에 들어있는걸 수직 정렬
+	justify-content: center; // 수평 정렬
+	max-height: 28px;
+	border-radius: 4px;
+	padding: 12px 16px 12px 16px;
+	border: none;
+	font-weight: 600;
+	// "SemiBold"는 CSS에서 인식 못할 수 있음
+	font-size: 12px;
+	color: white;
+	line-height: 100%;
+	letter-spacing: 0px;
+	margin-left: auto;
+	width: fit-content;
 	white-space: nowrap; // ✅ 줄바꿈 방지
 }

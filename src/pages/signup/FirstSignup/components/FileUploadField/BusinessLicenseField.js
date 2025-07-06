@@ -1,11 +1,10 @@
 import React from 'react'
-import axios from 'axios'
 import { useFormContext } from 'react-hook-form'
 import './BusinessLicenseField.scss'
 import BasicField from '../BasicField/BasicField'
 import '../BasicField/BasicField.scss'
 import GraphemeSplitter from 'grapheme-splitter'
-import { XMarkIcon } from '@heroicons/react/24/outline'
+import { XMarkIcon } from '@heroicons/react/24/solid'
 import { uploadS3 } from '../../../../../utils'
 
 const BusinessLicenseField = ({ name, label, optional, placeholder, validation }) => {
@@ -27,14 +26,19 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 	function truncateFileName(filename, maxLength = 20) {
 		const ext = filename.slice(filename.lastIndexOf('.'))
 		const base = filename.slice(0, filename.length - ext.length)
-
 		const splitter = new GraphemeSplitter()
 		const chars = splitter.splitGraphemes(base)
+		if (chars.length > 18) {
+			const truncated = chars.slice(0, maxLength - 3).join('')
+			return `${truncated}..${ext}`
+		}
 
-		const truncated = chars.slice(0, maxLength - 3).join('')
-		return `${truncated}...${ext}`
+		if (chars.length > 18) {
+			const truncated = chars.slice(0, maxLength - 3).join('')
+			return `${truncated}..${ext}`
+		}
+		return filename
 	}
-
 	return (
 		<BasicField
 			name={name}
@@ -63,7 +67,7 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 						if (isTooLarge || isInvalidType) {
 							setError(name, {
 								type: 'manual',
-								message: 'PDF, JPG, PNG 형식 / 5MB 이하만 가능합니다.',
+								message: 'PDF, JPG, PNG 형식 / 5MB 이하만 가능해요.',
 							})
 							setValue(name, null)
 							e.target.value = ''
@@ -87,8 +91,12 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 								setFileName('')
 								setValue(name, null)
 								fileInputRef.current.value = ''
-							}}>
-							<XMarkIcon className="icon" />
+							}}
+							style={{ all: 'unset', margin: '8px' }}>
+							<XMarkIcon
+								className="h-6 w-6 text-gray-500"
+								style={{ width: '12px', height: '12px' }}
+							/>
 						</button>
 						<button
 							type="button"
@@ -98,7 +106,9 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 						</button>
 					</div>
 				) : (
-					<div className={`fillin-box ${errors[name] ? 'error' : ''} `}>
+					<div
+						className={`fillin-box ${errors[name] ? 'error' : ''} `}
+						style={{ borderColor: '#E4E4E4' }}>
 						<span className="upload-placeholder">파일을 업로드해주세요</span>
 						<button
 							type="button"

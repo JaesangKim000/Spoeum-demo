@@ -3,17 +3,28 @@
 	white-space: nowrap; // 줄바꿈 방지 or 필요시 normal로 변경
 	overflow: hidden;
 	text-overflow: ellipsis;
-	max-width: 200px; // 적당히 제한
+	max-width: 220px; // 적당히 제한
 	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	color: #4b4a48;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 14px;
+	line-height: 100%;
+	letter-spacing: 0%;
 }
 
 .file-name {
-	color: #555;
+	color: #4b4a48;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 200px;
-	font-family: sans-serif;
+	font-family: Pretendard;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 14px;
+	line-height: 100%;
+	letter-spacing: 0%;
 }
 .upload-button {
 	display: flex;
@@ -27,8 +38,20 @@
 	// "SemiBold"는 CSS에서 인식 못할 수 있음
 	font-size: 12px;
 	color: white;
-	background-color: black;
+	background-color: #1b1b1b;
 	line-height: 100%;
 	letter-spacing: 0px;
 	white-space: nowrap; // ✅ 줄바꿈 방지
+}
+
+.upload-placeholder {
+	font-weight: 500;
+	font-size: 14px;
+	letter-spacing: 0;
+	border: none;
+	background: none;
+	outline: none;
+	width: 100%;
+	padding: 0;
+	caret-color: #4b4a48; // 커서 색상
 }

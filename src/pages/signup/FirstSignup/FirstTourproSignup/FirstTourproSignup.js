@@ -5,8 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import BasicField from '../components/BasicField/BasicField'
 import SignupInfos from '../components/BasicField/SignupInfos'
 import ValidationMap from '../components/BasicField/ValidationMap'
-import { MdArrowForwardIos } from 'react-icons/md'
-import { FaCircleCheck } from 'react-icons/fa6'
+import { CheckCircleIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 
 const FirstTourproSignup = () => {
 	const navigate = useNavigate()
@@ -20,6 +19,7 @@ const FirstTourproSignup = () => {
 				type: 'manual',
 				message: '이메일 중복 확인이 필요합니다.',
 			})
+			setEmailCheckResult(false)
 			return
 		}
 
@@ -48,6 +48,17 @@ const FirstTourproSignup = () => {
 	const watchedTerms = useWatch({
 		control: methods.control,
 		name: ['protection', 'useTerms', 'message', 'cash'],
+	})
+
+	const requiredFields = SignupInfos.filter(
+		(info) => ValidationMap[info.validationType]?.required,
+	).map((info) => info.name)
+
+	const allRequiredFields = [...requiredFields, 'protection', 'useTerms', 'cash']
+
+	const watchedAll = useWatch({
+		control: methods.control,
+		name: allRequiredFields,
 	})
 	return (
 		<FormProvider {...methods}>
@@ -82,9 +93,14 @@ const FirstTourproSignup = () => {
 								<label htmlFor="fullTerms" className="full-terms">
 									전체 동의
 									<span className="right">
-										<FaCircleCheck
+										<CheckCircleIcon
+											className="h-6 w-6 text-gray-500"
 											style={{
-												opacity: watchedTerms.every(Boolean) ? 1 : 0.3,
+												width: '24px',
+												height: '24px',
+												color: watchedTerms.every(Boolean)
+													? '#1B1B1B'
+													: '#ECECEC',
 											}}
 										/>
 									</span>
@@ -102,15 +118,27 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="protection" className="terms-label">
 									<div className="label-show">
-										<span>개인정보 처리 방침 </span>
+										<small>개인정보 처리 방침 </small>
 										<button type="button" className="show-content">
-											내용보기 <MdArrowForwardIos />
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
 										</button>
 									</div>
 									<span className="right">
-										<FaCircleCheck
+										<CheckCircleIcon
+											className="h-6 w-6 text-gray-500"
 											style={{
-												opacity: methods.watch('protection') ? 1 : 0.3,
+												width: '20px',
+												height: '20px',
+												color: methods.watch('protection')
+													? '#1B1B1B'
+													: 'ECECEC',
 											}}
 										/>
 									</span>
@@ -128,14 +156,28 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="useTerms" className="terms-label">
 									<div className="label-show">
-										<span>서비스 이용약관 </span>
+										<small>서비스 이용약관 </small>
 										<button type="button" className="show-content">
-											내용보기 <MdArrowForwardIos />
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
 										</button>
 									</div>
 									<span className="right">
-										<FaCircleCheck
-											style={{ opacity: methods.watch('useTerms') ? 1 : 0.3 }}
+										<CheckCircleIcon
+											className="h-6 w-6 text-gray-500"
+											style={{
+												width: '20px',
+												height: '20px',
+												color: methods.watch('useTerms')
+													? '#1B1B1B'
+													: 'ECECEC',
+											}}
 										/>
 									</span>
 								</label>
@@ -150,16 +192,28 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="cash" className="terms-label">
 									<div className="label-show">
-										<span>전자금융거래 이용 동의서</span>
+										<small>전자금융거래 이용 동의서</small>
 										<button type="button" className="show-content">
-											내용보기 <MdArrowForwardIos />
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
 										</button>
 									</div>
-									<span className="right">
-										<FaCircleCheck
-											style={{ opacity: methods.watch('cash') ? 1 : 0.3 }}
+									<small className="right">
+										<CheckCircleIcon
+											className="h-6 w-6 text-gray-500"
+											style={{
+												width: '20px',
+												height: '20px',
+												color: methods.watch('cash') ? '#1B1B1B' : 'ECECEC',
+											}}
 										/>
-									</span>
+									</small>
 								</label>
 							</div>
 							<div>
@@ -172,24 +226,43 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="message" className="terms-label">
 									<div className="label-show">
-										<span>
+										<small>
 											서비스 알림 수신 동의
 											<span className="choice"> (선택) </span>
-										</span>
+										</small>
 										<button type="button" className="show-content">
-											내용보기 <MdArrowForwardIos />
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
 										</button>
 									</div>
-									<span className="right">
-										<FaCircleCheck
-											style={{ opacity: methods.watch('message') ? 1 : 0.3 }}
+									<small className="right">
+										<CheckCircleIcon
+											style={{
+												width: '20px',
+												height: '20px',
+												color: methods.watch('message')
+													? '#1B1B1B'
+													: 'ECECEC',
+											}}
 										/>
-									</span>
+									</small>
 								</label>
 							</div>
 						</div>
 						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}
-						<button className="btn-with-input" type="submit">
+						<button
+							className="next-button"
+							type="submit"
+							style={{
+								backgroundColor: watchedAll.every(Boolean) ? '#1b1b1b' : '#e4e4e4',
+							}}
+							disabled={!watchedAll.every(Boolean)}>
 							다음
 						</button>
 					</div>
