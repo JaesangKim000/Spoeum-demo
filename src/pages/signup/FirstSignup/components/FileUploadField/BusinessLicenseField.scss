@@ -4,31 +4,33 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 200px; // 적당히 제한
-	font-family: sans-serif; // 한글 지원 폰트 사용
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
 }
 
-.upload-box {
-	display: flex;
-	align-items: center;
-	padding: 0.5rem 1rem;
-	border: 1px solid #ccc;
-	border-radius: 8px;
+.file-name {
+	color: #555;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 200px;
+	font-family: sans-serif;
+}
+.upload-button {
+	margin-left: 8px !important;
+	align-items: center; // 안에 들어있는걸 수직 정렬
+	justify-content: center; // 수평 정렬
+	max-width: 58px;
+	max-height: 28px;
+	border-radius: 4px;
+	padding: 8px;
+	border: none;
+	font-weight: 600;
+	// "SemiBold"는 CSS에서 인식 못할 수 있음
+	font-size: 12px;
+	color: white;
+	background-color: black;
+	line-height: 100%;
+	letter-spacing: 0px;
 
-	.file-name {
-		color: #555;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		max-width: 200px;
-		font-family: sans-serif;
-	}
-
-	.upload-button {
-		margin-left: auto;
-		background-color: black;
-		color: white;
-		padding: 0.5rem 1rem;
-		border-radius: 6px;
-		cursor: pointer;
-	}
+	white-space: nowrap; // ✅ 줄바꿈 방지
 }

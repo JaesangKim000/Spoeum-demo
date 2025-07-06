@@ -40,7 +40,7 @@ const SignupInfos = [
 		optional: true,
 		placeholder: '메인스폰서를 선택해주세요',
 		validationType: 'optional',
-		options: ['에이전시1', '에이전시2', '에이전시3', '기타'],
+		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
 	},
 	{
 		name: 'agency',
@@ -50,7 +50,7 @@ const SignupInfos = [
 		optional: true,
 		placeholder: '에이전시를 선택해주세요',
 		validationType: 'optional',
-		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
+		options: ['에이전시1', '에이전시2', '에이전시3', '기타'],
 	},
 	{
 		name: 'businessLicense',

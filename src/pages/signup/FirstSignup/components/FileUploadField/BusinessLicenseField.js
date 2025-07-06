@@ -3,8 +3,10 @@ import axios from 'axios'
 import { useFormContext } from 'react-hook-form'
 import './BusinessLicenseField.scss'
 import BasicField from '../BasicField/BasicField'
-import ButtonWithInput from '../../../components/Button/ButtonWithInput'
+import '../BasicField/BasicField.scss'
 import GraphemeSplitter from 'grapheme-splitter'
+import { XMarkIcon } from '@heroicons/react/24/outline'
+import { uploadS3 } from '../../../../../utils'
 
 const BusinessLicenseField = ({ name, label, optional, placeholder, validation }) => {
 	const {
@@ -33,62 +35,18 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 		return `${truncated}...${ext}`
 	}
 
-	// ✅ S3 업로드 함수
-	const uploadToS3 = async (file) => {
-		try {
-			const { data } = await axios.post('/api/upload-url', {
-				filename: file.name,
-				filetype: file.type,
-			})
-
-			await axios.put(data.url, file, {
-				headers: {
-					'Content-Type': file.type,
-				},
-			})
-
-			// 업로드된 S3 파일 URL을 폼 값으로 저장
-			setValue(name, data.url.split('?')[0])
-		} catch (err) {
-			console.error('S3 업로드 실패:', err)
-			setValue(name, null)
-		}
-	}
-
 	return (
 		<BasicField
 			name={name}
 			label={label}
 			placeholder={placeholder}
 			optional={optional}
-			validation={validation}>
-			<ButtonWithInput text="파일 업로드">
-				{/*버튼 스타일 컴포넌트*/}
-				{fileName ? (
-					<div className="uploaded-file-box">
-						<span className="file-name">{truncateFileName(fileName)}</span>
-						<button
-							type="button"
-							onClick={() => {
-								setFileName('')
-								setValue(name, null)
-								fileInputRef.current.value = ''
-							}}>
-							❌
-						</button>
-						<button type="button" onClick={handleButtonClick}>
-							파일 업로드
-						</button>
-					</div>
-				) : (
-					<button type="button" onClick={handleButtonClick}>
-						파일 업로드
-					</button>
-				)}
-				{/*실제 파일 입력 요소*/}
+			validation={validation}
+			useChildrenWrapper={false}>
+			{/*버튼 스타일 컴포넌트*/}
+			<div>
 				<input
 					type="file"
-					placeholder="파일 업로드"
 					//<input type="file"에 두가지 ref를 동시에 적용하기 위한 테크닉
 					ref={(el) => {
 						fileInputRef.current = el
@@ -98,7 +56,7 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 						const file = e.target.files?.[0]
 						if (!file) return
 
-						const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png']
+						const allowedTypes = ['application/pdf', 'image/jpg', 'image/png']
 						const isTooLarge = file.size > 5 * 1024 * 1024
 						const isInvalidType = !allowedTypes.includes(file.type)
 
@@ -112,14 +70,46 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 							setFileName('')
 							return
 						}
-
+						const businessURL = uploadS3('guest', 'business', file)
+						console.log(businessURL)
+						setValue(name, businessURL)
 						clearErrors(name)
 						setFileName(file.name)
-						uploadToS3(file)
 					}}
 					style={{ display: 'none' }}
 				/>
-			</ButtonWithInput>
+				{fileName ? (
+					<div className={`fillin-box ${errors[name] ? 'error' : ''}`}>
+						<span className="file-name-display">{truncateFileName(fileName)}</span>
+						<button
+							type="button"
+							onClick={() => {
+								setFileName('')
+								setValue(name, null)
+								fileInputRef.current.value = ''
+							}}>
+							<XMarkIcon className="icon" />
+						</button>
+						<button
+							type="button"
+							className="btn-with-input"
+							onClick={handleButtonClick}>
+							파일 업로드
+						</button>
+					</div>
+				) : (
+					<div className={`fillin-box ${errors[name] ? 'error' : ''} `}>
+						<span className="upload-placeholder">파일을 업로드해주세요</span>
+						<button
+							type="button"
+							className="btn-with-input"
+							onClick={handleButtonClick}>
+							파일 업로드
+						</button>
+					</div>
+				)}
+				{/*실제 파일 입력 요소*/}
+			</div>
 		</BasicField>
 	)
 }

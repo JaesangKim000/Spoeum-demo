@@ -13,10 +13,6 @@ const FirstTourproSignup = () => {
 	const methods = useForm()
 	const [emailCheckResult, setEmailCheckResult] = React.useState(null)
 
-	const handleGoBack = () => {
-		navigate(-1)
-	}
-
 	const handleNext = async (data) => {
 		// 중복 확인 결과가 'available'이 아니면 에러 띄우고 중단
 		if (emailCheckResult !== 'available') {
@@ -60,8 +56,8 @@ const FirstTourproSignup = () => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleNext)}>
 				<div className="signup-wrapper">
+					<div className="strong-title">투어프로 회원가입</div>
 					<div className="signup-box">
-						<div className="strong-title">투어프로 회원가입</div>
 						{SignupInfos.map((info) => {
 							const Component = info.component || BasicField
 							return (

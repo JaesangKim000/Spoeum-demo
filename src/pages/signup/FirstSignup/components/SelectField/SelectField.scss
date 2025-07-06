@@ -1,8 +1,7 @@
 select.fillin-input {
 	appearance: none;
-	background: none;
-	padding-right: 20px;
-	position: relative;
+	-webkit-appearance: none;
+	-moz-appearance: none;
 }
 
 select.fillin-input::after {

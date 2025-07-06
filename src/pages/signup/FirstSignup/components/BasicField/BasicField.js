@@ -9,6 +9,7 @@ const BasicField = ({
 	placeholder,
 	validation,
 	children,
+	useChildrenWrapper = true,
 	showCheckButton,
 	onCheck,
 }) => {
@@ -22,21 +23,29 @@ const BasicField = ({
 				{label}
 				{optional && <span className="choice"> (선택) </span>}
 			</span>
-			<div className={`fillin-box ${errors?.[name] ? 'error' : ''}`}>
+			<div>
 				{children ? (
-					children
+					useChildrenWrapper ? (
+						<div className={`fillin-box ${errors?.[name] ? 'error' : ''}`}>
+							{children}
+						</div>
+					) : (
+						children
+					)
 				) : (
-					<input
-						className="fillin-input"
-						type={name === 'password' ? 'password' : 'text'}
-						placeholder={placeholder}
-						{...register(name, validation)}
-					/>
+					<div className={`fillin-box ${errors?.[name] ? 'error' : ''}`}>
+						<input
+							className="fillin-input"
+							type={name === 'password' ? 'password' : 'text'}
+							placeholder={placeholder}
+							{...register(name, validation)}
+						/>
+					</div>
 				)}
 			</div>
 			<div>
 				{errors?.[name] && (
-					<div style={{ height: '1.5rem' }}>
+					<div>
 						<small className="validation-msg" style={{ color: 'red' }}>
 							{errors[name].message}
 						</small>
