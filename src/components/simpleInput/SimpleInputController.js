@@ -9,11 +9,13 @@ const SimpleInputController = ({
 	isLabel = true,
 	inputPlaceholder,
 	styleMode,
+	rules = {},
 }) => {
 	return (
 		<Controller
 			name={name}
 			control={control}
+			rules={rules}
 			isLabel={isLabel}
 			render={({ field }) => (
 				<SimpleInput

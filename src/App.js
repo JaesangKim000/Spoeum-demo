@@ -82,7 +82,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="/onboarding2" element={<OnboardingNext />} />
+					<Route path="/onboarding/next" element={<OnboardingNext />} />
 					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route

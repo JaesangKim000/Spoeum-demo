@@ -11,13 +11,14 @@ const createNumberRange = (start) => {
 const SettingPercentage = ({
 	id,
 	start,
+	end,
 	percentage,
 	onPercentageChange,
 	onRankChange,
 	onDelete,
 }) => {
 	const [isDropDownOpened, setIsDropDownOpened] = useState(false)
-	const [selectedRank, setSelectedRank] = useState(null)
+	const [selectedRank, setSelectedRank] = useState(end)
 	const dropDownRef = useRef(null)
 
 	const toggleDropDown = () => {
@@ -25,7 +26,8 @@ const SettingPercentage = ({
 	}
 	const dropDownNumbers = createNumberRange(start > 3 ? start : 3)
 
-	const handleItemSelect = (number) => {
+	const handleItemSelect = (e, number) => {
+		e.stopPropagation()
 		setSelectedRank(number)
 		onRankChange(id, number)
 		setIsDropDownOpened(false)
@@ -38,48 +40,36 @@ const SettingPercentage = ({
 		let processedValue
 
 		if (inputVal !== '' && !/^\d+$/.test(inputVal)) {
-			// 이 경우, `value={percentage !== null ? percentage : ''}` 때문에
-			// input 필드는 자동으로 이전 유효한 값으로 되돌아갑니다.
-			// 함수는 여기서 종료하여 상태 업데이트를 막습니다.
 			return
 		}
 
-		// 2. 입력값이 빈 문자열인 경우
 		if (inputVal === '') {
-			processedValue = null // null로 처리하여 '입력 없음' 상태를 나타냄
-		}
-		// 3. 입력값이 숫자로만 구성된 경우
-		else {
+			processedValue = null
+		} else {
 			processedValue = Number(inputVal)
 
-			// 100 초과 또는 1 미만일 경우 값 조정 및 focus out 처리
 			if (processedValue > 100) {
 				processedValue = 100
-				// 이전 prop percentage가 100이 아니었다면 blur (불필요한 blur 방지)
+
 				if (currentPropPercentage !== 100) {
 					e.target.blur()
 				}
 			} else if (processedValue < 1) {
-				// 빈 문자열이 아닌 경우에만 1 미만 처리
 				processedValue = 1
-				// 이전 prop percentage가 1이 아니었다면 blur
+
 				if (currentPropPercentage !== 1) {
 					e.target.blur()
 				}
 			}
 		}
 
-		// 최종적으로 유효성 검사와 값 조정이 완료된 `processedValue`를 부모에게 전달합니다.
-		// `onPercentageChange`는 부모로부터 받은 콜백 함수입니다.
-		// 자신의 `id`와 함께 전달하여 부모가 어떤 항목을 업데이트할지 알 수 있도록 합니다.
 		onPercentageChange(id, processedValue)
 	}
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
-			// dropdownRef.current가 존재하고, 클릭된 요소가 드롭다운 영역 안에 포함되지 않으면
 			if (dropDownRef.current && !dropDownRef.current.contains(event.target)) {
-				setIsDropDownOpened(false) // 드롭다운 닫기
+				setIsDropDownOpened(false)
 			}
 		}
 
@@ -92,7 +82,7 @@ const SettingPercentage = ({
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside)
 		}
-	}, [isDropDownOpened]) // isDropDownOpened 상태가 변경될 때마다 이 useEffect 실행
+	}, [isDropDownOpened])
 
 	const isRankCut = selectedRank === 'CUT'
 
@@ -124,14 +114,14 @@ const SettingPercentage = ({
 								<li
 									key="cut"
 									className={styles.dropDownListItem}
-									onClick={() => handleItemSelect('CUT')}>
+									onClick={(e) => handleItemSelect(e, 'CUT')}>
 									CUT
 								</li>
 								{dropDownNumbers.map((number) => (
 									<li
 										key={number}
 										className={styles.dropDownListItem}
-										onClick={() => handleItemSelect(number)}>
+										onClick={(e) => handleItemSelect(e, number)}>
 										{number}
 									</li>
 								))}

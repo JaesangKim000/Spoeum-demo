@@ -8,11 +8,13 @@ const ToggleButtonGroupController = ({
 	toggleFieldLabel,
 	toggleOption,
 	styleMode,
+	rules = {},
 }) => {
 	return (
 		<Controller
 			name={name}
 			control={control}
+			rules={rules}
 			render={({ field }) => (
 				<ToggleButtonGroup
 					toggleFieldLabel={toggleFieldLabel}

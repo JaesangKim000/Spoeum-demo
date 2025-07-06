@@ -18,6 +18,9 @@
 	box-shadow: 0px 4px 24px 0px #0000001f;
 	z-index: 1001; // 오버레이보다 위에 보이도록
 	position: relative;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior-y: contain;
 }
 
 .alertMessageBox {
@@ -142,9 +145,7 @@
 
 .inputWrapper {
 	display: flex;
-
 	border-radius: 4px;
-
 	border: 1px solid $grey-02;
 	height: 100%;
 	box-sizing: border-box;
@@ -175,6 +176,8 @@
 	font-size: 14px;
 	font-weight: 500;
 	color: $grey-07;
+	display: flex;
+	align-items: center;
 }
 
 .addSettings {
@@ -202,6 +205,43 @@
 	margin-top: -2px;
 }
 
-.deleteFinish {
+.cancelFinish {
 	margin-top: 40px;
+	width: 296px;
+	height: 38px;
+	border-radius: 4px;
+	border: none;
+	gap: 4px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.cancel {
+	border: 1px solid $grey-02;
+	border-radius: 4px;
+	background-color: white;
+	color: $grey-06;
+	width: 144px;
+	height: 100%;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.finish {
+	border: none;
+	border-radius: 4px;
+	background-color: $grey-10;
+	color: white;
+	width: 144px;
+	height: 100%;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
