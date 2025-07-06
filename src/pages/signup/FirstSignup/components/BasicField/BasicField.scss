@@ -84,7 +84,6 @@
 	display: flex;
 	align-items: center; // 안에 들어있는걸 수직 정렬
 	justify-content: center; // 수평 정렬
-	max-width: 58px;
 	max-height: 28px;
 	border-radius: 4px;
 	padding: 8px;
@@ -96,6 +95,5 @@
 	background-color: black;
 	line-height: 100%;
 	letter-spacing: 0px;
-
 	white-space: nowrap; // ✅ 줄바꿈 방지
 }

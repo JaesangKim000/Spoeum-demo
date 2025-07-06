@@ -189,7 +189,7 @@ const FirstTourproSignup = () => {
 							</div>
 						</div>
 						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}
-						<button className="next-button" type="submit">
+						<button className="btn-with-input" type="submit">
 							다음
 						</button>
 					</div>
