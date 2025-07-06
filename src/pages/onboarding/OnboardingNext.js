@@ -34,20 +34,22 @@ const OnboardingNext = () => {
 		defaultValues: {
 			preferWhere: 'local',
 			local: {
-				applyTax: 'before',
-				payPeriod: 'week',
+				applyTax: '',
+				payPeriod: '',
 				cutPass: '',
 				cutOut: '',
+				incentiveOption: '',
 				incentiveSettings: [],
 				sponsorCap: true,
 				jejudo: true,
 				jejudoMoney: '',
 			},
 			global: {
-				applyTax: 'before',
-				payPeriod: 'week',
+				applyTax: '',
+				payPeriod: '',
 				cutPass: '',
 				cutOut: '',
+				incentiveOption: '',
 				incentiveSettings: [],
 				sponsorCap: true,
 				overseasSupport: {
@@ -122,7 +124,8 @@ const OnboardingNext = () => {
 		setIsModalOpen(false)
 	}
 
-	const handleFinishSubmit = (settingsData) => {
+	const handleFinishSubmit = (option, settingsData) => {
+		setValue(`${preferWhere}.incentiveOption`, option)
 		setValue(`${preferWhere}.incentiveSettings`, settingsData, { shouldValidate: true })
 		setIsModalOpen(false)
 	}
@@ -156,6 +159,7 @@ const OnboardingNext = () => {
 								name="local.applyTax"
 								toggleFieldLabel="임금 세금 포함 여부"
 								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부 골라주세요' }}
 							/>
 						</div>
 						<div className={styles.payPeriod}>
@@ -164,6 +168,7 @@ const OnboardingNext = () => {
 								name="local.payPeriod"
 								toggleFieldLabel="임금 지급 주기"
 								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기 골라주세요' }}
 							/>
 						</div>
 						<div className={styles.cutPass}>

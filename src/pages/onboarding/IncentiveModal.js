@@ -8,7 +8,7 @@ import { ExclamationCircleIcon } from '@heroicons/react/24/solid'
 
 const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) => {
 	const [isAlertMessageVisible, setIsAlertMessageVisible] = useState(false)
-	const [isPreTaxPrize, setIsPreTaxPrize] = useState(true)
+	const [incentiveTaxOption, setIncentiveTaxOption] = useState('amountDisplayed')
 	const [incentiveSettings, setIncentiveSettings] = useState(() => {
 		return initialSettings && initialSettings.length > 0
 			? initialSettings
@@ -80,8 +80,8 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 	}
 
 	const incentiveOption = [
-		{ label: '상금 표기액', value: true },
-		{ label: '상금 실수령액', value: false },
+		{ label: '상금 표기액', value: 'amountDisplayed' },
+		{ label: '상금 실수령액', value: 'amountReceived' },
 	]
 
 	const updateSettingPercentage = (idToUpdate, newPercentage) => {
@@ -169,7 +169,7 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 		}
 
 		setIncentiveSettings(finalSettings)
-		onFinish(finalSettings)
+		onFinish(incentiveTaxOption, finalSettings)
 	}
 
 	const isAddButtonVisible = incentiveSettings[incentiveSettings.length - 1]?.end !== 'CUT'
@@ -179,9 +179,9 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 			<div className={styles.modalContainer}>
 				<ToggleButtonGroup
 					toggleFieldLabel="인센티브"
-					toggleFieldVariable={isPreTaxPrize}
+					toggleFieldVariable={incentiveTaxOption}
 					toggleOption={incentiveOption}
-					onChange={setIsPreTaxPrize}
+					onChange={setIncentiveTaxOption}
 					styleMode={styles}></ToggleButtonGroup>
 				<div className={styles.prizeSettingContainer}>
 					{incentiveSettings.map((setting) => {
