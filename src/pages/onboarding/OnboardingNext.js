@@ -131,8 +131,43 @@ const OnboardingNext = () => {
 	}
 
 	const onSubmit = (data) => {
-		console.log('Form Data:', data)
-		alert('폼이 유효하게 제출되었습니다! 콘솔을 확인하세요.')
+		const transformedData = { ...data }
+
+		// 1. local.cutPass 변환
+		if (transformedData.local && transformedData.local.cutPass) {
+			transformedData.local.cutPass = Number(
+				String(transformedData.local.cutPass).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 2. local.cutOut 변환
+		if (transformedData.local && transformedData.local.cutOut) {
+			transformedData.local.cutOut = Number(
+				String(transformedData.local.cutOut).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 3. local.jejudoMoney 변환
+		if (transformedData.local && transformedData.local.jejudoMoney) {
+			transformedData.local.jejudoMoney = Number(
+				String(transformedData.local.jejudoMoney).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 4. global.cutPass 변환
+		if (transformedData.global && transformedData.global.cutPass) {
+			transformedData.global.cutPass = Number(
+				String(transformedData.global.cutPass).replace(/[^0-9]/g, ''),
+			)
+		}
+		// 5. global.cutOut 변환
+		if (transformedData.global && transformedData.global.cutOut) {
+			transformedData.global.cutOut = Number(
+				String(transformedData.global.cutOut).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		console.log('제출할 최종 데이터 (변환 후):', transformedData)
 	}
 
 	const isOverallFormValid = isLocalValid || isGlobalValid
@@ -322,6 +357,7 @@ const OnboardingNext = () => {
 								rules={{ required: '컷 통과 금액을 입력해주세요' }}
 								inputLabel="컷통과"
 								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
 							/>
 						</div>
 						<div className={styles.cutOut}>
@@ -331,6 +367,7 @@ const OnboardingNext = () => {
 								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
 								inputLabel="컷탈락"
 								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
 							/>
 						</div>
 						<div className={styles.incentive}>
