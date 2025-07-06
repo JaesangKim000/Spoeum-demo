@@ -3039,8 +3039,8 @@
 	}
 
 	.profile-image {
-		width: 45.6px;
-		height: 45.6px;
+		width: 55px;
+		height: 55px;
 	}
 
 	.change-image-container {
@@ -3054,6 +3054,7 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		cursor: pointer;
 	}
 
 	.change-image {
@@ -3068,14 +3069,17 @@
 		flex-direction: column;
 		font-size: 24px;
 		font-weight: 700;
+		font-family: Pretendard-Regular;
 	}
 
 	.contract-announcement {
+		color: #7d7d7d;
 		font-size: 14px;
 		margin-top: 20px;
 		margin-bottom: 20px;
-		font-weight: 700;
+		font-weight: 500;
 		text-align: center;
+		font-family: Pretendard-Regular;
 	}
 
 	.contract-comment {
@@ -3085,9 +3089,11 @@
 		align-items: center;
 		width: 360px;
 		height: 36px;
+		color: #656364;
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 500;
 		border: 1px solid black;
+		font-family: Pretendard-Regular;
 	}
 
 	.select-bar {
@@ -3095,14 +3101,14 @@
 		height: 4px;
 		margin-top: 20px;
 		margin-bottom: 20px;
-		background: linear-gradient(to right, black 50%, transparent 50%);
-		border: 1px solid black;
+		background: linear-gradient(to right, black 50%, #f2f2f2 50%, #f2f2f2 100%);
 		border-radius: 5px;
 	}
 
 	.tour-check-message {
 		font-size: 16px;
 		font-weight: 600;
+		font-family: Pretendard-Regular;
 		margin-bottom: 10px;
 	}
 
@@ -3110,6 +3116,22 @@
 		margin-top: 15px;
 		display: flex;
 		justify-content: space-between;
+
+		.disabled-next {
+			color: #ffffff;
+			background-color: #e4e4e4;
+			cursor: default;
+		}
+
+		.disabled-skip {
+			color: #c9c9c9;
+			background-color: #e4e4e4;
+			cursor: default;
+
+			&:hover {
+				color: #c9c9c9;
+			}
+		}
 	}
 
 	.skip {
@@ -3117,8 +3139,19 @@
 		padding-bottom: 5px;
 		padding-left: 10px;
 		padding-right: 10px;
-		border: 1px solid black;
+		border: 1px solid #e4e4e4;
+		font-size: 12px;
+		font-weight: 600;
+		font-family: Pretendard-Regulard;
 		border-radius: 5px;
+
+		&:hover {
+			color: initial;
+		}
+	}
+
+	.skip:not(.disabled-skip):hover {
+		background-color: #e4e4e4;
 	}
 
 	.next {
@@ -3128,7 +3161,23 @@
 		padding-right: 10px;
 		background-color: black;
 		color: white;
+		font-size: 12px;
+		font-weight: 600;
+		font-family: Pretendard-Regular;
 		border-radius: 5px;
+	}
+
+	.next:not(.disabled-next):hover {
+		background-color: #c5995c;
+	}
+
+	.watch-content-list,
+	.watch-content-calendar {
+		position: relative;
+		font-size: 12px;
+		font-weight: 600;
+		font-family: Pretendard-Regular;
+		top: 1.5px;
 	}
 }
 
@@ -3157,42 +3206,131 @@
 		justify-content: space-between;
 		align-items: center;
 		gap: 5px;
+		color: #b6b6b6;
 
 		.domestic {
 			font-size: 13px;
 			font-weight: 600;
+			font-family: Pretendard-Regular;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			width: 47px;
 			height: 29px;
-			border: 1px solid black;
+			border: 1px solid #b6b6b6;
 			border-radius: 5px;
+			cursor: pointer;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
 		}
 
 		.overseas {
 			font-size: 13px;
 			font-weight: 600;
+			font-family: Pretendard-Regular;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			width: 47px;
 			height: 29px;
-			border: 1px solid black;
+			border: 1px solid #b6b6b6;
 			border-radius: 5px;
+			cursor: pointer;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
+		}
+
+		.active {
+			color: #1b1b1b;
+			background-color: #f2f2f2;
+			border: none;
 		}
 	}
 
 	.view-container {
-		border: 1px solid black;
+		border: 1px solid #b6b6b6;
 		border-radius: 5px;
 		margin-top: 10px;
+
+		.tour-variation-man {
+			display: flex;
+			justify-content: space-around;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.tour-variation-man div {
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
+			text-align: center;
+			padding-left: 4.39px;
+			padding-top: 7px;
+			padding-bottom: 7px;
+			padding-right: 4.39px;
+			cursor: pointer;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
+		}
+
+		.tour-variation-man div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-man div:last-child {
+			border-top-right-radius: 5px;
+		}
+
+		.tour-variation-man .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
+		}
+
+		.tour-variation-woman {
+			display: flex;
+			justify-content: space-around;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.tour-variation-woman div {
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
+			text-align: center;
+			padding-left: 16.35px;
+			padding-right: 16.35px;
+			padding-top: 5px;
+			padding-bottom: 5px;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
+		}
+
+		.tour-variation-woman div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-woman div:last-child {
+			border-top-right-radius: 5px;
+		}
+
+		.tour-variation-woman .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
+		}
 
 		.watch-method {
 			display: flex;
 			font-size: 12px;
-			margin-top: 5px;
-			margin-left: 5px;
+			padding-top: 5px;
+			padding-left: 5px;
+			padding-bottom: 5px;
 			gap: 10px;
 
 			.view-toggle {
@@ -3227,7 +3365,7 @@
 		}
 
 		.tour-list-container {
-			margin-top: 10px;
+			padding-top: 10px;
 			min-height: 300px;
 			max-height: 300px;
 			overflow-y: auto;
@@ -3302,6 +3440,7 @@
 
 				.tour-dates {
 					font-size: 13px;
+					font-family: Pretendard-Regular;
 					color: #c5995c;
 					margin-bottom: 3px;
 					line-height: 1.2;
@@ -3309,6 +3448,7 @@
 
 				.tour-name {
 					font-size: 16px;
+					font-family: Pretendard-Regular;
 					font-weight: 600;
 					color: #333;
 					margin-bottom: 3px;
@@ -3317,15 +3457,24 @@
 
 				.tour-purse {
 					font-size: 12px;
+					font-family: Pretendard-Regular;
 					font-weight: 500;
 					line-height: 1.2;
 					color: #a0a0a0;
 				}
 			} // .tour-item
 		} // .tour-list-container
+
+		.no-tours-background {
+			background-color: #ececec;
+		}
 	} // .view-container
 
 	.no-tours-message {
+		font-size: 12px;
+		font-weight: 600;
+		color: #a0a0a0;
+		font-family: Pretendard-Regular;
 		text-align: center;
 		margin-top: 30%;
 	}
@@ -3357,7 +3506,9 @@
 		z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
 
 		h2 {
-			margin-top: 0;
+			text-align: center;
+			font-family: Pretendard-Regular;
+			font-weight: 600;
 			color: #333;
 			border-bottom: 1px solid #eee;
 			padding-bottom: 10px;
@@ -3397,6 +3548,7 @@
 		p {
 			/* 대회가 없을 때 메시지 */
 			color: #666;
+			font-family: Pretendard-Regular;
 			text-align: center;
 			padding: 20px 0;
 		}
@@ -3404,24 +3556,22 @@
 		button {
 			margin-top: 20px;
 			padding: 10px 15px;
-			background-color: #007bff;
+			background-color: black;
 			color: white;
 			border: none;
 			border-radius: 5px;
 			cursor: pointer;
 			font-size: 16px;
+			font-family: Pretendard-Regular;
 			width: 100%;
 
 			&:hover {
-				background-color: #0056b3;
+				background-color: #666;
 			}
 		}
 	}
 
 	.fc-event.fc-bg-event {
-		background-color: var(--fc-event-bg-color); // 이벤트 객체에 지정된 배경색 사용
-		border-color: var(--fc-event-border-color); // 이벤트 객체에 지정된 테두리 색상 사용
-		border-radius: 45%;
 		opacity: 0.8; // (선택 사항) 배경 이벤트를 살짝 투명하게 만들어 캘린더 그리드가 더 잘 보이게 합니다.
 	}
 
