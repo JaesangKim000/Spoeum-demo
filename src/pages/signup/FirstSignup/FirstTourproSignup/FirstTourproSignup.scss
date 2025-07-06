@@ -25,15 +25,61 @@
 	letter-spacing: 0%;
 }
 
-.right {
-	justify-content: flex-end;
+.show-content {
+	all: unset;
+	display: flex;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0;
+	color: #085e4b;
+}
+.choice {
+	width: 30px;
+	height: 12px;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0;
+	color: #085e4b;
 }
 
+.full-terms {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px #ececec solid;
+
+	.label-left {
+		display: flex;
+		max-width: 45px;
+		row-gap: 8px;
+		align-items: center;
+	}
+
+	.right {
+		margin-left: auto;
+		justify-content: flex-end;
+	}
+}
 .terms-label {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	cursor: pointer; // 클릭 가능한 커서
-	padding: 12px;
-	border-radius: 4px;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+
+	.label-show {
+		display: flex;
+		column-gap: 8px;
+		align-items: center;
+	}
+
+	.right {
+		margin-left: auto;
+	}
 }

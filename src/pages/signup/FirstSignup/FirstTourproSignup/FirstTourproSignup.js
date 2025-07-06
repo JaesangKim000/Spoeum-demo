@@ -27,13 +27,10 @@ const FirstTourproSignup = () => {
 		navigate('/next-page')
 	}
 
-	const handleCheck = (e, target) => {
-		if (e.currentTarget.checked) {
-			methods.setValue(target, true)
-		} else {
-			methods.setValue(`fullTerms`, false)
-			methods.setValue(target, false)
-		}
+	const handleCheck = (target) => {
+		const current = methods.getValues(target)
+		methods.setValue(target, !current)
+		methods.setValue('fullTerms', false)
 	}
 	const handleAllCheck = () => {
 		if (watchedTerms.some((val) => val === true)) {
@@ -82,7 +79,7 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onClick={handleAllCheck}
 								/>
-								<label htmlFor="fullTerms" className="terms-label">
+								<label htmlFor="fullTerms" className="full-terms">
 									전체 동의
 									<span className="right">
 										<FaCircleCheck
@@ -97,15 +94,19 @@ const FirstTourproSignup = () => {
 								<input
 									type="checkbox"
 									id="protection"
-									{...methods.register('protection')}
+									{...methods.register('protection', {
+										required: '필수 약관입니다.',
+									})}
 									style={{ display: 'none' }}
-									onClick={(e) => handleCheck(e, `protection`)}
+									onChange={() => handleCheck(`protection`)}
 								/>
 								<label htmlFor="protection" className="terms-label">
-									개인정보 처리 방침{' '}
-									<button type="button">
-										내용보기 <MdArrowForwardIos />
-									</button>
+									<div className="label-show">
+										<span>개인정보 처리 방침 </span>
+										<button type="button" className="show-content">
+											내용보기 <MdArrowForwardIos />
+										</button>
+									</div>
 									<span className="right">
 										<FaCircleCheck
 											style={{
@@ -119,15 +120,19 @@ const FirstTourproSignup = () => {
 								<input
 									type="checkbox"
 									id="useTerms"
-									{...methods.register('useTerms')}
+									{...methods.register('useTerms', {
+										required: '필수 약관입니다.',
+									})}
 									style={{ display: 'none' }}
-									onClick={(e) => handleCheck(e, `useTerms`)}
+									onChange={() => handleCheck(`useTerms`)}
 								/>
 								<label htmlFor="useTerms" className="terms-label">
-									서비스 이용약관{' '}
-									<button type="button">
-										내용보기 <MdArrowForwardIos />
-									</button>
+									<div className="label-show">
+										<span>서비스 이용약관 </span>
+										<button type="button" className="show-content">
+											내용보기 <MdArrowForwardIos />
+										</button>
+									</div>
 									<span className="right">
 										<FaCircleCheck
 											style={{ opacity: methods.watch('useTerms') ? 1 : 0.3 }}
@@ -138,19 +143,21 @@ const FirstTourproSignup = () => {
 							<div>
 								<input
 									type="checkbox"
-									id="message"
-									{...methods.register('message')}
+									id="cash"
+									{...methods.register('cash', { required: '필수 약관입니다.' })}
 									style={{ display: 'none' }}
-									onClick={(e) => handleCheck(e, `message`)}
+									onChange={() => handleCheck(`cash`)}
 								/>
-								<label htmlFor="message" className="terms-label">
-									서비스 알림 수신 동의{' '}
-									<button type="button">
-										내용보기 <MdArrowForwardIos />
-									</button>
+								<label htmlFor="cash" className="terms-label">
+									<div className="label-show">
+										<span>전자금융거래 이용 동의서</span>
+										<button type="button" className="show-content">
+											내용보기 <MdArrowForwardIos />
+										</button>
+									</div>
 									<span className="right">
 										<FaCircleCheck
-											style={{ opacity: methods.watch('message') ? 1 : 0.3 }}
+											style={{ opacity: methods.watch('cash') ? 1 : 0.3 }}
 										/>
 									</span>
 								</label>
@@ -158,19 +165,24 @@ const FirstTourproSignup = () => {
 							<div>
 								<input
 									type="checkbox"
-									id="cash"
-									{...methods.register('cash')}
+									id="message"
+									{...methods.register('message')}
 									style={{ display: 'none' }}
-									onClick={(e) => handleCheck(e, `cash`)}
+									onChange={() => handleCheck(`message`)}
 								/>
-								<label htmlFor="cash" className="terms-label">
-									전자금융거래 이용 동의서{' '}
-									<button type="button">
-										내용보기 <MdArrowForwardIos />
-									</button>
+								<label htmlFor="message" className="terms-label">
+									<div className="label-show">
+										<span>
+											서비스 알림 수신 동의
+											<span className="choice"> (선택) </span>
+										</span>
+										<button type="button" className="show-content">
+											내용보기 <MdArrowForwardIos />
+										</button>
+									</div>
 									<span className="right">
 										<FaCircleCheck
-											style={{ opacity: methods.watch('cash') ? 1 : 0.3 }}
+											style={{ opacity: methods.watch('message') ? 1 : 0.3 }}
 										/>
 									</span>
 								</label>
