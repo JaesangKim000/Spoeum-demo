@@ -31,8 +31,8 @@ const SelfVerification = ({
 		try {
 			const returnURL = 'http://localhost:3000/certify/complete'
 			console.log('시도중')
-			// const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
-			const result = await randomCheckVerification()
+			const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
+			// const result = await randomCheckVerification()
 
 			if (result.success) {
 				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
