@@ -376,7 +376,10 @@ const OnboardingNext = () => {
 					</>
 				)}
 				<div className={styles.nextSection}>
-					<button className={styles.skip} type="button">
+					<button
+						className={styles.skip}
+						type="button"
+						onClick={() => navigate('/tour-pro/home')}>
 						Skip
 					</button>
 					<div className={styles.beforeSuccess}>
