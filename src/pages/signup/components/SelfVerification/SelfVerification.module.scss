@@ -51,23 +51,18 @@
 
 /* 인증 상태에 따라 동적으로 적용됨 */
 .notTried {
-	height: 5px;
 	display: none;
 	width: 100%;
 	font-size: 12px;
 }
 
 .success {
-	height: 5px;
-
 	color: $green-02;
 	font-size: 11px;
 	font-weight: 500;
 }
 
 .failed {
-	height: 5px;
-
 	color: $red-02;
 	font-size: 11px;
 	font-weight: 500;
