@@ -6,16 +6,18 @@
 	margin-bottom: 100px;
 	width: 360px;
 	height: 870px;
+	line-height: 1.1;
 	font-family: Pretendard-Regular;
 	font-weight: 700;
 	font-style: Bold;
 	font-size: 18px;
 	line-height: 100%;
-	letter-spacing: 0%;
 }
 input::placeholder {
 	font-family: Pretendard-Regular;
 	font-size: 14px;
+	line-height: 1.1;
+
 	color: #a0a0a0; // 예시 색상
 }
 
@@ -28,19 +30,20 @@ input::placeholder {
 	font-weight: 600;
 	font-style: SemiBold;
 	font-size: 14px;
-	line-height: 100%;
-	letter-spacing: 0%;
+	line-height: 1.1;
 }
 
 .show-content {
 	all: unset;
 	display: flex;
+	flex-direction: none;
+	align-items: center;
 	font-family: Pretendard-Regular;
 	font-weight: 500;
 	font-size: 12px;
-	line-height: 1;
 	letter-spacing: 0;
 	color: #085e4b;
+	line-height: 1.1;
 }
 .choice {
 	width: 30px;
@@ -48,9 +51,8 @@ input::placeholder {
 	height: 12px;
 	font-weight: 500;
 	font-size: 12px;
-	line-height: 1;
-	letter-spacing: 0;
 	color: #085e4b;
+	line-height: 1.1;
 }
 
 .full-terms {
@@ -61,6 +63,7 @@ input::placeholder {
 	cursor: pointer;
 	padding-top: 12px;
 	padding-bottom: 12px;
+	line-height: 1.1;
 	border-bottom: 1px #ececec solid;
 }
 .label-left {
@@ -69,12 +72,14 @@ input::placeholder {
 	max-width: 45px;
 	row-gap: 8px;
 	align-items: center;
+	line-height: 1.1;
 }
 .right {
 	font-family: Pretendard-Regular;
 	margin-left: auto;
 	justify-content: flex-end;
 	background-color: transparent;
+	line-height: 1.1;
 }
 .terms-label {
 	display: flex;
@@ -90,6 +95,7 @@ input::placeholder {
 	column-gap: 8px;
 	font-family: Pretendard-Regular;
 	align-items: center;
+	line-height: 1.1;
 }
 
 .btn-with-input {
@@ -107,10 +113,10 @@ input::placeholder {
 	color: white;
 	background-color: #1b1b1b;
 	line-height: 100%;
-	letter-spacing: 0px;
 	margin-left: auto;
 	width: fit-content;
 	white-space: nowrap; // ✅ 줄바꿈 방지
+	line-height: 1.1;
 }
 .next-button {
 	display: flex;
@@ -126,8 +132,8 @@ input::placeholder {
 	font-size: 12px;
 	color: white;
 	line-height: 100%;
-	letter-spacing: 0px;
 	margin-left: auto;
 	width: fit-content;
 	white-space: nowrap; // ✅ 줄바꿈 방지
+	line-height: 1.1;
 }

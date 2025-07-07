@@ -24,7 +24,7 @@ const FirstTourproSignup = () => {
 		}
 
 		console.log('제출된 데이터:', data)
-		navigate('/next-page')
+		navigate('/signup/tour-pro')
 	}
 
 	const handleCheck = (target) => {
