@@ -1,0 +1,103 @@
+.carouselWrapper {
+	width: 100%;
+	height: 196px;
+	margin-top: 30px;
+	position: relative;
+
+	padding-right: 16px;
+
+	ul {
+		//gap: 16px;
+		// padding-left: 16px;
+		padding-right: 16px;
+		padding-top: 12px;
+		// position: relative;
+	}
+}
+
+.profileCard {
+	height: 126px;
+	border-radius: 8px;
+	background-color: white;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-left: 16px;
+}
+
+.centerEmphasize {
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+
+	background-color: #f0f0f0;
+	border-radius: 12px;
+	// width: 384px;
+	height: 196px;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	box-sizing: border-box;
+	padding-left: 12px;
+	padding-right: 12px;
+	// display: grid;
+	// grid-template-rows: 1fr auto;
+	// grid-template-columns: 1fr;
+
+	// ✅ 컨테이너 좌우 패딩 (32px)과 아이템 간 간격 (64px)을 모두 고려
+	// width: calc(((100% - 32px - (16px * 4)) / 5) + 24px);
+
+	// // ✅ 태블릿 반응형
+	// @media (max-width: 1024px) {
+	// 	width: calc(((100% - 32px - (16px * 4)) / 5) + 24px);
+	// }
+
+	// // ✅ 모바일 반응형
+	// @media (max-width: 464px) {
+	// 	width: calc(((100% - 32px - (16px * 4)) / 5) + 24px);
+	// 	// min-width 등을 필요시 추가
+	// }
+	width: calc(var(--profile-card-width) + 24px);
+}
+
+.centerButton {
+	border: none;
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 12px;
+	height: 38px;
+	// grid-row: 2/3;
+	// margin-bottom: 12px;
+	color: white;
+	border-radius: 6px;
+	background-color: black;
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 600;
+	// ✅ 기본 (데스크톱) 너비: 캐러셀 아이템 너비와 동일
+	// width: calc(((100% - 32px - (16px * 4)) / 5));
+	// // margin: 0 8px; // 필요하다면, .profileCard와 유사한 좌우 마진을 줄 수 있습니다.
+	// // (partialVisibilityGutter는 내부 간격이므로, 아이템 자체의 마진은 별도)
+
+	// // ✅ 태블릿 반응형 (breakpoint: max 1024px, min 464px)
+	// @media (max-width: 1024px) {
+	// 	width: calc(((100% - 32px - (16px * 4)) / 5));
+	// 	// margin: 0 8px; // 동일하게 적용 (필요시)
+	// }
+
+	// // ✅ 모바일 반응형 (breakpoint: max 464px, min 0px)
+	// @media (max-width: 464px) {
+	// 	width: calc(((100% - 32px - (16px * 4)) / 5));
+	// 	// margin: 0 8px; // 동일하게 적용 (필요시)
+
+	// 	// 만약 모바일에서 이 너비가 너무 작아진다면 min-width를 추가하거나
+	// 	// items 개수를 줄이는 것을 고려해야 합니다.
+	// 	// min-width: 100px; // 예시: 최소 너비 설정
+	// }
+
+	width: calc(var(--profile-card-width));
+}

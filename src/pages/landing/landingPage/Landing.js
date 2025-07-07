@@ -2,6 +2,7 @@ import React from 'react'
 
 import styles from './Landing.module.scss'
 import MultiCarousel from './MultiCarousel'
+import TestCaroucel from './TestCaroucel'
 
 const Landing = () => {
 	return (
@@ -20,6 +21,7 @@ const Landing = () => {
 				</div>
 			</div>
 			<MultiCarousel />
+			{/* <TestCaroucel /> */}
 		</div>
 	)
 }
