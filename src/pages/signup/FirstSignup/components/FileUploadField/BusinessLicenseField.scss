@@ -1,4 +1,5 @@
 @import '../../../../../../public/styles/fonts';
+
 .file-name-display {
 	white-space: nowrap; // 줄바꿈 방지 or 필요시 normal로 변경
 	overflow: hidden;
@@ -48,6 +49,7 @@
 	border: none;
 	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
 	background: none;
+	letter-spacing: normal;
 	outline: none;
 	width: 100%;
 	padding: 0;
