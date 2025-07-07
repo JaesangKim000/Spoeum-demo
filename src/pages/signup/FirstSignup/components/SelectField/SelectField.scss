@@ -66,11 +66,13 @@
 	border-radius: 8px !important;
 	margin-top: 1px !important;
 	padding: 0 !important;
+	line-height: 1.2 !important;
 }
 .custom-select__menu-list {
 	padding: 0 !important;
 	border-radius: 8px !important;
 	font-family: Pretendard-Regular !important;
+	line-height: 1.2 !important;
 }
 .custom-select__option {
 	display: flex !important;
@@ -85,6 +87,7 @@
 	font-size: 14px !important;
 	line-height: 100% !important;
 	color: #656364 !important;
+	line-height: 1.2 !important;
 }
 .custom-select__option--is-focused {
 	display: flex !important;
@@ -105,7 +108,6 @@
 	background-color: white !important;
 	color: #656364 !important;
 	font-family: Pretendard-Regular !important;
-
 	font-weight: 500 !important;
 	font-style: Medium !important;
 	font-size: 14px !important;
