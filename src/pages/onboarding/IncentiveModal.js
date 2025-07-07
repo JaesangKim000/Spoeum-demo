@@ -218,13 +218,13 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 							)
 						}
 					})}
+					{isAddButtonVisible && (
+						<div className={styles.addSettings} onClick={handleAddSettings}>
+							<PlusIcon className={styles.plusIcon}></PlusIcon>
+							<div className={styles.addComment}>추가하기</div>
+						</div>
+					)}
 				</div>
-				{isAddButtonVisible && (
-					<div className={styles.addSettings} onClick={handleAddSettings}>
-						<PlusIcon className={styles.plusIcon}></PlusIcon>
-						<div className={styles.addComment}>추가하기</div>
-					</div>
-				)}
 				<div className={styles.cancelFinish}>
 					<button className={styles.cancel} onClick={onReturn} type="button">
 						취소
