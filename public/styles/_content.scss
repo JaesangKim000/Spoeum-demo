@@ -3020,7 +3020,18 @@
 	margin: auto;
 	padding-top: 20px;
 	padding-bottom: 20px;
+	width: 360px;
+	margin: auto;
+	padding-top: 20px;
+	padding-bottom: 20px;
 
+	.header-image-container {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+	}
 	.header-image-container {
 		position: relative;
 		display: flex;
@@ -3038,7 +3049,22 @@
 		justify-content: center;
 		align-items: center;
 	}
+	.profile-image-container {
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		border: 1px solid black;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
 
+	.profile-image {
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
 	.profile-image {
 		width: 80px;
 		height: 80px;
@@ -3064,7 +3090,19 @@
 		width: 10.6px;
 		height: 10.6px;
 	}
+	.change-image {
+		width: 10.6px;
+		height: 10.6px;
+	}
 
+	.regist-complete-message {
+		caret-color: transparent;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		font-size: 24px;
+		font-weight: 700;
 	.regist-complete-message {
 		caret-color: transparent;
 		display: flex;
@@ -3075,7 +3113,12 @@
 		font-weight: 700;
 		font-family: Pretendard-Regular;
 	}
+	}
 
+	.contract-announcement {
+		caret-color: transparent;
+		color: #7d7d7d;
+		font-size: 14px;
 	.contract-announcement {
 		caret-color: transparent;
 		color: #7d7d7d;
@@ -3087,6 +3130,9 @@
 		font-family: Pretendard-Regular;
 	}
 
+	.contract-comment {
+		caret-color: transparent;
+		display: flex;
 	.contract-comment {
 		caret-color: transparent;
 		display: flex;
@@ -3106,6 +3152,10 @@
 		width: 360px;
 		height: 4px;
 		margin-top: 20px;
+	.select-bar {
+		width: 360px;
+		height: 4px;
+		margin-top: 20px;
 		margin-bottom: 20px;
 		background: linear-gradient(to right, black 50%, #f2f2f2 50%, #f2f2f2 100%);
 		border-radius: 5px;
@@ -3115,10 +3165,16 @@
 		caret-color: transparent;
 		font-size: 16px;
 		font-weight: 600;
+	.tour-check-message {
+		caret-color: transparent;
+		font-size: 16px;
+		font-weight: 600;
 		font-family: Pretendard-Regular;
 		margin-bottom: 10px;
 	}
+	}
 
+	.process-selector {
 	.process-selector {
 		margin-top: 15px;
 		display: flex;
@@ -3143,10 +3199,12 @@
 
 	.skip {
 		caret-color: transparent;
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
 		padding-right: 10px;
+		border: 1px solid #e4e4e4;
 		border: 1px solid #e4e4e4;
 		font-size: 12px;
 		font-weight: 600;
@@ -3164,6 +3222,7 @@
 
 	.next {
 		caret-color: transparent;
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
@@ -3178,8 +3237,12 @@
 
 	.next:not(.disabled-next):hover {
 		background-color: #c5995c;
+		background-color: #c5995c;
 	}
 
+	.watch-content-list,
+	.watch-content-calendar {
+		caret-color: transparent;
 	.watch-content-list,
 	.watch-content-calendar {
 		caret-color: transparent;
@@ -3199,6 +3262,10 @@
 	// 일요일 날짜 셀
 	background-color: transparent !important; // 투명으로 설정하여 다른 배경색이 보이게 함
 	/*
+.fc .fc-day-sun {
+	// 일요일 날짜 셀
+	background-color: transparent !important; // 투명으로 설정하여 다른 배경색이 보이게 함
+	/*
     원한다면 다음과 같이 다른 기본 배경색으로 설정할 수도 있습니다.
     background-color: #ffffff !important; // 흰색으로 통일
     */
@@ -3213,11 +3280,15 @@
 .tour-list {
 	.select-domestic-overseas {
 		display: flex;
+	.select-domestic-overseas {
+		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 5px;
 		color: #b6b6b6;
 
+		.domestic {
+			caret-color: transparent;
 		.domestic {
 			caret-color: transparent;
 			font-size: 13px;
@@ -3237,6 +3308,8 @@
 			}
 		}
 
+		.overseas {
+			caret-color: transparent;
 		.overseas {
 			caret-color: transparent;
 			font-size: 13px;
@@ -3262,13 +3335,19 @@
 			border: none;
 		}
 	}
+	}
 
+	.view-container {
+		border: 1px solid #b6b6b6;
+		border-radius: 5px;
+		margin-top: 10px;
 	.view-container {
 		border: 1px solid #b6b6b6;
 		border-radius: 5px;
 		margin-top: 10px;
 
 		.tour-variation-man {
+			caret-color: transparent;
 			caret-color: transparent;
 			display: flex;
 			justify-content: space-around;
@@ -3279,6 +3358,8 @@
 		.tour-variation-man div {
 			color: #b6b6b6;
 			border-bottom: 1px solid #b6b6b6;
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
 			text-align: center;
 			padding-left: 11px;
 			padding-top: 7px;
@@ -3287,6 +3368,7 @@
 			cursor: pointer;
 
 			&:hover {
+				background-color: #f2f2f2;
 				background-color: #f2f2f2;
 			}
 		}
@@ -3300,6 +3382,8 @@
 		}
 
 		.tour-variation-man .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
 			border-bottom: 2px solid black;
 			color: #1b1b1b;
 		}
@@ -3323,6 +3407,7 @@
 
 			&:hover {
 				background-color: #f2f2f2;
+				background-color: #f2f2f2;
 			}
 		}
 
@@ -3335,6 +3420,8 @@
 		}
 
 		.tour-variation-woman .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
 			border-bottom: 2px solid black;
 			color: #1b1b1b;
 		}
@@ -3352,8 +3439,21 @@
 				gap: 10px;
 				border-radius: 15px;
 				padding: 5px;
+			.view-toggle {
+				display: flex;
+				gap: 10px;
+				border-radius: 15px;
+				padding: 5px;
 				padding-left: 10px;
 				padding-right: 10px;
+				text-align: center;
+				cursor: pointer;
+				background-color: #f9f9f9;
+				color: #555;
+				font-weight: normal;
+				transition:
+					background-color 0.2s,
+					color 0.2s;
 				text-align: center;
 				cursor: pointer;
 				background-color: #f9f9f9;
@@ -3367,11 +3467,23 @@
 					background-color: #f2f2f2;
 					border-radius: 15px;
 					padding-left: 10px;
+				&.active-view {
+					background-color: #f2f2f2;
+					border-radius: 15px;
+					padding-left: 10px;
 					padding-right: 10px;
 					color: black;
 					font-weight: bold;
 				}
+					color: black;
+					font-weight: bold;
+				}
 
+				&:not(.active-view):hover {
+					background-color: #e2e6ea;
+				}
+			}
+		}
 				&:not(.active-view):hover {
 					background-color: #e2e6ea;
 				}
@@ -3392,8 +3504,16 @@
 				padding-left: 10px;
 				padding-bottom: 15px;
 				border-radius: 50px;
+			.tour-item {
+				display: flex;
+				gap: 10px;
+				align-items: flex-start;
+				padding-left: 10px;
+				padding-bottom: 15px;
+				border-radius: 50px;
 
 				&:has(.tour-checkbox:checked) {
+					background-color: #fbfbfb;
 					background-color: #fbfbfb;
 					border-radius: 5px;
 				}
@@ -3406,7 +3526,24 @@
 					pointer-events: none;
 					z-index: -1;
 				}
+				.tour-checkbox {
+					position: absolute;
+					opacity: 0;
+					width: 0;
+					height: 0;
+					pointer-events: none;
+					z-index: -1;
+				}
 
+				.tour-details {
+					caret-color: transparent;
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					cursor: pointer;
+					width: 100%;
+					position: relative;
+					padding-left: 30px;
 				.tour-details {
 					caret-color: transparent;
 					display: flex;
@@ -3432,7 +3569,30 @@
 						left: 0;
 					}
 				}
+					&::before {
+						content: '';
+						display: block;
+						width: 20px;
+						height: 20px;
+						border: 2px solid #ccc;
+						border-radius: 50%;
+						box-sizing: border-box;
+						background-color: white;
+						flex-shrink: 0;
+						position: absolute;
+						top: 0;
+						left: 0;
+					}
+				}
 
+				.tour-checkbox:checked + .tour-details::before {
+					background-image: url('../images/register-check-icon.svg');
+					background-size: 100%;
+					background-position: center;
+					background-repeat: no-repeat;
+					box-shadow: none;
+					border: none;
+				}
 				.tour-checkbox:checked + .tour-details::before {
 					background-image: url('../images/register-check-icon.svg');
 					background-size: 100%;
@@ -3445,7 +3605,16 @@
 				.tour-date-container {
 					display: flex;
 					gap: 5px;
+				.tour-date-container {
+					display: flex;
+					gap: 5px;
 
+					.date-bar {
+						width: 4px;
+						height: 12px;
+						background-color: #c5995c;
+					}
+				}
 					.date-bar {
 						width: 4px;
 						height: 12px;
@@ -3487,10 +3656,16 @@
 
 	.no-tours-message {
 		caret-color: transparent;
+	.no-tours-message {
+		caret-color: transparent;
 		font-size: 12px;
 		font-weight: 600;
 		color: #a0a0a0;
+		color: #a0a0a0;
 		font-family: Pretendard-Regular;
+		text-align: center;
+		margin-top: 30%;
+	}
 		text-align: center;
 		margin-top: 30%;
 	}
@@ -3508,7 +3683,31 @@
 		align-items: center; /* 세로 중앙 정렬 */
 		z-index: 1000; /* 다른 요소들 위에 오도록 z-index 설정 */
 	}
+	/* --- 모달 (팝업) 스타일 --- */
+	.modal-overlay {
+		position: fixed; /* 화면 전체에 고정 */
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 배경 */
+		display: flex; /* 내용을 중앙에 정렬하기 위해 flex 사용 */
+		justify-content: center; /* 가로 중앙 정렬 */
+		align-items: center; /* 세로 중앙 정렬 */
+		z-index: 1000; /* 다른 요소들 위에 오도록 z-index 설정 */
+	}
 
+	.modal-content {
+		background-color: white; /* 흰색 배경 */
+		padding: 20px;
+		border-radius: 8px; /* 둥근 모서리 */
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
+		max-width: 500px; /* 최대 너비 설정 */
+		width: 90%; /* 화면 너비에 따라 조절 */
+		max-height: 80vh; /* 최대 높이 설정 (화면 높이의 80%) */
+		overflow-y: auto; /* 내용이 많아지면 스크롤 가능하게 */
+		position: relative; /* 자식 요소의 position: absolute 기준 */
+		z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
 	.modal-content {
 		background-color: white; /* 흰색 배경 */
 		padding: 20px;
@@ -3539,7 +3738,19 @@
 			border: 1px solid #eee;
 			border-radius: 4px;
 			background-color: #f9f9f9;
+		.modal-tour-item {
+			display: flex;
+			align-items: flex-start;
+			margin-bottom: 10px;
+			padding: 10px;
+			border: 1px solid #eee;
+			border-radius: 4px;
+			background-color: #f9f9f9;
 
+			input[type='checkbox'] {
+				margin-right: 10px;
+				margin-top: 5px; /* 체크박스와 텍스트의 세로 정렬을 위해 */
+			}
 			input[type='checkbox'] {
 				margin-right: 10px;
 				margin-top: 5px; /* 체크박스와 텍스트의 세로 정렬을 위해 */
@@ -3548,11 +3759,24 @@
 			label {
 				cursor: pointer;
 				flex-grow: 1; /* 남은 공간을 모두 사용 */
+			label {
+				cursor: pointer;
+				flex-grow: 1; /* 남은 공간을 모두 사용 */
 
 				p {
 					margin: 0; /* 단락 기본 마진 제거 */
 					line-height: 1.4;
+				p {
+					margin: 0; /* 단락 기본 마진 제거 */
+					line-height: 1.4;
 
+					&:first-child {
+						font-weight: bold;
+						color: #333;
+					}
+				}
+			}
+		}
 					&:first-child {
 						font-weight: bold;
 						color: #333;
@@ -3582,8 +3806,10 @@
 			width: 100%;
 
 			&:hover {
-				background-color: #666;
+				background-color: #0056b3;
 			}
+		}
+	}
 		}
 	}
 
@@ -3599,6 +3825,9 @@
 	}
 
 	.custom-checkbox-container {
+		display: flex;
+		gap: 10px; /* 기존 tour-item의 gap과 유사하게 */
+		align-items: flex-start;
 		display: flex;
 		gap: 10px; /* 기존 tour-item의 gap과 유사하게 */
 		align-items: flex-start;
@@ -3649,6 +3878,7 @@
 
 		.tour-checkbox:checked + .tour-details {
 			background-color: #fbfbfb;
+			background-color: #fbfbfb;
 			border-radius: 5px;
 		}
 
@@ -3660,10 +3890,12 @@
 				width: 4px;
 				height: 12px;
 				background-color: #c5995c;
+				background-color: #c5995c;
 			}
 		}
 		.tour-dates {
 			font-size: 13px;
+			color: #c5995c;
 			color: #c5995c;
 			margin-bottom: 3px;
 			line-height: 1.2;
@@ -3680,6 +3912,7 @@
 			font-weight: 500;
 			line-height: 1.2;
 			color: #a0a0a0;
+			color: #a0a0a0;
 		}
 	}
 
@@ -3690,12 +3923,16 @@
 
 	.disabled-tour-item .tour-details .tour-name {
 		color: #c9c9c9 !important;
+		color: #c9c9c9 !important;
 	}
 
 	.disabled-tour-item .tour-details .tour-purse {
 		color: #c9c9c9 !important;
+		color: #c9c9c9 !important;
 	}
 
+	.tour-select-message,
+	.one-tour-select-message {
 	.tour-select-message,
 	.one-tour-select-message {
 		font-size: 16px;
@@ -3706,3 +3943,4 @@
 		color: #c5995c;
 	}
 }
+

@@ -32,7 +32,32 @@ export const TourSection = ({
 	const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC)
 	const [selectedTourCategory, setSelectedTourCategory] = useState(null)
 	const [auth, onChangeAuthStatus] = useAuthStatus()
+export const TourSection = ({
+	API_ENDPOINT,
+	TourCount,
+	selectOnlyOne,
+	onSelectedToursChange,
+	onNoToursAvailable,
+}) => {
+	const [tourList, setTourList] = useState([])
+	const [selectedTourIds, setSelectedTourIds] = useState([])
+	const [currentView, setCurrentView] = useState('list')
+	const [isModalOpen, setIsModalOpen] = useState(false)
+	const [selectedDateTours, setSelectedDateTours] = useState([])
+	const [modalDate, setModalDate] = useState('')
+	const [showTourCount] = useState(TourCount)
+	const [selectedTourCount, setSelectedTourCount] = useState('')
+	const [selectedOneTour] = useState(selectOnlyOne)
+	const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC)
+	const [selectedTourCategory, setSelectedTourCategory] = useState(null)
+	const [auth, onChangeAuthStatus] = useAuthStatus()
 
+	const [selectedGender, setSelectedGender] = useState(null)
+
+	const currentYear = useMemo(() => new Date().getFullYear(), [])
+	const tourColorMap = useRef(new Map())
+
+	const colorPalette = useMemo(() => ['#76E8AD', '#FF8E89', '#76E8AD'], [])
 	const [selectedGender, setSelectedGender] = useState(null)
 
 	const currentYear = useMemo(() => new Date().getFullYear(), [])
@@ -60,12 +85,61 @@ export const TourSection = ({
 			}
 		}
 	}
+	const sendPlayerType = async () => {
+		try {
+			const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
+				params: {
+					userId: auth.user?.id,
+					//userId: "86f9ce4d-a757-4209-92a4-cb864268fd5c"
+				},
+			})
+			if (response.data.playerType === 'KLPGA') {
+				setSelectedGender(Gender.FEMALE)
+			} else {
+				setSelectedGender(Gender.MALE)
+			}
+		} catch (error) {
+			console.error('플레이어 타입 가져오기 실패:', error)
+			if (error.response) {
+				console.error('에러 응답:', error.response.data)
+			}
+		}
+	}
 
 	const getTourList = async () => {
 		try {
 			const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
 			const result = response.data
+	const getTourList = async () => {
+		try {
+			const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
+			const result = response.data
 
+			const updatedTourList = result.map((tour) => {
+				let color = tourColorMap.current.get(tour.id)
+				if (!color) {
+					const count = tourColorMap.current.size
+					color = colorPalette[count % colorPalette.length]
+					tourColorMap.current.set(tour.id, color)
+				}
+				return { ...tour, assignedColor: color }
+			})
+
+			setTourList(updatedTourList)
+			setCurrentView('list')
+		} catch (error) {
+			console.error('대회 목록을 가져오는 중 오류 발생:', error)
+			if (error.response) {
+				console.error('Axios 에러 응답:', error.response.data)
+				console.error('Axios 에러 상태:', error.response.status)
+				console.error('Axios 에러 헤더:', error.response.headers)
+			} else if (error.request) {
+				console.error('Axios 에러 요청:', error.request)
+			} else {
+				console.error('Axios 에러 메시지:', error.message)
+			}
+		}
+	}
 			const updatedTourList = result.map((tour) => {
 				let color = tourColorMap.current.get(tour.id)
 				if (!color) {
@@ -266,6 +340,10 @@ export const TourSection = ({
 		() => convertToursToCalendarEvents(thisYearTourList),
 		[thisYearTourList],
 	)
+	const calendarEvents = useMemo(
+		() => convertToursToCalendarEvents(thisYearTourList),
+		[thisYearTourList],
+	)
 
 	return (
 		<div className="tour-list">
@@ -460,6 +538,47 @@ export const TourSection = ({
 									selectedOneTour &&
 									selectedTourIds.length > 0 &&
 									!selectedTourIds.includes(tour.id)
+
+								return (
+									<div
+										key={tour.id}
+										className={`modal-tour-item custom-checkbox-container ${isCheckboxDisabled ? 'disabled-tour-item' : ''}`}
+										onClick={() =>
+											!isCheckboxDisabled && handleCheckboxToggle(tour.id)
+										}>
+										<input
+											type="checkbox"
+											id={`modal-tour-${tour.id}`}
+											checked={selectedTourIds.includes(tour.id)}
+											readOnly
+											className="tour-checkbox"
+											disabled={isCheckboxDisabled}
+										/>
+										<div className="tour-details">
+											<div className="tour-date-container">
+												<div className="date-bar"></div>
+												<div className="tour-dates">
+													{tour.startedAt} ~ {tour.endedAt}
+												</div>
+											</div>
+											<div className="tour-name">{tour.name}</div>
+											<div className="tour-purse">
+												총상금 {tour.purse.toLocaleString('ko-KR')}원
+											</div>
+										</div>
+									</div>
+								)
+							})
+						) : (
+							<p>이 날짜에는 대회가 없습니다.</p>
+						)}
+						<button onClick={closeModal}>닫기</button>
+					</div>
+				</div>
+			)}
+		</div>
+	)
+}
 
 								return (
 									<div
