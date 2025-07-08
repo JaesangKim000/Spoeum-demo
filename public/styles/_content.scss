@@ -3696,6 +3696,8 @@
 .Job-Post-First-Page-Container {
 	width: 520px;
 	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
 
 	.title {
 		font-family: Pretendard-Regular;
@@ -3869,6 +3871,8 @@
 .job-post-second-page-container {
 	width: 520px;
 	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
 
 	.tour-variation-man div {
 		padding-left: 17.7px !important;
@@ -3896,5 +3900,101 @@
 		margin-top: 24px;
 		margin-bottom: 24px;
 		background: linear-gradient(to right, black 50%, #F2F2F2 50%, #F2F2F2 100%);
+	}
+
+	.next-select-buttons {
+		margin-top: 10px;
+		display: flex;
+		justify-content: end;
+		gap: 8px;
+	}
+
+	.next-select-buttons div {
+		font-family: Pretendard-Regular;
+		font-size: 12px;
+		font-weight: 600;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		padding-left: 12px;
+		padding-right: 12px;
+		border: 1px solid #E4E4E4;
+		border-radius: 4px;
+	}
+
+	.skip, .before {
+		color: #A0A0A0;
+	}
+
+	.next {
+		color: white;
+		background-color: black;
+	}
+
+	.disabled-link {
+		background-color: #E4E4E4;
+		color: white;
+	}
+	.modal-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(0, 0, 0, 0.6); /* 어두운 배경 */
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 1000; /* 다른 요소 위에 표시 */
+	}
+
+	.modal-content {
+		background-color: #fff;
+		padding: 20px;
+		border-radius: 8px;
+		text-align: center;
+		width: 90%; /* 모달 너비 조정 */
+		max-width: 350px; /* 최대 너비 설정 */
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	}
+
+	.modal-title {
+		font-size: 18px;
+		font-weight: bold;
+		margin-bottom: 20px;
+		color: #333;
+	}
+
+	.modal-message {
+		font-family: Pretendard-Regular;
+		font-size: 14px;
+		color: #666;
+		line-height: 1.5;
+		margin-bottom: 30px;
+	}
+
+	.modal-buttons {
+		display: flex;
+		justify-content: space-between;
+		gap: 15px; /* 버튼 사이 간격 */
+	}
+
+	.modal-button {
+		padding: 12px 0; /* 상하 패딩 조정 */
+		border: none;
+		border-radius: 6px;
+		font-size: 15px;
+		cursor: pointer;
+		width: 100%; /* 버튼 너비를 100%로 설정 */
+		font-weight: 500;
+	}
+
+	.modal-button.secondary {
+		background-color: #f0f0f0;
+		color: #333;
+	}
+
+	.modal-button.primary {
+		background-color: #333; /* 검은색 배경 */
+		color: #fff;
 	}
 }
