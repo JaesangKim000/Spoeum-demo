@@ -26,7 +26,7 @@ const SelfVerification = ({
 	const [message, setMessage] = useState('')
 	const verifiedStatusClassname = styles[verifiedStatus]
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
-	// 상태 관리를 굳이 부모 컴포넌트에서 할 필요 없음 -> form 사용
+
 	// Handler for messages received from the popup window
 	const handleMessageFromPopup = useCallback(
 		(event) => {
