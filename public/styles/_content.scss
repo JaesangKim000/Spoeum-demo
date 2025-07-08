@@ -3017,8 +3017,9 @@
 
 .Onboard-default-container {
 	width: 360px;
-	height: 769px;
 	margin: auto;
+	padding-top: 20px;
+	padding-bottom: 20px;
 
 	.header-image-container {
 		position: relative;
@@ -3039,8 +3040,10 @@
 	}
 
 	.profile-image {
-		width: 45.6px;
-		height: 45.6px;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		object-fit: cover;
 	}
 
 	.change-image-container {
@@ -3062,15 +3065,19 @@
 	}
 
 	.regist-complete-message {
+		caret-color: transparent;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		flex-direction: column;
 		font-size: 24px;
 		font-weight: 700;
+		font-family: Pretendard-Regular;
 	}
 
 	.contract-announcement {
+		caret-color: transparent;
+		color: #7d7d7d;
 		font-size: 14px;
 		margin-top: 20px;
 		margin-bottom: 20px;
@@ -3079,6 +3086,7 @@
 	}
 
 	.contract-comment {
+		caret-color: transparent;
 		display: flex;
 		border-radius: 5px;
 		justify-content: center;
@@ -3101,8 +3109,10 @@
 	}
 
 	.tour-check-message {
+		caret-color: transparent;
 		font-size: 16px;
 		font-weight: 600;
+		font-family: Pretendard-Regular;
 		margin-bottom: 10px;
 	}
 
@@ -3113,6 +3123,7 @@
 	}
 
 	.skip {
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
@@ -3133,6 +3144,7 @@
 	}
 
 	.next {
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
@@ -3151,6 +3163,7 @@
 
 	.watch-content-list,
 	.watch-content-calendar {
+		caret-color: transparent;
 		position: relative;
 		font-size: 12px;
 		font-weight: 600;
@@ -3186,6 +3199,7 @@
 		gap: 5px;
 
 		.domestic {
+			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
 			display: flex;
@@ -3198,6 +3212,7 @@
 		}
 
 		.overseas {
+			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
 			display: flex;
@@ -3211,9 +3226,79 @@
 	}
 
 	.view-container {
-		border: 1px solid black;
+		border: 1px solid #b6b6b6;
 		border-radius: 5px;
 		margin-top: 10px;
+
+		.tour-variation-man {
+			caret-color: transparent;
+			display: flex;
+			justify-content: space-around;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.tour-variation-man div {
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
+			text-align: center;
+			padding-left: 4.39px;
+			padding-top: 7px;
+			padding-bottom: 7px;
+			padding-right: 4.39px;
+			cursor: pointer;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
+		}
+
+		.tour-variation-man div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-man div:last-child {
+			border-top-right-radius: 5px;
+		}
+
+		.tour-variation-man .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
+		}
+
+		.tour-variation-woman {
+			display: flex;
+			justify-content: space-around;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.tour-variation-woman div {
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
+			text-align: center;
+			padding-left: 16.35px;
+			padding-right: 16.35px;
+			padding-top: 5px;
+			padding-bottom: 5px;
+
+			&:hover {
+				background-color: #f2f2f2;
+			}
+		}
+
+		.tour-variation-woman div:first-child {
+			border-top-left-radius: 5px;
+		}
+
+		.tour-variation-woman div:last-child {
+			border-top-right-radius: 5px;
+		}
+
+		.tour-variation-woman .active {
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
+		}
 
 		.watch-method {
 			display: flex;
@@ -3283,6 +3368,7 @@
 				}
 
 				.tour-details {
+					caret-color: transparent;
 					display: flex;
 					flex-direction: column;
 					align-items: flex-start;
@@ -3353,6 +3439,11 @@
 	} // .view-container
 
 	.no-tours-message {
+		caret-color: transparent;
+		font-size: 12px;
+		font-weight: 600;
+		color: #a0a0a0;
+		font-family: Pretendard-Regular;
 		text-align: center;
 		margin-top: 30%;
 	}

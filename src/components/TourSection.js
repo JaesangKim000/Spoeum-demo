@@ -2,38 +2,53 @@ import React, { useEffect, useState, useMemo, useRef } from 'react'
 import { Calendar } from './Calendar' // Calendar 컴포넌트가 './Calendar' 경로에 있다고 가정합니다.
 import axios from 'axios'
 
-export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne }) => {
+export const TourSection = ({
+	API_ENDPOINT,
+	TourCount,
+	selectOnlyOne,
+	onSelectedToursChange,
+	onNoToursAvailable,
+}) => {
 	const [tourList, setTourList] = useState([])
 	const [selectedTourIds, setSelectedTourIds] = useState([])
 	const [currentView, setCurrentView] = useState('list')
 	const [isModalOpen, setIsModalOpen] = useState(false)
 	const [selectedDateTours, setSelectedDateTours] = useState([])
 	const [modalDate, setModalDate] = useState('')
-	const [showTourCount, setShowTourCount] = useState(TourCount)
+	const [showTourCount] = useState(TourCount)
 	const [selectedTourCount, setSelectedTourCount] = useState('')
-	// selectOnlyOne 프롭을 초기값으로 사용하고, 변수명을 명확히 selectedOneTour로 변경
-	const [selectedOneTour, setSelectedOneTour] = useState(selectOnlyOne)
+	const [selectedOneTour] = useState(selectOnlyOne)
+	const [selectedRegion, setSelectedRegion] = useState(TourRegion.DOMESTIC)
+	const [selectedTourCategory, setSelectedTourCategory] = useState(null)
+	const [auth, onChangeAuthStatus] = useAuthStatus()
+
+	const [selectedGender, setSelectedGender] = useState(null)
 
 	const currentYear = useMemo(() => new Date().getFullYear(), [])
 	const tourColorMap = useRef(new Map())
 
-	const colorPalette = useMemo(
-		() => [
-			'#007bff',
-			'#28a745',
-			'#dc3545',
-			'#ffc107',
-			'#6f42c1',
-			'#fd7e14',
-			'#20c997',
-			'#6c757d',
-			'#00FFFF',
-			'#FF00FF',
-			'#ADFF2F',
-			'#FFD700',
-		],
-		[],
-	)
+	const colorPalette = useMemo(() => ['#76E8AD', '#FF8E89', '#76E8AD'], [])
+
+	const sendPlayerType = async () => {
+		try {
+			const response = await axios.get(`${API_ENDPOINT}/users/player/email`, {
+				params: {
+					userId: auth.user?.id,
+					//userId: "86f9ce4d-a757-4209-92a4-cb864268fd5c"
+				},
+			})
+			if (response.data.playerType === 'KLPGA') {
+				setSelectedGender(Gender.FEMALE)
+			} else {
+				setSelectedGender(Gender.MALE)
+			}
+		} catch (error) {
+			console.error('플레이어 타입 가져오기 실패:', error)
+			if (error.response) {
+				console.error('에러 응답:', error.response.data)
+			}
+		}
+	}
 
 	const getTourList = async () => {
 		try {
