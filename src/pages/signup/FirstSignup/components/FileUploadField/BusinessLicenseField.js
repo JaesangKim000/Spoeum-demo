@@ -33,10 +33,6 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 			return `${truncated}..${ext}`
 		}
 
-		if (chars.length > 18) {
-			const truncated = chars.slice(0, maxLength - 3).join('')
-			return `${truncated}..${ext}`
-		}
 		return filename
 	}
 	return (
@@ -56,7 +52,7 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 						fileInputRef.current = el
 						register(name, validation).ref(el)
 					}}
-					onChange={(e) => {
+					onChange={async (e) => {
 						const file = e.target.files?.[0]
 						if (!file) return
 
@@ -74,11 +70,27 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 							setFileName('')
 							return
 						}
-						const businessURL = uploadS3('guest', 'business', file)
-						console.log(businessURL)
-						setValue(name, businessURL)
+						// const businessURL = uploadS3('guest', 'business', file)
+						// console.log(businessURL)
+						// setValue(name, businessURL)
 						clearErrors(name)
 						setFileName(file.name)
+
+						try {
+							// ✅ uploadS3 Promise가 해결될 때까지 기다린 후, 결과 값(URL)만 저장
+							const businessURL = await uploadS3('guest', 'business', file)
+							console.log('업로드된 S3 URL:', businessURL) // S3 URL 확인
+							setValue(name, businessURL) // ✅ URL 문자열만 폼 필드에 저장
+						} catch (uploadError) {
+							console.error('S3 업로드 실패:', uploadError)
+							setError(name, {
+								type: 'manual',
+								message: '파일 업로드에 실패했습니다. 다시 시도해주세요.',
+							})
+							setValue(name, null) // 업로드 실패 시 필드 값 초기화
+							e.target.value = '' // 파일 입력 필드 초기화
+							setFileName('') // 파일 이름 초기화
+						}
 					}}
 					style={{ display: 'none' }}
 				/>
