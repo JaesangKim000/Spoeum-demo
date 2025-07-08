@@ -38,7 +38,7 @@ const MultiCarousel = () => {
 				resizeObserver.unobserve(firstProfileCardRef.current)
 			}
 		}
-	}, []) // 빈 배열: 마운트 시 한 번, 언마운트 시 클린업
+	}, [profileCardWidth]) // 빈 배열: 마운트 시 한 번, 언마운트 시 클린업
 
 	const responsive = {
 		desktop: {
