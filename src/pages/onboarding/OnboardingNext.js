@@ -193,6 +193,12 @@ const OnboardingNext = () => {
 				? Number(transformedData.local.jejudoMoney)
 				: 0, // 미지원 하면 0으로 일단 설정함
 			wearSponsoredHat: transformedData.local.sponsorCap,
+			prizeType:
+				transformedData.local.incentiveOption === ''
+					? null
+					: transformedData.local.incentiveOption === 'amountReceived'
+						? 'actual'
+						: 'display',
 			incentives: transformedData.local.incentiveSettings.map((option) => ({
 				startRank: option.start,
 				endRank: option.end,
@@ -225,6 +231,12 @@ const OnboardingNext = () => {
 			abroadEtc: transformedData.global.overseasSupport.etc.isEtc,
 			abroadEtcDetail: transformedData.global.overseasSupport.etc.value,
 			wearSponsoredHat: transformedData.local.sponsorCap,
+			prizeType:
+				transformedData.global.incentiveOption === ''
+					? null
+					: transformedData.global.incentiveOption === 'amountReceived'
+						? 'actual'
+						: 'display',
 			incentives: transformedData.global.incentiveSettings.map((option) => ({
 				startRank: option.start,
 				endRank: option.end,
