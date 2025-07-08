@@ -24,7 +24,8 @@ const RegisterNoticeModal = ({ isOpen, changeIsModalOpened }) => {
 				</div>
 				<button
 					className={styles.closeModalBtn}
-					onClick={() => closeModal(changeIsModalOpened)}>
+					// onClick={() => closeModal(changeIsModalOpened)}
+					type="submit">
 					확인
 				</button>
 			</div>

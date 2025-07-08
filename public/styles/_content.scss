@@ -3016,130 +3016,130 @@
 /* OnboardDefaultView.css 또는 해당 컴포넌트의 스타일 파일 */
 
 .Onboard-default-container {
-    width: 360px;
-    margin: auto;
+	width: 360px;
+	margin: auto;
 	padding-top: 20px;
 	padding-bottom: 20px;
 
-    .header-image-container {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-    }
+	.header-image-container {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+	}
 
-    .profile-image-container {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        border: 1px solid black;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+	.profile-image-container {
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		border: 1px solid black;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
 
-    .profile-image {
-        width: 80px;
-        height: 80px;
+	.profile-image {
+		width: 80px;
+		height: 80px;
 		border-radius: 50%;
 		object-fit: cover;
-    }
+	}
 
-    .change-image-container {
-        position: relative;
-        top: -25px;
-        left: 20px;
-        background-color: black;
-        border-radius: 50%;
-        width: 22.5px;
-        height: 22.5px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+	.change-image-container {
+		position: relative;
+		top: -25px;
+		left: 20px;
+		background-color: black;
+		border-radius: 50%;
+		width: 22.5px;
+		height: 22.5px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		cursor: pointer;
-    }
+	}
 
-    .change-image {
-        width: 10.6px;
-        height: 10.6px;
-    }
+	.change-image {
+		width: 10.6px;
+		height: 10.6px;
+	}
 
-    .regist-complete-message {
+	.regist-complete-message {
 		caret-color: transparent;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-        font-size: 24px;
-        font-weight: 700;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		font-size: 24px;
+		font-weight: 700;
 		font-family: Pretendard-Regular;
-    }
+	}
 
-    .contract-announcement {
+	.contract-announcement {
 		caret-color: transparent;
-		color: #7D7D7D;
-        font-size: 14px;
+		color: #7d7d7d;
+		font-size: 14px;
 		margin-top: 20px;
 		margin-bottom: 20px;
-        font-weight: 500;
-        text-align: center;
+		font-weight: 500;
+		text-align: center;
 		font-family: Pretendard-Regular;
-    }
+	}
 
-    .contract-comment {
+	.contract-comment {
 		caret-color: transparent;
-        display: flex;
+		display: flex;
 		border-radius: 5px;
-        justify-content: center;
-        align-items: center;
-        width: 360px;
-        height: 36px;
+		justify-content: center;
+		align-items: center;
+		width: 360px;
+		height: 36px;
 		color: #656364;
-        font-size: 12px;
-        font-weight: 500;
-        border: 1px solid black;
+		font-size: 12px;
+		font-weight: 500;
+		border: 1px solid black;
 		font-family: Pretendard-Regular;
-    } 
+	}
 
-    .select-bar {
-        width: 360px;
-        height: 4px;
-        margin-top: 20px;
+	.select-bar {
+		width: 360px;
+		height: 4px;
+		margin-top: 20px;
 		margin-bottom: 20px;
-        background: linear-gradient(to right, black 50%, #F2F2F2 50%, #F2F2F2 100%);
-        border-radius: 5px;
-    }
+		background: linear-gradient(to right, black 50%, #f2f2f2 50%, #f2f2f2 100%);
+		border-radius: 5px;
+	}
 
-    .tour-check-message {
+	.tour-check-message {
 		caret-color: transparent;
-        font-size: 16px;
-        font-weight: 600;
+		font-size: 16px;
+		font-weight: 600;
 		font-family: Pretendard-Regular;
 		margin-bottom: 10px;
-    }
+	}
 
-    .process-selector {
+	.process-selector {
 		margin-top: 15px;
-        display: flex;
-        justify-content: space-between;
+		display: flex;
+		justify-content: space-between;
 
 		.disabled-next {
-			color: #FFFFFF;
-			background-color: #E4E4E4;
+			color: #ffffff;
+			background-color: #e4e4e4;
 			cursor: default;
 		}
 
 		.disabled-skip {
-			color: #C9C9C9;
-			background-color: #E4E4E4;
+			color: #c9c9c9;
+			background-color: #e4e4e4;
 			cursor: default;
 
 			&:hover {
-				color: #C9C9C9;
+				color: #c9c9c9;
 			}
 		}
-    }
+	}
 
 	.skip {
 		caret-color: transparent;
@@ -3147,7 +3147,7 @@
 		padding-bottom: 5px;
 		padding-left: 10px;
 		padding-right: 10px;
-		border: 1px solid #E4E4E4;
+		border: 1px solid #e4e4e4;
 		font-size: 12px;
 		font-weight: 600;
 		font-family: Pretendard-Regulard;
@@ -3177,10 +3177,11 @@
 	}
 
 	.next:not(.disabled-next):hover {
-		background-color: #C5995C;
+		background-color: #c5995c;
 	}
 
-	.watch-content-list, .watch-content-calendar {
+	.watch-content-list,
+	.watch-content-calendar {
 		caret-color: transparent;
 		position: relative;
 		font-size: 12px;
@@ -3194,9 +3195,10 @@
 // 이렇게 하면 FullCalendar가 기본적으로 주말에 적용하는 회색 배경을 제거하고,
 // 아래에 정의된 이벤트의 배경색이 온전히 보이도록 합니다.
 .fc .fc-day-sat, // 토요일 날짜 셀
-.fc .fc-day-sun { // 일요일 날짜 셀
-    background-color: transparent !important; // 투명으로 설정하여 다른 배경색이 보이게 함
-    /*
+.fc .fc-day-sun {
+	// 일요일 날짜 셀
+	background-color: transparent !important; // 투명으로 설정하여 다른 배경색이 보이게 함
+	/*
     원한다면 다음과 같이 다른 기본 배경색으로 설정할 수도 있습니다.
     background-color: #ffffff !important; // 흰색으로 통일
     */
@@ -3209,62 +3211,62 @@
 
 /* --- 기존 SCSS 코드 (변경 없음) --- */
 .tour-list {
-    .select-domestic-overseas {
-        display: flex;
+	.select-domestic-overseas {
+		display: flex;
 		justify-content: space-between;
 		align-items: center;
-        gap: 5px;
-		color: #B6B6B6;
+		gap: 5px;
+		color: #b6b6b6;
 
-        .domestic {
+		.domestic {
 			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
 			font-family: Pretendard-Regular;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 47px;
-            height: 29px;
-            border: 1px solid #B6B6B6;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 47px;
+			height: 29px;
+			border: 1px solid #b6b6b6;
 			border-radius: 5px;
 			cursor: pointer;
 
 			&:hover {
-				background-color: #F2F2F2;
+				background-color: #f2f2f2;
 			}
-        }
+		}
 
-        .overseas {
+		.overseas {
 			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
 			font-family: Pretendard-Regular;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 47px;
-            height: 29px;
-            border: 1px solid #B6B6B6;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 47px;
+			height: 29px;
+			border: 1px solid #b6b6b6;
 			border-radius: 5px;
 			cursor: pointer;
 
 			&:hover {
-				background-color: #F2F2F2;
+				background-color: #f2f2f2;
 			}
-        }
+		}
 
 		.active {
-			color: #1B1B1B;
-			background-color: #F2F2F2;
+			color: #1b1b1b;
+			background-color: #f2f2f2;
 			border: none;
 		}
-    }
+	}
 
-    .view-container {
-        border: 1px solid #B6B6B6;
-        border-radius: 5px;
-        margin-top: 10px;
+	.view-container {
+		border: 1px solid #b6b6b6;
+		border-radius: 5px;
+		margin-top: 10px;
 
 		.tour-variation-man {
 			caret-color: transparent;
@@ -3275,8 +3277,8 @@
 		}
 
 		.tour-variation-man div {
-			color: #B6B6B6;
-			border-bottom: 1px solid #B6B6B6;
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
 			text-align: center;
 			padding-left: 4.39px;
 			padding-top: 7px;
@@ -3285,7 +3287,7 @@
 			cursor: pointer;
 
 			&:hover {
-				background-color: #F2F2F2;
+				background-color: #f2f2f2;
 			}
 		}
 
@@ -3298,8 +3300,8 @@
 		}
 
 		.tour-variation-man .active {
-    		border-bottom: 2px solid black;
-			color: #1B1B1B;
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
 		}
 
 		.tour-variation-woman {
@@ -3310,8 +3312,8 @@
 		}
 
 		.tour-variation-woman div {
-			color: #B6B6B6;
-			border-bottom: 1px solid #B6B6B6;
+			color: #b6b6b6;
+			border-bottom: 1px solid #b6b6b6;
 			text-align: center;
 			padding-left: 16.35px;
 			padding-right: 16.35px;
@@ -3319,7 +3321,7 @@
 			padding-bottom: 5px;
 
 			&:hover {
-				background-color: #F2F2F2;
+				background-color: #f2f2f2;
 			}
 		}
 
@@ -3332,259 +3334,259 @@
 		}
 
 		.tour-variation-woman .active {
-    		border-bottom: 2px solid black;
-			color: #1B1B1B;
+			border-bottom: 2px solid black;
+			color: #1b1b1b;
 		}
 
-
-        .watch-method {
-            display: flex;
-            font-size: 12px;
-            padding-top: 5px;
+		.watch-method {
+			display: flex;
+			font-size: 12px;
+			padding-top: 5px;
 			padding-left: 5px;
 			padding-bottom: 5px;
-            gap: 10px;
+			gap: 10px;
 
-            .view-toggle {
-                display: flex;
-                gap: 10px;
-                border-radius: 15px;
-                padding: 5px;
+			.view-toggle {
+				display: flex;
+				gap: 10px;
+				border-radius: 15px;
+				padding: 5px;
 				padding-left: 10px;
 				padding-right: 10px;
-                text-align: center;
-                cursor: pointer;
-                background-color: #f9f9f9;
-                color: #555;
-                font-weight: normal;
-                transition: background-color 0.2s, color 0.2s;
+				text-align: center;
+				cursor: pointer;
+				background-color: #f9f9f9;
+				color: #555;
+				font-weight: normal;
+				transition:
+					background-color 0.2s,
+					color 0.2s;
 
-                &.active-view {
-                    background-color: #F2F2F2;
-                    border-radius: 15px;
-                    padding-left: 10px;
+				&.active-view {
+					background-color: #f2f2f2;
+					border-radius: 15px;
+					padding-left: 10px;
 					padding-right: 10px;
-                    color: black;
-                    font-weight: bold;
-                }
+					color: black;
+					font-weight: bold;
+				}
 
-                &:not(.active-view):hover {
-                    background-color: #e2e6ea;
-                }
-            }
-        }
+				&:not(.active-view):hover {
+					background-color: #e2e6ea;
+				}
+			}
+		}
 
-        .tour-list-container {
-            padding-top: 10px;
-            min-height: 300px;
-            max-height: 300px;
-            overflow-y: auto;
-            overflow-x: hidden;
+		.tour-list-container {
+			padding-top: 10px;
+			min-height: 300px;
+			max-height: 300px;
+			overflow-y: auto;
+			overflow-x: hidden;
 
-            .tour-item {
-                display: flex;
-                gap: 10px;
-                align-items: flex-start;
-                padding-left: 10px;
-                padding-bottom: 15px;
-                border-radius: 50px;
+			.tour-item {
+				display: flex;
+				gap: 10px;
+				align-items: flex-start;
+				padding-left: 10px;
+				padding-bottom: 15px;
+				border-radius: 50px;
 
 				&:has(.tour-checkbox:checked) {
-					background-color: #FBFBFB;
+					background-color: #fbfbfb;
 					border-radius: 5px;
 				}
 
-                .tour-checkbox {
-                    position: absolute;
-                    opacity: 0;
-                    width: 0;
-                    height: 0;
-                    pointer-events: none;
-                    z-index: -1;
-                }
+				.tour-checkbox {
+					position: absolute;
+					opacity: 0;
+					width: 0;
+					height: 0;
+					pointer-events: none;
+					z-index: -1;
+				}
 
-                .tour-details {
+				.tour-details {
 					caret-color: transparent;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    cursor: pointer;
-                    width: 100%;
-                    position: relative;
-                    padding-left: 30px;
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					cursor: pointer;
+					width: 100%;
+					position: relative;
+					padding-left: 30px;
 
-                    &::before {
-                        content: '';
-                        display: block;
-                        width: 20px;
-                        height: 20px;
-                        border: 2px solid #ccc;
-                        border-radius: 50%;
-                        box-sizing: border-box;
-                        background-color: white;
-                        flex-shrink: 0;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                    }
-                }
+					&::before {
+						content: '';
+						display: block;
+						width: 20px;
+						height: 20px;
+						border: 2px solid #ccc;
+						border-radius: 50%;
+						box-sizing: border-box;
+						background-color: white;
+						flex-shrink: 0;
+						position: absolute;
+						top: 0;
+						left: 0;
+					}
+				}
 
-                .tour-checkbox:checked + .tour-details::before {
-                    background-image: url('../images/register-check-icon.svg');
-                    background-size: 100%;
-                    background-position: center;
-                    background-repeat: no-repeat;
-                    box-shadow: none;
-                    border: none;
-                }
+				.tour-checkbox:checked + .tour-details::before {
+					background-image: url('../images/register-check-icon.svg');
+					background-size: 100%;
+					background-position: center;
+					background-repeat: no-repeat;
+					box-shadow: none;
+					border: none;
+				}
 
-                .tour-date-container {
-                    display: flex;
-                    gap: 5px;
+				.tour-date-container {
+					display: flex;
+					gap: 5px;
 
-                    .date-bar {
-                        width: 4px;
-                        height: 12px;
-                        background-color: #C5995C;
-                    }
-                }
+					.date-bar {
+						width: 4px;
+						height: 12px;
+						background-color: #c5995c;
+					}
+				}
 
-                .tour-dates {
-                    font-size: 13px;
+				.tour-dates {
+					font-size: 13px;
 					font-family: Pretendard-Regular;
-                    color: #C5995C;
-                    margin-bottom: 3px;
-                    line-height: 1.2;
-                }
+					color: #c5995c;
+					margin-bottom: 3px;
+					line-height: 1.2;
+				}
 
-                .tour-name {
-                    font-size: 16px;
+				.tour-name {
+					font-size: 16px;
 					font-family: Pretendard-Regular;
-                    font-weight: 600;
-                    color: #333;
-                    margin-bottom: 3px;
-                    line-height: 1.2;
-                }
+					font-weight: 600;
+					color: #333;
+					margin-bottom: 3px;
+					line-height: 1.2;
+				}
 
-                .tour-purse {
-                    font-size: 12px;
+				.tour-purse {
+					font-size: 12px;
 					font-family: Pretendard-Regular;
-                    font-weight: 500;
-                    line-height: 1.2;
-                    color: #A0A0A0;
-                }
-            } // .tour-item
-			
-        } // .tour-list-container
-		
+					font-weight: 500;
+					line-height: 1.2;
+					color: #a0a0a0;
+				}
+			} // .tour-item
+		} // .tour-list-container
+
 		.no-tours-background {
-			background-color: #ECECEC;
+			background-color: #ececec;
 		}
-    } // .view-container
+	} // .view-container
 
-    .no-tours-message {
+	.no-tours-message {
 		caret-color: transparent;
 		font-size: 12px;
 		font-weight: 600;
-		color: #A0A0A0;
+		color: #a0a0a0;
 		font-family: Pretendard-Regular;
-        text-align: center;
-        margin-top: 30%;
-    }
+		text-align: center;
+		margin-top: 30%;
+	}
 
-    /* --- 모달 (팝업) 스타일 --- */
-    .modal-overlay {
-        position: fixed; /* 화면 전체에 고정 */
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 배경 */
-        display: flex; /* 내용을 중앙에 정렬하기 위해 flex 사용 */
-        justify-content: center; /* 가로 중앙 정렬 */
-        align-items: center; /* 세로 중앙 정렬 */
-        z-index: 1000; /* 다른 요소들 위에 오도록 z-index 설정 */
-    }
+	/* --- 모달 (팝업) 스타일 --- */
+	.modal-overlay {
+		position: fixed; /* 화면 전체에 고정 */
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 배경 */
+		display: flex; /* 내용을 중앙에 정렬하기 위해 flex 사용 */
+		justify-content: center; /* 가로 중앙 정렬 */
+		align-items: center; /* 세로 중앙 정렬 */
+		z-index: 1000; /* 다른 요소들 위에 오도록 z-index 설정 */
+	}
 
-    .modal-content {
-        background-color: white; /* 흰색 배경 */
-        padding: 20px;
-        border-radius: 8px; /* 둥근 모서리 */
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
-        max-width: 500px; /* 최대 너비 설정 */
-        width: 90%; /* 화면 너비에 따라 조절 */
-        max-height: 80vh; /* 최대 높이 설정 (화면 높이의 80%) */
-        overflow-y: auto; /* 내용이 많아지면 스크롤 가능하게 */
-        position: relative; /* 자식 요소의 position: absolute 기준 */
-        z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
+	.modal-content {
+		background-color: white; /* 흰색 배경 */
+		padding: 20px;
+		border-radius: 8px; /* 둥근 모서리 */
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
+		max-width: 500px; /* 최대 너비 설정 */
+		width: 90%; /* 화면 너비에 따라 조절 */
+		max-height: 80vh; /* 최대 높이 설정 (화면 높이의 80%) */
+		overflow-y: auto; /* 내용이 많아지면 스크롤 가능하게 */
+		position: relative; /* 자식 요소의 position: absolute 기준 */
+		z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
 
-        h2 {
-            text-align: center;
+		h2 {
+			text-align: center;
 			font-family: Pretendard-Regular;
 			font-weight: 600;
-            color: #333;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
+			color: #333;
+			border-bottom: 1px solid #eee;
+			padding-bottom: 10px;
+			margin-bottom: 20px;
+		}
 
-        .modal-tour-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 10px;
-            padding: 10px;
-            border: 1px solid #eee;
-            border-radius: 4px;
-            background-color: #f9f9f9;
+		.modal-tour-item {
+			display: flex;
+			align-items: flex-start;
+			margin-bottom: 10px;
+			padding: 10px;
+			border: 1px solid #eee;
+			border-radius: 4px;
+			background-color: #f9f9f9;
 
-            input[type="checkbox"] {
-                margin-right: 10px;
-                margin-top: 5px; /* 체크박스와 텍스트의 세로 정렬을 위해 */
-            }
+			input[type='checkbox'] {
+				margin-right: 10px;
+				margin-top: 5px; /* 체크박스와 텍스트의 세로 정렬을 위해 */
+			}
 
-            label {
-                cursor: pointer;
-                flex-grow: 1; /* 남은 공간을 모두 사용 */
+			label {
+				cursor: pointer;
+				flex-grow: 1; /* 남은 공간을 모두 사용 */
 
-                p {
-                    margin: 0; /* 단락 기본 마진 제거 */
-                    line-height: 1.4;
+				p {
+					margin: 0; /* 단락 기본 마진 제거 */
+					line-height: 1.4;
 
-                    &:first-child {
-                        font-weight: bold;
-                        color: #333;
-                    }
-                }
-            }
-        }
+					&:first-child {
+						font-weight: bold;
+						color: #333;
+					}
+				}
+			}
+		}
 
-        p { /* 대회가 없을 때 메시지 */
-            color: #666;
+		p {
+			/* 대회가 없을 때 메시지 */
+			color: #666;
 			font-family: Pretendard-Regular;
-            text-align: center;
-            padding: 20px 0;
-        }
+			text-align: center;
+			padding: 20px 0;
+		}
 
-        button {
-            margin-top: 20px;
-            padding: 10px 15px;
-            background-color: black;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
+		button {
+			margin-top: 20px;
+			padding: 10px 15px;
+			background-color: black;
+			color: white;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 16px;
 			font-family: Pretendard-Regular;
-            width: 100%;
+			width: 100%;
 
 			&:hover {
 				background-color: #666;
 			}
-        }
-    }
+		}
+	}
 
 	.fc-event.fc-bg-event {
-
 		opacity: 0.8; // (선택 사항) 배경 이벤트를 살짝 투명하게 만들어 캘린더 그리드가 더 잘 보이게 합니다.
 	}
 
@@ -3596,9 +3598,9 @@
 	}
 
 	.custom-checkbox-container {
-    display: flex;
-    gap: 10px; /* 기존 tour-item의 gap과 유사하게 */
-    align-items: flex-start;
+		display: flex;
+		gap: 10px; /* 기존 tour-item의 gap과 유사하게 */
+		align-items: flex-start;
 
 		.tour-checkbox {
 			position: absolute;
@@ -3645,7 +3647,7 @@
 		}
 
 		.tour-checkbox:checked + .tour-details {
-			background-color: #FBFBFB;
+			background-color: #fbfbfb;
 			border-radius: 5px;
 		}
 
@@ -3656,12 +3658,12 @@
 			.date-bar {
 				width: 4px;
 				height: 12px;
-				background-color: #C5995C;
+				background-color: #c5995c;
 			}
 		}
 		.tour-dates {
 			font-size: 13px;
-			color: #C5995C;
+			color: #c5995c;
 			margin-bottom: 3px;
 			line-height: 1.2;
 		}
@@ -3676,7 +3678,7 @@
 			font-size: 12px;
 			font-weight: 500;
 			line-height: 1.2;
-			color: #A0A0A0;
+			color: #a0a0a0;
 		}
 	}
 
@@ -3686,19 +3688,21 @@
 	}
 
 	.disabled-tour-item .tour-details .tour-name {
-		color: #C9C9C9 !important;
+		color: #c9c9c9 !important;
 	}
 
 	.disabled-tour-item .tour-details .tour-purse {
-		color: #C9C9C9 !important;
+		color: #c9c9c9 !important;
 	}
 
-	.tour-select-message, .one-tour-select-message {
+	.tour-select-message,
+	.one-tour-select-message {
 		font-size: 16px;
 		font-weight: 600;
 	}
 
-	.target-count, .target-one-count {
-		color:#C5995C;
+	.target-count,
+	.target-one-count {
+		color: #c5995c;
 	}
 }
