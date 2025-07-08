@@ -70,6 +70,7 @@ const checkMemberNumberApI = async (association, memberNumber) => {
 }
 
 const MembershipNumber = ({
+	setSubmitType,
 	verifiedStatus,
 	association,
 	memberNumberValue,
@@ -261,6 +262,7 @@ const MembershipNumber = ({
 						</button>
 						<button
 							className={styles.next}
+							onClick={() => setSubmitType(1)}
 							type="submit" // <-- 이 버튼을 클릭하면 상위 <form>이 제출됩니다.
 							// 모든 필수 조건 충족 시에만 버튼 활성화
 							disabled={
