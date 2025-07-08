@@ -27,7 +27,34 @@ const SelfVerification = ({
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	// 상태 관리를 굳이 부모 컴포넌트에서 할 필요 없음 -> form 사용
 
-	const handleVerification = async () => {
+	const handleVerificationNice = async () => {
+		try {
+			const returnURL = 'http://localhost:3000/certify/complete'
+			console.log('시도중')
+			const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
+			// const result = await randomCheckVerification()
+
+			if (result.success) {
+				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
+				setInfo(newInfo)
+				changeVerifiedStatus('success')
+				setMessage('본인인증에 성공했습니다')
+				onVerificationSuccess(newInfo)
+				console.log('성공')
+			} else {
+				setInfo({ classNameame: '', phoneNumber: '' })
+				changeVerifiedStatus('failed')
+				setMessage('본인인증에 실패했어요')
+			}
+		} catch (error) {
+			setInfo({ name: '', phoneNumber: '' })
+			changeVerifiedStatus('failed')
+			setMessage('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
+			console.error('인증 오류:', error)
+		}
+	}
+
+	const handleVerificationTemp = async () => {
 		try {
 			const returnURL = 'http://localhost:3000/certify/complete'
 			console.log('시도중')
@@ -66,10 +93,16 @@ const SelfVerification = ({
 				<button
 					className={styles.selfAuth}
 					type="button"
-					onClick={() => handleVerification()}>
+					onClick={() => handleVerificationNice()}>
 					인증하기
 				</button>
 			</div>
+			<button
+				className={styles.selfAuth}
+				type="button"
+				onClick={() => handleVerificationTemp()}>
+				넘어가기
+			</button>
 			<div className={`${verifiedStatusClassname}`}>{message}</div>
 			<div className={`${styles.flexCol} ${verifiedStatus === 'success' ? '' : styles.none}`}>
 				<InformationDisplay infoList={infoList}></InformationDisplay>
