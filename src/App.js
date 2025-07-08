@@ -63,12 +63,13 @@ import {
 	JobPostFirstPageView,
 	JobPostSecondPageView,
 } from './pages'
+import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
 import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
-import Onboarding2 from './pages/onboarding/Onboarding2'
+import OnboardingNext from './pages/onboarding/OnboardingNext'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -84,8 +85,9 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="/onboarding2" element={<Onboarding2 />} />
-					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
+					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
+					<Route path="/onboarding/next" element={<OnboardingNext />} />
+					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
