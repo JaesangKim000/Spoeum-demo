@@ -16,7 +16,15 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                     정확히 알고 지원할 수 있어 매칭 확률이 훨씬 높아져요.
                 </div>
                 <div className="modal-buttons">
-                    <Link to="/" className="modal-button secondary" onClick={onClose}>
+                    <Link
+                    to="/" 
+                    className="modal-button secondary" 
+                    state={{
+                        ContractType: ContractType,
+                        PeriodType: PeriodType,
+                        CheckedTour: []
+                    }}
+                    onClick={onClose}>
                         <div>다음에</div>
                     </Link>
                     <button className="modal-button primary" onClick={onConfirm}>
@@ -31,7 +39,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
     const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false);
     const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
     const servedData = useLocation();
-    const { ContractType, PeriodType } = servedData.state;
+    const { ContractType, PeriodType, currentYear } = servedData.state;
 
     const [isNextButtonDisabled, setIsNextButtonDisabled] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -74,6 +82,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                     selectOnlyOne={true}
                     onSelectedToursChange={handleSelectedToursFromChild}
                     onNoToursAvailable={handleNoToursAvailable}
+                    year={currentYear}
                     />
                     <div className='next-select-buttons'>
                         <Link
@@ -104,6 +113,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                     selectOnlyOne={false}
                     onSelectedToursChange={handleSelectedToursFromChild}
                     onNoToursAvailable={handleNoToursAvailable}
+                    year={currentYear}
                     />
                     <div className='next-select-buttons'>
                         <Link
@@ -134,6 +144,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                     selectOnlyOne={false}
                     onSelectedToursChange={handleSelectedToursFromChild}
                     onNoToursAvailable={handleNoToursAvailable}
+                    year={currentYear}
                     />
                     <div className='next-select-buttons'>
                         <Link
