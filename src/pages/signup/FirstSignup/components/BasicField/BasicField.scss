@@ -1,0 +1,117 @@
+@import '../../../../../../public/styles/fonts';
+
+.info-box {
+	display: flex;
+	flex-direction: column; // 세로 흐름
+	width: 100%; // 채우기
+	max-width: 360px; // 제한 너비
+	height: fit-content; // 내용 높이에 맞춤
+}
+
+.info-label {
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 1.2;
+}
+
+.fillin-box {
+	display: flex;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	flex-direction: row; // 가로 흐름
+	justify-content: space-between; // 양쪽 정렬
+	align-items: center; // 수직 정렬 보정
+	width: 360px; // 고정 너비
+	height: 44px; // 허그 제한값
+	font-size: 12px;
+	padding: 8px 8px 8px 12px; // 상 우 하 좌
+	border: 1px solid #e4e4e4; // 테두리 1px
+	border-radius: 8px; // 반경
+	box-sizing: border-box;
+	margin-top: 8px;
+	&:focus-within {
+		border: 1px solid #a0a0a0;
+	}
+}
+
+.fillin-box.error {
+	border: 1px solid red;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	line-height: 1.2;
+}
+
+.upload-placeholder {
+	font-size: 16px;
+	color: #444;
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	line-height: 1.2;
+	letter-spacing: normal;
+}
+
+.fillin-input {
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	color: #4b4a48;
+	font-weight: 500;
+	font-size: 14px;
+	height: 20px;
+	border: none;
+	background: none;
+	outline: none;
+	width: 100%;
+	padding: 0;
+	caret-color: #4b4a48; // 커서 색상
+	line-height: 1.2;
+}
+
+.fillin-input::placeholder {
+	font-family: Pretendard-Regular; // 한글 지원 폰트 사용
+	color: #c9c9c9; // 글자색
+	letter-spacing: normal;
+	line-height: 1.2;
+	font-size: 14px; // 폰트 크기
+	font-weight: 400; // 폰트 굵기
+	opacity: 1; // 투명도 (기본값이 낮음 주의)
+}
+
+.choice {
+	width: 30px;
+	height: 12px;
+	line-height: 1.2;
+	font-weight: 500;
+	font-size: 12px;
+	color: #085e4b;
+}
+.validation-msg-group {
+	font-family: Pretendard-Regular;
+
+	display: flex;
+	align-items: flex-end;
+	row-gap: 4px;
+}
+.validation-msg {
+	font-family: Pretendard-Regular;
+	line-height: 1.2;
+	display: flex;
+	color: red;
+	margin-top: 4px;
+	max-width: auto;
+}
+
+.btn-with-input {
+	display: flex;
+	align-items: center; // 안에 들어있는걸 수직 정렬
+	justify-content: center; // 수평 정렬
+	max-height: 28px;
+	border-radius: 4px;
+	padding: 8px;
+	border: none;
+	font-family: Pretendard-Regular;
+	line-height: 1.2;
+	font-weight: 600;
+	// "SemiBold"는 CSS에서 인식 못할 수 있음
+	font-size: 12px;
+	color: white;
+	background-color: black;
+	white-space: nowrap; // ✅ 줄바꿈 방지
+	line-height: 1.2;
+}

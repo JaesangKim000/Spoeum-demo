@@ -13,11 +13,15 @@
 	box-sizing: border-box;
 	width: 360px;
 	border-collapse: collapse;
-	gap: 10px;
 }
 
 .title {
 	height: 18px;
 	font-size: 18px;
-	margin-bottom: 14px;
+	margin-bottom: 24px;
+	font-weight: 700;
+}
+
+button:focus {
+	outline: none;
 }
