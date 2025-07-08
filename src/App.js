@@ -83,7 +83,7 @@ function APP() {
 				<ScrollToTop />
 				<Routes>
 					<Route path="/onboarding2" element={<Onboarding2 />} />
-					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
+					<Route path="/signup/tour-pro" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"

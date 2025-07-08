@@ -13,22 +13,26 @@ export const MainHeader = ({ ...props }) => {
 	return (
 		<div>
 			<div className="header">
-				<Link to="/" class="header-brand">
+				<Link to="/" className="header-brand">
 					<img
 						src={`/images/main_001_toplogo.png`}
 						alt="SPOEUM"
 						className="main_001_toplogo"
 					/>
-					<span>투어 프로</span>
 				</Link>
 				{auth.isAuthentication ? (
-					<div className="buttonBox">
-						<Link to="/signup/tour-pro1" className="btn-green">
-							종
+					<div className="auth-section">
+						<Link to="/" className="header-brand">
+							<span>투어 프로</span>
 						</Link>
-						<Link to="/login" className="btn-dark">
-							프로필사진
-						</Link>
+						<div className="buttonBox">
+							<Link to="/signup/tour-pro1" className="btn-green">
+								종
+							</Link>
+							<Link to="/login" className="btn-dark">
+								프로필사진
+							</Link>
+						</div>
 					</div>
 				) : (
 					<div className="buttonBox">

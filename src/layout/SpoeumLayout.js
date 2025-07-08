@@ -2,13 +2,17 @@ import React from 'react'
 import { MainHeader } from './MainHeader'
 import { MainSidebar } from './MainSidebar'
 import { MainFooter } from './MainFooter'
-
+import { useAuthStatus } from '../utils'
 export const SpoeumLayout = ({ API_ENDPOINT, children, ...props }) => {
+	const [auth, onChangeAuth] = useAuthStatus()
+
 	return (
 		<React.Fragment>
 			<MainHeader API_ENDPOINT={API_ENDPOINT} />
-			<MainSidebar API_ENDPOINT={API_ENDPOINT} />
-			{children}
+			<div className="content">
+				{auth.isAuthentication === false && <MainSidebar />}
+				{children}
+			</div>
 			<MainFooter />
 		</React.Fragment>
 	)
