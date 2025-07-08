@@ -61,6 +61,7 @@ import {
 	OneInquiryDetailView,
 	OnboardDefaultView,
 } from './pages'
+import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
@@ -82,7 +83,8 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="/onboarding/next" element={<OnboardingNext />} />
+					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
+					<Route path="/onboarding2" element={<Onboarding2 />} />
 					<Route path="signup/tour-pro" element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
