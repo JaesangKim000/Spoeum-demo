@@ -33,9 +33,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
   const tourColorMap = useRef(new Map());
 
   const colorPalette = useMemo(() => [
-    '#007bff', '#28a745', '#dc3545', '#ffc107',
-    '#6f42c1', '#fd7e14', '#20c997', '#6c757d',
-    '#00FFFF', '#FF00FF', '#ADFF2F', '#FFD700'
+    '#76E8AD', '#FF8E89', '#76E8AD'
   ], []);
 
   const sendPlayerType = async () => {
