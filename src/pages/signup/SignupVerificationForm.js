@@ -10,7 +10,9 @@ import { certificationNice, userTypes } from '../../utils'
 import { useForm, Controller } from 'react-hook-form'
 import { useCallback, useEffect } from 'react'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useAuthStatus } from '../../utils'
+
 import axios from 'axios'
 const returnURL = 'http://localhost:3000/certify/complete'
 
@@ -19,6 +21,8 @@ const SignupVerificationForm = () => {
 	const [isModalOpened, setIsModalOpened] = useState(false)
 	const location = useLocation()
 	const dataFromPrev = location.state
+	const navigate = useNavigate()
+	const [auth, onChangeAuth] = useAuthStatus()
 	const {
 		control,
 		handleSubmit,
@@ -76,9 +80,54 @@ const SignupVerificationForm = () => {
 			})
 
 			console.log('API 응답 성공:', response.data)
-			alert('회원가입 성공!') // 사용자에게 성공 알림
+			// alert('회원가입 성공!') // 사용자에게 성공 알림
 			// 성공 후 다음 페이지로 이동 (예: 로그인 페이지 또는 성공 메시지 페이지)
 			// navigate('/signup/success'); // 실제 경로로 변경
+
+			try {
+				const signInResponse = await axios.post(`${API_ENDPOINT}/auth/signin`, {
+					email: dataFromPrev.email,
+					password: dataFromPrev.password,
+				})
+				console.log(signInResponse.data.user)
+
+				onChangeAuth(JSON.stringify(signInResponse.data.user))
+				navigate('/')
+
+				/////
+
+				// const result = await response.json()
+
+				// if (result.success === false) {
+				// 	throw new Error('로그인 실패')
+				// } else {
+				// 	onChangeAuth(JSON.stringify(result.user))
+				// 	navigate('/matching')
+				// }
+
+				///
+			} catch (signInError) {
+				console.error('자동 로그인 중 에러 발생:', signInError)
+
+				if (signInError.response) {
+					// The request was made and the server responded with a status code
+					// that falls out of the range of 2xx
+					console.error('자동 로그인 응답 데이터:', signInError.response.data)
+					console.error('자동 로그인 응답 상태:', signInError.response.status)
+					// You could also alert the user about the sign-in failure,
+					// but since registration just succeeded, you might decide to
+					// handle this more subtly (e.g., redirect to login page with a message).
+					// alert(`자동 로그인 실패: ${signInError.response.data.message || '알 수 없는 오류'}`);
+				} else if (signInError.request) {
+					// The request was made but no response was received
+					console.error('자동 로그인 응답을 받지 못했습니다:', signInError.request)
+					// alert('자동 로그인 네트워크 오류: 서버에 연결할 수 없습니다.');
+				} else {
+					// Something happened in setting up the request that triggered an Error
+					console.error('자동 로그인 요청 설정 오류:', signInError.message)
+					// alert('자동 로그인 처리 중 오류가 발생했습니다.');
+				}
+			}
 		} catch (error) {
 			console.error('API 요청 실패:', error)
 			// 에러 응답 확인 (서버에서 보낸 에러 메시지 등)

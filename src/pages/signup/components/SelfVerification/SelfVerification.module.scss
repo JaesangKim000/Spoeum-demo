@@ -71,3 +71,7 @@
 .unknown {
 	display: none;
 }
+
+button:focus {
+	outline: none;
+}

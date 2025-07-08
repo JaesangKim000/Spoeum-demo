@@ -213,3 +213,7 @@
 	font-weight: 600;
 	background-color: white;
 }
+
+button:focus {
+	outline: none;
+}

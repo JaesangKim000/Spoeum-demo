@@ -2,6 +2,7 @@ import React, { useCallback, useEffect } from 'react'
 import styles from './MembershipNumber.module.scss'
 import { useState } from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 const randomCheckMemNum = async () => {
 	// 백엔드 연동 없는 함수
@@ -83,6 +84,7 @@ const MembershipNumber = ({
 	const [memberNumStatus, setMemberNumStatus] = useState('notTried')
 	const [message, setMessage] = useState('')
 	const [isLoading, setIsLoading] = useState(false)
+	const navigate = useNavigate()
 
 	const memberNumStatusClassname = styles[memberNumStatus]
 	const handleCheckMemNum = async () => {
@@ -211,7 +213,7 @@ const MembershipNumber = ({
 						<input
 							className={styles.marginLeft12pxInput}
 							type="text"
-							placeholder="회원번호 5자리를 입력해주세요"
+							placeholder="회원번호 6자리를 입력해주세요"
 							maxLength="6"
 							{...memberNumberFieldRegisterProps} // ✨ register가 반환한 객체를 스프레드 ✨
 							onChange={(e) =>
@@ -233,7 +235,10 @@ const MembershipNumber = ({
 				className={`${styles.afterMemberNumCheckContainer} ${memberNumStatus === 'success' || memberNumStatus === 'failed' || memberNumStatus == 'unknown' ? '' : styles.none}`}>
 				{memberNumStatus === 'unknown' || memberNumStatus === 'failed' ? (
 					<div className={styles.pendingRegisteration}>
-						<button type="button" className={styles.before}>
+						<button
+							type="button"
+							className={styles.before}
+							onClick={() => navigate(-1)}>
 							이전
 						</button>
 						<button
@@ -248,7 +253,10 @@ const MembershipNumber = ({
 					</div>
 				) : (
 					<div className={`${styles.buttons}`}>
-						<button className={styles.successBefore} type="button">
+						<button
+							className={styles.successBefore}
+							type="button"
+							onClick={() => navigate(-1)}>
 							이전
 						</button>
 						<button
