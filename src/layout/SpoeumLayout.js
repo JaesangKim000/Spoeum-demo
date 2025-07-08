@@ -11,9 +11,11 @@ export const SpoeumLayout = ({ API_ENDPOINT, children, ...props }) => {
 			<MainHeader API_ENDPOINT={API_ENDPOINT} />
 			<div className="content">
 				{auth.isAuthentication === false && <MainSidebar />}
-				{children}
+				<div class="aside-content">
+					{children}
+					<MainFooter />
+				</div>
 			</div>
-			<MainFooter />
 		</React.Fragment>
 	)
 }

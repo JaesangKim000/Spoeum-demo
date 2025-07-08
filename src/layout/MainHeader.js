@@ -3,6 +3,7 @@ import './layout.scss'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
+import { PencilIcon, MagnifyingGlassIcon } from '@heroicons/react/24/solid'
 
 export const MainHeader = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -37,10 +38,14 @@ export const MainHeader = ({ ...props }) => {
 				) : (
 					<div className="buttonBox">
 						<Link to="/signup/tour-pro1" className="btn-green">
-							공고작성
+							<PencilIcon style={{ width: '12px', height: '12px', color: 'white' }} />
+							<span>공고작성</span>
 						</Link>
-						<Link to="/login" className="btn-dark">
-							인재탐색
+						<Link to="/login" className="btn-black">
+							<MagnifyingGlassIcon
+								style={{ width: '12px', height: '12px', color: 'white' }}
+							/>
+							<span>인재탐색</span>
 						</Link>
 					</div>
 				)}

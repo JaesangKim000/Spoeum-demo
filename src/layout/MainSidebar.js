@@ -3,6 +3,7 @@ import './layout.scss'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
+import { UserCircleIcon } from '@heroicons/react/24/solid'
 
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -12,11 +13,13 @@ export const MainSidebar = ({ ...props }) => {
 
 	return (
 		<div className="sidebar">
-			<div className="profile_box">
-				<div className="profile_info">
-					<img className=" " />
-					<div>투어프로/KPGA</div>
-					<div>홍길동</div>
+			<div className="profile-box">
+				<div className="profile-info">
+					<UserCircleIcon style={{ width: '12px', height: '12px', color: 'white' }} />
+					<span>
+						<div>투어프로/KPGA</div>
+						<div>홍길동</div>
+					</span>
 				</div>
 				<div className="swithchbox">
 					<button className="switch">내정보</button>
