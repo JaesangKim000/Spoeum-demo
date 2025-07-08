@@ -47,7 +47,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 
 				if (imageUrl) {
 					// 프로필 이미지 상태 업데이트 (UI에 즉시 반영)
-					setProfileImage(imageUrl)
+					setProfileImage(`${imageUrl}?timestamp=${new Date().getTime()}`)
 
 					// 데이터베이스에 이미지 URL 저장
 					const updateProfileResponse = await axios.patch(

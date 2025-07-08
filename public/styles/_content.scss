@@ -3017,8 +3017,9 @@
 
 .Onboard-default-container {
 	width: 360px;
-	height: 769px;
 	margin: auto;
+	padding-top: 20px;
+	padding-bottom: 20px;
 
 	.header-image-container {
 		position: relative;
@@ -3039,8 +3040,10 @@
 	}
 
 	.profile-image {
-		width: 55px;
-		height: 55px;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		object-fit: cover;
 	}
 
 	.change-image-container {
@@ -3054,7 +3057,6 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		cursor: pointer;
 	}
 
 	.change-image {
@@ -3063,6 +3065,7 @@
 	}
 
 	.regist-complete-message {
+		caret-color: transparent;
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -3073,27 +3076,26 @@
 	}
 
 	.contract-announcement {
+		caret-color: transparent;
 		color: #7d7d7d;
 		font-size: 14px;
 		margin-top: 20px;
 		margin-bottom: 20px;
-		font-weight: 500;
+		font-weight: 700;
 		text-align: center;
-		font-family: Pretendard-Regular;
 	}
 
 	.contract-comment {
+		caret-color: transparent;
 		display: flex;
 		border-radius: 5px;
 		justify-content: center;
 		align-items: center;
 		width: 360px;
 		height: 36px;
-		color: #656364;
 		font-size: 12px;
-		font-weight: 500;
+		font-weight: 700;
 		border: 1px solid black;
-		font-family: Pretendard-Regular;
 	}
 
 	.select-bar {
@@ -3101,11 +3103,13 @@
 		height: 4px;
 		margin-top: 20px;
 		margin-bottom: 20px;
-		background: linear-gradient(to right, black 50%, #f2f2f2 50%, #f2f2f2 100%);
+		background: linear-gradient(to right, black 50%, transparent 50%);
+		border: 1px solid black;
 		border-radius: 5px;
 	}
 
 	.tour-check-message {
+		caret-color: transparent;
 		font-size: 16px;
 		font-weight: 600;
 		font-family: Pretendard-Regular;
@@ -3116,25 +3120,10 @@
 		margin-top: 15px;
 		display: flex;
 		justify-content: space-between;
-
-		.disabled-next {
-			color: #ffffff;
-			background-color: #e4e4e4;
-			cursor: default;
-		}
-
-		.disabled-skip {
-			color: #c9c9c9;
-			background-color: #e4e4e4;
-			cursor: default;
-
-			&:hover {
-				color: #c9c9c9;
-			}
-		}
 	}
 
 	.skip {
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
@@ -3155,6 +3144,7 @@
 	}
 
 	.next {
+		caret-color: transparent;
 		padding-top: 5px;
 		padding-bottom: 5px;
 		padding-left: 10px;
@@ -3173,6 +3163,7 @@
 
 	.watch-content-list,
 	.watch-content-calendar {
+		caret-color: transparent;
 		position: relative;
 		font-size: 12px;
 		font-weight: 600;
@@ -3206,48 +3197,31 @@
 		justify-content: space-between;
 		align-items: center;
 		gap: 5px;
-		color: #b6b6b6;
 
 		.domestic {
+			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
-			font-family: Pretendard-Regular;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			width: 47px;
 			height: 29px;
-			border: 1px solid #b6b6b6;
+			border: 1px solid black;
 			border-radius: 5px;
-			cursor: pointer;
-
-			&:hover {
-				background-color: #f2f2f2;
-			}
 		}
 
 		.overseas {
+			caret-color: transparent;
 			font-size: 13px;
 			font-weight: 600;
-			font-family: Pretendard-Regular;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			width: 47px;
 			height: 29px;
-			border: 1px solid #b6b6b6;
+			border: 1px solid black;
 			border-radius: 5px;
-			cursor: pointer;
-
-			&:hover {
-				background-color: #f2f2f2;
-			}
-		}
-
-		.active {
-			color: #1b1b1b;
-			background-color: #f2f2f2;
-			border: none;
 		}
 	}
 
@@ -3257,6 +3231,7 @@
 		margin-top: 10px;
 
 		.tour-variation-man {
+			caret-color: transparent;
 			display: flex;
 			justify-content: space-around;
 			font-size: 13px;
@@ -3328,9 +3303,8 @@
 		.watch-method {
 			display: flex;
 			font-size: 12px;
-			padding-top: 5px;
-			padding-left: 5px;
-			padding-bottom: 5px;
+			margin-top: 5px;
+			margin-left: 5px;
 			gap: 10px;
 
 			.view-toggle {
@@ -3365,7 +3339,7 @@
 		}
 
 		.tour-list-container {
-			padding-top: 10px;
+			margin-top: 10px;
 			min-height: 300px;
 			max-height: 300px;
 			overflow-y: auto;
@@ -3394,6 +3368,7 @@
 				}
 
 				.tour-details {
+					caret-color: transparent;
 					display: flex;
 					flex-direction: column;
 					align-items: flex-start;
@@ -3440,7 +3415,6 @@
 
 				.tour-dates {
 					font-size: 13px;
-					font-family: Pretendard-Regular;
 					color: #c5995c;
 					margin-bottom: 3px;
 					line-height: 1.2;
@@ -3448,7 +3422,6 @@
 
 				.tour-name {
 					font-size: 16px;
-					font-family: Pretendard-Regular;
 					font-weight: 600;
 					color: #333;
 					margin-bottom: 3px;
@@ -3457,20 +3430,16 @@
 
 				.tour-purse {
 					font-size: 12px;
-					font-family: Pretendard-Regular;
 					font-weight: 500;
 					line-height: 1.2;
 					color: #a0a0a0;
 				}
 			} // .tour-item
 		} // .tour-list-container
-
-		.no-tours-background {
-			background-color: #ececec;
-		}
 	} // .view-container
 
 	.no-tours-message {
+		caret-color: transparent;
 		font-size: 12px;
 		font-weight: 600;
 		color: #a0a0a0;
@@ -3506,9 +3475,7 @@
 		z-index: 1001; /* 오버레이보다 위에 오도록 z-index 설정 */
 
 		h2 {
-			text-align: center;
-			font-family: Pretendard-Regular;
-			font-weight: 600;
+			margin-top: 0;
 			color: #333;
 			border-bottom: 1px solid #eee;
 			padding-bottom: 10px;
@@ -3548,7 +3515,6 @@
 		p {
 			/* 대회가 없을 때 메시지 */
 			color: #666;
-			font-family: Pretendard-Regular;
 			text-align: center;
 			padding: 20px 0;
 		}
@@ -3556,17 +3522,16 @@
 		button {
 			margin-top: 20px;
 			padding: 10px 15px;
-			background-color: black;
+			background-color: #007bff;
 			color: white;
 			border: none;
 			border-radius: 5px;
 			cursor: pointer;
 			font-size: 16px;
-			font-family: Pretendard-Regular;
 			width: 100%;
 
 			&:hover {
-				background-color: #666;
+				background-color: #0056b3;
 			}
 		}
 	}
