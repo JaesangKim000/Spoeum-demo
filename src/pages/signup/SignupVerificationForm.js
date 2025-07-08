@@ -22,8 +22,10 @@ const SignupVerificationForm = () => {
 	const [isModalOpened, setIsModalOpened] = useState(false)
 	const location = useLocation()
 	const dataFromPrev = location.state
+	const [niceVerifiedUserInfo, setNiceVerifiedUserInfo] = useState(null)
 	const navigate = useNavigate()
 	const [auth, onChangeAuth] = useAuthStatus()
+
 	const {
 		control,
 		handleSubmit,
@@ -42,6 +44,56 @@ const SignupVerificationForm = () => {
 			phoneNumber: '',
 		},
 	})
+
+	// const handleMessageFromPopup = useCallback(
+	// 	(event) => {
+	// 		// --- 보안상 중요: 메시지 출처(Origin) 확인 ---
+	// 		// 개발 중에는 'http://localhost:3000' (당신의 프론트엔드 URL)
+	// 		// 배포 시에는 'https://your-service-domain.com'과 같이 정확한 도메인을 명시해야 합니다.
+	// 		// 현재 팝업에서 targetOrigin을 window.location.origin으로 보냈으므로,
+	// 		// 부모 창의 origin과 팝업 창의 origin이 같다고 가정합니다.
+	// 		// 만약 팝업이 다른 도메인에서 열렸다면, 그 도메인을 명시해야 합니다.
+	// 		if (event.origin !== window.location.origin) {
+	// 			// 메시지 보낸 곳의 도메인과 현재 도메인이 다른지 확인
+	// 			console.warn('Unknown origin for message:', event.origin)
+	// 			return // 신뢰할 수 없는 출처의 메시지는 무시
+	// 		}
+
+	// 		// 팝업에서 보낸 메시지의 'type'을 확인하여 Nice 인증 결과 메시지인지 판단합니다.
+	// 		if (event.data && event.data.type === 'niceCertificationFinalResult') {
+	// 			const { status, message, userInfo } = event.data
+
+	// 			if (status === 'success') {
+	// 				console.log('Nice 본인인증 성공! 받은 데이터:', userInfo)
+	// 				setNiceVerifiedUserInfo(userInfo) // 사용자 정보 상태 업데이트
+
+	// 				// 받은 사용자 정보를 react-hook-form의 setValue로 폼 필드에 채워 넣습니다.
+	// 				if (userInfo) {
+	// 					setValue('name', userInfo.name)
+	// 					setValue('phoneNumber', userInfo.phoneNumber)
+	// 					// verifiedStatus 상태를 'verified'로 업데이트하여 UI에 반영할 수 있습니다.
+	// 					setVerifiedStatus('verified')
+	// 				}
+	// 			} else {
+	// 				console.error('Nice 본인인증 실패:', message)
+	// 				alert(`본인인증 실패: ${message}`)
+	// 				setVerifiedStatus('failed') // 실패 상태로 업데이트
+	// 			}
+	// 		}
+	// 	},
+	// 	[setValue, setNiceVerifiedUserInfo, setVerifiedStatus],
+	// ) // 의존성 배열
+
+	// // 3. 컴포넌트 마운트/언마운트 시 메시지 리스너 등록/해제
+	// useEffect(() => {
+	// 	// 'message' 이벤트 리스너 등록: 팝업으로부터 오는 메시지를 수신합니다.
+	// 	window.addEventListener('message', handleMessageFromPopup)
+
+	// 	// 컴포넌트 언마운트 시 리스너를 반드시 제거하여 메모리 누수를 방지합니다.
+	// 	return () => {
+	// 		window.removeEventListener('message', handleMessageFromPopup)
+	// 	}
+	// }, [handleMessageFromPopup]) // handleMessageFromPopup 함수가 변경될 때만 리스너를 다시 등록합니다.
 
 	const onSubmitFinalData = async (data, typeNum) => {
 		console.log('Final Form Data :', data)
