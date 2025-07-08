@@ -3280,10 +3280,10 @@
 			color: #b6b6b6;
 			border-bottom: 1px solid #b6b6b6;
 			text-align: center;
-			padding-left: 4.39px;
+			padding-left: 11px;
 			padding-top: 7px;
 			padding-bottom: 7px;
-			padding-right: 4.39px;
+			padding-right: 11px;
 			cursor: pointer;
 
 			&:hover {
@@ -3312,11 +3312,12 @@
 		}
 
 		.tour-variation-woman div {
+            font-family: Pretendard-Regular;
 			color: #b6b6b6;
 			border-bottom: 1px solid #b6b6b6;
 			text-align: center;
-			padding-left: 16.35px;
-			padding-right: 16.35px;
+			padding-left: 28px;
+			padding-right: 28px;
 			padding-top: 5px;
 			padding-bottom: 5px;
 
@@ -3700,7 +3701,6 @@
 		font-size: 16px;
 		font-weight: 600;
 	}
-
 	.target-count,
 	.target-one-count {
 		color: #c5995c;
