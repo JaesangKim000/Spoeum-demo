@@ -207,6 +207,7 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath, nextPath_no_che
 
         if (selectedTourIds.length === 0 && selectedContractType === 'period') {
             e.preventDefault();
+            sessionStorage.setItem("JobPostSelectedTours", JSON.stringify([]))
             navigate(nextPath_no_checked_tour);
             return;
         }
