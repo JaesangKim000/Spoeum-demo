@@ -39,6 +39,8 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     const [auth, onChangeAuthStatus] = useAuthStatus()
 
     const [selectedGender, setSelectedGender] = useState(null);
+    // State to store user's previously selected tours
+    const [userSelectedTours, setUserSelectedTours] = useState([]);
 
     // 1. `displayYear` 변수 도입: `year` prop을 사용하거나, 없으면 현재 연도를 기본값으로 사용합니다.
     const displayYear = useMemo(() => year || new Date().getFullYear(), [year]);
@@ -65,6 +67,23 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
             if (error.response) {
                 console.error("에러 응답:", error.response.data);
             }
+        }
+    };
+
+    // 사용자가 이전에 선택한 투어 ID 목록을 가져오는 함수
+    const getPlayerSelectedTour = async() => {
+        try {
+            const response = await axios.get(`${API_ENDPOINT}/users/selectedTour`, {
+                params: {
+                    userId: auth.user?.id
+                }
+            });
+            // console.log("API 응답 (userSelectedTour):", response.data.userSelectedTour); // 디버깅용으로 추가
+            // 응답 데이터에서 각 객체의 'tour_id' 필드만 추출하여 배열로 반환
+            return response.data.userSelectedTour.map(item => item.tour_id);
+        } catch (error) {
+            console.error("선택목록을 가져오는 중 오류가 발생하였습니다:", error);
+            return []; // 오류 발생 시 빈 배열 반환
         }
     };
 
@@ -218,15 +237,21 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
     };
 
     useEffect(() => {
-        if (auth.user && auth.user.id) {
-            sendPlayerType(auth.user.id);
-        }
-        getTourList();
+        const initializeTours = async () => {
+            if (auth.user && auth.user.id) {
+                await sendPlayerType(auth.user.id);
+                const userSelected = await getPlayerSelectedTour();
+                console.log(userSelected)
+                setUserSelectedTours(userSelected);
+            }
+            getTourList();
+        };
+        initializeTours();
     }, [API_ENDPOINT, auth.user?.id]);
 
     // 2. `thisYearTourList`에서 `currentYear` 대신 `displayYear`를 사용합니다.
     const thisYearTourList = useMemo(() => {
-        return tourList.filter(tour => {
+        let filteredTours = tourList.filter(tour => {
             const tourYear = new Date(tour.startedAt).getFullYear();
             const isYearMatch = tourYear === displayYear; // displayYear 사용
             const isRegionMatch = tour.region === selectedRegion;
@@ -262,7 +287,16 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
 
             return isYearMatch && isRegionMatch && isCategoryMatch && isTypeMatch;
         });
-    }, [tourList, displayYear, selectedRegion, selectedGender, selectedTourCategory]); // 의존성 배열에 `displayYear` 추가
+
+        // Apply filtering based on userSelectedTours if it's not empty
+        if (userSelectedTours.length > 0) {
+            filteredTours = filteredTours.filter(tour =>
+                userSelectedTours.includes(tour.id)
+            );
+        }
+
+        return filteredTours;
+    }, [tourList, displayYear, selectedRegion, selectedGender, selectedTourCategory, userSelectedTours]); // Add userSelectedTours to dependencies
 
     // 3. `onNoToursAvailable`를 호출하는 `useEffect`에서도 `currentYear` 대신 `displayYear`를 사용합니다.
     useEffect(() => {
