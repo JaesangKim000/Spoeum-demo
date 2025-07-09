@@ -3,6 +3,7 @@ import 'react-multi-carousel/lib/styles.css'
 import styles from './MultiCarousel.module.scss'
 import React from 'react'
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { StarIcon } from '@heroicons/react/24/outline'
 
 const MultiCarousel = () => {
 	const [profileCardWidth, setProfileCardWidth] = useState(0)
@@ -131,12 +132,45 @@ const MultiCarousel = () => {
 				// itemClass="carousel-item-padding-40-px"
 			>
 				<div className={styles.profileCard} ref={firstProfileCardRef}>
-					Item 1
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
 				</div>
-				<div className={styles.profileCard}>Item 2</div>
-				<div className={styles.profileCard}>Item 3</div>
-				<div className={styles.profileCard}>Item 4</div>
-				<div className={styles.profileCard}>Item 5</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+				</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+				</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+				</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+				</div>
 			</Carousel>
 		</div>
 	)
