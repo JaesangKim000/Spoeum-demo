@@ -14,7 +14,7 @@ const Gender = {
 };
 
 export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
-    const currentDate = new Date('2025-4-31');
+    const currentDate = new Date();
     let currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth() + 1;
     const currentDay = currentDate.getDate();
