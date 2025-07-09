@@ -21,10 +21,40 @@ const SignupVerificationForm = () => {
 	const [submitType, setSubmitType] = useState(0)
 	const [isModalOpened, setIsModalOpened] = useState(false)
 	const location = useLocation()
-	const dataFromPrev = location.state
+	const [dataFromPrev, setDataFromPrev] = useState(null)
 	const [niceVerifiedUserInfo, setNiceVerifiedUserInfo] = useState(null)
 	const navigate = useNavigate()
 	const [auth, onChangeAuth] = useAuthStatus()
+
+	useEffect(() => {
+		// 1. 'signupFormData'라는 키로 세션 스토리지에서 데이터를 가져옵니다.
+		// 데이터가 없으면 null을 반환합니다.
+		const storedData = sessionStorage.getItem('SignupFirstData')
+
+		if (storedData) {
+			// 2. 가져온 데이터는 JSON 문자열 형태이므로,
+			// JSON.parse()를 사용해서 원래의 JavaScript 객체 형태로 변환합니다.
+			try {
+				const parsedData = JSON.parse(storedData)
+				setDataFromPrev(parsedData)
+				console.log('세션 스토리지에서 불러온 데이터:', parsedData)
+
+				// 3. (선택 사항) 데이터를 한 번 사용한 후 세션 스토리지에서 삭제합니다.
+				// 이렇게 하면 사용자가 뒤로 갔다가 다시 이 페이지로 왔을 때
+				// 이전 단계의 데이터가 남아있지 않게 되어 데이터 중복이나 오류를 방지할 수 있습니다.
+				// 필요에 따라 이 줄의 주석을 해제하세요.
+				// sessionStorage.removeItem('signupFormData');
+			} catch (e) {
+				console.error('세션 스토리지 데이터 파싱 오류:', e)
+				// 오류 발생 시 데이터 초기화 또는 에러 처리
+				setDataFromPrev(null)
+			}
+		} else {
+			console.log('세션 스토리지에 signupFormData가 없습니다.')
+			// 데이터가 없는 경우의 처리 (예: 이전 페이지로 리다이렉트)
+			// history.push('/signup/tour-pro'); // 또는 navigate('/');
+		}
+	}, []) // 이펙트는 컴포넌트가 처음 마운트될 때 한 번만 실행됩니다.
 
 	const {
 		control,
@@ -44,56 +74,6 @@ const SignupVerificationForm = () => {
 			phoneNumber: '',
 		},
 	})
-
-	// const handleMessageFromPopup = useCallback(
-	// 	(event) => {
-	// 		// --- 보안상 중요: 메시지 출처(Origin) 확인 ---
-	// 		// 개발 중에는 'http://localhost:3000' (당신의 프론트엔드 URL)
-	// 		// 배포 시에는 'https://your-service-domain.com'과 같이 정확한 도메인을 명시해야 합니다.
-	// 		// 현재 팝업에서 targetOrigin을 window.location.origin으로 보냈으므로,
-	// 		// 부모 창의 origin과 팝업 창의 origin이 같다고 가정합니다.
-	// 		// 만약 팝업이 다른 도메인에서 열렸다면, 그 도메인을 명시해야 합니다.
-	// 		if (event.origin !== window.location.origin) {
-	// 			// 메시지 보낸 곳의 도메인과 현재 도메인이 다른지 확인
-	// 			console.warn('Unknown origin for message:', event.origin)
-	// 			return // 신뢰할 수 없는 출처의 메시지는 무시
-	// 		}
-
-	// 		// 팝업에서 보낸 메시지의 'type'을 확인하여 Nice 인증 결과 메시지인지 판단합니다.
-	// 		if (event.data && event.data.type === 'niceCertificationFinalResult') {
-	// 			const { status, message, userInfo } = event.data
-
-	// 			if (status === 'success') {
-	// 				console.log('Nice 본인인증 성공! 받은 데이터:', userInfo)
-	// 				setNiceVerifiedUserInfo(userInfo) // 사용자 정보 상태 업데이트
-
-	// 				// 받은 사용자 정보를 react-hook-form의 setValue로 폼 필드에 채워 넣습니다.
-	// 				if (userInfo) {
-	// 					setValue('name', userInfo.name)
-	// 					setValue('phoneNumber', userInfo.phoneNumber)
-	// 					// verifiedStatus 상태를 'verified'로 업데이트하여 UI에 반영할 수 있습니다.
-	// 					setVerifiedStatus('verified')
-	// 				}
-	// 			} else {
-	// 				console.error('Nice 본인인증 실패:', message)
-	// 				alert(`본인인증 실패: ${message}`)
-	// 				setVerifiedStatus('failed') // 실패 상태로 업데이트
-	// 			}
-	// 		}
-	// 	},
-	// 	[setValue, setNiceVerifiedUserInfo, setVerifiedStatus],
-	// ) // 의존성 배열
-
-	// // 3. 컴포넌트 마운트/언마운트 시 메시지 리스너 등록/해제
-	// useEffect(() => {
-	// 	// 'message' 이벤트 리스너 등록: 팝업으로부터 오는 메시지를 수신합니다.
-	// 	window.addEventListener('message', handleMessageFromPopup)
-
-	// 	// 컴포넌트 언마운트 시 리스너를 반드시 제거하여 메모리 누수를 방지합니다.
-	// 	return () => {
-	// 		window.removeEventListener('message', handleMessageFromPopup)
-	// 	}
-	// }, [handleMessageFromPopup]) // handleMessageFromPopup 함수가 변경될 때만 리스너를 다시 등록합니다.
 
 	const onSubmitFinalData = async (data, typeNum) => {
 		console.log('Final Form Data :', data)
