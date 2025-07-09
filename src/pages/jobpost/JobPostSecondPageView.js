@@ -19,11 +19,6 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                     <Link
                     to="/" 
                     className="modal-button secondary" 
-                    state={{
-                        ContractType: ContractType,
-                        PeriodType: PeriodType,
-                        CheckedTour: []
-                    }}
                     onClick={onClose}>
                         <div>다음에</div>
                     </Link>
@@ -60,16 +55,15 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
     };
 
     const handleLaterButtonClick = (e) => {
-        e.preventDefault(); // 기본 Link 동작 방지 (페이지 이동 막기)
-        setIsModalOpen(true); // 모달 열기
+        e.preventDefault();
+        setIsModalOpen(true);
     };
 
     const handleModalClose = () => {
-        setIsModalOpen(false); // 모달 닫기
-        navigate('/'); // 메인 페이지 또는 다른 원하는 페이지로 이동
+        setIsModalOpen(false);
+        sessionStorage.setItem("JobPostSelectedTours", JSON.stringify([]))
     };
 
-    // 모달에서 "대회 선택하기" 버튼 클릭 시 (지금 페이지에 머무르거나 특정 동작 수행)
     const handleModalConfirm = () => {
         setIsModalOpen(false);
     };

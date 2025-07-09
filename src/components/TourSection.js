@@ -347,7 +347,7 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
         <div className="tour-list">
             <div className="select-domestic-overseas">
                 {showTourCount && (
-                    <div className='tour-select-message'>대회를 선택해 주세요. 총<span className='target-count'>{selectedTourCount}</span>경기</div>
+                    <div className='tour-select-message'>대회를 선택해 주세요. (총 <span className='target-count'>{selectedTourCount}</span>경기)</div>
                 )}
                 {selectedOneTour && (
                     <div className='one-tour-select-message'>대회를 선택해 주세요. (<span className='target-one-count'>{selectedTourCount}</span>/1)</div>

@@ -3695,6 +3695,7 @@
 
 	.tour-select-message, .one-tour-select-message {
 		color: #4B4A48;
+		caret-color: transparent;
 		font-size: 16px;
 		font-weight: 600;
 	}
@@ -3715,12 +3716,14 @@
 	margin-bottom: 40px;
 
 	.title {
+		caret-color: transparent;
 		font-family: Pretendard-Regular;
 		font-size: 24px;
 		font-weight: 600;
 	}
 
 	.Contract-Type-Message, .Period-Type-Message {
+		caret-color: transparent;
 		font-family: Pretendard-Regular;
 		font-size: 14px;
 		font-weight: 600;
@@ -3754,10 +3757,12 @@
 		padding-right: 12px;
 		border-radius: 4px;
 		border: 1px solid #F2F2F2;
+		cursor: pointer;
 	}
 
 	.short div:first-child, .long div:first-child, .period div:first-child {
 		font-family: Pretendard-Regular;
+		caret-color: transparent;
 		font-size: 14px;
 		font-weight: 600;
 		color: #A0A0A0;
@@ -3765,9 +3770,14 @@
 
 	.short div:last-child, .long div:last-child, .period div:last-child {
 		font-family: Pretendard-Regular;
+		caret-color: transparent;
 		font-size: 10px;
 		font-weight: 500;
 		color: #A0A0A0;
+	}
+
+	.short:not(.contract-type-active):hover, .long:not(.contract-type-active):hover, .period:not(.contract-type-active):hover {
+		background-color: #E4E4E4;
 	}
 
 	.contract-type-active {
@@ -3779,8 +3789,21 @@
 		color: black !important;
 	}
 
+	.first-half, .last-half {
+		cursor: pointer;
+	}
+
+	.disabled {
+		cursor: default;
+	}
+
+	.first-half:not(.disabled):hover, .last-half:not(.disabled):hover {
+		background-color: #E4E4E4;
+	}
+
 	.Target-Period {
 		display: flex;
+		caret-color: transparent;
 		justify-content: space-between;
 	}
 
@@ -3811,6 +3834,7 @@
 		font-size: 12px;
 		font-weight: 500;
 		font-family: Pretendard-Regular;
+		caret-color: transparent;
 		text-align: center;
 		padding: 12px;
 		border: 1px solid #FF5D5D;
@@ -3838,6 +3862,10 @@
 		color: white;
 		background-color: black;
 		border-radius: 4px;
+	}
+
+	.next:not(.next-button-disabled):hover {
+		background-color: #C5995C;
 	}
 
 	.empty-warning-message {
@@ -3880,6 +3908,7 @@
 	.next-button-disabled {
 		background-color: #E4E4E4;
 		color: white;
+		cursor: default;
 	}
 }
 
@@ -3905,6 +3934,7 @@
 
 	.title {
 		font-family: Pretendard-Regular;
+		caret-color: transparent;
 		font-size: 24px;
 		font-weight: 600;
 	}
@@ -3940,6 +3970,10 @@
 		color: #A0A0A0;
 	}
 
+	.before:hover, .skip:hover {
+		background-color: #E4E4E4;
+	}
+
 	.next {
 		color: white;
 		background-color: black;
@@ -3948,7 +3982,12 @@
 	.disabled-link {
 		background-color: #E4E4E4;
 		color: white;
+		cursor: default;
 	}
+	.next:not(.disabled-link):hover {
+		background-color: #C5995C;
+	}
+
 	.modal-overlay {
 		position: fixed;
 		top: 0;
@@ -3973,6 +4012,7 @@
 	}
 
 	.modal-title {
+		caret-color: transparent;
 		font-size: 18px;
 		font-weight: bold;
 		margin-bottom: 20px;
@@ -3980,7 +4020,7 @@
 	}
 
 	.modal-message {
-		font-family: Pretendard-Regular;
+		caret-color: transparent;
 		font-size: 14px;
 		color: #666;
 		line-height: 1.5;
@@ -4011,5 +4051,29 @@
 	.modal-button.primary {
 		background-color: #333; /* 검은색 배경 */
 		color: #fff;
+	}
+
+	.watch-content-calendar {
+		caret-color: transparent;
+	}
+
+	.watch-content-list {
+		caret-color: transparent;
+	}
+
+	.tour-variation-woman {
+		caret-color: transparent;
+	}
+
+	.tour-variation-woman {
+		caret-color: transparent;
+	}
+
+	.fc-toolbar-title {
+		caret-color: transparent;
+	}
+
+	.view-container {
+		caret-color: transparent;
 	}
 }
