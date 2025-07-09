@@ -102,7 +102,6 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         sessionStorage.setItem("JobPostContractType", selectedContractType);
         sessionStorage.setItem("JobPostPeriodType", JSON.stringify(selectedPeriodTypes));
     }, [currentYear, selectedContractType, selectedPeriodTypes])
-
     const filteredTourList = useMemo(() => {
         return tourList.filter(tour => {
             const tourYear = new Date(tour.startedAt).getFullYear();
@@ -120,7 +119,7 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         });
     }, [tourList, currentYear, selectedGender]);
 
-    const isShortLongContractDisabled = filteredTourList.length === 0;
+    const isShortLongContractDisabled = filteredTourList.length === 0 || selectedTourIds.length === 0;
 
     useEffect(() => {
         if (selectedGender && tourList.length > 0) {
@@ -175,7 +174,7 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
 
     return (
         <div className="User-Selection-Container">
-            {selectedTourIds.length === 0 && !isShortLongContractDisabled && (
+            {selectedTourIds.length === 0 && filteredTourList.length !==0 && (
                 <div className='warning-message-container'>
                     <div className='warning-message'>
                         <div>출전 대회 미설정 상태에요. 대회별 계약을 원하시면 출전 대회를 설정해주세요.</div>

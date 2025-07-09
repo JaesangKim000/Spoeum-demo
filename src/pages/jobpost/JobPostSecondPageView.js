@@ -94,11 +94,6 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                         </Link>
                         <Link
                             to='/'
-                            state={{
-                                ContractType: ContractType,
-                                PeriodType: PeriodType,
-                                CheckedTour: toursCheckedByChild
-                            }}
                             onClick={(e) => isNextButtonDisabled && e.preventDefault()}
                         >
                             <div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>다음</div>
@@ -125,11 +120,6 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                         </Link>
                         <Link
                             to='/'
-                            state={{
-                                ContractType: ContractType,
-                                PeriodType: PeriodType,
-                                CheckedTour: toursCheckedByChild
-                            }}
                             onClick={(e) => isNextButtonDisabled && e.preventDefault()} 
                         >
                             <div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>다음</div>
@@ -157,11 +147,6 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
                         </Link>
                         <Link
                             to='/'
-                            state={{
-                                ContractType: ContractType,
-                                PeriodType: PeriodType,
-                                CheckedTour: toursCheckedByChild
-                            }}
                             onClick={(e) => isNextButtonDisabled && e.preventDefault()}
                         >
                             <div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>다음</div>
