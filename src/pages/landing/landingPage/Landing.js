@@ -2,6 +2,11 @@ import React from 'react'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 import styles from './Landing.module.scss'
 import MultiCarousel from './MultiCarousel'
+import { PuzzlePieceIcon } from '@heroicons/react/24/solid'
+import { ShareIcon } from '@heroicons/react/24/solid'
+import { ClockIcon } from '@heroicons/react/24/solid'
+import { ArrowsPointingOutIcon } from '@heroicons/react/24/solid'
+import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/solid'
 
 const Landing = () => {
 	return (
@@ -91,6 +96,28 @@ const Landing = () => {
 			<div className={styles.darkContainer}>
 				<div className={styles.darkContainerTitle}>
 					이제, 필드 위 최적의 파트너를 만날 시간
+				</div>
+				<div className={styles.darkMainContent}>
+					<div className={styles.darkMainContentTop}>
+						<div>
+							<PuzzlePieceIcon className={styles.darkContentIcon} />
+							<div className={styles.boldWhiteText}>딱 맞는 대회 매칭</div>
+						</div>
+						<div>
+							<ShareIcon className={styles.darkContentIcon} />
+						</div>
+						<div>
+							<ClockIcon className={styles.darkContentIcon} />
+						</div>
+					</div>
+					<div className={styles.darkMainContentBottom}>
+						<div>
+							<ArrowsPointingOutIcon className={styles.darkContentIcon} />
+						</div>
+						<div>
+							<ChatBubbleOvalLeftEllipsisIcon className={styles.darkContentIcon} />
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>

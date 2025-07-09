@@ -181,12 +181,12 @@
 
 .darkContainer {
 	display: flex;
-	flex-direction: center;
+	flex-direction: column;
 	margin-top: 120px;
 	width: 100%;
 	height: 664px;
 	padding-top: 100px;
-	justify-content: center;
+	align-items: center;
 	background-color: #1b1b1b;
 }
 
@@ -235,7 +235,123 @@
 	}
 }
 
+// .darkMainContent {
+// 	width: 800px;
+// 	height: 392px;
+// 	display: flex;
+// 	box-sizing: border-box;
+// 	flex-direction: column;
+
+// 	.darkMainTop {
+// 		width: 100%;
+// 		height: 50%;
+// 	}
+// }
+
 .darkMainContent {
 	width: 800px;
 	height: 392px;
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+
+	/* 1. 기본 테두리 설정 (두께와 투명 색상). 이 위에 그라데이션이 덮어씌워집니다. */
+	border: 1px solid transparent;
+
+	/* 2. 요청하신 그라데이션 소스 적용 */
+	border-image-source: linear-gradient(
+		121.38deg,
+		rgba(255, 255, 255, 0.32) 1.98%,
+		rgba(255, 255, 255, 0) 52.9%,
+		rgba(255, 255, 255, 0.32) 103.83%
+	);
+
+	/* 3. border-image 슬라이스 방식 정의 (필수!) */
+	/* '1'은 테두리 이미지를 9개 조각으로 잘라 늘려서 테두리에 맞춥니다. */
+	border-image-slice: 1;
+
+	/* (선택 사항) 만약 둥근 모서리가 필요하다면 border-radius를 추가하세요. */
+	/* border-radius: 8px; */
+
+	/* (선택 사항) 테두리 두께를 border-image에 명시적으로 지정할 수도 있습니다. */
+	/* border-image-width: 1px; */
+
+	.darkMainContentTop {
+		display: flex;
+		height: 50%;
+		width: 100%;
+		position: relative;
+
+		div {
+			flex: 1;
+			padding-top: 28px;
+			padding-bottom: 28px;
+			padding-right: 24px;
+			padding-left: 24px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+
+			background-image: linear-gradient(
+				145.98deg,
+				rgba(255, 255, 255, 0.08) 1.28%,
+				/* 시작 색상 (매우 투명한 흰색) */ rgba(255, 255, 255, 0) 81.02%
+					/* 끝 색상 (완전히 투명) */
+			);
+		}
+	}
+
+	.darkMainContentTop::after {
+		content: ''; /* ✨ 가상 요소 생성 필수 */
+		position: absolute; /* ✨ div를 기준으로 위치 지정 */
+		bottom: 0; /* ✨ div의 가장 아래쪽에 위치 */
+		left: 0; /* ✨ div의 왼쪽 끝에 위치 */
+
+		width: 100%; /* ✨ div의 전체 너비를 차지 */
+		height: 1px; /* ✨ 그라데이션 선의 두께 */
+
+		/* ✨ 요청하신 그라데이션을 배경으로 적용 */
+		background-image: linear-gradient(
+			145.98deg,
+			rgba(255, 255, 255, 0.08) 1.28%,
+			/* 시작: 매우 투명한 흰색 */ rgba(255, 255, 255, 0) 81.02% /* 끝: 완전히 투명 */
+		);
+	}
+
+	.darkMainContentBottom {
+		display: flex;
+		height: 50%;
+		width: 100%;
+
+		div {
+			flex: 1;
+			padding-top: 28px;
+			padding-bottom: 28px;
+			padding-right: 24px;
+			padding-left: 24px;
+			align-items: center;
+			display: flex;
+			flex-direction: column;
+			background: linear-gradient(
+				145.98deg,
+				rgba(255, 255, 255, 0.08) 1.28%,
+				/* Starts with a very subtle, transparent white */ rgba(255, 255, 255, 0) 81.02%
+					/* Fades to completely transparent */
+			);
+		}
+	}
+}
+
+.darkContentIcon {
+	width: 56px;
+	height: 56px;
+}
+
+.boldWhiteText {
+	font-weight: 600;
+	font-size: 20px;
+	line-height: 20px;
+	height: 20px;
+	margin-top: 16px;
+	color: white;
 }
