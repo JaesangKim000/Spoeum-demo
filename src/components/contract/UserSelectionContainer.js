@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useAuthStatus } from '../../utils';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const TourRegion = {
     DOMESTIC: 'DOMESTIC',
@@ -10,10 +10,12 @@ const TourRegion = {
 
 const Gender = {
     MALE: 'MALE',
-    FEMALE: 'FEMALE',
+    FEMALE: 'FEMESSL',
 };
 
 export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
+    const navigate = useNavigate();
+
     const currentDate = new Date();
     let currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth() + 1;
@@ -131,7 +133,7 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
     }, [filteredTourList, selectedTourIds, isLoadingData]);
 
     useEffect(() => {
-        if (!isLoadingData && selectedContractType === null) {  
+        if (!isLoadingData && selectedContractType === null) {
             if (!isShortLongContractDisabled) {
                 setSelectedContractType('short');
                 setSelectedPeriodTypes([]);
@@ -197,6 +199,19 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         return <div>데이터를 불러오는 중입니다. 잠시만 기다려 주세요...</div>; 
     }
 
+    const handleNextClick = (e) => {
+        if (isNextButtonDisabled) {
+            e.preventDefault();
+            return;
+        }
+
+        if (selectedTourIds.length === 0 && selectedContractType === 'period') {
+            e.preventDefault();
+            navigate('/');
+            return;
+        }
+    };
+
     return (
         <div className="User-Selection-Container">
             {selectedTourIds.length === 0 && filteredTourList.length !==0 && (
@@ -204,7 +219,8 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
                     <div className='warning-message'>
                         <div>출전 대회 미설정 상태에요. 대회별 계약을 원하시면 출전 대회를 설정해주세요.</div>
                     </div>
-                    <div className='selection-button'>설정하기</div>
+
+                    <Link to="/" className='selection-button'>설정하기</Link> 
                 </div>
             )}
             {filteredTourList.length === 0 && (
@@ -263,12 +279,8 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
                 </div>
             )}
             <Link
-                to={nextPath}
-                onClick={(e) => {
-                    if (isNextButtonDisabled) {
-                        e.preventDefault();
-                    }
-                }}
+                to={nextPath} 
+                onClick={handleNextClick} 
             >
                 <div className={`next ${isNextButtonDisabled ? 'next-button-disabled' : ''}`}>다음</div>
             </Link>
