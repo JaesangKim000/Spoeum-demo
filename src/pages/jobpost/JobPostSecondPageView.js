@@ -47,7 +47,11 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        setIsNextButtonDisabled(toursCheckedByChild.length === 0);
+        if (ContractType === 'long') {
+            setIsNextButtonDisabled(toursCheckedByChild.length < 2);
+        } else {
+            setIsNextButtonDisabled(toursCheckedByChild.length === 0);
+        }
         sessionStorage.setItem("JobPostSelectedTours", JSON.stringify(toursCheckedByChild))
     }, [toursCheckedByChild]);
 
