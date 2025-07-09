@@ -70,7 +70,9 @@
 .announcementContainer {
 	margin-top: 120px;
 	width: 520px;
-	height: 402px;
+	// height: 402px;
+	border-collapse: collapse;
+	border-bottom: 1px solid #dddddd;
 }
 
 .title {
@@ -132,9 +134,11 @@
 	flex-direction: column;
 	width: 100%;
 	border-top: 1px solid #dddddd;
-	border-bottom: 1px solid #dddddd;
+
 	gap: 8px;
 	padding-top: 10px;
+	border-collapse: collapse;
+	box-sizing: border-box;
 }
 
 .mainAnnouncement {
@@ -173,4 +177,65 @@
 	font-size: 11px;
 	color: #7d7d7d;
 	margin-bottom: 10px;
+}
+
+.darkContainer {
+	display: flex;
+	flex-direction: center;
+	margin-top: 120px;
+	width: 100%;
+	height: 664px;
+	padding-top: 100px;
+	justify-content: center;
+	background-color: #1b1b1b;
+}
+
+.darkContainerTitle {
+	font-weight: 700;
+	font-size: 32px;
+	line-height: 32px;
+	height: 32px;
+	box-sizing: border-box;
+	margin-bottom: 42px;
+	background-image: linear-gradient(
+		91.2deg,
+		#000000 0%,
+		/* 시작점: 어둠 (매우 좁게) */ #919191 10%,
+		/* ✨ 밝은 부분 시작 (더 빠르게 밝아짐) */ #e0e0e0 40%,
+		/* ✨ 밝기의 중심 (더 밝게) */ #919191 60%,
+		/* ✨ 밝은 부분 끝 (오랫동안 밝게 유지) */ #000000 100%
+			/* 끝점: 어둠 (다시 어두워지지만 이전보다 짧은 구간) */
+	);
+
+	/* 2. 배경을 텍스트 모양대로 잘라내기 */
+	-webkit-background-clip: text;
+	background-clip: text;
+
+	/* 3. 텍스트 자체 색상을 투명하게 */
+	color: transparent;
+
+	/* ✨ 4. 배경 크기를 텍스트보다 훨씬 크게 설정하여 애니메이션 공간 확보 */
+	/* 텍스트의 400% 너비로 설정하여 그라데이션의 여러 구간을 담을 수 있게 합니다. */
+	background-size: 200% auto;
+	// background-position: 0% 0%; /* 애니메이션 시작 위치 (나중에 @keyframes에서 변경) */
+
+	/* ✨ 5. 애니메이션 적용 */
+	animation: smoothColorShift 6s linear infinite;
+	/* 8s: 애니메이션 지속 시간 (느릴수록 부드러운 변화),
+       ease-in-out: 부드러운 시작과 끝,
+       infinite: 무한 반복 */
+}
+
+@keyframes smoothColorShift {
+	0% {
+		background-position: 0% 50%; /* 그라데이션의 가장 왼쪽이 보이도록 시작 */
+	}
+	100% {
+		background-position: -100% 50%; /* 그라데이션이 오른쪽으로 이동하여 다른 부분이 보이도록 */
+	}
+}
+
+.darkMainContent {
+	width: 800px;
+	height: 392px;
 }

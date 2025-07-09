@@ -88,6 +88,11 @@ const Landing = () => {
 					</div>
 				</div>
 			</div>
+			<div className={styles.darkContainer}>
+				<div className={styles.darkContainerTitle}>
+					이제, 필드 위 최적의 파트너를 만날 시간
+				</div>
+			</div>
 		</div>
 	)
 }
