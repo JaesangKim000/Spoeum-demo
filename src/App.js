@@ -68,6 +68,7 @@ import { NiceTestView } from './pages/NiceTestView'
 import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
+import { Home } from './pages/home/Home'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -97,6 +98,7 @@ function APP() {
 						path="/test/OnboardDefaultView"
 						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
 					/>
+					<Route path="/home" element={<Home />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
