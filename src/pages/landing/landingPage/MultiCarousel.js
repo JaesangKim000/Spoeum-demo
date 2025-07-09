@@ -4,6 +4,7 @@ import styles from './MultiCarousel.module.scss'
 import React from 'react'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { StarIcon } from '@heroicons/react/24/outline'
+import { ChevronDownIcon } from '@heroicons/react/24/solid'
 
 const MultiCarousel = () => {
 	const [profileCardWidth, setProfileCardWidth] = useState(0)
@@ -138,13 +139,24 @@ const MultiCarousel = () => {
 							<StarIcon className={styles.star} />
 						</div>
 					</div>
-				</div>
-				<div className={styles.profileCard}>
-					<div className={styles.topLayer}>
-						<div className={styles.topLayerBox}>
-							가능대회목록
-							<StarIcon className={styles.star} />
+					<div className={styles.bottomLayer}>
+						<div className={styles.mainProfileBox}>
+							<img src="/images/profileImage1.png" className={styles.cardImage} />
+							<div className={styles.wordProfile}>
+								<div className={styles.wordProfileTopLayer}>
+									투어/박캐디/3년/그린...
+									<div className={styles.profileDetail}>프로필 상세</div>
+								</div>
+								<div className={styles.wordProfileMiddleLayer}>
+									2024 코리아 챌린지 투어 / TOP15
+								</div>
+								<div className={styles.wordProfileBottomLayer}>
+									<div>주급</div>
+									<div>2,000,000원</div>
+								</div>
+							</div>
 						</div>
+						<ChevronDownIcon className={styles.chevronDownIcon} />
 					</div>
 				</div>
 				<div className={styles.profileCard}>
@@ -154,13 +166,24 @@ const MultiCarousel = () => {
 							<StarIcon className={styles.star} />
 						</div>
 					</div>
-				</div>
-				<div className={styles.profileCard}>
-					<div className={styles.topLayer}>
-						<div className={styles.topLayerBox}>
-							가능대회목록
-							<StarIcon className={styles.star} />
+					<div className={styles.bottomLayer}>
+						<div className={styles.mainProfileBox}>
+							<img src="/images/profileImage2.png" className={styles.cardImage} />
+							<div className={styles.wordProfile}>
+								<div className={styles.wordProfileTopLayer}>
+									프로/심프로/9년/이글...
+									<div className={styles.profileDetail}>프로필 상세</div>
+								</div>
+								<div className={styles.wordProfileMiddleLayer}>
+									2023 마스터스 아시아 예선 / CUT 통과
+								</div>
+								<div className={styles.wordProfileBottomLayer}>
+									<div>주급</div>
+									<div>1,700,000원</div>
+								</div>
+							</div>
 						</div>
+						<ChevronDownIcon className={styles.chevronDownIcon} />
 					</div>
 				</div>
 				<div className={styles.profileCard}>
@@ -169,6 +192,79 @@ const MultiCarousel = () => {
 							가능대회목록
 							<StarIcon className={styles.star} />
 						</div>
+					</div>
+					<div className={styles.bottomLayer}>
+						<div className={styles.mainProfileBox}>
+							<img src="/images/profileImage3.png" className={styles.cardImage} />
+							<div className={styles.wordProfile}>
+								<div className={styles.wordProfileTopLayer}>
+									캐디/박캐디/5년/갤럭...
+									<div className={styles.profileDetail}>프로필 상세</div>
+								</div>
+								<div className={styles.wordProfileMiddleLayer}>
+									2023 제 1회 스카이 레이크 오픈 / TOP 10
+								</div>
+								<div className={styles.wordProfileBottomLayer}>
+									<div>주급</div>
+									<div>1,800,000원</div>
+								</div>
+							</div>
+						</div>
+						<ChevronDownIcon className={styles.chevronDownIcon} />
+					</div>
+				</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+					<div className={styles.bottomLayer}>
+						<div className={styles.mainProfileBox}>
+							<img src="/images/profileImage4.png" className={styles.cardImage} />
+							<div className={styles.wordProfile}>
+								<div className={styles.wordProfileTopLayer}>
+									프로/김프로/3년/무소속
+									<div className={styles.profileDetail}>프로필 상세</div>
+								</div>
+								<div className={styles.wordProfileMiddleLayer}>
+									2024 한국 내셔널 챔피언십 / 전략적 코스...
+								</div>
+								<div className={styles.wordProfileBottomLayer}>
+									<div>주급</div>
+									<div>1,500,000원</div>
+								</div>
+							</div>
+						</div>
+						<ChevronDownIcon className={styles.chevronDownIcon} />
+					</div>
+				</div>
+				<div className={styles.profileCard}>
+					<div className={styles.topLayer}>
+						<div className={styles.topLayerBox}>
+							가능대회목록
+							<StarIcon className={styles.star} />
+						</div>
+					</div>
+					<div className={styles.bottomLayer}>
+						<div className={styles.mainProfileBox}>
+							<img src="/images/profileImage5.png" className={styles.cardImage} />
+							<div className={styles.wordProfile}>
+								<div className={styles.wordProfileTopLayer}>
+									투어/이캐디/3년/나이...
+									<div className={styles.profileDetail}>프로필 상세</div>
+								</div>
+								<div className={styles.wordProfileMiddleLayer}>
+									LPGA 투어 시드전 / 전략적 코스 매니지먼트
+								</div>
+								<div className={styles.wordProfileBottomLayer}>
+									<div>주급</div>
+									<div>2,500,000원</div>
+								</div>
+							</div>
+						</div>
+						<ChevronDownIcon className={styles.chevronDownIcon} />
 					</div>
 				</div>
 			</Carousel>
