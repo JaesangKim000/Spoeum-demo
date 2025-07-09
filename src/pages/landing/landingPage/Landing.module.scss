@@ -1,10 +1,12 @@
 .mainFrame {
 	display: flex;
 	width: 100vw;
-	height: 100vh;
+	height: auto;
 	flex-direction: column;
 	background-color: #f5f5f5;
 	overflow: auto;
+	align-items: center;
+	padding-bottom: 100px;
 }
 
 .upScreenFirstContainer {
@@ -63,4 +65,112 @@
 	border-radius: 8px;
 	border: 1px;
 	background-color: white;
+}
+
+.announcementContainer {
+	margin-top: 120px;
+	width: 520px;
+	height: 402px;
+}
+
+.title {
+	width: 100%;
+	font-size: 20px;
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	height: 40px;
+	gap: 8px;
+}
+
+.moneyImage {
+	width: 40px;
+	height: 40px;
+}
+
+.next {
+	height: 22px;
+	width: 100%;
+	position: relative;
+
+	.nextToggle {
+		display: flex;
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 14px;
+		width: 54px;
+		margin-bottom: 8px;
+		padding-top: 0;
+		padding-right: 0;
+		justify-content: flex-end;
+	}
+}
+
+.chevron {
+	width: 14px;
+	height: 14px;
+	color: #7d7d7d;
+}
+
+.highLight {
+	color: #085e4b;
+	font-size: 12px;
+	font-weight: 500;
+	margin-top: -2px;
+}
+
+.normal {
+	color: #a0a0a0;
+	font-size: 12px;
+	font-weight: 500;
+	margin-top: -2px;
+}
+
+.announcementBox {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	border-top: 1px solid #dddddd;
+	border-bottom: 1px solid #dddddd;
+	gap: 8px;
+	padding-top: 10px;
+}
+
+.mainAnnouncement {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #1b1b1b;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.announcementOption {
+	height: 24px;
+	gap: 12px;
+	display: flex;
+
+	div {
+		height: 100%;
+		border-radius: 4px;
+		border: 1px solid #dddddd;
+		font-size: 12px;
+		font-weight: 500;
+		width: auto;
+		display: flex;
+		box-sizing: border-box;
+		justify-content: center;
+		align-items: center;
+		padding: 6px;
+	}
+}
+
+.timeCreated {
+	font-weight: 500;
+	font-size: 11px;
+	color: #7d7d7d;
+	margin-bottom: 10px;
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 import styles from './Landing.module.scss'
 import MultiCarousel from './MultiCarousel'
 
@@ -20,6 +20,74 @@ const Landing = () => {
 				</div>
 			</div>
 			<MultiCarousel />
+			<div className={styles.announcementContainer}>
+				<div className={styles.announcmentHeader}>
+					<div className={styles.title}>
+						<img src={'/images/moneyImage.png'} className={styles.moneyImage}></img>
+						단기간 고수익을 보장하는 프리미엄 공고
+					</div>
+					<div className={styles.next}>
+						<div className={styles.nextToggle}>
+							<ChevronLeftIcon className={styles.chevron} />
+							<span className={styles.highLight}>1</span>
+							<span className={styles.normal}>/3</span>
+							<ChevronRightIcon className={styles.chevron} />
+						</div>
+					</div>
+					<div className={styles.announcementBox}>
+						<div className={styles.mainAnnouncment}>
+							{
+								'[장기계약] 오래 함께하실분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일...'
+							}
+						</div>
+						<div className={styles.announcementOption}>
+							<div>장기계약</div>
+							<div>주급</div>
+							<div>123,200,000원 / 12,700,000원</div>
+						</div>
+						<div className={styles.timeCreated}>16시간 전</div>
+					</div>
+					<div className={styles.announcementBox}>
+						<div className={styles.mainAnnouncment}>
+							{
+								'오래 함께할 분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일 일정'
+							}
+						</div>
+						<div className={styles.announcementOption}>
+							<div>기간계약</div>
+							<div>일시불제</div>
+							<div>123,123,123원</div>
+						</div>
+						<div className={styles.timeCreated}>1일 전</div>
+					</div>
+					<div className={styles.announcementBox}>
+						<div className={styles.mainAnnouncment}>
+							{
+								'[장기계약] 오래 함께하실분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일...'
+							}
+						</div>
+						<div className={styles.announcementOption}>
+							<div>장기계약</div>
+							<div>주급</div>
+							<div>123,200,000원 / 12,700,000원</div>
+						</div>
+						<div className={styles.timeCreated}>16시간 전</div>
+					</div>
+					<div className={styles.announcementBox}>
+						<div className={styles.mainAnnouncment}>
+							{
+								'오래 함께할 분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일 일정'
+							}
+						</div>
+						<div className={styles.announcementOption}>
+							<div>기간계약</div>
+							<div>일시불제</div>
+							<div>123,123,123원</div>
+						</div>
+						<div className={styles.timeCreated}>1일 전</div>
+					</div>
+				</div>
+			</div>
 		</div>
 	)
 }
