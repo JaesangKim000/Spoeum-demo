@@ -342,12 +342,12 @@ export const TourSection = ({
 									<div
 										className={selectedTourCategory === 'KLPGA' ? 'active' : ''}
 										onClick={() => handleTourCategoryClick('KLPGA')}>
-										KLPGA 
+										KLPGA
 									</div>
 									<div
 										className={selectedTourCategory === 'LPGA' ? 'active' : ''}
 										onClick={() => handleTourCategoryClick('LPGA')}>
-										LPGA 
+										LPGA
 									</div>
 									<div
 										className={selectedTourCategory === 'JLPGA' ? 'active' : ''}

@@ -1,0 +1,262 @@
+@import '../../public/styles/fonts';
+
+.header {
+	display: flex;
+	height: 64px;
+	align-items: center;
+	margin-bottom: auto;
+	justify-content: space-between;
+	border-bottom: 1px solid #ececec;
+}
+.main_001_toplogo {
+	width: 102px !important; // 원하는 크기로 조정
+	height: auto; // 비율 유지
+	object-fit: contain;
+}
+
+.header-brand {
+	display: flex !important;
+	align-items: center !important;
+	column-gap: 8px !important;
+	padding-left: 1rem !important;
+	padding-right: 1rem !important;
+	margin: 0 !important;
+}
+.buttonBox {
+	display: flex !important;
+	column-gap: 8px !important;
+}
+.buttonBox .btn {
+	display: flex !important;
+	justify-content: center !important;
+	width: fit-content !important;
+	padding: 8px !important;
+	margin-right: 1rem !important;
+	border: none !important;
+	border-radius: 4px !important;
+	font-family: Pretendard-Regular !important;
+	font-weight: 600 !important;
+	font-style: SemiBold !important;
+	font-size: 12px !important;
+	line-height: normal !important;
+	letter-spacing: normal !important;
+}
+.btn-green {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px;
+	gap: 3.25px;
+	border: none;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: #085e4b;
+	color: white;
+	&:hover {
+		color: white;
+	}
+}
+.btn-black {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px;
+	gap: 3.75px;
+	margin-right: 1rem;
+	border: none;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: #000000;
+	color: white;
+	&:hover {
+		color: white;
+	}
+}
+
+//////////////////sidebar//////////////
+
+.content {
+	display: flex;
+	flex: 1; // 남은 공간을 모두 차지
+	height: 100%; // 예: 헤더 높이 제외
+	min-height: 0; // 내용이 넘칠 경우 대비
+}
+.aside-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	height: 100%;
+	min-height: 0;
+}
+
+.sidebar {
+	display: flex;
+
+	flex-direction: column;
+	height: 100%;
+	width: 280px;
+	background-color: white;
+	border-right: 1px solid #ececec;
+
+	.profile-box {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 280px;
+		padding: 24px;
+		gap: 16px;
+		flex-direction: column;
+		border-bottom: 1px solid #ececec;
+	}
+	.profile-info {
+	}
+
+	.switchbox {
+		display: flex;
+		width: 100%;
+		.switch {
+			display: flex;
+			width: 100%;
+		}
+	}
+
+	.menu-box {
+		display: flex;
+		flex-direction: column;
+		padding: 0;
+		gap: 12px;
+		.option {
+			display: flex;
+			align-items: center;
+			padding: 12px 30px;
+			font-family: Pretendard-Regular;
+			font-weight: 600;
+			font-size: 14px;
+			letter-spacing: normal;
+			border-bottom: 1px solid #ececec;
+		}
+
+		&.active {
+			color: #085e4b;
+			font-weight: bold;
+		}
+	}
+
+	.under-box {
+		display: flex !important;
+		padding: 16px !important;
+		gap: 8px !important;
+		margin-top: auto !important;
+	}
+}
+
+//footer
+.footer {
+	display: block;
+	padding: 24px !important;
+	background-color: white !important;
+	z-index: -1;
+}
+
+.footerRow1 {
+	margin-bottom: 0;
+}
+
+.footerLogoBox {
+	margin-right: 1.48125rem;
+}
+
+.footerTel {
+	font-family: AppleSDGothicNeoL00;
+	font-size: 30px;
+	font-weight: normal;
+	font-stretch: normal;
+	font-style: normal;
+	line-height: 1.27;
+	letter-spacing: normal;
+	text-align: left;
+	color: var(--greyish-brown);
+	margin-bottom: 0;
+}
+
+.footerTime {
+	font-family: AppleSDGothicNeoL00;
+	font-size: 12px;
+	font-weight: normal;
+	font-stretch: normal;
+	font-style: normal;
+	line-height: 1.67;
+	letter-spacing: -0.6px;
+	text-align: left;
+	color: var(--black);
+	margin-bottom: 0;
+}
+
+.footerIconBox {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.footerIconTwitter {
+	margin-left: 2.625rem;
+	margin-right: 2.3125rem;
+}
+
+.footerRow2 {
+	margin-bottom: 1.5rem;
+}
+
+.footerRow2 .btn-link {
+	font-family: AppleSDGothicNeoSB00;
+	font-size: 0.75rem;
+	font-weight: normal;
+	font-stretch: normal;
+	font-style: normal;
+	line-height: 1.42;
+	letter-spacing: -0.6px;
+	text-align: left;
+	color: var(--black);
+	padding: 0;
+}
+
+.footerRow2 p:first-child {
+	margin-right: 2.25rem;
+}
+
+.footerRow3 {
+	font-family: AppleSDGothicNeoM00;
+	font-size: 0.75rem;
+	font-weight: normal;
+	font-stretch: normal;
+	font-style: normal;
+	line-height: 2.17;
+	letter-spacing: -0.6px;
+	text-align: left;
+	color: var(--black);
+}
+
+@media (max-width: 768px) {
+	.footer {
+		padding-top: 3rem;
+		padding-bottom: 3rem;
+	}
+
+	.footerIconBox {
+		justify-content: center;
+	}
+
+	.footerRow1 {
+		margin-bottom: 1.5rem;
+	}
+}
