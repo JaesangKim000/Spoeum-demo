@@ -14,7 +14,7 @@ const Gender = {
 };
 
 export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
-    const currentDate = new Date('2025-4-5');
+    const currentDate = new Date('2025-4-31');
     let currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth() + 1;
     const currentDay = currentDate.getDate();
@@ -96,6 +96,12 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         };
         fetchData();
     }, [API_ENDPOINT, auth.user?.id]);
+
+    useEffect(() => {
+        sessionStorage.setItem("JobPostCurrentYear", currentYear);
+        sessionStorage.setItem("JobPostContractType", selectedContractType);
+        sessionStorage.setItem("JobPostPeriodType", JSON.stringify(selectedPeriodTypes));
+    }, [currentYear, selectedContractType, selectedPeriodTypes])
 
     const filteredTourList = useMemo(() => {
         return tourList.filter(tour => {
@@ -234,11 +240,6 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
             )}
             <Link
                 to={nextPath}
-                state={{
-                    ContractType: selectedContractType,
-                    PeriodType: selectedPeriodTypes,
-                    currentYear: currentYear
-                }}
                 onClick={(e) => {
                     if (isNextButtonDisabled) {
                         e.preventDefault();

@@ -344,19 +344,19 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
                                     className={selectedTourCategory === 'KPGA' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('KPGA')}
                                 >
-                                    KPGA 투어
+                                    KPGA
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'ASIAN' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('ASIAN')}
                                 >
-                                    아시안 투어
+                                    ASIAN
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'DP' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('DP')}
                                 >
-                                    DP 월드 투어
+                                    DP
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'JGTO' ? 'active' : ''}
@@ -385,25 +385,25 @@ export const TourSection = ({ API_ENDPOINT, TourCount, selectOnlyOne, onSelected
                                     className={selectedTourCategory === 'KLPGA' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('KLPGA')}
                                 >
-                                    KLPGA 투어
+                                    KLPGA
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'LPGA' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('LPGA')}
                                 >
-                                    LPGA 투어
+                                    LPGA
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'JLPGA' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('JLPGA')}
                                     >
-                                    JLPGA 투어
+                                    JLPGA
                                 </div>
                                 <div
                                     className={selectedTourCategory === 'LET' ? 'active' : ''}
                                     onClick={() => handleTourCategoryClick('LET')}
                                 >
-                                    LET 투어
+                                    LET
                                 </div>
                             </>
                         </div>

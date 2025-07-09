@@ -38,8 +38,9 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 
     const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false);
     const [toursCheckedByChild, setToursCheckedByChild] = useState([]);
-    const servedData = useLocation();
-    const { ContractType, PeriodType, currentYear } = servedData.state;
+    const ContractType = sessionStorage.getItem("JobPostContractType");
+    const PeriodType = sessionStorage.getItem("JobPostPeriodType")
+    const currentYear = JSON.parse(sessionStorage.getItem("JobPostCurrentYear"))
 
     const [isNextButtonDisabled, setIsNextButtonDisabled] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,6 +48,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 
     useEffect(() => {
         setIsNextButtonDisabled(toursCheckedByChild.length === 0);
+        sessionStorage.setItem("JobPostSelectedTours", JSON.stringify(toursCheckedByChild))
     }, [toursCheckedByChild]);
 
     const handleSelectedToursFromChild = (selectedIds) => {
