@@ -13,7 +13,7 @@ const Gender = {
     FEMALE: 'FEMESSL',
 };
 
-export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
+export const UserSelectionContainer = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
     const navigate = useNavigate();
 
     const currentDate = new Date();
@@ -207,7 +207,7 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
 
         if (selectedTourIds.length === 0 && selectedContractType === 'period') {
             e.preventDefault();
-            navigate('/');
+            navigate(nextPath_no_checked_tour);
             return;
         }
     };
