@@ -39,6 +39,8 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
 
     const [selectedContractType, setSelectedContractType] = useState(null);
     const [selectedPeriodTypes, setSelectedPeriodTypes] = useState([]);
+    
+    const [isLoadingData, setIsLoadingData] = useState(true); 
 
     const [auth, onChangeAuthStatus] = useAuthStatus();
 
@@ -84,24 +86,26 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            if (auth.user && auth.user.id) {
-                await sendPlayerType();
-                const tours = await getPlayerSelectedTour();
-                setSelectedTourIds(tours);
-            }
-            if (API_ENDPOINT) {
-                await getTourList();
+        const fetchDataAndInitialize = async () => {
+            setIsLoadingData(true);
+            try {
+                if (auth.user && auth.user.id) {
+                    await sendPlayerType();
+                    const tours = await getPlayerSelectedTour();
+                    setSelectedTourIds(tours);
+                }
+                if (API_ENDPOINT) {
+                    await getTourList();
+                }
+            } catch (error) {
+                console.error("초기 데이터 로딩 중 오류 발생:", error);
+            } finally {
+                setIsLoadingData(false); 
             }
         };
-        fetchData();
-    }, [API_ENDPOINT, auth.user?.id]);
+        fetchDataAndInitialize();
+    }, [API_ENDPOINT, auth.user?.id]); 
 
-    useEffect(() => {
-        sessionStorage.setItem("JobPostCurrentYear", currentYear);
-        sessionStorage.setItem("JobPostContractType", selectedContractType);
-        sessionStorage.setItem("JobPostPeriodType", JSON.stringify(selectedPeriodTypes));
-    }, [currentYear, selectedContractType, selectedPeriodTypes])
     const filteredTourList = useMemo(() => {
         return tourList.filter(tour => {
             const tourYear = new Date(tour.startedAt).getFullYear();
@@ -119,24 +123,37 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         });
     }, [tourList, currentYear, selectedGender]);
 
-    const isShortLongContractDisabled = filteredTourList.length === 0 || selectedTourIds.length === 0;
+    const isShortLongContractDisabled = useMemo(() => {
+
+        if (isLoadingData) return true; 
+        
+        return filteredTourList.length === 0 || selectedTourIds.length === 0;
+    }, [filteredTourList, selectedTourIds, isLoadingData]);
 
     useEffect(() => {
-        if (selectedGender && tourList.length > 0) {
-            if (isShortLongContractDisabled && selectedContractType !== 'period') {
-                setSelectedContractType('period');
-                setSelectedPeriodTypes([]);
-            } else if (!isShortLongContractDisabled && !selectedContractType) {
+        if (!isLoadingData && selectedContractType === null) {  
+            if (!isShortLongContractDisabled) {
                 setSelectedContractType('short');
                 setSelectedPeriodTypes([]);
+            } else { 
+                setSelectedContractType('period');
+                setSelectedPeriodTypes([]);
             }
-        } else if (selectedGender && tourList.length === 0 && !selectedContractType) {
-            setSelectedContractType('period');
-            setSelectedPeriodTypes([]);
         }
-    }, [isShortLongContractDisabled, selectedContractType, tourList.length, selectedGender]);
+    }, [isLoadingData, isShortLongContractDisabled, selectedContractType]);
 
+    useEffect(() => {
+        sessionStorage.setItem("JobPostCurrentYear", currentYear);
+        sessionStorage.setItem("JobPostContractType", selectedContractType);
+        sessionStorage.setItem("JobPostPeriodType", JSON.stringify(selectedPeriodTypes));
+        console.log(currentYear)
+        console.log(selectedContractType)
+        console.log(selectedPeriodTypes)
+    }, [currentYear, selectedContractType, selectedPeriodTypes])
+    
     const handleContractTypeSelect = (type) => {
+        if (isLoadingData) return; 
+
         if ((type === 'short' || type === 'long') && isShortLongContractDisabled) {
             return;
         }
@@ -147,6 +164,8 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
     };
 
     const handlePeriodTypeSelect = (type) => {
+        if (isLoadingData) return;
+
         if (type === 'first-half' && isFirstHalfPeriodOptionDisabled) {
             return;
         }
@@ -161,6 +180,8 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
     };
 
     const isNextButtonDisabled = useMemo(() => {
+        if (isLoadingData) return true;
+
         if (!selectedContractType) {
             return true;
         }
@@ -170,7 +191,11 @@ export const UserSelectionContainer = ({ API_ENDPOINT, nextPath }) => {
         } else {
             return selectedTourIds.length === 0;
         }
-    }, [selectedContractType, selectedPeriodTypes, selectedTourIds]);
+    }, [selectedContractType, selectedPeriodTypes, selectedTourIds, isLoadingData]);
+
+    if (isLoadingData) {
+        return <div>데이터를 불러오는 중입니다. 잠시만 기다려 주세요...</div>; 
+    }
 
     return (
         <div className="User-Selection-Container">
