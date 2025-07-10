@@ -3857,6 +3857,12 @@
 		border-radius: 4px;
 	}
 
+	.warning-message div {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
 	.tour-select-button {
 		color: black;
 		font-weight: 600;
@@ -3884,7 +3890,10 @@
 	}
 
 	.empty-warning-message {
-		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
 		padding: 12px;
 		font-family: Pretendard-Regular;
 		font-size: 12px;
