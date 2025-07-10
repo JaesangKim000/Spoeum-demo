@@ -10,6 +10,8 @@ const SkewCarousel = () => {
 	const [isMobileCarousel, setIsMobileCarousel] = useState(false)
 	const [currentIdx, setCurrentIdx] = useState(2)
 	const touchStartX = useRef(null)
+	const mouseStartX = useRef(null)
+	const isDragging = useRef(false)
 
 	// 5개 카드 전체 width 계산
 	const getTotalWidth = () => {
@@ -41,6 +43,30 @@ const SkewCarousel = () => {
 			setCurrentIdx(currentIdx + 1)
 		}
 		touchStartX.current = null
+	}
+
+	// 마우스 드래그 이벤트 핸들러 (PC)
+	const handleMouseDown = (e) => {
+		isDragging.current = true
+		mouseStartX.current = e.clientX
+	}
+	const handleMouseMove = (e) => {
+		if (!isDragging.current || mouseStartX.current === null) return
+		const diff = e.clientX - mouseStartX.current
+		if (Math.abs(diff) > 40) {
+			if (diff > 0 && currentIdx > 0) setCurrentIdx(currentIdx - 1)
+			else if (diff < 0 && currentIdx < reviewData.length - 1) setCurrentIdx(currentIdx + 1)
+			isDragging.current = false
+			mouseStartX.current = null
+		}
+	}
+	const handleMouseUp = () => {
+		isDragging.current = false
+		mouseStartX.current = null
+	}
+	const handleMouseLeave = () => {
+		isDragging.current = false
+		mouseStartX.current = null
 	}
 
 	// 버튼 이동 (infinite)
@@ -76,7 +102,12 @@ const SkewCarousel = () => {
 					<div
 						className={styles.skewCarouselContainer}
 						onTouchStart={handleTouchStart}
-						onTouchEnd={handleTouchEnd}>
+						onTouchEnd={handleTouchEnd}
+						onMouseDown={handleMouseDown}
+						onMouseMove={handleMouseMove}
+						onMouseUp={handleMouseUp}
+						onMouseLeave={handleMouseLeave}
+						style={{ userSelect: 'none' }}>
 						<div className={styles.mobileCardWrapper}>
 							<button
 								onClick={moveLeft}
