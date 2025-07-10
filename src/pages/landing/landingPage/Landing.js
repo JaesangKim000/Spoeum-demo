@@ -7,8 +7,40 @@ import { ShareIcon } from '@heroicons/react/24/solid'
 import { ClockIcon } from '@heroicons/react/24/solid'
 import { ArrowsPointingOutIcon } from '@heroicons/react/24/solid'
 import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/solid'
+import { useRef, useState, useEffect } from 'react'
 
 const Landing = () => {
+	const darkContainerTitleRef = useRef(null)
+	const darkContainerRef = useRef(null)
+	const [isDarkContainerTitleIsVisible, setIsDarkContainerTitleIsVisible] = useState(false)
+
+	useEffect(() => {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						setIsDarkContainerTitleIsVisible(true) // ✨ 뷰포트에 들어오면 is-visible을 true로 설정
+						observer.unobserve(entry.target) // 한 번만 실행되도록 관찰 중단
+					}
+				})
+			},
+			{
+				threshold: 0.5, // 텍스트의 50%가 보일 때 트리거 (조절 가능)
+			},
+		)
+
+		if (darkContainerRef.current) {
+			observer.observe(darkContainerRef.current) // ✨ div를 관찰 대상에 추가
+		}
+
+		return () => {
+			// 컴포넌트 언마운트 시 정리
+			if (darkContainerRef.current) {
+				observer.unobserve(darkContainerRef.current)
+			}
+		}
+	}, []) // 한 번만 실행
+
 	return (
 		<div className={styles.mainFrame}>
 			<div className={styles.upScreenFirstContainer}>
@@ -93,29 +125,56 @@ const Landing = () => {
 					</div>
 				</div>
 			</div>
-			<div className={styles.darkContainer}>
-				<div className={styles.darkContainerTitle}>
+			<div className={styles.darkContainer} ref={darkContainerRef}>
+				<div
+					className={`${styles.darkContainerTitle} ${isDarkContainerTitleIsVisible ? styles['isVisible'] : ''}`}
+					ref={darkContainerTitleRef}>
 					이제, 필드 위 최적의 파트너를 만날 시간
 				</div>
-				<div className={styles.darkMainContent}>
+				<div
+					className={`${styles.darkMainContent} ${isDarkContainerTitleIsVisible ? styles['isVisible'] : ''}`}>
 					<div className={styles.darkMainContentTop}>
-						<div>
+						<div className={styles.borderRightGradient}>
 							<PuzzlePieceIcon className={styles.darkContentIcon} />
-							<div className={styles.boldWhiteText}>딱 맞는 대회 매칭</div>
+							<span className={styles.whiteBoldText}>딱 맞는 대회 매칭</span>
+							<span className={styles.whiteText}>
+								원하는 대회와 경력에 맞춰 최적의 프로/
+							</span>
+							<span className={styles.whiteText}>캐디를 쉽고 빠르게 찾아드려요.</span>
 						</div>
-						<div>
+						<div className={styles.borderRightGradient}>
 							<ShareIcon className={styles.darkContentIcon} />
+							<span className={styles.whiteBoldText}>번거로움 없는 연결</span>
+							<span className={styles.whiteText}>
+								불필요한 과정 없이 공고-제안 기능으로
+							</span>
+							<span className={styles.whiteText}>계약을 스마트하게 처리하세요.</span>
 						</div>
 						<div>
 							<ClockIcon className={styles.darkContentIcon} />
+							<span className={styles.whiteBoldText}>시간 절약 & 효율 극대화</span>
+							<span className={styles.whiteText}>
+								현장의 비효울을 없애고, 단 몇분 안
+							</span>
+							<span className={styles.whiteText}>에 필요한 파트너를 매칭하세요.</span>
 						</div>
 					</div>
 					<div className={styles.darkMainContentBottom}>
-						<div>
+						<div className={styles.borderRightGradient}>
 							<ArrowsPointingOutIcon className={styles.darkContentIcon} />
+							<span className={styles.whiteBoldText}>폭 넓은 기회 확장</span>
+							<span className={styles.whiteText}>
+								더 많은 대회 참가 및 협력의 기회를
+							</span>
+							<span className={styles.whiteText}>발견하고 만들어가세요.</span>
 						</div>
 						<div>
 							<ChatBubbleOvalLeftEllipsisIcon className={styles.darkContentIcon} />
+							<span className={styles.whiteBoldText}>투명한 소통 환경</span>
+							<span className={styles.whiteText}>명확한 공고와 제안으로</span>
+							<span className={styles.whiteText}>
+								신뢰 기반의 협력 관계를 구축합니다.
+							</span>
 						</div>
 					</div>
 				</div>
