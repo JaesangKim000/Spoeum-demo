@@ -73,7 +73,7 @@ const Landing = () => {
 						</div>
 					</div>
 					<div className={styles.announcementBox}>
-						<div className={styles.mainAnnouncment}>
+						<div className={styles.mainAnnouncement}>
 							{
 								'[장기계약] 오래 함께하실분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일...'
 							}
@@ -86,7 +86,7 @@ const Landing = () => {
 						<div className={styles.timeCreated}>16시간 전</div>
 					</div>
 					<div className={styles.announcementBox}>
-						<div className={styles.mainAnnouncment}>
+						<div className={styles.mainAnnouncement}>
 							{
 								'오래 함께할 분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일 일정'
 							}
@@ -99,7 +99,7 @@ const Landing = () => {
 						<div className={styles.timeCreated}>1일 전</div>
 					</div>
 					<div className={styles.announcementBox}>
-						<div className={styles.mainAnnouncment}>
+						<div className={styles.mainAnnouncement}>
 							{
 								'[장기계약] 오래 함께하실분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일...'
 							}
@@ -112,7 +112,7 @@ const Landing = () => {
 						<div className={styles.timeCreated}>16시간 전</div>
 					</div>
 					<div className={styles.announcementBox}>
-						<div className={styles.mainAnnouncment}>
+						<div className={styles.mainAnnouncement}>
 							{
 								'오래 함께할 분 / 백송홀딩스-아시아드CC 부산오픈 / 8월말 / 3박4일 일정'
 							}
