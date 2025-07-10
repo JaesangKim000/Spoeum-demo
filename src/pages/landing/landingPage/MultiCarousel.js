@@ -18,10 +18,25 @@ const MultiCarousel = () => {
 	}, [])
 
 	useEffect(() => {
-		measureCenterCard()
+		// 최초 마운트 시 한 번만 실행
+		const timer = setTimeout(() => {
+			measureCenterCard()
+		}, 0)
+
+		let observer
+		if (centerProfileCardRef.current && 'ResizeObserver' in window) {
+			observer = new window.ResizeObserver(measureCenterCard)
+			observer.observe(centerProfileCardRef.current)
+		}
+
 		window.addEventListener('resize', measureCenterCard)
+
 		return () => {
+			clearTimeout(timer)
 			window.removeEventListener('resize', measureCenterCard)
+			if (observer && centerProfileCardRef.current) {
+				observer.unobserve(centerProfileCardRef.current)
+			}
 		}
 	}, [measureCenterCard])
 
