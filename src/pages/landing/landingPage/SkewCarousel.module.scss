@@ -1,5 +1,5 @@
 .skewCarouselContainer {
-	width: fit-content;
+	width: 100%;
 	height: 370px;
 	display: flex;
 	gap: 16px;
@@ -186,4 +186,25 @@
 	top: 50%;
 	transform: translateY(-50%);
 	z-index: 2;
+}
+
+.carouselDots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 60px;
+	gap: 8px;
+}
+
+.carouselDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #d3d3d3;
+	display: inline-block;
+	transition: background 0.2s;
+}
+
+.activeDot {
+	background: #1b1b1b;
 }

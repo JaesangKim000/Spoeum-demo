@@ -211,7 +211,7 @@ const SkewCarousel = () => {
 					<div
 						className={styles.skewCarouselContainer}
 						onTouchStart={handleTouchStart}
-						onTouchMove={handleTouchMove}
+						onTouchMove={handleMouseMove}
 						onTouchEnd={handleTouchEnd}
 						onMouseDown={handleMouseDown}
 						onMouseMove={handleMouseMove}
@@ -221,27 +221,20 @@ const SkewCarousel = () => {
 						<div
 							className={styles.mobileCardWrapper}
 							style={{ position: 'relative', width: '100%', height: '100%' }}>
-							{/* <button
-								onClick={moveLeft}
-								disabled={!canGoPrev}
-								className={styles.arrowBtn + ' ' + styles.mobileArrowLeft}>
-								&lt;
-							</button> */}
 							{renderMobileCards()}
-							{/* <button
-								onClick={moveRight}
-								disabled={!canGoNext}
-								className={styles.arrowBtn + ' ' + styles.mobileArrowRight}>
-								&gt;
-							</button> */}
 						</div>
 					</div>
-					{/* 진행 바 */}
-					<div className={styles.carouselProgress}>
-						<div
-							className={styles.carouselProgressBar}
-							style={{ width: `${progressPercent}%` }}
-						/>
+					{/* dot pagination */}
+					<div className={styles.carouselDots}>
+						{reviewData.map((_, idx) => (
+							<span
+								key={idx}
+								className={
+									styles.carouselDot +
+									(idx === currentIdx ? ' ' + styles.activeDot : '')
+								}
+							/>
+						))}
 					</div>
 				</>
 			) : (
