@@ -186,8 +186,19 @@ const Landing = () => {
 					<span>스포이음으로 매칭에 성공한</span>
 					<span>프로와 캐디의 후기를 확인하세요!</span>
 				</div>
+				<SkewCarousel />
 			</div>
-			<SkewCarousel />
+			<div className={styles.offerWrapper}>
+				<img src="/images/mapImage.png" className={styles.offerImage} />
+				<div className={styles.offerMain}>
+					<span>최적의 파트너와 함께, 필드 위</span>
+					<span>새로운 역사를 만들 준비 되셨나요?</span>
+				</div>
+				<button className={styles.offerButton}>
+					지금 바로 매칭하러 가기
+					<ChevronRightIcon className={styles.ChevronRightIcon} />
+				</button>
+			</div>
 		</div>
 	)
 }
