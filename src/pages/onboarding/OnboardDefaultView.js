@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { TourSection } from '../../components/TourSection'
 import { uploadS3, useAuthStatus } from '../../utils'
 import axios from 'axios'
@@ -81,6 +81,10 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 		setToursCheckedByChild(selectedIds)
 	}
 
+	useEffect(() => {
+		sessionStorage.setItem('OnboardSelectedTourList', JSON.stringify(toursCheckedByChild))
+	}, [toursCheckedByChild])
+
 	return (
 		<div className="Onboard-default-container">
 			<div className="header">
@@ -136,7 +140,6 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 				</Link>
 				<Link
 					to="/onboarding2"
-					state={{ selectedTourIds: toursCheckedByChild }}
 					className={`next ${isNextButtonDisabled ? 'disabled-next' : ''}`}
 					onClick={(e) => {
 						if (isNextButtonDisabled) {

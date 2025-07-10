@@ -60,6 +60,8 @@ import {
 	PaymentView,
 	OneInquiryDetailView,
 	OnboardDefaultView,
+	JobPostFirstPageView,
+	JobPostSecondPageView,
 } from './pages'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -96,6 +98,14 @@ function APP() {
 					<Route
 						path="/test/OnboardDefaultView"
 						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFirstPageView"
+						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostSecondPageView"
+						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
