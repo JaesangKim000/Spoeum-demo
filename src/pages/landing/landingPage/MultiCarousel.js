@@ -66,7 +66,7 @@ const MultiCarousel = () => {
 	return (
 		<div className={styles.carouselWrapper}>
 			<div className={styles.centerEmphasize} style={{ width: emphasizeWidth }} />
-			<div className={styles.centerButton} style={{ width: emphasizeWidth }}>
+			<div className={styles.centerButton} style={{ width: centerCardWidth }}>
 				제안하기
 			</div>
 
