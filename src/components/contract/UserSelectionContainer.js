@@ -10,7 +10,7 @@ const TourRegion = {
 
 const Gender = {
 	MALE: 'MALE',
-	FEMALE: 'FEMESSL',
+	FEMALE: 'FEMALE',
 }
 
 export const UserSelectionContainer = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
