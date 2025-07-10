@@ -83,6 +83,17 @@ const SignupVerificationForm = () => {
 
 		const cleanedPhoneNumber = phoneNumber.replace(/-/g, '')
 
+		// businessLicense가 빈 객체이거나 null/undefined인 경우 빈 문자열로 변환
+		const businessLicenseValue =
+			dataFromPrev.businessLicense &&
+			typeof dataFromPrev.businessLicense === 'object' &&
+			Object.keys(dataFromPrev.businessLicense).length === 0
+				? ''
+				: (dataFromPrev.businessLicense ?? '')
+
+		// membershipNumber가 verified가 아니면 빈 문자열로 설정
+		const membershipNumberValue = verifiedStatus === 'verified' ? data.memberNumber : undefined
+
 		const finalSubmissionData = {
 			name: data.name,
 			firstName: dataFromPrev.firstname,
@@ -95,10 +106,10 @@ const SignupVerificationForm = () => {
 			userType: 'tourPro',
 			profileType: 'unknown',
 			tourType: data.association,
-			fullMembershipNumber: data.memberNumber,
+			fullMembershipNumber: membershipNumberValue,
 			mainSponser: dataFromPrev.mainSponser?.label ?? '',
 			agencyName: dataFromPrev.agency?.label ?? '',
-			businessLicense: dataFromPrev.businessLicense ?? '',
+			businessLicense: businessLicenseValue,
 		}
 		console.log('최종데이터 : ', finalSubmissionData)
 
