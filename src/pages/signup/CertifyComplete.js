@@ -38,7 +38,7 @@ const CertifyComplete = () => {
 		}
 		const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
 
-		const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
+		// const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
 
 		console.log('백엔드 API 호출 준비:', { tokenVersionId, encData })
 
