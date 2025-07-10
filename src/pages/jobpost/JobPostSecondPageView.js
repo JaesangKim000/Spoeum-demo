@@ -87,8 +87,13 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 							<Link to="/test/JobPostFirstPageView">
 								<div className="before">이전</div>
 							</Link>
-							<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-								<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
 									다음
 								</div>
 							</Link>
@@ -112,8 +117,13 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 							<Link to="/test/JobPostFirstPageView">
 								<div className="before">이전</div>
 							</Link>
-							<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-								<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
 									다음
 								</div>
 							</Link>
@@ -137,8 +147,13 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 							<Link to="/" onClick={handleLaterButtonClick}>
 								<div className="skip">다음에 할게요</div>
 							</Link>
-							<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-								<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
 									다음
 								</div>
 							</Link>
