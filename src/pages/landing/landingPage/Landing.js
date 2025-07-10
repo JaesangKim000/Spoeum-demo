@@ -8,6 +8,7 @@ import { ClockIcon } from '@heroicons/react/24/solid'
 import { ArrowsPointingOutIcon } from '@heroicons/react/24/solid'
 import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/solid'
 import { useRef, useState, useEffect } from 'react'
+import SkewCarousel from './SkewCarousel'
 
 const Landing = () => {
 	const darkContainerTitleRef = useRef(null)
@@ -179,6 +180,14 @@ const Landing = () => {
 					</div>
 				</div>
 			</div>
+			<div className={styles.reviewWrapper}>
+				<img src="/images/chatImage.png" className={styles.chatImage} />
+				<div className={styles.reviewDetail}>
+					<span>스포이음으로 매칭에 성공한</span>
+					<span>프로와 캐디의 후기를 확인하세요!</span>
+				</div>
+			</div>
+			<SkewCarousel />
 		</div>
 	)
 }

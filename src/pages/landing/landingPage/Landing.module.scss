@@ -499,3 +499,41 @@
 		/* 중간: 완전히 투명 */ rgba(255, 255, 255, 0.24) 81.02% /* 끝: 다시 약간 불투명한 흰색 */
 	);
 }
+
+.reviewWrapper {
+	margin-top: 100px;
+	display: flex;
+	flex-direction: column;
+	width: fit-content;
+	height: fit-content;
+	box-sizing: border-box;
+	align-items: center;
+}
+
+.chatImage {
+	width: 64px;
+	height: 64px;
+	background-color: transparent;
+}
+
+.reviewDetail {
+	background-color: #0000000a;
+	border-radius: 16px;
+	padding-top: 24px;
+	padding-bottom: 24px;
+	font-weight: 700;
+	font-size: 32px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-left: 32px;
+	padding-right: 32px;
+	gap: 12px;
+	margin-top: 24px;
+	margin-bottom: 80px;
+
+	span {
+		line-height: 32px;
+		height: 32px;
+	}
+}
