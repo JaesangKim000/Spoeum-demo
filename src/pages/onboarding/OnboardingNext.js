@@ -1,11 +1,11 @@
 import React from 'react'
-import styles from './Onboarding2.module.scss'
+import styles from './OnboardingNext.module.scss'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import Overseas from './Components/Overseas'
 
-const Onboarding2 = () => {
+const OnboardingNext = () => {
 	const {
 		control,
 		handleSubmit,
@@ -122,4 +122,4 @@ const Onboarding2 = () => {
 	)
 }
 
-export default Onboarding2
+export default OnboardingNext
