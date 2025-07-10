@@ -19,57 +19,58 @@ const randomCheckMemNum = async () => {
 const checkMemberNumberApI = async (association, memberNumber) => {
 	// 백엔드 연동
 	console.log(`Checking member number : ${memberNumber}`)
-	const result = await randomCheckMemNum() // 백엔드 연동 없는 함수
+	// const result = await randomCheckMemNum() // 백엔드 연동 없는 함수
 
 	console.log('sending data to server :', association, memberNumber)
 
 	// @@ 백엔드 연동 부분 / 연동은 성공적이나 서버에 있는 값을 몰라 항상 인증 실패함
-	// try {
-	// 	const response = await axios.post('http://15.164.255.185:3001/api/users/verify-member', {
-	// 		association: association,
-	// 		membershipNumber: memberNumber,
-	// 	})
+	try {
+		const response = await axios.post('http://15.164.255.185:3001/api/users/verify-member', {
+			association: association,
+			membershipNumber: memberNumber,
+		})
 
-	// 	const result = response.data
+		const result = response.data
 
-	// 	if (result.status === 'ok') {
-	// 		return { success: true, message: '인증이 완료되었어요' }
-	// 	} else if (result.status === 'not_found') {
-	// 		return {
-	// 			success: false,
-	// 			message: '등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요',
-	// 		}
-	// 	} else {
-	// 		// Handle any other unexpected statuses from the backend
-	// 		return {
-	// 			success: false,
-	// 			message: '회원번호 확인 중 예상치 못한 오류가 발생했어요. 다시 시도해주세요.',
-	// 		}
-	// 	}
-	// } catch (error) {
-	// 	console.error('Error during member number verification:', error)
-	// 	let errorMessage = '서버와 통신 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.'
-	// 	if (error.response && error.response.data && error.response.data.message) {
-	// 		// If the backend sends a specific error message in its response
-	// 		errorMessage = error.response.data.message
-	// 	}
-	// 	return {
-	// 		success: false,
-	// 		message: '에러 발생!',
-	// 	}
-	// }
-
-	if (result) {
-		return { success: true, message: '인증이 완료되었어요' }
-	} else {
+		if (result.status === 'ok') {
+			return { success: true, message: '인증이 완료되었어요' }
+		} else if (result.status === 'not_found') {
+			return {
+				success: false,
+				message: '등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요',
+			}
+		} else {
+			// Handle any other unexpected statuses from the backend
+			return {
+				success: false,
+				message: '회원번호 확인 중 예상치 못한 오류가 발생했어요. 다시 시도해주세요.',
+			}
+		}
+	} catch (error) {
+		console.error('Error during member number verification:', error)
+		let errorMessage = '서버와 통신 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.'
+		if (error.response && error.response.data && error.response.data.message) {
+			// If the backend sends a specific error message in its response
+			errorMessage = error.response.data.message
+		}
 		return {
 			success: false,
-			message: '등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요',
+			message: '에러 발생!',
 		}
 	}
+
+	// if (result) {
+	// 	return { success: true, message: '인증이 완료되었어요' }
+	// } else {
+	// 	return {
+	// 		success: false,
+	// 		message: '등록된 회원번호가 아니에요. 관리자 승인 후 가입이 완료되요',
+	// 	}
+	// }
 }
 
 const MembershipNumber = ({
+	setSubmitType,
 	verifiedStatus,
 	association,
 	memberNumberValue,
@@ -261,6 +262,7 @@ const MembershipNumber = ({
 						</button>
 						<button
 							className={styles.next}
+							onClick={() => setSubmitType(1)}
 							type="submit" // <-- 이 버튼을 클릭하면 상위 <form>이 제출됩니다.
 							// 모든 필수 조건 충족 시에만 버튼 활성화
 							disabled={

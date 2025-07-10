@@ -18,11 +18,44 @@ const returnURL = 'http://localhost:3000/certify/complete'
 
 const SignupVerificationForm = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
+	const [submitType, setSubmitType] = useState(0)
 	const [isModalOpened, setIsModalOpened] = useState(false)
 	const location = useLocation()
-	const dataFromPrev = location.state
+	const [dataFromPrev, setDataFromPrev] = useState(null)
+	const [niceVerifiedUserInfo, setNiceVerifiedUserInfo] = useState(null)
 	const navigate = useNavigate()
 	const [auth, onChangeAuth] = useAuthStatus()
+
+	useEffect(() => {
+		// 1. 'signupFormData'라는 키로 세션 스토리지에서 데이터를 가져옵니다.
+		// 데이터가 없으면 null을 반환합니다.
+		const storedData = sessionStorage.getItem('SignupFirstData')
+
+		if (storedData) {
+			// 2. 가져온 데이터는 JSON 문자열 형태이므로,
+			// JSON.parse()를 사용해서 원래의 JavaScript 객체 형태로 변환합니다.
+			try {
+				const parsedData = JSON.parse(storedData)
+				setDataFromPrev(parsedData)
+				console.log('세션 스토리지에서 불러온 데이터:', parsedData)
+
+				// 3. (선택 사항) 데이터를 한 번 사용한 후 세션 스토리지에서 삭제합니다.
+				// 이렇게 하면 사용자가 뒤로 갔다가 다시 이 페이지로 왔을 때
+				// 이전 단계의 데이터가 남아있지 않게 되어 데이터 중복이나 오류를 방지할 수 있습니다.
+				// 필요에 따라 이 줄의 주석을 해제하세요.
+				// sessionStorage.removeItem('signupFormData');
+			} catch (e) {
+				console.error('세션 스토리지 데이터 파싱 오류:', e)
+				// 오류 발생 시 데이터 초기화 또는 에러 처리
+				setDataFromPrev(null)
+			}
+		} else {
+			console.log('세션 스토리지에 signupFormData가 없습니다.')
+			// 데이터가 없는 경우의 처리 (예: 이전 페이지로 리다이렉트)
+			// history.push('/signup/tour-pro'); // 또는 navigate('/');
+		}
+	}, []) // 이펙트는 컴포넌트가 처음 마운트될 때 한 번만 실행됩니다.
+
 	const {
 		control,
 		handleSubmit,
@@ -42,13 +75,24 @@ const SignupVerificationForm = () => {
 		},
 	})
 
-	const onSubmitFinalData = async (data) => {
+	const onSubmitFinalData = async (data, typeNum) => {
 		console.log('Final Form Data :', data)
 
 		const phoneNumber = data.phoneNumber
 		console.log(dataFromPrev.businessLicense)
 
 		const cleanedPhoneNumber = phoneNumber.replace(/-/g, '')
+
+		// businessLicense가 빈 객체이거나 null/undefined인 경우 빈 문자열로 변환
+		const businessLicenseValue =
+			dataFromPrev.businessLicense &&
+			typeof dataFromPrev.businessLicense === 'object' &&
+			Object.keys(dataFromPrev.businessLicense).length === 0
+				? ''
+				: (dataFromPrev.businessLicense ?? '')
+
+		// membershipNumber가 verified가 아니면 빈 문자열로 설정
+		const membershipNumberValue = verifiedStatus === 'verified' ? data.memberNumber : undefined
 
 		const finalSubmissionData = {
 			name: data.name,
@@ -62,10 +106,10 @@ const SignupVerificationForm = () => {
 			userType: 'tourPro',
 			profileType: 'unknown',
 			tourType: data.association,
-			fullMembershipNumber: data.memberNumber,
+			fullMembershipNumber: membershipNumberValue,
 			mainSponser: dataFromPrev.mainSponser?.label ?? '',
 			agencyName: dataFromPrev.agency?.label ?? '',
-			businessLicense: dataFromPrev.businessLicense ?? '',
+			businessLicense: businessLicenseValue,
 		}
 		console.log('최종데이터 : ', finalSubmissionData)
 
@@ -83,50 +127,56 @@ const SignupVerificationForm = () => {
 			// alert('회원가입 성공!') // 사용자에게 성공 알림
 			// 성공 후 다음 페이지로 이동 (예: 로그인 페이지 또는 성공 메시지 페이지)
 			// navigate('/signup/success'); // 실제 경로로 변경
+			console.log(typeNum)
+			if (typeNum === 1) {
+				try {
+					const signInResponse = await axios.post(`${API_ENDPOINT}/auth/signin`, {
+						email: dataFromPrev.email,
+						password: dataFromPrev.password,
+					})
+					console.log('자동 로그인 시도중')
+					console.log(signInResponse.data.user)
 
-			try {
-				const signInResponse = await axios.post(`${API_ENDPOINT}/auth/signin`, {
-					email: dataFromPrev.email,
-					password: dataFromPrev.password,
-				})
-				console.log(signInResponse.data.user)
+					onChangeAuth(JSON.stringify(signInResponse.data.user))
+					navigate('/')
 
-				onChangeAuth(JSON.stringify(signInResponse.data.user))
-				navigate('/')
+					/////
 
-				/////
+					// const result = await response.json()
 
-				// const result = await response.json()
+					// if (result.success === false) {
+					// 	throw new Error('로그인 실패')
+					// } else {
+					// 	onChangeAuth(JSON.stringify(result.user))
+					// 	navigate('/matching')
+					// }
 
-				// if (result.success === false) {
-				// 	throw new Error('로그인 실패')
-				// } else {
-				// 	onChangeAuth(JSON.stringify(result.user))
-				// 	navigate('/matching')
-				// }
+					///
+				} catch (signInError) {
+					console.error('자동 로그인 중 에러 발생:', signInError)
 
-				///
-			} catch (signInError) {
-				console.error('자동 로그인 중 에러 발생:', signInError)
-
-				if (signInError.response) {
-					// The request was made and the server responded with a status code
-					// that falls out of the range of 2xx
-					console.error('자동 로그인 응답 데이터:', signInError.response.data)
-					console.error('자동 로그인 응답 상태:', signInError.response.status)
-					// You could also alert the user about the sign-in failure,
-					// but since registration just succeeded, you might decide to
-					// handle this more subtly (e.g., redirect to login page with a message).
-					// alert(`자동 로그인 실패: ${signInError.response.data.message || '알 수 없는 오류'}`);
-				} else if (signInError.request) {
-					// The request was made but no response was received
-					console.error('자동 로그인 응답을 받지 못했습니다:', signInError.request)
-					// alert('자동 로그인 네트워크 오류: 서버에 연결할 수 없습니다.');
-				} else {
-					// Something happened in setting up the request that triggered an Error
-					console.error('자동 로그인 요청 설정 오류:', signInError.message)
-					// alert('자동 로그인 처리 중 오류가 발생했습니다.');
+					if (signInError.response) {
+						// The request was made and the server responded with a status code
+						// that falls out of the range of 2xx
+						console.error('자동 로그인 응답 데이터:', signInError.response.data)
+						console.error('자동 로그인 응답 상태:', signInError.response.status)
+						// You could also alert the user about the sign-in failure,
+						// but since registration just succeeded, you might decide to
+						// handle this more subtly (e.g., redirect to login page with a message).
+						// alert(`자동 로그인 실패: ${signInError.response.data.message || '알 수 없는 오류'}`);
+					} else if (signInError.request) {
+						// The request was made but no response was received
+						console.error('자동 로그인 응답을 받지 못했습니다:', signInError.request)
+						// alert('자동 로그인 네트워크 오류: 서버에 연결할 수 없습니다.');
+					} else {
+						// Something happened in setting up the request that triggered an Error
+						console.error('자동 로그인 요청 설정 오류:', signInError.message)
+						// alert('자동 로그인 처리 중 오류가 발생했습니다.');
+					}
 				}
+			} else if (typeNum === 2) {
+				console.log('랜딩페이지로')
+				navigate('/')
 			}
 		} catch (error) {
 			console.error('API 요청 실패:', error)
@@ -167,7 +217,9 @@ const SignupVerificationForm = () => {
 
 	return (
 		<div className={styles.container}>
-			<form className={styles.mainForm} onSubmit={handleSubmit(onSubmitFinalData)}>
+			<form
+				className={styles.mainForm}
+				onSubmit={handleSubmit((data) => onSubmitFinalData(data, 1))}>
 				<div className={styles.title}>투어프로 회원가입</div>
 				<ToggleButtonGroupController
 					control={control}
@@ -180,6 +232,7 @@ const SignupVerificationForm = () => {
 					onVerificationSuccess={handleVerificationSuccess}
 					certification={() => certificationNice(returnURL)}></SelfVerification>
 				<MembershipNumber
+					setSubmitType={setSubmitType}
 					verifiedStatus={verifiedStatus}
 					association={association}
 					memberNumberValue={memberNumberValue}
@@ -192,8 +245,11 @@ const SignupVerificationForm = () => {
 					setValue={setValue}></MembershipNumber>
 				{/* MembershipNumber 내부에 제출 버튼이 있으므로 여기에는 따로 버튼을 두지 않습니다. */}
 				<RegisterNoticeModal
+					setSubmitType={setSubmitType}
 					isOpen={isModalOpened}
-					changeIsModalOpened={setIsModalOpened}></RegisterNoticeModal>
+					changeIsModalOpened={setIsModalOpened}
+					onFormSubmit={handleSubmit} // react-hook-form의 handleSubmit
+					onFinalDataSubmit={onSubmitFinalData}></RegisterNoticeModal>
 			</form>
 
 			<div>
