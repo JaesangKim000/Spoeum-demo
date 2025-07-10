@@ -3,23 +3,27 @@
 	height: 370px;
 	display: flex;
 	gap: 16px;
+	justify-content: center;
+	align-items: center;
+	perspective: 800px;
 }
 
 .left1 {
-	width: 346px;
+	width: 320px;
 	height: 370px;
-	transform: skewX(-8deg);
+	transform: rotateY(18deg);
 	padding: 16px;
 	box-sizing: border-box;
 	border: 1px solid #1b1b1b;
 	display: flex;
 	flex-direction: column;
+	margin-right: 32px;
 }
 
 .left2 {
 	width: 313px;
 	height: 338px;
-	transform: skewX(-5deg);
+	transform: rotateY(9deg);
 	padding: 16px;
 	box-sizing: border-box;
 	border: 1px solid #1b1b1b;
@@ -29,18 +33,19 @@
 
 .center {
 	width: 288px;
-	height: 312px;
+	height: 328px;
 	padding: 16px;
 	box-sizing: border-box;
 	border: 1px solid #1b1b1b;
 	display: flex;
 	flex-direction: column;
+	/* 3D 효과 없음 */
 }
 
 .right2 {
 	width: 313px;
 	height: 338px;
-	transform: skewX(5deg);
+	transform: rotateY(-9deg);
 	padding: 16px;
 	box-sizing: border-box;
 	border: 1px solid #1b1b1b;
@@ -49,14 +54,15 @@
 }
 
 .right1 {
-	width: 346px;
+	width: 320px;
 	height: 370px;
-	transform: skewX(8deg);
+	transform: rotateY(-18deg);
 	padding: 16px;
 	box-sizing: border-box;
 	border: 1px solid #1b1b1b;
 	display: flex;
 	flex-direction: column;
+	margin-left: 32px;
 }
 
 .reviewHeader {
