@@ -31,6 +31,11 @@
 // pretendard variants
 
 @font-face {
+	font-family: Pretendard-Regular;
+	src: url('../fonts/Pretendard-Regular.otf') format('opentype');
+}
+
+@font-face {
 	font-family: 'Pretendard'; // 모든 굵기에 동일한 패밀리 이름 사용 (핵심!)
 	font-weight: 100; // Thin
 	font-display: swap; // 폰트 로딩 최적화
