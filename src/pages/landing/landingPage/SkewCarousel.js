@@ -84,13 +84,13 @@ const SkewCarousel = () => {
 								&lt;
 							</button>
 							<div key={reviewData[currentIdx].id} className={styles.mobileCard}>
-								<span className={styles.reviewHeader}>
+								<span className={styles.mobileReviewHeader}>
 									{reviewData[currentIdx].header}
 								</span>
-								<div className={styles.reviewBody}>
+								<div className={styles.mobileReviewBody}>
 									{reviewData[currentIdx].body}
 								</div>
-								<div className={styles.reviewBottom}>
+								<div className={styles.mobileReviewBottom}>
 									<span>{reviewData[currentIdx].name}</span>
 									<span>{reviewData[currentIdx].where}</span>
 								</div>
@@ -127,7 +127,7 @@ const SkewCarousel = () => {
 								<div className={styles.reviewBody}>{body}</div>
 								<div className={styles.reviewBottom}>
 									<span>{name}</span>
-									<span>{where}</span>
+									<span className={styles.reviewWhere}>{where}</span>
 								</div>
 							</div>
 						)
