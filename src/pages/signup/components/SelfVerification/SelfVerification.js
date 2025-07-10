@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import styles from './SelfVerification.module.scss'
 import InformationDisplay from '../../../../components/InformationDisplay/InformationDisplay'
+import { useCallback, useEffect } from 'react'
 
 const randomCheckVerification = async () => {
 	// 백엔드 연동 없이 사용할 함수
@@ -25,27 +26,74 @@ const SelfVerification = ({
 	const [message, setMessage] = useState('')
 	const verifiedStatusClassname = styles[verifiedStatus]
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
-	// 상태 관리를 굳이 부모 컴포넌트에서 할 필요 없음 -> form 사용
+
+	// Handler for messages received from the popup window
+	const handleMessageFromPopup = useCallback(
+		(event) => {
+			// IMPORTANT: Validate the origin for security!
+			// This should match the exact domain of your parent page (where SelfVerification is rendered).
+			// For local development, it might be 'http://localhost:3000'.
+			// For production, it must be 'https://your-actual-domain.com'.
+			// The popup (CertifyComplete.jsx) sends with window.location.origin.
+			if (event.origin !== window.location.origin) {
+				console.warn('Message received from unknown origin:', event.origin)
+				return // Ignore messages from untrusted origins
+			}
+
+			// Check if it's the specific message type from your Nice certification complete page
+			if (event.data && event.data.type === 'niceCertificationFinalResult') {
+				const { status, message: popupMessage, userInfo } = event.data
+
+				if (status === 'success') {
+					console.log('Nice 본인인증 최종 성공! 받은 데이터:', userInfo)
+					const newInfo = {
+						name: userInfo.name,
+						phoneNumber: userInfo.phoneNumber, // Ensure this matches your backend's field name (phone vs phoneNumber)
+					}
+					setInfo(newInfo) // Update local state for display
+					changeVerifiedStatus('success') // Update status in parent for UI logic
+					setMessage('본인인증에 성공했습니다.') // Display success message
+					onVerificationSuccess(newInfo) // Callback to parent to fill form fields
+				} else {
+					console.error('Nice 본인인증 최종 실패:', popupMessage)
+					setInfo({ name: '', phoneNumber: '' }) // Clear info on failure
+					changeVerifiedStatus('failed') // Update status in parent
+					setMessage(`본인인증에 실패했어요: ${popupMessage}`) // Display failure message
+				}
+			}
+		},
+		[changeVerifiedStatus, onVerificationSuccess],
+	) // Dependencies for useCallback
+
+	// Effect hook to add and remove the message event listener
+	useEffect(() => {
+		window.addEventListener('message', handleMessageFromPopup)
+
+		// Cleanup function: remove the event listener when the component unmounts
+		return () => {
+			window.removeEventListener('message', handleMessageFromPopup)
+		}
+	}, [handleMessageFromPopup]) // Re-run effect if handleMessageFromPopup changes
 
 	const handleVerificationNice = async () => {
 		try {
 			const returnURL = 'http://localhost:3000/certify/complete'
 			console.log('시도중')
-			const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
+			await certification(returnURL) // 나중에 백엔드 연동할 부분
 			// const result = await randomCheckVerification()
 
-			if (result.success) {
-				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
-				setInfo(newInfo)
-				changeVerifiedStatus('success')
-				setMessage('본인인증에 성공했습니다')
-				onVerificationSuccess(newInfo)
-				console.log('성공')
-			} else {
-				setInfo({ classNameame: '', phoneNumber: '' })
-				changeVerifiedStatus('failed')
-				setMessage('본인인증에 실패했어요')
-			}
+			// if (result.success) {
+			// 	const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
+			// 	setInfo(newInfo)
+			// 	changeVerifiedStatus('success')
+			// 	setMessage('본인인증에 성공했습니다')
+			// 	onVerificationSuccess(newInfo)
+			// 	console.log('성공')
+			// } else {
+			// 	setInfo({ classNameame: '', phoneNumber: '' })
+			// 	changeVerifiedStatus('failed')
+			// 	setMessage('본인인증에 실패했어요')
+			// }
 		} catch (error) {
 			setInfo({ name: '', phoneNumber: '' })
 			changeVerifiedStatus('failed')
@@ -54,32 +102,32 @@ const SelfVerification = ({
 		}
 	}
 
-	const handleVerificationTemp = async () => {
-		try {
-			const returnURL = 'http://localhost:3000/certify/complete'
-			console.log('시도중')
-			// const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
-			const result = await randomCheckVerification()
+	// const handleVerificationTemp = async () => {
+	// 	try {
+	// 		const returnURL = 'http://localhost:3000/certify/complete'
+	// 		console.log('시도중')
+	// 		// const result = await certification(returnURL) // 나중에 백엔드 연동할 부분
+	// 		const result = await randomCheckVerification()
 
-			if (result.success) {
-				const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
-				setInfo(newInfo)
-				changeVerifiedStatus('success')
-				setMessage('본인인증에 성공했습니다')
-				onVerificationSuccess(newInfo)
-				console.log('성공')
-			} else {
-				setInfo({ classNameame: '', phoneNumber: '' })
-				changeVerifiedStatus('failed')
-				setMessage('본인인증에 실패했어요')
-			}
-		} catch (error) {
-			setInfo({ name: '', phoneNumber: '' })
-			changeVerifiedStatus('failed')
-			setMessage('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
-			console.error('인증 오류:', error)
-		}
-	}
+	// 		if (result.success) {
+	// 			const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
+	// 			setInfo(newInfo)
+	// 			changeVerifiedStatus('success')
+	// 			setMessage('본인인증에 성공했습니다')
+	// 			onVerificationSuccess(newInfo)
+	// 			console.log('성공')
+	// 		} else {
+	// 			setInfo({ classNameame: '', phoneNumber: '' })
+	// 			changeVerifiedStatus('failed')
+	// 			setMessage('본인인증에 실패했어요')
+	// 		}
+	// 	} catch (error) {
+	// 		setInfo({ name: '', phoneNumber: '' })
+	// 		changeVerifiedStatus('failed')
+	// 		setMessage('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
+	// 		console.error('인증 오류:', error)
+	// 	}
+	// }
 
 	const infoList = [
 		{ label: '이름', value: info.name },
@@ -90,19 +138,16 @@ const SelfVerification = ({
 		<>
 			<div className={styles.selfAuthBox}>
 				본인인증
-				<button
-					className={styles.selfAuth}
-					type="button"
-					onClick={() => handleVerificationNice()}>
+				<button className={styles.selfAuth} type="button" onClick={handleVerificationNice}>
 					인증하기
 				</button>
 			</div>
-			<button
+			{/* <button
 				className={styles.selfAuth}
 				type="button"
 				onClick={() => handleVerificationTemp()}>
 				넘어가기
-			</button>
+			</button> */}
 			<div className={`${verifiedStatusClassname}`}>{message}</div>
 			<div className={`${styles.flexCol} ${verifiedStatus === 'success' ? '' : styles.none}`}>
 				<InformationDisplay infoList={infoList}></InformationDisplay>
