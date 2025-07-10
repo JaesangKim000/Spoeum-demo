@@ -1,9 +1,11 @@
 import React from 'react'
 import './layout.scss'
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 import { UserCircleIcon } from '@heroicons/react/24/solid'
+import { navigateWithSession } from '../utils/navigateWithSession'
+import { sessionData } from '../utils/sessionData'
 
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -27,18 +29,34 @@ export const MainSidebar = ({ ...props }) => {
 				</div>
 			</div>
 			<div className="menu-box">
-				<Link to="/home" className="option">
+				<div
+					className="option"
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
 					<span>🏠</span> 홈
-				</Link>
-				<Link to="/notices" className="option">
+				</div>
+				<span
+					className="option"
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
 					<span>📋</span> 공고관리
-				</Link>
-				<Link to="/proposals" className="option">
+				</span>
+				<span
+					className="option"
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
 					<span>✉️</span> 제안관리
-				</Link>
-				<Link to="/contracts" className="option">
+				</span>
+				<span
+					className="option"
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
 					<span>🔍</span> 계약 및 정산
-				</Link>
+				</span>
 			</div>
 			<div className="under-box">밑에 위치할 버튼입니다</div>
 		</div>

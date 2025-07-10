@@ -9,11 +9,15 @@ import { HomeCalendar } from './components/HomeCalendar'
 import { UpcomingList } from './components/UpcomingList'
 import dayjs from 'dayjs'
 
-export const Home = ({ API_ENDPOINT, ...props }) => {
+export const Home = ({ ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [selectedMenu, setSelectedMenu] = useState('전체')
 	const [tours, setTours] = useState([])
 	const today = dayjs().format('YYYY-MM-DD')
+	console.log('auth:', auth)
+	if (auth.state !== 'loaded' || !auth.isAuthentication) {
+		return <div>로그인 필요</div>
+	}
 	const tournaments = [
 		{
 			id: 1,
@@ -31,7 +35,6 @@ export const Home = ({ API_ENDPOINT, ...props }) => {
 			status: 'recruiting',
 			label: '인재탐색 >',
 		},
-		// ...
 	]
 	return (
 		<div className="homeview-wrapper">
@@ -57,7 +60,7 @@ export const Home = ({ API_ENDPOINT, ...props }) => {
 					<div classname="tournament-info">
 						<img className="caddy-img" />
 						<div className="info-content">
-							<p className="description">안녕하세요 이경영입니다 영차~</p>
+							<p className="description">안녕하세요 이경영입니다</p>
 							<div className="meta">
 								<span className="name">이경영</span>
 								<span className="contract-type">단기계약</span>

@@ -12,6 +12,9 @@
 	width: 102px !important; // 원하는 크기로 조정
 	height: auto; // 비율 유지
 	object-fit: contain;
+	&:hover {
+		cursor: pointer;
+	}
 }
 
 .header-brand {
@@ -21,17 +24,19 @@
 	padding-left: 1rem !important;
 	padding-right: 1rem !important;
 	margin: 0 !important;
+	&:hover {
+		cursor: pointer;
+	}
 }
 .buttonBox {
 	display: flex !important;
 	column-gap: 8px !important;
 }
-.buttonBox .btn {
+.btn-gray {
 	display: flex !important;
 	justify-content: center !important;
 	width: fit-content !important;
-	padding: 8px !important;
-	margin-right: 1rem !important;
+	padding: 10px 16px 10px 16px !important;
 	border: none !important;
 	border-radius: 4px !important;
 	font-family: Pretendard-Regular !important;
@@ -40,7 +45,14 @@
 	font-size: 12px !important;
 	line-height: normal !important;
 	letter-spacing: normal !important;
+	background-color: #00000012 !important;
+	color: #1b1b1b !important;
+	white-space: nowrap !important;
 }
+.btn-gray:hover {
+	cursor: pointer !important;
+}
+
 .btn-green {
 	display: flex;
 	justify-content: center;
@@ -58,9 +70,10 @@
 	background-color: #085e4b;
 	color: white;
 	&:hover {
-		color: white;
+		cursor: pointer;
 	}
 }
+
 .btn-black {
 	display: flex;
 	justify-content: center;
@@ -79,7 +92,7 @@
 	background-color: #000000;
 	color: white;
 	&:hover {
-		color: white;
+		cursor: pointer;
 	}
 }
 
@@ -107,69 +120,78 @@
 	width: 280px;
 	background-color: white;
 	border-right: 1px solid #ececec;
+}
+.profile-box {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 280px;
+	padding: 24px;
+	gap: 16px;
+	flex-direction: column;
+	border-bottom: 1px solid #ececec;
+}
+.profile-info {
+}
 
-	.profile-box {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		width: 280px;
-		padding: 24px;
-		gap: 16px;
-		flex-direction: column;
-		border-bottom: 1px solid #ececec;
-	}
-	.profile-info {
-	}
-
-	.switchbox {
+.switchbox {
+	display: flex;
+	width: 100%;
+	.switch {
 		display: flex;
 		width: 100%;
-		.switch {
-			display: flex;
-			width: 100%;
-		}
 	}
+}
 
-	.menu-box {
-		display: flex;
-		flex-direction: column;
-		padding: 0;
-		gap: 12px;
-		.option {
-			display: flex;
-			align-items: center;
-			padding: 12px 30px;
-			font-family: Pretendard-Regular;
-			font-weight: 600;
-			font-size: 14px;
-			letter-spacing: normal;
-			border-bottom: 1px solid #ececec;
-		}
+.menu-box {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	gap: 12px;
+}
 
-		&.active {
-			color: #085e4b;
-			font-weight: bold;
-		}
+.under-box {
+	display: flex !important;
+	padding: 16px !important;
+	gap: 8px !important;
+	margin-top: auto !important;
+}
+
+.option {
+	display: flex;
+	align-items: center;
+	padding: 12px 30px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 14px;
+	letter-spacing: normal;
+	border-bottom: 1px solid #ececec;
+	&:hover {
+		cursor: pointer;
 	}
-
-	.under-box {
-		display: flex !important;
-		padding: 16px !important;
-		gap: 8px !important;
-		margin-top: auto !important;
+	&.active {
+		color: #085e4b;
+		font-weight: bold;
 	}
 }
 
 //footer
 .footer {
-	display: block;
-	padding: 24px !important;
+	display: block !important;
+	align-items: space-between !important;
+	padding: 32px !important;
 	background-color: white !important;
-	z-index: -1;
+	max-width: 100%;
+}
+
+.container {
+	width: 100%;
+	padding: 0px !important;
+	box-sizing: border-box;
 }
 
 .footerRow1 {
-	margin-bottom: 0;
+	margin-bottom: 0 !important;
 }
 
 .footerLogoBox {
@@ -203,31 +225,44 @@
 }
 
 .footerIconBox {
-	width: 100%;
 	display: flex;
-	justify-content: flex-end;
+	max-width: 154px !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 16px;
+	margin-right: 0 !important;
 }
 
-.footerIconTwitter {
-	margin-left: 2.625rem;
-	margin-right: 2.3125rem;
+.footerIconInstagram {
+	width: 24px !important;
+	height: 24px !important;
+	aspect-ratio: 1/1 !important;
+	opacity: 0.65 !important;
+	pointer-events: all !important;
+}
+.footerIconFacebook {
+	width: 24px !important;
+	height: 24px !important;
+	aspect-ratio: 1/1 !important;
+	opacity: 0.65 !important;
 }
 
 .footerRow2 {
 	margin-bottom: 1.5rem;
+	gap: 24px;
 }
 
 .footerRow2 .btn-link {
-	font-family: AppleSDGothicNeoSB00;
-	font-size: 0.75rem;
+	font-family: Pretendard-Regular;
+	font-size: 0.75rem !important;
 	font-weight: normal;
 	font-stretch: normal;
 	font-style: normal;
 	line-height: 1.42;
-	letter-spacing: -0.6px;
 	text-align: left;
 	color: var(--black);
 	padding: 0;
+	text-decoration: none !important;
 }
 
 .footerRow2 p:first-child {
@@ -259,4 +294,30 @@
 	.footerRow1 {
 		margin-bottom: 1.5rem;
 	}
+}
+.order-md-2 {
+	padding: 0 !important;
+}
+
+.align-items-center {
+	font-family: Pretendard-Regular;
+	font-size: 12px;
+}
+.terms {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 12px;
+	text-decoration: none !important;
+}
+
+.container {
+	column-gap: 10px;
+}
+
+.col-auto {
+	padding: 0 !important;
+}
+
+.onlyPc {
+	max-width: 1454px !important;
 }
