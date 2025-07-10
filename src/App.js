@@ -70,6 +70,7 @@ import { NiceTestView } from './pages/NiceTestView'
 import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
+import Landing from './pages/landing/landingPage/Landing'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -85,6 +86,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
+					<Route path="/landing" element={<Landing />} />
 					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
 					<Route path="/onboarding/next" element={<OnboardingNext />} />
 					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
