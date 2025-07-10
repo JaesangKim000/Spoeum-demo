@@ -3776,7 +3776,7 @@
 		color: #A0A0A0;
 	}
 
-	.short:not(.contract-type-active):hover, .long:not(.contract-type-active):hover, .period:not(.contract-type-active):hover {
+	.short:not(.contract-type-active, .disabled):hover, .long:not(.contract-type-active, .disabled):hover, .period:not(.contract-type-active, .disabled):hover {
 		background-color: #E4E4E4;
 	}
 
