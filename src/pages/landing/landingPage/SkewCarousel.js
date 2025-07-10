@@ -1,69 +1,139 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import styles from './SkewCarousel.module.scss'
 import reviewData from './reviewValue.json'
 
+const CARD_WIDTHS = [320, 313, 288, 313, 320] // left1, left2, center, right2, right1
+const GAP = 16
+const MARGIN = 32
+
 const SkewCarousel = () => {
+	const [isMobileCarousel, setIsMobileCarousel] = useState(false)
+	const [currentIdx, setCurrentIdx] = useState(2)
+	const touchStartX = useRef(null)
+
+	// 5개 카드 전체 width 계산
+	const getTotalWidth = () => {
+		const cardWidths = CARD_WIDTHS.reduce((a, b) => a + b, 0)
+		const totalGap = GAP * 4
+		const totalMargin = MARGIN * 2
+		return cardWidths + totalGap + totalMargin
+	}
+
+	useEffect(() => {
+		const handleResize = () => {
+			setIsMobileCarousel(window.innerWidth < getTotalWidth())
+		}
+		window.addEventListener('resize', handleResize)
+		handleResize()
+		return () => window.removeEventListener('resize', handleResize)
+	}, [])
+
+	// 드래그(스와이프) 이벤트 핸들러
+	const handleTouchStart = (e) => {
+		touchStartX.current = e.touches[0].clientX
+	}
+	const handleTouchEnd = (e) => {
+		if (touchStartX.current === null) return
+		const diff = e.changedTouches[0].clientX - touchStartX.current
+		if (diff > 40 && currentIdx > 0) {
+			setCurrentIdx(currentIdx - 1)
+		} else if (diff < -40 && currentIdx < reviewData.length - 1) {
+			setCurrentIdx(currentIdx + 1)
+		}
+		touchStartX.current = null
+	}
+
+	// 버튼 이동 (infinite)
+	const moveLeft = () => {
+		if (currentIdx > 0) setCurrentIdx(currentIdx - 1)
+		else setCurrentIdx(reviewData.length - 1)
+	}
+	const moveRight = () => {
+		if (currentIdx < reviewData.length - 1) setCurrentIdx(currentIdx + 1)
+		else setCurrentIdx(0)
+	}
+
+	// 5개만 보여주므로, centerIdx 기준 좌2, 좌1, center, 우1, 우2
+	const getDisplayItems = (centerIdx) => {
+		const items = []
+		for (let i = -2; i <= 2; i++) {
+			const idx = centerIdx + i
+			if (idx >= 0 && idx < reviewData.length) {
+				items.push({ ...reviewData[idx], pos: i })
+			}
+		}
+		return items
+	}
+
+	// 진행 바 계산 (모바일 캐러셀일 때만)
+	const totalSlides = reviewData.length
+	const progressPercent = Math.min((currentIdx / (totalSlides - 1)) * 100, 100)
+
 	return (
-		<div className={styles.skewCarouselContainer}>
-			{reviewData.map((item) => {
-				const { id, header, body, name, where } = item
-				if (id === 1) {
-					return (
-						<div key={id} className={styles.left1}>
-							<span className={styles.reviewHeader}>{header}</span>
-							<div className={styles.reviewBody}>{body}</div>
-							<div className={styles.reviewBottom}>
-								<span>{name}</span>
-								<span>{where}</span>
+		<div className={styles.skewCarouselWrapper}>
+			{isMobileCarousel ? (
+				<>
+					<div
+						className={styles.skewCarouselContainer}
+						onTouchStart={handleTouchStart}
+						onTouchEnd={handleTouchEnd}>
+						<div className={styles.mobileCardWrapper}>
+							<button
+								onClick={moveLeft}
+								className={styles.arrowBtn + ' ' + styles.mobileArrowLeft}>
+								&lt;
+							</button>
+							<div key={reviewData[currentIdx].id} className={styles.mobileCard}>
+								<span className={styles.reviewHeader}>
+									{reviewData[currentIdx].header}
+								</span>
+								<div className={styles.reviewBody}>
+									{reviewData[currentIdx].body}
+								</div>
+								<div className={styles.reviewBottom}>
+									<span>{reviewData[currentIdx].name}</span>
+									<span>{reviewData[currentIdx].where}</span>
+								</div>
 							</div>
+							<button
+								onClick={moveRight}
+								className={styles.arrowBtn + ' ' + styles.mobileArrowRight}>
+								&gt;
+							</button>
 						</div>
-					)
-				} else if (id === 2) {
-					return (
-						<div key={id} className={styles.left2}>
-							<span className={styles.reviewHeader}>{header}</span>
-							<div className={styles.reviewBody}>{body}</div>
-							<div className={styles.reviewBottom}>
-								<span>{name}</span>
-								<span>{where}</span>
+					</div>
+					{/* 진행 바 */}
+					<div className={styles.carouselProgress}>
+						<div
+							className={styles.carouselProgressBar}
+							style={{ width: `${progressPercent}%` }}
+						/>
+					</div>
+				</>
+			) : (
+				// 5개 카드 모두 보여줌 (정적)
+				<div className={styles.skewCarouselContainer}>
+					{getDisplayItems(2).map((item) => {
+						const { id, header, body, name, where, pos } = item
+						let cardClass = ''
+						if (pos === -2) cardClass = styles.left1
+						else if (pos === -1) cardClass = styles.left2
+						else if (pos === 0) cardClass = styles.center
+						else if (pos === 1) cardClass = styles.right2
+						else if (pos === 2) cardClass = styles.right1
+						return (
+							<div key={id} className={cardClass}>
+								<span className={styles.reviewHeader}>{header}</span>
+								<div className={styles.reviewBody}>{body}</div>
+								<div className={styles.reviewBottom}>
+									<span>{name}</span>
+									<span>{where}</span>
+								</div>
 							</div>
-						</div>
-					)
-				} else if (id === 3) {
-					return (
-						<div key={id} className={styles.center}>
-							<span className={styles.reviewHeader}>{header}</span>
-							<div className={styles.reviewBody}>{body}</div>
-							<div className={styles.reviewBottom}>
-								<span>{name}</span>
-								<span>{where}</span>
-							</div>
-						</div>
-					)
-				} else if (id === 4) {
-					return (
-						<div key={id} className={styles.right2}>
-							<span className={styles.reviewHeader}>{header}</span>
-							<div className={styles.reviewBody}>{body}</div>
-							<div className={styles.reviewBottom}>
-								<span>{name}</span>
-								<span>{where}</span>
-							</div>
-						</div>
-					)
-				} else if (id === 5) {
-					return (
-						<div key={id} className={styles.right1}>
-							<span className={styles.reviewHeader}>{header}</span>
-							<div className={styles.reviewBody}>{body}</div>
-							<div className={styles.reviewBottom}>
-								<span>{name}</span>
-								<span>{where}</span>
-							</div>
-						</div>
-					)
-				}
-			})}
+						)
+					})}
+				</div>
+			)}
 		</div>
 	)
 }
