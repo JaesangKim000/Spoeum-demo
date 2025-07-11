@@ -98,6 +98,7 @@ const GeneralContractInfoSubmitForm = () => {
 						입력하기
 					</button>
 				</div>
+
 				<Controller
 					name="general.incentiveSettings"
 					control={control}
