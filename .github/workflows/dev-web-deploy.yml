@@ -25,6 +25,9 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+      # workflow_dispatch로 수동 실행 시 develop 브랜치의 최신 코드를 체크아웃하도록 명시
+      with:
+        ref: develop # 또는 ${{ github.ref }} 를 사용하여 현재 워크플로우가 실행되는 브랜치를 참조
 
     - name: Setup Node.js
       uses: actions/setup-node@v4
@@ -98,7 +101,8 @@ jobs:
         port: 22
         script: |
           for i in {1..5}; do
-            if curl -f http://http://15.164.255.185:80/index.html > /dev/null 2>&1; then
+            # URL 오타 수정: http://http:// -> http://
+            if curl -f http://15.164.255.185:80/index.html > /dev/null 2>&1; then
               echo "React application is healthy and serving index.html"
               exit 0
             fi
