@@ -1,0 +1,21 @@
+.generalContractInfoSubmitFormWrapper {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.generalContractInfoSubmitFormTitle {
+	font-size: 14px;
+	font-weight: 600;
+	margin-top: 44px;
+	margin-bottom: 12px;
+}
+
+.generalContractInfoSubmitFormContainer {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid #ececec;
+	padding: 16px;
+	border-radius: 8px;
+}

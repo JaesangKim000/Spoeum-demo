@@ -3,6 +3,7 @@ import styles from './JobPostThirdPageView.module.scss'
 import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
+import GeneralContractInfoSubmitForm from './GeneralContractInfoSubmitForm'
 
 const JobPostThirdPageView = () => {
 	const [authStatus] = useAuthStatus()
@@ -22,6 +23,9 @@ const JobPostThirdPageView = () => {
 		periodType: null,
 		isTourSelected: null,
 		currentYear: null,
+		isOverseasContract: null,
+		isDomesticContract: null,
+		isGeneralContract: null,
 	})
 
 	const setDataFromPreviousPage = () => {
@@ -35,6 +39,7 @@ const JobPostThirdPageView = () => {
 		// console.log('기간 타입:', jobPostPeriodType)
 
 		if (jobPostContractType === 'period' && jobPostSelectedTours === '[]') {
+			const isGeneralContract = true
 			console.log('선택된 투어가 없습니다.')
 
 			let endDate = ''
@@ -65,6 +70,7 @@ const JobPostThirdPageView = () => {
 				periodType: jobPostPeriodType,
 				isTourSelected: false,
 				currentYear: jobPostCurrentYear,
+				isGeneralContract: isGeneralContract,
 			})
 
 			setInformationDisplayOption(displayOption)
@@ -179,6 +185,7 @@ const JobPostThirdPageView = () => {
 						</>
 					)}
 				</div>
+				{informationForDisplay.isGeneralContract && <GeneralContractInfoSubmitForm />}
 			</div>
 		</div>
 	)

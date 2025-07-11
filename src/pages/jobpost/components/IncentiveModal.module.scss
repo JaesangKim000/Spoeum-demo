@@ -1,0 +1,250 @@
+@import '../../../public/styles/variables';
+
+.borderBox {
+	box-sizing: border-box;
+}
+
+.modalContainer {
+	width: 328px;
+	height: 452px;
+	box-sizing: border-box;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	border: none;
+	background-color: white;
+	border-radius: 8px;
+	box-shadow: 0px 4px 24px 0px #0000001f;
+	z-index: 1001; // 오버레이보다 위에 보이도록
+	position: relative;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior-y: contain;
+}
+
+.alertMessageBox {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%); /* <-- 정중앙 정렬을 위해 필요 */
+
+	z-index: 1002; /* <-- 중요: modalContainer(1001)보다 높아 메인 모달 위에 뜸 */
+
+	background-color: #ffebeb; /* 흰색 배경 */
+	padding: 15px 20px;
+	border-radius: 8px;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+	text-align: center;
+	width: 296px;
+	height: 42px;
+	font-size: 14px;
+	font-weight: 500;
+	color: $red-01;
+	display: flex;
+	align-items: center;
+	opacity: 1;
+	transition: opacity 0.3s ease-out;
+	gap: 4px;
+	box-sizing: border-box;
+	padding: 0;
+	justify-content: center;
+}
+
+.warningIcon {
+	width: 18px;
+	height: 18px;
+}
+
+.modalOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+}
+
+.textBox {
+	width: 296px;
+	height: 66px;
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+	margin-top: 24px;
+}
+
+.closeModalBtn {
+	margin-top: 24px;
+	width: 296px;
+	height: 38px;
+	background-color: $grey-10;
+	color: white;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.buttonToggle {
+	box-sizing: border-box;
+	height: 100%;
+	width: 144px;
+	font-size: 14px;
+	font-weight: 500;
+	border-radius: 4px;
+	background-color: white;
+	color: $grey-04;
+	border: 1px solid $grey-02;
+}
+
+.toggleContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 44px;
+	gap: 8px;
+}
+.buttonToggle:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: #000000;
+	color: #ffffff;
+}
+
+.label {
+	font-weight: 600;
+	font-size: 14px;
+	color: $grey-09;
+	height: 22px;
+	width: 100%;
+}
+
+.prizeSettingContainer {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	margin-top: 24px;
+	flex: 1;
+	align-items: center;
+}
+
+.firstPrizeSetting {
+	width: 100%;
+	height: 42px;
+	display: flex;
+	font-size: 14px;
+	font-weight: 600;
+	color: $grey-09;
+	align-items: center;
+}
+
+.inputWrapper {
+	display: flex;
+	border-radius: 4px;
+	border: 1px solid $grey-02;
+	height: 100%;
+	box-sizing: border-box;
+	width: 60px;
+	justify-content: center;
+	align-items: center;
+
+	input {
+		width: 27px;
+		height: 14px;
+		border: none;
+	}
+}
+
+.settingsBox {
+	width: 260px;
+	height: 100%;
+	display: flex;
+	justify-content: space-between;
+	box-sizing: border-box;
+	align-items: center;
+}
+
+.suffix {
+	width: 13px;
+	height: 14px;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 500;
+	color: $grey-07;
+	display: flex;
+	align-items: center;
+}
+
+.addSettings {
+	width: 65px;
+	height: 20px;
+	font-size: 14px;
+	font-weight: 500;
+	color: $grey-07;
+	display: flex;
+	border-bottom: 1px solid $grey-04;
+	margin-top: 40px;
+	padding-bottom: 4px;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.plusIcon {
+	width: 16px;
+	height: 16px;
+}
+
+.addComment {
+	width: 49px;
+	height: 14px;
+	margin-top: -2px;
+}
+
+.cancelFinish {
+	margin-top: 40px;
+	width: 296px;
+	height: 38px;
+	border-radius: 4px;
+	border: none;
+	gap: 4px;
+	display: flex;
+	justify-content: space-between;
+	flex-shrink: 0;
+}
+
+.cancel {
+	border: 1px solid $grey-02;
+	border-radius: 4px;
+	background-color: white;
+	color: $grey-06;
+	width: 144px;
+	height: 100%;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.finish {
+	border: none;
+	border-radius: 4px;
+	background-color: $grey-10;
+	color: white;
+	width: 144px;
+	height: 100%;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
