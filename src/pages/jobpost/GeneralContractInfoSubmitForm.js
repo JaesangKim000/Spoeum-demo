@@ -3,6 +3,7 @@ import styles from './GeneralContractInfoSubmitForm.module.scss'
 import { useForm, Controller } from 'react-hook-form'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
+import IncentiveModal from '../onboarding/IncentiveModal'
 
 const GeneralContractInfoSubmitForm = () => {
 	const { control, handleSubmit, watch, setValue } = useForm({
@@ -91,7 +92,6 @@ const GeneralContractInfoSubmitForm = () => {
 						onChange={handlePriceInputChange}
 					/>
 				</div>
-
 				<div className={styles.incentive}>
 					<span>인센티브</span>
 					<button type="button" onClick={handleModalOpen}>
@@ -145,6 +145,17 @@ const GeneralContractInfoSubmitForm = () => {
 					</button>
 				</div>
 			</form>
+
+			{/* 인센티브 모달 */}
+			<IncentiveModal
+				isModalOpen={isModalOpen}
+				onFinish={(incentiveTaxOption, incentiveSettings) => {
+					setValue('general.incentiveSettings', incentiveSettings)
+					setIsModalOpen(false)
+				}}
+				onReturn={() => setIsModalOpen(false)}
+				initialSettings={activeData?.incentiveSettings}
+			/>
 		</div>
 	)
 }
