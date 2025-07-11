@@ -14,15 +14,15 @@ const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const OnboardingNext = () => {
 	const navigate = useNavigate()
 	const location = useLocation()
-	const { selectedTourIds } = location.state
+	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
 
 	useEffect(() => {
-		if (location.state) {
-			console.log('이전 페이지에서 전달받은 state:', location.state)
+		if (selectedTourIds) {
+			console.log('이전 페이지에서 전달받은 값:', selectedTourIds)
 		} else {
-			console.log('이 페이지로 직접 접근했거나, state가 전달되지 않았습니다.')
+			console.log('이 페이지로 직접 접근했거나, 값이 전달되지 않았습니다.')
 		}
-	}, [location.state])
+	}, [selectedTourIds])
 
 	const {
 		control,
