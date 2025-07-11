@@ -9,7 +9,7 @@ export const JobPostFirstPageView = ({ API_ENDPOINT, ...props }) => {
 			<UserSelectionContainer
 				API_ENDPOINT={API_ENDPOINT}
 				nextPath={'/test/JobPostSecondPageView'}
-				nextPath_no_checked_tour={'/'}
+				nextPath_no_checked_tour={'/test/JobPostThirdPageView'}
 			/>
 		</div>
 	)

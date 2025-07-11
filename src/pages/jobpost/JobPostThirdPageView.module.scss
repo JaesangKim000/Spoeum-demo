@@ -1,0 +1,49 @@
+.jobPostThirdPageContainer {
+	width: 520px;
+	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
+	display: flex;
+	flex-direction: column;
+
+	.title {
+		caret-color: transparent;
+		font-family: Pretendard-Regular;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progressBar {
+		width: 520px;
+		height: 4px;
+		background: linear-gradient(to right, black 75%, #f2f2f2 75%, #f2f2f2 100%);
+		margin-top: 24px;
+		margin-bottom: 30px;
+	}
+}
+
+.tourInformationDisplayWrapper {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+
+	.tourInformationDisplayWrapperTitle {
+		line-height: 100%;
+		font-size: 16px;
+		font-weight: 600;
+		color: #4b4a48;
+		margin-bottom: 8px;
+	}
+}
+
+.tourInformationContainer {
+	width: 100%;
+	border-radius: 6px;
+	background-color: #fbfbfb;
+	border: 1px solid #e4e4e4;
+	padding: 16px;
+	gap: 8px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+}
