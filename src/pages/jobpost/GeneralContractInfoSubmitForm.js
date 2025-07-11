@@ -114,15 +114,16 @@ const GeneralContractInfoSubmitForm = () => {
 							if (setting.percentage === null && setting.end === null) return null
 							const displayRank =
 								setting.id === 1
-									? '우승 '
+									? '우승 : '
 									: setting.start +
-										(setting.end !== null ? ` ~ ${setting.end} ` : '~ ')
+										(setting.end !== null ? ` ~ ${setting.end} :  ` : '~ ')
 							const displayPercentage =
-								setting.percentage !== null ? `${setting.percentage}%` : '미입력'
+								setting.percentage !== null ? `  ${setting.percentage}%` : '미입력'
 							return (
 								<div key={setting.id} className={styles.incentiveDisplayItem}>
-									<span>{displayRank}</span>
-									<span>: {displayPercentage}</span>
+									<div>{displayRank}</div>
+
+									<div>{displayPercentage}</div>
 								</div>
 							)
 						})}

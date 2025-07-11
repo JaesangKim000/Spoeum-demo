@@ -53,16 +53,16 @@
 }
 
 .incentiveDisplaySection {
-	margin-top: 8px;
-	padding: 12px;
-	background-color: #f8f9fa;
-	border-radius: 4px;
-	border: 1px solid #e9ecef;
+	font-size: 12px;
+	font-weight: 500;
+	color: $grey-09;
+	padding-top: 8px;
+	padding-bottom: 8px;
 }
 
 .incentiveDisplayItem {
 	display: flex;
-	justify-content: space-between;
+	gap: 4px;
 	margin-bottom: 4px;
 	font-size: 14px;
 
