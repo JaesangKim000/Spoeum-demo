@@ -35,14 +35,24 @@ jobs:
     - name: Install dependencies
       run: npm install
 
-    - name: Debug .env file location # 이 스텝을 추가합니다.
+    - name: Create .env files
       run: |
-        pwd # 현재 작업 디렉토리 출력
-        ls -la # 현재 디렉토리의 모든 파일 및 폴더 목록 출력
-        ls -la .env # .env 파일의 상세 정보 출력 (존재하면)
-        # .env 파일 내용을 확인하고 싶다면 (민감 정보가 없다면)
-        # cat .env
-      continue-on-error: true # 오류가 나도 다음 스텝으로 진행하도록 설정
+        echo "WDS_SOCKET_PORT=${{ secrets.WDS_SOCKET_PORT }}" >> .env
+        echo "REACT_APP_API_ENDPOINT=${{ secrets.REACT_APP_API_ENDPOINT }}" >> .env
+        echo "REACT_APP_CDN_ENDPOINT=${{ secrets.REACT_APP_CDN_ENDPOINT }}" >> .env
+        echo "REACT_APP_PAYMENT_URL=${{ secrets.REACT_APP_PAYMENT_URL }}" >> .env
+        echo "REACT_APP_PAYMENT_SCRIPT=${{ secrets.REACT_APP_PAYMENT_SCRIPT }}" >> .env
+        echo "REACT_APP_PAYMENT_AES256_KEY=${{ secrets.REACT_APP_PAYMENT_AES256_KEY }}" >> .env
+        echo "REACT_APP_PAYMENT_HASH_KEY=${{ secrets.REACT_APP_PAYMENT_HASH_KEY }}" >> .env
+        echo "REACT_APP_S3_REGION=${{ secrets.REACT_APP_S3_REGION }}" >> .env
+        echo "REACT_APP_S3_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_ACCESS_KEY_ID }}" >> .env
+        echo "REACT_APP_S3_SECRET_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_SECRET_ACCESS_KEY_ID }}" >> .env
+        echo "REACT_APP_S3_PROFILE_BUCKET=${{ secrets.REACT_APP_S3_PROFILE_BUCKET }}" >> .env
+        echo "REACT_APP_S3_BUSINESS_BUCKET=${{ secrets.REACT_APP_S3_BUSINESS_BUCKET }}" >> .env
+        echo "REACT_APP_NICE_CLIENT_ID=${{ secrets.REACT_APP_NICE_CLIENT_ID }}" >> .env
+        echo "REACT_APP_NICE_CLIENT_SECRET_KEY=${{ secrets.REACT_APP_NICE_CLIENT_SECRET_KEY }}" >> .env
+        echo "REACT_APP_NICE_PRODUCT_ID=${{ secrets.REACT_APP_NICE_PRODUCT_ID }}" >> .env
+
 
     - name: Build React application
       run: npm run build:dev
