@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { UserSelectionContainer } from '../../components/contract/UserSelectionContainer'
+import { AdvancedNavigationGuard } from '../../components/AdvancedNavigationGuard'
 
 export const JobPostFirstPageView = ({ API_ENDPOINT, ...props }) => {
 	return (

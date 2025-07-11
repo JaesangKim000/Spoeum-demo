@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { TourSection } from '../../components/TourSection'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { AdvancedNavigationGuard } from '../../components/AdvancedNavigationGuard'
 
 export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 	const BetterMatchingModal = ({ isOpen, onClose, onConfirm }) => {
@@ -72,72 +73,93 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 	const renderTourSection = () => {
 		if (ContractType === 'short') {
 			return (
-				<div className="body">
-					<TourSection
-						API_ENDPOINT={API_ENDPOINT}
-						TourCount={false}
-						selectOnlyOne={true}
-						onSelectedToursChange={handleSelectedToursFromChild}
-						onNoToursAvailable={handleNoToursAvailable}
-						year={currentYear}
-					/>
-					<div className="next-select-buttons">
-						<Link to="/test/JobPostFirstPageView">
-							<div className="before">이전</div>
-						</Link>
-						<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-							<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
-								다음
-							</div>
-						</Link>
+				<AdvancedNavigationGuard>
+					<div className="body">
+						<TourSection
+							API_ENDPOINT={API_ENDPOINT}
+							TourCount={false}
+							selectOnlyOne={true}
+							onSelectedToursChange={handleSelectedToursFromChild}
+							onNoToursAvailable={handleNoToursAvailable}
+							year={currentYear}
+						/>
+						<div className="next-select-buttons">
+							<Link to="/test/JobPostFirstPageView">
+								<div className="before">이전</div>
+							</Link>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
+									다음
+								</div>
+							</Link>
+						</div>
 					</div>
-				</div>
+				</AdvancedNavigationGuard>
 			)
 		} else if (ContractType === 'long') {
 			return (
-				<div className="body">
-					<TourSection
-						API_ENDPOINT={API_ENDPOINT}
-						TourCount={true}
-						selectOnlyOne={false}
-						onSelectedToursChange={handleSelectedToursFromChild}
-						onNoToursAvailable={handleNoToursAvailable}
-						year={currentYear}
-					/>
-					<div className="next-select-buttons">
-						<Link to="/test/JobPostFirstPageView">
-							<div className="before">이전</div>
-						</Link>
-						<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-							<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
-								다음
-							</div>
-						</Link>
+				<AdvancedNavigationGuard>
+					<div className="body">
+						<TourSection
+							API_ENDPOINT={API_ENDPOINT}
+							TourCount={true}
+							selectOnlyOne={false}
+							onSelectedToursChange={handleSelectedToursFromChild}
+							onNoToursAvailable={handleNoToursAvailable}
+							year={currentYear}
+						/>
+						<div className="next-select-buttons">
+							<Link to="/test/JobPostFirstPageView">
+								<div className="before">이전</div>
+							</Link>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
+									다음
+								</div>
+							</Link>
+						</div>
 					</div>
-				</div>
+				</AdvancedNavigationGuard>
 			)
 		} else if (ContractType === 'period') {
 			return (
-				<div className="body">
-					<TourSection
-						API_ENDPOINT={API_ENDPOINT}
-						TourCount={true}
-						selectOnlyOne={false}
-						onSelectedToursChange={handleSelectedToursFromChild}
-						onNoToursAvailable={handleNoToursAvailable}
-						year={currentYear}
-					/>
-					<div className="next-select-buttons">
-						<Link to="/" onClick={handleLaterButtonClick}>
-							<div className="skip">다음에 할게요</div>
-						</Link>
-						<Link to="/" onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
-							<div className={isNextButtonDisabled ? 'next disabled-link' : 'next'}>
-								다음
-							</div>
-						</Link>
+				<AdvancedNavigationGuard>
+					<div className="body">
+						<TourSection
+							API_ENDPOINT={API_ENDPOINT}
+							TourCount={true}
+							selectOnlyOne={false}
+							onSelectedToursChange={handleSelectedToursFromChild}
+							onNoToursAvailable={handleNoToursAvailable}
+							year={currentYear}
+						/>
+						<div className="next-select-buttons">
+							<Link to="/" onClick={handleLaterButtonClick}>
+								<div className="skip">다음에 할게요</div>
+							</Link>
+							<Link
+								to="/"
+								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
+								<div
+									className={
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
+									}>
+									다음
+								</div>
+							</Link>
+						</div>
 					</div>
-				</div>
+				</AdvancedNavigationGuard>
 			)
 		}
 	}

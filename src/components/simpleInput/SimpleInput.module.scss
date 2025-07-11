@@ -1,3 +1,4 @@
+@import '../../../public/styles/variables';
 .flexCol {
 	display: flex;
 	box-sizing: border-box;
@@ -11,10 +12,9 @@
 
 .inputLabel {
 	margin-bottom: 8px;
-
 	box-sizing: border-box;
 	font-size: 14px;
-	color: #4b4a48;
+	color: $grey-09;
 	font-weight: 600;
 }
 
@@ -23,7 +23,7 @@
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	border: 1px solid #e4e4e4;
+	border: 1px solid $grey-02;
 	padding-left: 12px;
 	padding-right: 12px;
 	justify-content: space-between;
@@ -43,14 +43,14 @@
 		font-size: 14px;
 		box-sizing: border-box;
 		font-weight: 500;
-		color: #7d7d7d;
+		color: $grey-07;
 	}
 }
 
 input::placeholder {
 	font-size: 14px;
 	font-weight: 500;
-	color: #c9c9c9;
+	color: $grey-04;
 }
 
 .none {

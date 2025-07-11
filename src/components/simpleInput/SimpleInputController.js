@@ -6,29 +6,37 @@ const SimpleInputController = ({
 	control,
 	name,
 	inputLabel,
+	isLabel = true,
 	inputPlaceholder,
 	styleMode,
-	onChange,
+	onChange: customOnChange,
+	rules = {},
 }) => {
 	return (
 		<Controller
 			name={name}
 			control={control}
-			render={({ field }) => (
-				<SimpleInput
-					inputLabel={inputLabel}
-					inputPlaceholder={inputPlaceholder}
-					inputVariable={field.value}
-					styleMode={styleMode}
-					onChange={
-						onChange
-							? (value) => {
-									const processedValue = onChange(value)
-									field.onChange(processedValue)
-								}
-							: field.onChange
-					}></SimpleInput>
-			)}></Controller>
+			rules={rules}
+			isLabel={isLabel}
+			render={({ field }) => {
+				const finalOnChangeHandler = (e) => {
+					if (customOnChange) {
+						customOnChange(e, field.onChange)
+					} else {
+						field.onChange(e)
+					}
+				}
+
+				return (
+					<SimpleInput
+						inputLabel={inputLabel}
+						isLabel={isLabel}
+						inputPlaceholder={inputPlaceholder}
+						inputVariable={field.value}
+						styleMode={styleMode}
+						onChange={finalOnChangeHandler}></SimpleInput>
+				)
+			}}></Controller>
 	)
 }
 
