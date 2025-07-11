@@ -18,4 +18,129 @@
 	border: 1px solid #ececec;
 	padding: 16px;
 	border-radius: 8px;
+	gap: 16px;
+}
+
+.applyTax,
+.payPeriod,
+.cutPass,
+.cutOut,
+.incentive,
+.sponsorCap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.incentive {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background-color: #f9f9f9;
+
+	span {
+		font-weight: 500;
+	}
+
+	button {
+		padding: 6px 12px;
+		background-color: #007bff;
+		color: white;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: 12px;
+
+		&:hover {
+			background-color: #0056b3;
+		}
+	}
+}
+
+.incentiveDisplaySection {
+	margin-top: 8px;
+	padding: 12px;
+	background-color: #f8f9fa;
+	border-radius: 4px;
+	border: 1px solid #e9ecef;
+}
+
+.incentiveDisplayItem {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	font-size: 14px;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.submitButtonContainer {
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+}
+
+.submitButton {
+	padding: 12px 24px;
+	background-color: #28a745;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	font-size: 16px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.2s;
+
+	&:hover {
+		background-color: #218838;
+	}
+
+	&:disabled {
+		background-color: #6c757d;
+		cursor: not-allowed;
+	}
+}
+
+.toggleContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 44px;
+	justify-content: space-between;
+}
+
+.buttonToggle {
+	box-sizing: border-box;
+	height: 100%;
+	width: 240px;
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 500;
+	border-radius: 4px;
+	background-color: white;
+	color: #c9c9c9;
+	border: 1px solid #e4e4e4;
+}
+
+.buttonToggle:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: #000000;
+	color: #ffffff;
+}
+
+.label {
+	font-weight: 600;
+	font-size: 14px;
+	color: #4b4a48;
+	line-height: 100%;
+
+	margin-bottom: 8px;
 }

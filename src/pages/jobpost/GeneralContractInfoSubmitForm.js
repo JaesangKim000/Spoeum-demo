@@ -1,57 +1,99 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styles from './GeneralContractInfoSubmitForm.module.scss'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
-import { useForm } from 'react-hook-form'
-import SimpleInputController from '../../components/SimpleInput/SimpleInputController'
+import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 
 const GeneralContractInfoSubmitForm = () => {
+	const { control, handleSubmit, watch, setValue } = useForm({
+		defaultValues: {
+			general: {
+				applyTax: 'exclude', // 세전 (왼쪽 버튼)
+				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
+				sponsorCap: true, // 착용 (왼쪽 버튼)
+			},
+		},
+	})
+	const [isModalOpen, setIsModalOpen] = useState(false)
+
+	// 토글 옵션들
+	const applyTaxOption = [
+		{ value: 'exclude', label: '세전' },
+		{ value: 'include', label: '세후' },
+	]
+
+	const payPeriodOption = [
+		{ value: 'weekly', label: '주급' },
+		{ value: 'oneTime', label: '일시불' },
+	]
+
+	const sponsorCapOption = [
+		{ value: true, label: '착용' },
+		{ value: false, label: '미착용' },
+	]
+
+	// 현재 폼 데이터
+	const activeData = watch('local')
+
+	// 가격 입력 처리 함수
+	const handlePriceInputChange = (value) => {
+		// 숫자만 입력받도록 처리
+		const numericValue = value.replace(/[^0-9]/g, '')
+		return numericValue
+	}
+
+	// 모달 열기 함수
+	const handleModalOpen = () => {
+		setIsModalOpen(true)
+	}
+
+	// 폼 제출 처리
+	const onSubmit = (data) => {
+		console.log('폼 데이터:', data)
+		// 여기에 제출 로직 추가
+	}
+
 	return (
 		<div className={styles.generalContractInfoSubmitFormWrapper}>
 			<span className={styles.generalContractInfoSubmitFormTitle}>
 				계약 정보를 작성해주세요
 			</span>
-			<div className={styles.generalContractInfoSubmitFormContainer}>
+			<form
+				onSubmit={handleSubmit(onSubmit)}
+				className={styles.generalContractInfoSubmitFormContainer}>
 				<div className={styles.applyTax}>
 					<ToggleButtonGroupController
 						control={control}
-						name="local.applyTax"
+						name="general.applyTax"
 						toggleFieldLabel="임금 세금 포함 여부"
 						toggleOption={applyTaxOption}
+						styleMode={styles}
 						rules={{ required: '임금 세금포함여부 골라주세요' }}
 					/>
 				</div>
 				<div className={styles.payPeriod}>
 					<ToggleButtonGroupController
 						control={control}
-						name="local.payPeriod"
+						name="general.payPeriod"
 						toggleFieldLabel="임금 지급 주기"
 						toggleOption={payPeriodOption}
+						styleMode={styles}
 						rules={{ required: '임금 지급 주기 골라주세요' }}
 					/>
 				</div>
-				<div className={styles.cutPass}>
+				<div className={styles.periodSalary}>
 					<SimpleInputController
 						control={control}
-						name="local.cutPass"
-						rules={{ required: '컷 통과 금액을 입력해주세요' }}
-						inputLabel="컷통과"
-						inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+						name="general.periodSalary"
+						rules={{ required: '기간급여액을 입력해주세요' }}
+						inputLabel="기간급여액"
+						inputPlaceholder="기간급여액을 입력해주세요"
 						onChange={handlePriceInputChange}
 					/>
 				</div>
-				<div className={styles.cutOut}>
-					<SimpleInputController
-						control={control}
-						name="local.cutOut"
-						rules={{ required: '컷 탈락 금액을 입력해주세요' }}
-						inputLabel="컷탈락"
-						inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
-						onChange={handlePriceInputChange}
-					/>
-				</div>
+
 				<div className={styles.incentive}>
-					인센티브
+					<span>인센티브</span>
 					<button type="button" onClick={handleModalOpen}>
 						입력하기
 					</button>
@@ -91,9 +133,17 @@ const GeneralContractInfoSubmitForm = () => {
 						name="local.sponsorCap"
 						toggleFieldLabel="선수 스폰서 모자 착용"
 						toggleOption={sponsorCapOption}
+						styleMode={styles}
 					/>
 				</div>
-			</div>
+
+				{/* 제출 버튼 */}
+				<div className={styles.submitButtonContainer}>
+					<button type="submit" className={styles.submitButton}>
+						계약 정보 저장
+					</button>
+				</div>
+			</form>
 		</div>
 	)
 }
