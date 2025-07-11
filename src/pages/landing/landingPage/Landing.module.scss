@@ -1,0 +1,596 @@
+.mainFrame {
+	display: flex;
+	width: 100vw;
+	height: auto;
+	flex-direction: column;
+	background-color: #f5f5f5;
+	overflow: auto;
+	align-items: center;
+	padding-bottom: 104px;
+}
+
+.upScreenFirstContainer {
+	display: flex;
+	width: 100%;
+	height: 304px;
+	align-items: center;
+	box-sizing: border-box;
+	flex-direction: column;
+	margin-bottom: 0;
+
+	.mainWordBox {
+		display: flex;
+		width: 604px;
+		// height: 304px;
+		box-sizing: border-box;
+		padding-top: 100px;
+		flex-direction: column;
+
+		.bigWord {
+			font-weight: 700;
+			font-size: 40px;
+			text-align: center;
+			margin-bottom: 24px;
+		}
+
+		.smallWord {
+			font-weight: 500;
+			font-size: 14px;
+			text-align: center;
+		}
+	}
+}
+
+.exampleCardBox {
+	width: 100%;
+	height: 196px;
+	padding-left: 16px;
+	padding-right: 16px;
+	box-sizing: border-box;
+	gap: 16px;
+	display: flex;
+}
+
+.exampleCardContainer {
+	box-sizing: border-box;
+	width: 360px;
+	height: 150px;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+.exampleCard {
+	width: 100%;
+	height: 126px;
+	border-radius: 8px;
+	border: 1px;
+	background-color: white;
+}
+
+.announcementContainer {
+	margin-top: 120px;
+	width: 520px;
+	// height: 402px;
+	border-collapse: collapse;
+	border-bottom: 1px solid #dddddd;
+}
+
+.title {
+	width: 100%;
+	font-size: 20px;
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	height: 40px;
+	gap: 8px;
+}
+
+.moneyImage {
+	width: 40px;
+	height: 40px;
+}
+
+.next {
+	height: 22px;
+	width: 100%;
+	position: relative;
+
+	.nextToggle {
+		display: flex;
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 14px;
+		width: 54px;
+		margin-bottom: 8px;
+		padding-top: 0;
+		padding-right: 0;
+		justify-content: flex-end;
+	}
+}
+
+.chevron {
+	width: 14px;
+	height: 14px;
+	color: #7d7d7d;
+}
+
+.highLight {
+	color: #085e4b;
+	font-size: 12px;
+	font-weight: 500;
+	margin-top: -2px;
+}
+
+.normal {
+	color: #a0a0a0;
+	font-size: 12px;
+	font-weight: 500;
+	margin-top: -2px;
+}
+
+.announcementBox {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	border-top: 1px solid #dddddd;
+
+	gap: 8px;
+	padding-top: 10px;
+	border-collapse: collapse;
+	box-sizing: border-box;
+}
+
+.mainAnnouncement {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #1b1b1b;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.announcementOption {
+	height: 24px;
+	gap: 12px;
+	display: flex;
+
+	div {
+		height: 100%;
+		border-radius: 4px;
+		border: 1px solid #dddddd;
+		font-size: 12px;
+		font-weight: 500;
+		width: auto;
+		display: flex;
+		box-sizing: border-box;
+		justify-content: center;
+		align-items: center;
+		padding: 6px;
+	}
+}
+
+.timeCreated {
+	font-weight: 500;
+	font-size: 11px;
+	color: #7d7d7d;
+	margin-bottom: 10px;
+}
+
+.darkContainer {
+	display: flex;
+	flex-direction: column;
+	margin-top: 120px;
+	width: 100%;
+	height: 664px;
+	padding-top: 100px;
+	align-items: center;
+	background-color: #1b1b1b;
+}
+
+// .darkContainerTitle {
+// 	font-weight: 700;
+// 	font-size: 32px;
+// 	line-height: 32px;
+// 	height: 32px;
+// 	box-sizing: border-box;
+// 	margin-bottom: 42px;
+// 	display: inline;
+
+// background-image: linear-gradient(
+// 	91.2deg,
+// 	#000000 0%,
+// 	/* 시작점: 어둠 (매우 좁게) */ #919191 10%,
+// 	/* ✨ 밝은 부분 시작 (더 빠르게 밝아짐) */ #e0e0e0 40%,
+// 	/* ✨ 밝기의 중심 (더 밝게) */ #919191 60%,
+// 	/* ✨ 밝은 부분 끝 (오랫동안 밝게 유지) */ #000000 100%
+// 		/* 끝점: 어둠 (다시 어두워지지만 이전보다 짧은 구간) */
+// );
+
+// /* 2. 배경을 텍스트 모양대로 잘라내기 */
+// -webkit-background-clip: text;
+// background-clip: text;
+
+// /* 3. 텍스트 자체 색상을 투명하게 */
+// color: transparent;
+
+// /* ✨ 4. 배경 크기를 텍스트보다 훨씬 크게 설정하여 애니메이션 공간 확보 */
+// /* 텍스트의 400% 너비로 설정하여 그라데이션의 여러 구간을 담을 수 있게 합니다. */
+// background-size: 200% auto;
+// // background-position: 0% 0%; /* 애니메이션 시작 위치 (나중에 @keyframes에서 변경) */
+
+// /* ✨ 5. 애니메이션 적용 */
+// animation: smoothColorShift 6s linear infinite;
+// /* 8s: 애니메이션 지속 시간 (느릴수록 부드러운 변화),
+//    ease-in-out: 부드러운 시작과 끝,
+//    infinite: 무한 반복 */
+
+// background-image:
+// 	linear-gradient(
+// 		90deg,
+// 		/* 빛은 수평으로 흐름 */ rgba(255, 255, 255, 0) 0%,
+// 		/* 완전히 투명 (빛의 시작점) */ rgba(255, 255, 255, 0.6) 50%,
+// 		/* ✨ 가장 밝은 빛의 중앙 (반투명 흰색) */ rgba(255, 255, 255, 0) 100%
+// 			/* 다시 완전히 투명 (빛의 끝점) */
+// 	),
+// 	/* 님께서 원래 사용하시려던 기본 어두운 그라데이션 */
+// 		linear-gradient(91.2deg, #919191 6.09%, #000000 81.14%);
+
+/* 2. 각 배경 이미지의 크기 설정 */
+/* 첫 번째 (쉬머) 배경은 텍스트보다 2배 넓게 만들어 움직일 공간 확보 */
+/* 두 번째 (기본) 배경은 텍스트와 동일한 크기로 고정 */
+// 	background-size:
+// 		200% 100%,
+// 		100% 100%;
+
+// 	/* 3. 배경 이미지의 반복 방지 */
+// 	background-repeat: no-repeat; /* 각 배경에 적용 */
+
+// 	/* 4. 배경을 텍스트 모양대로 자르기 (필수) */
+// 	-webkit-background-clip: text;
+// 	background-clip: text;
+
+// 	/* 5. 텍스트 자체 색상을 투명하게 만들어 배경이 보이도록 (필수) */
+// 	color: transparent;
+
+// 	/* 6. 애니메이션 적용 */
+// 	animation: shimmerPass 4s linear infinite;
+// }
+
+// @keyframes shimmerPass {
+// 	0% {
+// 		/* 애니메이션 시작 위치 */
+// 		/* 첫 번째 배경(쉬머)은 텍스트 왼쪽 밖에서 시작, 두 번째 배경(기본)은 제자리 유지 */
+// 		background-position:
+// 			-100% 0,
+// 			0% 0;
+// 	}
+// 	100% {
+// 		/* 애니메이션 끝 위치 */
+// 		/* 첫 번째 배경(쉬머)은 텍스트 오른쪽 밖으로 이동, 두 번째 배경(기본)은 제자리 유지 */
+// 		background-position:
+// 			100% 0,
+// 			0% 0;
+// 	}
+// }
+
+// .darkContainerTitle {
+// 	font-weight: 700;
+// 	font-size: 32px;
+// 	line-height: 32px;
+// 	height: 32px;
+// 	box-sizing: border-box;
+// 	margin-bottom: 42px;
+
+// 	color: transparent;
+
+// 	background-image: linear-gradient(
+// 		90deg,
+// 		#222222 0%,
+// 		 #444444 5%,
+// 		#cccccc 25%,
+// 		 #e0e0e0 50%,
+// 		 #cccccc 75%,
+// 		 #444444 95%,
+// 		#222222 100%
+// 	);
+
+// 	background-size: 200% 100%;
+
+// 	-webkit-background-clip: text;
+// 	background-clip: text;
+
+// 	animation: shimmerModern 4s linear infinite;
+
+// 	background-repeat: no-repeat;
+
+// 	background-color: #222222;
+// }
+
+// @keyframes shimmerModern {
+// 	0% {
+
+// 		background-position: 0% 0;
+// 	}
+// 	100% {
+// 		/* 끝: 쉬머 배경이 텍스트 오른쪽 밖으로 이동 */
+// 		background-position: -100% 0; /* 200%는 배경 너비의 2/3 만큼 오른쪽으로 이동 */
+// 	}
+// }
+
+.darkContainerTitle {
+	font-weight: 700;
+	font-size: 32px;
+	line-height: 32px;
+	height: 32px;
+	box-sizing: border-box;
+	margin-bottom: 42px;
+	color: white;
+	transform: translateY(-30px);
+	transition:
+		opacity 0.8s ease-out,
+		transform 0.8s ease-out;
+	opacity: 0;
+
+	&.isVisible {
+		opacity: 1; /* 불투명하게 나타남 */
+		transform: translateY(0); /* 원래 위치로 이동 */
+	}
+}
+
+.darkMainContent {
+	width: 800px;
+	height: 392px;
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+	border-radius: 8px;
+	/* 1. 기본 테두리 설정 (두께와 투명 색상). 이 위에 그라데이션이 덮어씌워집니다. */
+	border: none;
+	overflow: hidden;
+	position: relative;
+
+	opacity: 0;
+	transform: translateY(50px); /* 아래에서 위로 올라오도록 50px (양수 값) */
+	transition:
+		opacity 0.8s ease-out,
+		transform 0.8s ease-out; /* 부드러운 전환 효과 */
+
+	// ✨ 뷰포트에 들어왔을 때 추가될 클래스: 애니메이션 완료 상태
+	// (JavaScript에서 is-visible 클래스를 추가할 것입니다)
+	&.isVisible {
+		opacity: 1; /* 불투명하게 나타남 */
+		transform: translateY(0); /* 원래 위치로 이동 */
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 8px; /* 부모와 동일한 radius */
+		padding: 1px; /* 테두리 두께 */
+
+		background: linear-gradient(
+			121.38deg,
+			rgba(255, 255, 255, 0.32) 1.98%,
+			rgba(255, 255, 255, 0) 52.9%,
+			rgba(255, 255, 255, 0.32) 103.83%
+		);
+		mask:
+			linear-gradient(#000 0 0) content-box,
+			linear-gradient(#000 0 0);
+		mask-composite: exclude;
+		-webkit-mask-composite: xor;
+	}
+}
+
+.darkMainContentTop {
+	display: flex;
+	height: 50%;
+	width: 100%;
+	position: relative;
+	border-bottom: 1px solid #ffffff2b;
+
+	div {
+		flex: 1;
+		padding-top: 28px;
+		padding-bottom: 28px;
+		padding-right: 24px;
+		padding-left: 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		background-image: linear-gradient(
+			145.98deg,
+			rgba(255, 255, 255, 0.08) 1.28%,
+			/* 시작 색상 (매우 투명한 흰색) */ rgba(255, 255, 255, 0) 81.02%
+				/* 끝 색상 (완전히 투명) */
+		);
+	}
+}
+
+.darkMainContentTop::after {
+	content: ''; /* ✨ 가상 요소 생성 필수 */
+	position: absolute; /* ✨ div를 기준으로 위치 지정 */
+	bottom: 0; /* ✨ div의 가장 아래쪽에 위치 */
+	left: 0; /* ✨ div의 왼쪽 끝에 위치 */
+
+	width: 100%; /* ✨ div의 전체 너비를 차지 */
+	height: 1px; /* ✨ 그라데이션 선의 두께 */
+
+	/* ✨ 요청하신 그라데이션을 배경으로 적용 */
+	background-image: linear-gradient(
+		145.98deg,
+		rgba(255, 255, 255, 0.08) 1.28%,
+		/* 시작: 매우 투명한 흰색 */ rgba(255, 255, 255, 0) 81.02% /* 끝: 완전히 투명 */
+	);
+}
+
+.darkMainContentBottom {
+	display: flex;
+	height: 50%;
+	width: 100%;
+
+	div {
+		border: none;
+		flex: 1;
+		padding-top: 28px;
+		padding-bottom: 28px;
+		padding-right: 24px;
+		padding-left: 24px;
+		align-items: center;
+		display: flex;
+		flex-direction: column;
+		background: linear-gradient(
+			145.98deg,
+			rgba(255, 255, 255, 0.08) 1.28%,
+			/* Starts with a very subtle, transparent white */ rgba(255, 255, 255, 0) 81.02%
+				/* Fades to completely transparent */
+		);
+	}
+}
+
+.darkContentIcon {
+	width: 56px;
+	height: 56px;
+}
+
+.whiteBoldText {
+	font-weight: 600;
+	font-size: 20px;
+	line-height: 20px;
+	height: 20px;
+	margin-top: 16px;
+	color: white;
+	// background-color: transparent;
+}
+
+.whiteText {
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 14px;
+	height: 14px;
+	margin-top: 8px;
+	color: #ffffff8a;
+}
+
+.borderRightGradient {
+	position: relative;
+	overflow: hidden;
+}
+
+.borderRightGradient::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+
+	width: 1px;
+	height: 100%;
+
+	background: linear-gradient(
+		145.98deg,
+		/* 이 각도로 선이 그려지지만, 얇은 선에서는 각도 효과가 미미할 수 있음 */
+			rgba(255, 255, 255, 0.08) 1.28%,
+		/* 시작: 매우 투명한 흰색 */ rgba(255, 255, 255, 0) 37.7%,
+		/* 중간: 완전히 투명 */ rgba(255, 255, 255, 0.24) 81.02% /* 끝: 다시 약간 불투명한 흰색 */
+	);
+}
+
+.reviewWrapper {
+	margin-top: 100px;
+	display: flex;
+	flex-direction: column;
+	width: fit-content;
+	height: fit-content;
+	box-sizing: border-box;
+	align-items: center;
+}
+
+.chatImage {
+	width: 64px;
+	height: 64px;
+	background-color: transparent;
+}
+
+.reviewDetail {
+	background-color: #0000000a;
+	border-radius: 16px;
+	padding-top: 24px;
+	padding-bottom: 24px;
+	font-weight: 700;
+	font-size: 32px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-left: 32px;
+	padding-right: 32px;
+	gap: 12px;
+	margin-top: 24px;
+	margin-bottom: 80px;
+
+	span {
+		line-height: 32px;
+		height: 32px;
+	}
+}
+
+.offerWrapper {
+	width: 100%;
+	margin-top: 120px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.offerImage {
+	width: 80px;
+	height: 80px;
+}
+
+.offerMain {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	box-sizing: border-box;
+	margin-top: 32px;
+	font-weight: 700;
+	font-size: 32px;
+	line-height: 32px;
+	gap: 12px;
+
+	span {
+		line-height: 32px;
+		background: linear-gradient(180deg, #666666 0%, #000000 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+}
+
+.offerButton {
+	height: 44px;
+	width: 214px;
+	padding: 14px, 16px, 14px, 16px;
+	background-color: #085e4b12;
+	border-radius: 8px;
+	color: #085e4b;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 24px;
+	border: none;
+	gap: 4px;
+}
+
+.ChevronRightIcon {
+	width: 14px;
+	height: 14px;
+}

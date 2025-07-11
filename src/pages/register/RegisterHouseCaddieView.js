@@ -174,7 +174,8 @@ export const RegisterHouseCaddieView = ({ API_ENDPOINT, ...props }) => {
 										<div className="col-24 col-md-24 cmb-30">
 											<div className="row align-items-center">
 												<div className="col form_subTitle text-center">
-													(주)스포이음에서 각 대회별 용역비 및 인센티브 설정 예정
+													(주)스포이음에서 각 대회별 용역비 및 인센티브
+													설정 예정
 												</div>
 											</div>
 										</div>

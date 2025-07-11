@@ -59,10 +59,18 @@ import {
 	CompleteNiceView,
 	PaymentView,
 	OneInquiryDetailView,
+	OnboardDefaultView,
+	JobPostFirstPageView,
+	JobPostSecondPageView,
 } from './pages'
+import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
+import SignupVerificationForm from './pages/signup/SignupVerificationForm'
+import CertifyComplete from './pages/signup/CertifyComplete'
+import OnboardingNext from './pages/onboarding/OnboardingNext'
+import Landing from './pages/landing/landingPage/Landing'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -71,20 +79,36 @@ const BUSINESS_BUCKET = process.env.REACT_APP_S3_BUSINESS_BUCKET
 
 // form input state
 createStore(formInitState)
-
+// JaesangKim 주석 추가 1
 function APP() {
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
+					<Route path="/landing" element={<Landing />} />
+					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
+					<Route path="/onboarding/next" element={<OnboardingNext />} />
+					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
+					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
 						element={
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-
+					<Route
+						path="/test/OnboardDefaultView"
+						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFirstPageView"
+						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostSecondPageView"
+						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
@@ -112,10 +136,10 @@ function APP() {
 						element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route
+					{/* <Route
 						path="/certify/complete"
 						element={<CompleteNiceView CDN_ENDPOINT={CDN_ENDPOINT} />}
-					/>
+					/> */}
 					<Route path="/register" element={<RegisterHomeView />} />
 					<Route
 						path="/register/main"
