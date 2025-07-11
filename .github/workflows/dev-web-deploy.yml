@@ -1,0 +1,116 @@
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+
+name: Deploy Spoeum React Dev Server
+
+on:
+  pull_request:
+    branches: [ develop ]
+    types: [ closed ]
+  workflow_dispatch: # 수동 실행 가능
+    inputs:
+      force_deploy:
+        description: 'Force deploy without health check'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  deploy:
+    # PR이 머지되었을 때 또는 수동 실행시 배포 실행
+    if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Build React application
+      run: npm run build:dev
+
+    - name: Create deployment package
+      run: |
+        # 전체 프로젝트를 deploy 폴더로 복사 (node_modules와 git 제외)
+        mkdir -p deploy
+        rsync -av --exclude='node_modules' --exclude='.git' --exclude='.github' . deploy/
+        
+        cd deploy
+        zip -r ../deploy.zip .
+        cd ..
+
+    - name: Copy files to web
+      uses: appleboy/scp-action@v0.1.7
+      with:
+        host: ${{ secrets.AWS_HOST }}
+        username: ${{ secrets.AWS_USERNAME }}
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        port: 22
+        source: "deploy.zip"
+        target: "/home/ec2-user/spoeum-web-dev/"
+
+    - name: Deploy application
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.AWS_HOST }}
+        username: ${{ secrets.AWS_USERNAME }}
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        port: 22
+        script: |
+          cd /home/ec2-user/spoeum-web-dev
+          ./deploy.sh
+
+    - name: Health check
+      if: ${{ !inputs.force_deploy }} # force_deploy가 false일 때만 헬스체크 실행
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.AWS_HOST }}
+        username: ${{ secrets.AWS_USERNAME }}
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        port: 22
+        script: |
+          for i in {1..5}; do
+            if curl -f http://http://15.164.255.185:80/index.html > /dev/null 2>&1; then
+              echo "React application is healthy and serving index.html"
+              exit 0
+            fi
+            echo "Waiting for React application to be served... ($i/5)"
+            sleep 10
+          done
+
+          echo "React application failed to be served properly"
+          pm2 logs Spoeum-web-dev --lines 50
+          exit 1
+
+    - name: Rollback on failure
+      if: failure()
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.AWS_HOST }}
+        username: ${{ secrets.AWS_USERNAME }}
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        port: 22
+        script: |
+          cd /home/ec2-user/spoeum-web-dev
+          ./rollback.sh
+
+    - name: Notify deployment result
+      if: always()
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.AWS_HOST }}
+        username: ${{ secrets.AWS_USERNAME }}
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        port: 22
+        script: |
+          echo "Deployment completed at $(date)"
+          pm2 status
