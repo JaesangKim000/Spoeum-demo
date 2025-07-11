@@ -8,10 +8,10 @@ const InformationDisplay = ({ infoList }) => {
 	return (
 		<>
 			{infoList.map(({ label, value }) => (
-				<>
+				<React.Fragment key={label}>
 					<div className={styles.label}>{label}</div>
 					<div className={styles.displayBox}>{value}</div>
-				</>
+				</React.Fragment>
 			))}
 		</>
 	)

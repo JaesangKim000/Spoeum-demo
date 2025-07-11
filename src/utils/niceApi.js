@@ -17,6 +17,7 @@ export const certificationNice = async (returnUrl) => {
 		if (result.success === false) throw result
 
 		if (form && result) {
+			console.log('서버로부터 토큰 받기 성공!')
 			const { tokenVersionId, encData, integrityValue } = result
 			window.open('', 'nicePopup', option)
 

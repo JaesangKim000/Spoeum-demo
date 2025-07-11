@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { TourSection } from '../../components/TourSection'
 import { uploadS3, useAuthStatus } from '../../utils'
 import axios from 'axios'
@@ -47,7 +47,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 
 				if (imageUrl) {
 					// 프로필 이미지 상태 업데이트 (UI에 즉시 반영)
-					setProfileImage(imageUrl)
+					setProfileImage(`${imageUrl}?timestamp=${new Date().getTime()}`)
 
 					// 데이터베이스에 이미지 URL 저장
 					const updateProfileResponse = await axios.patch(
@@ -80,6 +80,10 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 	const handleSelectedToursFromChild = (selectedIds) => {
 		setToursCheckedByChild(selectedIds)
 	}
+
+	useEffect(() => {
+		sessionStorage.setItem('OnboardSelectedTourList', JSON.stringify(toursCheckedByChild))
+	}, [toursCheckedByChild])
 
 	return (
 		<div className="Onboard-default-container">
@@ -135,8 +139,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 					Skip
 				</Link>
 				<Link
-					to="/onboarding/next"
-					state={{ selectedTourIds: toursCheckedByChild }}
+					to="/onboarding2"
 					className={`next ${isNextButtonDisabled ? 'disabled-next' : ''}`}
 					onClick={(e) => {
 						if (isNextButtonDisabled) {

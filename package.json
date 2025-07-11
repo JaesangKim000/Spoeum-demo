@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "husky install",
+    "format": "prettier --cache --write .",
+    "lint": "eslint --cache .",
     "start:dev": "env-cmd -f .env react-scripts start",
     "https:start:dev": "HTTPS=true npm run start:dev",
     "start:prod": "env-cmd -f .env.production react-scripts start",
@@ -12,10 +15,7 @@
     "deploy:dev:pm2": "pm2 start ecosystem.config.js --only spoeum_client_fe",
     "deploy:pm2": "yarn build:prod && pm2 serve build/ 3000 --name \"spoeum_client_fe\" --spa",
     "serve": "serve -l tcp://15.164.255.185:3000 -s build -p 3000",
-    "prepare": "husky",
-    "postinstall": "husky install",
-    "format": "prettier --cache --write .",
-    "lint": "eslint --cache ."
+    "prepare": "husky"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
@@ -38,11 +38,12 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "aws-sdk": "^2.1512.0",
-    "axios": "^1.6.7",
+    "axios": "^1.10.0",
     "classnames": "^2.3.2",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.10",
     "env-cmd": "^10.1.0",
+    "grapheme-splitter": "^1.0.4",
     "html2canvas": "^1.4.1",
     "js-cookie": "^3.0.5",
     "jspdf": "^2.5.1",
@@ -55,9 +56,12 @@
     "react-dom": "^18.2.0",
     "react-export-table-to-excel": "^1.0.6",
     "react-hook-form": "^7.58.1",
+    "react-icons": "^5.5.0",
     "react-router-dom": "^6.18.0",
     "react-scripts": "5.0.1",
+    "react-select": "^5.10.1",
     "sanitize-html": "^2.11.0",
+    "sass": "^1.89.2",
     "uuid4": "^2.0.3",
     "web-vitals": "^2.1.4"
   },
