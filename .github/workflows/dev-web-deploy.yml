@@ -35,6 +35,15 @@ jobs:
     - name: Install dependencies
       run: npm install
 
+    - name: Debug .env file location # 이 스텝을 추가합니다.
+      run: |
+        pwd # 현재 작업 디렉토리 출력
+        ls -la # 현재 디렉토리의 모든 파일 및 폴더 목록 출력
+        ls -la .env # .env 파일의 상세 정보 출력 (존재하면)
+        # .env 파일 내용을 확인하고 싶다면 (민감 정보가 없다면)
+        # cat .env
+      continue-on-error: true # 오류가 나도 다음 스텝으로 진행하도록 설정
+
     - name: Build React application
       run: npm run build:dev
 
