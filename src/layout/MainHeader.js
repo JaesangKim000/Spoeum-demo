@@ -8,6 +8,7 @@ import { navigateWithSession } from '../utils/navigateWithSession'
 import { sessionData } from '../utils/sessionData'
 
 export const MainHeader = ({ ...props }) => {
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [auth, onChangeAuth] = useAuthStatus()
 
 	const navigate = useNavigate()
@@ -15,29 +16,23 @@ export const MainHeader = ({ ...props }) => {
 
 	return (
 		<div>
-			<div className="header">
-				<span
-					className="header-brand"
-					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
-					}>
-					<img
-						src={`/images/main_001_toplogo.png`}
-						alt="SPOEUM"
-						className="main_001_toplogo"
-					/>
-				</span>
-				{auth.isAuthentication ? (
+			{auth.isAuthentication ? (
+				<div className="header">
+					<span
+						className="header-brand"
+						onClick={() =>
+							navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+						}>
+						<img
+							src={`/images/main_001_toplogo.png`}
+							alt="SPOEUM"
+							className="main_001_toplogo"
+						/>
+						<span>투어 프로</span>
+					</span>
 					<div className="auth-section">
-						<span
-							className="header-brand"
-							onClick={() =>
-								navigateWithSession(navigate, 'sessionData', sessionData, '/home')
-							}>
-							<span>투어 프로</span>
-						</span>
 						<div className="buttonBox">
-							<span
+							<button
 								className="btn-green"
 								onClick={() =>
 									navigateWithSession(
@@ -47,10 +42,13 @@ export const MainHeader = ({ ...props }) => {
 										'/home',
 									)
 								}>
-								종
-							</span>
-							<span
-								className="btn-dark"
+								<PencilIcon
+									style={{ width: '12px', height: '12px', color: 'white' }}
+								/>
+								<span>공고작성</span>
+							</button>
+							<button
+								className="btn-black"
 								onClick={() =>
 									navigateWithSession(
 										navigate,
@@ -59,33 +57,55 @@ export const MainHeader = ({ ...props }) => {
 										'/home',
 									)
 								}>
-								프로필사진
-							</span>
+								<MagnifyingGlassIcon
+									style={{ width: '12px', height: '12px', color: 'white' }}
+								/>
+								<span>인재탐색</span>
+							</button>
 						</div>
 					</div>
-				) : (
+				</div>
+			) : (
+				<div className="header">
+					<span
+						className="header-brand"
+						onClick={() =>
+							navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+						}>
+						<img
+							src={`/images/main_001_toplogo.png`}
+							alt="SPOEUM"
+							className="main_001_toplogo"
+						/>
+					</span>
 					<div className="buttonBox">
-						<span
-							className="btn-green"
+						<button
+							className="btn-green-border"
 							onClick={() =>
-								navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+								navigateWithSession(
+									navigate,
+									'sessionData',
+									sessionData,
+									`${API_ENDPOINT}/signup`,
+								)
 							}>
-							<PencilIcon style={{ width: '12px', height: '12px', color: 'white' }} />
-							<span>공고작성</span>
-						</span>
-						<span
-							className="btn-black"
+							로그인
+						</button>
+						<button
+							className="btn-green2"
 							onClick={() =>
-								navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+								navigateWithSession(
+									navigate,
+									'sessionData',
+									sessionData,
+									`${API_ENDPOINT}/login`,
+								)
 							}>
-							<MagnifyingGlassIcon
-								style={{ width: '12px', height: '12px', color: 'white' }}
-							/>
-							<span>인재탐색</span>
-						</span>
+							회원가입
+						</button>
 					</div>
-				)}
-			</div>
+				</div>
+			)}
 		</div>
 	)
 }

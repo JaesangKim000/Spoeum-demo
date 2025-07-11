@@ -1,23 +1,51 @@
-import React from 'react'
+import { useEffect, useState } from 'react'
 import './UpcomingList.scss'
-export const UpcomingList = ({ tours }) => {
+import axiosURL from 'axios'
+import { fetchSelectedTours } from '../../../utils/fetchSelectedTours'
+
+export const UpcomingList = ({ userId }) => {
+	const [selectedTours, setSelectedTours] = useState([])
+	const [tours, setTours] = useState([])
+	useEffect(() => {
+		setSelectedTours([
+			{
+				id: 1,
+				name: 'Justin Timberlake Shriners Hospitals for Children Open Open Open',
+				date: '2025.11.17 - 11.22',
+				location: '이름이길고긴도시이름, 이름이길고긴나라이름',
+				status: 'completed',
+				label: '계약완료 ✓',
+			},
+			{
+				id: 2,
+				name: '더퍼스트 인비테이셔널 presented by DGL',
+				date: '2025.12.09 - 12.12',
+				location: 'therecouldbealongcityname, longcountryname',
+				status: 'recruiting',
+				label: '인재탐색 >',
+			},
+		])
+		Array.isArray(setTours(fetchSelectedTours(userId)))
+	}, [])
+
 	return (
 		<div className="upcoming-list-box">
 			<ul className="tournament-list">
-				{tours.map((t, i) => (
-					<li className="tournament-item" key={t.id}>
-						<div className={`dot ${i === 0 ? 'active' : ''}`} />
-						<div className="tournament-content">
-							<div className="tournament-name">{t.name}</div>
-							<div className="tournament-date">
-								{t.date} / {t.location}
+				{Array.isArray(selectedTours) &&
+					selectedTours.map((t, i) => (
+						<li className="tournament-item" key={t.id}>
+							<div className={`dot ${i === 0 ? 'active' : ''}`} />
+							<div className="tournament-content">
+								<div className="tournament-name">{t.name}</div>
+								<div className="tournament-date">
+									{t.started_at}~{t.ended_at} / {t.region}
+								</div>
 							</div>
-						</div>
-						<div className="action">
-							<button className={`status ${t.status}`}>{t.label}</button>
-						</div>
-					</li>
-				))}
+							<div className="action">
+								<button className={`status ${t.status}`}>{t.label}</button>
+							</div>
+						</li>
+					))}
 			</ul>
 		</div>
 	)

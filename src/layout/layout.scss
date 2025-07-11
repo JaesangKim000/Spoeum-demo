@@ -1,5 +1,9 @@
 @import '../../public/styles/fonts';
 
+.pager-wrapper {
+	height: 100%;
+}
+
 .header {
 	display: flex;
 	height: 64px;
@@ -52,7 +56,46 @@
 .btn-gray:hover {
 	cursor: pointer !important;
 }
-
+.btn-green-border {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px 12px 8px 12px;
+	gap: 3.25px;
+	border: 1px solid #085e4b;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: white;
+	color: #085e4b;
+	&:hover {
+		cursor: pointer;
+	}
+}
+.btn-green2 {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px 12px 8px 12px;
+	gap: 3.25px;
+	border: none;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: #085e4b;
+	color: white;
+	&:hover {
+		cursor: pointer;
+	}
+}
 .btn-green {
 	display: flex;
 	justify-content: center;
@@ -100,27 +143,30 @@
 
 .content {
 	display: flex;
-	flex: 1; // 남은 공간을 모두 차지
 	height: 100%; // 예: 헤더 높이 제외
 	min-height: 0; // 내용이 넘칠 경우 대비
+	align-items: stretch; /* 형제 요소들의 높이를 맞춰줌 */
 }
 .aside-content {
 	display: flex;
 	flex-direction: column;
-	flex: 1;
-	height: 100%;
 	min-height: 0;
 }
-
+@media (max-width: 767px) {
+	.aside-content,
+	.sidebar {
+		min-height: initial !important;
+	}
+}
 .sidebar {
 	display: flex;
-
 	flex-direction: column;
-	height: 100%;
+	align-items: stretch;
 	width: 280px;
 	background-color: white;
 	border-right: 1px solid #ececec;
 }
+
 .profile-box {
 	display: flex;
 	justify-content: center;
@@ -131,15 +177,64 @@
 	flex-direction: column;
 	border-bottom: 1px solid #ececec;
 }
+
 .profile-info {
+	display: flex;
+	width: 100%;
+	gap: 12px;
+	flex-direction: row;
+	align-items: flex-start;
+}
+.user {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.user-type {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Semibold;
+	font-size: 12px;
+	color: #085e4b;
+}
+
+.user-name {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 16px;
+	color: #1b1b1b;
 }
 
 .switchbox {
-	display: flex;
+	display: flex !important;
+	flex-direction: row;
 	width: 100%;
-	.switch {
-		display: flex;
-		width: 100%;
+	height: 42px;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	border-radius: 8px;
+}
+
+.switch-left {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	border-right: 1px solid #ececec;
+	gap: 6px;
+	&:hover {
+		cursor: pointer;
+	}
+}
+
+.switch-right {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	gap: 6px;
+	&:hover {
+		cursor: pointer;
 	}
 }
 
@@ -147,7 +242,6 @@
 	display: flex;
 	flex-direction: column;
 	padding: 0;
-	gap: 12px;
 }
 
 .under-box {
@@ -156,16 +250,61 @@
 	gap: 8px !important;
 	margin-top: auto !important;
 }
+.btn-gray-border {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px;
+	gap: 3.25px;
+	border: 1px solid #a0a0a0;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: white;
+	color: #a0a0a0;
+	&:hover {
+		cursor: pointer;
+	}
+}
+
+.btn-gray-border2 {
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+	padding: 8px;
+	gap: 3.25px;
+	border: 1px solid #ececec;
+	border-radius: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 12px;
+	line-height: normal;
+	letter-spacing: normal;
+	background-color: #0000000a;
+	color: #a0a0a0;
+	&:hover {
+		cursor: pointer;
+	}
+}
 
 .option {
 	display: flex;
 	align-items: center;
-	padding: 12px 30px;
 	font-family: Pretendard-Regular;
 	font-weight: 600;
 	font-size: 14px;
-	letter-spacing: normal;
 	border-bottom: 1px solid #ececec;
+	height: 50px;
+	border-top-width: 1px;
+	border-bottom-width: 1px;
+	padding: 16px 24px 16px 24px;
+	gap: 8px;
+
 	&:hover {
 		cursor: pointer;
 	}
@@ -182,6 +321,7 @@
 	padding: 32px !important;
 	background-color: white !important;
 	max-width: 100%;
+	border-top: 1px solid #e4e4e4;
 }
 
 .container {

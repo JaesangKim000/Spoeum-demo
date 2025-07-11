@@ -7,6 +7,8 @@ import './HomeCalendar.scss'
 
 export const HomeCalendar = ({ initialDate, events, onClickEvent, onClickDate, ...props }) => {
 	// dayCellClassNames 함수 추가
+	const safeEvents = Array.isArray(events) ? events : []
+	// 이후 safeEvents 사용
 	const getDayCellClassNames = (arg) => {
 		const dateStr = arg.date.toISOString().split('T')[0] // 'YYYY-MM-DD' 형식
 		// FullCalendar 이벤트 목록에서 해당 날짜에 이벤트가 있는지 확인
