@@ -1,0 +1,210 @@
+.skewCarouselContainer {
+	width: 100%;
+	height: 370px;
+	display: flex;
+	gap: 16px;
+	justify-content: center;
+	align-items: center;
+	perspective: 800px;
+}
+
+.left1 {
+	width: 320px;
+	height: 370px;
+	transform: rotateY(18deg);
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	margin-right: 32px;
+}
+
+.left2 {
+	width: 313px;
+	height: 338px;
+	transform: rotateY(9deg);
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.center {
+	width: 288px;
+	height: 328px;
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	/* 3D 효과 없음 */
+	position: relative;
+}
+
+.right2 {
+	width: 313px;
+	height: 338px;
+	transform: rotateY(-9deg);
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.right1 {
+	width: 320px;
+	height: 370px;
+	transform: rotateY(-18deg);
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	margin-left: 32px;
+}
+
+.reviewHeader {
+	font-weight: 600;
+	font-size: 18px;
+	color: #1b1b1b;
+	line-height: 18px;
+	margin-bottom: 12px;
+}
+
+.reviewBody {
+	border-top: 1px solid #e4e4e4;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 140%;
+	color: #7d7d7d;
+}
+
+.reviewBottom {
+	border-top: 1px solid #e4e4e4;
+	margin-top: 12px;
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 14px;
+	color: #7d7d7d;
+	position: absolute;
+	bottom: 16px;
+	width: calc(100% - 32px);
+	box-sizing: border-box;
+	padding-top: 12px;
+}
+
+// .reviewWhere {
+// 	position: absolute;
+// 	right: 0;
+// }
+
+.mobileCard {
+	// @extend .center;
+	// width: 90vw;
+	// max-width: 360px;
+	// height: 380px;
+	// margin: 0 auto;
+	width: 450px;
+	height: 400px;
+	padding: 16px;
+	box-sizing: border-box;
+	border: 1px solid #1b1b1b;
+	display: flex;
+	flex-direction: column;
+	/* 3D 효과 없음 */
+	position: relative;
+}
+
+.mobileReviewHeader {
+	font-weight: 600;
+	font-size: 18px;
+	color: #1b1b1b;
+	line-height: 18px;
+	margin-bottom: 12px;
+}
+
+.mobileReviewBody {
+	border-top: 1px solid #e4e4e4;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	font-weight: 500;
+	font-size: 20px;
+	line-height: 140%;
+	color: #7d7d7d;
+}
+
+.mobileReviewBottom {
+	border-top: 1px solid #e4e4e4;
+	margin-top: 12px;
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 14px;
+	color: #7d7d7d;
+	position: absolute;
+	bottom: 16px;
+	width: calc(100% - 32px);
+	box-sizing: border-box;
+	padding-top: 12px;
+}
+
+.mobileButtonRow {
+	position: relative;
+	width: fit-content;
+	margin: 0 auto;
+	height: 0;
+}
+
+.mobileCardWrapper {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.mobileArrowLeft {
+	position: absolute;
+	left: -40px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+}
+
+.mobileArrowRight {
+	position: absolute;
+	right: -40px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+}
+
+.carouselDots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 60px;
+	gap: 8px;
+}
+
+.carouselDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #d3d3d3;
+	display: inline-block;
+	transition: background 0.2s;
+}
+
+.activeDot {
+	background: #1b1b1b;
+}

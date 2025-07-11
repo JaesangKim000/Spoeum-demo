@@ -1,0 +1,207 @@
+.carouselWrapper {
+	width: 100%;
+	height: 196px;
+	margin-top: 30px;
+	position: relative;
+
+	padding-right: 16px;
+
+	ul {
+		//gap: 16px;
+		// padding-left: 16px;
+		// padding-right: 16px;
+		padding-top: 12px;
+		// position: relative;
+	}
+}
+
+.profileCard {
+	height: 126px;
+	border-radius: 8px;
+	background-color: white;
+	display: flex;
+
+	align-items: center;
+	margin-left: 16px;
+	flex-direction: column;
+	overflow: hidden;
+
+	.topLayer {
+		width: 100%;
+		height: 34px;
+		padding-left: 12px;
+		padding-right: 12px;
+		display: flex;
+		align-items: center;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.topLayerBox {
+		width: 100%;
+		height: 34px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 12px;
+		font-weight: 500;
+		border-bottom: 1px solid gray;
+	}
+}
+
+.star {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+.centerEmphasize {
+	// border-left: 1px solid black;
+	// border-right: 1px solid black;
+	background-color: #f0f0f0;
+	border-radius: 12px;
+	height: 196px;
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	box-sizing: border-box;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 1px;
+	width: calc(var(--profile-card-width) + 24px);
+
+	box-shadow: 0px 12px 4px 0px #00000047;
+}
+
+.centerEmphasize::before {
+	content: '';
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	inset: 0;
+	border-radius: 12px;
+	padding: 1px;
+
+	background: linear-gradient(
+		to right,
+		rgba(0, 0, 0, 1) 0%,
+		/* Left end: solid black */ rgba(0, 0, 0, 0.2) 50%,
+		/* Middle: 20% opaque black */ rgba(0, 0, 0, 1) 100% /* Right end: solid black */
+	);
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+}
+
+.centerButton {
+	border: none;
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 12px;
+	height: 38px;
+
+	color: white;
+	border-radius: 6px;
+	background-color: black;
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 600;
+
+	box-shadow: 0px 4px 4px 0px #00000040;
+
+	width: calc(var(--profile-card-width));
+}
+
+.bottomLayer {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 12px;
+	padding-right: 12px;
+	display: flex;
+	width: 100%;
+	height: 92px;
+	justify-content: space-between;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 8px;
+}
+
+.mainProfileBox {
+	box-sizing: border-box;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-grow: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.chevronDownIcon {
+	width: 16px;
+	height: 16px;
+}
+
+.cardImage {
+	width: 72px;
+	height: 72px;
+}
+
+.wordProfile {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+
+	.wordProfileTopLayer {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		font-size: 12px;
+		font-weight: 600;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		overflow: hidden;
+	}
+
+	.profileDetail {
+		color: gray;
+		text-decoration: underline;
+		font-size: 11px;
+		font-weight: 500;
+		flex-shrink: 0;
+	}
+
+	.wordProfileMiddleLayer {
+		font-size: 11px;
+		font-weight: 500;
+		color: gray;
+	}
+
+	.wordProfileBottomLayer {
+		height: 24px;
+		display: flex;
+		gap: 6px;
+
+		div {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border: 1px solid #e4e4e4;
+			background-color: #0000000a;
+			border-radius: 4px;
+			padding: 6px;
+			box-sizing: border-box;
+			color: #656364;
+			font-size: 10px;
+		}
+	}
+}
