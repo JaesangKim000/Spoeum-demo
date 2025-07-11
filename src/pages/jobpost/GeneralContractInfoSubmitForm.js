@@ -33,7 +33,7 @@ const GeneralContractInfoSubmitForm = () => {
 	]
 
 	// 현재 폼 데이터
-	const activeData = watch('local')
+	const activeData = watch('general')
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (value) => {
@@ -99,7 +99,7 @@ const GeneralContractInfoSubmitForm = () => {
 					</button>
 				</div>
 				<Controller
-					name="local.incentiveSettings"
+					name="general.incentiveSettings"
 					control={control}
 					rules={{
 						validate: (value) =>
@@ -130,7 +130,7 @@ const GeneralContractInfoSubmitForm = () => {
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}
-						name="local.sponsorCap"
+						name="general.sponsorCap"
 						toggleFieldLabel="선수 스폰서 모자 착용"
 						toggleOption={sponsorCapOption}
 						styleMode={styles}

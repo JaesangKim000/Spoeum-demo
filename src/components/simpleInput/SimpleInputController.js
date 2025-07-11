@@ -2,7 +2,14 @@ import React from 'react'
 import { Controller } from 'react-hook-form'
 import SimpleInput from './SimpleInput'
 
-const SimpleInputController = ({ control, name, inputLabel, inputPlaceholder, styleMode }) => {
+const SimpleInputController = ({
+	control,
+	name,
+	inputLabel,
+	inputPlaceholder,
+	styleMode,
+	onChange,
+}) => {
 	return (
 		<Controller
 			name={name}
@@ -13,7 +20,14 @@ const SimpleInputController = ({ control, name, inputLabel, inputPlaceholder, st
 					inputPlaceholder={inputPlaceholder}
 					inputVariable={field.value}
 					styleMode={styleMode}
-					onChange={field.onChange}></SimpleInput>
+					onChange={
+						onChange
+							? (value) => {
+									const processedValue = onChange(value)
+									field.onChange(processedValue)
+								}
+							: field.onChange
+					}></SimpleInput>
 			)}></Controller>
 	)
 }
