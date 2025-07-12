@@ -86,13 +86,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 			(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
 
 		onValidationChange && onValidationChange('overseas', isValid)
-	}, [
-		formState.isValid,
-		incentiveSettings,
-		isOverseasTour,
-		isDropdownItemSelected,
-		onValidationChange,
-	])
+	}, [formState.isValid, incentiveSettings, isOverseasTour, isDropdownItemSelected])
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (e, fieldOnChange) => {

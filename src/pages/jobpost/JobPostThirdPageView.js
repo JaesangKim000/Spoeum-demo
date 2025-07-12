@@ -41,6 +41,7 @@ const JobPostThirdPageView = () => {
 		isLongContract: false,
 		selectedToursData: [],
 	})
+	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 
 	useEffect(() => {
 		if (informationForDisplay.selectedToursData.length > 0) {
@@ -90,7 +91,8 @@ const JobPostThirdPageView = () => {
 		const jobPostContractType = sessionStorage.getItem('JobPostContractType')
 		const jobPostSelectedTours = sessionStorage.getItem('JobPostSelectedTours')
 		const jobPostCurrentYear = sessionStorage.getItem('JobPostCurrentYear')
-		const jobPostPeriodType = sessionStorage.getItem('JobPostPeriodType')
+		const periodType = sessionStorage.getItem('JobPostPeriodType')
+		setJobPostPeriodType(periodType)
 
 		console.log('계약 타입:', jobPostContractType)
 		console.log('선택된 투어:', jobPostSelectedTours)
@@ -103,18 +105,15 @@ const JobPostThirdPageView = () => {
 			let endDate = ''
 			let displayOption = ''
 
-			if (
-				jobPostPeriodType.includes('last-half') &&
-				jobPostPeriodType.includes('first-half')
-			) {
+			if (periodType.includes('last-half') && periodType.includes('first-half')) {
 				console.log('상하반기 선택됨')
 				endDate = `${jobPostCurrentYear}-12-31`
 				displayOption = 'period-no-tour-first-half-last-half'
-			} else if (jobPostPeriodType.includes('first-half')) {
+			} else if (periodType.includes('first-half')) {
 				console.log('상반기 선택됨')
 				endDate = `${jobPostCurrentYear}-06-30`
 				displayOption = 'period-no-tour-first-half'
-			} else if (jobPostPeriodType.includes('last-half')) {
+			} else if (periodType.includes('last-half')) {
 				console.log('하반기 선택됨')
 				endDate = `${jobPostCurrentYear}-12-31`
 				displayOption = 'period-no-tour-last-half'
@@ -125,7 +124,7 @@ const JobPostThirdPageView = () => {
 				selectedTours: jobPostSelectedTours,
 				contractStartDate: '계약일',
 				contractEndDate: endDate,
-				periodType: jobPostPeriodType,
+				periodType: periodType,
 				isTourSelected: false,
 				currentYear: jobPostCurrentYear,
 				isGeneralContract: isGeneralContract,
@@ -137,11 +136,41 @@ const JobPostThirdPageView = () => {
 				selectedTours: jobPostSelectedTours,
 				contractStartDate: '계약일',
 				contractEndDate: endDate,
-				periodType: jobPostPeriodType,
+				periodType: periodType,
 				isTourSelected: false,
 				currentYear: jobPostCurrentYear,
 			})
 			console.log('설정할 displayOption : ', displayOption)
+		} else if (jobPostContractType === 'period' && jobPostSelectedTours !== '[]') {
+			const isGeneralContract = true
+			try {
+				const allTours = await axios.get(
+					`${process.env.REACT_APP_API_ENDPOINT}/admin/db-manage/tours`,
+				)
+				const selectedToursIds = JSON.parse(jobPostSelectedTours)
+				const selectedTours = allTours.data.filter((tour) =>
+					selectedToursIds.includes(tour.id),
+				)
+				const selectedToursData = selectedTours.map((tour) => ({
+					id: tour.id,
+					name: tour.name,
+					startDate: tour.startedAt,
+					endDate: tour.endedAt,
+					region: tour.region,
+					category: tour.TourCategory,
+				}))
+				console.log('selectedToursData : ', selectedToursData)
+				const displayOption = 'period-tour-selected'
+				setInformationDisplayOption(displayOption)
+				setInformationForDisplay((prev) => ({
+					...prev,
+					isGeneralContract: isGeneralContract,
+					selectedToursData: selectedToursData,
+				}))
+			} catch (err) {
+				console.error('데이터 가져오기 실패:', err)
+				console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
+			}
 		} else if (jobPostContractType === 'short') {
 			const isShortContract = true
 			try {
@@ -223,7 +252,6 @@ const JobPostThirdPageView = () => {
 					setError(null)
 
 					try {
-						// API 엔드포인트는 실제 백엔드 구조에 맞게 수정하세요
 						const response = await axios.get(
 							`${process.env.REACT_APP_API_ENDPOINT}/users/player/email?userId=${userId}`,
 						)
@@ -305,6 +333,43 @@ const JobPostThirdPageView = () => {
 									</span>
 								</>
 							)}
+							{informationDisplayOption === 'period-tour-selected' && (
+								<>
+									<div>
+										<span className={styles.contractType}>기간계약</span>
+										<span className={styles.contractTypeDetail}>
+											(
+											{jobPostPeriodType &&
+											jobPostPeriodType.includes('first-half') &&
+											jobPostPeriodType.includes('last-half')
+												? '상반기,하반기, '
+												: jobPostPeriodType &&
+													  jobPostPeriodType.includes('first-half')
+													? '상반기, '
+													: '하반기, '}
+											총 {informationForDisplay.selectedToursData.length}경기)
+										</span>
+									</div>
+									<span className={styles.contractPeriod}>
+										{informationForDisplay.selectedToursData[0].startDate} ~{' '}
+										{
+											informationForDisplay.selectedToursData[
+												informationForDisplay.selectedToursData.length - 1
+											].endDate
+										}
+									</span>
+									<div className={styles.tourDisplayContainer}>
+										{informationForDisplay.selectedToursData.map((tour) => (
+											<div key={tour.id} className={styles.tourDisplayItem}>
+												<span className={styles.tourRegion}>
+													{tour.region === 'DOMESTIC' ? '국내' : '해외'}
+												</span>
+												<span className={styles.tourName}>{tour.name}</span>
+											</div>
+										))}
+									</div>
+								</>
+							)}
 							{informationDisplayOption === 'short-contract' && (
 								<>
 									<div>
@@ -358,12 +423,18 @@ const JobPostThirdPageView = () => {
 				{informationForDisplay.isGeneralContract && (
 					<GeneralContractInfoSubmitForm onValidationChange={handleValidationChange} />
 				)}
-				{informationForDisplay.isDomesticContract && (
-					<DomesticContractInfoSubmitForm onValidationChange={handleValidationChange} />
-				)}
-				{informationForDisplay.isOverseasContract && (
-					<OverseasContractInfoSubmitForm onValidationChange={handleValidationChange} />
-				)}
+				{!informationForDisplay.isGeneralContract &&
+					informationForDisplay.isDomesticContract && (
+						<DomesticContractInfoSubmitForm
+							onValidationChange={handleValidationChange}
+						/>
+					)}
+				{!informationForDisplay.isGeneralContract &&
+					informationForDisplay.isOverseasContract && (
+						<OverseasContractInfoSubmitForm
+							onValidationChange={handleValidationChange}
+						/>
+					)}
 			</div>
 
 			{/* 통합 버튼 */}
