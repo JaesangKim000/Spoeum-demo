@@ -5,9 +5,11 @@ import ToggleButtonGroupController from '../../components/ToggleButtonGroup/Togg
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import IncentiveModal from '../onboarding/IncentiveModal'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
+import { useNavigate } from 'react-router-dom'
 
 const GeneralContractInfoSubmitForm = () => {
-	const { control, handleSubmit, watch, setValue } = useForm({
+	const navigate = useNavigate()
+	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
 			general: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
@@ -16,6 +18,7 @@ const GeneralContractInfoSubmitForm = () => {
 				sponsorCap: true, // 착용 (왼쪽 버튼)
 				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
 				overseasSupport: 0, // 해외대회 지원 항목
+				incentiveSettings: undefined, // 인센티브 설정
 			},
 		},
 	})
@@ -73,6 +76,7 @@ const GeneralContractInfoSubmitForm = () => {
 	const activeData = watch('general')
 	const isOverseasTour = watch('general.overseasTour')
 	const overseasSupport = watch('general.overseasSupport')
+	const incentiveSettings = watch('general.incentiveSettings')
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (e, fieldOnChange) => {
@@ -125,7 +129,6 @@ const GeneralContractInfoSubmitForm = () => {
 						toggleFieldLabel="임금 세금 포함 여부"
 						toggleOption={applyTaxOption}
 						styleMode={styles}
-						rules={{ required: '임금 세금포함여부 골라주세요' }}
 					/>
 				</div>
 				<div className={styles.payPeriod}>
@@ -135,7 +138,6 @@ const GeneralContractInfoSubmitForm = () => {
 						toggleFieldLabel="임금 지급 주기"
 						toggleOption={payPeriodOption}
 						styleMode={styles}
-						rules={{ required: '임금 지급 주기 골라주세요' }}
 					/>
 				</div>
 				<div className={styles.periodSalary}>
@@ -158,10 +160,6 @@ const GeneralContractInfoSubmitForm = () => {
 				<Controller
 					name="general.incentiveSettings"
 					control={control}
-					rules={{
-						validate: (value) =>
-							value && value.length > 0 ? true : '인센티브 설정을 입력해주세요.',
-					}}
 					render={({ field }) => <input type="hidden" {...field} />}
 				/>
 				{activeData?.incentiveSettings && activeData?.incentiveSettings.length > 0 && (
@@ -241,8 +239,30 @@ const GeneralContractInfoSubmitForm = () => {
 						styleMode={styles}
 					/>
 				</div>
-				{/* 제출 버튼 */}
 			</form>
+			<div className={styles.whatsNext}>
+				<div className={styles.whatsNextButtonContainer}>
+					<button
+						type="button"
+						onClick={() => navigate(-1)}
+						className={styles.beforeButton}>
+						이전
+					</button>
+					<button
+						type="submit"
+						className={
+							formState.isValid &&
+							incentiveSettings &&
+							incentiveSettings.length > 0 &&
+							(isOverseasTour === false ||
+								(isOverseasTour === true && isDropdownItemSelected))
+								? styles.nextButton
+								: styles.nextButtonDisabled
+						}>
+						다음
+					</button>
+				</div>
+			</div>
 
 			{/* 인센티브 모달 */}
 			<IncentiveModal
