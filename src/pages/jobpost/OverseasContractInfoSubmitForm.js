@@ -7,8 +7,7 @@ import IncentiveModal from '../onboarding/IncentiveModal'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useNavigate } from 'react-router-dom'
 
-const OverseasContractInfoSubmitForm = () => {
-	const navigate = useNavigate()
+const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
 			general: {
@@ -77,6 +76,23 @@ const OverseasContractInfoSubmitForm = () => {
 	const isOverseasTour = watch('general.overseasTour')
 	const overseasSupport = watch('general.overseasSupport')
 	const incentiveSettings = watch('general.incentiveSettings')
+
+	// validation 상태를 상위 컴포넌트로 전달
+	useEffect(() => {
+		const isValid =
+			formState.isValid &&
+			incentiveSettings &&
+			incentiveSettings.length > 0 &&
+			(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
+
+		onValidationChange && onValidationChange('overseas', isValid)
+	}, [
+		formState.isValid,
+		incentiveSettings,
+		isOverseasTour,
+		isDropdownItemSelected,
+		onValidationChange,
+	])
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (e, fieldOnChange) => {
@@ -241,30 +257,6 @@ const OverseasContractInfoSubmitForm = () => {
 					/>
 				</div>
 			</form>
-			<div className={styles.whatsNext}>
-				<div className={styles.whatsNextButtonContainer}>
-					<button
-						type="button"
-						onClick={() => navigate(-1)}
-						className={styles.beforeButton}>
-						이전
-					</button>
-					<button
-						type="button"
-						onClick={handleSubmit(onSubmit)}
-						className={
-							formState.isValid &&
-							incentiveSettings &&
-							incentiveSettings.length > 0 &&
-							(isOverseasTour === false ||
-								(isOverseasTour === true && isDropdownItemSelected))
-								? styles.nextButton
-								: styles.nextButtonDisabled
-						}>
-						다음
-					</button>
-				</div>
-			</div>
 
 			{/* 인센티브 모달 */}
 			<IncentiveModal

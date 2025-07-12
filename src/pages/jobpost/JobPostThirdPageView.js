@@ -2,12 +2,14 @@ import React from 'react'
 import styles from './JobPostThirdPageView.module.scss'
 import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import GeneralContractInfoSubmitForm from './GeneralContractInfoSubmitForm'
 import DomesticContractInfoSubmitForm from './DomesticContractInfoSubmitForm'
 import OverseasContractInfoSubmitForm from './OverseasContractInfoSubmitForm'
 
 const JobPostThirdPageView = () => {
+	const navigate = useNavigate()
 	const [authStatus] = useAuthStatus()
 	const [userAssociation, setUserAssociation] = useState(null)
 	const [loading, setLoading] = useState(false)
@@ -17,6 +19,11 @@ const JobPostThirdPageView = () => {
 	const [previousSessionData, setPreviousSessionData] = useState(null)
 	const [jobPostContractStartDate, setJobPostContractStartDate] = useState(null)
 	const [jobPostContractEndDate, setJobPostContractEndDate] = useState(null)
+	const [formValidations, setFormValidations] = useState({
+		general: false,
+		domestic: false,
+		overseas: false,
+	})
 	const [longContractStartDate, setLongContractStartDate] = useState(null)
 	const [longContractEndDate, setLongContractEndDate] = useState(null)
 	const [informationForDisplay, setInformationForDisplay] = useState({
@@ -70,6 +77,14 @@ const JobPostThirdPageView = () => {
 			})
 		}
 	}, [informationForDisplay.selectedToursData])
+
+	// validation 상태를 상위 컴포넌트로 전달
+	const handleValidationChange = (formType, isValid) => {
+		setFormValidations((prev) => ({
+			...prev,
+			[formType]: isValid,
+		}))
+	}
 
 	const setDataFromPreviousPage = async () => {
 		const jobPostContractType = sessionStorage.getItem('JobPostContractType')
@@ -340,10 +355,72 @@ const JobPostThirdPageView = () => {
 						</>
 					)}
 				</div>
-				{informationForDisplay.isGeneralContract && <GeneralContractInfoSubmitForm />}
-				{informationForDisplay.isDomesticContract && <DomesticContractInfoSubmitForm />}
-				{informationForDisplay.isOverseasContract && <OverseasContractInfoSubmitForm />}
+				{informationForDisplay.isGeneralContract && (
+					<GeneralContractInfoSubmitForm onValidationChange={handleValidationChange} />
+				)}
+				{informationForDisplay.isDomesticContract && (
+					<DomesticContractInfoSubmitForm onValidationChange={handleValidationChange} />
+				)}
+				{informationForDisplay.isOverseasContract && (
+					<OverseasContractInfoSubmitForm onValidationChange={handleValidationChange} />
+				)}
 			</div>
+
+			{/* 통합 버튼 */}
+			{(informationForDisplay.isGeneralContract ||
+				informationForDisplay.isDomesticContract ||
+				informationForDisplay.isOverseasContract) && (
+				<div className={styles.whatsNext}>
+					<div className={styles.whatsNextButtonContainer}>
+						<button
+							type="button"
+							onClick={() => navigate(-1)}
+							className={styles.beforeButton}>
+							이전
+						</button>
+						<button
+							type="button"
+							onClick={() => {
+								// 각 폼의 제출 로직을 여기서 처리
+								console.log('다음 버튼 클릭')
+							}}
+							className={
+								(() => {
+									// 일반 계약인 경우
+									if (informationForDisplay.isGeneralContract) {
+										return formValidations.general
+									}
+									// 국내만 있는 경우
+									if (
+										informationForDisplay.isDomesticContract &&
+										!informationForDisplay.isOverseasContract
+									) {
+										return formValidations.domestic
+									}
+									// 해외만 있는 경우
+									if (
+										informationForDisplay.isOverseasContract &&
+										!informationForDisplay.isDomesticContract
+									) {
+										return formValidations.overseas
+									}
+									// 국내와 해외가 모두 있는 경우 둘 다 통과해야 함
+									if (
+										informationForDisplay.isDomesticContract &&
+										informationForDisplay.isOverseasContract
+									) {
+										return formValidations.domestic && formValidations.overseas
+									}
+									return false
+								})()
+									? styles.nextButton
+									: styles.nextButtonDisabled
+							}>
+							다음
+						</button>
+					</div>
+				</div>
+			)}
 		</div>
 	)
 }
