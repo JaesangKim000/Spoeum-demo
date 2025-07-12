@@ -74,10 +74,11 @@ const GeneralContractInfoSubmitForm = () => {
 	const overseasSupport = watch('general.overseasSupport')
 
 	// 가격 입력 처리 함수
-	const handlePriceInputChange = (value) => {
+	const handlePriceInputChange = (e, fieldOnChange) => {
 		// 숫자만 입력받도록 처리
-		const numericValue = value.replace(/[^0-9]/g, '')
-		return numericValue
+		const numericValue = e.target.value.replace(/[^0-9]/g, '')
+		// 필터링된 값으로 폼 업데이트
+		fieldOnChange(numericValue)
 	}
 
 	// 모달 열기 함수
@@ -240,11 +241,6 @@ const GeneralContractInfoSubmitForm = () => {
 					/>
 				</div>
 				{/* 제출 버튼 */}
-				<div className={styles.submitButtonContainer}>
-					<button type="submit" className={styles.submitButton}>
-						계약 정보 저장
-					</button>
-				</div>
 			</form>
 
 			{/* 인센티브 모달 */}
