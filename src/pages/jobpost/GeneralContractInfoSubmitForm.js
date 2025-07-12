@@ -33,6 +33,11 @@ const GeneralContractInfoSubmitForm = () => {
 		{ value: false, label: '미착용' },
 	]
 
+	const overseasTourOption = [
+		{ value: false, label: '미포함(국내만)' },
+		{ value: true, label: '해외대회 포함' },
+	]
+
 	// 현재 폼 데이터
 	const activeData = watch('general')
 
@@ -129,6 +134,15 @@ const GeneralContractInfoSubmitForm = () => {
 						})}
 					</div>
 				)}
+				<div className={styles.overseasTour}>
+					<ToggleButtonGroupController
+						control={control}
+						name="general.overseasTour"
+						toggleFieldLabel="해외 대회 포함 여부"
+						toggleOption={overseasTourOption}
+						styleMode={styles}
+					/>
+				</div>
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}
