@@ -228,37 +228,6 @@ const GeneralContractInfoSubmitForm = () => {
 								</ul>
 							)}
 						</div>
-						{/* <div
-							className={styles.overSeasSupportDropDownInput}
-							ref={dropdownRef}
-							onClick={toggleDropdown}
-							role="button"
-							aria-haspopup="listbox"
-							aria-expanded={isDropdownOpen}>
-							{!isDropdownItemSelected ? (
-								<span className={styles.overSeasSupportDropDownPlaceholder}>
-									해외대회 지원 항목을 선택해주세요
-								</span>
-							) : (
-								<span className={styles.overSeasSupportDisplay}>
-									{overseasSupport}
-								</span>
-							)}
-							<ChevronDownIcon className={styles.dropDownArrow} />
-						</div>
-						{isDropdownOpen && (
-							<ul
-								className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
-								{overseasSupportOptions.map((option) => (
-									<li
-										key={option.value}
-										className={styles.dropDownListItem}
-										onClick={(e) => handleItemSelect(e, option.value)}>
-										{option.label}
-									</li>
-								))}
-							</ul>
-						)} */}
 					</div>
 				)}
 				<div className={styles.sponsorCap}>
