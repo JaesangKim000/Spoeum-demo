@@ -12,6 +12,7 @@ const GeneralContractInfoSubmitForm = () => {
 			general: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
+				periodSalary: '', // 기간급여액
 				sponsorCap: true, // 착용 (왼쪽 버튼)
 				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
 				overseasSupport: 0, // 해외대회 지원 항목
