@@ -1,0 +1,328 @@
+@import '../../../public/styles/variables';
+
+.contractInfoSubmitFormWrapper {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.domesticIcon {
+	width: 33px;
+	height: 100%;
+	border-radius: 4px;
+	border: 1px solid #e4e4e4;
+	background-color: #0000000a;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #7d7d7d;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.contractInfoSubmitFormHeader {
+	width: 100%;
+	display: flex;
+	margin-top: 44px;
+	height: 24px;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 16px;
+}
+
+.contractInfoSubmitFormTitle {
+	line-height: 100%;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.contractInfoSubmitFormContainer {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid #ececec;
+	padding: 16px;
+	border-radius: 8px;
+}
+
+.payPeriod,
+.periodSalary,
+.sponsorCap {
+	margin-top: 20px;
+}
+
+.incentive {
+	margin-top: 20px;
+	box-sizing: border-box;
+	border-top: 1px solid $grey-01;
+	border-bottom: 1px solid $grey-01;
+	height: 44px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-collapse: collapse;
+	font-weight: 600;
+	font-size: 14px;
+
+	button {
+		width: 58px;
+		height: 28px;
+		color: white;
+		background-color: $grey-10;
+		font-size: 12px;
+		border-radius: 4px;
+		font-weight: 600;
+	}
+}
+
+.incentiveDisplaySection {
+	font-size: 12px;
+	font-weight: 500;
+	color: $grey-09;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.incentiveDisplayItem {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 4px;
+	font-size: 14px;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.submitButtonContainer {
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+}
+
+.submitButton {
+	padding: 12px 24px;
+	background-color: #28a745;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	font-size: 16px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.2s;
+
+	&:hover {
+		background-color: #218838;
+	}
+
+	&:disabled {
+		background-color: #6c757d;
+		cursor: not-allowed;
+	}
+}
+
+.toggleContainer {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	height: 44px;
+	justify-content: space-between;
+}
+
+.buttonToggle {
+	box-sizing: border-box;
+	height: 100%;
+	width: 240px;
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 500;
+	border-radius: 4px;
+	background-color: white;
+	color: #c9c9c9;
+	border: 1px solid #e4e4e4;
+}
+
+.buttonToggle:disabled {
+	cursor: default;
+}
+
+.active {
+	background-color: #000000;
+	color: #ffffff;
+}
+
+.label {
+	font-weight: 600;
+	font-size: 14px;
+	color: #4b4a48;
+	line-height: 100%;
+
+	margin-bottom: 8px;
+}
+
+.overseasTour {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	margin-top: 20px;
+}
+
+.overSeasSupport {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.overSeasSupportTitle {
+	font-size: 14px;
+	font-weight: 600;
+	margin-top: 20px;
+	line-height: 100%;
+	color: #4b4a48;
+	margin-bottom: 8px;
+}
+
+.overSeasSupportDropDownInput {
+	width: 100%;
+	height: 44px;
+	border: 1px solid #e4e4e4;
+	border-radius: 8px;
+	padding-top: 15px;
+	padding-bottom: 15px;
+	padding-left: 12px;
+	padding-right: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: relative;
+}
+
+.dropDownArrow {
+	width: 14px;
+	height: 14px;
+}
+
+.overSeasSupportDropDownPlaceholder {
+	font-size: 14px;
+	font-weight: 500;
+	color: #c9c9c9;
+	line-height: 100%;
+}
+
+.dropdownOptions {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+
+	border: 1px solid #e4e4e4;
+	border-radius: 8px;
+	padding-left: 12px;
+}
+
+.dropDownList {
+	width: 100%;
+	display: flex;
+	position: absolute;
+	flex-direction: column;
+	top: 100%;
+	left: 0;
+	right: 0;
+	padding-left: 12px;
+
+	margin: 0;
+	box-sizing: border-box;
+	border: 1px solid $grey-02;
+	border-radius: 4px;
+	z-index: 1002;
+	background-color: white;
+	list-style: none;
+	overflow-y: auto;
+	overflow-x: hidden;
+	max-height: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		max-height 0.3s ease-out,
+		opacity 0.3s ease-out;
+}
+
+.dropDownListItem {
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+	height: 20px;
+	list-style: none;
+	&:hover {
+		background-color: $grey-01;
+	}
+}
+
+.dropDownListOpened {
+	max-height: 160px;
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.dropDownListClosed {
+	max-height: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.whatsNext {
+	width: 100%;
+	display: flex;
+	margin-top: 20px;
+	position: relative;
+	height: 36px;
+}
+
+.whatsNextButtonContainer {
+	position: absolute;
+	right: 0;
+	display: flex;
+	gap: 4px;
+	height: 100%;
+}
+
+.beforeButton {
+	border: 1px solid #e4e4e4;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 53px;
+	height: 100%;
+	color: #a0a0a0;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: white;
+}
+
+.nextButtonDisabled {
+	width: 53px;
+	height: 100%;
+	color: white;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: #e4e4e4;
+	border: none;
+	border-radius: 4px;
+	cursor: not-allowed;
+}
+
+.nextButton {
+	width: 53px;
+	height: 100%;
+	color: white;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: #000000;
+	border-radius: 4px;
+}

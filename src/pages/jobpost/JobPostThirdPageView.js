@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
 import GeneralContractInfoSubmitForm from './GeneralContractInfoSubmitForm'
+import DomesticContractInfoSubmitForm from './DomesticContractInfoSubmitForm'
+import OverseasContractInfoSubmitForm from './OverseasContractInfoSubmitForm'
 
 const JobPostThirdPageView = () => {
 	const [authStatus] = useAuthStatus()
@@ -23,12 +25,31 @@ const JobPostThirdPageView = () => {
 		periodType: null,
 		isTourSelected: null,
 		currentYear: null,
-		isOverseasContract: null,
-		isDomesticContract: null,
-		isGeneralContract: null,
+		isOverseasContract: false,
+		isDomesticContract: false,
+		isGeneralContract: false,
+		isShortContract: false,
+		isLongContract: false,
+		selectedToursData: [],
 	})
 
-	const setDataFromPreviousPage = () => {
+	useEffect(() => {
+		informationForDisplay.selectedToursData.map((tour) => {
+			if (tour.region === 'DOMESTIC') {
+				setInformationForDisplay((prev) => ({
+					...prev,
+					isDomesticContract: true,
+				}))
+			} else if (tour.region === 'OVERSEAS') {
+				setInformationForDisplay((prev) => ({
+					...prev,
+					isOverseasContract: true,
+				}))
+			}
+		})
+	}, [informationForDisplay.selectedToursData])
+
+	const setDataFromPreviousPage = async () => {
 		const jobPostContractType = sessionStorage.getItem('JobPostContractType')
 		const jobPostSelectedTours = sessionStorage.getItem('JobPostSelectedTours')
 		const jobPostCurrentYear = sessionStorage.getItem('JobPostCurrentYear')
@@ -84,11 +105,45 @@ const JobPostThirdPageView = () => {
 				currentYear: jobPostCurrentYear,
 			})
 			console.log('설정할 displayOption : ', displayOption)
+		} else if (jobPostContractType === 'short') {
+			const isShortContract = true
+			try {
+				const allTours = await axios.get(
+					`${process.env.REACT_APP_API_ENDPOINT}/admin/db-manage/tours`,
+				)
+				const selectedToursIds = JSON.parse(jobPostSelectedTours)
+				const selectedTours = allTours.data.filter((tour) =>
+					selectedToursIds.includes(tour.id),
+				)
+				const selectedToursData = selectedTours.map((tour) => ({
+					id: tour.id,
+					name: tour.name,
+					startDate: tour.startedAt,
+					endDate: tour.endedAt,
+					region: tour.region,
+					category: tour.TourCategory,
+				}))
+				console.log('selectedToursData : ', selectedToursData)
+				const displayOption = 'short-contract'
+				setInformationDisplayOption(displayOption)
+
+				setInformationForDisplay((prev) => ({
+					...prev,
+					isShortContract: isShortContract,
+					selectedToursData: selectedToursData,
+				}))
+			} catch (err) {
+				console.error('데이터 가져오기 실패:', err)
+				console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
+			}
 		}
 	}
 
 	useEffect(() => {
-		setDataFromPreviousPage()
+		const initializeData = async () => {
+			await setDataFromPreviousPage()
+		}
+		initializeData()
 
 		const fetchData = async () => {
 			// 인증 상태가 로드되었고 사용자가 인증된 경우에만 요청
@@ -182,10 +237,35 @@ const JobPostThirdPageView = () => {
 									</span>
 								</>
 							)}
+							{informationDisplayOption === 'short-contract' && (
+								<>
+									<div>
+										<span className={styles.contractType}>단기계약</span>
+										<span className={styles.contractTypeDetail}>
+											(총 1경기)
+										</span>
+									</div>
+									<span className={styles.contractPeriod}>
+										{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[0].endDate}`}
+									</span>
+									<div className={styles.tourDisplayContainer}>
+										{informationForDisplay.selectedToursData.map((tour) => (
+											<div key={tour.id} className={styles.tourDisplayItem}>
+												<span className={styles.tourRegion}>
+													{tour.region === 'DOMESTIC' ? '국내' : '해외'}
+												</span>
+												<span className={styles.tourName}>{tour.name}</span>
+											</div>
+										))}
+									</div>
+								</>
+							)}
 						</>
 					)}
 				</div>
 				{informationForDisplay.isGeneralContract && <GeneralContractInfoSubmitForm />}
+				{informationForDisplay.isDomesticContract && <DomesticContractInfoSubmitForm />}
+				{informationForDisplay.isOverseasContract && <OverseasContractInfoSubmitForm />}
 			</div>
 		</div>
 	)

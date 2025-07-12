@@ -1,19 +1,19 @@
 @import '../../../public/styles/variables';
 
-.generalContractInfoSubmitFormWrapper {
+.contractInfoSubmitFormWrapper {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
 }
 
-.generalContractInfoSubmitFormTitle {
-	font-size: 14px;
+.contractInfoSubmitFormTitle {
+	font-size: 16px;
 	font-weight: 600;
 	margin-top: 44px;
 	margin-bottom: 12px;
 }
 
-.generalContractInfoSubmitFormContainer {
+.contractInfoSubmitFormContainer {
 	width: 100%;
 	display: flex;
 	flex-direction: column;

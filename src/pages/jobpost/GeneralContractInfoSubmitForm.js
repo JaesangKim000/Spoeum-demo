@@ -115,13 +115,11 @@ const GeneralContractInfoSubmitForm = () => {
 	}
 
 	return (
-		<div className={styles.generalContractInfoSubmitFormWrapper}>
-			<span className={styles.generalContractInfoSubmitFormTitle}>
-				계약 정보를 작성해주세요
-			</span>
+		<div className={styles.contractInfoSubmitFormWrapper}>
+			<span className={styles.contractInfoSubmitFormTitle}>계약 정보를 작성해주세요</span>
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className={styles.generalContractInfoSubmitFormContainer}>
+				className={styles.contractInfoSubmitFormContainer}>
 				<div className={styles.applyTax}>
 					<ToggleButtonGroupController
 						control={control}
