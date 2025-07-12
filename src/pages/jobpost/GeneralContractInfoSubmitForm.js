@@ -249,7 +249,8 @@ const GeneralContractInfoSubmitForm = () => {
 						이전
 					</button>
 					<button
-						type="submit"
+						type="button"
+						onClick={handleSubmit(onSubmit)}
 						className={
 							formState.isValid &&
 							incentiveSettings &&
