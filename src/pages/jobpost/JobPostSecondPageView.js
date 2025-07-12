@@ -88,7 +88,7 @@ export const JobPostSecondPageView = ({ API_ENDPOINT, ...props }) => {
 								<div className="before">이전</div>
 							</Link>
 							<Link
-								to="/"
+								to="/test/JobPostThirdPageView"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
