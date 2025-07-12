@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import styles from './GeneralContractInfoSubmitForm.module.scss'
 import { useForm, Controller } from 'react-hook-form'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import IncentiveModal from '../onboarding/IncentiveModal'
+import { ChevronDownIcon } from '@heroicons/react/24/outline'
 
 const GeneralContractInfoSubmitForm = () => {
 	const { control, handleSubmit, watch, setValue } = useForm({
@@ -12,10 +13,15 @@ const GeneralContractInfoSubmitForm = () => {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
 				sponsorCap: true, // 착용 (왼쪽 버튼)
+				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
+				overseasSupport: 0, // 해외대회 지원 항목
 			},
 		},
 	})
 	const [isModalOpen, setIsModalOpen] = useState(false)
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
+	const dropdownRef = useRef(null)
 
 	// 토글 옵션들
 	const applyTaxOption = [
@@ -38,8 +44,32 @@ const GeneralContractInfoSubmitForm = () => {
 		{ value: true, label: '해외대회 포함' },
 	]
 
+	const overseasSupportOptions = [
+		{ value: 0, label: '미지원' },
+		{ value: 10, label: '10%' },
+		{ value: 30, label: '30%' },
+		{ value: 50, label: '50%' },
+		{ value: 70, label: '70%' },
+		{ value: 90, label: '90%' },
+		{ value: 100, label: '100%' },
+	]
+
+	// 드롭다운 토글 함수
+	const toggleDropdown = () => {
+		setIsDropdownOpen((prev) => !prev)
+	}
+
+	// 드롭다운 아이템 선택 함수
+	const handleItemSelect = (e, value) => {
+		e.stopPropagation()
+		setValue('general.overseasSupport', value)
+		setIsDropdownOpen(false)
+	}
+
 	// 현재 폼 데이터
 	const activeData = watch('general')
+	const isOverseasTour = watch('general.overseasTour')
+	const overseasSupport = watch('general.overseasSupport')
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (value) => {
@@ -52,6 +82,23 @@ const GeneralContractInfoSubmitForm = () => {
 	const handleModalOpen = () => {
 		setIsModalOpen(true)
 	}
+
+	// 드롭다운 외부 클릭 감지
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+				setIsDropdownOpen(false)
+			}
+		}
+
+		if (isDropdownOpen) {
+			document.addEventListener('mousedown', handleClickOutside)
+		}
+
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [isDropdownOpen])
 
 	// 폼 제출 처리
 	const onSubmit = (data) => {
@@ -143,6 +190,42 @@ const GeneralContractInfoSubmitForm = () => {
 						styleMode={styles}
 					/>
 				</div>
+				{isOverseasTour && (
+					<div className={styles.overSeasSupport}>
+						<div className={styles.overSeasSupportTitle}>해외대회 지원 항목</div>
+						<div
+							className={styles.overSeasSupportDropDownInput}
+							ref={dropdownRef}
+							onClick={toggleDropdown}
+							role="button"
+							aria-haspopup="listbox"
+							aria-expanded={isDropdownOpen}>
+							{!isDropdownItemSelected ? (
+								<span className={styles.overSeasSupportDropDownPlaceholder}>
+									해외대회 지원 항목을 선택해주세요
+								</span>
+							) : (
+								<span className={styles.overSeasSupportDisplay}>
+									{overseasSupport}
+								</span>
+							)}
+							<ChevronDownIcon className={styles.dropDownArrow} />
+						</div>
+						{isDropdownOpen && (
+							<ul
+								className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
+								{overseasSupportOptions.map((option) => (
+									<li
+										key={option.value}
+										className={styles.dropDownListItem}
+										onClick={(e) => handleItemSelect(e, option.value)}>
+										{option.label}
+									</li>
+								))}
+							</ul>
+						)}
+					</div>
+				)}
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}
@@ -152,7 +235,6 @@ const GeneralContractInfoSubmitForm = () => {
 						styleMode={styles}
 					/>
 				</div>
-
 				{/* 제출 버튼 */}
 				<div className={styles.submitButtonContainer}>
 					<button type="submit" className={styles.submitButton}>
