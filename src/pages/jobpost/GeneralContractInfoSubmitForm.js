@@ -61,8 +61,10 @@ const GeneralContractInfoSubmitForm = () => {
 
 	// 드롭다운 아이템 선택 함수
 	const handleItemSelect = (e, value) => {
+		console.log('value', value)
 		e.stopPropagation()
 		setValue('general.overseasSupport', value)
+		setIsDropdownItemSelected(true)
 		setIsDropdownOpen(false)
 	}
 
@@ -193,7 +195,40 @@ const GeneralContractInfoSubmitForm = () => {
 				{isOverseasTour && (
 					<div className={styles.overSeasSupport}>
 						<div className={styles.overSeasSupportTitle}>해외대회 지원 항목</div>
-						<div
+						<div className={styles.overSeasSupportContainer} ref={dropdownRef}>
+							<div
+								className={styles.overSeasSupportDropDownInput}
+								// ref={dropdownRef}
+								onClick={toggleDropdown}
+								role="button"
+								aria-haspopup="listbox"
+								aria-expanded={isDropdownOpen}>
+								{!isDropdownItemSelected ? (
+									<span className={styles.overSeasSupportDropDownPlaceholder}>
+										해외대회 지원 항목을 선택해주세요
+									</span>
+								) : (
+									<span className={styles.overSeasSupportDisplay}>
+										{overseasSupport === 0 ? '미지원' : overseasSupport + '%'}
+									</span>
+								)}
+								<ChevronDownIcon className={styles.dropDownArrow} />
+							</div>
+							{isDropdownOpen && (
+								<ul
+									className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
+									{overseasSupportOptions.map((option) => (
+										<li
+											key={option.value}
+											className={styles.dropDownListItem}
+											onClick={(e) => handleItemSelect(e, option.value)}>
+											{option.label}
+										</li>
+									))}
+								</ul>
+							)}
+						</div>
+						{/* <div
 							className={styles.overSeasSupportDropDownInput}
 							ref={dropdownRef}
 							onClick={toggleDropdown}
@@ -223,7 +258,7 @@ const GeneralContractInfoSubmitForm = () => {
 									</li>
 								))}
 							</ul>
-						)}
+						)} */}
 					</div>
 				)}
 				<div className={styles.sponsorCap}>
