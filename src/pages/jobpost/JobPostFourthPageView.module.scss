@@ -1,0 +1,23 @@
+.jobPostFourthPageContainer {
+	width: 520px;
+	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
+	display: flex;
+	flex-direction: column;
+
+	.title {
+		caret-color: transparent;
+		font-family: Pretendard-Regular;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progressBar {
+		width: 520px;
+		height: 4px;
+		background: black;
+		margin-top: 24px;
+		margin-bottom: 30px;
+	}
+}

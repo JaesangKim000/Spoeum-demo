@@ -17,7 +17,8 @@ const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverse
 				sponsorCap: true, // 착용 (왼쪽 버튼)
 				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
 				overseasSupport: 0, // 해외대회 지원 항목
-				incentiveSettings: undefined, // 인센티브 설정
+				incentiveSettings: [], // 인센티브 설정
+				incentiveTaxOption: 'amountDisplayed', // 인센티브 택스 옵션
 			},
 		},
 	})
@@ -152,6 +153,7 @@ const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverse
 				overseasTour: activeData?.overseasTour,
 				overseasSupport: activeData?.overseasSupport,
 				incentiveSettings: activeData?.incentiveSettings,
+				incentiveTaxOption: activeData?.incentiveTaxOption,
 			}
 		},
 	}))
@@ -204,6 +206,9 @@ const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverse
 				/>
 				{activeData?.incentiveSettings && activeData?.incentiveSettings.length > 0 && (
 					<div className={styles.incentiveDisplaySection}>
+						<div className={styles.incentiveTaxDisplay}>
+							{activeData.incentiveTaxOption === 'amountDisplayed' ? '세전' : '세후'}
+						</div>
 						{activeData.incentiveSettings.map((setting) => {
 							if (setting.percentage === null && setting.end === null) return null
 							const displayRank =
@@ -287,6 +292,7 @@ const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverse
 				isModalOpen={isModalOpen}
 				onFinish={(incentiveTaxOption, incentiveSettings) => {
 					setValue('general.incentiveSettings', incentiveSettings)
+					setValue('general.incentiveTaxOption', incentiveTaxOption)
 					setIsModalOpen(false)
 				}}
 				onReturn={() => setIsModalOpen(false)}

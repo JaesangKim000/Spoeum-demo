@@ -17,7 +17,8 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 				sponsorCap: true, // 착용 (왼쪽 버튼)
 				isTourJejudo: true,
 				jejudoSupport: '',
-				incentiveSettings: undefined, // 인센티브 설정
+				incentiveSettings: [], // 인센티브 설정
+				incentiveTaxOption: 'amountDisplayed', // 인센티브 택스 옵션
 			},
 		},
 	})
@@ -100,6 +101,7 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 					? activeData.jejudoSupport.replace(/,/g, '')
 					: '',
 				incentiveSettings: activeData?.incentiveSettings,
+				incentiveTaxOption: activeData?.incentiveTaxOption,
 			}
 		},
 	}))
@@ -155,6 +157,9 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 				/>
 				{activeData?.incentiveSettings && activeData?.incentiveSettings.length > 0 && (
 					<div className={styles.incentiveDisplaySection}>
+						<div className={styles.incentiveTaxDisplay}>
+							{activeData.incentiveTaxOption === 'amountDisplayed' ? '세전' : '세후'}
+						</div>
 						{activeData.incentiveSettings.map((setting) => {
 							if (setting.percentage === null && setting.end === null) return null
 							const displayRank =
@@ -167,7 +172,6 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 							return (
 								<div key={setting.id} className={styles.incentiveDisplayItem}>
 									<div>{displayRank}</div>
-
 									<div>{displayPercentage}</div>
 								</div>
 							)
@@ -212,6 +216,7 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 				isModalOpen={isModalOpen}
 				onFinish={(incentiveTaxOption, incentiveSettings) => {
 					setValue('domestic.incentiveSettings', incentiveSettings)
+					setValue('domestic.incentiveTaxOption', incentiveTaxOption)
 					setIsModalOpen(false)
 				}}
 				onReturn={() => setIsModalOpen(false)}

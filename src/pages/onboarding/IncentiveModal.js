@@ -157,6 +157,13 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 	}
 
 	const handleFinishClick = () => {
+		// 우승 항목(id: 1)의 퍼센테지가 비어있는지 확인
+		const firstPrizeSetting = incentiveSettings.find((s) => s.id === 1)
+		if (firstPrizeSetting && firstPrizeSetting.percentage === null) {
+			setIsAlertMessageVisible(true)
+			return
+		}
+
 		let finalSettings = [...incentiveSettings]
 
 		if (finalSettings.length > 1) {

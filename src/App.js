@@ -64,6 +64,7 @@ import {
 	JobPostSecondPageView,
 } from './pages'
 import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
+import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
@@ -111,6 +112,10 @@ function APP() {
 					<Route
 						path="/test/JobPostThirdPageView"
 						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFourthPageView"
+						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
