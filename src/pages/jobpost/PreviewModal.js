@@ -34,6 +34,13 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 	}
 
+	// 날짜에서 년도 앞 두 글자 제거 함수
+	const formatYear = (dateString) => {
+		if (!dateString) return ''
+		// YYYY-MM-DD 형식에서 YYYY를 YY로 변환 (앞 두 글자 제거)
+		return dateString.replace(/^\d{2}(\d{2}-)/, '$1')
+	}
+
 	// 투어 데이터 집합 처리 함수
 	const processTourDataCategory = (selectedToursData) => {
 		if (!selectedToursData || selectedToursData.length === 0) return { regions: [], types: [] }
@@ -300,6 +307,24 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 								}
 							</>
 						)}
+				</div>
+			</div>
+			<div className={styles.tourListContainer}>
+				<div className={styles.tourListLabel}>대회목록</div>
+				<div className={styles.tourListContent}>
+					{dataForRender.selectedToursData.length === 0 && '미정'}
+					{dataForRender.selectedToursData?.length > 0 &&
+						dataForRender.selectedToursData.map((tour, index) => (
+							<div key={index} className={styles.tourListItemContainer}>
+								<div className={styles.tourListItemIndex}>({index + 1})</div>
+								<div className={styles.tourListItemMain}>
+									<div className={styles.tourName}>{tour.name}</div>
+									<div className={styles.tourDate}>
+										{formatYear(tour.startDate)} ~ {formatYear(tour.endDate)}
+									</div>
+								</div>
+							</div>
+						))}
 				</div>
 			</div>
 		</div>
