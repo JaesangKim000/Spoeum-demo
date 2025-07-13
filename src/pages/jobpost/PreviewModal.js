@@ -327,6 +327,12 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 						))}
 				</div>
 			</div>
+			<div className={styles.isOverSeasTourIncludeContainer}>
+				<div className={styles.isOverSeasTourIncludeLabel}>해외 대회 포함 여부</div>
+				<div className={styles.isOverSeasTourIncludeContent}>
+					{dataForRender.isOverseas ? '해외대회 포함' : '해외대회 미포함'}
+				</div>
+			</div>
 		</div>
 	)
 }
