@@ -15,7 +15,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
 				periodSalary: '', // 기간급여액
 				sponsorCap: true, // 착용 (왼쪽 버튼)
-				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
+				overseasTour: true, // 해외 대회 포함 여부 (해외 폼이므로 항상 true)
 				overseasSupport: 0, // 해외대회 지원 항목
 				incentiveSettings: undefined, // 인센티브 설정
 			},
@@ -83,10 +83,10 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 			formState.isValid &&
 			incentiveSettings &&
 			incentiveSettings.length > 0 &&
-			(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
+			isDropdownItemSelected
 
 		onValidationChange && onValidationChange('overseas', isValid)
-	}, [formState.isValid, incentiveSettings, isOverseasTour, isDropdownItemSelected])
+	}, [formState.isValid, incentiveSettings, isDropdownItemSelected])
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (e, fieldOnChange) => {
@@ -194,53 +194,42 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 						})}
 					</div>
 				)}
-				<div className={styles.overseasTour}>
-					<ToggleButtonGroupController
-						control={control}
-						name="general.overseasTour"
-						toggleFieldLabel="해외 대회 포함 여부"
-						toggleOption={overseasTourOption}
-						styleMode={styles}
-					/>
-				</div>
-				{isOverseasTour && (
-					<div className={styles.overSeasSupport}>
-						<div className={styles.overSeasSupportTitle}>해외대회 지원 항목</div>
-						<div className={styles.overSeasSupportContainer} ref={dropdownRef}>
-							<div
-								className={styles.overSeasSupportDropDownInput}
-								// ref={dropdownRef}
-								onClick={toggleDropdown}
-								role="button"
-								aria-haspopup="listbox"
-								aria-expanded={isDropdownOpen}>
-								{!isDropdownItemSelected ? (
-									<span className={styles.overSeasSupportDropDownPlaceholder}>
-										해외대회 지원 항목을 선택해주세요
-									</span>
-								) : (
-									<span className={styles.overSeasSupportDisplay}>
-										{overseasSupport === 0 ? '미지원' : overseasSupport + '%'}
-									</span>
-								)}
-								<ChevronDownIcon className={styles.dropDownArrow} />
-							</div>
-							{isDropdownOpen && (
-								<ul
-									className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
-									{overseasSupportOptions.map((option) => (
-										<li
-											key={option.value}
-											className={styles.dropDownListItem}
-											onClick={(e) => handleItemSelect(e, option.value)}>
-											{option.label}
-										</li>
-									))}
-								</ul>
+				<div className={styles.overSeasSupport}>
+					<div className={styles.overSeasSupportTitle}>해외대회 지원 항목</div>
+					<div className={styles.overSeasSupportContainer} ref={dropdownRef}>
+						<div
+							className={styles.overSeasSupportDropDownInput}
+							// ref={dropdownRef}
+							onClick={toggleDropdown}
+							role="button"
+							aria-haspopup="listbox"
+							aria-expanded={isDropdownOpen}>
+							{!isDropdownItemSelected ? (
+								<span className={styles.overSeasSupportDropDownPlaceholder}>
+									해외대회 지원 항목을 선택해주세요
+								</span>
+							) : (
+								<span className={styles.overSeasSupportDisplay}>
+									{overseasSupport === 0 ? '미지원' : overseasSupport + '%'}
+								</span>
 							)}
+							<ChevronDownIcon className={styles.dropDownArrow} />
 						</div>
+						{isDropdownOpen && (
+							<ul
+								className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
+								{overseasSupportOptions.map((option) => (
+									<li
+										key={option.value}
+										className={styles.dropDownListItem}
+										onClick={(e) => handleItemSelect(e, option.value)}>
+										{option.label}
+									</li>
+								))}
+							</ul>
+						)}
 					</div>
-				)}
+				</div>
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}

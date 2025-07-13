@@ -9,6 +9,7 @@ const ToggleButtonGroupController = ({
 	toggleOption,
 	styleMode,
 	rules = {},
+	disabledOptions = [],
 }) => {
 	return (
 		<Controller
@@ -21,7 +22,8 @@ const ToggleButtonGroupController = ({
 					toggleFieldVariable={field.value}
 					toggleOption={toggleOption}
 					onChange={field.onChange}
-					styleMode={styleMode}></ToggleButtonGroup>
+					styleMode={styleMode}
+					disabledOptions={disabledOptions}></ToggleButtonGroup>
 			)}></Controller>
 	)
 }

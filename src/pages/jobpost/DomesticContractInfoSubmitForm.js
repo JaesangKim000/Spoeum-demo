@@ -10,21 +10,18 @@ import { useNavigate } from 'react-router-dom'
 const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
-			general: {
+			domestic: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
 				periodSalary: '', // 기간급여액
 				sponsorCap: true, // 착용 (왼쪽 버튼)
-				overseasTour: false, // 해외 대회 포함 여부 (왼쪽 버튼)
-				overseasSupport: 0, // 해외대회 지원 항목
+				isTourJejudo: true,
+				jejudoSupport: '',
 				incentiveSettings: undefined, // 인센티브 설정
 			},
 		},
 	})
 	const [isModalOpen, setIsModalOpen] = useState(false)
-	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
-	const dropdownRef = useRef(null)
 
 	// 토글 옵션들
 	const applyTaxOption = [
@@ -42,40 +39,16 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 		{ value: false, label: '미착용' },
 	]
 
-	const overseasTourOption = [
-		{ value: false, label: '미포함(국내만)' },
-		{ value: true, label: '해외대회 포함' },
+	const jejudoOption = [
+		{ value: true, label: '지원' },
+		{ value: false, label: '미지원' },
 	]
-
-	const overseasSupportOptions = [
-		{ value: 0, label: '미지원' },
-		{ value: 10, label: '10%' },
-		{ value: 30, label: '30%' },
-		{ value: 50, label: '50%' },
-		{ value: 70, label: '70%' },
-		{ value: 90, label: '90%' },
-		{ value: 100, label: '100%' },
-	]
-
-	// 드롭다운 토글 함수
-	const toggleDropdown = () => {
-		setIsDropdownOpen((prev) => !prev)
-	}
-
-	// 드롭다운 아이템 선택 함수
-	const handleItemSelect = (e, value) => {
-		console.log('value', value)
-		e.stopPropagation()
-		setValue('general.overseasSupport', value)
-		setIsDropdownItemSelected(true)
-		setIsDropdownOpen(false)
-	}
 
 	// 현재 폼 데이터
-	const activeData = watch('general')
-	const isOverseasTour = watch('general.overseasTour')
-	const overseasSupport = watch('general.overseasSupport')
-	const incentiveSettings = watch('general.incentiveSettings')
+	const activeData = watch('domestic')
+	const isTourJejudo = watch('domestic.isTourJejudo')
+	const jejudoSupport = watch('domestic.jejudoSupport')
+	const incentiveSettings = watch('domestic.incentiveSettings')
 
 	// validation 상태를 상위 컴포넌트로 전달
 	useEffect(() => {
@@ -83,10 +56,11 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 			formState.isValid &&
 			incentiveSettings &&
 			incentiveSettings.length > 0 &&
-			(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
+			(isTourJejudo === false ||
+				(isTourJejudo === true && jejudoSupport && jejudoSupport.trim() !== ''))
 
 		onValidationChange && onValidationChange('domestic', isValid)
-	}, [formState.isValid, incentiveSettings, isOverseasTour, isDropdownItemSelected])
+	}, [formState.isValid, incentiveSettings, isTourJejudo, jejudoSupport])
 
 	// 가격 입력 처리 함수
 	const handlePriceInputChange = (e, fieldOnChange) => {
@@ -100,23 +74,6 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 	const handleModalOpen = () => {
 		setIsModalOpen(true)
 	}
-
-	// 드롭다운 외부 클릭 감지
-	useEffect(() => {
-		const handleClickOutside = (event) => {
-			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-				setIsDropdownOpen(false)
-			}
-		}
-
-		if (isDropdownOpen) {
-			document.addEventListener('mousedown', handleClickOutside)
-		}
-
-		return () => {
-			document.removeEventListener('mousedown', handleClickOutside)
-		}
-	}, [isDropdownOpen])
 
 	// 폼 제출 처리
 	const onSubmit = (data) => {
@@ -136,7 +93,7 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.applyTax}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.applyTax"
+						name="domestic.applyTax"
 						toggleFieldLabel="임금 세금 포함 여부"
 						toggleOption={applyTaxOption}
 						styleMode={styles}
@@ -145,7 +102,7 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.payPeriod}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.payPeriod"
+						name="domestic.payPeriod"
 						toggleFieldLabel="임금 지급 주기"
 						toggleOption={payPeriodOption}
 						styleMode={styles}
@@ -154,7 +111,7 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.periodSalary}>
 					<SimpleInputController
 						control={control}
-						name="general.periodSalary"
+						name="domestic.periodSalary"
 						rules={{ required: '기간급여액을 입력해주세요' }}
 						inputLabel="기간급여액"
 						inputPlaceholder="기간급여액을 입력해주세요"
@@ -169,7 +126,7 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 				</div>
 
 				<Controller
-					name="general.incentiveSettings"
+					name="domestic.incentiveSettings"
 					control={control}
 					render={({ field }) => <input type="hidden" {...field} />}
 				/>
@@ -197,54 +154,29 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.overseasTour}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.overseasTour"
-						toggleFieldLabel="해외 대회 포함 여부"
-						toggleOption={overseasTourOption}
+						name="domestic.isTourJejudo"
+						toggleFieldLabel="제주대회 출전시"
+						toggleOption={jejudoOption}
 						styleMode={styles}
 					/>
 				</div>
-				{isOverseasTour && (
-					<div className={styles.overSeasSupport}>
-						<div className={styles.overSeasSupportTitle}>해외대회 지원 항목</div>
-						<div className={styles.overSeasSupportContainer} ref={dropdownRef}>
-							<div
-								className={styles.overSeasSupportDropDownInput}
-								// ref={dropdownRef}
-								onClick={toggleDropdown}
-								role="button"
-								aria-haspopup="listbox"
-								aria-expanded={isDropdownOpen}>
-								{!isDropdownItemSelected ? (
-									<span className={styles.overSeasSupportDropDownPlaceholder}>
-										해외대회 지원 항목을 선택해주세요
-									</span>
-								) : (
-									<span className={styles.overSeasSupportDisplay}>
-										{overseasSupport === 0 ? '미지원' : overseasSupport + '%'}
-									</span>
-								)}
-								<ChevronDownIcon className={styles.dropDownArrow} />
-							</div>
-							{isDropdownOpen && (
-								<ul
-									className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
-									{overseasSupportOptions.map((option) => (
-										<li
-											key={option.value}
-											className={styles.dropDownListItem}
-											onClick={(e) => handleItemSelect(e, option.value)}>
-											{option.label}
-										</li>
-									))}
-								</ul>
-							)}
-						</div>
-					</div>
+				{activeData.isTourJejudo && (
+					<SimpleInputController
+						control={control}
+						name="domestic.jejudoSupport"
+						rules={{
+							required: activeData.isTourJejudo
+								? '제주대회 지원금액을 입력해주세요'
+								: false,
+						}}
+						inputPlaceholder="제주대회 지원금액을 입력해주세요"
+						onChange={handlePriceInputChange}
+					/>
 				)}
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.sponsorCap"
+						name="domestic.sponsorCap"
 						toggleFieldLabel="선수 스폰서 모자 착용"
 						toggleOption={sponsorCapOption}
 						styleMode={styles}
@@ -256,7 +188,7 @@ const DomesticContractInfoSubmitForm = ({ onValidationChange }) => {
 			<IncentiveModal
 				isModalOpen={isModalOpen}
 				onFinish={(incentiveTaxOption, incentiveSettings) => {
-					setValue('general.incentiveSettings', incentiveSettings)
+					setValue('domestic.incentiveSettings', incentiveSettings)
 					setIsModalOpen(false)
 				}}
 				onReturn={() => setIsModalOpen(false)}

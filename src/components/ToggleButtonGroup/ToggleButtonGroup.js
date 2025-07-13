@@ -12,6 +12,7 @@ const ToggleButtonGroup = ({
 	toggleOption,
 	onChange,
 	styleMode = defaultStyles,
+	disabledOptions = [],
 }) => {
 	const onClick = (toggleFieldVariable, selected_option) => {
 		if (toggleFieldVariable !== selected_option) {
@@ -23,17 +24,21 @@ const ToggleButtonGroup = ({
 		<div>
 			<div className={styleMode.label}>{toggleFieldLabel}</div>
 			<div className={styleMode.toggleContainer}>
-				{toggleOption.map(({ label, value }) => (
-					<button
-						key={label}
-						type="button"
-						className={`${styleMode.buttonToggle} ${
-							toggleFieldVariable === value ? styleMode.active : ''
-						}`}
-						onClick={() => onClick(toggleFieldVariable, value)}>
-						{label}
-					</button>
-				))}
+				{toggleOption.map(({ label, value }) => {
+					const isDisabled = disabledOptions.includes(value)
+					return (
+						<button
+							key={label}
+							type="button"
+							className={`${styleMode.buttonToggle} ${
+								toggleFieldVariable === value ? styleMode.active : ''
+							} ${isDisabled ? styleMode.disabled : ''}`}
+							onClick={() => !isDisabled && onClick(toggleFieldVariable, value)}
+							disabled={isDisabled}>
+							{label}
+						</button>
+					)
+				})}
 			</div>
 		</div>
 	)

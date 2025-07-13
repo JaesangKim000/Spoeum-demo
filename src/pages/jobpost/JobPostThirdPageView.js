@@ -162,10 +162,24 @@ const JobPostThirdPageView = () => {
 				console.log('selectedToursData : ', selectedToursData)
 				const displayOption = 'period-tour-selected'
 				setInformationDisplayOption(displayOption)
+
+				// 지역별 계약 타입 설정
+				let isDomesticContract = false
+				let isOverseasContract = false
+				selectedToursData.forEach((tour) => {
+					if (tour.region === 'DOMESTIC') {
+						isDomesticContract = true
+					} else if (tour.region === 'INTERNATIONAL') {
+						isOverseasContract = true
+					}
+				})
+
 				setInformationForDisplay((prev) => ({
 					...prev,
 					isGeneralContract: isGeneralContract,
 					selectedToursData: selectedToursData,
+					isDomesticContract: isDomesticContract,
+					isOverseasContract: isOverseasContract,
 				}))
 			} catch (err) {
 				console.error('데이터 가져오기 실패:', err)
@@ -193,10 +207,23 @@ const JobPostThirdPageView = () => {
 				const displayOption = 'short-contract'
 				setInformationDisplayOption(displayOption)
 
+				// 지역별 계약 타입 설정
+				let isDomesticContract = false
+				let isOverseasContract = false
+				selectedToursData.forEach((tour) => {
+					if (tour.region === 'DOMESTIC') {
+						isDomesticContract = true
+					} else if (tour.region === 'INTERNATIONAL') {
+						isOverseasContract = true
+					}
+				})
+
 				setInformationForDisplay((prev) => ({
 					...prev,
 					isShortContract: isShortContract,
 					selectedToursData: selectedToursData,
+					isDomesticContract: isDomesticContract,
+					isOverseasContract: isOverseasContract,
 				}))
 			} catch (err) {
 				console.error('데이터 가져오기 실패:', err)
@@ -224,10 +251,23 @@ const JobPostThirdPageView = () => {
 				const displayOption = 'long-contract'
 				setInformationDisplayOption(displayOption)
 
+				// 지역별 계약 타입 설정
+				let isDomesticContract = false
+				let isOverseasContract = false
+				selectedToursData.forEach((tour) => {
+					if (tour.region === 'DOMESTIC') {
+						isDomesticContract = true
+					} else if (tour.region === 'INTERNATIONAL') {
+						isOverseasContract = true
+					}
+				})
+
 				setInformationForDisplay((prev) => ({
 					...prev,
 					isLongContract: isLongContract,
 					selectedToursData: selectedToursData,
+					isDomesticContract: isDomesticContract,
+					isOverseasContract: isOverseasContract,
 				}))
 			} catch (err) {
 				console.error('데이터 가져오기 실패:', err)
@@ -421,7 +461,10 @@ const JobPostThirdPageView = () => {
 					)}
 				</div>
 				{informationForDisplay.isGeneralContract && (
-					<GeneralContractInfoSubmitForm onValidationChange={handleValidationChange} />
+					<GeneralContractInfoSubmitForm
+						onValidationChange={handleValidationChange}
+						isOverseas={informationForDisplay.isOverseasContract}
+					/>
 				)}
 				{!informationForDisplay.isGeneralContract &&
 					informationForDisplay.isDomesticContract && (

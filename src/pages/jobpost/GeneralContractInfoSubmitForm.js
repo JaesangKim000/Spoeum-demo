@@ -7,7 +7,7 @@ import IncentiveModal from '../onboarding/IncentiveModal'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useNavigate } from 'react-router-dom'
 
-const GeneralContractInfoSubmitForm = ({ onValidationChange }) => {
+const GeneralContractInfoSubmitForm = ({ onValidationChange, isOverseas }) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
 			general: {
@@ -21,6 +21,12 @@ const GeneralContractInfoSubmitForm = ({ onValidationChange }) => {
 			},
 		},
 	})
+
+	useEffect(() => {
+		if (isOverseas) {
+			setValue('general.overseasTour', true)
+		}
+	}, [isOverseas])
 	const [isModalOpen, setIsModalOpen] = useState(false)
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
@@ -46,6 +52,11 @@ const GeneralContractInfoSubmitForm = ({ onValidationChange }) => {
 		{ value: false, label: '미포함(국내만)' },
 		{ value: true, label: '해외대회 포함' },
 	]
+
+	// isOverseas가 true일 때는 해외대회 포함만 보이도록 필터링
+	const filteredOverseasTourOption = isOverseas
+		? overseasTourOption.filter((option) => option.value === true)
+		: overseasTourOption
 
 	const overseasSupportOptions = [
 		{ value: 0, label: '미지원' },
@@ -198,6 +209,7 @@ const GeneralContractInfoSubmitForm = ({ onValidationChange }) => {
 						toggleFieldLabel="해외 대회 포함 여부"
 						toggleOption={overseasTourOption}
 						styleMode={styles}
+						disabledOptions={isOverseas ? [false] : []}
 					/>
 				</div>
 				{isOverseasTour && (
