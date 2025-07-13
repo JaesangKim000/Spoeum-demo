@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './JobPostThirdPageView.module.scss'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useAuthStatus } from '../../utils'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -24,6 +24,11 @@ const JobPostThirdPageView = () => {
 		domestic: false,
 		overseas: false,
 	})
+
+	// 폼 refs
+	const generalFormRef = useRef()
+	const domesticFormRef = useRef()
+	const overseasFormRef = useRef()
 	const [longContractStartDate, setLongContractStartDate] = useState(null)
 	const [longContractEndDate, setLongContractEndDate] = useState(null)
 	const [informationForDisplay, setInformationForDisplay] = useState({
@@ -44,7 +49,10 @@ const JobPostThirdPageView = () => {
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 
 	useEffect(() => {
-		if (informationForDisplay.selectedToursData.length > 0) {
+		if (
+			informationForDisplay.selectedToursData &&
+			informationForDisplay.selectedToursData.length > 0
+		) {
 			// 시작날짜가 가장 이른 것 찾기
 			const earliestStartDate = informationForDisplay.selectedToursData.reduce(
 				(earliest, tour) => {
@@ -78,6 +86,11 @@ const JobPostThirdPageView = () => {
 			})
 		}
 	}, [informationForDisplay.selectedToursData])
+
+	// 컴포넌트 마운트 시 이전 ThirdPageData 삭제
+	useEffect(() => {
+		sessionStorage.removeItem('ThirdPageData')
+	}, [])
 
 	// validation 상태를 상위 컴포넌트로 전달
 	const handleValidationChange = (formType, isValid) => {
@@ -320,6 +333,31 @@ const JobPostThirdPageView = () => {
 		console.log('informationDisplayOption 상태 업데이트됨:', informationDisplayOption)
 	}, [informationDisplayOption])
 
+	const prepareDataForSubmit = () => {
+		console.log('prepareDataForSubmit')
+		const data = {
+			contractType: informationDisplayOption,
+			isGeneralContract: informationForDisplay.isGeneralContract,
+			isOverseasContract: informationForDisplay.isOverseasContract,
+			isDomesticContract: informationForDisplay.isDomesticContract,
+			selectedToursData: informationForDisplay.selectedToursData,
+		}
+
+		// 각 폼의 데이터 수집
+		if (informationForDisplay.isGeneralContract) {
+			data.generalFormData = generalFormRef.current?.getFormData?.()
+		}
+		if (informationForDisplay.isDomesticContract) {
+			data.domesticFormData = domesticFormRef.current?.getFormData?.()
+		}
+		if (informationForDisplay.isOverseasContract) {
+			data.overseasFormData = overseasFormRef.current?.getFormData?.()
+		}
+
+		console.log('data : ', data)
+		return data
+	}
+
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
 			<div className={styles.title}>공고 작성</div>
@@ -373,95 +411,122 @@ const JobPostThirdPageView = () => {
 									</span>
 								</>
 							)}
-							{informationDisplayOption === 'period-tour-selected' && (
-								<>
-									<div>
-										<span className={styles.contractType}>기간계약</span>
-										<span className={styles.contractTypeDetail}>
-											(
-											{jobPostPeriodType &&
-											jobPostPeriodType.includes('first-half') &&
-											jobPostPeriodType.includes('last-half')
-												? '상반기,하반기, '
-												: jobPostPeriodType &&
-													  jobPostPeriodType.includes('first-half')
-													? '상반기, '
-													: '하반기, '}
-											총 {informationForDisplay.selectedToursData.length}경기)
+							{informationDisplayOption === 'period-tour-selected' &&
+								informationForDisplay.selectedToursData &&
+								informationForDisplay.selectedToursData.length > 0 && (
+									<>
+										<div>
+											<span className={styles.contractType}>기간계약</span>
+											<span className={styles.contractTypeDetail}>
+												(
+												{jobPostPeriodType &&
+												jobPostPeriodType.includes('first-half') &&
+												jobPostPeriodType.includes('last-half')
+													? '상반기,하반기, '
+													: jobPostPeriodType &&
+														  jobPostPeriodType.includes('first-half')
+														? '상반기, '
+														: '하반기, '}
+												총 {informationForDisplay.selectedToursData.length}
+												경기)
+											</span>
+										</div>
+										<span className={styles.contractPeriod}>
+											{informationForDisplay.selectedToursData[0].startDate} ~{' '}
+											{
+												informationForDisplay.selectedToursData[
+													informationForDisplay.selectedToursData.length -
+														1
+												].endDate
+											}
 										</span>
-									</div>
-									<span className={styles.contractPeriod}>
-										{informationForDisplay.selectedToursData[0].startDate} ~{' '}
-										{
-											informationForDisplay.selectedToursData[
-												informationForDisplay.selectedToursData.length - 1
-											].endDate
-										}
-									</span>
-									<div className={styles.tourDisplayContainer}>
-										{informationForDisplay.selectedToursData.map((tour) => (
-											<div key={tour.id} className={styles.tourDisplayItem}>
-												<span className={styles.tourRegion}>
-													{tour.region === 'DOMESTIC' ? '국내' : '해외'}
-												</span>
-												<span className={styles.tourName}>{tour.name}</span>
-											</div>
-										))}
-									</div>
-								</>
-							)}
-							{informationDisplayOption === 'short-contract' && (
-								<>
-									<div>
-										<span className={styles.contractType}>단기계약</span>
-										<span className={styles.contractTypeDetail}>
-											(총 1경기)
+										<div className={styles.tourDisplayContainer}>
+											{informationForDisplay.selectedToursData.map((tour) => (
+												<div
+													key={tour.id}
+													className={styles.tourDisplayItem}>
+													<span className={styles.tourRegion}>
+														{tour.region === 'DOMESTIC'
+															? '국내'
+															: '해외'}
+													</span>
+													<span className={styles.tourName}>
+														{tour.name}
+													</span>
+												</div>
+											))}
+										</div>
+									</>
+								)}
+							{informationDisplayOption === 'short-contract' &&
+								informationForDisplay.selectedToursData &&
+								informationForDisplay.selectedToursData.length > 0 && (
+									<>
+										<div>
+											<span className={styles.contractType}>단기계약</span>
+											<span className={styles.contractTypeDetail}>
+												(총 1경기)
+											</span>
+										</div>
+										<span className={styles.contractPeriod}>
+											{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[0].endDate}`}
 										</span>
-									</div>
-									<span className={styles.contractPeriod}>
-										{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[0].endDate}`}
-									</span>
-									<div className={styles.tourDisplayContainer}>
-										{informationForDisplay.selectedToursData.map((tour) => (
-											<div key={tour.id} className={styles.tourDisplayItem}>
-												<span className={styles.tourRegion}>
-													{tour.region === 'DOMESTIC' ? '국내' : '해외'}
-												</span>
-												<span className={styles.tourName}>{tour.name}</span>
-											</div>
-										))}
-									</div>
-								</>
-							)}
-							{informationDisplayOption === 'long-contract' && (
-								<>
-									<div>
-										<span className={styles.contractType}>장기계약</span>
-										<span className={styles.contractTypeDetail}>
-											(총 {informationForDisplay.selectedToursData.length}
-											경기)
+										<div className={styles.tourDisplayContainer}>
+											{informationForDisplay.selectedToursData.map((tour) => (
+												<div
+													key={tour.id}
+													className={styles.tourDisplayItem}>
+													<span className={styles.tourRegion}>
+														{tour.region === 'DOMESTIC'
+															? '국내'
+															: '해외'}
+													</span>
+													<span className={styles.tourName}>
+														{tour.name}
+													</span>
+												</div>
+											))}
+										</div>
+									</>
+								)}
+							{informationDisplayOption === 'long-contract' &&
+								informationForDisplay.selectedToursData &&
+								informationForDisplay.selectedToursData.length > 0 && (
+									<>
+										<div>
+											<span className={styles.contractType}>장기계약</span>
+											<span className={styles.contractTypeDetail}>
+												(총 {informationForDisplay.selectedToursData.length}
+												경기)
+											</span>
+										</div>
+										<span className={styles.contractPeriod}>
+											{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[informationForDisplay.selectedToursData.length - 1].endDate}`}
 										</span>
-									</div>
-									<span className={styles.contractPeriod}>
-										{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[informationForDisplay.selectedToursData.length - 1].endDate}`}
-									</span>
-									<div className={styles.tourDisplayContainer}>
-										{informationForDisplay.selectedToursData.map((tour) => (
-											<div key={tour.id} className={styles.tourDisplayItem}>
-												<span className={styles.tourRegion}>
-													{tour.region === 'DOMESTIC' ? '국내' : '해외'}
-												</span>
-												<span className={styles.tourName}>{tour.name}</span>
-											</div>
-										))}
-									</div>
-								</>
-							)}
+										<div className={styles.tourDisplayContainer}>
+											{informationForDisplay.selectedToursData.map((tour) => (
+												<div
+													key={tour.id}
+													className={styles.tourDisplayItem}>
+													<span className={styles.tourRegion}>
+														{tour.region === 'DOMESTIC'
+															? '국내'
+															: '해외'}
+													</span>
+													<span className={styles.tourName}>
+														{tour.name}
+													</span>
+												</div>
+											))}
+										</div>
+									</>
+								)}
 						</>
 					)}
 				</div>
 				{informationForDisplay.isGeneralContract && (
 					<GeneralContractInfoSubmitForm
+						ref={generalFormRef}
 						onValidationChange={handleValidationChange}
 						isOverseas={informationForDisplay.isOverseasContract}
 					/>
@@ -469,12 +534,14 @@ const JobPostThirdPageView = () => {
 				{!informationForDisplay.isGeneralContract &&
 					informationForDisplay.isDomesticContract && (
 						<DomesticContractInfoSubmitForm
+							ref={domesticFormRef}
 							onValidationChange={handleValidationChange}
 						/>
 					)}
 				{!informationForDisplay.isGeneralContract &&
 					informationForDisplay.isOverseasContract && (
 						<OverseasContractInfoSubmitForm
+							ref={overseasFormRef}
 							onValidationChange={handleValidationChange}
 						/>
 					)}
@@ -496,7 +563,10 @@ const JobPostThirdPageView = () => {
 							type="button"
 							onClick={() => {
 								// 각 폼의 제출 로직을 여기서 처리
-								console.log('다음 버튼 클릭')
+								const formData = prepareDataForSubmit()
+								console.log('다음 버튼 클릭', formData)
+								sessionStorage.setItem('ThirdPageData', JSON.stringify(formData))
+								navigate('/test/JobPostFourthPageView')
 							}}
 							className={
 								(() => {

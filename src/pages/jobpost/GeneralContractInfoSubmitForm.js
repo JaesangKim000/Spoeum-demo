@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
 import styles from './GeneralContractInfoSubmitForm.module.scss'
 import { useForm, Controller } from 'react-hook-form'
 import ToggleButtonGroupController from '../../components/ToggleButtonGroup/ToggleButtonGroupController'
@@ -7,7 +7,7 @@ import IncentiveModal from '../onboarding/IncentiveModal'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useNavigate } from 'react-router-dom'
 
-const GeneralContractInfoSubmitForm = ({ onValidationChange, isOverseas }) => {
+const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverseas }, ref) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
 			general: {
@@ -134,6 +134,21 @@ const GeneralContractInfoSubmitForm = ({ onValidationChange, isOverseas }) => {
 		console.log('폼 데이터:', data)
 		// 여기에 제출 로직 추가
 	}
+
+	// ref를 통해 부모 컴포넌트에서 호출할 수 있는 메서드들
+	useImperativeHandle(ref, () => ({
+		getFormData: () => {
+			return {
+				applyTax: activeData?.applyTax,
+				payPeriod: activeData?.payPeriod,
+				periodSalary: activeData?.periodSalary,
+				sponsorCap: activeData?.sponsorCap,
+				overseasTour: activeData?.overseasTour,
+				overseasSupport: activeData?.overseasSupport,
+				incentiveSettings: activeData?.incentiveSettings,
+			}
+		},
+	}))
 
 	return (
 		<div className={styles.contractInfoSubmitFormWrapper}>
@@ -273,6 +288,6 @@ const GeneralContractInfoSubmitForm = ({ onValidationChange, isOverseas }) => {
 			/>
 		</div>
 	)
-}
+})
 
 export default GeneralContractInfoSubmitForm
