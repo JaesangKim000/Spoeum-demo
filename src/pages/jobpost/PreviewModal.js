@@ -25,31 +25,11 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const renderDisplayIcon = async () => {
 		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
 
-		const userId = authStatus?.user?.id
-		let cutPass = null
-		let cutOut = null
-
-		console.log('userId:', userId)
-
-		try {
-			const response = await axios.get(
-				`${process.env.REACT_APP_API_ENDPOINT}/users/${userId}/preferred-contract`,
-			)
-			const userPreferredContract = response.data
-			console.log('userPreferredContract:', userPreferredContract)
-
-			cutPass =
-				userPreferredContract?.domesticContract?.weekly_salary_cut_through ||
-				userPreferredContract?.overseasContract?.weekly_salary_cut_through
-			console.log('cutPass:', cutPass)
-
-			cutOut =
-				userPreferredContract?.domesticContract?.weekly_salary_cut_fail ||
-				userPreferredContract?.overseasContract?.weekly_salary_cut_fail
-			console.log('cutOut:', cutOut)
-		} catch (error) {
-			console.error('Error fetching user preferred contract:', error)
-		}
+		const cutPass =
+			dataFromThirdPage.domesticFormData?.cutPass ||
+			dataFromThirdPage.overseasFormData?.cutPass
+		const cutOut =
+			dataFromThirdPage.domesticFormData?.cutOut || dataFromThirdPage.overseasFormData?.cutOut
 
 		if (dataFromThirdPage?.contractType === 'short-contract') {
 			return (

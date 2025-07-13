@@ -13,7 +13,8 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 			domestic: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
-				periodSalary: '', // 기간급여액
+				cutPass: '',
+				cutOut: '',
 				sponsorCap: true, // 착용 (왼쪽 버튼)
 				isTourJejudo: true,
 				jejudoSupport: '',
@@ -95,6 +96,8 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 				periodSalary: activeData?.periodSalary
 					? activeData.periodSalary.replace(/,/g, '')
 					: '',
+				cutPass: activeData?.cutPass ? activeData.cutPass.replace(/,/g, '') : '',
+				cutOut: activeData?.cutOut ? activeData.cutOut.replace(/,/g, '') : '',
 				sponsorCap: activeData?.sponsorCap,
 				isTourJejudo: activeData?.isTourJejudo,
 				jejudoSupport: activeData?.jejudoSupport
@@ -133,13 +136,23 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 						styleMode={styles}
 					/>
 				</div>
-				<div className={styles.periodSalary}>
+				<div className={styles.cutPass}>
 					<SimpleInputController
 						control={control}
-						name="domestic.periodSalary"
-						rules={{ required: '기간급여액을 입력해주세요' }}
-						inputLabel="기간급여액"
-						inputPlaceholder="기간급여액을 입력해주세요"
+						name="domestic.cutPass"
+						rules={{ required: '컷통과 금액을 입력해주세요' }}
+						inputLabel="컷통과"
+						inputPlaceholder="컷통과 시 지급할 금액을 입력해주세요"
+						onChange={handlePriceInputChange}
+					/>
+				</div>
+				<div className={styles.cutOut}>
+					<SimpleInputController
+						control={control}
+						name="domestic.cutOut"
+						rules={{ required: '컷아웃 금액을 입력해주세요' }}
+						inputLabel="컷아웃"
+						inputPlaceholder="컷아웃 시 지급할 금액을 입력해주세요"
 						onChange={handlePriceInputChange}
 					/>
 				</div>

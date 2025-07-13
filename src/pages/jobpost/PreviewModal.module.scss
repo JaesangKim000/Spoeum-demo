@@ -84,7 +84,8 @@
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	word-break: break-word;
+	word-break: keep-all;
+	word-wrap: break-word;
 }
 
 .mainTitleEmpty {
