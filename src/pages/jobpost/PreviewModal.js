@@ -34,6 +34,16 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 	}
 
+	// 투어 데이터 집합 처리 함수
+	const processTourDataCategory = (selectedToursData) => {
+		if (!selectedToursData || selectedToursData.length === 0) return { regions: [], types: [] }
+
+		// 투어 타입별 집합 (중복 제거)
+		const types = [...new Set(selectedToursData.map((tour) => tour.category))]
+
+		return types
+	}
+
 	const renderSalaryDisplay = async () => {
 		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
 
@@ -194,6 +204,9 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 		const mainTitle = setMainTitle()
 		console.log('mainTitle:', mainTitle)
 
+		// 투어 데이터 집합 처리
+		const tourCategory = processTourDataCategory(dataFromThirdPage?.selectedToursData)
+
 		const data = {
 			jobPostTitle: jobPostTitle,
 			jobPostBrief: jobPostBrief,
@@ -203,6 +216,10 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			domesticFormData: dataFromThirdPage?.domesticFormData,
 			overseasFormData: dataFromThirdPage?.overseasFormData,
 			selectedToursData: dataFromThirdPage?.selectedToursData,
+			periodType: dataFromThirdPage?.periodType,
+			isGeneralContract: dataFromThirdPage?.isGeneralContract,
+
+			tourCategory: tourCategory,
 			userName: authStatus?.user?.name || '',
 			mainTitle: mainTitle,
 		}
@@ -231,6 +248,60 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			</div>
 			<div className={styles.displayIconContainer}>{displayIconContent}</div>
 			<div className={styles.salaryDisplayContainer}>{salaryDisplayContent}</div>
+			<div className={styles.jobPostIntroHeader}>공고소개</div>
+			<div className={styles.jobPostIntroContent}>{dataForRender.jobPostBrief}</div>
+			<div className={styles.basicContractInfoHeader}>기본 계약정보</div>
+			<div className={styles.basicContractInfoTourType}>
+				<div className={styles.basicLabel}>투어종류</div>
+				<div className={styles.basicContent}>
+					{dataForRender.tourCategory?.length === 1
+						? dataForRender.tourCategory[0]
+						: dataForRender.tourCategory?.join(', ')}
+				</div>
+			</div>
+			<div className={styles.basicContractInfoContractType}>
+				<div className={styles.basicLabel}>계약유형</div>
+				<div className={styles.basicContent}>
+					{dataForRender.jobPostContractType === 'short-contract'
+						? '단기계약'
+						: dataForRender.jobPostContractType === 'long-contract'
+							? '장기계약'
+							: '기간계약'}
+				</div>
+			</div>
+			<div
+				className={
+					dataForRender.isGeneralContract
+						? styles.generalContractPeriodContainer
+						: styles.nonGeneralContractPeriodContainer
+				}>
+				<div className={styles.periodLabel}>계약기간</div>
+				<div className={styles.periodContent}>
+					{dataForRender.isGeneralContract &&
+					dataForRender.periodType &&
+					dataForRender.periodType.includes('first-half') &&
+					dataForRender.periodType.includes('last-half')
+						? '상반기 / 하반기'
+						: dataForRender.periodType &&
+							  dataForRender.periodType.includes('first-half')
+							? '상반기'
+							: dataForRender.periodType &&
+								  dataForRender.periodType.includes('last-half')
+								? '하반기'
+								: ''}
+					{!dataForRender.isGeneralContract &&
+						dataForRender.selectedToursData?.length > 0 && (
+							<>
+								{dataForRender.selectedToursData[0]?.startDate} ~ <br />
+								{
+									dataForRender.selectedToursData[
+										dataForRender.selectedToursData.length - 1
+									]?.endDate
+								}
+							</>
+						)}
+				</div>
+			</div>
 		</div>
 	)
 }

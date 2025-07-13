@@ -250,3 +250,114 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+
+.jobPostIntroHeader {
+	font-size: 16px;
+	font-weight: 600;
+	background-color: #f2f2f2;
+	line-height: 100%;
+	margin-top: 24px;
+	color: black;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 8px;
+	margin-bottom: 16px;
+	height: 40px;
+}
+
+.jobPostIntroContent {
+	margin-bottom: 24px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 150%;
+	letter-spacing: 1%;
+	color: #656364;
+	width: 100%;
+}
+.basicContractInfoHeader {
+	height: 40px;
+	margin-bottom: 8px;
+	background-color: #f2f2f2;
+	color: black;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 100%;
+}
+
+.basicContractInfoTourType {
+	width: 100%;
+	height: 36px;
+	border-bottom: 1px solid #ececec;
+	display: flex;
+}
+
+.basicLabel {
+	display: flex;
+	align-items: center;
+	width: 147px;
+	height: 100%;
+	padding: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+}
+
+.basicContent {
+	width: 181px;
+	height: 100%;
+	padding: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 140%;
+	color: #7d7d7d;
+	display: flex;
+	align-items: center;
+}
+.basicContractInfoContractType {
+	width: 100%;
+	height: 36px;
+	border-bottom: 1px solid #ececec;
+	display: flex;
+}
+
+.generalContractPeriodContainer {
+	width: 100%;
+	height: 36px;
+	border-bottom: 1px solid #ececec;
+	display: flex;
+}
+
+.nonGeneralContractPeriodContainer {
+	width: 100%;
+	height: 56px;
+	border-bottom: 1px solid #ececec;
+	display: flex;
+}
+
+.periodLabel {
+	width: 147px;
+	height: 100%;
+	padding: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+	display: flex;
+	align-items: center;
+}
+
+.periodContent {
+	width: 181px;
+	height: 100%;
+	padding: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 140%;
+	color: #7d7d7d;
+	display: flex;
+	align-items: center;
+}
