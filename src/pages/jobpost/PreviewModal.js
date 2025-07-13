@@ -7,6 +7,7 @@ import axios from 'axios'
 const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const [authStatus] = useAuthStatus()
 	const [displayIconContent, setDisplayIconContent] = React.useState(null)
+	const [salaryDisplayContent, setSalaryDisplayContent] = React.useState(null)
 
 	console.log(authStatus)
 
@@ -17,10 +18,77 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			const content = await renderDisplayIcon()
 			setDisplayIconContent(content)
 		}
+		const fetchSalaryDisplay = async () => {
+			const content = await renderSalaryDisplay()
+			setSalaryDisplayContent(content)
+		}
 		fetchDisplayIcon()
+		fetchSalaryDisplay()
 	}, [isOpen])
 
 	if (!isOpen) return null
+
+	// 천원단위 포맷팅 함수
+	const formatNumber = (num) => {
+		if (!num) return '0'
+		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+	}
+
+	const renderSalaryDisplay = async () => {
+		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
+
+		if (dataFromThirdPage.isGeneralContract) {
+			const periodSalary = dataFromThirdPage.generalFormData?.periodSalary || '0'
+			return (
+				<div className={styles.periodSalaryDisplayContainer}>
+					<span className={styles.periodSalaryDisplayIcon}>기간급여액</span>
+					<span className={styles.moneyDisplay}>{formatNumber(periodSalary)} 원</span>
+				</div>
+			)
+		} else if (dataFromThirdPage.isDomesticContract) {
+			const cutPass = dataFromThirdPage.domesticFormData?.cutPass || '0'
+			const cutOut = dataFromThirdPage.domesticFormData?.cutOut || '0'
+			return (
+				<div className={styles.cutDisplayContainer}>
+					<div className={styles.cutPassDisplayContainer}>
+						<span className={styles.cutPassDisplayIcon}>컷통과</span>
+						<span className={styles.cutMoneyDisplay}>
+							<span className={styles.moneyDisplayText}>{formatNumber(cutPass)}</span>
+							<span className={styles.moneyDisplayText}>원</span>
+						</span>
+					</div>
+					<div className={styles.cutOutDisplayContainer}>
+						<span className={styles.cutOutDisplayIcon}>컷아웃</span>
+						<span className={styles.cutMoneyDisplay}>
+							<span className={styles.moneyDisplayText}>{formatNumber(cutOut)}</span>
+							<span className={styles.moneyDisplayText}>원</span>
+						</span>
+					</div>
+				</div>
+			)
+		} else if (dataFromThirdPage.isOverseasContract) {
+			const cutPass = dataFromThirdPage.overseasFormData?.cutPass || '0'
+			const cutOut = dataFromThirdPage.overseasFormData?.cutOut || '0'
+			return (
+				<div className={styles.cutDisplayContainer}>
+					<div className={styles.cutPassDisplayContainer}>
+						<span className={styles.cutPassDisplayIcon}>컷통과</span>
+						<span className={styles.cutMoneyDisplay}>
+							<span className={styles.moneyDisplayText}>{formatNumber(cutPass)}</span>
+							<span className={styles.moneyDisplayText}>원</span>
+						</span>
+					</div>
+					<div className={styles.cutOutDisplayContainer}>
+						<span className={styles.cutOutDisplayIcon}>컷아웃</span>
+						<span className={styles.cutMoneyDisplay}>
+							<span className={styles.moneyDisplayText}>{formatNumber(cutOut)}</span>
+							<span className={styles.moneyDisplayText}>원</span>
+						</span>
+					</div>
+				</div>
+			)
+		}
+	}
 
 	const renderDisplayIcon = async () => {
 		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
@@ -55,7 +123,7 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 						)}
 					{cutOut && cutPass && (
 						<span className={styles.displayIcon}>
-							{cutPass} 원 / {cutOut} 원
+							{formatNumber(cutPass)} 원 / {formatNumber(cutOut)} 원
 						</span>
 					)}
 				</>
@@ -79,8 +147,19 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 					{hasOneTime && <span className={styles.displayIcon}>일시불</span>}
 					{cutOut && cutPass && (
 						<span className={styles.displayIcon}>
-							{cutPass} 원 / {cutOut} 원
+							{formatNumber(cutPass)} 원 / {formatNumber(cutOut)} 원
 						</span>
+					)}
+				</>
+			)
+		} else if (dataFromThirdPage?.contractType.includes('period')) {
+			return (
+				<>
+					<span className={styles.displayIcon}>기간계약</span>
+					{dataFromThirdPage.generalFormData?.payPeriod === 'weekly' ? (
+						<span className={styles.displayIcon}>주급</span>
+					) : (
+						<span className={styles.displayIcon}>일시불</span>
 					)}
 				</>
 			)
@@ -151,6 +230,7 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 				</div>
 			</div>
 			<div className={styles.displayIconContainer}>{displayIconContent}</div>
+			<div className={styles.salaryDisplayContainer}>{salaryDisplayContent}</div>
 		</div>
 	)
 }

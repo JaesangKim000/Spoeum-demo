@@ -95,12 +95,15 @@
 .displayIconContainer {
 	width: 100%;
 	display: flex;
+	flex-wrap: wrap;
 	gap: 4px;
 	box-sizing: border-box;
-	height: 24px;
+	min-height: 24px;
+	align-items: flex-start;
 }
 
 .displayIcon {
+	height: 24px;
 	border: 1px solid #e4e4e4;
 	color: #7d7d7d;
 	font-size: 12px;
@@ -113,4 +116,137 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+.salaryDisplayContainer {
+	width: 100%;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	border-radius: 4px;
+	height: 60px;
+	margin-top: 16px;
+	display: flex;
+}
+.periodSalaryDisplayContainer {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	padding-top: 8px;
+}
+
+.periodSalaryDisplayIcon {
+	background-color: #007bff24;
+	color: #007bff;
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 100%;
+	border-radius: 2px;
+	border: none;
+	width: 56px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+.moneyDisplay {
+	font-size: 16px;
+	font-weight: 600;
+	color: black;
+	height: 16px;
+	margin-top: 8px;
+	line-height: 100%;
+	margin-bottom: 10px;
+}
+
+.cutDisplayContainer {
+	display: flex;
+	width: 100%;
+	height: 100%;
+}
+
+.cutPassDisplayContainer {
+	display: flex;
+	padding-top: 8px;
+	padding-bottom: 10px;
+	padding-left: 8px;
+	padding-right: 12px;
+	width: 50%;
+	height: 100%;
+	flex-direction: column;
+	border-right: 1px solid #ececec;
+}
+
+.cutPassDisplayIcon {
+	background-color: #007bff24;
+	color: #007bff;
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 100%;
+	border-radius: 2px;
+	border: none;
+	width: 38px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+.cutOutDisplayContainer {
+	display: flex;
+	flex-direction: column;
+	padding-top: 8px;
+	padding-bottom: 10px;
+	padding-left: 12px;
+	padding-right: 8px;
+	width: 50%;
+	height: 100%;
+}
+
+.cutOutDisplayIcon {
+	background-color: #ff4f4f24;
+	color: #ff4f4f;
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 100%;
+	border-radius: 2px;
+	border: none;
+	width: 38px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+.cutMoneyDisplay {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 100%;
+	height: 16px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 100%;
+	color: black;
+	margin-top: 8px;
+}
+
+.moneyDisplayText {
+	max-width: 130px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
