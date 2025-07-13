@@ -29,3 +29,60 @@
 	height: 18px;
 	cursor: pointer;
 }
+
+.nameHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	height: 28px;
+	box-sizing: border-box;
+}
+
+.names {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.name {
+	font-size: 12px;
+	font-weight: 600;
+	color: #656364;
+	line-height: 100%;
+}
+
+.previewImage {
+	width: 18px;
+	height: 18px;
+}
+
+.time {
+	font-size: 10px;
+	line-height: 100%;
+	color: #a0a0a0;
+	font-weight: 500;
+}
+
+.mainHeader {
+	width: 100%;
+	padding-top: 24px;
+	box-sizing: border-box;
+	border-top: 1px solid #ececec;
+}
+
+.mainTitle {
+	max-height: 44px;
+	width: 100%;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 140%;
+	color: black;
+	margin-bottom: 8px;
+	display: -webkit-box;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	word-break: break-word;
+}

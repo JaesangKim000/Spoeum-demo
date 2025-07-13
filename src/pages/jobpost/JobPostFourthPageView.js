@@ -41,6 +41,12 @@ const JobPostFourthPageView = () => {
 						onChange={(e) => {
 							setJobPostTitle(e.target.value)
 							setJobPostTitleLength(e.target.value.length)
+							console.log('jobPostTitleLength:', jobPostTitleLength)
+						}}
+						onKeyDown={(e) => {
+							if (e.key === 'Enter') {
+								e.preventDefault()
+							}
 						}}
 					/>
 					<div className={styles.writeJobLabel}>간략소개</div>
