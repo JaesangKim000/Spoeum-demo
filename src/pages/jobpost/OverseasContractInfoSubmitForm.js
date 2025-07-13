@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom'
 const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
 		defaultValues: {
-			general: {
+			overseas: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
 				payPeriod: 'weekly', // 주급 (왼쪽 버튼)
 				periodSalary: '', // 기간급여액
@@ -66,16 +66,16 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 	const handleItemSelect = (e, value) => {
 		console.log('value', value)
 		e.stopPropagation()
-		setValue('general.overseasSupport', value)
+		setValue('overseas.overseasSupport', value)
 		setIsDropdownItemSelected(true)
 		setIsDropdownOpen(false)
 	}
 
 	// 현재 폼 데이터
-	const activeData = watch('general')
-	const isOverseasTour = watch('general.overseasTour')
-	const overseasSupport = watch('general.overseasSupport')
-	const incentiveSettings = watch('general.incentiveSettings')
+	const activeData = watch('overseas')
+	const isOverseasTour = watch('overseas.overseasTour')
+	const overseasSupport = watch('overseas.overseasSupport')
+	const incentiveSettings = watch('overseas.incentiveSettings')
 
 	// validation 상태를 상위 컴포넌트로 전달
 	useEffect(() => {
@@ -136,7 +136,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.applyTax}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.applyTax"
+						name="overseas.applyTax"
 						toggleFieldLabel="임금 세금 포함 여부"
 						toggleOption={applyTaxOption}
 						styleMode={styles}
@@ -145,7 +145,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.payPeriod}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.payPeriod"
+						name="overseas.payPeriod"
 						toggleFieldLabel="임금 지급 주기"
 						toggleOption={payPeriodOption}
 						styleMode={styles}
@@ -154,7 +154,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.periodSalary}>
 					<SimpleInputController
 						control={control}
-						name="general.periodSalary"
+						name="overseas.periodSalary"
 						rules={{ required: '기간급여액을 입력해주세요' }}
 						inputLabel="기간급여액"
 						inputPlaceholder="기간급여액을 입력해주세요"
@@ -169,7 +169,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				</div>
 
 				<Controller
-					name="general.incentiveSettings"
+					name="overseas.incentiveSettings"
 					control={control}
 					render={({ field }) => <input type="hidden" {...field} />}
 				/>
@@ -233,7 +233,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 				<div className={styles.sponsorCap}>
 					<ToggleButtonGroupController
 						control={control}
-						name="general.sponsorCap"
+						name="overseas.sponsorCap"
 						toggleFieldLabel="선수 스폰서 모자 착용"
 						toggleOption={sponsorCapOption}
 						styleMode={styles}
@@ -245,7 +245,7 @@ const OverseasContractInfoSubmitForm = ({ onValidationChange }) => {
 			<IncentiveModal
 				isModalOpen={isModalOpen}
 				onFinish={(incentiveTaxOption, incentiveSettings) => {
-					setValue('general.incentiveSettings', incentiveSettings)
+					setValue('overseas.incentiveSettings', incentiveSettings)
 					setIsModalOpen(false)
 				}}
 				onReturn={() => setIsModalOpen(false)}
