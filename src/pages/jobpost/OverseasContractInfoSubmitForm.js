@@ -92,8 +92,12 @@ const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 	const handlePriceInputChange = (e, fieldOnChange) => {
 		// 숫자만 입력받도록 처리
 		const numericValue = e.target.value.replace(/[^0-9]/g, '')
+
+		// 천원 단위 콤마 적용
+		const formattedValue = numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
 		// 필터링된 값으로 폼 업데이트
-		fieldOnChange(numericValue)
+		fieldOnChange(formattedValue)
 	}
 
 	// 모달 열기 함수
@@ -130,7 +134,9 @@ const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 			return {
 				applyTax: activeData?.applyTax,
 				payPeriod: activeData?.payPeriod,
-				periodSalary: activeData?.periodSalary,
+				periodSalary: activeData?.periodSalary
+					? activeData.periodSalary.replace(/,/g, '')
+					: '',
 				sponsorCap: activeData?.sponsorCap,
 				overseasTour: activeData?.overseasTour,
 				overseasSupport: activeData?.overseasSupport,
