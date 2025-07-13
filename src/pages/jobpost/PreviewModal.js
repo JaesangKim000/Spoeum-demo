@@ -225,6 +225,7 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			selectedToursData: dataFromThirdPage?.selectedToursData,
 			periodType: dataFromThirdPage?.periodType,
 			isGeneralContract: dataFromThirdPage?.isGeneralContract,
+			generalFormData: dataFromThirdPage?.generalFormData,
 
 			tourCategory: tourCategory,
 			userName: authStatus?.user?.name || '',
@@ -333,6 +334,41 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 					{dataForRender.isOverseas ? '해외대회 포함' : '해외대회 미포함'}
 				</div>
 			</div>
+			<div className={styles.detailContractHeader}>상세 계약정보</div>
+			{dataForRender.isGeneralContract && (
+				<>
+					<div className={styles.applyTaxContainer}>
+						<div className={styles.applyTaxLabel}>세금 적용 여부</div>
+						<div className={styles.applyTaxContent}>
+							{dataForRender.generalFormData?.applyTax === 'exclude'
+								? '세전'
+								: '세후'}
+						</div>
+					</div>
+					<div className={styles.payPeriodContainer}>
+						<div className={styles.payPeriodLabel}>임금 지급 주기</div>
+						<div className={styles.payPeriodContent}>
+							{dataForRender.generalFormData?.payPeriod === 'weekly'
+								? '주급'
+								: '일시불제'}
+						</div>
+					</div>
+					<div className={styles.periodSalaryContainer}>
+						<div className={styles.periodSalaryLabel}>기간 급여액</div>
+						<div className={styles.periodSalaryContent}>
+							{formatNumber(dataForRender.generalFormData?.periodSalary)} 원
+						</div>
+					</div>
+					<div className={styles.incentiveOptionContainer}>
+						<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
+						<div className={styles.incentiveOptionContent}>
+							{dataForRender.generalFormData?.incentiveTaxOption === 'amountDisplayed'
+								? '세전'
+								: '세후 '}
+						</div>
+					</div>
+				</>
+			)}
 		</div>
 	)
 }
