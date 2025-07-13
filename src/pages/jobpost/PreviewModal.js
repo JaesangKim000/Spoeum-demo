@@ -6,8 +6,106 @@ import axios from 'axios'
 
 const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const [authStatus] = useAuthStatus()
+	const [displayIconContent, setDisplayIconContent] = React.useState(null)
+
 	console.log(authStatus)
+
+	React.useEffect(() => {
+		if (!isOpen) return
+
+		const fetchDisplayIcon = async () => {
+			const content = await renderDisplayIcon()
+			setDisplayIconContent(content)
+		}
+		fetchDisplayIcon()
+	}, [isOpen])
+
 	if (!isOpen) return null
+
+	const renderDisplayIcon = async () => {
+		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
+
+		const userId = authStatus?.user?.id
+		let cutPass = null
+		let cutOut = null
+
+		console.log('userId:', userId)
+
+		try {
+			const response = await axios.get(
+				`${process.env.REACT_APP_API_ENDPOINT}/users/${userId}/preferred-contract`,
+			)
+			const userPreferredContract = response.data
+			console.log('userPreferredContract:', userPreferredContract)
+
+			cutPass =
+				userPreferredContract?.domesticContract?.weekly_salary_cut_through ||
+				userPreferredContract?.overseasContract?.weekly_salary_cut_through
+			console.log('cutPass:', cutPass)
+
+			cutOut =
+				userPreferredContract?.domesticContract?.weekly_salary_cut_fail ||
+				userPreferredContract?.overseasContract?.weekly_salary_cut_fail
+			console.log('cutOut:', cutOut)
+		} catch (error) {
+			console.error('Error fetching user preferred contract:', error)
+		}
+
+		if (dataFromThirdPage?.contractType === 'short-contract') {
+			return (
+				<>
+					<span className={styles.displayIcon}>단기계약</span>
+					{dataFromThirdPage.isDomesticContract &&
+						(dataFromThirdPage.domesticFormData?.payPeriod === 'weekly' ||
+							dataFromThirdPage.domesticFormData?.payPeriod === 'oneTime') && (
+							<span className={styles.displayIcon}>
+								{dataFromThirdPage.domesticFormData?.payPeriod === 'weekly'
+									? '주급'
+									: '일시불'}
+							</span>
+						)}
+					{dataFromThirdPage.isOverseasContract &&
+						(dataFromThirdPage.overseasFormData?.payPeriod === 'weekly' ||
+							dataFromThirdPage.overseasFormData?.payPeriod === 'oneTime') && (
+							<span className={styles.displayIcon}>
+								{dataFromThirdPage.overseasFormData?.payPeriod === 'weekly'
+									? '주급'
+									: '일시불'}
+							</span>
+						)}
+					{cutOut && cutPass && (
+						<span className={styles.displayIcon}>
+							{cutPass} 원 / {cutOut} 원
+						</span>
+					)}
+				</>
+			)
+		} else if (dataFromThirdPage?.contractType === 'long-contract') {
+			const hasWeekly =
+				(dataFromThirdPage.isDomesticContract &&
+					dataFromThirdPage.domesticFormData?.payPeriod === 'weekly') ||
+				(dataFromThirdPage.isOverseasContract &&
+					dataFromThirdPage.overseasFormData?.payPeriod === 'weekly')
+			const hasOneTime =
+				(dataFromThirdPage.isDomesticContract &&
+					dataFromThirdPage.domesticFormData?.payPeriod === 'oneTime') ||
+				(dataFromThirdPage.isOverseasContract &&
+					dataFromThirdPage.overseasFormData?.payPeriod === 'oneTime')
+
+			return (
+				<>
+					<span className={styles.displayIcon}>장기계약</span>
+					{hasWeekly && <span className={styles.displayIcon}>주급</span>}
+					{hasOneTime && <span className={styles.displayIcon}>일시불</span>}
+					{cutOut && cutPass && (
+						<span className={styles.displayIcon}>
+							{cutPass} 원 / {cutOut} 원
+						</span>
+					)}
+				</>
+			)
+		}
+	}
 
 	const setDataForRender = () => {
 		const { jobPostTitle, jobPostBrief } = writtenData
@@ -67,8 +165,12 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 				<span className={styles.time}>16시간 전</span>
 			</div>
 			<div className={styles.mainHeader}>
-				<div className={styles.mainTitle}>{dataForRender.mainTitle}</div>
+				<div
+					className={`${styles.mainTitle} ${!dataForRender.jobPostTitle || dataForRender.mainTitle === '제목 없음' ? styles.mainTitleEmpty : ''}`}>
+					{dataForRender.mainTitle}
+				</div>
 			</div>
+			<div className={styles.displayIconContainer}>{displayIconContent}</div>
 		</div>
 	)
 }
