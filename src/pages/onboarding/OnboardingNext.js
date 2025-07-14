@@ -609,7 +609,7 @@ const OnboardingNext = () => {
 						</div>
 						<div className={styles.nextSection}>
 							<button
-								className={styles.skip}
+								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
 								type="button"
 								onClick={() => navigate('/tour-pro/home')}>
 								Skip
