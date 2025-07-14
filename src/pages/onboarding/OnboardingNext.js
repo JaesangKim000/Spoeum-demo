@@ -34,6 +34,7 @@ const OnboardingNext = () => {
 		watch,
 		getValues,
 		setValue,
+		trigger,
 		formState: { errors, isValid },
 	} = useForm({
 		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
@@ -96,6 +97,15 @@ const OnboardingNext = () => {
 			setIsGlobalValid(isValid)
 		}
 	}, [isValid, preferWhere])
+
+	// preferWhere 변경 시 유효성 검사 실행
+	useEffect(() => {
+		if (preferWhere === 'local') {
+			trigger('local')
+		} else if (preferWhere === 'global') {
+			trigger('global')
+		}
+	}, [preferWhere, trigger])
 
 	const preferWhereOption = [
 		{ label: '국내', value: 'local' },
@@ -506,6 +516,7 @@ const OnboardingNext = () => {
 								name="global.applyTax"
 								toggleFieldLabel="임금 세금 포함 여부"
 								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.payPeriod}>
@@ -514,6 +525,7 @@ const OnboardingNext = () => {
 								name="global.payPeriod"
 								toggleFieldLabel="임금 지급 주기"
 								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.cutPass}>
@@ -587,6 +599,7 @@ const OnboardingNext = () => {
 								name="global.sponsorCap" // 'global' 객체 내부의 고정된 이름
 								toggleFieldLabel="선수 스폰서 모자 착용"
 								toggleOption={sponsorCapOption}
+								rules={{ required: '선수 스폰서 모자 착용 여부를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.overseas}>
