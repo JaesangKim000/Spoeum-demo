@@ -566,3 +566,23 @@
 	word-break: keep-all;
 	white-space: nowrap;
 }
+
+.authorHeader {
+	width: 100%;
+	height: 40px;
+	background-color: #f2f2f2;
+	color: black;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 100%;
+	margin-top: 24px;
+	margin-bottom: 8px;
+}
+
+.author {
+	padding: 8px;
+	border: none;
+}

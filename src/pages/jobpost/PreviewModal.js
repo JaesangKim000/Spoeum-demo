@@ -228,6 +228,7 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			periodType: dataFromThirdPage?.periodType,
 			isGeneralContract: dataFromThirdPage?.isGeneralContract,
 			generalFormData: dataFromThirdPage?.generalFormData,
+			userAssociation: dataFromThirdPage?.userAssociation,
 
 			tourCategory: tourCategory,
 			userName: authStatus?.user?.name || '',
@@ -760,6 +761,10 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 						</div>
 					</>
 				)}
+			<div className={styles.authorHeader}>작성자 정보</div>
+			<div className={styles.author}>
+				{authStatus.user.name + ' / ' + dataForRender.userAssociation}
+			</div>
 		</div>
 	)
 }

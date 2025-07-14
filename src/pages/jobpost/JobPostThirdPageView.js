@@ -336,6 +336,7 @@ const JobPostThirdPageView = () => {
 	const prepareDataForSubmit = () => {
 		console.log('prepareDataForSubmit')
 		const data = {
+			userAssociation: userAssociation,
 			periodType: jobPostPeriodType,
 			contractType: informationDisplayOption,
 			isGeneralContract: informationForDisplay.isGeneralContract,
