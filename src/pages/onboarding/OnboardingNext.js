@@ -80,6 +80,7 @@ const OnboardingNext = () => {
 	const jejudoMoney = watch('local.jejudoMoney')
 
 	const localIncentiveOption = watch('local.incentiveOption')
+	const globalIncentiveOption = watch('global.incentiveOption')
 
 	const overseasSupport = watch('global.overseasSupport')
 
@@ -568,6 +569,11 @@ const OnboardingNext = () => {
 						{activeData?.incentiveSettings &&
 							activeData.incentiveSettings.length > 0 && (
 								<div className={styles.incentiveDisplaySection}>
+									<div className={styles.incentiveDisplayItem}>
+										{globalIncentiveOption === 'amountDisplayed'
+											? '세전'
+											: '세후'}
+									</div>
 									{activeData.incentiveSettings.map((setting) => {
 										if (setting.percentage === null && setting.end === null)
 											return null
