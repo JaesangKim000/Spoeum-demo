@@ -307,7 +307,9 @@ const OnboardingNext = () => {
 		if (!isGlobalSkipped) {
 			dataReadyToSubmit.overseasContract = overseasContractData
 		}
-
+		console.log('isLocalSkipped : ', isLocalSkipped)
+		console.log('isGlobalSkipped : ', isGlobalSkipped)
+		console.log('유저상태 : ', authStatus)
 		console.log('서버에 전송할 최종 데이터 : ', dataReadyToSubmit)
 
 		try {
@@ -705,10 +707,11 @@ const OnboardingNext = () => {
 						<div className={styles.nextSection}>
 							<button
 								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
-								type="submit"
+								type="button"
 								onClick={() => {
 									setIsGlobalSkipped(true)
-									handleSubmit(onSubmit)
+									const currentData = getValues()
+									onSubmit(currentData)
 								}}>
 								Skip
 							</button>
@@ -724,7 +727,7 @@ const OnboardingNext = () => {
 								</button>
 								<button
 									className={styles.success}
-									type="submit"
+									type="button"
 									disabled={!isGlobalValid}
 									onClick={handleSubmit(onSubmit)}>
 									완료
