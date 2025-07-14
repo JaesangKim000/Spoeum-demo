@@ -17,6 +17,7 @@ const OnboardingNext = () => {
 	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
 
 	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
+	const [isGlobalSkipped, setIsGlobalSkipped] = useState(false)
 
 	useEffect(() => {
 		if (selectedTourIds) {
@@ -50,8 +51,8 @@ const OnboardingNext = () => {
 				jejudoMoney: '',
 			},
 			global: {
-				applyTax: '',
-				payPeriod: '',
+				applyTax: 'before',
+				payPeriod: 'week',
 				cutPass: '',
 				cutOut: '',
 				incentiveOption: '',
@@ -618,13 +619,16 @@ const OnboardingNext = () => {
 								<button
 									className={styles.before}
 									type="button"
-									onClick={() => navigate(-1)}>
+									onClick={() => {
+										setValue('preferWhere', 'local')
+										setIsLocalSkipped(false)
+									}}>
 									이전
 								</button>
 								<button
 									className={styles.success}
 									type="submit"
-									disabled={!isOverallFormValid}
+									disabled={!isGlobalValid}
 									onClick={handleSubmit(onSubmit)}>
 									완료
 								</button>
