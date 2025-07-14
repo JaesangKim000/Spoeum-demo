@@ -10,6 +10,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useAuthStatus } from '../../utils'
+import { InformationCircleIcon } from '@heroicons/react/24/solid'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
@@ -391,6 +392,7 @@ const OnboardingNext = () => {
 								control={control}
 								name="local.applyTax"
 								toggleFieldLabel="임금 세금 포함 여부"
+								isNoticeNeed={true}
 								toggleOption={applyTaxOption}
 								rules={{ required: '임금 세금포함여부 골라주세요' }}
 							/>
@@ -425,7 +427,10 @@ const OnboardingNext = () => {
 							/>
 						</div>
 						<div className={styles.incentive}>
-							인센티브
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon className={styles.noticeIcon} />
+							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기
 							</button>
@@ -479,6 +484,7 @@ const OnboardingNext = () => {
 							<ToggleButtonGroupController
 								control={control}
 								name="local.jejudo"
+								isNoticeNeed={true}
 								toggleFieldLabel="제주대회 출전 시"
 								toggleOption={jejudoOption}
 							/>
@@ -553,6 +559,7 @@ const OnboardingNext = () => {
 							<ToggleButtonGroupController
 								control={control}
 								name="global.applyTax"
+								isNoticeNeed={true}
 								toggleFieldLabel="임금 세금 포함 여부"
 								toggleOption={applyTaxOption}
 								rules={{ required: '임금 세금포함여부를 선택해주세요' }}
@@ -588,7 +595,10 @@ const OnboardingNext = () => {
 							/>
 						</div>
 						<div className={styles.incentive}>
-							인센티브
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon className={styles.noticeIcon} />
+							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기
 							</button>

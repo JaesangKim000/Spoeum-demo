@@ -1,5 +1,7 @@
 import React from 'react'
 import defaultStyles from './ToggleButtonGroup.module.scss'
+import { InformationCircleIcon } from '@heroicons/react/24/solid'
+
 // 사용법 :
 // toggleFieldLabel : 선택 분야 제목 (ex 성별)
 // toggleFieldVariable : 선택 분야를 저장할 변수 (ex gender) , gender안에 male 또는 female 값 저장
@@ -12,6 +14,8 @@ const ToggleButtonGroup = ({
 	toggleOption,
 	onChange,
 	styleMode = defaultStyles,
+	isNoticeNeed = false,
+	isNoticeNeedText = '',
 }) => {
 	const onClick = (toggleFieldVariable, selected_option) => {
 		if (toggleFieldVariable !== selected_option) {
@@ -21,7 +25,10 @@ const ToggleButtonGroup = ({
 
 	return (
 		<div>
-			<div className={styleMode.label}>{toggleFieldLabel}</div>
+			<div className={styleMode.labelContainer}>
+				<div className={styleMode.label}>{toggleFieldLabel}</div>
+				{isNoticeNeed && <InformationCircleIcon className={styleMode.noticeIcon} />}
+			</div>
 			<div className={styleMode.toggleContainer}>
 				{toggleOption.map(({ label, value }) => (
 					<button

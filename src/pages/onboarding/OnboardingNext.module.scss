@@ -123,6 +123,11 @@ button:focus {
 	}
 }
 
+.incentiveInfo {
+	display: flex;
+	align-items: center;
+}
+
 .jejudo {
 	margin-top: 18px;
 	display: flex;
@@ -324,6 +329,13 @@ button:focus {
 	&:hover {
 		background-color: $grey-01;
 	}
+}
+.noticeIcon {
+	width: 14px;
+	height: 14px;
+	margin-left: 4px;
+
+	color: #c5995c;
 }
 
 .dropDownListOpened {

@@ -8,6 +8,8 @@ const ToggleButtonGroupController = ({
 	toggleFieldLabel,
 	toggleOption,
 	styleMode,
+	isNoticeNeed = false,
+	isNoticeNeedText = '',
 	rules = {},
 }) => {
 	return (
@@ -21,6 +23,8 @@ const ToggleButtonGroupController = ({
 					toggleFieldVariable={field.value}
 					toggleOption={toggleOption}
 					onChange={field.onChange}
+					isNoticeNeed={isNoticeNeed}
+					isNoticeNeedText={isNoticeNeedText}
 					styleMode={styleMode}></ToggleButtonGroup>
 			)}></Controller>
 	)
