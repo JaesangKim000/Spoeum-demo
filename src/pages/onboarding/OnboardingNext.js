@@ -631,15 +631,6 @@ const OnboardingNext = () => {
 									})}
 								</div>
 							)}
-						<div className={styles.sponsorCap}>
-							<ToggleButtonGroupController
-								control={control}
-								name="global.sponsorCap" // 'global' 객체 내부의 고정된 이름
-								toggleFieldLabel="선수 스폰서 모자 착용"
-								toggleOption={sponsorCapOption}
-								rules={{ required: '선수 스폰서 모자 착용 여부를 선택해주세요' }}
-							/>
-						</div>
 						<div className={styles.overSeasSupport}>
 							<Controller
 								name="global.overseasSupport"
@@ -696,6 +687,15 @@ const OnboardingNext = () => {
 										</div>
 									</>
 								)}
+							/>
+						</div>
+						<div className={styles.sponsorCap}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.sponsorCap" // 'global' 객체 내부의 고정된 이름
+								toggleFieldLabel="선수 스폰서 모자 착용"
+								toggleOption={sponsorCapOption}
+								rules={{ required: '선수 스폰서 모자 착용 여부를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.nextSection}>
