@@ -330,9 +330,10 @@ const OnboardingNext = () => {
 						rules={{ required: '선호하는 계약 종류를 선택해주세요.' }}
 					/>
 				</div> */}
-				<div className={styles.displayRegion}>국내</div>
+
 				{preferWhere === 'local' && (
 					<>
+						<div className={styles.displayRegion}>국내</div>
 						<div className={styles.applyTax}>
 							<ToggleButtonGroupController
 								control={control}
@@ -457,10 +458,34 @@ const OnboardingNext = () => {
 								/>
 							</div>
 						</div>
+						<div className={styles.nextSection}>
+							<button
+								className={styles.skip}
+								type="button"
+								onClick={() => navigate('/tour-pro/home')}>
+								Skip
+							</button>
+							<div className={styles.beforeSuccess}>
+								<button
+									className={styles.before}
+									type="button"
+									onClick={() => navigate(-1)}>
+									이전
+								</button>
+								<button
+									className={styles.success}
+									type="submit"
+									disabled={!isOverallFormValid}
+									onClick={handleSubmit(onSubmit)}>
+									완료
+								</button>
+							</div>
+						</div>
 					</>
 				)}
 				{preferWhere === 'global' && (
 					<>
+						<div className={styles.displayRegion}>해외</div>
 						<div className={styles.applyTax}>
 							<ToggleButtonGroupController
 								control={control}
@@ -569,9 +594,32 @@ const OnboardingNext = () => {
 								)}
 							/>
 						</div>
+						<div className={styles.nextSection}>
+							<button
+								className={styles.skip}
+								type="button"
+								onClick={() => navigate('/tour-pro/home')}>
+								Skip
+							</button>
+							<div className={styles.beforeSuccess}>
+								<button
+									className={styles.before}
+									type="button"
+									onClick={() => navigate(-1)}>
+									이전
+								</button>
+								<button
+									className={styles.success}
+									type="submit"
+									disabled={!isOverallFormValid}
+									onClick={handleSubmit(onSubmit)}>
+									완료
+								</button>
+							</div>
+						</div>
 					</>
 				)}
-				<div className={styles.nextSection}>
+				{/* <div className={styles.nextSection}>
 					<button
 						className={styles.skip}
 						type="button"
@@ -593,7 +641,7 @@ const OnboardingNext = () => {
 							완료
 						</button>
 					</div>
-				</div>
+				</div> */}
 				<IncentiveModal
 					isModalOpen={isModalOpen}
 					onFinish={handleFinishSubmit}
