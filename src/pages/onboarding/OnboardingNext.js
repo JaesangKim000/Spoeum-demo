@@ -318,7 +318,7 @@ const OnboardingNext = () => {
 		<div className={styles.container}>
 			<div className={styles.mainForm}>
 				<div className={styles.contractType}>선호하는 계약 정보를 입력해주세요</div>
-				<div className={styles.chooseIsDomestic}>
+				{/* <div className={styles.chooseIsDomestic}>
 					<ToggleButtonGroupController
 						control={control}
 						name="preferWhere"
@@ -327,7 +327,8 @@ const OnboardingNext = () => {
 						styleMode={styles}
 						rules={{ required: '선호하는 계약 종류를 선택해주세요.' }}
 					/>
-				</div>
+				</div> */}
+				<div className={styles.displayRegion}>국내</div>
 				{preferWhere === 'local' && (
 					<>
 						<div className={styles.applyTax}>
