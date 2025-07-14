@@ -9,10 +9,19 @@ export const SpoeumLayout = ({ children, ...props }) => {
 	return (
 		<React.Fragment>
 			<MainHeader />
-			<div className="content">
+			<div style={{ display: 'flex', flexDirection: 'row' }}>
 				{auth.isAuthentication === true && <MainSidebar />}
-				<div class="aside-content">
-					{children}
+				<div
+					style={{
+						display: 'flex',
+						flexDirection: 'column',
+						flex: 1,
+					}}>
+					<div className="content" style={{ width: '100%', flex: 1 }}>
+						<div class="aside-content" style={{ flex: 1, alignItems: 'center' }}>
+							{children}
+						</div>
+					</div>
 					<MainFooter />
 				</div>
 			</div>

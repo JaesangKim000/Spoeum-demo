@@ -22,7 +22,7 @@ export const MainSidebar = ({ ...props }) => {
 					<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
 					<span className="user">
 						<div className="user-type">투어프로/KPGA</div>
-						<div classname="user-name">홍길동</div>
+						<div className="user-name">홍길동</div>
 					</span>
 				</div>
 				<div className="switchbox">

@@ -1462,3 +1462,6 @@ body.stopScrolling {
 	justify-content: center;
 	align-items: center;
 }
+::-webkit-scroll-bar {
+	display: none;
+}

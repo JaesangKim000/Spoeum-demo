@@ -82,12 +82,7 @@ export const MainHeader = ({ ...props }) => {
 						<button
 							className="btn-green-border"
 							onClick={() =>
-								navigateWithSession(
-									navigate,
-									'sessionData',
-									sessionData,
-									`${API_ENDPOINT}/signup`,
-								)
+								navigateWithSession(navigate, 'sessionData', sessionData, `/login`)
 							}>
 							로그인
 						</button>
@@ -98,7 +93,7 @@ export const MainHeader = ({ ...props }) => {
 									navigate,
 									'sessionData',
 									sessionData,
-									`${API_ENDPOINT}/login`,
+									`/signup/tour-pro1`,
 								)
 							}>
 							회원가입

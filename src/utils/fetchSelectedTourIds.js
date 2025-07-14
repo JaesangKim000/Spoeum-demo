@@ -7,6 +7,7 @@ export async function fetchSelectedTourIds(userId) {
 		const response = await axios.get(`${API_ENDPOINT}/users/selectedTour`, {
 			params: { id: userId },
 		})
+		//여기서 map을 호출하려는 대상이 undefined라는 것임
 		// API 응답: { userSelectedTour: [ { "tour-id": "123-456" }, ... ] }
 		const list = response.data.tournamentIds.map((item) => String(item))
 		// 배열안에 들은게 없다면 빈 배열 반환

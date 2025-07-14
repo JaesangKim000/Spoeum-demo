@@ -21,7 +21,7 @@ export async function fetchSelectedTours(userId) {
 
 		// 3. map + includes 활용 필터링 이제 참가자가 참여하는 투어 객체만 남은 것이다
 		const filteredTours = response.data.data.filter((tour) => selectedTourIds.includes(tour.id))
-
+		console.log(filteredTours)
 		return filteredTours // 조건에 맞는 tour 객체들의 배열
 	} catch (err) {
 		console.error('fetchSelectedTours 에러:', err)

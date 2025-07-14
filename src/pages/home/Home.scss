@@ -19,7 +19,7 @@
 .upper-box {
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
+	gap: 32px;
 }
 
 .box-label {
@@ -27,25 +27,33 @@
 	font-weight: 600;
 	font-style: SemiBold;
 	font-size: 18px;
-	letter-spacing: 0%;
 }
 
+.subtitle {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 13px;
+	color: #7d7d7d;
+	line-height: 1;
+}
 .title-box {
 	display: flex;
 	gap: 9px;
-	.title {
-		font-family: Pretendard-Regular;
-	}
+	align-items: baseline;
 }
-.schdule .schedule-box {
+
+.schdule-box {
 	display: flex;
 	flex-direction: column;
+	column-gap: 20px;
 }
+
 .calendar-box {
 	display: flex;
 	flex-direction: row;
 	row-gap: 8px;
 }
+
 .calendar {
 	width: 256px;
 }
@@ -60,13 +68,17 @@
 .tournament-info {
 	display: flex;
 	flex-direction: row;
+	justify-content: center;
 	gap: 12px;
 	padding: 12px 16px;
+	padding-left: 0;
 	border: 1px solid #ddd;
-	border-radius: 8px;
+	border-left: none;
+	border-right: none;
 	align-items: flex-start;
 	background-color: #f9f9f9;
 }
+
 .caddy-img {
 	width: 56px;
 	height: 56px;
@@ -77,14 +89,25 @@
 .info-content {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	justify-content: center;
+	gap: 4px;
 	width: 100%;
-}
-.description {
-	color: #555;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
 	font-size: 14px;
-	line-height: 1.4;
-	word-break: break-all;
+	color: #7d7d7d;
+}
+
+.description {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 14px;
+
+	color: #555;
+	padding: none;
+	font-size: 14px;
 }
 
 .meta {
@@ -93,6 +116,7 @@
 	gap: 8px;
 	align-items: center;
 	font-size: 14px;
+	padding: none;
 }
 .name {
 	font-weight: 700;
@@ -101,24 +125,44 @@
 
 .contract-type,
 .phone {
-	padding: 2px 6px;
-	background-color: #eee;
+	font-family: Pretendard-Regular;
+	font-size: 12px;
+	line-height: 1.2;
+	padding: 6px;
+	background-color: #0000000a;
 	border-radius: 6px;
-	color: #444;
+	color: #7d7d7d;
+	border: 1px solid #e4e4e4;
+	line-height: 1;
 }
 
 .check-button {
-	margin-left: auto;
-	padding: 6px 10px;
+	display: flex;
+	justify-content: center;
+	padding: 6px;
 	border: 1px solid #ccc;
 	border-radius: 6px;
-	font-size: 13px;
-	cursor: pointer;
-	background-color: white;
-
-	&:hover {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.2;
+	color: #7d7d7d;
+	background-color: #f9f9f9;
+	vertical-align:middle &:hover {
 		background-color: #f1f1f1;
+		cursor: pointer;
 	}
+}
+.upcoming-date {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 16px;
+	color: #656364;
+}
+.my-upcoming-box {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
 
 .upcoming-title {
@@ -128,8 +172,11 @@
 	margin-bottom: 16px;
 }
 .box-label {
+	font-family: Pretendard;
+	font-weight: 600;
+	font-style: SemiBold;
 	font-size: 18px;
-	font-weight: 700;
+	color: #1b1b1b;
 }
 
 .setting {

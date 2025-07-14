@@ -1,5 +1,9 @@
 @import '../../public/styles/fonts';
 
+::-webkit-scrollbar {
+	display: none;
+}
+
 .pager-wrapper {
 	height: 100%;
 }
@@ -55,6 +59,9 @@
 }
 .btn-gray:hover {
 	cursor: pointer !important;
+}
+.col-md-2 {
+	width: 15%;
 }
 .btn-green-border {
 	display: flex;
@@ -143,14 +150,14 @@
 
 .content {
 	display: flex;
-	height: 100%; // 예: 헤더 높이 제외
-	min-height: 0; // 내용이 넘칠 경우 대비
-	align-items: stretch; /* 형제 요소들의 높이를 맞춰줌 */
+	// height: 100%; // 예: 헤더 높이 제외
+	// min-height: 0; // 내용이 넘칠 경우 대비
+	// align-items: stretch; /* 형제 요소들의 높이를 맞춰줌 */
 }
 .aside-content {
 	display: flex;
 	flex-direction: column;
-	min-height: 0;
+	// min-height: 0;
 }
 @media (max-width: 767px) {
 	.aside-content,
@@ -316,11 +323,11 @@
 
 //footer
 .footer {
-	display: block !important;
+	display: flex !important;
 	align-items: space-between !important;
 	padding: 32px !important;
 	background-color: white !important;
-	max-width: 100%;
+	max-width: 100% !important;
 	border-top: 1px solid #e4e4e4;
 }
 
@@ -334,12 +341,8 @@
 	margin-bottom: 0 !important;
 }
 
-.footerLogoBox {
-	margin-right: 1.48125rem;
-}
-
 .footerTel {
-	font-family: AppleSDGothicNeoL00;
+	font-family: Pretendard-Regular;
 	font-size: 30px;
 	font-weight: normal;
 	font-stretch: normal;
@@ -352,7 +355,7 @@
 }
 
 .footerTime {
-	font-family: AppleSDGothicNeoL00;
+	font-family: Pretendard-Regular;
 	font-size: 12px;
 	font-weight: normal;
 	font-stretch: normal;
@@ -388,7 +391,7 @@
 }
 
 .footerRow2 {
-	margin-bottom: 1.5rem;
+	margin-bottom: 0;
 	gap: 24px;
 }
 
