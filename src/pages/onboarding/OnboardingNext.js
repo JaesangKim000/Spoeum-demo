@@ -224,15 +224,14 @@ const OnboardingNext = () => {
 		// console.log('데이터 입력 완료 : ', transformedData)
 
 		const domesticContractData = {
-			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
 			isTaxIncluded:
 				transformedData.local.applyTax !== ''
 					? transformedData.local.applyTax === 'after'
 						? true
 						: false
 					: null,
-			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
-			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalary: transformedData.local.cutPass, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: transformedData.local.cutOut, // 폼 필드에 없는 정보 -> api 수정 필요
 			payrollCycles:
 				transformedData.local.payPeriod !== ''
 					? transformedData.local.payPeriod === 'week'
@@ -240,6 +239,7 @@ const OnboardingNext = () => {
 						: 'perGame'
 					: null,
 			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			isExpenseReimbursementJeju: transformedData.local.jejudo,
 			expenseReimbursementJeju: transformedData.local.jejudo
 				? Number(transformedData.local.jejudoMoney)
 				: 0, // 미지원 하면 0으로 일단 설정함
@@ -249,7 +249,7 @@ const OnboardingNext = () => {
 					? null
 					: transformedData.local.incentiveOption === 'amountReceived'
 						? 'actual'
-						: 'display',
+						: 'displayed',
 			incentives: transformedData.local.incentiveSettings.map((option) => ({
 				startRank: option.start,
 				endRank: option.end,
@@ -259,15 +259,15 @@ const OnboardingNext = () => {
 		}
 
 		const overseasContractData = {
-			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			// 폼 필드에 없는 정보 -> api 수정 필요
 			isTaxIncluded:
 				transformedData.global.applyTax !== ''
 					? transformedData.global.applyTax === 'after'
 						? true
 						: false
 					: null,
-			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
-			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalary: transformedData.global.cutPass, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: transformedData.global.cutOut, // 폼 필드에 없는 정보 -> api 수정 필요
 			payrollCycles:
 				transformedData.global.payPeriod !== ''
 					? transformedData.global.payPeriod === 'week'
@@ -282,7 +282,7 @@ const OnboardingNext = () => {
 					? null
 					: transformedData.global.incentiveOption === 'amountReceived'
 						? 'actual'
-						: 'display',
+						: 'displayed',
 			incentives: transformedData.global.incentiveSettings.map((option) => ({
 				startRank: option.start,
 				endRank: option.end,
@@ -292,14 +292,20 @@ const OnboardingNext = () => {
 		}
 
 		const dataReadyToSubmit = {
-			userId: 'string', // auth 에서 받기
-			membershipNumber: 'string', // auth 에서 받기
-			englishName: 'string', // auth 에서 받기 (아마도?)
-			englishDescription: 'string', // auth 에서 받기 (아마도?)
-			domesticContract: domesticContractData,
-			overseasContract: overseasContractData,
+			userId: authStatus.user.id, // auth 에서 받기
+			membershipNumber: authStatus.user.membershipNumber, // auth 에서 받기
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
+		}
+
+		// 로컬을 스킵하지 않았다면 국내 계약 데이터 추가
+		if (!isLocalSkipped) {
+			dataReadyToSubmit.domesticContract = domesticContractData
+		}
+
+		// 글로벌을 스킵하지 않았다면 해외 계약 데이터 추가
+		if (!isGlobalSkipped) {
+			dataReadyToSubmit.overseasContract = overseasContractData
 		}
 
 		console.log('서버에 전송할 최종 데이터 : ', dataReadyToSubmit)
