@@ -37,8 +37,8 @@ const OnboardingNext = () => {
 		defaultValues: {
 			preferWhere: 'local',
 			local: {
-				applyTax: '',
-				payPeriod: '',
+				applyTax: 'before',
+				payPeriod: 'week',
 				cutPass: '',
 				cutOut: '',
 				incentiveOption: '',
@@ -414,14 +414,7 @@ const OnboardingNext = () => {
 									})}
 								</div>
 							)}
-						<div className={styles.sponsorCap}>
-							<ToggleButtonGroupController
-								control={control}
-								name="local.sponsorCap"
-								toggleFieldLabel="선수 스폰서 모자 착용"
-								toggleOption={sponsorCapOption}
-							/>
-						</div>
+
 						<div className={styles.jejudo}>
 							<ToggleButtonGroupController
 								control={control}
@@ -446,6 +439,14 @@ const OnboardingNext = () => {
 											return true
 										},
 									}}
+								/>
+							</div>
+							<div className={styles.sponsorCap}>
+								<ToggleButtonGroupController
+									control={control}
+									name="local.sponsorCap"
+									toggleFieldLabel="선수 스폰서 모자 착용"
+									toggleOption={sponsorCapOption}
 								/>
 							</div>
 						</div>
