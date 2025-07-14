@@ -9,10 +9,13 @@ import IncentiveModal from './IncentiveModal'
 import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
+import { useAuthStatus } from '../../utils'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 const OnboardingNext = () => {
+	const [authStatus] = useAuthStatus()
+
 	const navigate = useNavigate()
 	const location = useLocation()
 	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
@@ -272,12 +275,7 @@ const OnboardingNext = () => {
 						: 'perGame'
 					: null,
 			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
-			abroadAirfare: transformedData.global.overseasSupport.airplane,
-			abroadLodging: transformedData.global.overseasSupport.accomodation,
-			abroadMeal: transformedData.global.overseasSupport.food,
-			abroadInsurance: transformedData.global.overseasSupport.insurance,
-			abroadEtc: transformedData.global.overseasSupport.etc.isEtc,
-			abroadEtcDetail: transformedData.global.overseasSupport.etc.value,
+
 			wearSponsoredHat: transformedData.local.sponsorCap,
 			prizeType:
 				transformedData.global.incentiveOption === ''
@@ -701,8 +699,11 @@ const OnboardingNext = () => {
 						<div className={styles.nextSection}>
 							<button
 								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
-								type="button"
-								onClick={() => navigate('/tour-pro/home')}>
+								type="submit"
+								onClick={() => {
+									setIsGlobalSkipped(true)
+									handleSubmit(onSubmit)
+								}}>
 								Skip
 							</button>
 							<div className={styles.beforeSuccess}>
