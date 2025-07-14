@@ -3,11 +3,13 @@ import styles from './PreviewModal.module.scss'
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
+import { useState } from 'react'
 
 const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const [authStatus] = useAuthStatus()
 	const [displayIconContent, setDisplayIconContent] = React.useState(null)
 	const [salaryDisplayContent, setSalaryDisplayContent] = React.useState(null)
+	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
 
 	console.log(authStatus)
 
@@ -232,6 +234,8 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			mainTitle: mainTitle,
 		}
 
+		console.log('dataForRender:', data)
+
 		return data
 	}
 	const dataForRender = setDataForRender()
@@ -367,8 +371,395 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 								: '세후 '}
 						</div>
 					</div>
+					<div className={styles.incentiveSettingsContainer}>
+						<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
+						<div className={styles.incentiveSettingsContent}>
+							{dataForRender.generalFormData?.incentiveSettings.map((setting) => {
+								if (setting.percentage === null && setting.end === null) return null
+								const displayRank =
+									setting.id === 1
+										? '우승 : '
+										: setting.start +
+											(setting.end !== null ? ` ~ ${setting.end} :  ` : '~ ')
+								const displayPercentage =
+									setting.percentage !== null
+										? `  ${setting.percentage}%`
+										: '미입력'
+								return (
+									<div key={setting.id} className={styles.incentiveDisplayItem}>
+										<div>{displayRank}</div>
+										<div>{displayPercentage}</div>
+									</div>
+								)
+							})}
+						</div>
+					</div>
+					<div className={styles.wearSponserHatContainer}>
+						<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
+						<div className={styles.wearSponserHatContent}>
+							{dataForRender.generalFormData?.sponsorCap ? '착용' : '미착용'}
+						</div>
+					</div>
 				</>
 			)}
+			{dataForRender.isDomestic &&
+				dataForRender.isOverseas &&
+				dataForRender.domesticFormData &&
+				dataForRender.overseasFormData && (
+					<>
+						<div className={styles.domesticOverseasSwapContainer}>
+							<button
+								className={
+									domesticOverseasSwapContent
+										? styles.seeDomesticChosen
+										: styles.seeDomesticUnchosen
+								}
+								onClick={() => setDomesticOverseasSwapContent((prev) => !prev)}>
+								국내
+							</button>
+							<button
+								className={
+									domesticOverseasSwapContent
+										? styles.seeOverseasUnchosen
+										: styles.seeOverseasChosen
+								}
+								onClick={() => setDomesticOverseasSwapContent((prev) => !prev)}>
+								해외
+							</button>
+						</div>
+						{domesticOverseasSwapContent && (
+							<>
+								<div className={styles.applyTaxContainer}>
+									<div className={styles.applyTaxLabel}>세금 적용 여부</div>
+									<div className={styles.applyTaxContent}>
+										{dataForRender.domesticFormData?.applyTax === 'exclude'
+											? '세전'
+											: '세후'}
+									</div>
+								</div>
+								<div className={styles.payPeriodContainer}>
+									<div className={styles.payPeriodLabel}>임금 지급 주기</div>
+									<div className={styles.payPeriodContent}>
+										{dataForRender.domesticFormData?.payPeriod === 'weekly'
+											? '주급'
+											: '일시불제'}
+									</div>
+								</div>
+								<div className={styles.cutPassContainer}>
+									<div className={styles.cutPassLabel}>컷통과</div>
+									<div className={styles.cutPassContent}>
+										{formatNumber(dataForRender.domesticFormData?.cutPass)} 원
+									</div>
+								</div>
+								<div className={styles.cutOutContainer}>
+									<div className={styles.cutOutLabel}>컷아웃</div>
+									<div className={styles.cutOutContent}>
+										{formatNumber(dataForRender.domesticFormData?.cutOut)} 원
+									</div>
+								</div>
+								<div className={styles.incentiveOptionContainer}>
+									<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
+									<div className={styles.incentiveOptionContent}>
+										{dataForRender.domesticFormData?.incentiveTaxOption ===
+										'amountDisplayed'
+											? '세전'
+											: '세후 '}
+									</div>
+								</div>
+								<div className={styles.incentiveSettingsContainer}>
+									<div className={styles.incentiveSettingsLabel}>
+										인센티브 금액
+									</div>
+									<div className={styles.incentiveSettingsContent}>
+										{dataForRender.domesticFormData?.incentiveSettings.map(
+											(setting) => {
+												if (
+													setting.percentage === null &&
+													setting.end === null
+												)
+													return null
+												const displayRank =
+													setting.id === 1
+														? '우승 : '
+														: setting.start +
+															(setting.end !== null
+																? ` ~ ${setting.end} :  `
+																: '~ ')
+												const displayPercentage =
+													setting.percentage !== null
+														? `  ${setting.percentage}%`
+														: '미입력'
+												return (
+													<div
+														key={setting.id}
+														className={styles.incentiveDisplayItem}>
+														<div>{displayRank}</div>
+														<div>{displayPercentage}</div>
+													</div>
+												)
+											},
+										)}
+									</div>
+								</div>
+								<div className={styles.wearSponserHatContainer}>
+									<div className={styles.wearSponserHatLabel}>
+										스폰서 모자 착용 여부
+									</div>
+									<div className={styles.wearSponserHatContent}>
+										{dataForRender.domesticFormData?.sponsorCap
+											? '착용'
+											: '미착용'}
+									</div>
+								</div>
+							</>
+						)}
+						{!domesticOverseasSwapContent && (
+							<>
+								<div className={styles.applyTaxContainer}>
+									<div className={styles.applyTaxLabel}>세금 적용 여부</div>
+									<div className={styles.applyTaxContent}>
+										{dataForRender.overseasFormData?.applyTax === 'exclude'
+											? '세전'
+											: '세후'}
+									</div>
+								</div>
+								<div className={styles.payPeriodContainer}>
+									<div className={styles.payPeriodLabel}>임금 지급 주기</div>
+									<div className={styles.payPeriodContent}>
+										{dataForRender.overseasFormData?.payPeriod === 'weekly'
+											? '주급'
+											: '일시불제'}
+									</div>
+								</div>
+								<div className={styles.cutPassContainer}>
+									<div className={styles.cutPassLabel}>컷통과</div>
+									<div className={styles.cutPassContent}>
+										{formatNumber(dataForRender.overseasFormData?.cutPass)} 원
+									</div>
+								</div>
+								<div className={styles.cutOutContainer}>
+									<div className={styles.cutOutLabel}>컷아웃</div>
+									<div className={styles.cutOutContent}>
+										{formatNumber(dataForRender.overseasFormData?.cutOut)} 원
+									</div>
+								</div>
+								<div className={styles.incentiveOptionContainer}>
+									<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
+									<div className={styles.incentiveOptionContent}>
+										{dataForRender.overseasFormData?.incentiveTaxOption ===
+										'amountDisplayed'
+											? '세전'
+											: '세후 '}
+									</div>
+								</div>
+								<div className={styles.incentiveSettingsContainer}>
+									<div className={styles.incentiveSettingsLabel}>
+										인센티브 금액
+									</div>
+									<div className={styles.incentiveSettingsContent}>
+										{dataForRender.overseasFormData?.incentiveSettings.map(
+											(setting) => {
+												if (
+													setting.percentage === null &&
+													setting.end === null
+												)
+													return null
+												const displayRank =
+													setting.id === 1
+														? '우승 : '
+														: setting.start +
+															(setting.end !== null
+																? ` ~ ${setting.end} :  `
+																: '~ ')
+												const displayPercentage =
+													setting.percentage !== null
+														? `  ${setting.percentage}%`
+														: '미입력'
+												return (
+													<div
+														key={setting.id}
+														className={styles.incentiveDisplayItem}>
+														<div>{displayRank}</div>
+														<div>{displayPercentage}</div>
+													</div>
+												)
+											},
+										)}
+									</div>
+								</div>
+								<div className={styles.wearSponserHatContainer}>
+									<div className={styles.wearSponserHatLabel}>
+										스폰서 모자 착용 여부
+									</div>
+									<div className={styles.wearSponserHatContent}>
+										{dataForRender.overseasFormData?.sponsorCap
+											? '착용'
+											: '미착용'}
+									</div>
+								</div>
+							</>
+						)}
+					</>
+				)}
+
+			{dataForRender.isOverseas &&
+				dataForRender.overseasFormData &&
+				!(dataForRender.isDomestic && dataForRender.isOverseas) && (
+					<>
+						<div className={styles.applyTaxContainer}>
+							<div className={styles.applyTaxLabel}>세금 적용 여부</div>
+							<div className={styles.applyTaxContent}>
+								{dataForRender.overseasFormData?.applyTax === 'exclude'
+									? '세전'
+									: '세후'}
+							</div>
+						</div>
+						<div className={styles.payPeriodContainer}>
+							<div className={styles.payPeriodLabel}>임금 지급 주기</div>
+							<div className={styles.payPeriodContent}>
+								{dataForRender.overseasFormData?.payPeriod === 'weekly'
+									? '주급'
+									: '일시불제'}
+							</div>
+						</div>
+						<div className={styles.cutPassContainer}>
+							<div className={styles.cutPassLabel}>컷통과</div>
+							<div className={styles.cutPassContent}>
+								{formatNumber(dataForRender.overseasFormData?.cutPass)} 원
+							</div>
+						</div>
+						<div className={styles.cutOutContainer}>
+							<div className={styles.cutOutLabel}>컷아웃</div>
+							<div className={styles.cutOutContent}>
+								{formatNumber(dataForRender.overseasFormData?.cutOut)} 원
+							</div>
+						</div>
+						<div className={styles.incentiveOptionContainer}>
+							<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
+							<div className={styles.incentiveOptionContent}>
+								{dataForRender.overseasFormData?.incentiveTaxOption ===
+								'amountDisplayed'
+									? '세전'
+									: '세후 '}
+							</div>
+						</div>
+						<div className={styles.incentiveSettingsContainer}>
+							<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
+							<div className={styles.incentiveSettingsContent}>
+								{dataForRender.overseasFormData?.incentiveSettings.map(
+									(setting) => {
+										if (setting.percentage === null && setting.end === null)
+											return null
+										const displayRank =
+											setting.id === 1
+												? '우승 : '
+												: setting.start +
+													(setting.end !== null
+														? ` ~ ${setting.end} :  `
+														: '~ ')
+										const displayPercentage =
+											setting.percentage !== null
+												? `  ${setting.percentage}%`
+												: '미입력'
+										return (
+											<div
+												key={setting.id}
+												className={styles.incentiveDisplayItem}>
+												<div>{displayRank}</div>
+												<div>{displayPercentage}</div>
+											</div>
+										)
+									},
+								)}
+							</div>
+						</div>
+						<div className={styles.wearSponserHatContainer}>
+							<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
+							<div className={styles.wearSponserHatContent}>
+								{dataForRender.overseasFormData?.sponsorCap ? '착용' : '미착용'}
+							</div>
+						</div>
+					</>
+				)}
+			{dataForRender.isDomestic &&
+				dataForRender.domesticFormData &&
+				!(dataForRender.isOverseas && dataForRender.isDomestic) && (
+					<>
+						<div className={styles.applyTaxContainer}>
+							<div className={styles.applyTaxLabel}>세금 적용 여부</div>
+							<div className={styles.applyTaxContent}>
+								{dataForRender.domesticFormData?.applyTax === 'exclude'
+									? '세전'
+									: '세후'}
+							</div>
+						</div>
+						<div className={styles.payPeriodContainer}>
+							<div className={styles.payPeriodLabel}>임금 지급 주기</div>
+							<div className={styles.payPeriodContent}>
+								{dataForRender.domesticFormData?.payPeriod === 'weekly'
+									? '주급'
+									: '일시불제'}
+							</div>
+						</div>
+						<div className={styles.cutPassContainer}>
+							<div className={styles.cutPassLabel}>컷통과</div>
+							<div className={styles.cutPassContent}>
+								{formatNumber(dataForRender.domesticFormData?.cutPass)} 원
+							</div>
+						</div>
+						<div className={styles.cutOutContainer}>
+							<div className={styles.cutOutLabel}>컷아웃</div>
+							<div className={styles.cutOutContent}>
+								{formatNumber(dataForRender.domesticFormData?.cutOut)} 원
+							</div>
+						</div>
+						<div className={styles.incentiveOptionContainer}>
+							<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
+							<div className={styles.incentiveOptionContent}>
+								{dataForRender.domesticFormData?.incentiveTaxOption ===
+								'amountDisplayed'
+									? '세전'
+									: '세후 '}
+							</div>
+						</div>
+						<div className={styles.incentiveSettingsContainer}>
+							<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
+							<div className={styles.incentiveSettingsContent}>
+								{dataForRender.domesticFormData?.incentiveSettings.map(
+									(setting) => {
+										if (setting.percentage === null && setting.end === null)
+											return null
+										const displayRank =
+											setting.id === 1
+												? '우승 : '
+												: setting.start +
+													(setting.end !== null
+														? ` ~ ${setting.end} :  `
+														: '~ ')
+										const displayPercentage =
+											setting.percentage !== null
+												? `  ${setting.percentage}%`
+												: '미입력'
+										return (
+											<div
+												key={setting.id}
+												className={styles.incentiveDisplayItem}>
+												<div>{displayRank}</div>
+												<div>{displayPercentage}</div>
+											</div>
+										)
+									},
+								)}
+							</div>
+						</div>
+						<div className={styles.wearSponserHatContainer}>
+							<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
+							<div className={styles.wearSponserHatContent}>
+								{dataForRender.domesticFormData?.sponsorCap ? '착용' : '미착용'}
+							</div>
+						</div>
+					</>
+				)}
 		</div>
 	)
 }
