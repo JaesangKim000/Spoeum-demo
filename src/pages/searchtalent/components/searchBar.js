@@ -1,15 +1,76 @@
-import './searchBar.scss'
+import './SearchBar.scss'
 import '../../home/Home.scss'
-import React from 'react'
+import { useState } from 'react'
+import { MagnifyingGlassIcon, ArrowRightCircleIcon } from '@heroicons/react/24/solid'
 
-export const searchBar = () => {
+const getList = () => {
+	//서버에서 캐디 리스트를 가져오는 로직
+}
+export const SearchBar = () => {
+	const [query, setQuery] = useState('')
+	const [focused, setFocused] = useState(false)
+	const [showInputBox, setShowInputBox] = useState(false)
+
+	const handleToggle = () => {
+		if (showInputBox) {
+			getList()
+		}
+		setShowInputBox(!showInputBox)
+		setFocused(false)
+	}
+
+	const handleSubmit = () => {
+		getList()
+		setFocused(false)
+	}
+
 	return (
 		<div className="search-box">
-			<div className="title-box">
-				<div className="box-label">인재찾기</div>
-				<div className="subtitle">우승을 앞당기는 대회 메이트 찾기</div>
+			<div className="upper-title">
+				<span className="up-box">
+					<span className="box-label">인재탐색</span>
+					<span className="subtitle">우승을 앞당기는 대회 메이트 찾기</span>
+				</span>
+				<span
+					className="btn-gray-border"
+					onClick={() => {
+						setFocused(true)
+						setShowInputBox(true)
+					}}>
+					<MagnifyingGlassIcon
+						style={{ width: '12px', height: '12px', color: '#656364' }}
+					/>
+					<span>검색</span>
+				</span>
 			</div>
-			<div className="search-btn">검색</div>
+			{showInputBox && (
+				<div className={`search-input-box${focused ? ' focused' : ''}`}>
+					<div className="gap-with-maglass">
+						<MagnifyingGlassIcon
+							style={{ width: '18px', height: '18px', color: '#A0A0A0' }}
+						/>
+						<input
+							className="search-input"
+							placeholder="캐디 이름을 검색해보세요"
+							value={query}
+							onFocus={() => setFocused(true)}
+							onChange={(e) => {
+								setQuery(e.target.value)
+								console.log(query)
+							}}
+							onKeyDown={(e) => {
+								if (e.key === 'Enter') {
+									handleSubmit()
+									setQuery('')
+								}
+							}}
+						/>
+					</div>
+					<button className={`submit-btn${query ? ' active' : ''}`}>
+						<ArrowRightCircleIcon className="arrow-btn" />
+					</button>
+				</div>
+			)}
 		</div>
 	)
 }

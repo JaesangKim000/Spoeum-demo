@@ -69,7 +69,7 @@ import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
-import { searchTalent } from './pages/searchtalent/searchTalent'
+import { SearchTalent } from './pages/searchtalent/SearchTalent'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -100,7 +100,7 @@ function APP() {
 						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route path="/home" element={<Home />} />
-					<Route path="/searchTalent" element={<searchTalent />} />
+					<Route path="/search/talent" element={<SearchTalent />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />

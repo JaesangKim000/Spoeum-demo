@@ -1,10 +1,11 @@
 import React from 'react'
-import { searchBar } from './components/searchBar'
+import { SearchBar } from './components/SearchBar'
 
-export const searchTalent = () => {
+export const SearchTalent = () => {
 	return (
-		<div>
-			<searchBar />
+		<div className="search-wrapper">
+			<SearchBar />
+			<div className="talent-box"></div>
 		</div>
 	)
 }
