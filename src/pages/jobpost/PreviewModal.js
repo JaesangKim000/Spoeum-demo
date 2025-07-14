@@ -45,7 +45,7 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 
 	// 투어 데이터 집합 처리 함수
 	const processTourDataCategory = (selectedToursData) => {
-		if (!selectedToursData || selectedToursData.length === 0) return { regions: [], types: [] }
+		if (!selectedToursData || selectedToursData.length === 0) return []
 
 		// 투어 타입별 집합 (중복 제거)
 		const types = [...new Set(selectedToursData.map((tour) => tour.category))]
@@ -318,7 +318,9 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 			<div className={styles.tourListContainer}>
 				<div className={styles.tourListLabel}>대회목록</div>
 				<div className={styles.tourListContent}>
-					{dataForRender.selectedToursData.length === 0 && '미정'}
+					{(!dataForRender.selectedToursData ||
+						dataForRender.selectedToursData.length === 0) &&
+						'미정'}
 					{dataForRender.selectedToursData?.length > 0 &&
 						dataForRender.selectedToursData.map((tour, index) => (
 							<div key={index} className={styles.tourListItemContainer}>
