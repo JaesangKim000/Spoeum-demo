@@ -4,28 +4,97 @@ import ToggleButtonGroupController from '../../components/ToggleButtonGroup/Togg
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import Overseas from './Components/Overseas'
+import { useState, useEffect } from 'react'
+import IncentiveModal from './IncentiveModal'
+import { useLocation, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+
+const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 const OnboardingNext = () => {
+	const navigate = useNavigate()
+	const location = useLocation()
+	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
+
+	useEffect(() => {
+		if (selectedTourIds) {
+			console.log('이전 페이지에서 전달받은 값:', selectedTourIds)
+		} else {
+			console.log('이 페이지로 직접 접근했거나, 값이 전달되지 않았습니다.')
+		}
+	}, [selectedTourIds])
+
 	const {
 		control,
 		handleSubmit,
 		register,
 		watch,
 		getValues,
+		setValue,
 		formState: { errors, isValid },
 	} = useForm({
-		mode: 'onSubmit',
-		defaultValues: { applyTax: 'before', payPeriod: 'week', jejudo: true, sponsorCap: true },
+		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
+		defaultValues: {
+			preferWhere: 'local',
+			local: {
+				applyTax: '',
+				payPeriod: '',
+				cutPass: '',
+				cutOut: '',
+				incentiveOption: '',
+				incentiveSettings: [],
+				sponsorCap: true,
+				jejudo: true,
+				jejudoMoney: '',
+			},
+			global: {
+				applyTax: '',
+				payPeriod: '',
+				cutPass: '',
+				cutOut: '',
+				incentiveOption: '',
+				incentiveSettings: [],
+				sponsorCap: true,
+				overseasSupport: {
+					airplane: false,
+					accomodation: false,
+					food: false,
+					insurance: false,
+					etc: { isEtc: false, value: '' },
+				},
+			},
+		},
 	})
 
-	const isDomestic = watch('isDomestic')
-	const applyTax = watch('applyTax')
-	const payPeriod = watch('payPeriod')
-	const jejudo = watch('jejudo')
+	const preferWhere = watch('preferWhere')
+	const localData = watch('local')
+	const globalData = watch('global')
 
-	const isDomesticOption = [
-		{ label: '국내', value: true },
-		{ label: '해외', value: false },
+	const activeData = preferWhere === 'local' ? localData : globalData
+
+	const jejudo = watch('local.jejudo')
+	const jejudoMoney = watch('local.jejudoMoney')
+
+	const overseasSupport = watch('global.overseasSupport')
+
+	const [isLocalValid, setIsLocalValid] = useState(false)
+	const [isGlobalValid, setIsGlobalValid] = useState(false)
+
+	useEffect(() => {
+		if (preferWhere === 'local') {
+			setIsLocalValid(isValid)
+		}
+	}, [isValid, preferWhere])
+
+	useEffect(() => {
+		if (preferWhere === 'global') {
+			setIsGlobalValid(isValid)
+		}
+	}, [isValid, preferWhere])
+
+	const preferWhereOption = [
+		{ label: '국내', value: 'local' },
+		{ label: '해외', value: 'global' },
 	]
 
 	const applyTaxOption = [
@@ -48,6 +117,203 @@ const OnboardingNext = () => {
 		{ label: '미착용', value: false },
 	]
 
+	const [isModalOpen, setIsModalOpen] = useState(false)
+	// 인센티브 입력하기 -> 인센티브 모달 창 팝업
+	const handleModalOpen = () => {
+		setIsModalOpen(true)
+	}
+	// 인센티브 모달 뒤로가기
+	const handleReturn = () => {
+		setIsModalOpen(false)
+	}
+	// 인센티브 모달 완료시
+	const handleFinishSubmit = (option, settingsData) => {
+		setValue(`${preferWhere}.incentiveOption`, option)
+		setValue(`${preferWhere}.incentiveSettings`, settingsData, { shouldValidate: true })
+		setIsModalOpen(false)
+	}
+
+	const onSubmit = async (data) => {
+		const transformedData = { ...data }
+
+		// 1. local.cutPass 변환
+		if (transformedData.local && transformedData.local.cutPass) {
+			transformedData.local.cutPass = Number(
+				String(transformedData.local.cutPass).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 2. local.cutOut 변환
+		if (transformedData.local && transformedData.local.cutOut) {
+			transformedData.local.cutOut = Number(
+				String(transformedData.local.cutOut).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 3. local.jejudoMoney 변환
+		if (transformedData.local && transformedData.local.jejudoMoney) {
+			transformedData.local.jejudoMoney = Number(
+				String(transformedData.local.jejudoMoney).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// 4. global.cutPass 변환
+		if (transformedData.global && transformedData.global.cutPass) {
+			transformedData.global.cutPass = Number(
+				String(transformedData.global.cutPass).replace(/[^0-9]/g, ''),
+			)
+		}
+		// 5. global.cutOut 변환
+		if (transformedData.global && transformedData.global.cutOut) {
+			transformedData.global.cutOut = Number(
+				String(transformedData.global.cutOut).replace(/[^0-9]/g, ''),
+			)
+		}
+
+		// console.log('데이터 입력 완료 : ', transformedData)
+
+		const domesticContractData = {
+			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			isTaxIncluded:
+				transformedData.local.applyTax !== ''
+					? transformedData.local.applyTax === 'after'
+						? true
+						: false
+					: null,
+			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			payrollCycles:
+				transformedData.local.payPeriod !== ''
+					? transformedData.local.payPeriod === 'week'
+						? 'weekly'
+						: 'perGame'
+					: null,
+			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			expenseReimbursementJeju: transformedData.local.jejudo
+				? Number(transformedData.local.jejudoMoney)
+				: 0, // 미지원 하면 0으로 일단 설정함
+			wearSponsoredHat: transformedData.local.sponsorCap,
+			prizeType:
+				transformedData.local.incentiveOption === ''
+					? null
+					: transformedData.local.incentiveOption === 'amountReceived'
+						? 'actual'
+						: 'display',
+			incentives: transformedData.local.incentiveSettings.map((option) => ({
+				startRank: option.start,
+				endRank: option.end,
+				percentage: option.percentage,
+			})),
+			// incentiveOption 누락 : 상금 표기액 , 상금 실수령액 선택 조건
+		}
+
+		const overseasContractData = {
+			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			isTaxIncluded:
+				transformedData.global.applyTax !== ''
+					? transformedData.global.applyTax === 'after'
+						? true
+						: false
+					: null,
+			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			payrollCycles:
+				transformedData.global.payPeriod !== ''
+					? transformedData.global.payPeriod === 'week'
+						? 'weekly'
+						: 'perGame'
+					: null,
+			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			abroadAirfare: transformedData.global.overseasSupport.airplane,
+			abroadLodging: transformedData.global.overseasSupport.accomodation,
+			abroadMeal: transformedData.global.overseasSupport.food,
+			abroadInsurance: transformedData.global.overseasSupport.insurance,
+			abroadEtc: transformedData.global.overseasSupport.etc.isEtc,
+			abroadEtcDetail: transformedData.global.overseasSupport.etc.value,
+			wearSponsoredHat: transformedData.local.sponsorCap,
+			prizeType:
+				transformedData.global.incentiveOption === ''
+					? null
+					: transformedData.global.incentiveOption === 'amountReceived'
+						? 'actual'
+						: 'display',
+			incentives: transformedData.global.incentiveSettings.map((option) => ({
+				startRank: option.start,
+				endRank: option.end,
+				percentage: option.percentage,
+			})),
+			// incentiveOption 누락 : 상금 표기액, 상금 실수령액 선택 조건
+		}
+
+		const dataReadyToSubmit = {
+			userId: 'string', // auth 에서 받기
+			membershipNumber: 'string', // auth 에서 받기
+			englishName: 'string', // auth 에서 받기 (아마도?)
+			englishDescription: 'string', // auth 에서 받기 (아마도?)
+			domesticContract: domesticContractData,
+			overseasContract: overseasContractData,
+			selectedTournaments: selectedTourIds,
+			// 컷통과 금액, 컷 패스 금액 누락
+		}
+
+		console.log('서버에 전송할 최종 데이터 : ', dataReadyToSubmit)
+
+		try {
+			console.log(API_ENDPOINT)
+			const response = await axios.post(
+				`${API_ENDPOINT}/users/save-preferred-contract`,
+				dataReadyToSubmit,
+			)
+		} catch (error) {
+			// await 중 에러가 발생하면 이 부분이 실행됩니다.
+			console.error('데이터 전송 실패:', error)
+
+			// 에러 상세 정보 출력 및 사용자에게 피드백 제공
+			if (error.response) {
+				console.error(
+					'서버 응답 에러 (데이터, 상태):',
+					error.response.data,
+					error.response.status,
+				)
+				alert(
+					`데이터 저장 실패: ${error.response.data.message || '알 수 없는 서버 오류입니다.'}`,
+				)
+			} else if (error.request) {
+				console.error('응답 없음 (네트워크 오류?):', error.request)
+				alert('네트워크 오류: 서버에 연결할 수 없습니다.')
+			} else {
+				console.error('요청 설정 중 오류:', error.message)
+				alert('요청 중 문제가 발생했습니다.')
+			}
+		}
+	}
+
+	const isOverallFormValid = isLocalValid || isGlobalValid
+
+	const formatNumberWithCommas = (value) => {
+		if (value === null || value === undefined || value === '') return ''
+		// 숫자가 아닌 문자를 모두 제거하여 순수 숫자 문자열만 남깁니다.
+		const numericValue = String(value).replace(/[^0-9]/g, '')
+		if (numericValue === '') return ''
+
+		// 숫자로 변환 후, 한국 로케일 기준으로 천 단위 쉼표 추가
+		return new Intl.NumberFormat('ko-KR').format(Number(numericValue))
+	}
+
+	const handlePriceInputChange = (event, rkHookFormOnChange) => {
+		const inputValue = event.target.value // 사용자가 input에 입력한 원본 값
+
+		// 숫자만 허용하도록 입력 값 정제 (숫자가 아닌 문자 제거)
+		const sanitizedValue = inputValue.replace(/[^0-9]/g, '')
+
+		//  정제된 값에 천 원 단위 쉼표 포맷팅 적용
+		const formattedValue = formatNumberWithCommas(sanitizedValue)
+
+		//  react-hook-form의 field.onChange를 호출하여 폼 상태 업데이트
+		//      이때, UI에 표시될 포맷팅된 값을 넘겨줍니다.
+		rkHookFormOnChange(formattedValue)
+	}
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.mainForm}>
@@ -55,68 +321,275 @@ const OnboardingNext = () => {
 				<div className={styles.chooseIsDomestic}>
 					<ToggleButtonGroupController
 						control={control}
-						name="isDomestic"
+						name="preferWhere"
 						label=""
-						toggleOption={isDomesticOption}
+						toggleOption={preferWhereOption}
 						styleMode={styles}
+						rules={{ required: '선호하는 계약 종류를 선택해주세요.' }}
 					/>
 				</div>
-				<div className={styles.applyTax}>
-					<ToggleButtonGroupController
-						control={control}
-						name="applyTax"
-						toggleFieldLabel="임금 세금 포함 여부"
-						toggleOption={applyTaxOption}></ToggleButtonGroupController>
-				</div>
-				<div className={styles.payPeriod}>
-					<ToggleButtonGroupController
-						control={control}
-						name="payPeriod"
-						toggleFieldLabel="임금 지급 주기"
-						toggleOption={payPeriodOption}></ToggleButtonGroupController>
-				</div>
-				<div className={styles.cutPass}>
-					<SimpleInputController
-						control={control}
-						name="cutPass"
-						inputLabel="컷통과"
-						inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"></SimpleInputController>
-				</div>
-				<div className={styles.cutOut}>
-					<SimpleInputController
-						control={control}
-						name="cutOut"
-						inputLabel="컷탈락"
-						inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"></SimpleInputController>
-				</div>
-				<div className={styles.incentive}>
-					인센티브
-					<button>입력하기</button>
-				</div>
-				<div className={`${styles.jejudo} ${isDomestic ? '' : styles.none}`}>
-					<ToggleButtonGroupController
-						control={control}
-						name="jejudo"
-						toggleFieldLabel="제주대회 출전 시"
-						toggleOption={jejudoOption}></ToggleButtonGroupController>
-					<div className={`${jejudo ? '' : styles.none}`}>
-						<SimpleInputController
+				{preferWhere === 'local' && (
+					<>
+						<div className={styles.applyTax}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.applyTax"
+								toggleFieldLabel="임금 세금 포함 여부"
+								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부 골라주세요' }}
+							/>
+						</div>
+						<div className={styles.payPeriod}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.payPeriod"
+								toggleFieldLabel="임금 지급 주기"
+								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기 골라주세요' }}
+							/>
+						</div>
+						<div className={styles.cutPass}>
+							<SimpleInputController
+								control={control}
+								name="local.cutPass"
+								rules={{ required: '컷 통과 금액을 입력해주세요' }}
+								inputLabel="컷통과"
+								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.cutOut}>
+							<SimpleInputController
+								control={control}
+								name="local.cutOut"
+								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
+								inputLabel="컷탈락"
+								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.incentive}>
+							인센티브
+							<button type="button" onClick={handleModalOpen}>
+								입력하기
+							</button>
+						</div>
+						<Controller
+							name="local.incentiveSettings"
 							control={control}
-							name="jejudoMoney"
-							inputPlaceholder="제주대회 지원금액을 입력해주세요"></SimpleInputController>
+							rules={{
+								validate: (value) =>
+									value && value.length > 0
+										? true
+										: '인센티브 설정을 입력해주세요.',
+							}}
+							render={({ field }) => <input type="hidden" {...field} />}
+						/>
+						{activeData?.incentiveSettings &&
+							activeData?.incentiveSettings.length > 0 && (
+								<div className={styles.incentiveDisplaySection}>
+									{activeData.incentiveSettings.map((setting) => {
+										if (setting.percentage === null && setting.end === null)
+											return null
+										const displayRank =
+											setting.id === 1
+												? '우승 '
+												: setting.start +
+													(setting.end !== null
+														? ` ~ ${setting.end} `
+														: '~ ')
+										const displayPercentage =
+											setting.percentage !== null
+												? `${setting.percentage}%`
+												: '미입력'
+										return (
+											<div
+												key={setting.id}
+												className={styles.incentiveDisplayItem}>
+												<span>{displayRank}</span>
+												<span>: {displayPercentage}</span>
+											</div>
+										)
+									})}
+								</div>
+							)}
+						<div className={styles.sponsorCap}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.sponsorCap"
+								toggleFieldLabel="선수 스폰서 모자 착용"
+								toggleOption={sponsorCapOption}
+							/>
+						</div>
+						<div className={styles.jejudo}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.jejudo"
+								toggleFieldLabel="제주대회 출전 시"
+								toggleOption={jejudoOption}
+							/>
+							<div className={`${jejudo ? styles.jejudoInput : styles.none}`}>
+								<SimpleInputController
+									control={control}
+									name="local.jejudoMoney"
+									isLabel={false}
+									inputPlaceholder="제주대회 지원금액을 입력해주세요"
+									onChange={handlePriceInputChange}
+									rules={{
+										validate: (value) => {
+											if (jejudo) {
+												return value && value.trim() !== ''
+													? true
+													: '제주대회 지원금액을 입력해주세요.'
+											}
+											return true
+										},
+									}}
+								/>
+							</div>
+						</div>
+					</>
+				)}
+				{preferWhere === 'global' && (
+					<>
+						<div className={styles.applyTax}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.applyTax"
+								toggleFieldLabel="임금 세금 포함 여부"
+								toggleOption={applyTaxOption}
+							/>
+						</div>
+						<div className={styles.payPeriod}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.payPeriod"
+								toggleFieldLabel="임금 지급 주기"
+								toggleOption={payPeriodOption}
+							/>
+						</div>
+						<div className={styles.cutPass}>
+							<SimpleInputController
+								control={control}
+								name="global.cutPass"
+								rules={{ required: '컷 통과 금액을 입력해주세요' }}
+								inputLabel="컷통과"
+								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.cutOut}>
+							<SimpleInputController
+								control={control}
+								name="global.cutOut"
+								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
+								inputLabel="컷탈락"
+								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.incentive}>
+							인센티브
+							<button type="button" onClick={handleModalOpen}>
+								입력하기
+							</button>
+						</div>
+						<Controller
+							name="global.incentiveSettings"
+							control={control}
+							rules={{
+								validate: (value) =>
+									value && value.length > 0
+										? true
+										: '인센티브 설정을 입력해주세요.',
+							}}
+							render={({ field }) => <input type="hidden" {...field} />}
+						/>
+						{activeData?.incentiveSettings &&
+							activeData.incentiveSettings.length > 0 && (
+								<div className={styles.incentiveDisplaySection}>
+									{activeData.incentiveSettings.map((setting) => {
+										if (setting.percentage === null && setting.end === null)
+											return null
+										const displayRank =
+											setting.id === 1
+												? '우승 '
+												: setting.start +
+													(setting.end !== null
+														? ` ~ ${setting.end} `
+														: '~ ')
+										const displayPercentage =
+											setting.percentage !== null
+												? `${setting.percentage}%`
+												: '미입력'
+										return (
+											<div
+												key={setting.id}
+												className={styles.incentiveDisplayItem}>
+												<span>{displayRank}</span>
+												<span>: {displayPercentage}</span>
+											</div>
+										)
+									})}
+								</div>
+							)}
+						<div className={styles.sponsorCap}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.sponsorCap" // 'global' 객체 내부의 고정된 이름
+								toggleFieldLabel="선수 스폰서 모자 착용"
+								toggleOption={sponsorCapOption}
+							/>
+						</div>
+						<div className={styles.overseas}>
+							<Controller
+								name="global.overseasSupport"
+								control={control}
+								rules={{
+									validate: (value) => {
+										if (value && value.etc.isEtc) {
+											return value.etc.value && value.etc.value.trim() !== ''
+												? true
+												: '기타 지원 항목 내용을 입력해주세요.'
+										}
+										return true
+									},
+								}}
+								render={({ field }) => (
+									<Overseas value={field.value} onChange={field.onChange} />
+								)}
+							/>
+						</div>
+					</>
+				)}
+				<div className={styles.nextSection}>
+					<button
+						className={styles.skip}
+						type="button"
+						onClick={() => navigate('/tour-pro/home')}>
+						Skip
+					</button>
+					<div className={styles.beforeSuccess}>
+						<button
+							className={styles.before}
+							type="button"
+							onClick={() => navigate(-1)}>
+							이전
+						</button>
+						<button
+							className={styles.success}
+							type="submit"
+							disabled={!isOverallFormValid}
+							onClick={handleSubmit(onSubmit)}>
+							완료
+						</button>
 					</div>
 				</div>
-				<div
-					className={`${styles.overseas} ${isDomestic || isDomestic === undefined ? styles.none : ''}`}>
-					<Overseas></Overseas>
-				</div>
-				<div className={styles.sponsorCap}>
-					<ToggleButtonGroupController
-						control={control}
-						name="sponsorCap"
-						toggleFieldLabel="선수 스폰서 모자 착용"
-						toggleOption={sponsorCapOption}></ToggleButtonGroupController>
-				</div>
+				<IncentiveModal
+					isModalOpen={isModalOpen}
+					onFinish={handleFinishSubmit}
+					onReturn={handleReturn}
+					initialSettings={activeData?.incentiveSettings}></IncentiveModal>
 			</div>
 		</div>
 	)
