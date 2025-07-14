@@ -10,6 +10,7 @@ const ToggleButtonGroupController = ({
 	styleMode,
 	isNoticeNeed = false,
 	isNoticeNeedText = '',
+	isNoticePostion = 'top',
 	rules = {},
 }) => {
 	return (
@@ -25,6 +26,7 @@ const ToggleButtonGroupController = ({
 					onChange={field.onChange}
 					isNoticeNeed={isNoticeNeed}
 					isNoticeNeedText={isNoticeNeedText}
+					isNoticePostion={isNoticePostion}
 					styleMode={styleMode}></ToggleButtonGroup>
 			)}></Controller>
 	)

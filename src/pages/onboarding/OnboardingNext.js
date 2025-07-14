@@ -11,6 +11,7 @@ import axios from 'axios'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useAuthStatus } from '../../utils'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
+import { Tooltip } from 'react-tooltip'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
@@ -430,7 +431,12 @@ const OnboardingNext = () => {
 						<div className={styles.incentive}>
 							<div className={styles.incentiveInfo}>
 								인센티브
-								<InformationCircleIcon className={styles.noticeIcon} />
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip2"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip2" place="top" className={styles.tooltip} />
 							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기
@@ -486,6 +492,7 @@ const OnboardingNext = () => {
 								control={control}
 								name="local.jejudo"
 								isNoticeNeed={true}
+								isNoticeNeedText={`제주대회 출전 시 : 세후 금액으로 3.3%으로 제외된 금액`}
 								toggleFieldLabel="제주대회 출전 시"
 								toggleOption={jejudoOption}
 							/>
@@ -561,6 +568,7 @@ const OnboardingNext = () => {
 								control={control}
 								name="global.applyTax"
 								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
 								toggleFieldLabel="임금 세금 포함 여부"
 								toggleOption={applyTaxOption}
 								rules={{ required: '임금 세금포함여부를 선택해주세요' }}
@@ -598,7 +606,12 @@ const OnboardingNext = () => {
 						<div className={styles.incentive}>
 							<div className={styles.incentiveInfo}>
 								인센티브
-								<InformationCircleIcon className={styles.noticeIcon} />
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip3"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip3" place="top" className={styles.tooltip} />
 							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기

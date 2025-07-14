@@ -17,6 +17,7 @@ const ToggleButtonGroup = ({
 	styleMode = defaultStyles,
 	isNoticeNeed = false,
 	isNoticeNeedText = '',
+	isNoticePostion = 'top',
 }) => {
 	const onClick = (toggleFieldVariable, selected_option) => {
 		if (toggleFieldVariable !== selected_option) {
@@ -32,14 +33,15 @@ const ToggleButtonGroup = ({
 					<>
 						<InformationCircleIcon
 							className={styleMode.noticeIcon}
-							data-tooltip-id="my-tooltip"
+							data-tooltip-id="my-tooltip1"
 							data-tooltip-content={isNoticeNeedText}
 						/>
 						<Tooltip
-							id="my-tooltip"
-							place="top"
+							id="my-tooltip1"
+							place={isNoticePostion}
 							className={styleMode.tooltip}
 							style={{ whiteSpace: 'pre-line' }}
+							positionStrategy="fixed"
 						/>
 					</>
 				)}
