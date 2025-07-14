@@ -75,6 +75,8 @@ const OnboardingNext = () => {
 	const jejudo = watch('local.jejudo')
 	const jejudoMoney = watch('local.jejudoMoney')
 
+	const localIncentiveOption = watch('local.incentiveOption')
+
 	const overseasSupport = watch('global.overseasSupport')
 
 	const [isLocalValid, setIsLocalValid] = useState(false)
@@ -389,6 +391,11 @@ const OnboardingNext = () => {
 						{activeData?.incentiveSettings &&
 							activeData?.incentiveSettings.length > 0 && (
 								<div className={styles.incentiveDisplaySection}>
+									<div className={styles.incentiveDisplayItem}>
+										{localIncentiveOption === 'amountDisplayed'
+											? '세전'
+											: '세후'}
+									</div>
 									{activeData.incentiveSettings.map((setting) => {
 										if (setting.percentage === null && setting.end === null)
 											return null
