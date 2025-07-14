@@ -439,7 +439,8 @@ const OnboardingNext = () => {
 									onChange={handlePriceInputChange}
 									rules={{
 										validate: (value) => {
-											if (jejudo) {
+											const currentJejudo = watch('local.jejudo')
+											if (currentJejudo === true) {
 												return value && value.trim() !== ''
 													? true
 													: '제주대회 지원금액을 입력해주세요.'
@@ -474,8 +475,8 @@ const OnboardingNext = () => {
 								</button>
 								<button
 									className={styles.success}
-									type="submit"
-									disabled={!isOverallFormValid}
+									type="button"
+									disabled={!isLocalValid}
 									onClick={handleSubmit(onSubmit)}>
 									완료
 								</button>
