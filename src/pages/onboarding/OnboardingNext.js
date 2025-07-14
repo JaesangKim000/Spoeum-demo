@@ -393,6 +393,7 @@ const OnboardingNext = () => {
 								name="local.applyTax"
 								toggleFieldLabel="임금 세금 포함 여부"
 								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
 								toggleOption={applyTaxOption}
 								rules={{ required: '임금 세금포함여부 골라주세요' }}
 							/>

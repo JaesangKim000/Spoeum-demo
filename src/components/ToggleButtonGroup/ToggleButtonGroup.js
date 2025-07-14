@@ -1,6 +1,7 @@
 import React from 'react'
 import defaultStyles from './ToggleButtonGroup.module.scss'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
+import { Tooltip } from 'react-tooltip'
 
 // 사용법 :
 // toggleFieldLabel : 선택 분야 제목 (ex 성별)
@@ -27,7 +28,21 @@ const ToggleButtonGroup = ({
 		<div>
 			<div className={styleMode.labelContainer}>
 				<div className={styleMode.label}>{toggleFieldLabel}</div>
-				{isNoticeNeed && <InformationCircleIcon className={styleMode.noticeIcon} />}
+				{isNoticeNeed && (
+					<>
+						<InformationCircleIcon
+							className={styleMode.noticeIcon}
+							data-tooltip-id="my-tooltip"
+							data-tooltip-content={isNoticeNeedText}
+						/>
+						<Tooltip
+							id="my-tooltip"
+							place="top"
+							className={styleMode.tooltip}
+							style={{ whiteSpace: 'pre-line' }}
+						/>
+					</>
+				)}
 			</div>
 			<div className={styleMode.toggleContainer}>
 				{toggleOption.map(({ label, value }) => (

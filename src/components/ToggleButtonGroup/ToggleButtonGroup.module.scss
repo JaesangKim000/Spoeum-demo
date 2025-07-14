@@ -46,6 +46,17 @@
 	width: 14px;
 	height: 14px;
 	margin-left: 4px;
-
+	outline: none;
 	color: #c5995c;
+}
+
+.tooltip {
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1.5;
+	background-color: #1b1b1b;
+	border-radius: 4px;
+	padding: 8px 12px;
+	border: none;
+	white-space: pre-line !important;
 }
