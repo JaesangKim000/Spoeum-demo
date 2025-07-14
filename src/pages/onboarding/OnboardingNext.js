@@ -16,6 +16,8 @@ const OnboardingNext = () => {
 	const location = useLocation()
 	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
 
+	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
+
 	useEffect(() => {
 		if (selectedTourIds) {
 			console.log('이전 페이지에서 전달받은 값:', selectedTourIds)
@@ -463,7 +465,10 @@ const OnboardingNext = () => {
 							<button
 								className={styles.skip}
 								type="button"
-								onClick={() => navigate('/tour-pro/home')}>
+								onClick={() => {
+									setValue('preferWhere', 'global')
+									setIsLocalSkipped(true)
+								}}>
 								Skip
 							</button>
 							<div className={styles.beforeSuccess}>
@@ -477,7 +482,14 @@ const OnboardingNext = () => {
 									className={styles.success}
 									type="button"
 									disabled={!isLocalValid}
-									onClick={handleSubmit(onSubmit)}>
+									onClick={() => {
+										setValue('preferWhere', 'global')
+										const localFormData = getValues('local')
+										sessionStorage.setItem(
+											'localData',
+											JSON.stringify(localFormData),
+										)
+									}}>
 									완료
 								</button>
 							</div>
