@@ -4,10 +4,11 @@ import ToggleButtonGroupController from '../../components/ToggleButtonGroup/Togg
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import Overseas from './Components/Overseas'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import IncentiveModal from './IncentiveModal'
 import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import { ChevronDownIcon } from '@heroicons/react/24/outline'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
@@ -18,6 +19,45 @@ const OnboardingNext = () => {
 
 	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
 	const [isGlobalSkipped, setIsGlobalSkipped] = useState(false)
+
+	// 드롭다운 관련 상태들
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
+	const dropdownRef = useRef(null)
+
+	// 해외대회 지원 항목 옵션
+	const overseasSupportOptions = [
+		{ label: '미지원', value: 0 },
+		{ label: '10%', value: 10 },
+
+		{ label: '30%', value: 30 },
+
+		{ label: '50%', value: 50 },
+
+		{ label: '70%', value: 70 },
+
+		{ label: '90%', value: 90 },
+		{ label: '100%', value: 100 },
+	]
+
+	// 드롭다운 토글 함수
+	const toggleDropdown = () => {
+		setIsDropdownOpen(!isDropdownOpen)
+	}
+
+	// 드롭다운 외부 클릭 시 닫기
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+				setIsDropdownOpen(false)
+			}
+		}
+
+		document.addEventListener('mousedown', handleClickOutside)
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [])
 
 	useEffect(() => {
 		if (selectedTourIds) {
@@ -59,13 +99,7 @@ const OnboardingNext = () => {
 				incentiveOption: '',
 				incentiveSettings: [],
 				sponsorCap: true,
-				overseasSupport: {
-					airplane: false,
-					accomodation: false,
-					food: false,
-					insurance: false,
-					etc: { isEtc: false, value: '' },
-				},
+				overseasSupport: null,
 			},
 		},
 	})
@@ -81,8 +115,6 @@ const OnboardingNext = () => {
 
 	const localIncentiveOption = watch('local.incentiveOption')
 	const globalIncentiveOption = watch('global.incentiveOption')
-
-	const overseasSupport = watch('global.overseasSupport')
 
 	const [isLocalValid, setIsLocalValid] = useState(false)
 	const [isGlobalValid, setIsGlobalValid] = useState(false)
@@ -608,22 +640,61 @@ const OnboardingNext = () => {
 								rules={{ required: '선수 스폰서 모자 착용 여부를 선택해주세요' }}
 							/>
 						</div>
-						<div className={styles.overseas}>
+						<div className={styles.overSeasSupport}>
 							<Controller
 								name="global.overseasSupport"
 								control={control}
-								rules={{
-									validate: (value) => {
-										if (value && value.etc.isEtc) {
-											return value.etc.value && value.etc.value.trim() !== ''
-												? true
-												: '기타 지원 항목 내용을 입력해주세요.'
-										}
-										return true
-									},
-								}}
+								rules={{ required: '해외대회 지원 항목을 선택해주세요' }}
 								render={({ field }) => (
-									<Overseas value={field.value} onChange={field.onChange} />
+									<>
+										<div className={styles.overSeasSupportTitle}>
+											해외대회 지원 항목
+										</div>
+										<div
+											className={styles.overSeasSupportContainer}
+											ref={dropdownRef}>
+											<div
+												className={styles.overSeasSupportDropDownInput}
+												onClick={toggleDropdown}
+												role="button"
+												aria-haspopup="listbox"
+												aria-expanded={isDropdownOpen}>
+												{field.value === undefined ||
+												field.value === null ? (
+													<span
+														className={
+															styles.overSeasSupportDropDownPlaceholder
+														}>
+														해외대회 지원 항목을 선택해주세요
+													</span>
+												) : (
+													<span className={styles.overSeasSupportDisplay}>
+														{field.value === 0
+															? '미지원'
+															: field.value + '%'}
+													</span>
+												)}
+												<ChevronDownIcon className={styles.dropDownArrow} />
+											</div>
+											{isDropdownOpen && (
+												<ul
+													className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
+													{overseasSupportOptions.map((option) => (
+														<li
+															key={option.value}
+															className={styles.dropDownListItem}
+															onClick={(e) => {
+																e.stopPropagation()
+																field.onChange(option.value)
+																setIsDropdownOpen(false)
+															}}>
+															{option.label}
+														</li>
+													))}
+												</ul>
+											)}
+										</div>
+									</>
 								)}
 							/>
 						</div>
