@@ -182,6 +182,7 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 					toggleFieldVariable={incentiveTaxOption}
 					toggleOption={incentiveOption}
 					onChange={setIncentiveTaxOption}
+					isNoticeNeed={true}
 					styleMode={styles}></ToggleButtonGroup>
 				<div className={styles.prizeSettingContainer}>
 					{incentiveSettings.map((setting) => {
