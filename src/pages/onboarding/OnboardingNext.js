@@ -277,8 +277,8 @@ const OnboardingNext = () => {
 						: 'perGame'
 					: null,
 			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
-
-			wearSponsoredHat: transformedData.local.sponsorCap,
+			expenseReimbursement: transformedData.global.overseasSupport,
+			wearSponsoredHat: transformedData.global.sponsorCap,
 			prizeType:
 				transformedData.global.incentiveOption === ''
 					? null
@@ -758,7 +758,13 @@ const OnboardingNext = () => {
 									className={styles.success}
 									type="button"
 									disabled={!isGlobalValid}
-									onClick={handleSubmit(onSubmit)}>
+									onClick={() => {
+										setIsGlobalSkipped(false)
+										setTimeout(() => {
+											const currentData = getValues()
+											onSubmit(currentData)
+										}, 1)
+									}}>
 									완료
 								</button>
 							</div>
