@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SearchBar } from './components/searchBar'
+import { SearchBar } from './components/SearchBar'
 import styles from './SearchTalent.module.scss'
 import { CaddieProfile } from '../../components/CaddyProfile/CaddieProfile'
 

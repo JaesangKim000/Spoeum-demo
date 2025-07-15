@@ -1,5 +1,4 @@
 import React from 'react'
-import './layout.scss'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
@@ -8,7 +7,7 @@ import { HomeIcon, ClipboardIcon, EnvelopeIcon } from '@heroicons/react/20/solid
 import { BellIcon } from '@heroicons/react/24/outline'
 import { navigateWithSession } from '../utils/navigateWithSession'
 import { sessionData } from '../utils/sessionData'
-
+import styles from './layout.module.scss'
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth] = useAuthStatus()
 
@@ -16,31 +15,31 @@ export const MainSidebar = ({ ...props }) => {
 	const { pathname } = useLocation()
 
 	return (
-		<div className="sidebar">
-			<div className="profile-box">
-				<div className="profile-info">
+		<div className={styles.sidebar}>
+			<div className={styles.profileBox}>
+				<div className={styles.profileInfo}>
 					<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
-					<span className="user">
-						<div className="user-type">투어프로/KPGA</div>
-						<div className="user-name">홍길동</div>
+					<span className={styles.user}>
+						<div className={styles.userType}>투어프로/KPGA</div>
+						<div className={styles.userName}>홍길동</div>
 					</span>
 				</div>
-				<div className="switchbox">
-					<span className="switch-left">
+				<div className={styles.switchbox}>
+					<span className={styles.switchLeft}>
 						<UserCircleIcon
 							style={{ width: '18px', height: '18px', color: '4B4A48' }}
 						/>
 						<span>내정보</span>
 					</span>
-					<span className="switch-right">
+					<span className={styles.switchRight}>
 						<BellIcon style={{ width: '18px', height: '18px', color: '4B4A48' }} />
 						<span>알림</span>
 					</span>
 				</div>
 			</div>
-			<div className="menu-box">
+			<div className={styles.menuBox}>
 				<div
-					className="option"
+					className={styles.option}
 					onClick={() =>
 						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 					}>
@@ -48,7 +47,7 @@ export const MainSidebar = ({ ...props }) => {
 					<span>홈</span>
 				</div>
 				<span
-					className="option"
+					className={styles.option}
 					onClick={() =>
 						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 					}>
@@ -56,7 +55,7 @@ export const MainSidebar = ({ ...props }) => {
 					<span>공고관리</span>
 				</span>
 				<span
-					className="option"
+					className={styles.option}
 					onClick={() =>
 						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 					}>
@@ -64,7 +63,7 @@ export const MainSidebar = ({ ...props }) => {
 					<span>제안관리</span>
 				</span>
 				<span
-					className="option"
+					className={styles.option}
 					onClick={() =>
 						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 					}>
@@ -74,9 +73,9 @@ export const MainSidebar = ({ ...props }) => {
 					<span>계약 및 정산</span>
 				</span>
 			</div>
-			<div className="under-box">
-				<span className="btn-gray-border">로그아웃</span>
-				<span className="btn-gray-border2">채용공고</span>
+			<div className={styles.underBox}>
+				<span className={styles.btnGrayBorder}>로그아웃</span>
+				<span className={styles.btnGrayBorder2}>채용공고</span>
 			</div>
 		</div>
 	)
