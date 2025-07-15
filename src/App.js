@@ -73,6 +73,7 @@ import OnboardingNext from './pages/onboarding/OnboardingNext'
 import Landing from './pages/landing/landingPage/Landing'
 import MockCaddie from './pages/suggest/MockCaddie'
 import SuggestDefaultPage from './pages/suggest/SuggestDefaultPage'
+import SuggestSecondPage from './pages/suggest/SuggestSecondPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -114,6 +115,7 @@ function APP() {
 					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
 					<Route path="/suggest/MockCaddie" element={<MockCaddie />} />
 					<Route path="/suggest/SuggestDefaultPage" element={<SuggestDefaultPage />} />
+					<Route path="/suggest/SuggestSecondPage" element={<SuggestSecondPage />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route

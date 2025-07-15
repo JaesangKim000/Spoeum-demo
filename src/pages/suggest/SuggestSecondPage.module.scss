@@ -1,0 +1,175 @@
+.suggestSecondPageContainer {
+	width: 520px;
+	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
+
+	.tourVariationMan div {
+		padding-left: 24.5px !important;
+		padding-right: 24.5px !important;
+	}
+
+	.tourVariationWoman div {
+		padding-left: 47.5px !important;
+		padding-right: 47.5px !important;
+	}
+
+	.noToursMessage {
+		margin-top: 22%;
+	}
+
+	.title {
+		font-family: Pretendard-Regular;
+		caret-color: transparent;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progressBar {
+		width: 520px;
+		height: 4px;
+		margin-top: 24px;
+		margin-bottom: 24px;
+		background: linear-gradient(to right, black 50%, #f2f2f2 50%, #f2f2f2 100%);
+	}
+
+	.nextSelectButtons {
+		margin-top: 10px;
+		display: flex;
+		justify-content: end;
+		gap: 8px;
+	}
+
+	.nextSelectButtons div {
+		font-family: Pretendard-Regular;
+		font-size: 12px;
+		font-weight: 600;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		padding-left: 12px;
+		padding-right: 12px;
+		border: 1px solid #e4e4e4;
+		border-radius: 4px;
+	}
+
+	.skip,
+	.before {
+		color: #a0a0a0;
+	}
+
+	.before:hover,
+	.skip:hover {
+		background-color: #e4e4e4;
+	}
+
+	.next {
+		color: white;
+		background-color: black;
+	}
+
+	.disabledLink {
+		background-color: #e4e4e4;
+		color: white;
+		cursor: default;
+	}
+	.next:not(.disabledLink):hover {
+		background-color: #c5995c;
+	}
+
+	.modalOverlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(0, 0, 0, 0.6); /* 어두운 배경 */
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 1000; /* 다른 요소 위에 표시 */
+	}
+
+	.modalContent {
+		background-color: #fff;
+		padding: 20px;
+		border-radius: 8px;
+		text-align: center;
+		width: 90%; /* 모달 너비 조정 */
+		max-width: 350px; /* 최대 너비 설정 */
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	}
+
+	.modalTitle {
+		caret-color: transparent;
+		font-size: 18px;
+		font-weight: bold;
+		margin-bottom: 20px;
+		color: #333;
+	}
+
+	.modalMessage {
+		caret-color: transparent;
+		font-size: 14px;
+		color: #666;
+		line-height: 1.5;
+		margin-bottom: 30px;
+	}
+
+	.modalButtons {
+		display: flex;
+		justify-content: space-between;
+		gap: 15px; /* 버튼 사이 간격 */
+	}
+
+	.modalButton {
+		padding: 12px 0; /* 상하 패딩 조정 */
+		border: none;
+		border-radius: 6px;
+		font-size: 15px;
+		cursor: pointer;
+		width: 100%; /* 버튼 너비를 100%로 설정 */
+		font-weight: 500;
+	}
+
+	.modalButton.secondary {
+		background-color: #f0f0f0;
+		color: #333;
+	}
+
+	.modalButton.primary {
+		background-color: #333; /* 검은색 배경 */
+		color: #fff;
+	}
+
+	.watchContentCalendar {
+		caret-color: transparent;
+	}
+
+	.watchContentList {
+		caret-color: transparent;
+	}
+
+	.tourVariationWoman {
+		caret-color: transparent;
+	}
+
+	.tourVariationWoman {
+		caret-color: transparent;
+	}
+
+	.fcToolbarTitle {
+		caret-color: transparent;
+	}
+
+	.view-container {
+		caret-color: transparent;
+	}
+
+	.secondary:hover {
+		background-color: #e4e4e4;
+	}
+
+	.primary:hover {
+		background-color: #c5995c;
+	}
+}

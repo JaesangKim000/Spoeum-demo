@@ -6,12 +6,12 @@ const SuggestDefaultPage = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	return (
 		<div className={styles.suggestDefaultPageContainer}>
-			<div className={styles.title}>공고 작성</div>
+			<div className={styles.title}>제안하기</div>
 			<div className={styles.progressBar}></div>
 			<SuggestContractSelect
 				API_ENDPOINT={API_ENDPOINT}
-				nextPath={'/test/JobPostSecondPageView'}
-				nextPath_no_checked_tour={'/'}
+				nextPath={'/suggest/SuggestSecondPage'}
+				nextPath_no_checked_tour={'/suggest/SuggestSecondPage'}
 			/>
 		</div>
 	)
