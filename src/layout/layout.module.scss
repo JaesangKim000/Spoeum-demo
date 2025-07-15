@@ -4,7 +4,7 @@
 	display: none;
 }
 
-.pager-wrapper {
+.pageWrapper {
 	height: 100%;
 }
 
@@ -16,7 +16,7 @@
 	justify-content: space-between;
 	border-bottom: 1px solid #ececec;
 }
-.main_001_toplogo {
+.main001Toplogo {
 	width: 102px !important; // 원하는 크기로 조정
 	height: auto; // 비율 유지
 	object-fit: contain;
@@ -25,7 +25,7 @@
 	}
 }
 
-.header-brand {
+.headerBrand {
 	display: flex !important;
 	align-items: center !important;
 	column-gap: 8px !important;
@@ -40,7 +40,7 @@
 	display: flex !important;
 	column-gap: 8px !important;
 }
-.btn-gray {
+.btnGray {
 	display: flex !important;
 	justify-content: center !important;
 	width: fit-content !important;
@@ -57,13 +57,14 @@
 	color: #1b1b1b !important;
 	white-space: nowrap !important;
 }
-.btn-gray:hover {
+.btnGray:hover {
 	cursor: pointer !important;
 }
 .col-md-2 {
 	width: 15%;
 }
-.btn-green-border {
+.btnGreenBorder {
+	all: unset;
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -83,7 +84,8 @@
 		cursor: pointer;
 	}
 }
-.btn-green2 {
+.btnGreen2 {
+	all: unset;
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -103,7 +105,7 @@
 		cursor: pointer;
 	}
 }
-.btn-green {
+.btnGreen {
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -124,7 +126,7 @@
 	}
 }
 
-.btn-black {
+.btnBlack {
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -154,18 +156,18 @@
 	// min-height: 0; // 내용이 넘칠 경우 대비
 	// align-items: stretch; /* 형제 요소들의 높이를 맞춰줌 */
 }
-.aside-content {
+.asideContent {
 	display: flex;
 	flex-direction: column;
 	// min-height: 0;
 }
 @media (max-width: 767px) {
-	.aside-content,
+	.asideContent,
 	.sidebar {
 		min-height: initial !important;
 	}
 }
-.sidebar {
+.sideBar {
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
@@ -174,7 +176,7 @@
 	border-right: 1px solid #ececec;
 }
 
-.profile-box {
+.profileBox {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -185,7 +187,7 @@
 	border-bottom: 1px solid #ececec;
 }
 
-.profile-info {
+.profileInfo {
 	display: flex;
 	width: 100%;
 	gap: 12px;
@@ -197,7 +199,7 @@
 	flex-direction: column;
 	gap: 6px;
 }
-.user-type {
+.userType {
 	font-family: Pretendard-Regular;
 	font-weight: 500;
 	font-style: Semibold;
@@ -205,14 +207,14 @@
 	color: #085e4b;
 }
 
-.user-name {
+.userName {
 	font-family: Pretendard-Regular;
 	font-weight: 600;
 	font-size: 16px;
 	color: #1b1b1b;
 }
 
-.switchbox {
+.switchBox {
 	display: flex !important;
 	flex-direction: row;
 	width: 100%;
@@ -222,7 +224,7 @@
 	border-radius: 8px;
 }
 
-.switch-left {
+.switchLeft {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -234,7 +236,7 @@
 	}
 }
 
-.switch-right {
+.switchRight {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -245,19 +247,19 @@
 	}
 }
 
-.menu-box {
+.menuBox {
 	display: flex;
 	flex-direction: column;
 	padding: 0;
 }
 
-.under-box {
+.underBox {
 	display: flex !important;
 	padding: 16px !important;
 	gap: 8px !important;
 	margin-top: auto !important;
 }
-.btn-gray-border {
+.btnGrayBorder {
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -278,7 +280,7 @@
 	}
 }
 
-.btn-gray-border2 {
+.btnGrayBorder2 {
 	display: flex;
 	justify-content: center;
 	width: fit-content;
@@ -442,7 +444,7 @@
 	padding: 0 !important;
 }
 
-.align-items-center {
+.alignItemsCenter {
 	font-family: Pretendard-Regular;
 	font-size: 12px;
 }

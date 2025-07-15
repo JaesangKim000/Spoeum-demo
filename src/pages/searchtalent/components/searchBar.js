@@ -1,5 +1,4 @@
 import styles from './SearchBar.module.scss'
-import '../../home/Home.scss'
 import { useState, useRef, useEffect } from 'react'
 import { MagnifyingGlassIcon, ArrowRightCircleIcon } from '@heroicons/react/24/solid'
 

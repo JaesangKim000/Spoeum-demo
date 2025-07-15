@@ -1,5 +1,5 @@
 import React from 'react'
-import './layout.scss'
+import styles from './layout.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
@@ -17,9 +17,9 @@ export const MainHeader = ({ ...props }) => {
 	return (
 		<div>
 			{auth.isAuthentication ? (
-				<div className="header">
+				<div className={styles.header}>
 					<span
-						className="header-brand"
+						className={styles.headerBrand}
 						onClick={() =>
 							navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 						}>
@@ -30,10 +30,10 @@ export const MainHeader = ({ ...props }) => {
 						/>
 						<span>투어 프로</span>
 					</span>
-					<div className="auth-section">
-						<div className="buttonBox">
+					<div className={styles.authSection}>
+						<div className={styles.buttonBox}>
 							<button
-								className="btn-green"
+								className={styles.btnGreen}
 								onClick={() =>
 									navigateWithSession(
 										navigate,
@@ -48,7 +48,7 @@ export const MainHeader = ({ ...props }) => {
 								<span>공고작성</span>
 							</button>
 							<button
-								className="btn-black"
+								className={styles.btnBlack}
 								onClick={() =>
 									navigateWithSession(
 										navigate,
@@ -66,28 +66,28 @@ export const MainHeader = ({ ...props }) => {
 					</div>
 				</div>
 			) : (
-				<div className="header">
+				<div className={styles.header}>
 					<span
-						className="header-brand"
+						className={styles.headerBrand}
 						onClick={() =>
 							navigateWithSession(navigate, 'sessionData', sessionData, '/home')
 						}>
 						<img
 							src={`/images/main_001_toplogo.png`}
 							alt="SPOEUM"
-							className="main_001_toplogo"
+							className={styles.main001Toplogo}
 						/>
 					</span>
-					<div className="buttonBox">
+					<div className={styles.buttonBox}>
 						<button
-							className="btn-green-border"
+							className={styles.btnGreenBorder}
 							onClick={() =>
 								navigateWithSession(navigate, 'sessionData', sessionData, `/login`)
 							}>
 							로그인
 						</button>
 						<button
-							className="btn-green2"
+							className={styles.btnGreen2}
 							onClick={() =>
 								navigateWithSession(
 									navigate,

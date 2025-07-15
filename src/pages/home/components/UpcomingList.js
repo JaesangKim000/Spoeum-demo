@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import './UpcomingList.scss'
+import styles from './UpcomingList.module.scss'
 import axiosURL from 'axios'
 import { fetchSelectedTours } from '../../../utils/fetchSelectedTours'
 
@@ -58,27 +58,29 @@ export const UpcomingList = ({ userId }) => {
 	}, [])
 
 	return (
-		<div className="upcoming-list-box">
-			<ul className="tournament-list">
+		<div className={styles.upcomingListBox}>
+			<ul className={styles.tournamentList}>
 				{Array.isArray(selectedTours) && selectedTours.length > 0 ? (
 					selectedTours.map((t, i) => (
-						<li className="tournament-item" key={t.id}>
-							<div className={`dot ${i === 0 ? 'active' : ''}`} />
-							<div className="tournament-content">
-								<div className="tournament-name">{t.name}</div>
-								<div className="tournament-date-location">
+						<li className={styles.tournamentItem} key={t.id}>
+							<div className={`${styles.dot} ${i === 0 ? 'active' : ''}`} />
+							<div className={styles.tournamentContent}>
+								<div className={styles.tournamentName}>{t.name}</div>
+								<div className={styles.tournamentDateLocation}>
 									{t.started_at}~{t.ended_at} / {t.location}
 								</div>
 							</div>
-							<div className="action">
-								<button className={`status ${t.status}`}>{t.label}</button>
+							<div className={styles.action}>
+								<button className={`${styles.status} ${t.status}`}>
+									{t.label}
+								</button>
 							</div>
 						</li>
 					))
 				) : (
-					<li classname="tournament-item empty">
-						<div classname="tournament-content">
-							<div className="tournament-name">
+					<li classname={styles.tournamentItemEmpty}>
+						<div classname={styles.tournamentContent}>
+							<div className={styles.tournamentName}>
 								현재 출전 예정 대회의 목록이 없어요.
 							</div>
 						</div>
