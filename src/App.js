@@ -71,6 +71,8 @@ import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
 import Landing from './pages/landing/landingPage/Landing'
+import MockCaddie from './pages/suggest/MockCaddie'
+import SuggestDefaultPage from './pages/suggest/SuggestDefaultPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -110,6 +112,8 @@ function APP() {
 						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
+					<Route path="/suggest/MockCaddie" element={<MockCaddie />} />
+					<Route path="/suggest/SuggestDefaultPage" element={<SuggestDefaultPage />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
