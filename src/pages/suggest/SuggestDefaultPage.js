@@ -1,14 +1,14 @@
 import React from 'react'
 import styles from './SuggestDefaultPage.module.scss'
-import { SuggestSelectContainer } from './SuggestSelectContainer'
 
+import { SuggestContractSelect } from './SuggestContractSelect'
 const SuggestDefaultPage = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	return (
 		<div className={styles.suggestDefaultPageContainer}>
 			<div className={styles.title}>공고 작성</div>
 			<div className={styles.progressBar}></div>
-			<SuggestSelectContainer
+			<SuggestContractSelect
 				API_ENDPOINT={API_ENDPOINT}
 				nextPath={'/test/JobPostSecondPageView'}
 				nextPath_no_checked_tour={'/'}

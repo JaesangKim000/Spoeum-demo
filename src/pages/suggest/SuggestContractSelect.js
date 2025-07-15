@@ -2,8 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import axios from 'axios'
 import { useAuthStatus } from '../../utils'
 import { Link, useNavigate } from 'react-router-dom'
-import styles from './SuggestSelectContainer.module.scss'
-
+import styles from './SuggestContractSelect.module.scss'
 const TourRegion = {
 	DOMESTIC: 'DOMESTIC',
 	INTERNATIONAL: 'INTERNATIONAL',
@@ -14,7 +13,7 @@ const Gender = {
 	FEMALE: 'FEMALE',
 }
 
-export const SuggestSelectContainer = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
+export const SuggestContractSelect = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
 	const navigate = useNavigate()
 
 	const currentDate = new Date()
@@ -215,7 +214,7 @@ export const SuggestSelectContainer = ({ API_ENDPOINT, nextPath, nextPath_no_che
 	}
 
 	return (
-		<div className={styles.suggestSelectContainer}>
+		<div className={styles.suggestContractSelectContainer}>
 			{selectedTourIds.length === 0 && filteredTourList.length !== 0 && (
 				<div className={styles.warningMessageContainer}>
 					<div className={styles.warningMessage}>
@@ -265,33 +264,33 @@ export const SuggestSelectContainer = ({ API_ENDPOINT, nextPath, nextPath_no_che
 			<div className={styles.contractTypeMessage}>계약 유형</div>
 			<div className={styles.contractType}>
 				<div
-					className={`short ${selectedContractType === 'short' ? 'contractTypeActive' : ''} ${isShortLongContractDisabled ? 'disabled' : ''}`}
+					className={`${styles.short} ${selectedContractType === 'short' ? styles.contractTypeActive : ''} ${isShortLongContractDisabled ? styles.disabled : ''}`}
 					onClick={() => handleContractTypeSelect('short')}>
 					<div>단기계약</div>
 					<div>1개 대회</div>
 				</div>
 				<div
-					className={`long ${selectedContractType === 'long' ? 'contractTypeActive' : ''} ${isShortLongContractDisabled ? 'disabled' : ''}`}
+					className={`${styles.long} ${selectedContractType === 'long' ? styles.contractTypeActive : ''} ${isShortLongContractDisabled ? styles.disabled : ''}`}
 					onClick={() => handleContractTypeSelect('long')}>
 					<div>장기 계약</div>
 					<div>2개 이상 대회</div>
 				</div>
 				<div
-					className={`period ${selectedContractType === 'period' ? 'contractTypeActive' : ''}`}
+					className={`${styles.period} ${selectedContractType === 'period' ? styles.contractTypeActive : ''}`}
 					onClick={() => handleContractTypeSelect('period')}>
 					<div>기간계약</div>
 					<div>상반기/하반기</div>
 				</div>
 			</div>
 			{selectedContractType === 'period' && (
-				<div className="Period-Contract-Type">
-					<div className="Period-Type-Message">기간계약 세부</div>
-					<div className="Target-Period">
+				<div className={styles.periodContractType}>
+					<div className={styles.periodTypeMessage}>기간계약 세부</div>
+					<div className={styles.targetPeriod}>
 						<div
-							className={`first-half ${selectedPeriodTypes.includes('first-half') ? 'period-type-active' : ''} ${isFirstHalfPeriodOptionDisabled ? 'disabled' : ''}`}
+							className={`${styles.firstHalf} ${selectedPeriodTypes.includes('first-half') ? styles.periodTypeActive : ''} ${isFirstHalfPeriodOptionDisabled ? styles.disabled : ''}`}
 							onClick={() => handlePeriodTypeSelect('first-half')}>
 							<svg
-								className="first-half-period-check-image"
+								className={styles.firstHalfPeriodCheckImage}
 								width="16"
 								height="16"
 								viewBox="0 0 16 16"
@@ -307,10 +306,10 @@ export const SuggestSelectContainer = ({ API_ENDPOINT, nextPath, nextPath_no_che
 							{currentYear} 상반기
 						</div>
 						<div
-							className={`last-half ${selectedPeriodTypes.includes('last-half') ? 'period-type-active' : ''}`}
+							className={`${styles.lastHalf} ${selectedPeriodTypes.includes('last-half') ? styles.periodTypeActive : ''}`}
 							onClick={() => handlePeriodTypeSelect('last-half')}>
 							<svg
-								className="last-half-period-check-image"
+								className={styles.lastHalfPeriodCheckImage}
 								width="16"
 								height="16"
 								viewBox="0 0 16 16"
@@ -329,7 +328,8 @@ export const SuggestSelectContainer = ({ API_ENDPOINT, nextPath, nextPath_no_che
 				</div>
 			)}
 			<Link to={nextPath} onClick={handleNextClick}>
-				<div className={`next ${isNextButtonDisabled ? 'next-button-disabled' : ''}`}>
+				<div
+					className={`${styles.next} ${isNextButtonDisabled ? styles.nextButtonDisabled : ''}`}>
 					다음
 				</div>
 			</Link>
