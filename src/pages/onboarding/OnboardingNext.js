@@ -316,6 +316,9 @@ const OnboardingNext = () => {
 
 		try {
 			console.log(API_ENDPOINT)
+			console.log('isLocalSkipped : ', isLocalSkipped)
+			console.log('isGlobalSkipped : ', isGlobalSkipped)
+			console.log('dataReadyToSubmit : ', dataReadyToSubmit)
 			const response = await axios.post(
 				`${API_ENDPOINT}/users/save-preferred-contract`,
 				dataReadyToSubmit,
@@ -734,8 +737,10 @@ const OnboardingNext = () => {
 								type="button"
 								onClick={() => {
 									setIsGlobalSkipped(true)
-									const currentData = getValues()
-									onSubmit(currentData)
+									setTimeout(() => {
+										const currentData = getValues()
+										onSubmit(currentData)
+									}, 1)
 								}}>
 								Skip
 							</button>
