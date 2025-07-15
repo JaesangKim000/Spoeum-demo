@@ -62,6 +62,7 @@
     "react-router-dom": "^6.18.0",
     "react-scripts": "5.0.1",
     "react-select": "^5.10.1",
+    "react-tooltip": "^5.29.1",
     "sanitize-html": "^2.11.0",
     "sass": "^1.89.2",
     "uuid4": "^2.0.3",
