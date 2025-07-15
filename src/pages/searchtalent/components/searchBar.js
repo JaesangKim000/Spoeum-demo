@@ -1,4 +1,4 @@
-import './SearchBar.scss'
+import styles from './SearchBar.module.scss'
 import '../../home/Home.scss'
 import { useState, useRef, useEffect } from 'react'
 import { MagnifyingGlassIcon, ArrowRightCircleIcon } from '@heroicons/react/24/solid'
@@ -38,15 +38,15 @@ export const SearchBar = () => {
 	}
 
 	return (
-		<div className="search-box">
-			<div className="upper-title">
-				<span className="up-box">
-					<span className="box-label">인재탐색</span>
-					<span className="subtitle">우승을 앞당기는 대회 메이트 찾기</span>
+		<div className={styles.searchBox}>
+			<div className={styles.upperTitle}>
+				<span className={styles.upBox}>
+					<span className={styles.boxLabel}>인재탐색</span>
+					<span className={styles.subtitle}>우승을 앞당기는 대회 메이트 찾기</span>
 				</span>
 				{btnRef ? (
 					<span
-						className="btn-gray-border"
+						className={styles.btnGrayBorder}
 						onClick={() => {
 							setFocused(false)
 							setShowInputBox(false)
@@ -55,11 +55,11 @@ export const SearchBar = () => {
 								/*setBasicList(false)*/
 							}
 						}}>
-						<span className="">닫기</span>
+						<span className={styles.btnQuit}>닫기</span>
 					</span>
 				) : (
 					<span
-						className="btn-gray-border"
+						className={styles.btnGrayBorder}
 						onClick={() => {
 							setFocused(true)
 							setShowInputBox(true)
@@ -72,13 +72,13 @@ export const SearchBar = () => {
 				)}
 			</div>
 			{showInputBox && (
-				<div className={`search-input-box${focused ? ' focused' : ''}`}>
-					<div className="gap-with-maglass">
+				<div className={`${styles.searchInputBox} ${focused ? ' focused' : ''}`}>
+					<div className={styles.gapWithMaglass}>
 						<MagnifyingGlassIcon
 							style={{ width: '18px', height: '18px', color: '#A0A0A0' }}
 						/>
 						<input
-							className="search-input"
+							className={styles.searchInput}
 							ref={inputRef}
 							placeholder="캐디 이름을 검색해보세요"
 							value={query}
@@ -98,14 +98,14 @@ export const SearchBar = () => {
 						/>
 					</div>
 					<button
-						className={`submit-btn${query ? ' active' : ''}`}
+						className={`${styles.submitBtn}${query ? ' active' : ''}`}
 						onClick={() => {
 							handleSubmit()
 							setQuery('')
 							setBtnRef(true)
 							inputRef.current.blur()
 						}}>
-						<ArrowRightCircleIcon className="arrow-btn" />
+						<ArrowRightCircleIcon className={styles.arrowBtn} />
 					</button>
 				</div>
 			)}
