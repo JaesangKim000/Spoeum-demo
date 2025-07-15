@@ -4139,3 +4139,62 @@
 		background-color: #c5995c;
 	}
 }
+
+.suggest-management-default-container {
+	width: 520px;
+	margin: auto;
+
+	.user-select-type {
+		display: flex;
+		justify-content: center;
+	}
+
+	.user-select-type div {
+		width: 173px;
+		text-align: center;
+	}
+
+	.contract-item-category {
+		display: flex;
+	}
+
+	.contract-item-header {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.contract-item-header-back {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.contract-item-body {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.contract-item-body > div:last-child {
+		margin-left: auto;
+	}
+
+	.tour-information {
+		display: flex;
+	}
+
+	.post-detail-button {
+		display: flex;
+		align-items: center;
+	}
+
+	.contract-item-footer {
+		display: flex;
+	}
+
+	.pagination {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+	}
+}
