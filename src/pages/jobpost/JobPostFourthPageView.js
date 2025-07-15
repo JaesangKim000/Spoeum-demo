@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import styles from './JobPostFourthPageView.module.scss'
 import PreviewModal from './PreviewModal'
+import { useNavigate } from 'react-router-dom'
 
 const JobPostFourthPageView = () => {
+	const navigate = useNavigate()
 	const [jobPostBriefLength, setJobPostBriefLength] = useState(0)
 	const [jobPostTitleLength, setJobPostTitleLength] = useState(0)
 	const [jobPostTitle, setJobPostTitle] = useState('')
@@ -67,7 +69,9 @@ const JobPostFourthPageView = () => {
 			</form>
 			<div className={styles.whatsNext}>
 				<div className={styles.buttons}>
-					<button className={styles.prevButton}>이전</button>
+					<button className={styles.prevButton} onClick={() => navigate(-1)}>
+						이전
+					</button>
 					<button
 						className={`${styles.nextButton} ${
 							isNextButtonAvailable ? '' : styles.nextButtonDisabled
