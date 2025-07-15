@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import './Home.scss'
+import styles from './Home.module.scss'
 import { useNavigate } from 'react-router-dom'
 import { formattingPrice, useAuthStatus } from '../../utils'
 import ToggleButtonGroup from '../../components/ToggleButtonGroup/ToggleButtonGroup'
@@ -20,38 +20,41 @@ export const Home = ({ ...props }) => {
 	const userId = '83c5182e-2a4d-499e-b530-e19ee6528eb9'
 	const eventsArray = []
 	return (
-		<div className="homeview-wrapper">
-			<div className="upper-box">
-				<div className="title-box">
-					<span className="box-label">홈</span>
-					<span className="subtitle">내 일정을 관리해보세요!</span>
+		<div className={styles.homeviewWrapper}>
+			<div className={styles.upperBox}>
+				<div className={styles.titleBox}>
+					<span className={styles.boxLabel}>홈</span>
+					<span className={styles.subtitle}>내 일정을 관리해보세요!</span>
 				</div>
 				<HomeToggleButtonGroup />
 			</div>
-			<div classname="schdule-box">
-				<h2 className="box-label">계약된 일정</h2>
-				<div className="calendar-box">
-					<div className="calendar">
+			<div classname={styles.schduleBox}>
+				<h2 className={styles.boxLabel}>계약된 일정</h2>
+				<div className={styles.calendarBox}>
+					<div className={styles.calendar}>
 						<HomeCalendar events={eventsArray} />
 					</div>
-					<div className="calendar">
+					<div className={styles.calendar}>
 						<HomeCalendar events={eventsArray} />
 					</div>
 				</div>
-				<div className="my-upcoming-box">
-					<div className="upcoming-date">2025.07.19 ~ 07.23 (5일)</div>
-					<div className="tournament-info">
-						<img className="caddy-img" src="/images/facebook-2.png" alt="caddy_image" />
-						<div className="info-content">
-							<p className="description">안녕하세요 이경영입니다</p>
-							<div className="meta">
-								<span className="name">이경영</span>
-								<span className="contract-type">단기계약</span>
-								<span className="phone">010-1577-8282</span>
-								<button className="check-button">
+				<div className={styles.myUpcomingBox}>
+					<div className={styles.upcomingDate}>2025.07.19 ~ 07.23 (5일)</div>
+					<div className={styles.tournamentInfo}>
+						<img
+							className={styles.caddyImg}
+							src="/images/facebook-2.png"
+							alt="caddy_image"
+						/>
+						<div className={styles.infoContent}>
+							<p className={styles.description}>안녕하세요 이경영입니다</p>
+							<div className={styles.meta}>
+								<span className={styles.name}>이경영</span>
+								<span className={styles.contractType}>단기계약</span>
+								<span className={styles.phone}>010-1577-8282</span>
+								<button className={styles.checkButton}>
 									<span>계약 정보 확인</span>
 									<ChevronRightIcon
-										className="h-6 w-6 text-gray-500"
 										style={{
 											width: '14px',
 											height: '14px',
@@ -63,10 +66,10 @@ export const Home = ({ ...props }) => {
 					</div>
 				</div>
 			</div>
-			<div classname="upcomming-wrapper">
-				<div className="upcoming-title">
-					<h2 className="box-label">다가오는 대회</h2>
-					<span className="setting">출전예정대회 설정하기 &gt;</span>
+			<div classname={styles.upcommingWrapper}>
+				<div className={styles.upcomingTitle}>
+					<h2 className={styles.boxLabel}>다가오는 대회</h2>
+					<span className={styles.setting}>출전예정대회 설정하기 &gt;</span>
 				</div>
 				<UpcomingList userId={userId} />
 			</div>
