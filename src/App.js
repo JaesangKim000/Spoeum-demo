@@ -60,6 +60,8 @@ import {
 	PaymentView,
 	OneInquiryDetailView,
 	OnboardDefaultView,
+	JobPostFirstPageView,
+	JobPostSecondPageView,
 } from './pages'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
@@ -70,6 +72,7 @@ import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
 import { SearchTalent } from './pages/searchtalent/SearchTalent'
+import Landing from './pages/landing/landingPage/Landing'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -85,6 +88,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
+					<Route path="/" element={<Landing />} />
 					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
 					<Route path="/onboarding/next" element={<OnboardingNext />} />
 					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
@@ -102,6 +106,15 @@ function APP() {
 					<Route path="/home" element={<Home />} />
 					<Route path="/search/talent" element={<SearchTalent />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route
+						path="/test/JobPostFirstPageView"
+						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostSecondPageView"
+						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
