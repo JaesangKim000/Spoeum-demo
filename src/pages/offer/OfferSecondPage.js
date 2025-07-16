@@ -2,25 +2,25 @@ import React, { useState, useEffect } from 'react'
 import { TourSection } from '../../components/TourSection'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AdvancedNavigationGuard } from '../../components/AdvancedNavigationGuard'
-import styles from './SuggestSecondPage.module.scss'
-const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
+
+export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
 	const BetterMatchingModal = ({ isOpen, onClose, onConfirm }) => {
 		if (!isOpen) return null
 
 		return (
-			<div className={styles.modalOverlay}>
-				<div className={styles.modalContent}>
-					<div className={styles.modalTitle}>잠깐만요! 더 나은 매칭을 위해</div>
-					<div className={styles.modalMessage}>
+			<div className="modal-overlay">
+				<div className="modal-content">
+					<div className="modal-title">잠깐만요! 더 나은 매칭을 위해</div>
+					<div className="modal-message">
 						대회를 지금 지정하면 지원자가 내 일정을
 						<br />
 						정확히 알고 지원할 수 있어 매칭 확률이 훨씬 높아져요.
 					</div>
-					<div className={styles.modalButtons}>
-						<Link to="/" className={styles.modalButtonSecondary} onClick={onClose}>
+					<div className="modal-buttons">
+						<Link to="/" className="modal-button secondary" onClick={onClose}>
 							<div>다음에</div>
 						</Link>
-						<button className={styles.modalButtonPrimary} onClick={onConfirm}>
+						<button className="modal-button primary" onClick={onConfirm}>
 							대회 선택하기
 						</button>
 					</div>
@@ -83,18 +83,16 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 							onNoToursAvailable={handleNoToursAvailable}
 							year={currentYear}
 						/>
-						<div className={styles.nextSelectButtons}>
-							<Link to="/suggest/SuggestDefaultPage">
-								<div className={styles.before}>이전</div>
+						<div className="next-select-buttons">
+							<Link to="/test/JobPostFirstPageView">
+								<div className="before">이전</div>
 							</Link>
 							<Link
 								to="/"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
-										isNextButtonDisabled
-											? `${styles.next} ${styles.disabledLink}`
-											: styles.next
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
 									}>
 									다음
 								</div>
@@ -106,7 +104,7 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 		} else if (ContractType === 'long') {
 			return (
 				<AdvancedNavigationGuard>
-					<div className={styles.body}>
+					<div className="body">
 						<TourSection
 							API_ENDPOINT={API_ENDPOINT}
 							TourCount={true}
@@ -115,18 +113,16 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 							onNoToursAvailable={handleNoToursAvailable}
 							year={currentYear}
 						/>
-						<div className={styles.nextSelectButtons}>
-							<Link to="/suggest/SuggestDefaultPage">
-								<div className={styles.before}>이전</div>
+						<div className="next-select-buttons">
+							<Link to="/test/JobPostFirstPageView">
+								<div className="before">이전</div>
 							</Link>
 							<Link
 								to="/"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
-										isNextButtonDisabled
-											? `${styles.next} ${styles.disabledLink}`
-											: styles.next
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
 									}>
 									다음
 								</div>
@@ -138,7 +134,7 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 		} else if (ContractType === 'period') {
 			return (
 				<AdvancedNavigationGuard>
-					<div className={styles.body}>
+					<div className="body">
 						<TourSection
 							API_ENDPOINT={API_ENDPOINT}
 							TourCount={true}
@@ -147,18 +143,16 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 							onNoToursAvailable={handleNoToursAvailable}
 							year={currentYear}
 						/>
-						<div className={styles.nextSelectButtons}>
+						<div className="next-select-buttons">
 							<Link to="/" onClick={handleLaterButtonClick}>
-								<div className={styles.skip}>다음에 할게요</div>
+								<div className="skip">다음에 할게요</div>
 							</Link>
 							<Link
 								to="/"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
-										isNextButtonDisabled
-											? `${styles.next} ${styles.disabledLink}`
-											: styles.next
+										isNextButtonDisabled ? 'next disabled-link' : 'next'
 									}>
 									다음
 								</div>
@@ -171,9 +165,9 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 	}
 
 	return (
-		<div className={styles.suggestSecondPageContainer}>
-			<div className={styles.title}>제안하기</div>
-			<div className={styles.progressBar}></div>
+		<div className="job-post-second-page-container">
+			<div className="title">제안하기</div>
+			<div className="progress-bar"></div>
 			{renderTourSection()}
 			<BetterMatchingModal
 				isOpen={isModalOpen}
@@ -183,5 +177,3 @@ const SuggestSecondPage = ({ API_ENDPOINT, ...props }) => {
 		</div>
 	)
 }
-
-export default SuggestSecondPage

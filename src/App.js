@@ -71,9 +71,9 @@ import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
 import Landing from './pages/landing/landingPage/Landing'
-import MockCaddie from './pages/suggest/MockCaddie'
-import SuggestDefaultPage from './pages/suggest/SuggestDefaultPage'
-import SuggestSecondPage from './pages/suggest/SuggestSecondPage'
+import MockCaddie from './pages/offer/MockCaddie'
+import OfferDefaultPage from './pages/offer/OfferDefaultPage'
+import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -113,9 +113,9 @@ function APP() {
 						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
-					<Route path="/suggest/MockCaddie" element={<MockCaddie />} />
-					<Route path="/suggest/SuggestDefaultPage" element={<SuggestDefaultPage />} />
-					<Route path="/suggest/SuggestSecondPage" element={<SuggestSecondPage />} />
+					<Route path="/offer/MockCaddie" element={<MockCaddie />} />
+					<Route path="/offer/OfferDefaultPage" element={<OfferDefaultPage />} />
+					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route

@@ -1,17 +1,17 @@
 import React from 'react'
-import styles from './SuggestDefaultPage.module.scss'
+import styles from './OfferDefaultPage.module.scss'
 
-import { SuggestContractSelect } from './SuggestContractSelect'
+import { OfferContractSelect } from './OfferContractSelect'
 const SuggestDefaultPage = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	return (
 		<div className={styles.suggestDefaultPageContainer}>
 			<div className={styles.title}>제안하기</div>
 			<div className={styles.progressBar}></div>
-			<SuggestContractSelect
+			<OfferContractSelect
 				API_ENDPOINT={API_ENDPOINT}
-				nextPath={'/suggest/SuggestSecondPage'}
-				nextPath_no_checked_tour={'/suggest/SuggestSecondPage'}
+				nextPath={'/offer/OfferSecondPage'}
+				nextPath_no_checked_tour={'/offer/OfferSecondPage'}
 			/>
 		</div>
 	)

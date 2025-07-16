@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import axios from 'axios'
 import { useAuthStatus } from '../../utils'
 import { Link, useNavigate } from 'react-router-dom'
-import styles from './SuggestContractSelect.module.scss'
+import styles from './OfferContractSelect.module.scss'
 const TourRegion = {
 	DOMESTIC: 'DOMESTIC',
 	INTERNATIONAL: 'INTERNATIONAL',
@@ -13,7 +13,7 @@ const Gender = {
 	FEMALE: 'FEMALE',
 }
 
-export const SuggestContractSelect = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
+export const OfferContractSelect = ({ API_ENDPOINT, nextPath, nextPath_no_checked_tour }) => {
 	const navigate = useNavigate()
 
 	const currentDate = new Date()
