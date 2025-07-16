@@ -87,7 +87,7 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="/landing" element={<Landing />} />
+					<Route path="/" element={<Landing />} />
 					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
 					<Route path="/onboarding/next" element={<OnboardingNext />} />
 					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
@@ -114,7 +114,6 @@ function APP() {
 						path="/test/SuggestManagementDefaultView"
 						element={<SuggestManagementDefaultView />}
 					/>
-					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
