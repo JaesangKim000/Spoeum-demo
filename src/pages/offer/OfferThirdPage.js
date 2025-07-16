@@ -364,7 +364,7 @@ const OfferThirdPage = () => {
 
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
-			<div className={styles.title}>공고 작성</div>
+			<div className={styles.title}>제안하기</div>
 			<div className={styles.progressBar}></div>
 			<div className={styles.tourInformationDisplayWrapper}>
 				<span className={styles.tourInformationDisplayWrapperTitle}>
