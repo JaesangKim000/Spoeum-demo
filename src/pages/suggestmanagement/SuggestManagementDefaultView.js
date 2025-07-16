@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { useAuthStatus } from '../../utils' // 경로는 당신의 프로젝트에 맞게 확인하세요.
+import axios from 'axios'
 
 // 백엔드 API의 기본 URL을 설정합니다. NestJS 앱의 포트와 주소에 맞게 조정하세요.
 // process.env.REACT_APP_API_ENDPOINT와 동일하다면 이 부분을 맞춰주시면 됩니다.
@@ -25,6 +26,16 @@ const getTodayDateString = () => {
 	const day = today.getDate().toString().padStart(2, '0')
 	return `${year}-${month}-${day}`
 }
+
+const getTourDateString = (dateObject) => {
+    const year = dateObject.getFullYear();
+    const month = (dateObject.getMonth() + 1).toString().padStart(2, '0');
+    const day = dateObject.getDate().toString().padStart(2, '0');
+	if(isNaN(year) || isNaN(month) || isNaN(day)) {
+		return null
+	}
+    return `${year}-${month}-${day}`;
+};
 
 export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
@@ -164,150 +175,114 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	// 기존 fetchContractsAndTours 로직
 	// 중요: likedContractIds를 의존성 배열에서 제거하여 불필요한 전체 데이터 재로딩 방지
 	useEffect(() => {
-		const fetchContractsAndTours = async () => {
-			if (!auth.user?.id) {
-				setLoading(false)
-				setContracts([])
-				return
-			}
+        const fetchContractsAndTours = async () => {
+            // 사용자 ID가 없으면 로딩 상태를 false로 설정하고 계약 목록을 비웁니다.
+            if (!auth.user?.id) {
+                setLoading(false);
+                setContracts([]);
+                return;
+            }
 
-			setLoading(true)
-			setError(null)
+            setLoading(true); // 데이터 로딩 시작
+            setError(null); // 에러 상태 초기화
 
-			try {
-				// 1. 계약 정보 가져오기
-				const contractResponse = await fetch(
-					`${API_BASE_URL}/contract/offer/list/${auth.user.id}`,
-				)
-				if (!contractResponse.ok) {
-					throw new Error(`계약 정보 HTTP 오류! 상태: ${contractResponse.status}`)
-				}
-				const contractData = await contractResponse.json()
+            try {
+                // 1. 계약 정보 가져오기 (이제 투어 정보가 각 계약 안에 직접 포함되어 있습니다.)
+                const contractResponse = await axios.get(
+                    `${API_BASE_URL}/contract/offer/list/${auth.user.id}`
+                );
+                const contractData = contractResponse.data; // axios는 응답 데이터를 .data 속성으로 제공
 
-				// 2. 모든 투어 정보 가져오기
-				const tourResponse = await fetch(`${API_BASE_URL}/admin/db-manage/tours`)
-				if (!tourResponse.ok) {
-					console.warn(
-						`투어 정보 HTTP 오류! 상태: ${tourResponse.status}. 투어 정보 없이 진행합니다.`,
-					)
-				}
-				const allTours = tourResponse.ok ? await tourResponse.json() : []
+                // 계약 데이터 처리: 각 계약에 연결된 투어 중 가장 빠른 투어를 찾습니다.
+                let updatedContracts = contractData.map((item) => {
+                    let associatedTour = undefined;
+                    // 'tour' 배열이 존재하고 비어있지 않다면
+                    if (item.tour && item.tour.length > 0) {
+                        let earliestTour = null;
+                        let earliestDate = Infinity; // 가장 빠른 날짜를 찾기 위해 초기값을 무한대로 설정
 
-				const tourMap = new Map()
-				allTours.forEach((tour) => {
-					if (tour.id) {
-						tourMap.set(tour.id, tour)
-					}
-				})
+                        // 계약의 'tour' 배열을 순회하여 각 투어 객체(tourItem.tour)를 확인합니다.
+                        item.tour.forEach((tourItem) => {
+                            // tourItem.tour가 유효하고 started_at 속성이 있다면
+                            if (tourItem.tour && tourItem.tour.started_at) {
+                                const tourStartDate = new Date(tourItem.tour.started_at).getTime(); // 날짜 문자열을 시간 값으로 변환
+                                if (tourStartDate < earliestDate) {
+                                    earliestDate = tourStartDate;
+                                    earliestTour = tourItem.tour; // 가장 빠른 투어 객체를 earliestTour에 할당
+                                }
+                            }
+                        });
+                        associatedTour = earliestTour;
+                    }
 
-				let updatedContracts = contractData.map((item) => {
-					let associatedTour = undefined
+                    return {
+                        ...item,
+                        tour: associatedTour, // 각 계약에 가장 빠른 투어 정보를 'tour' 속성으로 추가
+                    };
+                });
 
-					// 계약의 tour_id가 배열인지 단일 ID인지 확인
-					if (item.contract && item.contract.tour_id) {
-						if (Array.isArray(item.contract.tour_id)) {
-							// 배열인 경우, 시작일이 가장 빠른 투어를 찾습니다.
-							let earliestTour = null
-							let earliestDate = Infinity // 가장 빠른 날짜를 찾기 위해 초기값을 무한대로 설정
+                // 오늘 날짜 문자열을 가져옵니다. (이 함수는 'YYYY-MM-DD' 형식으로 오늘 날짜를 반환해야 합니다.)
+                const todayString = getTodayDateString();
+                const contractUpdates = []; // 상태 업데이트가 필요한 계약들을 저장할 배열
 
-							item.contract.tour_id.forEach((tourId) => {
-								const tour = tourMap.get(tourId)
-								if (tour && tour.startedAt) {
-									const tourStartDate = new Date(tour.startedAt).getTime() // 날짜 문자열을 시간 값으로 변환
-									if (tourStartDate < earliestDate) {
-										earliestDate = tourStartDate
-										earliestTour = tour
-									}
-								}
-							})
-							associatedTour = earliestTour
-						} else {
-							// 단일 ID인 경우, 해당 투어를 가져옵니다.
-							associatedTour = tourMap.get(item.contract.tour_id)
-						}
-					}
+                // 업데이트된 계약 목록을 다시 순회하며 상태 변경이 필요한지 확인합니다.
+                updatedContracts = updatedContracts.map((item) => {
+                    const contractStatus = item.offer?.contract_status;
+                    const tourStartedAt = item.tour?.started_at; // 연결된 투어의 시작일
 
-					return {
-						...item,
-						tour: associatedTour,
-					}
-				})
+                    // 계약 상태가 'PRE' 또는 'PROCEEDING'이고 투어 시작일이 오늘보다 빠르면 'OUTDATED'로 변경합니다.
+                    // 'tourStartedAt < todayString' 비교는 문자열 비교이므로 주의가 필요합니다.
+                    // 'YYYY-MM-DD' 형식이라면 대부분 작동하지만, 정확한 날짜 비교를 위해서는 Date 객체로 변환하는 것이 좋습니다.
+                    if (
+                        (contractStatus === 'PRE' || contractStatus === 'PROCEEDING') &&
+                        tourStartedAt &&
+                        new Date(tourStartedAt) < new Date(todayString) // 날짜 객체로 변환하여 정확한 비교
+                    ) {
+                        contractUpdates.push({
+                            contractId: item.offer.id,
+                            newStatus: 'OUTDATED',
+                        });
+                        return {
+                            ...item,
+                            offer: {
+                                ...item.offer,
+                                contract_status: 'OUTDATED', // 클라이언트 측에서 상태 업데이트
+                            },
+                        };
+                    }
+                    return item; // 상태 변경이 필요 없으면 원본 아이템 반환
+                });
 
-				const todayString = getTodayDateString() // 이 함수는 'YYYY-MM-DD' 형식의 오늘 날짜를 반환해야 합니다.
-				const contractUpdates = []
+                // 서버에 계약 상태 업데이트가 필요한 경우 API 호출
+                if (contractUpdates.length > 0) {
+                    console.log('Updating contract statuses on server:', contractUpdates);
+                    const updatePromises = contractUpdates.map((update) =>
+                        axios.patch( // PATCH 메서드 사용
+                            `${API_BASE_URL}/contract/offer/update/${update.contractId}/${update.newStatus}`
+                        )
+                        .catch((err) => {
+                            console.error(`Failed to update contract ${update.contractId} to ${update.newStatus}:`, err);
+                            // 특정 업데이트가 실패해도 전체 Promise.allSettled는 진행됩니다.
+                            // 개별 에러 처리가 필요한 경우 여기에 추가 로직을 넣을 수 있습니다.
+                            return Promise.reject(err); // 에러 발생 시 프로미스 거부
+                        })
+                    );
+                    await Promise.allSettled(updatePromises); // 모든 업데이트 프로미스가 완료될 때까지 기다립니다.
+                    console.log('Contract status updates attempted.');
+                }
 
-				updatedContracts = updatedContracts.map((item) => {
-					const contractStatus = item.contract?.contract_status
-					const tourStartedAt = item.tour?.startedAt
+                setContracts(updatedContracts); // 최종적으로 업데이트된 계약 목록을 상태에 설정
+            } catch (err) {
+                // axios 에러 객체는 response, message 등의 속성을 가질 수 있습니다.
+                console.error('Error fetching contracts or tours:', err);
+                setError(err.message || '데이터를 불러오는 중 오류가 발생했습니다.'); // 에러 메시지 설정
+            } finally {
+                setLoading(false); // 데이터 로딩 완료
+            }
+        };
 
-					if (
-						(contractStatus === 'PRE' || contractStatus === 'PROCEEDING') &&
-						tourStartedAt &&
-						tourStartedAt < todayString
-					) {
-						contractUpdates.push({
-							contractId: item.contract.id,
-							newStatus: 'REFUSE',
-						})
-						return {
-							...item,
-							contract: {
-								...item.contract,
-								contract_status: 'REFUSE',
-							},
-						}
-					}
-					return item
-				})
-
-				if (contractUpdates.length > 0) {
-					console.log('Updating contract statuses on server:', contractUpdates)
-					const updatePromises = contractUpdates.map((update) =>
-						fetch(
-							`${API_BASE_URL}/contract/contract/update/${update.contractId}/${update.newStatus}`,
-							{
-								method: 'PATCH',
-								headers: {
-									'Content-Type': 'application/json',
-								},
-							},
-						)
-							.then((response) => {
-								if (!response.ok) {
-									console.error(
-										`Failed to update contract ${update.contractId} to ${update.newStatus}: ${response.statusText}`,
-									)
-									return Promise.reject(
-										new Error(`Failed to update contract ${update.contractId}`),
-									)
-								}
-								return response.json()
-							})
-							.catch((err) => {
-								console.error('Error during contract update API call:', err)
-								return Promise.reject(err)
-							}),
-					)
-					await Promise.allSettled(updatePromises)
-					console.log('Contract status updates attempted.')
-				}
-
-				setContracts(updatedContracts)
-			} catch (err) {
-				setError(err.message)
-			} finally {
-				setLoading(false)
-			}
-		}
-
-		if (auth.user?.id) {
-			fetchContractsAndTours()
-		} else {
-			// auth.user?.id가 없을 때도 로딩 상태를 설정합니다.
-			setLoading(true)
-			setError(null)
-		}
-	}, [auth.user, API_BASE_URL])
+        fetchContractsAndTours(); // 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
+    }, [auth.user?.id]); // auth.user?.id가 변경될 때마다 재실행
 
 	// 카운트 계산 로직을 별도의 useEffect 또는 useCallback으로 분리 (선택 사항이지만 명확성을 위해)
 	// contracts 또는 likedContractIds가 변경될 때마다 카운트를 재계산합니다.
@@ -318,39 +293,41 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 		const receivedFiltered = contracts.filter(
 			(item) =>
-				item.contract &&
-				item.contract.target_user_id === auth.user.id &&
-				item.contract.contract_status !== 'REFUSE' &&
-				item.contract.contract_status !== 'CANCEL',
+				item.offer &&
+				item.offer.target_user_id === auth.user.id &&
+				item.offer.contract_status !== 'REFUSE' &&
+				item.offer.contract_status !== 'CANCEL' &&
+				item.offer.contract_status !== 'OUTDATED',
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
-			receivedFiltered.filter((item) => item.contract.contract_status === 'PRE').length,
+			receivedFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
 		)
 		setReceivedNegotiatingCount(
-			receivedFiltered.filter((item) => item.contract.contract_status === 'PROCEEDING')
+			receivedFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING')
 				.length,
 		)
 		setReceivedLikedCount(
-			receivedFiltered.filter((item) => likedContractIds.has(item.contract.id)).length,
+			receivedFiltered.filter((item) => likedContractIds.has(item.offer.id)).length,
 		)
 
 		const sentFiltered = contracts.filter(
 			(item) =>
-				item.contract &&
-				item.contract.user_id === auth.user.id &&
-				item.contract.contract_status !== 'REFUSE' &&
-				item.contract.contract_status !== 'CANCEL',
+				item.offer &&
+				item.offer.user_id === auth.user.id &&
+				item.offer.contract_status !== 'REFUSE' &&
+				item.offer.contract_status !== 'CANCEL' &&
+				item.offer.contract_status !== 'OUTDATED',
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
-			sentFiltered.filter((item) => item.contract.contract_status === 'PRE').length,
+			sentFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
 		)
 		setSentNegotiatingCount(
-			sentFiltered.filter((item) => item.contract.contract_status === 'PROCEEDING').length,
+			sentFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
 		)
 		setSentLikedCount(
-			sentFiltered.filter((item) => likedContractIds.has(item.contract.id)).length,
+			sentFiltered.filter((item) => likedContractIds.has(item.offer.id)).length,
 		)
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
 
@@ -386,17 +363,18 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	// 필터링 로직 (이전과 동일)
 	const filteredContracts = useMemo(() => {
 		return contracts.filter((item) => {
-			if (!auth.user || !auth.user.id || !item.contract) {
+			if (!auth.user || !auth.user.id || !item.offer) {
 				console.warn("Item missing 'contract' object or auth info:", item)
 				return false
 			}
 
 			const isRefusedOrCancelled =
-				item.contract.contract_status === 'REFUSE' ||
-				item.contract.contract_status === 'CANCEL'
+				item.offer.contract_status === 'REFUSE' ||
+				item.offer.contract_status === 'CANCEL' ||
+				item.offer.contract_status === 'OUTDATED'
 
 			if (selectedTab === 'received') {
-				const isReceived = item.contract.target_user_id === auth.user.id
+				const isReceived = item.offer.target_user_id === auth.user.id
 				const isActiveStatus = !isRefusedOrCancelled
 
 				if (!isReceived || !isActiveStatus) return false
@@ -404,15 +382,15 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				if (subSelectedTab === 'all') {
 					return true
 				} else if (subSelectedTab === 'pending') {
-					return item.contract.contract_status === 'PRE'
+					return item.offer.contract_status === 'PRE'
 				} else if (subSelectedTab === 'negotiating') {
-					return item.contract.contract_status === 'PROCEEDING'
+					return item.offer.contract_status === 'PROCEEDING'
 				} else if (subSelectedTab === 'liked') {
-					return likedContractIds.has(item.contract.id)
+					return likedContractIds.has(item.offer.id)
 				}
 				return false
 			} else if (selectedTab === 'sent') {
-				const isSent = item.contract.user_id === auth.user.id
+				const isSent = item.offer.user_id === auth.user.id
 				const isActiveStatus = !isRefusedOrCancelled
 
 				if (!isSent || !isActiveStatus) return false
@@ -420,19 +398,19 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				if (subSelectedTab === 'all') {
 					return true
 				} else if (subSelectedTab === 'pending') {
-					return item.contract.contract_status === 'PRE'
+					return item.offer.contract_status === 'PRE'
 				} else if (subSelectedTab === 'negotiating') {
-					return item.contract.contract_status === 'PROCEEDING'
+					return item.offer.contract_status === 'PROCEEDING'
 				} else if (subSelectedTab === 'liked') {
-					return likedContractIds.has(item.contract.id)
+					return likedContractIds.has(item.offer.id)
 				}
 				return false
 			} else if (selectedTab === 'past') {
 				const isRelatedToUser =
-					item.contract.user_id === auth.user.id ||
-					item.contract.target_user_id === auth.user.id
+					item.offer.user_id === auth.user.id ||
+					item.offer.target_user_id === auth.user.id
 				const isFinishedStatus =
-					isRefusedOrCancelled || item.contract.contract_status === 'COMPLETE'
+					isRefusedOrCancelled || item.offer.contract_status === 'COMPLETE'
 				return isRelatedToUser && isFinishedStatus
 			}
 			return false
@@ -564,37 +542,37 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 				{currentItems.length > 0 ? (
 					currentItems.map((item) => (
-						<div key={item.contract.id} className="contract-item">
+						<div key={item.offer.id} className="contract-item">
 							{/* 'received' 탭 내용 */}
 							{selectedTab === 'received' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.contract.created_at)}</div>
+										<div>{formatContractDate(item.offer.created_at)}</div>
 										<div className="contract-item-header-back">
 											<div>
-												{item.contract.contract_status === 'PRE' && (
+												{item.offer.contract_status === 'PRE' && (
 													<div>대기 중</div>
 												)}
-												{item.contract.contract_status === 'PROCEEDING' && (
+												{item.offer.contract_status === 'PROCEEDING' && (
 													<div>협상 중</div>
 												)}
-												{item.contract.contract_status === 'REFUSE' && (
+												{item.offer.contract_status === 'REFUSE' && (
 													<div>거절됨</div>
 												)}
-												{item.contract.contract_status === 'CANCEL' && (
+												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
 												)}
-												{item.contract.contract_status === 'ACCEPT' && (
+												{item.offer.contract_status === 'ACCEPT' && (
 													<div>수락됨</div>
 												)}
-												{item.contract.contract_status === 'COMPLETE' && (
+												{item.offer.contract_status === 'COMPLETE' && (
 													<div>완료됨</div>
 												)}
 											</div>
 											{selectedTab !== 'past' && (
 												<div
 													onClick={() =>
-														handleSvgClick(item.contract.id)
+														handleSvgClick(item.offer.id)
 													}>
 													<svg
 														width="16"
@@ -607,7 +585,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															stroke="#A0A0A0"
 															fill={
 																likedContractIds.has(
-																	item.contract.id,
+																	item.offer.id,
 																)
 																	? '#C5995C'
 																	: '#A0A0A0'
@@ -661,24 +639,24 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													{truncateText(item.tour?.name, 20) ||
 														'대회 미정'}
 												</div>
-												<div>{item.tour?.startedAt || ''}</div>
+												<div>{getTourDateString(new Date(item.tour?.started_at)) || ''}</div>
 											</div>
 										</div>
 										<div>다음</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.contract.contract_type}</div>
-										{item.contract.weekly_salary !== undefined &&
-										item.contract.weekly_salary !== null &&
-										item.contract.weekly_salary !== 0 ? (
+										<div>{item.offer.contract_type}</div>
+										{item.offer.weekly_salary !== undefined &&
+										item.offer.weekly_salary !== null &&
+										item.offer.weekly_salary !== 0 ? (
 											<>
 												<div>주급</div>
-												<div>{item.contract.weekly_salary}</div>
+												<div>{item.offer.weekly_salary}</div>
 											</>
 										) : (
 											<>
 												<div>일시불제</div>
-												<div>{item.contract.weekly_salary_f}</div>
+												<div>{item.offer.weekly_salary_f}</div>
 											</>
 										)}
 									</div>
@@ -688,32 +666,32 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'sent' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.contract.created_at)}</div>
+										<div>{formatContractDate(item.offer.created_at)}</div>
 										<div className="contract-item-header-back">
 											<div>
-												{item.contract.contract_status === 'PRE' && (
+												{item.offer.contract_status === 'PRE' && (
 													<div>대기 중</div>
 												)}
-												{item.contract.contract_status === 'PROCEEDING' && (
+												{item.offer.contract_status === 'PROCEEDING' && (
 													<div>협상 중</div>
 												)}
-												{item.contract.contract_status === 'REFUSE' && (
+												{item.offer.contract_status === 'REFUSE' && (
 													<div>거절됨</div>
 												)}
-												{item.contract.contract_status === 'CANCEL' && (
+												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
 												)}
-												{item.contract.contract_status === 'ACCEPT' && (
+												{item.offer.contract_status === 'ACCEPT' && (
 													<div>수락됨</div>
 												)}
-												{item.contract.contract_status === 'COMPLETE' && (
+												{item.offer.contract_status === 'COMPLETE' && (
 													<div>완료됨</div>
-												)}
+												)} 
 											</div>
 											{selectedTab !== 'past' && (
 												<div
 													onClick={() =>
-														handleSvgClick(item.contract.id)
+														handleSvgClick(item.offer.id)
 													}>
 													<svg
 														width="16"
@@ -726,7 +704,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															stroke="#A0A0A0"
 															fill={
 																likedContractIds.has(
-																	item.contract.id,
+																	item.offer.id,
 																)
 																	? '#C5995C'
 																	: '#A0A0A0'
@@ -787,18 +765,18 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>다음</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.contract.contract_type}</div>
-										{item.contract.weekly_salary !== undefined &&
-										item.contract.weekly_salary !== null &&
-										item.contract.weekly_salary !== 0 ? (
+										<div>{item.offer.contract_type}</div>
+										{item.offer.weekly_salary !== undefined &&
+										item.offer.weekly_salary !== null &&
+										item.offer.weekly_salary !== 0 ? (
 											<>
 												<div>주급</div>
-												<div>{item.contract.weekly_salary}</div>
+												<div>{item.offer.weekly_salary}</div>
 											</>
 										) : (
 											<>
 												<div>일시불제</div>
-												<div>{item.contract.weekly_salary_f}</div>
+												<div>{item.offer.weekly_salary_f}</div>
 											</>
 										)}
 									</div>
@@ -808,17 +786,20 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'past' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.contract.created_at)}</div>
+										<div>{formatContractDate(item.offer.created_at)}</div>
 										<div className="contract-item-header-back">
 											<div>
-												{item.contract.contract_status === 'REFUSE' && (
+												{item.offer.contract_status === 'REFUSE' && (
 													<div>거절됨</div>
 												)}
-												{item.contract.contract_status === 'CANCEL' && (
+												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
 												)}
-												{item.contract.contract_status === 'COMPLETE' && (
+												{item.offer.contract_status === 'COMPLETE' && (
 													<div>완료됨</div>
+												)}
+												{item.offer.contract_status === 'OUTDATED' && (
+													<div>기간 만료</div>
 												)}
 											</div>
 										</div>
@@ -840,10 +821,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													/>
 												)}
 											{selectedTab === 'sent' &&
-												item.target_user?.profile_type && (
+												item.targetUser?.profile_type && ( 
 													<img
-														src={item.target_user.profile_type}
-														alt={`${item.target_user.name} 프로필`}
+														src={item.targetUser.profile_type}
+														alt={`${item.targetUser.name} 프로필`} 
 														style={{
 															width: '48px',
 															height: '48px',
@@ -855,7 +836,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											{((selectedTab === 'received' &&
 												!item.user?.profile_type) ||
 												(selectedTab === 'sent' &&
-													!item.target_user?.profile_type)) && (
+													!item.targetUser?.profile_type)) && (
 												<div
 													style={{
 														width: '48px',
@@ -872,7 +853,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												</div>
 											)}
 											{selectedTab === 'past' &&
-												(item.contract.target_user_id === auth.user.id ? (
+												(item.offer.target_user_id === auth.user.id ? (
 													item.user?.profile_type ? (
 														<img
 															src={item.user.profile_type}
@@ -900,10 +881,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															No Img
 														</div>
 													)
-												) : item.target_user?.profile_type ? (
+												) : item.targetUser?.profile_type ? ( // 수정됨
 													<img
-														src={item.target_user.profile_type}
-														alt={`${item.target_user.name} 프로필`}
+														src={item.targetUser.profile_type} // 수정됨
+														alt={`${item.targetUser.name} 프로필`} // 수정됨
 														style={{
 															width: '48px',
 															height: '48px',
@@ -933,11 +914,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												{selectedTab === 'received' &&
 													`${item.user?.user_type} / ${item.user?.name}`}
 												{selectedTab === 'sent' &&
-													`${item.target_user?.user_type} / ${item.target_user?.name}`}
+													`${item.targetUser?.user_type} / ${item.targetUser?.name}`} {/* 수정됨 */}
 												{selectedTab === 'past' &&
-													(item.contract.target_user_id === auth.user.id
+													(item.offer.target_user_id === auth.user.id
 														? `${item.user?.user_type} / ${item.user?.name}`
-														: `${item.target_user?.user_type} / ${item.target_user?.name}`)}
+														: `${item.targetUser?.user_type} / ${item.targetUser?.name}`)} {/* 수정됨 */}
 											</div>
 											<div className="tour-information">
 												<div>
@@ -950,18 +931,18 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>다음</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.contract.contract_type}</div>
-										{item.contract.weekly_salary !== undefined &&
-										item.contract.weekly_salary !== null &&
-										item.contract.weekly_salary !== 0 ? (
+										<div>{item.offer.contract_type}</div>
+										{item.offer.weekly_salary !== undefined &&
+										item.offer.weekly_salary !== null &&
+										item.offer.weekly_salary !== 0 ? (
 											<>
 												<div>주급</div>
-												<div>{item.contract.weekly_salary}</div>
+												<div>{item.offer.weekly_salary}</div>
 											</>
 										) : (
 											<>
 												<div>일시불제</div>
-												<div>{item.contract.weekly_salary_f}</div>
+												<div>{item.offer.weekly_salary_f}</div>
 											</>
 										)}
 									</div>
