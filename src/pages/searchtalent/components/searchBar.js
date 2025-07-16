@@ -2,6 +2,9 @@ import styles from './SearchBar.module.scss'
 import { useState, useRef, useEffect } from 'react'
 import { MagnifyingGlassIcon, ArrowRightCircleIcon } from '@heroicons/react/24/solid'
 
+const getList = () => {
+	//서버에서 캐디 리스트를 가져오는 로직
+}
 export const SearchBar = () => {
 	const inputRef = useRef(null)
 	const [query, setQuery] = useState('')
@@ -22,14 +25,14 @@ export const SearchBar = () => {
 	}, [showInputBox])
 	const handleToggle = () => {
 		if (showInputBox) {
-			//getList()
+			getList()
 		}
 		setShowInputBox(!showInputBox)
 		setFocused(false)
 	}
 
 	const handleSubmit = () => {
-		//getList()
+		getList()
 		setFocused(false)
 	}
 
@@ -68,7 +71,7 @@ export const SearchBar = () => {
 				)}
 			</div>
 			{showInputBox && (
-				<div className={`${styles.searchInputBox} ${focused ? ' focused' : ''}`}>
+				<div className={`${styles.searchInputBox}${focused ? ` ${styles.focused}` : ''}`}>
 					<div className={styles.gapWithMaglass}>
 						<MagnifyingGlassIcon
 							style={{ width: '18px', height: '18px', color: '#A0A0A0' }}
@@ -94,7 +97,7 @@ export const SearchBar = () => {
 						/>
 					</div>
 					<button
-						className={`${styles.submitBtn}${query ? ' active' : ''}`}
+						className={`${styles.submitBtn}${query ? ` ${styles.active}` : ''}`}
 						onClick={() => {
 							handleSubmit()
 							setQuery('')
