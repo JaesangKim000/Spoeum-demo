@@ -329,13 +329,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 		const pastFiltered = contracts.filter(
 			(item) =>
-				item.offer &&
-				(item.offer.user_id === auth.user.id || item.offer.target_user_id === auth.user.id) &&
-				item.offer.contract_status === 'REFUSE' ||
+				(item.offer &&
+					(item.offer.user_id === auth.user.id ||
+						item.offer.target_user_id === auth.user.id) &&
+					item.offer.contract_status === 'REFUSE') ||
 				item.offer.contract_status === 'CANCEL' ||
 				item.offer.contract_status === 'OUTDATED',
 		)
-		setpastAllCount(pastFiltered.length);
+		setpastAllCount(pastFiltered.length)
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
 
 	// 메인 탭 변경 핸들러 (이전과 동일)
