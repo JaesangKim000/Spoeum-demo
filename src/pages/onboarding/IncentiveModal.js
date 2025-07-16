@@ -188,6 +188,8 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 					toggleFieldLabel="인센티브"
 					toggleFieldVariable={incentiveTaxOption}
 					toggleOption={incentiveOption}
+					isNoticeNeed={true}
+					isNoticeNeedText={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
 					onChange={setIncentiveTaxOption}
 					styleMode={styles}></ToggleButtonGroup>
 				<div className={styles.prizeSettingContainer}>
