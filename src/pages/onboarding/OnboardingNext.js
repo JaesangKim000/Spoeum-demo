@@ -12,6 +12,7 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useAuthStatus } from '../../utils'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
+import OverseasMatchModal from './OverseasMatchModal'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
@@ -31,31 +32,39 @@ const OnboardingNext = () => {
 	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 	const dropdownRef = useRef(null)
 
+	const [isOverseasMatchModalOpen, setIsOverseasMatchModalOpen] = useState(false)
+
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
-	useEffect(async () => {
-		if (selectedTourIds.length > 0) {
-			try {
-				const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
-				console.log('서버에 저장된 투어 항목 : ', response)
+	useEffect(() => {
+		const fetchTours = async () => {
+			if (selectedTourIds.length > 0) {
+				try {
+					const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
+					console.log('서버에 저장된 투어 항목 : ', response)
 
-				// 선택된 투어 ID들과 서버에서 받아온 투어 리스트를 비교
-				const availableTours = response
-				const selectedTours = availableTours.filter((tour) =>
-					selectedTourIds.includes(tour.id),
-				)
+					// 선택된 투어 ID들과 서버에서 받아온 투어 리스트를 비교
+					const availableTours = response.data
+					const selectedTours = availableTours.filter((tour) =>
+						selectedTourIds.includes(tour.id),
+					)
 
-				console.log('선택된 투어들:', selectedTours)
+					console.log('선택된 투어들:', selectedTours)
 
-				// 해외 투어가 하나라도 포함되어 있는지 확인
-				const hasGlobalTour = selectedTours.some((tour) => tour.region === 'INTERNATIONAL')
-				setIsGlobalTour(hasGlobalTour)
+					// 해외 투어가 하나라도 포함되어 있는지 확인
+					const hasGlobalTour = selectedTours.some(
+						(tour) => tour.region === 'INTERNATIONAL',
+					)
+					setIsGlobalTour(hasGlobalTour)
 
-				console.log('해외 투어 포함 여부:', hasGlobalTour)
-			} catch (error) {
-				console.error('데이터 조회 실패:', error)
+					console.log('해외 투어 포함 여부:', hasGlobalTour)
+				} catch (error) {
+					console.error('데이터 조회 실패:', error)
+				}
 			}
 		}
+
+		fetchTours()
 	}, [selectedTourIds])
 
 	// 해외대회 지원 항목 옵션
@@ -214,6 +223,20 @@ const OnboardingNext = () => {
 		setIsModalOpen(false)
 	}
 
+	// 해외 매치 모달 뒤로가기
+	const handleOverseasMatchReturn = () => {
+		setIsOverseasMatchModalOpen(false)
+	}
+
+	// 해외 매치 모달에서 확인 버튼 클릭 시 제출
+	const handleOverseasMatchSubmit = () => {
+		const currentData = getValues()
+		setIsGlobalSkipped(true)
+		const skipData = { ...currentData, _isGlobalSkipped: true }
+		onSubmit(skipData)
+		setIsOverseasMatchModalOpen(false)
+	}
+
 	const onSubmit = async (data) => {
 		const transformedData = { ...data }
 
@@ -353,8 +376,15 @@ const OnboardingNext = () => {
 				`${API_ENDPOINT}/users/save-preferred-contract`,
 				dataReadyToSubmit,
 			)
-			if (response.success === true) {
+			console.log('서버 응답:', response)
+
+			// 응답 상태가 200-299 범위이면 성공으로 간주
+			if (response.status >= 200 && response.status < 300) {
+				console.log('제출 성공! 홈으로 이동합니다.')
 				navigate('/')
+			} else {
+				console.error('서버 응답 오류:', response.status, response.data)
+				alert('데이터 저장에 실패했습니다.')
 			}
 		} catch (error) {
 			// await 중 에러가 발생하면 이 부분이 실행됩니다.
@@ -768,12 +798,16 @@ const OnboardingNext = () => {
 								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
 								type="button"
 								onClick={() => {
-									const currentData = getValues()
-									// 글로벌 스킵 상태를 먼저 설정
-									setIsGlobalSkipped(true)
-									// 별도 변수로 스킵 상태를 전달
-									const skipData = { ...currentData, _isGlobalSkipped: true }
-									onSubmit(skipData)
+									// 해외 투어가 있는 경우 모달을 띄움
+									if (isGlobalTour) {
+										setIsOverseasMatchModalOpen(true)
+									} else {
+										// 해외 투어가 없는 경우 바로 제출
+										const currentData = getValues()
+										setIsGlobalSkipped(true)
+										const skipData = { ...currentData, _isGlobalSkipped: true }
+										onSubmit(skipData)
+									}
 								}}>
 								Skip
 							</button>
@@ -832,6 +866,10 @@ const OnboardingNext = () => {
 					onFinish={handleFinishSubmit}
 					onReturn={handleReturn}
 					initialSettings={activeData?.incentiveSettings}></IncentiveModal>
+				<OverseasMatchModal
+					isModalOpen={isOverseasMatchModalOpen}
+					onReturn={handleOverseasMatchReturn}
+					onSubmit={handleOverseasMatchSubmit}></OverseasMatchModal>
 			</div>
 		</div>
 	)
