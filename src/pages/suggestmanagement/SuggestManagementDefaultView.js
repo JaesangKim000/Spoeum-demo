@@ -549,12 +549,22 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'received' && (
 								<div>
 									<div className="contract-item-header">
-										<div className='contract-item-header-detail'>
+										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
 												<div>
-													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													<svg
+														width="6"
+														height="6"
+														viewBox="0 0 6 6"
+														fill="none"
+														xmlns="http://www.w3.org/2000/svg">
+														<circle
+															cx="2.88574"
+															cy="2.73438"
+															r="2.5"
+															fill="#FF6969"
+														/>
 													</svg>
 												</div>
 											)}
@@ -676,12 +686,22 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'sent' && (
 								<div>
 									<div className="contract-item-header">
-										<div className='contract-item-header-detail'>
+										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
 												<div>
-													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													<svg
+														width="6"
+														height="6"
+														viewBox="0 0 6 6"
+														fill="none"
+														xmlns="http://www.w3.org/2000/svg">
+														<circle
+															cx="2.88574"
+															cy="2.73438"
+															r="2.5"
+															fill="#FF6969"
+														/>
 													</svg>
 												</div>
 											)}
@@ -804,12 +824,22 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'past' && (
 								<div>
 									<div className="contract-item-header">
-										<div className='contract-item-header-detail'>
+										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
 												<div>
-													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													<svg
+														width="6"
+														height="6"
+														viewBox="0 0 6 6"
+														fill="none"
+														xmlns="http://www.w3.org/2000/svg">
+														<circle
+															cx="2.88574"
+															cy="2.73438"
+															r="2.5"
+															fill="#FF6969"
+														/>
 													</svg>
 												</div>
 											)}
