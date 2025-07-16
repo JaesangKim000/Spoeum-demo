@@ -215,6 +215,8 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 						name="domestic.isTourJejudo"
 						toggleFieldLabel="제주대회 출전시"
 						toggleOption={jejudoOption}
+						isNoticeNeed={true}
+						isNoticeNeedText={`제주대회 출전시 : 세후 금액으로 3.3% 제외된 금액`}
 						styleMode={styles}
 					/>
 				</div>
