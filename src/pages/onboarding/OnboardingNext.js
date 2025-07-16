@@ -21,6 +21,7 @@ const OnboardingNext = () => {
 	const navigate = useNavigate()
 	const location = useLocation()
 	const selectedTourIds = JSON.parse(sessionStorage.getItem('OnboardSelectedTourList'))
+	const [isGlobalTour, setIsGlobalTour] = useState(false)
 
 	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
 	const [isGlobalSkipped, setIsGlobalSkipped] = useState(false)
@@ -29,6 +30,33 @@ const OnboardingNext = () => {
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 	const dropdownRef = useRef(null)
+
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	useEffect(async () => {
+		if (selectedTourIds.length > 0) {
+			try {
+				const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
+				console.log('서버에 저장된 투어 항목 : ', response)
+
+				// 선택된 투어 ID들과 서버에서 받아온 투어 리스트를 비교
+				const availableTours = response
+				const selectedTours = availableTours.filter((tour) =>
+					selectedTourIds.includes(tour.id),
+				)
+
+				console.log('선택된 투어들:', selectedTours)
+
+				// 해외 투어가 하나라도 포함되어 있는지 확인
+				const hasGlobalTour = selectedTours.some((tour) => tour.region === 'INTERNATIONAL')
+				setIsGlobalTour(hasGlobalTour)
+
+				console.log('해외 투어 포함 여부:', hasGlobalTour)
+			} catch (error) {
+				console.error('데이터 조회 실패:', error)
+			}
+		}
+	}, [selectedTourIds])
 
 	// 해외대회 지원 항목 옵션
 	const overseasSupportOptions = [
