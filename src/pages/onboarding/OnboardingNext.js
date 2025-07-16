@@ -306,7 +306,8 @@ const OnboardingNext = () => {
 		}
 
 		// 글로벌을 스킵하지 않았다면 해외 계약 데이터 추가
-		if (!isGlobalSkipped) {
+		// _isGlobalSkipped 속성이 있으면 글로벌 스킵으로 간주
+		if (!isGlobalSkipped && !data._isGlobalSkipped) {
 			dataReadyToSubmit.overseasContract = overseasContractData
 		}
 		console.log('isLocalSkipped : ', isLocalSkipped)
@@ -736,11 +737,12 @@ const OnboardingNext = () => {
 								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
 								type="button"
 								onClick={() => {
+									const currentData = getValues()
+									// 글로벌 스킵 상태를 먼저 설정
 									setIsGlobalSkipped(true)
-									setTimeout(() => {
-										const currentData = getValues()
-										onSubmit(currentData)
-									}, 1)
+									// 별도 변수로 스킵 상태를 전달
+									const skipData = { ...currentData, _isGlobalSkipped: true }
+									onSubmit(skipData)
 								}}>
 								Skip
 							</button>
