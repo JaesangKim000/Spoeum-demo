@@ -735,11 +735,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 										<div>
-											{(item.user?.user_type === 'tourCaddie' || item.user?.user_type === 'houseCaddie') && (
-												<div>
-													캐디 / {item.user?.name}
-												</div>
-											)} 
+											{(item.user?.user_type === 'tourCaddie' ||
+												item.user?.user_type === 'houseCaddie') && (
+												<div>캐디 / {item.user?.name}</div>
+											)}
 											<div className="tour-information">
 												<div>
 													{truncateText(item.tour?.name, 20) ||
@@ -933,11 +932,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 										<div>
-											{(item.targetUser?.user_type === 'tourCaddie' || item.targetUser?.user_type === 'houseCaddie') && (
-												<div>
-													캐디 / {item.targetUser?.name}
-												</div>
-											)} 
+											{(item.targetUser?.user_type === 'tourCaddie' ||
+												item.targetUser?.user_type === 'houseCaddie') && (
+												<div>캐디 / {item.targetUser?.name}</div>
+											)}
 											<div className="tour-information">
 												<div>
 													{truncateText(item.tour?.name, 20) ||
