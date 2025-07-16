@@ -33,13 +33,13 @@ export const MainHeader = ({ ...props }) => {
 					<div className={styles.authSection}>
 						<div className={styles.buttonBox}>
 							<button
-								className={styles.btnGreen}
+								className={styles.btnGrn}
 								onClick={() =>
 									navigateWithSession(
 										navigate,
 										'sessionData',
 										sessionData,
-										'/home',
+										'/test/JobPostFirstPageView',
 									)
 								}>
 								<PencilIcon
@@ -54,7 +54,7 @@ export const MainHeader = ({ ...props }) => {
 										navigate,
 										'sessionData',
 										sessionData,
-										'/home',
+										'/search/talent',
 									)
 								}>
 								<MagnifyingGlassIcon

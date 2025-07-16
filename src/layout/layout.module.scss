@@ -110,9 +110,10 @@
 		cursor: pointer;
 	}
 }
-.btnGreen {
+.btnGrn {
 	display: flex;
 	justify-content: center;
+	align-items: center;
 	width: fit-content;
 	padding: 8px;
 	gap: 3.25px;
@@ -134,6 +135,7 @@
 .btnBlack {
 	display: flex;
 	justify-content: center;
+	align-items: center;
 	width: fit-content;
 	padding: 8px;
 	gap: 3.75px;
