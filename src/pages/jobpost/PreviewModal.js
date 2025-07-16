@@ -4,6 +4,7 @@ import { XMarkIcon } from '@heroicons/react/24/solid'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
 import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const [authStatus] = useAuthStatus()
@@ -12,6 +13,24 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
 
 	console.log(authStatus)
+
+	const modalRef = useRef(null)
+
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (modalRef.current && !modalRef.current.contains(event.target)) {
+				onClose()
+			}
+		}
+
+		if (isOpen) {
+			document.addEventListener('mousedown', handleClickOutside)
+		}
+
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [isOpen, onClose])
 
 	React.useEffect(() => {
 		if (!isOpen) return
@@ -242,7 +261,10 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 	const dataForRender = setDataForRender()
 
 	return (
-		<div className={styles.previewModalContainer}>
+		<div
+			className={styles.previewModalContainer}
+			ref={modalRef}
+			onClick={(e) => e.stopPropagation()}>
 			<div className={styles.XButtonContainer}>
 				<XMarkIcon className={styles.XMark} onClick={onClose} />
 			</div>
