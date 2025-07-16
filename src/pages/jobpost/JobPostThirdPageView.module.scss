@@ -81,6 +81,8 @@
 	font-weight: 600;
 	line-height: 100%;
 	color: #4b4a48;
+	display: flex;
+	align-items: center;
 }
 
 .contractInfoSubmitFormTitle {
@@ -170,4 +172,24 @@
 	line-height: 100%;
 	background-color: #000000;
 	border-radius: 4px;
+}
+
+.noticeIcon {
+	width: 14px;
+	height: 14px;
+	margin-left: 4px;
+	outline: none;
+	color: #c5995c;
+}
+
+.tooltip {
+	font-weight: 500 !important;
+	font-size: 12px !important;
+	line-height: 1.5 !important;
+	background-color: #1b1b1b !important;
+	border-radius: 4px !important;
+	padding: 8px 12px !important;
+	border: none !important;
+	white-space: pre-line !important;
+	z-index: 10000 !important;
 }

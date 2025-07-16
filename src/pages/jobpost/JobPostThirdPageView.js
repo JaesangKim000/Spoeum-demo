@@ -7,6 +7,8 @@ import axios from 'axios'
 import GeneralContractInfoSubmitForm from './GeneralContractInfoSubmitForm'
 import DomesticContractInfoSubmitForm from './DomesticContractInfoSubmitForm'
 import OverseasContractInfoSubmitForm from './OverseasContractInfoSubmitForm'
+import { InformationCircleIcon } from '@heroicons/react/24/solid'
+import { Tooltip } from 'react-tooltip'
 
 const JobPostThirdPageView = () => {
 	const navigate = useNavigate()
@@ -384,6 +386,16 @@ const JobPostThirdPageView = () => {
 									</div>
 									<span className={styles.contractPeriod}>
 										{`계약일 ~ ${informationForDisplay.currentYear}-12-31`}
+										<InformationCircleIcon
+											className={styles.noticeIcon}
+											data-tooltip-id="my-tooltip4"
+											data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+										/>
+										<Tooltip
+											id="my-tooltip4"
+											place="top"
+											className={styles.tooltip}
+										/>
 									</span>
 								</>
 							)}
@@ -397,6 +409,16 @@ const JobPostThirdPageView = () => {
 									</div>
 									<span className={styles.contractPeriod}>
 										{`계약일 ~ ${informationForDisplay.currentYear}-06-30`}
+										<InformationCircleIcon
+											className={styles.noticeIcon}
+											data-tooltip-id="my-tooltip5"
+											data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+										/>
+										<Tooltip
+											id="my-tooltip5"
+											place="top"
+											className={styles.tooltip}
+										/>
 									</span>
 								</>
 							)}
@@ -410,6 +432,16 @@ const JobPostThirdPageView = () => {
 									</div>
 									<span className={styles.contractPeriod}>
 										{`계약일 ~ ${informationForDisplay.currentYear}-12-31`}
+										<InformationCircleIcon
+											className={styles.noticeIcon}
+											data-tooltip-id="my-tooltip6"
+											data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+										/>
+										<Tooltip
+											id="my-tooltip6"
+											place="top"
+											className={styles.tooltip}
+										/>
 									</span>
 								</>
 							)}
@@ -441,6 +473,16 @@ const JobPostThirdPageView = () => {
 														1
 												].endDate
 											}
+											<InformationCircleIcon
+												className={styles.noticeIcon}
+												data-tooltip-id="my-tooltip7"
+												data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+											/>
+											<Tooltip
+												id="my-tooltip7"
+												place="top"
+												className={styles.tooltip}
+											/>
 										</span>
 										<div className={styles.tourDisplayContainer}>
 											{informationForDisplay.selectedToursData.map((tour) => (
@@ -472,6 +514,16 @@ const JobPostThirdPageView = () => {
 										</div>
 										<span className={styles.contractPeriod}>
 											{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[0].endDate}`}
+											<InformationCircleIcon
+												className={styles.noticeIcon}
+												data-tooltip-id="my-tooltip8"
+												data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+											/>
+											<Tooltip
+												id="my-tooltip8"
+												place="top"
+												className={styles.tooltip}
+											/>
 										</span>
 										<div className={styles.tourDisplayContainer}>
 											{informationForDisplay.selectedToursData.map((tour) => (
@@ -504,6 +556,16 @@ const JobPostThirdPageView = () => {
 										</div>
 										<span className={styles.contractPeriod}>
 											{`${informationForDisplay.selectedToursData[0].startDate} ~ ${informationForDisplay.selectedToursData[informationForDisplay.selectedToursData.length - 1].endDate}`}
+											<InformationCircleIcon
+												className={styles.noticeIcon}
+												data-tooltip-id="my-tooltip9"
+												data-tooltip-content={`계약기간은 공식연습일과 예비일 등이 포함될 수 있습니다.`}
+											/>
+											<Tooltip
+												id="my-tooltip9"
+												place="top"
+												className={styles.tooltip}
+											/>
 										</span>
 										<div className={styles.tourDisplayContainer}>
 											{informationForDisplay.selectedToursData.map((tour) => (
