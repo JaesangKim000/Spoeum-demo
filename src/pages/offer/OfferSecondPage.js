@@ -3,7 +3,8 @@ import { TourSection } from '../../components/TourSection'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AdvancedNavigationGuard } from '../../components/AdvancedNavigationGuard'
 
-export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
+export const OfferSecondPage = () => {
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const BetterMatchingModal = ({ isOpen, onClose, onConfirm }) => {
 		if (!isOpen) return null
 
@@ -87,11 +88,11 @@ export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
 							year={currentYear}
 						/>
 						<div className="next-select-buttons">
-							<Link to="/test/JobPostFirstPageView">
+							<Link to="/offer/OfferDefaultPage">
 								<div className="before">이전</div>
 							</Link>
 							<Link
-								to="/"
+								to="/offer/OfferThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
@@ -117,11 +118,11 @@ export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
 							year={currentYear}
 						/>
 						<div className="next-select-buttons">
-							<Link to="/test/JobPostFirstPageView">
+							<Link to="/offer/OfferDefaultPage">
 								<div className="before">이전</div>
 							</Link>
 							<Link
-								to="/"
+								to="/offer/OfferThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
@@ -147,11 +148,11 @@ export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
 							year={currentYear}
 						/>
 						<div className="next-select-buttons">
-							<Link to="/" onClick={handleLaterButtonClick}>
+							<Link to="/offer/OfferThirdPage" onClick={handleLaterButtonClick}>
 								<div className="skip">다음에 할게요</div>
 							</Link>
 							<Link
-								to="/"
+								to="/offer/OfferThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
