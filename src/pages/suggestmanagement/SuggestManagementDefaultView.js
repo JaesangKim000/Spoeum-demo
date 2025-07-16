@@ -215,6 +215,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					return {
 						...item,
 						tour: associatedTour, // 각 계약에 가장 빠른 투어 정보를 'tour' 속성으로 추가
+						tourList: contractData.tour,
+						tourLength: item.tour.length
 					}
 				})
 
@@ -681,7 +683,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link to={'/'} onClick={renewIsVisited(item.offer.id)}>
+											<Link to={'/'} onClick={() => renewIsVisited(item.offer.id)}>
 												<svg
 													width="6"
 													height="11"
@@ -699,7 +701,21 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.offer.contract_type}</div>
+										{item.offer.contract_type === 'single' && (
+											<div>단기 계약(1개 대회)</div>
+										)}
+										{item.offer.contract_type === 'long_term' && (
+											<div>장기 계약({item.tourLength}개 대회)</div>
+										)}
+										{item.offer.contract_type === 'year_first_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'year_second_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'both' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기/하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
 										{item.offer.weekly_salary !== undefined &&
 										item.offer.weekly_salary !== null &&
 										item.offer.weekly_salary !== 0 ? (
@@ -840,7 +856,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link to={'/'} onClick={renewIsVisited(item.offer.id)}>
+											<Link to={'/'} onClick={() => renewIsVisited(item.offer.id)}>
 												<svg
 													width="6"
 													height="11"
@@ -858,7 +874,21 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.offer.contract_type}</div>
+										{item.offer.contract_type === 'single' && (
+											<div>단기 계약(1개 대회)</div>
+										)}
+										{item.offer.contract_type === 'long_term' && (
+											<div>장기 계약({item.tourLength}개 대회)</div>
+										)}
+										{item.offer.contract_type === 'year_first_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'year_second_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'both' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기/하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
 										{item.offer.weekly_salary !== undefined &&
 										item.offer.weekly_salary !== null &&
 										item.offer.weekly_salary !== 0 ? (
@@ -1072,7 +1102,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link to={'/'} onClick={renewIsVisited(item.offer.id)}>
+											<Link to={'/'} onClick={() => renewIsVisited(item.offer.id)}>
 												<svg
 													width="6"
 													height="11"
@@ -1090,7 +1120,21 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 									</div>
 									<div className="contract-item-footer">
-										<div>{item.offer.contract_type}</div>
+										{item.offer.contract_type === 'single' && (
+											<div>단기 계약(1개 대회)</div>
+										)}
+										{item.offer.contract_type === 'long_term' && (
+											<div>장기 계약({item.tourLength}개 대회)</div>
+										)}
+										{item.offer.contract_type === 'year_first_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'year_second_half' && (
+											<div>기간계약{item.tourLength === 0 ? '(하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
+										{item.offer.contract_type === 'both' && (
+											<div>기간계약{item.tourLength === 0 ? '(상반기/하반기)' : '(' + item.tourLength + '개 대회' + ')'}</div>
+										)}
 										{item.offer.weekly_salary !== undefined &&
 										item.offer.weekly_salary !== null &&
 										item.offer.weekly_salary !== 0 ? (
