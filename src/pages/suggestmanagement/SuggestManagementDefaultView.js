@@ -75,38 +75,42 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	useEffect(() => {
 		const fetchLikedContractsFromServer = async () => {
 			if (!auth?.user?.id) {
-			setLikedContractIds(new Set()); // 사용자 ID 없으면 관심 목록 초기화
-			return;
+				setLikedContractIds(new Set()) // 사용자 ID 없으면 관심 목록 초기화
+				return
 			}
 
 			try {
-			const response = await axios.get(
-				`${API_BASE_URL}/users/${auth.user.id}/liked-contracts`,
-				{
-				headers: {
-					'Content-Type': 'application/json',
-				},
+				const response = await axios.get(
+					`${API_BASE_URL}/users/${auth.user.id}/liked-contracts`,
+					{
+						headers: {
+							'Content-Type': 'application/json',
+						},
+					},
+				)
+
+				// Axios는 응답 데이터를 'response.data'에 담습니다.
+				const data = response.data
+				if (Array.isArray(data.likedContractIds)) {
+					setLikedContractIds(new Set(data.likedContractIds))
+				} else {
+					console.warn('Server response for liked contracts was not an array:', data)
+					setLikedContractIds(new Set())
 				}
-			);
-
-			// Axios는 응답 데이터를 'response.data'에 담습니다.
-			const data = response.data; 
-			if (Array.isArray(data.likedContractIds)) {
-				setLikedContractIds(new Set(data.likedContractIds));
-			} else {
-				console.warn('Server response for liked contracts was not an array:', data);
-				setLikedContractIds(new Set());
-			}
 			} catch (err) {
-			// Axios 에러는 'err.response'에 서버 응답을, 'err.message'에 에러 메시지를 담습니다.
-			console.error('Error fetching liked contracts:', err);
-			setError(err.response?.data?.message || err.message || '관심 목록을 불러오는 데 실패했습니다.');
-			setLikedContractIds(new Set());
+				// Axios 에러는 'err.response'에 서버 응답을, 'err.message'에 에러 메시지를 담습니다.
+				console.error('Error fetching liked contracts:', err)
+				setError(
+					err.response?.data?.message ||
+						err.message ||
+						'관심 목록을 불러오는 데 실패했습니다.',
+				)
+				setLikedContractIds(new Set())
 			}
-		};
+		}
 
-		fetchLikedContractsFromServer();
-		}, [auth?.user?.id, API_BASE_URL]);
+		fetchLikedContractsFromServer()
+	}, [auth?.user?.id, API_BASE_URL])
 
 	// ==========================================================
 	// 2. likedContractIds 상태 변경 시 서버에 저장 (PATCH 요청)
@@ -118,24 +122,24 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		}
 
 		const saveLikedContractsToServer = async () => {
-			const likedArray = Array.from(likedContractIds);
+			const likedArray = Array.from(likedContractIds)
 
 			try {
-				const response = await axios.patch( 
-				`${API_BASE_URL}/users/${auth.user.id}/liked-contracts`,
-				{ likedContractIds: likedArray },
-				{
-					headers: {
-					'Content-Type': 'application/json',
+				const response = await axios.patch(
+					`${API_BASE_URL}/users/${auth.user.id}/liked-contracts`,
+					{ likedContractIds: likedArray },
+					{
+						headers: {
+							'Content-Type': 'application/json',
+						},
 					},
-				}
-				);
+				)
 
-				console.log('Liked contracts successfully saved to server.', response.data);
+				console.log('Liked contracts successfully saved to server.', response.data)
 			} catch (err) {
-				console.error('Error saving liked contracts:', err);
+				console.error('Error saving liked contracts:', err)
 			}
-			};
+		}
 
 		const handler = setTimeout(() => {
 			saveLikedContractsToServer()
@@ -533,7 +537,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
-												<div className='visited_icon'>
+												<div className="visited_icon">
 													<svg
 														width="6"
 														height="6"
@@ -549,7 +553,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													</svg>
 												</div>
 											)}
-											{item.offer.post_id === null ? <div>직접 제안자</div> : <div>공고 제안자</div>}
+											{item.offer.post_id === null ? (
+												<div>직접 제안자</div>
+											) : (
+												<div>공고 제안자</div>
+											)}
 										</div>
 										<div className="contract-item-header-back">
 											<div>
@@ -645,11 +653,19 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link
-											to={'/'}
-											>
-												<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z" fill="#A0A0A0"/>
+											<Link to={'/'}>
+												<svg
+													width="6"
+													height="11"
+													viewBox="0 0 6 11"
+													fill="none"
+													xmlns="http://www.w3.org/2000/svg">
+													<path
+														fill-rule="evenodd"
+														clip-rule="evenodd"
+														d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+														fill="#A0A0A0"
+													/>
 												</svg>
 											</Link>
 										</div>
@@ -679,7 +695,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
-												<div className='visited_icon'>
+												<div className="visited_icon">
 													<svg
 														width="6"
 														height="6"
@@ -695,7 +711,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													</svg>
 												</div>
 											)}
-											{item.offer.post_id === null ? <div>직접 제안자</div> : <div>공고 제안자</div>}
+											{item.offer.post_id === null ? (
+												<div>직접 제안자</div>
+											) : (
+												<div>공고 제안자</div>
+											)}
 										</div>
 										<div className="contract-item-header-back">
 											<div>
@@ -792,11 +812,19 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link
-											to={'/'}
-											>
-												<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z" fill="#A0A0A0"/>
+											<Link to={'/'}>
+												<svg
+													width="6"
+													height="11"
+													viewBox="0 0 6 11"
+													fill="none"
+													xmlns="http://www.w3.org/2000/svg">
+													<path
+														fill-rule="evenodd"
+														clip-rule="evenodd"
+														d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+														fill="#A0A0A0"
+													/>
 												</svg>
 											</Link>
 										</div>
@@ -826,7 +854,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div className="contract-item-header-detail">
 											<div>{formatContractDate(item.offer.created_at)}</div>
 											{item.offer.is_visited === false && (
-												<div className='visited_icon'>
+												<div className="visited_icon">
 													<svg
 														width="6"
 														height="6"
@@ -842,7 +870,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													</svg>
 												</div>
 											)}
-											{item.offer.post_id === null ? <div>직접 제안자</div> : <div>공고 제안자</div>}
+											{item.offer.post_id === null ? (
+												<div>직접 제안자</div>
+											) : (
+												<div>공고 제안자</div>
+											)}
 										</div>
 										<div className="contract-item-header-back">
 											<div>
@@ -992,11 +1024,19 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 										<div>
-											<Link
-											to={'/'}
-											>
-												<svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z" fill="#A0A0A0"/>
+											<Link to={'/'}>
+												<svg
+													width="6"
+													height="11"
+													viewBox="0 0 6 11"
+													fill="none"
+													xmlns="http://www.w3.org/2000/svg">
+													<path
+														fill-rule="evenodd"
+														clip-rule="evenodd"
+														d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+														fill="#A0A0A0"
+													/>
 												</svg>
 											</Link>
 										</div>
