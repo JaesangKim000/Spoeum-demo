@@ -14,7 +14,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStatus } from '../../utils'
 
 import axios from 'axios'
-const returnURL = 'http://localhost:3000/certify/complete'
+const returnURL = `${window.location.origin}/certify/complete`
 
 const SignupVerificationForm = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')

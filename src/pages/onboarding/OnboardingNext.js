@@ -20,7 +20,7 @@ const OnboardingNext = () => {
 
 	const navigate = useNavigate()
 	const location = useLocation()
-	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
+	const selectedTourIds = JSON.parse(sessionStorage.getItem('OnboardSelectedTourList'))
 
 	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
 	const [isGlobalSkipped, setIsGlobalSkipped] = useState(false)
@@ -298,17 +298,18 @@ const OnboardingNext = () => {
 			membershipNumber: authStatus.user.membershipNumber, // auth 에서 받기
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
+			contract: {},
 		}
 
 		// 로컬을 스킵하지 않았다면 국내 계약 데이터 추가
 		if (!isLocalSkipped) {
-			dataReadyToSubmit.domesticContract = domesticContractData
+			dataReadyToSubmit.contract.domesticContract = domesticContractData
 		}
 
 		// 글로벌을 스킵하지 않았다면 해외 계약 데이터 추가
 		// _isGlobalSkipped 속성이 있으면 글로벌 스킵으로 간주
 		if (!isGlobalSkipped && !data._isGlobalSkipped) {
-			dataReadyToSubmit.overseasContract = overseasContractData
+			dataReadyToSubmit.contract.overseasContract = overseasContractData
 		}
 		console.log('isLocalSkipped : ', isLocalSkipped)
 		console.log('isGlobalSkipped : ', isGlobalSkipped)

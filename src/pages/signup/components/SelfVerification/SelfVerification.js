@@ -77,7 +77,7 @@ const SelfVerification = ({
 
 	const handleVerificationNice = async () => {
 		try {
-			const returnURL = 'http://localhost:3000/certify/complete'
+			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
 			await certification(returnURL) // 나중에 백엔드 연동할 부분
 			// const result = await randomCheckVerification()
