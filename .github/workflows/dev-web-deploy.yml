@@ -4,113 +4,112 @@
 name: Deploy Spoeum React Dev Server
 
 on:
-  pull_request:
-    branches: [ develop ]
-    types: [ closed ]
-  workflow_dispatch: # 수동 실행 가능
-    inputs:
-      force_deploy:
-        description: 'Force deploy without health check'
-        required: false
-        default: false
-        type: boolean
+    pull_request:
+        branches: [develop]
+        types: [closed]
+    workflow_dispatch: # 수동 실행 가능
+        inputs:
+            force_deploy:
+                description: 'Force deploy without health check'
+                required: false
+                default: false
+                type: boolean
 
 jobs:
-  deploy:
-    # PR이 머지되었을 때 또는 수동 실행시 배포 실행
-    if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    environment: dev
+    deploy:
+        # PR이 머지되었을 때 또는 수동 실행시 배포 실행
+        if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        environment: dev
 
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      # workflow_dispatch로 수동 실행 시 develop 브랜치의 최신 코드를 체크아웃하도록 명시
-      with:
-        ref: develop # 또는 ${{ github.ref }} 를 사용하여 현재 워크플로우가 실행되는 브랜치를 참조
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              # workflow_dispatch로 수동 실행 시 develop 브랜치의 최신 코드를 체크아웃하도록 명시
+              with:
+                  ref: develop # 또는 ${{ github.ref }} 를 사용하여 현재 워크플로우가 실행되는 브랜치를 참조
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        cache: 'npm'
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '18'
+                  cache: 'npm'
 
-    - name: Install dependencies
-      run: npm install
+            - name: Install dependencies
+              run: npm install
 
-    - name: Create .env files
-      run: |
-        echo "WDS_SOCKET_PORT=${{ secrets.WDS_SOCKET_PORT }}" >> .env
-        echo "REACT_APP_API_ENDPOINT=${{ secrets.REACT_APP_API_ENDPOINT }}" >> .env
-        echo "REACT_APP_CDN_ENDPOINT=${{ secrets.REACT_APP_CDN_ENDPOINT }}" >> .env
-        echo "REACT_APP_PAYMENT_URL=${{ secrets.REACT_APP_PAYMENT_URL }}" >> .env
-        echo "REACT_APP_PAYMENT_SCRIPT=${{ secrets.REACT_APP_PAYMENT_SCRIPT }}" >> .env
-        echo "REACT_APP_PAYMENT_AES256_KEY=${{ secrets.REACT_APP_PAYMENT_AES256_KEY }}" >> .env
-        echo "REACT_APP_PAYMENT_HASH_KEY=${{ secrets.REACT_APP_PAYMENT_HASH_KEY }}" >> .env
-        echo "REACT_APP_S3_REGION=${{ secrets.REACT_APP_S3_REGION }}" >> .env
-        echo "REACT_APP_S3_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_ACCESS_KEY_ID }}" >> .env
-        echo "REACT_APP_S3_SECRET_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_SECRET_ACCESS_KEY_ID }}" >> .env
-        echo "REACT_APP_S3_PROFILE_BUCKET=${{ secrets.REACT_APP_S3_PROFILE_BUCKET }}" >> .env
-        echo "REACT_APP_S3_BUSINESS_BUCKET=${{ secrets.REACT_APP_S3_BUSINESS_BUCKET }}" >> .env
-        echo "REACT_APP_NICE_CLIENT_ID=${{ secrets.REACT_APP_NICE_CLIENT_ID }}" >> .env
-        echo "REACT_APP_NICE_CLIENT_SECRET_KEY=${{ secrets.REACT_APP_NICE_CLIENT_SECRET_KEY }}" >> .env
-        echo "REACT_APP_NICE_PRODUCT_ID=${{ secrets.REACT_APP_NICE_PRODUCT_ID }}" >> .env
+            - name: Create .env files
+              run: |
+                  echo "WDS_SOCKET_PORT=${{ secrets.WDS_SOCKET_PORT }}" >> .env
+                  echo "REACT_APP_API_ENDPOINT=${{ secrets.REACT_APP_API_ENDPOINT }}" >> .env
+                  echo "REACT_APP_CDN_ENDPOINT=${{ secrets.REACT_APP_CDN_ENDPOINT }}" >> .env
+                  echo "REACT_APP_PAYMENT_URL=${{ secrets.REACT_APP_PAYMENT_URL }}" >> .env
+                  echo "REACT_APP_PAYMENT_SCRIPT=${{ secrets.REACT_APP_PAYMENT_SCRIPT }}" >> .env
+                  echo "REACT_APP_PAYMENT_AES256_KEY=${{ secrets.REACT_APP_PAYMENT_AES256_KEY }}" >> .env
+                  echo "REACT_APP_PAYMENT_HASH_KEY=${{ secrets.REACT_APP_PAYMENT_HASH_KEY }}" >> .env
+                  echo "REACT_APP_S3_REGION=${{ secrets.REACT_APP_S3_REGION }}" >> .env
+                  echo "REACT_APP_S3_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_ACCESS_KEY_ID }}" >> .env
+                  echo "REACT_APP_S3_SECRET_ACCESS_KEY_ID=${{ secrets.REACT_APP_S3_SECRET_ACCESS_KEY_ID }}" >> .env
+                  echo "REACT_APP_S3_PROFILE_BUCKET=${{ secrets.REACT_APP_S3_PROFILE_BUCKET }}" >> .env
+                  echo "REACT_APP_S3_BUSINESS_BUCKET=${{ secrets.REACT_APP_S3_BUSINESS_BUCKET }}" >> .env
+                  echo "REACT_APP_NICE_CLIENT_ID=${{ secrets.REACT_APP_NICE_CLIENT_ID }}" >> .env
+                  echo "REACT_APP_NICE_CLIENT_SECRET_KEY=${{ secrets.REACT_APP_NICE_CLIENT_SECRET_KEY }}" >> .env
+                  echo "REACT_APP_NICE_PRODUCT_ID=${{ secrets.REACT_APP_NICE_PRODUCT_ID }}" >> .env
 
+            - name: Build React application
+              run: npm run build:dev
 
-    - name: Build React application
-      run: npm run build:dev
+            - name: Create deployment package
+              run: |
+                  # 전체 프로젝트를 deploy 폴더로 복사 (node_modules와 git 제외)
+                  mkdir -p deploy
+                  rsync -av --exclude='node_modules' --exclude='.git' --exclude='.github' . deploy/
 
-    - name: Create deployment package
-      run: |
-        # 전체 프로젝트를 deploy 폴더로 복사 (node_modules와 git 제외)
-        mkdir -p deploy
-        rsync -av --exclude='node_modules' --exclude='.git' --exclude='.github' . deploy/
-        
-        cd deploy
-        zip -r ../deploy.zip .
-        cd ..
+                  cd deploy
+                  zip -r ../deploy.zip .
+                  cd ..
 
-    - name: Copy files to web
-      uses: appleboy/scp-action@v0.1.7
-      with:
-        host: ${{ secrets.AWS_HOST }}
-        username: ${{ secrets.AWS_USERNAME }}
-        key: ${{ secrets.AWS_PRIVATE_KEY }}
-        port: 22
-        source: "deploy.zip"
-        target: "/home/ec2-user/spoeum-web-dev/"
+            - name: Copy files to web
+              uses: appleboy/scp-action@v0.1.7
+              with:
+                  host: ${{ secrets.AWS_HOST }}
+                  username: ${{ secrets.AWS_USERNAME }}
+                  key: ${{ secrets.AWS_PRIVATE_KEY }}
+                  port: 22
+                  source: 'deploy.zip'
+                  target: '/home/ec2-user/spoeum-web-dev/'
 
-    - name: Deploy application
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.AWS_HOST }}
-        username: ${{ secrets.AWS_USERNAME }}
-        key: ${{ secrets.AWS_PRIVATE_KEY }}
-        port: 22
-        script: |
-          cd /home/ec2-user/spoeum-web-dev
-          ./deploy.sh
+            - name: Deploy application
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                  host: ${{ secrets.AWS_HOST }}
+                  username: ${{ secrets.AWS_USERNAME }}
+                  key: ${{ secrets.AWS_PRIVATE_KEY }}
+                  port: 22
+                  script: |
+                      cd /home/ec2-user/spoeum-web-dev
+                      ./deploy.sh
 
-    - name: Rollback on failure
-      if: failure()
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.AWS_HOST }}
-        username: ${{ secrets.AWS_USERNAME }}
-        key: ${{ secrets.AWS_PRIVATE_KEY }}
-        port: 22
-        script: |
-          cd /home/ec2-user/spoeum-web-dev
-          ./rollback.sh
+            - name: Rollback on failure
+              if: failure()
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                  host: ${{ secrets.AWS_HOST }}
+                  username: ${{ secrets.AWS_USERNAME }}
+                  key: ${{ secrets.AWS_PRIVATE_KEY }}
+                  port: 22
+                  script: |
+                      cd /home/ec2-user/spoeum-web-dev
+                      ./rollback.sh
 
-    - name: Notify deployment result
-      if: always()
-      uses: appleboy/ssh-action@v1.0.3
-      with:
-        host: ${{ secrets.AWS_HOST }}
-        username: ${{ secrets.AWS_USERNAME }}
-        key: ${{ secrets.AWS_PRIVATE_KEY }}
-        port: 22
-        script: |
-          echo "Deployment completed at $(date)"
-          pm2 status
+            - name: Notify deployment result
+              if: always()
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                  host: ${{ secrets.AWS_HOST }}
+                  username: ${{ secrets.AWS_USERNAME }}
+                  key: ${{ secrets.AWS_PRIVATE_KEY }}
+                  port: 22
+                  script: |
+                      echo "Deployment completed at $(date)"
+                      pm2 status
