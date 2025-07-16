@@ -68,12 +68,12 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [receivedAllCount, setReceivedAllCount] = useState(0)
 	const [receivedPendingCount, setReceivedPendingCount] = useState(0)
 	const [receivedNegotiatingCount, setReceivedNegotiatingCount] = useState(0)
-	const [receivedLikedCount, setReceivedLikedCount] = useState(0)
 
 	const [sentAllCount, setSentAllCount] = useState(0)
 	const [sentPendingCount, setSentPendingCount] = useState(0)
 	const [sentNegotiatingCount, setSentNegotiatingCount] = useState(0)
-	const [sentLikedCount, setSentLikedCount] = useState(0)
+
+	const [pastAllCount, setpastAllCount] = useState(0)
 
 	// ==========================================================
 	// 관심 목록 상태 관리 (localStorage 제거, 서버 연동)
@@ -310,9 +310,6 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		setReceivedNegotiatingCount(
 			receivedFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
 		)
-		setReceivedLikedCount(
-			receivedFiltered.filter((item) => likedContractIds.has(item.offer.id)).length,
-		)
 
 		const sentFiltered = contracts.filter(
 			(item) =>
@@ -329,7 +326,16 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		setSentNegotiatingCount(
 			sentFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
 		)
-		setSentLikedCount(sentFiltered.filter((item) => likedContractIds.has(item.offer.id)).length)
+
+		const pastFiltered = contracts.filter(
+			(item) =>
+				item.offer &&
+				(item.offer.user_id === auth.user.id || item.offer.target_user_id === auth.user.id) &&
+				item.offer.contract_status === 'REFUSE' ||
+				item.offer.contract_status === 'CANCEL' ||
+				item.offer.contract_status === 'OUTDATED',
+		)
+		setpastAllCount(pastFiltered.length);
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
 
 	// 메인 탭 변경 핸들러 (이전과 동일)
@@ -583,7 +589,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'all' ? 'active' : ''}
 							onClick={() => handleSubTabChange('all')}>
-							전체 ({sentAllCount})
+							전체 ({pastAllCount})
 						</div>
 						<div
 							className={
