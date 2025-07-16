@@ -6,6 +6,8 @@ import SimpleInputController from '../../components/simpleInput/SimpleInputContr
 import IncentiveModal from '../onboarding/IncentiveModal'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useNavigate } from 'react-router-dom'
+import { InformationCircleIcon } from '@heroicons/react/24/solid'
+import { Tooltip } from 'react-tooltip'
 
 const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) => {
 	const { control, handleSubmit, watch, setValue, formState } = useForm({
@@ -165,6 +167,8 @@ const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 						name="overseas.applyTax"
 						toggleFieldLabel="임금 세금 포함 여부"
 						toggleOption={applyTaxOption}
+						isNoticeNeed={true}
+						isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
 						styleMode={styles}
 					/>
 				</div>
@@ -198,7 +202,15 @@ const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 					/>
 				</div>
 				<div className={styles.incentive}>
-					<span>인센티브</span>
+					<div className={styles.incentiveInfo}>
+						인센티브
+						<InformationCircleIcon
+							className={styles.noticeIcon}
+							data-tooltip-id="my-tooltip11"
+							data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+						/>
+						<Tooltip id="my-tooltip11" place="top" className={styles.tooltip} />
+					</div>
 					<button type="button" onClick={handleModalOpen}>
 						입력하기
 					</button>
