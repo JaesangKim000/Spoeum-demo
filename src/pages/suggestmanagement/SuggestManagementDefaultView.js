@@ -735,9 +735,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 										<div>
-											<div>
-												{item.user?.user_type} / {item.user?.name}
-											</div>
+											{(item.user?.user_type === 'tourCaddie' || item.user?.user_type === 'houseCaddie') && (
+												<div>
+													캐디 / {item.user?.name}
+												</div>
+											)} 
 											<div className="tour-information">
 												<div>
 													{truncateText(item.tour?.name, 20) ||
@@ -931,10 +933,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 										<div>
-											<div>
-												{item.targetUser?.user_type} /{' '}
-												{item.targetUser?.name}
-											</div>
+											{(item.targetUser?.user_type === 'tourCaddie' || item.targetUser?.user_type === 'houseCaddie') && (
+												<div>
+													캐디 / {item.targetUser?.name}
+												</div>
+											)} 
 											<div className="tour-information">
 												<div>
 													{truncateText(item.tour?.name, 20) ||
@@ -1209,15 +1212,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											<div>
 												{selectedTab === 'received' &&
-													`${item.user?.user_type} / ${item.user?.name}`}
+													`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`}
 												{selectedTab === 'sent' &&
-													`${item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
-												{/* 수정됨 */}
+													`${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
 												{selectedTab === 'past' &&
 													(item.offer.target_user_id === auth.user.id
-														? `${item.user?.user_type} / ${item.user?.name}`
-														: `${item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
-												{/* 수정됨 */}
+														? `${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`
+														: `${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
 											</div>
 											<div className="tour-information">
 												<div>
