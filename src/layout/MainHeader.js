@@ -26,9 +26,9 @@ export const MainHeader = ({ ...props }) => {
 						<img
 							src={`/images/main_001_toplogo.png`}
 							alt="SPOEUM"
-							className="main_001_toplogo"
+							className={styles.mainLogo}
 						/>
-						<span>투어 프로</span>
+						<span className={styles.headerType}>투어 프로</span>
 					</span>
 					<div className={styles.authSection}>
 						<div className={styles.buttonBox}>
