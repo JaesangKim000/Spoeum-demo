@@ -138,7 +138,7 @@ const SignupVerificationForm = () => {
 					console.log(signInResponse.data.user)
 
 					onChangeAuth(JSON.stringify(signInResponse.data.user))
-					navigate('/')
+					navigate('/test/OnboardDefaultView')
 
 					/////
 
