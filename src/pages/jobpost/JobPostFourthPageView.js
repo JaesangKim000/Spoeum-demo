@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react'
 import styles from './JobPostFourthPageView.module.scss'
 import PreviewModal from './PreviewModal'
 import { useNavigate } from 'react-router-dom'
+import { useAuthStatus } from '../../utils'
 
 const JobPostFourthPageView = () => {
 	const navigate = useNavigate()
+	const [authStatus] = useAuthStatus()
 	const [jobPostBriefLength, setJobPostBriefLength] = useState(0)
 	const [jobPostTitleLength, setJobPostTitleLength] = useState(0)
 	const [jobPostTitle, setJobPostTitle] = useState('')
@@ -19,6 +21,72 @@ const JobPostFourthPageView = () => {
 			setIsNextButtonAvailable(false)
 		}
 	}, [jobPostTitleLength, jobPostBriefLength])
+
+	const onSubmit = () => {
+		const dataFromThirdPageString = sessionStorage.getItem('ThirdPageData')
+		const dataFromThirdPage = dataFromThirdPageString ? JSON.parse(dataFromThirdPageString) : {}
+		console.log('dataFromThirdPage:', dataFromThirdPage)
+		console.log('dataFromThirdPage.contractType:', dataFromThirdPage.contractType)
+		// 데이터 처리 로직
+		console.log('제출된 데이터:', { jobPostTitle, jobPostBrief })
+		// 다음 페이지로 이동
+		console.log('4차 authStatus:', authStatus)
+
+		const userId = authStatus.user.id
+
+		const contractType =
+			dataFromThirdPage.jobPostContractType === 'short-contract'
+				? 'single'
+				: dataFromThirdPage.jobPostContractType === 'long-contract'
+					? 'long_term'
+					: dataFromThirdPage.periodType &&
+						  dataFromThirdPage.periodType.includes('last') &&
+						  dataFromThirdPage.periodType.includes('first')
+						? 'both'
+						: dataFromThirdPage.periodType &&
+							  dataFromThirdPage.periodType.includes('last')
+							? 'year_second_half'
+							: dataFromThirdPage.periodType &&
+								  dataFromThirdPage.periodType.includes('first')
+								? 'year_first_half'
+								: ''
+
+		let contractStartDate = null
+		let contractEndDate = null
+
+		if (dataFromThirdPage.contractType === 'period-no-tour-first-half-last-half') {
+			contractStartDate = new Date()
+			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-12-31')
+		} else if (dataFromThirdPage.contractType === 'period-no-tour-first-half') {
+			contractStartDate = new Date()
+			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
+		} else if (dataFromThirdPage.contractType === 'period-no-tour-last-half') {
+			contractStartDate = new Date()
+			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
+		}
+
+		if (dataFromThirdPage.selectedToursData && dataFromThirdPage.selectedToursData.length > 0) {
+			console.log('대회선택됨')
+			contractStartDate = new Date(dataFromThirdPage.selectedToursData[0].startDate)
+			contractEndDate = new Date(
+				dataFromThirdPage.selectedToursData[
+					dataFromThirdPage.selectedToursData.length - 1
+				].endDate,
+			)
+		}
+
+		const dataForSendingServer = {
+			userId: userId,
+			postSubject: jobPostTitle,
+			postContent: jobPostBrief,
+			contractType: contractType,
+			contractStartedAt: contractStartDate,
+			contractEndedAt: contractEndDate,
+			tourIds: dataFromThirdPage.selectedToursData,
+		}
+
+		console.log('dataForSendingServer:', dataForSendingServer)
+	}
 	return (
 		<div className={styles.jobPostFourthPageContainer}>
 			<div className={styles.jobPostFourthPageHeader}>
@@ -75,7 +143,10 @@ const JobPostFourthPageView = () => {
 					<button
 						className={`${styles.nextButton} ${
 							isNextButtonAvailable ? '' : styles.nextButtonDisabled
-						}`}>
+						}`}
+						onClick={() => {
+							onSubmit()
+						}}>
 						다음
 					</button>
 				</div>

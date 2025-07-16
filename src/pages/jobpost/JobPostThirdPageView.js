@@ -338,6 +338,7 @@ const JobPostThirdPageView = () => {
 	const prepareDataForSubmit = () => {
 		console.log('prepareDataForSubmit')
 		const data = {
+			selectedYear: sessionStorage.getItem('JobPostCurrentYear'),
 			userAssociation: userAssociation,
 			periodType: jobPostPeriodType,
 			contractType: informationDisplayOption,
