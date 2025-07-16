@@ -325,6 +325,9 @@ const OnboardingNext = () => {
 				`${API_ENDPOINT}/users/save-preferred-contract`,
 				dataReadyToSubmit,
 			)
+			if (response.success === true) {
+				navigate('/')
+			}
 		} catch (error) {
 			// await 중 에러가 발생하면 이 부분이 실행됩니다.
 			console.error('데이터 전송 실패:', error)
