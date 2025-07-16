@@ -17,7 +17,10 @@ export const OfferSecondPage = ({ API_ENDPOINT, ...props }) => {
 						정확히 알고 지원할 수 있어 매칭 확률이 훨씬 높아져요.
 					</div>
 					<div className="modal-buttons">
-						<Link to="/" className="modal-button secondary" onClick={onClose}>
+						<Link
+							to="/offer/OfferThirdPage"
+							className="modal-button secondary"
+							onClick={onClose}>
 							<div>다음에</div>
 						</Link>
 						<button className="modal-button primary" onClick={onConfirm}>
