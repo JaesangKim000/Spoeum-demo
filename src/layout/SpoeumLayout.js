@@ -1,4 +1,5 @@
 import React from 'react'
+import styles from './layout.module.scss'
 import { MainHeader } from './MainHeader'
 import { MainSidebar } from './MainSidebar'
 import { MainFooter } from './MainFooter'
@@ -9,7 +10,7 @@ export const SpoeumLayout = ({ children, ...props }) => {
 	return (
 		<React.Fragment>
 			<MainHeader />
-			<div style={{ display: 'flex', flexDirection: 'row' }}>
+			<div className={styles.exceptHeader}>
 				{auth.isAuthentication === true && <MainSidebar />}
 				<div
 					style={{
@@ -17,8 +18,10 @@ export const SpoeumLayout = ({ children, ...props }) => {
 						flexDirection: 'column',
 						flex: 1,
 					}}>
-					<div className="content" style={{ width: '100%', flex: 1 }}>
-						<div class="aside-content" style={{ flex: 1, alignItems: 'center' }}>
+					<div className={styles.content} style={{ width: '100%', flex: 1 }}>
+						<div
+							className={styles.asideContent}
+							style={{ flex: 1, alignItems: 'center' }}>
 							{children}
 						</div>
 					</div>

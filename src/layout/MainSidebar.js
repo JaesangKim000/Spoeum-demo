@@ -24,7 +24,7 @@ export const MainSidebar = ({ ...props }) => {
 						<div className={styles.userName}>홍길동</div>
 					</span>
 				</div>
-				<div className={styles.switchbox}>
+				<div className={styles.switchBox}>
 					<span className={styles.switchLeft}>
 						<UserCircleIcon
 							style={{ width: '18px', height: '18px', color: '4B4A48' }}

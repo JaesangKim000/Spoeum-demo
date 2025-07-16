@@ -4,24 +4,26 @@ import { ModalPP, ModalTerm } from '../components/modal'
 
 export const MainFooter = () => {
 	return (
-		<footer className={styles.footer}>
-			<section className={styles.container}>
-				<div className={styles.footerRow1}>
-					<div>
+		<div className={styles.mainFooter}>
+			<div className={styles.containerBox}>
+				<div className={styles.footerFirstRow}>
+					<span className={styles.companyInfo}>
 						<p style={{ fontSize: '12px' }}>
 							경기도 성남시 분당구 대왕판교로 670, B동 1001호(삼평동, 유스페이스2)
 							(주)스포이음 | 대표이사 : 민관홍 | 개인정보보호 책임자 : 현주영
 						</p>
-						<p style={{ fontSize: '12px' }}>사업자등록번호 : 112-87-01910</p>
-						<p style={{ fontSize: '12px' }}>통신판매업 : 2023-성남분당A-0811호</p>
-						<p style={{ fontSize: '12px' }}>Fax : 0504-323-6890</p>
-						<p style={{ fontSize: '12px' }}>E-Mail : master@spoeum.com</p>
+						<p style={{ fontSize: '12px' }}>
+							사업자등록번호 : 112-87-01910 | 통신판매업 : 2023-성남분당A-0811호
+						</p>
+						<p style={{ fontSize: '12px' }}>
+							Fax : 0504-323-6890 | E-Mail : master@spoeum.com
+						</p>
 						<p style={{ fontSize: '12px' }}>
 							Copyright ©Spoeum. 2021 ~ All rights reserved
 						</p>
-					</div>
+					</span>
 
-					<div className={styles.footerIconBox}>
+					<span className={styles.footerIconBox}>
 						<a
 							href="https://www.instagram.com/spoeum_official"
 							target="_blank"
@@ -50,12 +52,12 @@ export const MainFooter = () => {
 							rel="noopener noreferrer">
 							<span className={styles.btnGray}>회사소개</span>
 						</a>
-					</div>
+					</span>
 				</div>
-				<div className={styles.footerRow2}>
+				<div className={styles.footerSecondRow}>
 					<button
 						type="button"
-						className="btn btn-link"
+						className={styles.btnLink}
 						data-bs-toggle="modal"
 						data-bs-target="#termModal">
 						<u className={styles.terms}>이용약관</u>
@@ -63,15 +65,15 @@ export const MainFooter = () => {
 
 					<button
 						type="button"
-						className="btn btn-link"
+						className={styles.btnLink}
 						data-bs-toggle="modal"
 						data-bs-target="#ppModal">
 						<u className={styles.terms}>개인정보처리방침</u>
 					</button>
 				</div>
-			</section>
+			</div>
 			<ModalTerm />
 			<ModalPP />
-		</footer>
+		</div>
 	)
 }
