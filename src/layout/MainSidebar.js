@@ -9,7 +9,7 @@ import { navigateWithSession } from '../utils/navigateWithSession'
 import { sessionData } from '../utils/sessionData'
 import styles from './layout.module.scss'
 export const MainSidebar = ({ ...props }) => {
-	const [auth, onChangeAuth] = useAuthStatus()
+	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
 
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
@@ -74,7 +74,13 @@ export const MainSidebar = ({ ...props }) => {
 				</span>
 			</div>
 			<div className={styles.underBox}>
-				<span className={styles.btnGrayBorder}>로그아웃</span>
+				<span
+					className={styles.btnGrayBorder}
+					onClick={() => {
+						handleLogout()
+					}}>
+					로그아웃
+				</span>
 				<span className={styles.btnGrayBorder2}>채용공고</span>
 			</div>
 		</div>
