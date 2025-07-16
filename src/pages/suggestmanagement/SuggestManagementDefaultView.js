@@ -510,9 +510,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							협상중 ({receivedNegotiatingCount})
 						</div>
 						<div
-							className={subSelectedTab === 'liked' ? 'active' : ''}
+							className={subSelectedTab === 'liked' ? 'active liked_tab' : 'liked_tab'}
 							onClick={() => handleSubTabChange('liked')}>
-							관심
+							<div>관심</div>
+							<div>
+								<svg width="16" height="18" viewBox="0 1 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z" stroke="#A0A0A0" fill='none' strokeLinecap="round" strokeLinejoin="round"/>
+								</svg>
+							</div>
 						</div>
 					</div>
 				)}
@@ -535,9 +540,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							협상중 ({sentNegotiatingCount})
 						</div>
 						<div
-							className={subSelectedTab === 'liked' ? 'active' : ''}
+							className={subSelectedTab === 'liked' ? 'active liked_tab' : 'liked_tab'}
 							onClick={() => handleSubTabChange('liked')}>
-							관심
+							<div>관심</div>
+							<div>
+								<svg width="16" height="18" viewBox="0 1 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z" stroke="#A0A0A0" fill='none' strokeLinecap="round" strokeLinejoin="round"/>
+								</svg>
+							</div>
 						</div>
 					</div>
 				)}
@@ -550,9 +560,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							전체 ({sentAllCount})
 						</div>
 						<div
-							className={subSelectedTab === 'liked' ? 'active' : ''}
+							className={subSelectedTab === 'liked' ? 'active liked_tab' : 'liked_tab'}
 							onClick={() => handleSubTabChange('liked')}>
-							관심
+							<div>관심</div>
+							<div>
+								<svg width="16" height="18" viewBox="0 1 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z" stroke="#A0A0A0" fill='none' strokeLinecap="round" strokeLinejoin="round"/>
+								</svg>
+							</div>
 						</div>
 					</div>
 				)}
@@ -654,7 +669,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													style={{
 														width: '48px',
 														height: '48px',
-														borderRadius: '50%',
+														borderRadius: '15px',
 														backgroundColor: '#eee',
 														display: 'flex',
 														alignItems: 'center',
@@ -662,7 +677,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														fontSize: '12px',
 														color: '#666',
 													}}>
-													No Img
+													<img
+														src='/images/Onboard-default-image.png'
+														style={{
+														width: '48px',
+														height: '48px',
+														objectFit: 'cover',
+														}}
+													/>
 												</div>
 											)}
 										</div>
@@ -843,7 +865,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													style={{
 														width: '48px',
 														height: '48px',
-														borderRadius: '50%',
+														borderRadius: '15px',
 														backgroundColor: '#eee',
 														display: 'flex',
 														alignItems: 'center',
@@ -851,7 +873,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														fontSize: '12px',
 														color: '#666',
 													}}>
-													No img
+													<img
+														src='/images/Onboard-default-image.png'
+														style={{
+														width: '48px',
+														height: '48px',
+														objectFit: 'cover',
+														}}
+													/>
 												</div>
 											)}
 										</div>
@@ -1042,7 +1071,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													style={{
 														width: '48px',
 														height: '48px',
-														borderRadius: '50%',
+														borderRadius: '15px',
 														backgroundColor: '#eee',
 														display: 'flex',
 														alignItems: 'center',
@@ -1050,7 +1079,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														fontSize: '12px',
 														color: '#666',
 													}}>
-													No Img
+													<img
+														src='/images/Onboard-default-image.png'
+														style={{
+														width: '48px',
+														height: '48px',
+														objectFit: 'cover',
+														}}
+													/>
 												</div>
 											)}
 											{selectedTab === 'past' &&
@@ -1071,7 +1107,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															style={{
 																width: '48px',
 																height: '48px',
-																borderRadius: '50%',
+																borderRadius: '15px',
 																backgroundColor: '#eee',
 																display: 'flex',
 																alignItems: 'center',
@@ -1079,7 +1115,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 																fontSize: '12px',
 																color: '#666',
 															}}>
-															No Img
+															<img
+																src='/images/Onboard-default-image.png'
+																style={{
+																width: '48px',
+																height: '48px',
+																objectFit: 'cover',
+																}}
+															/>
 														</div>
 													)
 												) : item.targetUser?.profile_type ? ( // 수정됨
@@ -1098,7 +1141,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														style={{
 															width: '48px',
 															height: '48px',
-															borderRadius: '50%',
+															borderRadius: '15px',
 															backgroundColor: '#eee',
 															display: 'flex',
 															alignItems: 'center',
@@ -1106,7 +1149,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															fontSize: '12px',
 															color: '#666',
 														}}>
-														No Img
+														<img
+															src='/images/Onboard-default-image.png'
+															style={{
+															width: '48px',
+															height: '48px',
+															objectFit: 'cover',
+															}}
+														/>
 													</div>
 												))}
 										</div>
@@ -1205,7 +1255,104 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						</div>
 					))
 				) : (
-					<div className="no-contracts-message">표시할 제안이 없습니다.</div>
+					<div className="no-contracts-message">
+						{selectedTab === 'received' && (
+							<div className="no-contract-container">
+								<div>받은 제안이 아직 없어요.</div>
+								<div>
+									<div>
+										<div>여러 캐디 지원자를 받아보고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M12.1765 1.32349C11.5785 0.725502 10.609 0.725502 10.011 1.32349L9.336 1.9985L11.5015 4.16402L12.1765 3.48901C12.7745 2.89102 12.7745 1.92148 12.1765 1.32349Z" fill="white"/>
+												<path d="M10.8828 4.78273L8.71728 2.61722L1.62929 9.70521C1.2695 10.065 1.00502 10.5088 0.859757 10.9964L0.393219 12.5626C0.347357 12.7166 0.389559 12.8833 0.503152 12.9969C0.616744 13.1104 0.783453 13.1527 0.937411 13.1068L2.5036 12.6402C2.99125 12.495 3.43502 12.2305 3.79481 11.8707L10.8828 4.78273Z" fill="white"/>
+												</svg>
+											</div>
+											<div>공고 작성 바로가기</div>
+										</div>
+									</div>
+									<div>
+										<div>직접 캐디에게 제안하고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.1875C3.45038 1.1875 1.6875 2.95038 1.6875 5.125C1.6875 7.29962 3.45038 9.0625 5.625 9.0625C6.71243 9.0625 7.69621 8.62226 8.40923 7.90923C9.12226 7.19621 9.5625 6.21243 9.5625 5.125C9.5625 2.95038 7.79962 1.1875 5.625 1.1875ZM0.8125 5.125C0.8125 2.46713 2.96713 0.3125 5.625 0.3125C8.28287 0.3125 10.4375 2.46713 10.4375 5.125C10.4375 6.29623 10.0187 7.37028 9.32329 8.20457L12.0594 10.9406C12.2302 11.1115 12.2302 11.3885 12.0594 11.5594C11.8885 11.7302 11.6115 11.7302 11.4406 11.5594L8.70457 8.82329C7.87028 9.51865 6.79623 9.9375 5.625 9.9375C2.96713 9.9375 0.8125 7.78287 0.8125 5.125Z" fill="white"/>
+												</svg>
+											</div>
+											<div>
+												인재탐색 시작하기
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						)}
+						{selectedTab === 'sent' && (
+							<div className="no-contract-container">
+								<div>받은 제안이 아직 없어요.</div>
+								<div>
+									<div>
+										<div>여러 캐디 지원자를 받아보고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M12.1765 1.32349C11.5785 0.725502 10.609 0.725502 10.011 1.32349L9.336 1.9985L11.5015 4.16402L12.1765 3.48901C12.7745 2.89102 12.7745 1.92148 12.1765 1.32349Z" fill="white"/>
+												<path d="M10.8828 4.78273L8.71728 2.61722L1.62929 9.70521C1.2695 10.065 1.00502 10.5088 0.859757 10.9964L0.393219 12.5626C0.347357 12.7166 0.389559 12.8833 0.503152 12.9969C0.616744 13.1104 0.783453 13.1527 0.937411 13.1068L2.5036 12.6402C2.99125 12.495 3.43502 12.2305 3.79481 11.8707L10.8828 4.78273Z" fill="white"/>
+												</svg>
+											</div>
+											<div>공고 작성 바로가기</div>
+										</div>
+									</div>
+									<div>
+										<div>직접 캐디에게 제안하고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.1875C3.45038 1.1875 1.6875 2.95038 1.6875 5.125C1.6875 7.29962 3.45038 9.0625 5.625 9.0625C6.71243 9.0625 7.69621 8.62226 8.40923 7.90923C9.12226 7.19621 9.5625 6.21243 9.5625 5.125C9.5625 2.95038 7.79962 1.1875 5.625 1.1875ZM0.8125 5.125C0.8125 2.46713 2.96713 0.3125 5.625 0.3125C8.28287 0.3125 10.4375 2.46713 10.4375 5.125C10.4375 6.29623 10.0187 7.37028 9.32329 8.20457L12.0594 10.9406C12.2302 11.1115 12.2302 11.3885 12.0594 11.5594C11.8885 11.7302 11.6115 11.7302 11.4406 11.5594L8.70457 8.82329C7.87028 9.51865 6.79623 9.9375 5.625 9.9375C2.96713 9.9375 0.8125 7.78287 0.8125 5.125Z" fill="white"/>
+												</svg>
+											</div>
+											<div>
+												인재탐색 시작하기
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						)}
+						{selectedTab === 'past' && (
+							<div className="no-contract-container">
+								<div>지난 내역이 아직 없어요.</div>
+								<div>
+									<div>
+										<div>여러 캐디 지원자를 받아보고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M12.1765 1.32349C11.5785 0.725502 10.609 0.725502 10.011 1.32349L9.336 1.9985L11.5015 4.16402L12.1765 3.48901C12.7745 2.89102 12.7745 1.92148 12.1765 1.32349Z" fill="white"/>
+												<path d="M10.8828 4.78273L8.71728 2.61722L1.62929 9.70521C1.2695 10.065 1.00502 10.5088 0.859757 10.9964L0.393219 12.5626C0.347357 12.7166 0.389559 12.8833 0.503152 12.9969C0.616744 13.1104 0.783453 13.1527 0.937411 13.1068L2.5036 12.6402C2.99125 12.495 3.43502 12.2305 3.79481 11.8707L10.8828 4.78273Z" fill="white"/>
+												</svg>
+											</div>
+											<div>공고 작성 바로가기</div>
+										</div>
+									</div>
+									<div>
+										<div>직접 캐디에게 제안하고 싶어요</div>
+										<div>
+											<div>
+												<svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.1875C3.45038 1.1875 1.6875 2.95038 1.6875 5.125C1.6875 7.29962 3.45038 9.0625 5.625 9.0625C6.71243 9.0625 7.69621 8.62226 8.40923 7.90923C9.12226 7.19621 9.5625 6.21243 9.5625 5.125C9.5625 2.95038 7.79962 1.1875 5.625 1.1875ZM0.8125 5.125C0.8125 2.46713 2.96713 0.3125 5.625 0.3125C8.28287 0.3125 10.4375 2.46713 10.4375 5.125C10.4375 6.29623 10.0187 7.37028 9.32329 8.20457L12.0594 10.9406C12.2302 11.1115 12.2302 11.3885 12.0594 11.5594C11.8885 11.7302 11.6115 11.7302 11.4406 11.5594L8.70457 8.82329C7.87028 9.51865 6.79623 9.9375 5.625 9.9375C2.96713 9.9375 0.8125 7.78287 0.8125 5.125Z" fill="white"/>
+												</svg>
+											</div>
+											<div>
+												인재탐색 시작하기
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						)}
+					</div>
 				)}
 			</div>
 
