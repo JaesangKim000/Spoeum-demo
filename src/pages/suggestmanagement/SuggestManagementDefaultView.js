@@ -34,7 +34,7 @@ const getTourDateString = (dateObject) => {
 	if (isNaN(year) || isNaN(month) || isNaN(day)) {
 		return null
 	}
-	return `${year}-${month}-${day}`
+	return `(${year}-${month}-${day}~)`
 }
 
 export const SuggestManagementDefaultView = ({ ...props }) => {
@@ -510,7 +510,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'liked' ? 'active' : ''}
 							onClick={() => handleSubTabChange('liked')}>
-							관심 ({receivedLikedCount})
+							관심
 						</div>
 					</div>
 				)}
@@ -535,7 +535,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'liked' ? 'active' : ''}
 							onClick={() => handleSubTabChange('liked')}>
-							관심 ({sentLikedCount})
+							관심
 						</div>
 					</div>
 				)}
@@ -549,7 +549,16 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'received' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.offer.created_at)}</div>
+										<div className='contract-item-header-detail'>
+											<div>{formatContractDate(item.offer.created_at)}</div>
+											{item.offer.is_visited === false && (
+												<div>
+													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													</svg>
+												</div>
+											)}
+										</div>
 										<div className="contract-item-header-back">
 											<div>
 												{item.offer.contract_status === 'PRE' && (
@@ -585,7 +594,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															fill={
 																likedContractIds.has(item.offer.id)
 																	? '#C5995C'
-																	: '#A0A0A0'
+																	: 'none'
 															}
 															strokeLinecap="round"
 															strokeLinejoin="round"
@@ -667,7 +676,16 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'sent' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.offer.created_at)}</div>
+										<div className='contract-item-header-detail'>
+											<div>{formatContractDate(item.offer.created_at)}</div>
+											{item.offer.is_visited === false && (
+												<div>
+													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													</svg>
+												</div>
+											)}
+										</div>
 										<div className="contract-item-header-back">
 											<div>
 												{item.offer.contract_status === 'PRE' && (
@@ -703,7 +721,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															fill={
 																likedContractIds.has(item.offer.id)
 																	? '#C5995C'
-																	: '#A0A0A0'
+																	: 'none'
 															}
 															strokeLinecap="round"
 															strokeLinejoin="round"
@@ -755,7 +773,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													{truncateText(item.tour?.name, 20) ||
 														'대회 미정'}
 												</div>
-												<div>{item.tour?.startedAt || ''}</div>
+												<div>
+													{getTourDateString(
+														new Date(item.tour?.started_at),
+													) || ''}
+												</div>
 											</div>
 										</div>
 										<div>다음</div>
@@ -782,7 +804,16 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							{selectedTab === 'past' && (
 								<div>
 									<div className="contract-item-header">
-										<div>{formatContractDate(item.offer.created_at)}</div>
+										<div className='contract-item-header-detail'>
+											<div>{formatContractDate(item.offer.created_at)}</div>
+											{item.offer.is_visited === false && (
+												<div>
+													<svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<circle cx="2.88574" cy="2.73438" r="2.5" fill="#FF6969"/>
+													</svg>
+												</div>
+											)}
+										</div>
 										<div className="contract-item-header-back">
 											<div>
 												{item.offer.contract_status === 'REFUSE' && (
@@ -923,7 +954,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													{truncateText(item.tour?.name, 20) ||
 														'대회 미정'}
 												</div>
-												<div>{item.tour?.startedAt || ''}</div>
+												<div>
+													{getTourDateString(
+														new Date(item.tour?.started_at),
+													) || ''}
+												</div>
 											</div>
 										</div>
 										<div>다음</div>

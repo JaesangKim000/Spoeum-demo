@@ -4163,6 +4163,15 @@
 		justify-content: space-between;
 	}
 
+	.contract-item-header-detail {
+		display: flex;
+	}
+
+	.contract-item-header-detail div:last-child {
+		position: relative;
+		bottom: 7px;
+	}
+
 	.contract-item-header-back {
 		display: flex;
 		align-items: center;
