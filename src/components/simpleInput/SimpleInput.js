@@ -3,18 +3,19 @@ import defaultStyles from './SimpleInput.module.scss'
 
 const SimpleInput = ({
 	inputLabel,
+	isLabel = true,
 	inputVariable,
 	inputPlaceholder,
 	onChange,
 	styleMode = defaultStyles,
 }) => {
 	const handleChange = (e) => {
-		onChange(e.target.value)
+		onChange(e)
 	}
 
 	return (
 		<div className={styleMode.flexCol}>
-			<div className={styleMode.inputLabel}>{inputLabel}</div>
+			<div className={isLabel ? styleMode.inputLabel : styleMode.none}>{inputLabel}</div>
 			<div className={styleMode.inputBox}>
 				<input
 					placeholder={inputPlaceholder}

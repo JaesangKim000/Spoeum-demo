@@ -36,7 +36,7 @@ const CertifyComplete = () => {
 			window.close() // 팝업 닫기
 			return
 		}
-		const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
+		const apiUrl = `${process.env.REACT_APP_API_ENDPOINT}/users/niceapi/decrypt`
 
 		// const apiUrl = 'http://15.164.255.185:3001/api/users/niceapi/decrypt'
 
