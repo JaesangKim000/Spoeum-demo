@@ -11,15 +11,17 @@ const HomeToggleButtonGroup = ({ numberOfContractWaiting = 0, numberOfPaymentWai
 		<div className={styles['status-button-wrapper']}>
 			<div className={styles['status-button']}>
 				<span className={styles['label']}>계약대기</span>
-				<span className={styles['value']}>0</span>
+				<span className={styles['value']}>{numberOfContractWaiting}</span>
 			</div>
 			<div className={styles['status-button']}>
 				<span className={styles['label']}>입금대기</span>
-				<span className={styles['value']}>0</span>
+				<span className={styles['value']}>{numberOfPaymentWaiting}</span>
 			</div>
 			<div className={styles['interest-button']}>
 				<span className={styles['label']}>관심인재</span>
-				<span className={styles['icon']}>⭐️</span>
+				<span className={styles['icon']}>
+					<img src="/images/star.png" style={{ width: '16px', height: '16px' }} />
+				</span>
 			</div>
 		</div>
 	)

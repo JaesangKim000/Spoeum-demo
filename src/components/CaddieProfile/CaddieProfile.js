@@ -1,8 +1,19 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import styles from './CaddieProfile.module.scss'
 
 export const CaddieProfile = ({ caddieID }) => {
 	const [showDetail, setShowdetail] = useState(false)
+	const [caddie, setCaddie] = useState([])
+	useEffect(() =>
+		setCaddie({
+			type: '투어',
+			name: '박캐디',
+			year: '20',
+			company: '소속이름',
+			salarytype: 'weekly',
+			price: '12345',
+		}),
+	)
 	return (
 		<div className={styles.profileWrapper}>
 			<div className={styles.shownArea}>
@@ -17,16 +28,18 @@ export const CaddieProfile = ({ caddieID }) => {
 					<div className={styles.infoWithImage}>
 						<img src="/public/images/star.png" />
 						<div className={styles.caddieInfo}>
-							{' '}
-							{/*{caddie.type} / {caddie.name} / {caddie.year} / {caddie.company}*/}{' '}
+							{caddie.type} / {caddie.name} / {caddie.year}${'년'} /{' '}
+							{caddie.company}{' '}
 						</div>
 						<div className={styles.availableTour}>투어</div>
 					</div>
 					<div>
 						<span className={styles.salary}>
-							{/*{caddie.salarytype === week ? 주급 : 건당}*/}
+							{caddie.salarytype === 'weekly' ? '주급' : '건당'}
 						</span>
-						<span className={styles.salary}>{/*{caddie.price}*/}</span>
+						<span className={styles.salary}>
+							{caddie.price}${'원'}
+						</span>
 					</div>
 				</div>
 			</div>

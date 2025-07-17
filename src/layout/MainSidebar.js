@@ -13,7 +13,9 @@ export const MainSidebar = ({ ...props }) => {
 
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
-
+	if (pathname !== '/landing') {
+		return null
+	}
 	return (
 		<div className={styles.sidebar}>
 			<div className={styles.profileBox}>

@@ -10,7 +10,7 @@ import { sessionData } from '../utils/sessionData'
 export const MainHeader = ({ ...props }) => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [auth, onChangeAuth] = useAuthStatus()
-
+	console.log('auth:', auth)
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
 
@@ -22,7 +22,12 @@ export const MainHeader = ({ ...props }) => {
 						<span
 							className={styles.headerBrand}
 							onClick={() =>
-								navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+								navigateWithSession(
+									navigate,
+									'sessionData',
+									sessionData,
+									'/landing',
+								)
 							}>
 							<img
 								src={`/images/main_001_toplogo.png`}
@@ -71,7 +76,12 @@ export const MainHeader = ({ ...props }) => {
 						<span
 							className={styles.headerBrand}
 							onClick={() =>
-								navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+								navigateWithSession(
+									navigate,
+									'sessionData',
+									sessionData,
+									'/landing',
+								)
 							}>
 							<img
 								src={`/images/main_001_toplogo.png`}
