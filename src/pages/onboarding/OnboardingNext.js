@@ -305,7 +305,7 @@ const OnboardingNext = () => {
 						: 'displayed',
 			incentives: transformedData.local.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액 , 상금 실수령액 선택 조건
@@ -338,7 +338,7 @@ const OnboardingNext = () => {
 						: 'displayed',
 			incentives: transformedData.global.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액, 상금 실수령액 선택 조건
