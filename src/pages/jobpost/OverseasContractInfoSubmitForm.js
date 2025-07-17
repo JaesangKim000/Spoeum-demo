@@ -10,7 +10,13 @@ import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
 
 const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) => {
-	const { control, handleSubmit, watch, setValue, formState } = useForm({
+	// 숫자 포맷팅 함수
+	const formatNumber = (value) => {
+		if (!value) return ''
+		return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+	}
+
+	const { control, handleSubmit, watch, setValue, formState, reset } = useForm({
 		defaultValues: {
 			overseas: {
 				applyTax: 'exclude', // 세전 (왼쪽 버튼)
@@ -26,9 +32,62 @@ const OverseasContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 		},
 	})
 	const [isModalOpen, setIsModalOpen] = useState(false)
+
+	// 이전 데이터 로드 - useEffect로 한 번만 실행
+	useEffect(() => {
+		try {
+			const previousData = sessionStorage.getItem('OverseasContractPreviousData')
+			if (previousData) {
+				const parsedData = JSON.parse(previousData)
+				console.log('해외 계약 이전 데이터 로드:', parsedData)
+
+				// 각 필드를 개별적으로 업데이트
+				setValue(
+					'overseas.applyTax',
+					parsedData.isSalaryTaxIncluded ? 'include' : 'exclude',
+				)
+				setValue(
+					'overseas.payPeriod',
+					parsedData.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+				)
+				setValue('overseas.cutPass', formatNumber(parsedData.weeklySalaryCutThrough))
+				setValue('overseas.cutOut', formatNumber(parsedData.weeklySalaryCutFail))
+				setValue('overseas.sponsorCap', parsedData.wearSponsoredHat)
+				setValue('overseas.overseasTour', true) // 해외 폼이므로 항상 true
+				setValue('overseas.overseasSupport', parsedData.expenseReimbursement)
+				// 드롭다운 선택 상태 업데이트
+				if (parsedData.expenseReimbursement !== undefined) {
+					setIsDropdownItemSelected(true)
+				}
+				setValue(
+					'overseas.incentiveSettings',
+					parsedData.incentives
+						.sort((a, b) => a.startRank - b.startRank)
+						.map((setting, index) => {
+							return {
+								id: index + 1,
+								start: setting.startRank,
+								percentage: setting.percentage,
+								end: setting.endRank === 0 ? 'CUT' : setting.endRank,
+							}
+						}),
+				)
+				setValue(
+					'overseas.incentiveTaxOption',
+					parsedData.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
+				)
+
+				console.log('폼 필드 업데이트 완료')
+			}
+		} catch (error) {
+			console.error('이전 데이터 로드 실패:', error)
+		}
+	}, [setValue])
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 	const dropdownRef = useRef(null)
+
+	// 이전 데이터가 있는 경우 드롭다운 선택 상태 업데이트
 
 	// 토글 옵션들
 	const applyTaxOption = [

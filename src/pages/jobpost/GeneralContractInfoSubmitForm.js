@@ -35,6 +35,21 @@ const GeneralContractInfoSubmitForm = forwardRef(({ onValidationChange, isOverse
 	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 	const dropdownRef = useRef(null)
 
+	// 이전 데이터가 있는 경우 드롭다운 선택 상태 업데이트
+	useEffect(() => {
+		const previousData = sessionStorage.getItem('GeneralContractPreviousData')
+		if (previousData) {
+			try {
+				const parsedData = JSON.parse(previousData)
+				if (parsedData.overseasSupport !== undefined && parsedData.overseasTour === true) {
+					setIsDropdownItemSelected(true)
+				}
+			} catch (error) {
+				console.error('이전 데이터 파싱 실패:', error)
+			}
+		}
+	}, [])
+
 	// 토글 옵션들
 	const applyTaxOption = [
 		{ value: 'exclude', label: '세전' },
