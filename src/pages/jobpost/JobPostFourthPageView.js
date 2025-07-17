@@ -63,9 +63,10 @@ const JobPostFourthPageView = () => {
 		} else if (dataFromThirdPage.contractType === 'period-no-tour-last-half') {
 			contractStartDate = new Date()
 			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
-		}
-
-		if (dataFromThirdPage.selectedToursData && dataFromThirdPage.selectedToursData.length > 0) {
+		} else if (
+			dataFromThirdPage.selectedToursData &&
+			dataFromThirdPage.selectedToursData.length > 0
+		) {
 			console.log('대회선택됨')
 			contractStartDate = new Date(dataFromThirdPage.selectedToursData[0].startDate)
 			contractEndDate = new Date(
