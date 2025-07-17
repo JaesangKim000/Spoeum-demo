@@ -626,7 +626,7 @@ const OnboardingNext = () => {
 											JSON.stringify(localFormData),
 										)
 									}}>
-									완료
+									다음
 								</button>
 							</div>
 						</div>
