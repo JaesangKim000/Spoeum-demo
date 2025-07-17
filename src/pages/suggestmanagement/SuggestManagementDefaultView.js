@@ -507,17 +507,17 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'all' ? 'active' : ''}
 							onClick={() => handleSubTabChange('all')}>
-							전체 ({receivedAllCount})
+							전체 {receivedAllCount}
 						</div>
 						<div
 							className={subSelectedTab === 'pending' ? 'active' : ''}
 							onClick={() => handleSubTabChange('pending')}>
-							대기중 ({receivedPendingCount})
+							대기중 {receivedPendingCount}
 						</div>
 						<div
 							className={subSelectedTab === 'negotiating' ? 'active' : ''}
 							onClick={() => handleSubTabChange('negotiating')}>
-							협상중 ({receivedNegotiatingCount})
+							협상중 {receivedNegotiatingCount}
 						</div>
 						<div
 							className={
@@ -550,17 +550,17 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'all' ? 'active' : ''}
 							onClick={() => handleSubTabChange('all')}>
-							전체 ({sentAllCount})
+							전체 {sentAllCount}
 						</div>
 						<div
 							className={subSelectedTab === 'pending' ? 'active' : ''}
 							onClick={() => handleSubTabChange('pending')}>
-							대기중 ({sentPendingCount})
+							대기중 {sentPendingCount}
 						</div>
 						<div
 							className={subSelectedTab === 'negotiating' ? 'active' : ''}
 							onClick={() => handleSubTabChange('negotiating')}>
-							협상중 ({sentNegotiatingCount})
+							협상중 {sentNegotiatingCount}
 						</div>
 						<div
 							className={
@@ -578,7 +578,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									<path
 										d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
 										stroke="#A0A0A0"
-										fill="none"
+										fill="white"
 										strokeLinecap="round"
 										strokeLinejoin="round"
 									/>
@@ -593,7 +593,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						<div
 							className={subSelectedTab === 'all' ? 'active' : ''}
 							onClick={() => handleSubTabChange('all')}>
-							전체 ({pastAllCount})
+							전체 {pastAllCount}
 						</div>
 						<div
 							className={
@@ -611,7 +611,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									<path
 										d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
 										stroke="#A0A0A0"
-										fill="none"
+										fill="white"
 										strokeLinecap="round"
 										strokeLinejoin="round"
 									/>
@@ -648,9 +648,20 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												</div>
 											)}
 											{item.offer.post_id === null ? (
-												<div>직접 제안자</div>
+												<div className='suggest_type direct_suggest'>
+													<div>직접 제안자</div>
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
+												
 											) : (
-												<div>공고 제안자</div>
+												<div className='suggest_type'>
+													<div>공고 제안자</div> 
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
 											)}
 										</div>
 										<div className="contract-item-header-back">
@@ -662,16 +673,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													<div>협상 중</div>
 												)}
 												{item.offer.contract_status === 'REFUSE' && (
-													<div>거절됨</div>
+													<div className='refused'>거절된 제안</div>
 												)}
 												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
 												)}
 												{item.offer.contract_status === 'ACCEPT' && (
 													<div>수락됨</div>
-												)}
-												{item.offer.contract_status === 'COMPLETE' && (
-													<div>완료됨</div>
 												)}
 											</div>
 											{selectedTab !== 'past' && (
@@ -698,7 +706,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 									</div>
-									<div>프로필 상세</div>
+									<div className='detailed-profile-link'>프로필 상세</div>
 									<div className="contract-item-body">
 										<div>
 											{item.user?.profile_type && (
@@ -740,7 +748,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											{(item.user?.user_type === 'tourCaddie' ||
 												item.user?.user_type === 'houseCaddie') && (
-												<div>캐디 / {item.user?.name}</div>
+												<div className='suggester_information'>캐디 / {item.user?.name}</div>
 											)}
 											<div className="tour-information">
 												<div>
@@ -816,7 +824,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													)}
 												</div>
 												<div>
-													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 												</div>
 											</React.Fragment>
 										)}
@@ -832,7 +840,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -848,7 +856,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+														{item.TermContract.salaryAmountForPeriod.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -879,9 +887,20 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												</div>
 											)}
 											{item.offer.post_id === null ? (
-												<div>직접 제안자</div>
+												<div className='suggest_type direct_suggest'>
+													<div>직접 제안자</div>
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
+												
 											) : (
-												<div>공고 제안자</div>
+												<div className='suggest_type'>
+													<div>공고 제안자</div> 
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
 											)}
 										</div>
 										<div className="contract-item-header-back">
@@ -893,16 +912,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													<div>협상 중</div>
 												)}
 												{item.offer.contract_status === 'REFUSE' && (
-													<div>거절됨</div>
+													<div className='refused'>거절된 제안</div>
 												)}
 												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
 												)}
 												{item.offer.contract_status === 'ACCEPT' && (
 													<div>수락됨</div>
-												)}
-												{item.offer.contract_status === 'COMPLETE' && (
-													<div>완료됨</div>
 												)}
 											</div>
 											{selectedTab !== 'past' && (
@@ -929,7 +945,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											)}
 										</div>
 									</div>
-									<div>프로필 상세</div>
+									<div className='detailed-profile-link'>프로필 상세</div>
 									<div className="contract-item-body">
 										<div>
 											{item.targetUser?.profile_type && (
@@ -971,7 +987,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											{(item.targetUser?.user_type === 'tourCaddie' ||
 												item.targetUser?.user_type === 'houseCaddie') && (
-												<div>캐디 / {item.targetUser?.name}</div>
+												<div className='suggester_information'>캐디 / {item.targetUser?.name}</div>
 											)}
 											<div className="tour-information">
 												<div>
@@ -1047,7 +1063,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													)}
 												</div>
 												<div>
-													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 												</div>
 											</React.Fragment>
 										)}
@@ -1063,7 +1079,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -1079,7 +1095,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+														{item.TermContract.salaryAmountForPeriod.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -1110,21 +1126,29 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												</div>
 											)}
 											{item.offer.post_id === null ? (
-												<div>직접 제안자</div>
+												<div className='suggest_type direct_suggest'>
+													<div>직접 제안자</div>
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
+												
 											) : (
-												<div>공고 제안자</div>
+												<div className='suggest_type'>
+													<div>공고 제안자</div> 
+													<svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path fill-rule="evenodd" clip-rule="evenodd" d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z" fill="white"/>
+													</svg>
+												</div>
 											)}
 										</div>
 										<div className="contract-item-header-back">
 											<div>
 												{item.offer.contract_status === 'REFUSE' && (
-													<div>거절됨</div>
+													<div className='refused'>거절된 제안</div>
 												)}
 												{item.offer.contract_status === 'CANCEL' && (
 													<div>취소됨</div>
-												)}
-												{item.offer.contract_status === 'COMPLETE' && (
-													<div>완료됨</div>
 												)}
 												{item.offer.contract_status === 'OUTDATED' && (
 													<div>기간 만료</div>
@@ -1152,7 +1176,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 									</div>
-									<div>프로필 상세</div>
+									<div className='detailed-profile-link'>프로필 상세</div>
 									<div className="contract-item-body">
 										<div>
 											{selectedTab === 'received' &&
@@ -1279,7 +1303,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												))}
 										</div>
 										<div>
-											<div>
+											<div className='suggester_information'>
 												{selectedTab === 'received' &&
 													`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`}
 												{selectedTab === 'sent' &&
@@ -1363,7 +1387,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													)}
 												</div>
 												<div>
-													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 												</div>
 											</React.Fragment>
 										)}
@@ -1379,7 +1403,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -1395,7 +1419,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+														{item.TermContract.salaryAmountForPeriod.toLocaleString() + ' 원'}
 													</div>
 												</React.Fragment>
 											)}
@@ -1408,11 +1432,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					<div className="no-contracts-message">
 						{selectedTab === 'received' && (
 							<div className="no-contract-container">
-								<div>받은 제안이 아직 없어요.</div>
-								<div>
+								<div className='no_contract_title'>받은 제안이 아직 없어요.</div>
+								<div className='no-contract-body'>
 									<div>
 										<div>여러 캐디 지원자를 받아보고 싶어요</div>
-										<div>
+										<div className='no_contract_body_low'>
 											<div>
 												<svg
 													width="13"
@@ -1435,7 +1459,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									</div>
 									<div>
 										<div>직접 캐디에게 제안하고 싶어요</div>
-										<div>
+										<div className='find_member'>
 											<div>
 												<svg
 													width="13"
@@ -1459,11 +1483,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						)}
 						{selectedTab === 'sent' && (
 							<div className="no-contract-container">
-								<div>받은 제안이 아직 없어요.</div>
-								<div>
+								<div className='no_contract_title'>보낸 제안이 아직 없어요.</div>
+								<div className='no-contract-body'>
 									<div>
 										<div>여러 캐디 지원자를 받아보고 싶어요</div>
-										<div>
+										<div className='no_contract_body_low'>
 											<div>
 												<svg
 													width="13"
@@ -1486,7 +1510,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									</div>
 									<div>
 										<div>직접 캐디에게 제안하고 싶어요</div>
-										<div>
+										<div className='find_member'>
 											<div>
 												<svg
 													width="13"
@@ -1510,11 +1534,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						)}
 						{selectedTab === 'past' && (
 							<div className="no-contract-container">
-								<div>지난 내역이 아직 없어요.</div>
-								<div>
+								<div className='no_contract_title'>지난 내역이 아직 없어요.</div>
+								<div className='no-contract-body'>
 									<div>
 										<div>여러 캐디 지원자를 받아보고 싶어요</div>
-										<div>
+										<div className='no_contract_body_low'>
 											<div>
 												<svg
 													width="13"
@@ -1537,7 +1561,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									</div>
 									<div>
 										<div>직접 캐디에게 제안하고 싶어요</div>
-										<div>
+										<div className='find_member'>
 											<div>
 												<svg
 													width="13"
@@ -1567,7 +1591,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				<div className="pagination">
 					{/* 이전 페이지 그룹 버튼 */}
 					{currentPageGroupStart !== 1 && ( // currentPageGroupStart가 1이 아닐 때만 보임
-						<button onClick={goToPrevPageGroup}>
+						<button className='previous_button' onClick={goToPrevPageGroup}>
 							<svg
 								width="10"
 								height="10"
@@ -1603,7 +1627,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 					{/* 다음 페이지 그룹 버튼 */}
 					{currentPageGroupStart + pageGroupSize - 1 < totalPages && ( // 마지막 페이지 그룹이 아닐 때만 보임
-						<button onClick={goToNextPageGroup}>
+						<button className='next_button' onClick={goToNextPageGroup}>
 							<svg
 								width="10"
 								height="10"

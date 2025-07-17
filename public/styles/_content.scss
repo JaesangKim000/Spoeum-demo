@@ -4143,6 +4143,8 @@
 .suggest-management-default-container {
 	width: 520px;
 	margin: auto;
+	margin-top: 48px;
+	margin-bottom: 48px;
 
 	.title {
 		display: flex;
@@ -4186,9 +4188,20 @@
 		margin-top: 8px;
 	}
 
+	.contract-item {
+		border: 1px solid #ECECEC;
+		margin-bottom: 8px;
+		border-radius: 4px;
+	}
+
+	.contract-item > div {
+		padding: 10px;
+	}
+
 	.contract-item-category {
 		display: flex;
 		gap: 4px;
+		margin-bottom: 8px;
 	}
 
 	.contract-item-category > div {
@@ -4216,16 +4229,36 @@
 	.contract-item-header {
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1px solid #ECECEC;
 	}
 
 	.contract-item-header-detail {
 		display: flex;
+		margin-bottom: 5px;
+		align-items: center;
 	}
 
 	.contract-item-header-detail .visited_icon {
 		position: relative;
+		left: 2px;
 		bottom: 7px;
 	}
+
+	.contract-item-header-detail div:first-child {
+		font-size: 12px;
+		font-weight: 500;
+		color: #A0A0A0;
+	} 
+
+	.contract-item-header-detail div:last-child {
+		margin-left: 12px;
+		font-size: 10px;
+		padding: 4px;
+		background-color: #085E4B;
+		color: white;
+		border-radius: 4px;
+	} 
 
 	.contract-item-header-back {
 		display: flex;
@@ -4233,10 +4266,42 @@
 		gap: 5px;
 	}
 
+	.contract-item-header-back div:first-child div {
+		color: #7D7D7D;
+		font-size: 11px;
+		font-weight: 500;
+		padding-top: 4px;
+		padding-bottom: 4px;
+		padding-left: 6px;
+		padding-right: 6px;
+		background-color: #F2F2F2;
+		border-radius: 100px;
+	}
+
+	.detailed-profile-link {
+		font-size: 11px;
+		font-weight: 500;
+		color: #7D7D7D;
+		text-decoration: underline;
+		text-underline-offset: 1.5px;
+	}
+
 	.contract-item-body {
 		display: flex;
 		align-items: center;
 		gap: 5px;
+		margin-top: 3px;
+		margin-bottom: 3px;
+	}
+
+	.contract-item-body > div:first-child {
+		background-color: #ECECEC;
+		border-radius: 8px;
+	}
+
+	.suggester_information {
+		font-size: 14px;
+		font-weight: 600;
 	}
 
 	.contract-item-body > div:last-child {
@@ -4244,6 +4309,9 @@
 	}
 
 	.tour-information {
+		font-size: 12px;
+		font-weight: 600;
+		color: #085E4B;
 		display: flex;
 	}
 
@@ -4254,11 +4322,121 @@
 
 	.contract-item-footer {
 		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.contract-item-footer > div {
+		font-size: 12px;
+		font-weight: 600;
+		padding: 6px;
+		background-color: #F2F2F2;
+		border: 1px solid #E4E4E4;
+		border-radius: 4px;
 	}
 
 	.pagination {
 		display: flex;
 		justify-content: center;
 		gap: 8px;
+	}
+
+	.pagination > button {
+		border: none;
+		background-color: #F2F2F2;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: 500;
+		color: #C9C9C9;
+	}
+
+	.pagination .active {
+		background-color: black;
+		color: white;
+	}
+
+	.previous_button {
+		background-color: white !important;
+		border: 1px solid #C9C9C9 !important;
+	}
+
+	.next_button {
+		background-color: white !important;
+		border: 1px solid #C9C9C9 !important;
+	}
+
+	.no-contract-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		border: 1px solid #ECECEC;
+		background-color: #FBFBFB;
+		min-height: 366px;
+	}
+
+	.no_contract_title {
+		text-align: center;
+		font-size: 14px;
+		font-weight: 500;
+		margin-bottom: 6px;
+		color: #A0A0A0;
+	}
+
+	.refused {
+		background-color: #FF6666 !important;
+		color: white !important;
+	}
+
+	.suggest_type {
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
+	
+	.suggest_type div {
+		color: white !important;
+	}
+
+	.no-contract-body {
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.no-contract-body > div:first-child {
+		padding-top: 12px;
+		padding-bottom: 12px;
+		padding-left: 16px;
+		padding-right: 16px;
+
+		background-color: #085E4B;
+		color: white;
+		border-radius: 4px;
+	}
+
+	.no-contract-body > div:last-child {
+		padding-top: 12px;
+		padding-bottom: 12px;
+		padding-left: 16px;
+		padding-right: 16px;
+
+		background-color: black;
+		color: white;
+		border-radius: 4px;
+	}
+
+	.no-contract-body > div > div:first-child {
+		opacity: 0.8;
+		font-size: 12px;
+	}
+
+	.no_contract_body_low, .find_member {
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.direct_suggest {
+		background-color: #C5995C !important;
 	}
 }
