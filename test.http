@@ -1,0 +1,11 @@
+POST https://www.spoeum.com:3095/api/users/niceapi/token/
+
+
+###
+POST http://localhost:3095/api/users/niceapi/decrypt 
+Content-Type: application/json
+
+{
+  "tokenVersionId": "20250708151613B7-NC38CC624-84AGF-E7AH145AG3",
+  "encData": "j7ZAdkBJyB5U9X4JGjfNhocv2+Nxyv1nlUUFNzLVTHG0ZSxttM+srBFnHpEqcI3gvDux/HimjbALLRkCtZ7RnyEu48xxRtnC6NX/uSb02sUOF5MpasIw6xPF4pubvcVrWBf0HoLMzQtne0huRKSsbqPZKf9MuHGbB/gWLBH6/RwePem19eNxoVtRz44GkZOkV4zFNl2kGcrnu07KOPTib1Jt5pMsqExDH+1wnQXCGl+8MrI2S9cuwMz/SjL7qJjgJqpU7dbZIXMUTxiecQu7GhPYYD66GaZfuUQ/rbgyhpLwM/XTneAho6EGn8UaNmDhyLBsgbQiyley05Of7hsJB0SIc6t+0wTW4sT40g6FU0lGQoNpI0Z1douTEnkzVvhQ+D+fhiBeoNtpcwFfIkgFheP8H249oKpv7gCKX5C7/IYn56+Y6PLR5ezxI9OER6/77n1CoihWOr61ls7YO4MWaYhKSLk9EtvY8FkLVo8kpm3TaCKsCXTYoKyxwDGK03RhQ8rFvEwl3uO+IzU0MExSbuORR7OJSMpxtnhqVyWsNLQ="
+}

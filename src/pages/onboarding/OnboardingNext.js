@@ -144,6 +144,31 @@ const OnboardingNext = () => {
 				overseasSupport: null,
 			},
 		},
+		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
+		defaultValues: {
+			preferWhere: 'local',
+			local: {
+				applyTax: 'before',
+				payPeriod: 'week',
+				cutPass: '',
+				cutOut: '',
+				incentiveOption: '',
+				incentiveSettings: [],
+				sponsorCap: true,
+				jejudo: true,
+				jejudoMoney: '',
+			},
+			global: {
+				applyTax: 'before',
+				payPeriod: 'week',
+				cutPass: '',
+				cutOut: '',
+				incentiveOption: '',
+				incentiveSettings: [],
+				sponsorCap: true,
+				overseasSupport: null,
+			},
+		},
 	})
 
 	const preferWhere = watch('preferWhere')
@@ -231,7 +256,6 @@ const OnboardingNext = () => {
 	// 해외 매치 모달에서 확인 버튼 클릭 시 제출
 	const handleOverseasMatchSubmit = () => {
 		const currentData = getValues()
-		setIsGlobalSkipped(true)
 		const skipData = { ...currentData, _isGlobalSkipped: true }
 		onSubmit(skipData)
 		setIsOverseasMatchModalOpen(false)
@@ -305,7 +329,7 @@ const OnboardingNext = () => {
 						: 'displayed',
 			incentives: transformedData.local.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액 , 상금 실수령액 선택 조건
@@ -338,7 +362,7 @@ const OnboardingNext = () => {
 						: 'displayed',
 			incentives: transformedData.global.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액, 상금 실수령액 선택 조건
@@ -350,6 +374,13 @@ const OnboardingNext = () => {
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
 			contract: {},
+		}
+		if (!isLocalSkipped && !isGlobalSkipped) {
+			dataReadyToSubmit.region = 'BOTH'
+		} else if (!isLocalSkipped) {
+			dataReadyToSubmit.region = 'DOMESTIC'
+		} else if (!isGlobalSkipped) {
+			dataReadyToSubmit.region = 'INTERNATIONAL'
 		}
 
 		// 로컬을 스킵하지 않았다면 국내 계약 데이터 추가
@@ -804,7 +835,7 @@ const OnboardingNext = () => {
 									} else {
 										// 해외 투어가 없는 경우 바로 제출
 										const currentData = getValues()
-										setIsGlobalSkipped(true)
+										// setIsGlobalSkipped(true)
 										const skipData = { ...currentData, _isGlobalSkipped: true }
 										onSubmit(skipData)
 									}

@@ -16,6 +16,7 @@ export const MainSidebar = ({ ...props }) => {
 	if (pathname !== '/landing') {
 		return null
 	}
+
 	return (
 		<div className={styles.sidebar}>
 			<div className={styles.profileBox}>
