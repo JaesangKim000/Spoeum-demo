@@ -479,7 +479,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 	return (
 		<div className="suggest-management-default-container">
-			<div className="title">제안 관리</div>
+			<div className="title">
+				<div>제안 관리</div>
+				<div>관심있는 인재에게 제안을 보내고 받아보세요!</div>
+			</div>
 			<div className="user-select-type">
 				<div
 					className={selectedTab === 'received' ? 'active' : ''}
@@ -532,7 +535,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 									<path
 										d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
 										stroke="#A0A0A0"
-										fill="none"
+										fill="white"
 										strokeLinecap="round"
 										strokeLinejoin="round"
 									/>
@@ -802,18 +805,41 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													: '(' + item.tourLength + '개 대회' + ')'}
 											</div>
 										)}
-										{item.offer.weekly_salary !== undefined &&
-										item.offer.weekly_salary !== null &&
-										item.offer.weekly_salary !== 0 ? (
-											<>
-												<div>주급</div>
-												<div>{item.offer.weekly_salary}</div>
-											</>
-										) : (
-											<>
-												<div>일시불제</div>
-												<div>{item.offer.weekly_salary_f}</div>
-											</>
+										{item.domesticContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.domesticContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.overseasContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract === null && (
+											<React.Fragment>
+												<div>
+													{item.TermContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+												</div>
+											</React.Fragment>
 										)}
 									</div>
 								</div>
@@ -999,18 +1025,41 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													: '(' + item.tourLength + '개 대회' + ')'}
 											</div>
 										)}
-										{item.offer.weekly_salary !== undefined &&
-										item.offer.weekly_salary !== null &&
-										item.offer.weekly_salary !== 0 ? (
-											<>
-												<div>주급</div>
-												<div>{item.offer.weekly_salary}</div>
-											</>
-										) : (
-											<>
-												<div>일시불제</div>
-												<div>{item.offer.weekly_salary_f}</div>
-											</>
+										{item.domesticContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.domesticContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.overseasContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract === null && (
+											<React.Fragment>
+												<div>
+													{item.TermContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+												</div>
+											</React.Fragment>
 										)}
 									</div>
 								</div>
@@ -1281,18 +1330,41 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													: '(' + item.tourLength + '개 대회' + ')'}
 											</div>
 										)}
-										{item.offer.weekly_salary !== undefined &&
-										item.offer.weekly_salary !== null &&
-										item.offer.weekly_salary !== 0 ? (
-											<>
-												<div>주급</div>
-												<div>{item.offer.weekly_salary}</div>
-											</>
-										) : (
-											<>
-												<div>일시불제</div>
-												<div>{item.offer.weekly_salary_f}</div>
-											</>
+										{item.domesticContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.domesticContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract !== null && (
+											<React.Fragment>
+												<div>
+													{item.overseasContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+												</div>
+											</React.Fragment>
+										)}
+										{item.domesticContract === null && item.overseasContract === null && (
+											<React.Fragment>
+												<div>
+													{item.TermContract.payrollCycles === 'weekly' ? (
+														<div>주급</div>
+													) : <div>일시불제</div>}
+												</div>
+												<div>
+													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+												</div>
+											</React.Fragment>
 										)}
 									</div>
 								</div>
@@ -1460,22 +1532,29 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 			{totalPages > 1 && (
 				<div className="pagination">
-					<button onClick={goToPrevPageGroup} disabled={currentPageGroupStart === 1}>
-						&lt;&lt;
-					</button>
+					{/* 이전 페이지 그룹 버튼 */}
+					{currentPageGroupStart !== 1 && ( // currentPageGroupStart가 1이 아닐 때만 보임
+						<button onClick={goToPrevPageGroup}>
+							&lt;&lt;
+						</button>
+					)}
+
 					{pageNumbers.map((number) => (
 						<button
 							key={number}
 							onClick={() => paginate(number)}
-							className={currentPage === number ? 'active' : ''}>
+							className={currentPage === number ? 'active' : ''}
+						>
 							{number}
 						</button>
 					))}
-					<button
-						onClick={goToNextPageGroup}
-						disabled={currentPageGroupStart + pageGroupSize - 1 >= totalPages}>
-						&gt;&gt;
-					</button>
+
+					{/* 다음 페이지 그룹 버튼 */}
+					{currentPageGroupStart + pageGroupSize - 1 < totalPages && ( // 마지막 페이지 그룹이 아닐 때만 보임
+						<button onClick={goToNextPageGroup}>
+							&gt;&gt;
+						</button>
+					)}
 				</div>
 			)}
 		</div>
