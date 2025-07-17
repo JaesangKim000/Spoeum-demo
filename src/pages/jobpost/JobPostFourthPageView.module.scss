@@ -183,3 +183,27 @@
 	color: white;
 	border: none;
 }
+
+.successMessage {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 9999;
+	width: 296px;
+	height: 42px;
+	background-color: #e6f9f1;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-right: 16px;
+	padding-left: 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 100%;
+	color: #1bbf83;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

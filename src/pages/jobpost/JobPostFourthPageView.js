@@ -14,6 +14,7 @@ const JobPostFourthPageView = () => {
 	const [jobPostBrief, setJobPostBrief] = useState('')
 	const [isNextButtonAvailable, setIsNextButtonAvailable] = useState(false)
 	const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false)
+	const [isSuccessMessageOpen, setIsSuccessMessageOpen] = useState(false)
 
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
@@ -186,12 +187,16 @@ const JobPostFourthPageView = () => {
 			const response = await axios.post(`${API_ENDPOINT}/job-post`, dataForSendingServer)
 			console.log('response:', response)
 			if (response.status >= 200 && response.status < 300) {
-				navigate('/jobpost/fifth')
+				setIsSuccessMessageOpen(true)
+				setTimeout(() => {
+					setIsSuccessMessageOpen(false)
+				}, 3000)
 			} else {
 				alert('공고 작성에 실패했습니다.')
 			}
 		} catch (error) {
 			console.error('Error:', error)
+			alert('공고 작성에 실패했습니다.')
 		}
 	}
 	return (
@@ -227,6 +232,11 @@ const JobPostFourthPageView = () => {
 						}}
 					/>
 					<div className={styles.writeJobLabel}>간략소개</div>
+					{isSuccessMessageOpen && (
+						<div className={styles.successMessage}>
+							<span>공고가 등록이 완료되었어요!</span>
+						</div>
+					)}
 					<textarea
 						name="jobPostBrief"
 						className={styles.writeJobBriefInput}
