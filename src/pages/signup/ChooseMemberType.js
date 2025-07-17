@@ -52,6 +52,11 @@ const ChooseMemberType = () => {
 							</span>
 						</button>
 					</div>
+					<img
+						src={'/images/member-cover.png'}
+						alt="회원가입 유형 선택"
+						style={{ width: '100%' }}
+					/>
 					<h1 className={styles.title}>회원가입 유형 선택</h1>
 				</div>
 
