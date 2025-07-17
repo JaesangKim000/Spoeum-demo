@@ -231,7 +231,6 @@ const OnboardingNext = () => {
 	// 해외 매치 모달에서 확인 버튼 클릭 시 제출
 	const handleOverseasMatchSubmit = () => {
 		const currentData = getValues()
-		setIsGlobalSkipped(true)
 		const skipData = { ...currentData, _isGlobalSkipped: true }
 		onSubmit(skipData)
 		setIsOverseasMatchModalOpen(false)
@@ -811,7 +810,7 @@ const OnboardingNext = () => {
 									} else {
 										// 해외 투어가 없는 경우 바로 제출
 										const currentData = getValues()
-										setIsGlobalSkipped(true)
+										// setIsGlobalSkipped(true)
 										const skipData = { ...currentData, _isGlobalSkipped: true }
 										onSubmit(skipData)
 									}
