@@ -128,7 +128,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 
 			<div className="process-selector">
 				<Link
-					to="/onboarding/next"
+					to="/onboarding/contract-info"
 					state={{ selectedTourIds: [] }}
 					className={`skip ${noToursForSelectedGender ? 'disabled-skip' : ''}`}
 					onClick={(e) => {
@@ -139,7 +139,7 @@ export const OnboardDefaultView = ({ API_ENDPOINT, ...props }) => {
 					Skip
 				</Link>
 				<Link
-					to="/onboarding/next"
+					to="/onboarding/contract-info"
 					className={`next ${isNextButtonDisabled ? 'disabled-next' : ''}`}
 					onClick={(e) => {
 						if (isNextButtonDisabled) {
