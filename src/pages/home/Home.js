@@ -17,7 +17,8 @@ export const Home = ({ ...props }) => {
 	const [selectedTours, setSelectedTours] = useState([])
 	const today = dayjs().format('YYYY-MM-DD')
 	console.log('auth:', auth)
-	const userId = '83c5182e-2a4d-499e-b530-e19ee6528eb9'
+	const userId = auth.user?.id
+	console.log('userid: ', userId)
 	const eventsArray = []
 	return (
 		<div className={styles.homeviewWrapper}>

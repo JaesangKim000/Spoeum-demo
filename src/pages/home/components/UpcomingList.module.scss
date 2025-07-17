@@ -59,16 +59,13 @@
 	border: 1px solid #ccc;
 	background-color: #fff;
 
-	&.completed {
+	&.completed,
+	&.pending {
 		color: gray;
 		border-color: #ccc;
 	}
 	&.recruiting {
 		color: green;
 		border: none;
-	}
-	&.pending {
-		color: #333;
-		border-color: #333;
 	}
 }

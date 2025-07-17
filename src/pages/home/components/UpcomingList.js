@@ -7,54 +7,67 @@ export const UpcomingList = ({ userId }) => {
 	const [selectedTours, setSelectedTours] = useState([])
 	const [tours, setTours] = useState([])
 	useEffect(() => {
-		setSelectedTours([
-			{
-				id: 1,
-				name: 'Justin Timberlake Shriners Hospitals for Children Open Open Open',
-				started_at: '2025.11.17',
-				ended_at: '2025.11.22',
-				location: '이름이길고긴도시이름, 이름이길고긴나라이름',
-				status: 'completed',
-				label: '계약완료 ✓',
-			},
-			{
-				id: 2,
-				name: '더퍼스트 인비테이셔널 presented by DGL',
-				started_at: '2025.11.17',
-				ended_at: '2025.11.22',
-				location: 'therecouldbealongcityname, longcountryname',
-				status: 'recruiting',
-				label: '인재탐색 >',
-			},
-			{
-				id: 2,
-				name: '더퍼스트 인비테이셔널 presented by DGL',
-				started_at: '2025.11.17',
-				ended_at: '2025.11.22',
-				location: 'therecouldbealongcityname, longcountryname',
-				status: 'recruiting',
-				label: '인재탐색 >',
-			},
-			{
-				id: 2,
-				name: '더퍼스트 인비테이셔널 presented by DGL',
-				started_at: '2025.11.17',
-				ended_at: '2025.11.22',
-				location: 'therecouldbealongcityname, longcountryname',
-				status: 'recruiting',
-				label: '인재탐색 >',
-			},
-			{
-				id: 2,
-				name: '더퍼스트 인비테이셔널 presented by DGL',
-				started_at: '2025.11.17',
-				ended_at: '2025.11.22',
-				location: 'therecouldbealongcityname, longcountryname',
-				status: 'recruiting',
-				label: '인재탐색 >',
-			},
-		])
-		Array.isArray(setSelectedTours(fetchSelectedTours(userId)))
+		const loadSelectedTours = async () => {
+			try {
+				const ids = await fetchSelectedTours(userId)
+				console.log('ids: ', ids)
+				if (Array.isArray(ids) && ids.length > 0) {
+					setSelectedTours(ids)
+				} else {
+					setSelectedTours([
+						{
+							id: 1,
+							name: 'Justin Timberlake Shriners Hospitals for Children Open Open Open',
+							started_at: '2025.11.17',
+							ended_at: '2025.11.22',
+							region: 'LONDON',
+							status: 'completed',
+							label: '계약완료 ✓',
+						},
+						{
+							id: 2,
+							name: '더퍼스트 인비테이셔널 presented by DGL',
+							started_at: '2025.11.17',
+							ended_at: '2025.11.22',
+							region: 'DOMESTIC',
+							status: 'recruiting',
+							label: '인재탐색 >',
+						},
+						{
+							id: 2,
+							name: '더퍼스트 인비테이셔널 presented by DGL',
+							started_at: '2025.11.17',
+							ended_at: '2025.11.22',
+							region: 'DOMESTIC',
+							status: 'recruiting',
+							label: '인재탐색 >',
+						},
+						{
+							id: 2,
+							name: '더퍼스트 인비테이셔널 presented by DGL',
+							started_at: '2025.11.17',
+							ended_at: '2025.11.22',
+							region: 'DOMESTIC',
+							status: 'recruiting',
+							label: '인재탐색 >',
+						},
+						{
+							id: 2,
+							name: '더퍼스트 인비테이셔널 presented by DGL',
+							started_at: '2025.11.17',
+							ended_at: '2025.11.22',
+							region: 'DOMESTIC',
+							status: 'pending',
+							label: '계약대기',
+						},
+					])
+				}
+			} catch (err) {
+				console.error('fetchSelectedTours error: ', err)
+				setSelectedTours([])
+			}
+		}
+		loadSelectedTours()
 	}, [])
 
 	return (
@@ -67,11 +80,12 @@ export const UpcomingList = ({ userId }) => {
 							<div className={styles.tournamentContent}>
 								<div className={styles.tournamentName}>{t.name}</div>
 								<div className={styles.tournamentDateLocation}>
-									{t.started_at}~{t.ended_at} / {t.location}
+									{t.started_at.slice(0, 10)}~{t.ended_at.slice(0, 10)} /{' '}
+									{t.region === 'DOMESTIC' ? '국내' : t.region}
 								</div>
 							</div>
 							<div className={styles.action}>
-								<button className={`${styles.status} ${t.status}`}>
+								<button className={`${styles.status} ${styles[t.status]}`}>
 									{t.label}
 								</button>
 							</div>
