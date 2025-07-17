@@ -351,6 +351,13 @@ const OnboardingNext = () => {
 			// 컷통과 금액, 컷 패스 금액 누락
 			contract: {},
 		}
+		if (!isLocalSkipped && !isGlobalSkipped) {
+			dataReadyToSubmit.region = 'BOTH'
+		} else if (!isLocalSkipped) {
+			dataReadyToSubmit.region = 'DOMESTIC'
+		} else if (!isGlobalSkipped) {
+			dataReadyToSubmit.region = 'INTERNATIONAL'
+		}
 
 		// 로컬을 스킵하지 않았다면 국내 계약 데이터 추가
 		if (!isLocalSkipped) {
