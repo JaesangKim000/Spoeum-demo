@@ -19,6 +19,10 @@ const truncateText = (text, maxLength) => {
 	return str
 }
 
+const saveOfferIdInSessionStorage = (offerId) => {
+	sessionStorage.setItem('suggestManagementTargetOfferId', offerId)
+}
+
 // 오늘 날짜를 YYYY-MM-DD 형식으로 가져오는 헬퍼 함수
 const getTodayDateString = () => {
 	const today = new Date()
@@ -786,7 +790,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											<Link
 												to={'/'}
-												onClick={() => renewIsVisited(item.offer.id)}>
+												onClick={() => {
+													renewIsVisited(item.offer.id)
+													saveOfferIdInSessionStorage(item.offer.id)
+												}}>
 												<svg
 													width="6"
 													height="11"
@@ -1049,7 +1056,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											<Link
 												to={'/'}
-												onClick={() => renewIsVisited(item.offer.id)}>
+												onClick={() => {
+													renewIsVisited(item.offer.id)
+													saveOfferIdInSessionStorage(item.offer.id)
+												}}>
 												<svg
 													width="6"
 													height="11"
@@ -1395,7 +1405,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										<div>
 											<Link
 												to={'/'}
-												onClick={() => renewIsVisited(item.offer.id)}>
+												onClick={() => {
+													renewIsVisited(item.offer.id)
+													saveOfferIdInSessionStorage(item.offer.id)
+												}}>
 												<svg
 													width="6"
 													height="11"
