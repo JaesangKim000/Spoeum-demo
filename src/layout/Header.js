@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 

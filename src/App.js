@@ -71,6 +71,8 @@ import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
 import ChooseMemberType from './pages/signup/ChooseMemberType'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
+import { Home } from './pages/home/Home'
+import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -106,7 +108,9 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-
+					<Route path="/home" element={<Home />} />
+					<Route path="/search/talent" element={<SearchTalent />} />
+					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route
 						path="/test/JobPostFirstPageView"
 						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}

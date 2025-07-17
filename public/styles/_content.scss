@@ -3020,18 +3020,7 @@
 	margin: auto;
 	padding-top: 20px;
 	padding-bottom: 20px;
-	width: 360px;
-	margin: auto;
-	padding-top: 20px;
-	padding-bottom: 20px;
 
-	.header-image-container {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
 	.header-image-container {
 		position: relative;
 		display: flex;
@@ -3049,22 +3038,7 @@
 		justify-content: center;
 		align-items: center;
 	}
-	.profile-image-container {
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		border: 1px solid black;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
 
-	.profile-image {
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		object-fit: cover;
-	}
 	.profile-image {
 		width: 80px;
 		height: 80px;
@@ -3608,7 +3582,7 @@
 			width: 100%;
 
 			&:hover {
-				background-color: #0056b3;
+				background-color: #666;
 			}
 		}
 	}
