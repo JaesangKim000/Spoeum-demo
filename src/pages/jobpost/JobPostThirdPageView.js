@@ -51,15 +51,21 @@ const JobPostThirdPageView = () => {
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
-	useEffect(async () => {
-		try {
-			const userID = authStatus.user.id
-			const resoponse = await axios.get(`${API_ENDPOINT}/users/${userID}/preferred-contract`)
-			console.log('resoponse : ', resoponse)
-		} catch (err) {
-			console.error('데이터 가져오기 실패:', err)
-			console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
+	useEffect(() => {
+		const fetchPreferredContract = async () => {
+			try {
+				const userID = authStatus.user.id
+				const response = await axios.get(
+					`${API_ENDPOINT}/users/${userID}/preferred-contract`,
+				)
+				console.log('response : ', response)
+			} catch (err) {
+				console.error('데이터 가져오기 실패:', err)
+				console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
+			}
 		}
+
+		fetchPreferredContract()
 	}, [])
 
 	useEffect(() => {
