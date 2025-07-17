@@ -3,6 +3,7 @@ import styles from './JobPostFourthPageView.module.scss'
 import PreviewModal from './PreviewModal'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStatus } from '../../utils'
+import axios from 'axios'
 
 const JobPostFourthPageView = () => {
 	const navigate = useNavigate()
@@ -14,6 +15,8 @@ const JobPostFourthPageView = () => {
 	const [isNextButtonAvailable, setIsNextButtonAvailable] = useState(false)
 	const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false)
 
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
 	useEffect(() => {
 		if (jobPostTitleLength > 0 && jobPostBriefLength > 0) {
 			setIsNextButtonAvailable(true)
@@ -22,7 +25,7 @@ const JobPostFourthPageView = () => {
 		}
 	}, [jobPostTitleLength, jobPostBriefLength])
 
-	const onSubmit = () => {
+	const onSubmit = async () => {
 		const dataFromThirdPageString = sessionStorage.getItem('ThirdPageData')
 		const dataFromThirdPage = dataFromThirdPageString ? JSON.parse(dataFromThirdPageString) : {}
 		console.log('dataFromThirdPage:', dataFromThirdPage)
@@ -35,9 +38,9 @@ const JobPostFourthPageView = () => {
 		const userId = authStatus.user.id
 
 		const contractType =
-			dataFromThirdPage.jobPostContractType === 'short-contract'
+			dataFromThirdPage.contractType === 'short-contract'
 				? 'single'
-				: dataFromThirdPage.jobPostContractType === 'long-contract'
+				: dataFromThirdPage.contractType === 'long-contract'
 					? 'long_term'
 					: dataFromThirdPage.periodType &&
 						  dataFromThirdPage.periodType.includes('last') &&
@@ -83,10 +86,113 @@ const JobPostFourthPageView = () => {
 			contractType: contractType,
 			contractStartedAt: contractStartDate,
 			contractEndedAt: contractEndDate,
-			tourIds: dataFromThirdPage.selectedToursData,
+			tourIds: dataFromThirdPage.selectedToursData.map((tour) => tour.id),
+			contract: {},
+		}
+		if (
+			dataForSendingServer.contractType === 'single' ||
+			dataForSendingServer.contractType === 'long_term'
+		) {
+			if (dataFromThirdPage.isDomesticContract) {
+				const dataFromThirdPageDomesticContract = dataFromThirdPage.domesticFormData
+				const dataForSendingServerDomesticContract = {
+					isSalaryTaxIncluded:
+						dataFromThirdPageDomesticContract.applyTax === 'exclude' ? false : true,
+					payrollCycles:
+						dataFromThirdPageDomesticContract.payPeriod === 'weekly'
+							? 'weekly'
+							: 'perGame',
+					weeklySalaryCutThrough: Number(dataFromThirdPageDomesticContract.cutPass),
+					weeklySalaryCutFail: Number(dataFromThirdPageDomesticContract.cutOut),
+					jejuTournamentParticipation: dataFromThirdPageDomesticContract.isTourJejudo,
+					expenseReimbursementJeju: dataFromThirdPageDomesticContract.isTourJejudo
+						? Number(dataFromThirdPageDomesticContract.jejudoSupport)
+						: 0,
+					wearSponsoredHat: dataFromThirdPageDomesticContract.sponsorCap,
+					incentives: dataFromThirdPageDomesticContract.incentiveSettings.map(
+						(incentive) => ({
+							startRank: incentive.start,
+							endRank: incentive.end,
+							percentage: incentive.percentage,
+						}),
+					),
+					// 여기 인센티브 세금 옵션 필요
+				}
+				dataForSendingServer.contract.domesticContract =
+					dataForSendingServerDomesticContract
+			}
+			if (dataFromThirdPage.isOverseasContract) {
+				const dataFromThirdPageOverseasContract = dataFromThirdPage.overseasFormData
+				const dataForSendingServerOverseasContract = {
+					isSalaryTaxIncluded:
+						dataFromThirdPageOverseasContract.applyTax === 'exclude' ? false : true,
+					payrollCycles:
+						dataFromThirdPageOverseasContract.payPeriod === 'weekly'
+							? 'weekly'
+							: 'perGame',
+					weeklySalaryCutThrough: Number(dataFromThirdPageOverseasContract.cutPass),
+					weeklySalaryCutFail: Number(dataFromThirdPageOverseasContract.cutOut),
+					wearSponsoredHat: dataFromThirdPageOverseasContract.sponsorCap,
+					expenseReimbursement: dataFromThirdPageOverseasContract.overseasSupport,
+					incentives: dataFromThirdPageOverseasContract.incentiveSettings.map(
+						(incentive) => ({
+							startRank: incentive.start,
+							endRank: incentive.end,
+							percentage: incentive.percentage,
+						}),
+					),
+					// 여기 인센티브 세금 옵션 필요
+				}
+				dataForSendingServer.contract.overseasContract =
+					dataForSendingServerOverseasContract
+			}
+		} else {
+			const dataFromThirdPagePeriodContract = dataFromThirdPage.generalFormData
+			const dataForSendingServerPeriodContract = {
+				isSalaryTaxIncluded:
+					dataFromThirdPagePeriodContract.applyTax === 'exclude' ? false : true,
+				payrollCycles:
+					dataFromThirdPagePeriodContract.payPeriod === 'weekly' ? 'weekly' : 'perGame',
+				salaryAmountForPeriod: Number(dataFromThirdPagePeriodContract.periodSalary),
+				isOverseasIncluded: dataFromThirdPagePeriodContract.overseasTour,
+				expenseReimbursement: dataFromThirdPagePeriodContract.overseasSupport,
+				incentives: dataFromThirdPagePeriodContract.incentiveSettings.map((incentive) => ({
+					startRank: incentive.start,
+					endRank: incentive.end,
+					percentage: incentive.percentage,
+				})),
+				// 여기 인센티브 세금 옵션 필요
+				wearSponsoredHat: dataFromThirdPagePeriodContract.sponsorCap,
+			}
+			dataForSendingServer.contract.termContract = dataForSendingServerPeriodContract
+		}
+
+		if (
+			dataFromThirdPage.contractType === 'short-contract' ||
+			dataFromThirdPage.contractType === 'long-contract'
+		) {
+			if (dataFromThirdPage.isDomesticContract && dataFromThirdPage.isOverseasContract) {
+				dataForSendingServer.region = 'BOTH'
+			} else if (dataFromThirdPage.isDomesticContract) {
+				dataForSendingServer.region = 'DOMESTIC'
+			} else if (dataFromThirdPage.isOverseasContract) {
+				dataForSendingServer.region = 'INTERNATIONAL'
+			}
 		}
 
 		console.log('dataForSendingServer:', dataForSendingServer)
+
+		try {
+			const response = await axios.post(`${API_ENDPOINT}/job-post`, dataForSendingServer)
+			console.log('response:', response)
+			if (response.status >= 200 && response.status < 300) {
+				navigate('/jobpost/fifth')
+			} else {
+				alert('공고 작성에 실패했습니다.')
+			}
+		} catch (error) {
+			console.error('Error:', error)
+		}
 	}
 	return (
 		<div className={styles.jobPostFourthPageContainer}>
