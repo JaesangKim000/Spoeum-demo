@@ -113,7 +113,7 @@ const JobPostFourthPageView = () => {
 					incentives: dataFromThirdPageDomesticContract.incentiveSettings.map(
 						(incentive) => ({
 							startRank: incentive.start,
-							endRank: incentive.end,
+							endRank: incentive.end === 'CUT' ? 0 : incentive.end,
 							percentage: incentive.percentage,
 						}),
 					),
@@ -138,7 +138,7 @@ const JobPostFourthPageView = () => {
 					incentives: dataFromThirdPageOverseasContract.incentiveSettings.map(
 						(incentive) => ({
 							startRank: incentive.start,
-							endRank: incentive.end,
+							endRank: incentive.end === 'CUT' ? 0 : incentive.end,
 							percentage: incentive.percentage,
 						}),
 					),
