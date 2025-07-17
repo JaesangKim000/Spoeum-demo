@@ -808,39 +808,50 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										{item.domesticContract !== null && (
 											<React.Fragment>
 												<div>
-													{item.domesticContract.payrollCycles === 'weekly' ? (
+													{item.domesticContract.payrollCycles ===
+													'weekly' ? (
 														<div>주급</div>
-													) : <div>일시불제</div>}
+													) : (
+														<div>일시불제</div>
+													)}
 												</div>
 												<div>
 													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
 												</div>
 											</React.Fragment>
 										)}
-										{item.domesticContract === null && item.overseasContract !== null && (
-											<React.Fragment>
-												<div>
-													{item.overseasContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
-										{item.domesticContract === null && item.overseasContract === null && (
-											<React.Fragment>
-												<div>
-													{item.TermContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
+										{item.domesticContract === null &&
+											item.overseasContract !== null && (
+												<React.Fragment>
+													<div>
+														{item.overseasContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
+										{item.domesticContract === null &&
+											item.overseasContract === null && (
+												<React.Fragment>
+													<div>
+														{item.TermContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
 									</div>
 								</div>
 							)}
@@ -1028,39 +1039,50 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										{item.domesticContract !== null && (
 											<React.Fragment>
 												<div>
-													{item.domesticContract.payrollCycles === 'weekly' ? (
+													{item.domesticContract.payrollCycles ===
+													'weekly' ? (
 														<div>주급</div>
-													) : <div>일시불제</div>}
+													) : (
+														<div>일시불제</div>
+													)}
 												</div>
 												<div>
 													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
 												</div>
 											</React.Fragment>
 										)}
-										{item.domesticContract === null && item.overseasContract !== null && (
-											<React.Fragment>
-												<div>
-													{item.overseasContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
-										{item.domesticContract === null && item.overseasContract === null && (
-											<React.Fragment>
-												<div>
-													{item.TermContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
+										{item.domesticContract === null &&
+											item.overseasContract !== null && (
+												<React.Fragment>
+													<div>
+														{item.overseasContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
+										{item.domesticContract === null &&
+											item.overseasContract === null && (
+												<React.Fragment>
+													<div>
+														{item.TermContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
 									</div>
 								</div>
 							)}
@@ -1333,39 +1355,50 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										{item.domesticContract !== null && (
 											<React.Fragment>
 												<div>
-													{item.domesticContract.payrollCycles === 'weekly' ? (
+													{item.domesticContract.payrollCycles ===
+													'weekly' ? (
 														<div>주급</div>
-													) : <div>일시불제</div>}
+													) : (
+														<div>일시불제</div>
+													)}
 												</div>
 												<div>
 													{item.domesticContract.weeklySalaryCutThrough.toLocaleString()}
 												</div>
 											</React.Fragment>
 										)}
-										{item.domesticContract === null && item.overseasContract !== null && (
-											<React.Fragment>
-												<div>
-													{item.overseasContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
-										{item.domesticContract === null && item.overseasContract === null && (
-											<React.Fragment>
-												<div>
-													{item.TermContract.payrollCycles === 'weekly' ? (
-														<div>주급</div>
-													) : <div>일시불제</div>}
-												</div>
-												<div>
-													{item.TermContract.salaryAmountForPeriod.toLocaleString()}
-												</div>
-											</React.Fragment>
-										)}
+										{item.domesticContract === null &&
+											item.overseasContract !== null && (
+												<React.Fragment>
+													<div>
+														{item.overseasContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.overseasContract.weeklySalaryCutThrough.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
+										{item.domesticContract === null &&
+											item.overseasContract === null && (
+												<React.Fragment>
+													<div>
+														{item.TermContract.payrollCycles ===
+														'weekly' ? (
+															<div>주급</div>
+														) : (
+															<div>일시불제</div>
+														)}
+													</div>
+													<div>
+														{item.TermContract.salaryAmountForPeriod.toLocaleString()}
+													</div>
+												</React.Fragment>
+											)}
 									</div>
 								</div>
 							)}
@@ -1534,26 +1567,21 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				<div className="pagination">
 					{/* 이전 페이지 그룹 버튼 */}
 					{currentPageGroupStart !== 1 && ( // currentPageGroupStart가 1이 아닐 때만 보임
-						<button onClick={goToPrevPageGroup}>
-							&lt;&lt;
-						</button>
+						<button onClick={goToPrevPageGroup}>&lt;&lt;</button>
 					)}
 
 					{pageNumbers.map((number) => (
 						<button
 							key={number}
 							onClick={() => paginate(number)}
-							className={currentPage === number ? 'active' : ''}
-						>
+							className={currentPage === number ? 'active' : ''}>
 							{number}
 						</button>
 					))}
 
 					{/* 다음 페이지 그룹 버튼 */}
 					{currentPageGroupStart + pageGroupSize - 1 < totalPages && ( // 마지막 페이지 그룹이 아닐 때만 보임
-						<button onClick={goToNextPageGroup}>
-							&gt;&gt;
-						</button>
+						<button onClick={goToNextPageGroup}>&gt;&gt;</button>
 					)}
 				</div>
 			)}
