@@ -1504,9 +1504,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							<div className="no-contract-container">
 								<div className="no_contract_title">받은 제안이 아직 없어요.</div>
 								<div className="no-contract-body">
-									<Link
-									to={'/test/JobPostFirstPageView'}
-									>
+									<Link to={'/test/JobPostFirstPageView'}>
 										<div>
 											<div>여러 캐디 지원자를 받아보고 싶어요</div>
 											<div className="no_contract_body_low">
@@ -1531,9 +1529,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 									</Link>
-									<Link
-									to={'/'}
-									>
+									<Link to={'/'}>
 										<div>
 											<div>직접 캐디에게 제안하고 싶어요</div>
 											<div className="find_member">
@@ -1563,9 +1559,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							<div className="no-contract-container">
 								<div className="no_contract_title">보낸 제안이 아직 없어요.</div>
 								<div className="no-contract-body">
-									<Link
-									to={'/test/JobPostFirstPageView'}
-									>
+									<Link to={'/test/JobPostFirstPageView'}>
 										<div>
 											<div>여러 캐디 지원자를 받아보고 싶어요</div>
 											<div className="no_contract_body_low">
@@ -1590,9 +1584,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 									</Link>
-									<Link
-									to={'/'}
-									>
+									<Link to={'/'}>
 										<div>
 											<div>직접 캐디에게 제안하고 싶어요</div>
 											<div className="find_member">
@@ -1622,9 +1614,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							<div className="no-contract-container">
 								<div className="no_contract_title">지난 내역이 아직 없어요.</div>
 								<div className="no-contract-body">
-									<Link
-									to={'/test/JobPostFirstPageView'}
-									>
+									<Link to={'/test/JobPostFirstPageView'}>
 										<div>
 											<div>여러 캐디 지원자를 받아보고 싶어요</div>
 											<div className="no_contract_body_low">
@@ -1649,9 +1639,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 									</Link>
-									<Link
-									to={'/'}
-									>
+									<Link to={'/'}>
 										<div>
 											<div>직접 캐디에게 제안하고 싶어요</div>
 											<div className="find_member">
