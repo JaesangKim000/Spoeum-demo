@@ -1,0 +1,71 @@
+.upcomingTournaments {
+	width: 100%;
+}
+
+.tournamentList {
+	position: relative;
+	list-style: none;
+	padding-left: 20px;
+	margin: 0;
+	border-left: 1px solid #ececec;
+}
+.tournamentItem {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 16px;
+	position: relative;
+}
+.dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: #e4e4e4;
+	margin-top: 6px;
+	position: absolute;
+	left: 0;
+	transform: translateX(-300%);
+
+	&.active {
+		background-color: black;
+	}
+}
+
+.tournamentContent {
+	flex: 1;
+}
+.tournamentName {
+	display: flex;
+	flex-wrap: nowrap;
+	font-weight: 600;
+	margin-bottom: 4px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	color: #7d7d7d;
+	font-size: 14px;
+}
+.tournamentDateLocation {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 12px;
+	color: #a0a0a0;
+}
+
+.status {
+	padding: 4px 8px;
+	border-radius: 6px;
+	font-size: 13px;
+	cursor: pointer;
+	border: 1px solid #ccc;
+	background-color: #fff;
+
+	&.completed,
+	&.pending {
+		color: gray;
+		border-color: #ccc;
+	}
+	&.recruiting {
+		color: green;
+		border: none;
+	}
+}
