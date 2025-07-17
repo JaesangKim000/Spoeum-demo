@@ -23,9 +23,11 @@ const areDatesOverlapping = (start1, end1, start2, end2) => {
 	return !(d1_end < d2_start || d1_start > d2_end)
 }
 
+const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
 // 'year' prop을 추가했습니다.
 export const TourSection = ({
-	API_ENDPOINT,
+	// API_ENDPOINT,
 	TourCount,
 	selectOnlyOne,
 	onSelectedToursChange,
@@ -83,6 +85,8 @@ export const TourSection = ({
 					userId: auth.user?.id,
 				},
 			})
+
+			console.log('API 응답 (userSelectedTour):', response.data)
 			// console.log("API 응답 (userSelectedTour):", response.data.userSelectedTour); // 디버깅용으로 추가
 			// 응답 데이터에서 각 객체의 'tour_id' 필드만 추출하여 배열로 반환
 			return response.data.userSelectedTour.map((item) => item.tour_id)
@@ -106,6 +110,8 @@ export const TourSection = ({
 				}
 				return { ...tour, assignedColor: color }
 			})
+
+			console.log('updatedTourList:', updatedTourList)
 
 			setTourList(updatedTourList)
 			setCurrentView('list')

@@ -17,7 +17,7 @@ const EmailField = ({ name = 'email', validation, emailCheckResult, setEmailChec
 	async function handleEmailCheck({ name, getValues, setEmailCheckResult }) {
 		const value = getValues(name)
 		try {
-			await axiosURL.post('http://15.164.255.185:3001/api/users/duplicatecheck', {
+			await axiosURL.post(`${process.env.REACT_APP_API_ENDPOINT}/users/duplicatecheck`, {
 				email: value,
 			})
 			setEmailCheckResult('available')

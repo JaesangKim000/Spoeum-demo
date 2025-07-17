@@ -111,7 +111,7 @@ export const Header = ({ ...props }) => {
 							</div>
 						) : (
 							<div className="nav-buttonBox">
-								<Link to="/register" className="btn btn-lg btn-outline-warning">
+								<Link to="/signup" className="btn btn-lg btn-outline-warning">
 									회원가입
 								</Link>
 								<Link to="/login" className="btn btn-lg btn-warning">
