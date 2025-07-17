@@ -878,7 +878,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											item.overseasContract === null && (
 												<React.Fragment>
 													<div>
-														{item.TermContract.payrollCycles ===
+														{item.termContract.payrollCycles ===
 														'weekly' ? (
 															<div>주급</div>
 														) : (
@@ -886,7 +886,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString() +
+														{item.termContract.salaryAmountForPeriod.toLocaleString() +
 															' 원'}
 													</div>
 												</React.Fragment>
@@ -1144,7 +1144,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											item.overseasContract === null && (
 												<React.Fragment>
 													<div>
-														{item.TermContract.payrollCycles ===
+														{item.termContract.payrollCycles ===
 														'weekly' ? (
 															<div>주급</div>
 														) : (
@@ -1152,7 +1152,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString() +
+														{item.termContract.salaryAmountForPeriod.toLocaleString() +
 															' 원'}
 													</div>
 												</React.Fragment>
@@ -1493,7 +1493,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											item.overseasContract === null && (
 												<React.Fragment>
 													<div>
-														{item.TermContract.payrollCycles ===
+														{item.termContract.payrollCycles ===
 														'weekly' ? (
 															<div>주급</div>
 														) : (
@@ -1501,7 +1501,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 														)}
 													</div>
 													<div>
-														{item.TermContract.salaryAmountForPeriod.toLocaleString() +
+														{item.termContract.salaryAmountForPeriod.toLocaleString() +
 															' 원'}
 													</div>
 												</React.Fragment>
