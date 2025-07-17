@@ -4151,6 +4151,7 @@
 		align-items: flex-end;
 		gap: 12px;
 		margin-bottom: 24px;
+		caret-color: transparent;
 	}
 
 	.title div:first-child {
@@ -4177,11 +4178,17 @@
 		padding-bottom: 2px;
 		border-bottom: 1.5px solid #c9c9c9;
 		color: #c9c9c9;
+		caret-color: transparent;
 	}
 
 	.user-select-type > .active {
 		color: black;
 		border-bottom: 2px solid black;
+	}
+
+	.user-select-type div:not(.active):hover {
+		background-color: #F2F2F2;
+		cursor: pointer;
 	}
 
 	.contract-list {
@@ -4214,11 +4221,17 @@
 		color: #e4e4e4;
 		font-size: 13px;
 		font-weight: 500;
+		caret-color: transparent;
 	}
 
 	.contract-item-category > .active {
 		background-color: black;
 		color: white;
+	}
+
+	.contract-item-category > div:not(.active):hover {
+		background-color: #F2F2F2;
+		cursor: pointer;
 	}
 
 	.liked_tab {
@@ -4231,6 +4244,7 @@
 		justify-content: space-between;
 		align-items: center;
 		border-bottom: 1px solid #ececec;
+		caret-color: transparent;
 	}
 
 	.contract-item-header-detail {
@@ -4278,6 +4292,10 @@
 		border-radius: 100px;
 	}
 
+	.contract-item-header-back > div:last-child {
+		cursor: pointer;
+	}
+
 	.detailed-profile-link {
 		font-size: 11px;
 		font-weight: 500;
@@ -4292,6 +4310,7 @@
 		gap: 5px;
 		margin-top: 3px;
 		margin-bottom: 3px;
+		caret-color: transparent;
 	}
 
 	.contract-item-body > div:first-child {
@@ -4324,6 +4343,7 @@
 		display: flex;
 		align-items: center;
 		gap: 6px;
+		caret-color: transparent;
 	}
 
 	.contract-item-footer > div {
@@ -4332,6 +4352,7 @@
 		padding: 6px;
 		background-color: #f2f2f2;
 		border: 1px solid #e4e4e4;
+		color: #656364;
 		border-radius: 4px;
 	}
 
@@ -4380,6 +4401,7 @@
 		font-weight: 500;
 		margin-bottom: 6px;
 		color: #a0a0a0;
+		caret-color: transparent;
 	}
 
 	.refused {
@@ -4401,9 +4423,10 @@
 		display: flex;
 		justify-content: center;
 		gap: 6px;
+		caret-color: transparent;
 	}
 
-	.no-contract-body > div:first-child {
+	.no-contract-body > a:first-child > div{
 		padding-top: 12px;
 		padding-bottom: 12px;
 		padding-left: 16px;
@@ -4414,7 +4437,7 @@
 		border-radius: 4px;
 	}
 
-	.no-contract-body > div:last-child {
+	.no-contract-body > a:last-child > div{
 		padding-top: 12px;
 		padding-bottom: 12px;
 		padding-left: 16px;
@@ -4425,7 +4448,7 @@
 		border-radius: 4px;
 	}
 
-	.no-contract-body > div > div:first-child {
+	.no-contract-body > a > div > div:first-child {
 		opacity: 0.8;
 		font-size: 12px;
 	}
