@@ -1,4 +1,4 @@
 package.json
 yarn.lock
 .babelrc
-.github/workflows/*.yml
+.github/workflows/dev-web-deploy.yml
