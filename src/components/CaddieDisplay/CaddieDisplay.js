@@ -6,12 +6,14 @@ import { ChevronUpIcon } from '@heroicons/react/24/solid'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import caddieData from './CaddieData.json'
 import { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-const CaddieDisplay = ({ caddie }) => {
+const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 	const [isOpen, setIsOpen] = useState(false)
 	const [isFavorite, setIsFavorite] = useState(false)
 	const [isDomesticSelected, setIsDomesticSelected] = useState(true)
 	const containerRef = useRef(null)
+	const navigate = useNavigate()
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
@@ -46,6 +48,7 @@ const CaddieDisplay = ({ caddie }) => {
 	const handleOfferButtonClick = () => {
 		console.log('제안하기')
 		sessionStorage.setItem('selectedCaddieData', JSON.stringify(caddie))
+		navigate('/offer/OfferDefaultPage')
 	}
 
 	const renderDomesticOverseas = () => {
@@ -460,9 +463,11 @@ const CaddieDisplay = ({ caddie }) => {
 				className={`${styles.hiddenArea} ${isOpen ? styles.open : ''}`}
 				onClick={(e) => e.stopPropagation()}>
 				<div className={styles.bottomContainer}>{renderDomesticOverseas()}</div>
-				<div className={styles.offerButton} onClick={handleOfferButtonClick}>
-					제안하기
-				</div>
+				{!alreadyOfferPage && (
+					<div className={styles.offerButton} onClick={handleOfferButtonClick}>
+						제안하기
+					</div>
+				)}
 			</div>
 		</div>
 	)
