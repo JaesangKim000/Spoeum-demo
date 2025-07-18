@@ -4,9 +4,10 @@ import { navigateWithSession } from '../../../utils/navigateWithSession'
 import { useNavigate } from 'react-router-dom'
 import { MagnifyingGlassIcon, PencilIcon } from '@heroicons/react/24/solid'
 import { sessionData } from '../../../utils/sessionData'
-
+import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../../../utils/auth'
 export const ButtonBox = ({ userType }) => {
 	const navigate = useNavigate()
+	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
 	if (userType === 'tourPro') {
 		return (
 			<div className={styles.buttonBox}>
@@ -36,7 +37,17 @@ export const ButtonBox = ({ userType }) => {
 			</div>
 		)
 	} else if (userType === 'tourCaddie') {
-		return <img></img>
+		return (
+			<div className={styles.buttonBox}>
+				<span
+					className={styles.btnGrayBorder}
+					onClick={() => {
+						handleLogout()
+					}}>
+					로그아웃
+				</span>
+			</div>
+		)
 	} else {
 		return (
 			<div className={styles.buttonBox}>
