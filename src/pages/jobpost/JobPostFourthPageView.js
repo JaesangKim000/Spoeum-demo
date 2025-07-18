@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import styles from './JobPostFourthPageView.module.scss'
 import PreviewModal from './PreviewModal'
 import { useNavigate } from 'react-router-dom'
@@ -25,6 +25,87 @@ const JobPostFourthPageView = () => {
 			setIsNextButtonAvailable(false)
 		}
 	}, [jobPostTitleLength, jobPostBriefLength])
+
+	const modalRef = useRef(null)
+	const [isDragging, setIsDragging] = useState(false)
+	const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+	const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
+	const [hasBeenDragged, setHasBeenDragged] = useState(false)
+
+	const handleMouseDown = (e) => {
+		if (modalRef.current) {
+			const rect = modalRef.current.getBoundingClientRect()
+			setDragOffset({
+				x: e.clientX - rect.left,
+				y: e.clientY - rect.top,
+			})
+			setIsDragging(true)
+		}
+	}
+
+	const handleMouseMove = (e) => {
+		if (isDragging && modalRef.current) {
+			const newX = e.clientX - dragOffset.x
+			const newY = e.clientY - dragOffset.y
+
+			// 화면 경계 체크
+			const maxX = window.innerWidth - modalRef.current.offsetWidth
+			const maxY = window.innerHeight - modalRef.current.offsetHeight
+
+			const clampedX = Math.max(0, Math.min(newX, maxX))
+			const clampedY = Math.max(0, Math.min(newY, maxY))
+
+			modalRef.current.style.transform = `translate(${clampedX}px, ${clampedY}px)`
+
+			// 위치 업데이트
+			setModalPosition({ x: clampedX, y: clampedY })
+			setHasBeenDragged(true)
+		}
+	}
+
+	const handleMouseUp = () => {
+		setIsDragging(false)
+	}
+
+	useEffect(() => {
+		if (isDragging) {
+			document.addEventListener('mousemove', handleMouseMove)
+			document.addEventListener('mouseup', handleMouseUp)
+			return () => {
+				document.removeEventListener('mousemove', handleMouseMove)
+				document.removeEventListener('mouseup', handleMouseUp)
+			}
+		}
+	}, [isDragging, dragOffset])
+
+	// 모달이 열릴 때 위치 설정
+	useEffect(() => {
+		if (isPreviewModalOpen && modalRef.current) {
+			let targetX, targetY
+
+			if (hasBeenDragged) {
+				// 이전에 드래그한 위치가 있으면 그 위치 사용
+				targetX = modalPosition.x
+				targetY = modalPosition.y
+			} else {
+				// 처음 열리는 경우 화면 중앙에 위치
+				const modalWidth = 360
+				const modalHeight = 640
+				targetX = (window.innerWidth - modalWidth) / 2
+				targetY = (window.innerHeight - modalHeight) / 2
+			}
+
+			modalRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`
+		}
+	}, [isPreviewModalOpen, hasBeenDragged, modalPosition])
+
+	// 페이지를 벗어날 때 모달 위치 초기화
+	useEffect(() => {
+		return () => {
+			setHasBeenDragged(false)
+			setModalPosition({ x: 0, y: 0 })
+		}
+	}, [])
 
 	const onSubmit = async () => {
 		const dataFromThirdPageString = sessionStorage.getItem('ThirdPageData')
@@ -203,7 +284,16 @@ const JobPostFourthPageView = () => {
 		<div className={styles.jobPostFourthPageContainer}>
 			<div className={styles.jobPostFourthPageHeader}>
 				<div className={styles.title}>공고 작성</div>
-				<button className={styles.preview} onClick={() => setIsPreviewModalOpen(true)}>
+				<button
+					className={styles.preview}
+					onClick={(e) => {
+						e.stopPropagation()
+						if (isPreviewModalOpen) {
+							setIsPreviewModalOpen(false)
+						} else {
+							setIsPreviewModalOpen(true)
+						}
+					}}>
 					미리보기
 				</button>
 			</div>
@@ -268,14 +358,28 @@ const JobPostFourthPageView = () => {
 					</button>
 				</div>
 			</div>
-			<PreviewModal
-				isOpen={isPreviewModalOpen}
-				onClose={() => setIsPreviewModalOpen(false)}
-				writtenData={{
-					jobPostTitle,
-					jobPostBrief,
-				}}
-			/>
+			{isPreviewModalOpen && (
+				<div
+					ref={modalRef}
+					style={{
+						position: 'fixed',
+						top: 0,
+						left: 0,
+						zIndex: 1000,
+						cursor: isDragging ? 'grabbing' : 'grab',
+					}}
+					onMouseDown={handleMouseDown}
+					onClick={(e) => e.stopPropagation()}>
+					<PreviewModal
+						isOpen={isPreviewModalOpen}
+						onClose={() => setIsPreviewModalOpen(false)}
+						writtenData={{
+							jobPostTitle,
+							jobPostBrief,
+						}}
+					/>
+				</div>
+			)}
 		</div>
 	)
 }

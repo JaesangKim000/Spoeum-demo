@@ -18,6 +18,14 @@ const PreviewModal = ({ isOpen, onClose, writtenData }) => {
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
+			// 미리보기 버튼 클릭은 무시
+			if (
+				event.target.closest('button') &&
+				event.target.closest('button').textContent === '미리보기'
+			) {
+				return
+			}
+
 			if (modalRef.current && !modalRef.current.contains(event.target)) {
 				onClose()
 			}
