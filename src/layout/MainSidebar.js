@@ -3,17 +3,23 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 import { UserCircleIcon, DocumentCheckIcon } from '@heroicons/react/24/solid'
-import { HomeIcon, ClipboardIcon, EnvelopeIcon } from '@heroicons/react/20/solid'
+import {
+	HomeIcon,
+	ClipboardIcon,
+	EnvelopeIcon,
+	CurrencyDollarIcon,
+} from '@heroicons/react/20/solid'
 import { BellIcon } from '@heroicons/react/24/outline'
 import { navigateWithSession } from '../utils/navigateWithSession'
 import { sessionData } from '../utils/sessionData'
 import styles from './layout.module.scss'
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
-
+	const BASE_URL = process.env.REACT_APP_CDN_ENDPOINT
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
-	if (pathname !== '/landing') {
+
+	if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
 		return null
 	}
 
@@ -73,7 +79,17 @@ export const MainSidebar = ({ ...props }) => {
 					<DocumentCheckIcon
 						style={{ width: '18px', height: '18px', color: '#4B4A48' }}
 					/>
-					<span>계약 및 정산</span>
+					<span>계약관리</span>
+				</span>
+				<span
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<CurrencyDollarIcon
+						style={{ width: '18px', height: '18px', color: '#4B4A48' }}
+					/>
+					<span>정산관리</span>
 				</span>
 			</div>
 			<div className={styles.underBox}>

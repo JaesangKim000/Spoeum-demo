@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './layout.module.scss'
-import { MainHeader } from './MainHeader'
+import { MainHeader } from './Header/MainHeader'
 import { MainSidebar } from './MainSidebar'
 import { MainFooter } from './MainFooter'
 import { useAuthStatus } from '../utils'
