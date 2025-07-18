@@ -1,0 +1,248 @@
+{
+	"tourCaddies": [
+		{
+			"whichCaddie": "tourCaddie",
+			"name": "김캐디",
+			"yearOfService": 30,
+			"association": "소속 이름이 이만큼이나 길어져가나다라마바사아자차카타파하",
+			"profileImage": "/images/caddieImage1.png",
+			"career": [
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2023 KPGA 투어",
+					"startedAt": "2023-01-01T00:00:00.000Z",
+					"endedAt": "2023-12-31T00:00:00.000Z",
+					"rank": "1위"
+				},
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2022 KLPGA 투어",
+					"startedAt": "2022-01-01T00:00:00.000Z",
+					"endedAt": "2022-12-31T00:00:00.000Z",
+					"rank": "3위"
+				},
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2021 KLPGA 투어",
+					"startedAt": "2021-01-01T00:00:00.000Z",
+					"endedAt": "2021-12-31T00:00:00.000Z",
+					"rank": "2위"
+				},
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2022 KPGA 투어",
+					"startedAt": "2022-01-01T00:00:00.000Z",
+					"endedAt": "2022-12-31T00:00:00.000Z",
+					"rank": "2위"
+				}
+			],
+			"preferredContract": {
+				"domestic": {
+					"isSalaryTaxIncluded": true,
+					"isWeekly": true,
+					"weeklySalary": 1000000,
+					"salaryPerGame": null,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 30,
+					"jejudoSupport": 1000000,
+					"wearSponsoredHat": false
+				},
+				"overseas": {
+					"isSalaryTaxIncluded": true,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"salaryPerGame": 1000000,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 30,
+					"overseasSupport": 50,
+					"wearSponsoredHat": true
+				},
+				"termContract": {
+					"period": "first-last-half",
+					"isSalaryTaxIncluded": true,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"periodSalary": 1000000,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 30,
+					"isOverseas": true,
+					"overseasSupport": 50,
+					"wearSponsoredHat": true
+				}
+			},
+			"detail": "잘 부탁드립니다. 하우스 캐디 경력 3년과 더불어 일본어와 영어회화가 가능합니다. 운동선수 경력이 있어 스포츠 마사지와 근력 운동 루틴등의 컨디션 유지를 위한 처치 또한 준비 되어 있습니다. 근면성실하게 열심히 일하겠습니다. 감사합니다."
+		},
+		{
+			"whichCaddie": "tourCaddie",
+			"name": "박캐디",
+			"yearOfService": 15,
+			"association": "서울골프클럽",
+			"career": [
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2023 KLPGA 투어",
+					"startedAt": "2023-01-01T00:00:00.000Z",
+					"endedAt": "2023-12-31T00:00:00.000Z",
+					"rank": "2위"
+				},
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2022 KPGA 투어",
+					"startedAt": "2022-01-01T00:00:00.000Z",
+					"endedAt": "2022-12-31T00:00:00.000Z",
+					"rank": "5위"
+				},
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2021 KLPGA 투어",
+					"startedAt": "2021-01-01T00:00:00.000Z",
+					"endedAt": "2021-12-31T00:00:00.000Z",
+					"rank": "8위"
+				}
+			],
+			"preferredContract": {
+				"overseas": {
+					"isSalaryTaxIncluded": false,
+					"isWeekly": true,
+					"weeklySalary": 1200000,
+					"salaryPerGame": null,
+					"isIncentiveTaxIncluded": false,
+					"incentiveForWinning": 25,
+					"overseasSupport": 40,
+					"wearSponsoredHat": true
+				},
+				"termContract": {
+					"period": "last-half",
+					"isSalaryTaxIncluded": false,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"periodSalary": 15000000,
+					"isIncentiveTaxIncluded": false,
+					"incentiveForWinning": 25,
+					"isOverseas": false,
+					"overseasSupport": null,
+					"wearSponsoredHat": false
+				}
+			},
+			"detail": "안녕하세요. 15년간의 투어 캐디 경험을 바탕으로 선수님의 최고의 성과를 위해 최선을 다하겠습니다. 중국어와 영어가 가능하며, 선수님의 컨디션 관리와 클럽 선택에 대한 전문적인 조언을 제공할 수 있습니다. 항상 정확하고 신뢰할 수 있는 캐디가 되겠습니다."
+		},
+		{
+			"whichCaddie": "tourCaddie",
+			"name": "이캐디",
+			"yearOfService": 8,
+			"association": "부산골프아카데미",
+			"career": [
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2023 KPGA 투어",
+					"startedAt": "2023-01-01T00:00:00.000Z",
+					"endedAt": "2023-12-31T00:00:00.000Z",
+					"rank": "4위"
+				},
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2022 KLPGA 투어",
+					"startedAt": "2022-01-01T00:00:00.000Z",
+					"endedAt": "2022-12-31T00:00:00.000Z",
+					"rank": "6위"
+				}
+			],
+			"preferredContract": {
+				"domestic": {
+					"isSalaryTaxIncluded": true,
+					"isWeekly": true,
+					"weeklySalary": 900000,
+					"salaryPerGame": null,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 20,
+					"jejudoSupport": 900000,
+					"wearSponsoredHat": false
+				},
+				"termContract": {
+					"period": "first-half",
+					"isSalaryTaxIncluded": true,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"periodSalary": 12000000,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 20,
+					"isOverseas": true,
+					"overseasSupport": 60,
+					"wearSponsoredHat": true
+				}
+			},
+			"detail": "8년간의 투어 캐디 경험으로 선수님의 성공적인 경기를 도와드리겠습니다. 일본어와 영어가 유창하며, 날씨와 코스 상황에 따른 전략적 조언을 제공합니다. 선수님의 스타일에 맞는 클럽 선택과 거리 측정에 특화되어 있습니다. 함께 좋은 결과 만들어가겠습니다."
+		},
+		{
+			"whichCaddie": "tourCaddie",
+			"name": "최캐디",
+			"yearOfService": 22,
+			"association": "제주골프프로",
+			"career": [
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2023 KLPGA 투어",
+					"startedAt": "2023-01-01T00:00:00.000Z",
+					"endedAt": "2023-12-31T00:00:00.000Z",
+					"rank": "1위"
+				},
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2022 KPGA 투어",
+					"startedAt": "2022-01-01T00:00:00.000Z",
+					"endedAt": "2022-12-31T00:00:00.000Z",
+					"rank": "2위"
+				},
+				{
+					"tourType": "KLPGA",
+					"tourTitle": "2021 KLPGA 투어",
+					"startedAt": "2021-01-01T00:00:00.000Z",
+					"endedAt": "2021-12-31T00:00:00.000Z",
+					"rank": "1위"
+				},
+				{
+					"tourType": "KPGA",
+					"tourTitle": "2020 KPGA 투어",
+					"startedAt": "2020-01-01T00:00:00.000Z",
+					"endedAt": "2020-12-31T00:00:00.000Z",
+					"rank": "3위"
+				}
+			],
+			"preferredContract": {
+				"domestic": {
+					"isSalaryTaxIncluded": true,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"salaryPerGame": 1500000,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 35,
+					"jejudoSupport": 1500000,
+					"wearSponsoredHat": true
+				},
+				"overseas": {
+					"isSalaryTaxIncluded": true,
+					"isWeekly": true,
+					"weeklySalary": 2000000,
+					"salaryPerGame": null,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 35,
+					"overseasSupport": 70,
+					"wearSponsoredHat": true
+				},
+				"termContract": {
+					"period": "none",
+					"isSalaryTaxIncluded": true,
+					"isWeekly": false,
+					"weeklySalary": null,
+					"periodSalary": 25000000,
+					"isIncentiveTaxIncluded": true,
+					"incentiveForWinning": 35,
+					"isOverseas": true,
+					"overseasSupport": 70,
+					"wearSponsoredHat": true
+				}
+			},
+			"detail": "22년간의 풍부한 투어 캐디 경험을 바탕으로 선수님의 우승을 위해 최선을 다하겠습니다. 영어, 일본어, 중국어가 가능하며, 국내외 다양한 코스에서의 경험을 보유하고 있습니다. 선수님의 컨디션 관리부터 경기 전략까지 체계적으로 지원하겠습니다. 함께 최고의 성과를 만들어가겠습니다."
+		}
+	]
+}
