@@ -77,6 +77,7 @@
 			"name": "박캐디",
 			"yearOfService": 15,
 			"association": "서울골프클럽",
+			"currentContractEndedAt": "2025-05-01T00:00:00.000Z",
 			"career": [
 				{
 					"tourType": "KLPGA",
@@ -131,6 +132,7 @@
 			"name": "이캐디",
 			"yearOfService": 8,
 			"association": "부산골프아카데미",
+			"currentContractEndedAt": "2025-10-08T00:00:00.000Z",
 			"career": [
 				{
 					"tourType": "KPGA",
@@ -178,6 +180,7 @@
 			"name": "최캐디",
 			"yearOfService": 22,
 			"association": "제주골프프로",
+			"currentContractEndedAt": "2024-12-31T00:00:00.000Z",
 			"career": [
 				{
 					"tourType": "KLPGA",

@@ -5,17 +5,49 @@ import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 import { ChevronUpIcon } from '@heroicons/react/24/solid'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import caddieData from './CaddieData.json'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const CaddieDisplay = () => {
-	const caddie = caddieData.tourCaddies[2]
+	const caddie = caddieData.tourCaddies[0]
 
 	const [isOpen, setIsOpen] = useState(false)
 	const [isFavorite, setIsFavorite] = useState(false)
 	const [isDomesticSelected, setIsDomesticSelected] = useState(true)
+	const containerRef = useRef(null)
+
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (containerRef.current && !containerRef.current.contains(event.target)) {
+				setIsOpen(false)
+			}
+		}
+
+		document.addEventListener('mousedown', handleClickOutside)
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [])
+
+	const handleContainerClick = (event) => {
+		// star 아이콘과 chevron 아이콘 클릭은 무시
+		if (
+			event.target.closest(`.${styles.starIcon}`) ||
+			event.target.closest(`.${styles.chevronIcon}`) ||
+			event.target.closest(`.${styles.domesticOverseasIcon}`) ||
+			event.target.closest(`.${styles.offerButton}`)
+		) {
+			return
+		}
+		setIsOpen(!isOpen)
+	}
 
 	const formatNumber = (number) => {
 		return number.toLocaleString()
+	}
+
+	const handleOfferButtonClick = () => {
+		console.log('제안하기')
+		sessionStorage.setItem('selectedCaddieData', JSON.stringify(caddie))
 	}
 
 	const renderDomesticOverseas = () => {
@@ -366,7 +398,10 @@ const CaddieDisplay = () => {
 	}
 
 	return (
-		<div className={styles.caddieDisplayContainer}>
+		<div
+			className={styles.caddieDisplayContainer}
+			ref={containerRef}
+			onClick={handleContainerClick}>
 			<div className={styles.topLayer}>
 				<div className={styles.topLayerBox}>
 					<div className={styles.availableTours}>가능대회목록</div>
@@ -375,12 +410,18 @@ const CaddieDisplay = () => {
 						{!isFavorite ? (
 							<StarIconOutline
 								className={`${styles.starIcon}`}
-								onClick={() => setIsFavorite(!isFavorite)}
+								onClick={(e) => {
+									e.stopPropagation()
+									setIsFavorite(!isFavorite)
+								}}
 							/>
 						) : (
 							<StarIconSolid
 								className={` ${styles.isFavorite}`}
-								onClick={() => setIsFavorite(!isFavorite)}
+								onClick={(e) => {
+									e.stopPropagation()
+									setIsFavorite(!isFavorite)
+								}}
 							/>
 						)}
 					</div>
@@ -402,16 +443,27 @@ const CaddieDisplay = () => {
 				{isOpen ? (
 					<ChevronUpIcon
 						className={styles.chevronIcon}
-						onClick={() => setIsOpen(false)}
+						onClick={(e) => {
+							e.stopPropagation()
+							setIsOpen(false)
+						}}
 					/>
 				) : (
 					<ChevronDownIcon
 						className={styles.chevronIcon}
-						onClick={() => setIsOpen(true)}
+						onClick={(e) => {
+							e.stopPropagation()
+							setIsOpen(true)
+						}}
 					/>
 				)}
 			</div>
-			<div className={styles.bottomContainer}>{renderDomesticOverseas()}</div>
+			<div className={`${styles.hiddenArea} ${isOpen ? styles.open : ''}`}>
+				<div className={styles.bottomContainer}>{renderDomesticOverseas()}</div>
+				<div className={styles.offerButton} onClick={handleOfferButtonClick}>
+					제안하기
+				</div>
+			</div>
 		</div>
 	)
 }
