@@ -49,6 +49,7 @@ const OfferThirdPage = () => {
 		selectedToursData: [],
 	})
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	useEffect(() => {
 		if (
@@ -88,6 +89,72 @@ const OfferThirdPage = () => {
 			})
 		}
 	}, [informationForDisplay.selectedToursData])
+
+	// 이전 계약 데이터 가져오기 - informationForDisplay가 설정된 후에만 실행
+	useEffect(() => {
+		const fetchPreferredContract = async () => {
+			try {
+				const userID = authStatus.user.id
+				const response = await axios.get(
+					`${API_ENDPOINT}/users/${userID}/preferred-contract`,
+				)
+				console.log('response : ', response)
+				console.log('response.data : ', response.data)
+				const contractType = sessionStorage.getItem('JobPostContractType')
+				console.log('contractType : ', contractType)
+
+				if (contractType === 'short' || contractType === 'long') {
+					const selectedTours = JSON.parse(sessionStorage.getItem('JobPostSelectedTours'))
+					console.log('selectedTours : ', selectedTours)
+
+					console.log(
+						'response.data?.overseasContract : ',
+						response.data?.overseasContract,
+					)
+					console.log(
+						'response.data?.domesticContract : ',
+						response.data?.domesticContract,
+					)
+
+					// 해외 계약 폼이 있고 이전 데이터가 있는 경우
+					if (
+						informationForDisplay.isOverseasContract &&
+						response.data?.overseasContract
+					) {
+						// 이전 해외 계약 데이터를 sessionStorage에 저장하여 폼에서 사용할 수 있도록 함
+						sessionStorage.setItem(
+							'OverseasContractPreviousData',
+							JSON.stringify(response.data.overseasContract),
+						)
+						console.log('해외 계약 이전 데이터 저장:', response.data.overseasContract)
+					}
+
+					// 국내 계약 폼이 있고 이전 데이터가 있는 경우
+					if (
+						informationForDisplay.isDomesticContract &&
+						response.data?.domesticContract
+					) {
+						// 이전 국내 계약 데이터를 sessionStorage에 저장하여 폼에서 사용할 수 있도록 함
+						sessionStorage.setItem(
+							'DomesticContractPreviousData',
+							JSON.stringify(response.data.domesticContract),
+						)
+						console.log('국내 계약 이전 데이터 저장:', response.data.domesticContract)
+					}
+
+					// 일반 계약 폼이 있고 이전 데이터가 있는 경우
+				}
+			} catch (err) {
+				console.error('데이터 가져오기 실패:', err)
+				console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
+			}
+		}
+
+		// informationForDisplay가 설정된 후에만 실행
+		if (informationForDisplay.selectedToursData !== undefined) {
+			fetchPreferredContract()
+		}
+	}, [authStatus.user?.id, API_ENDPOINT, informationForDisplay.selectedToursData])
 
 	// 컴포넌트 마운트 시 이전 ThirdPageData 삭제
 	useEffect(() => {
@@ -338,6 +405,7 @@ const OfferThirdPage = () => {
 	const prepareDataForSubmit = () => {
 		console.log('prepareDataForSubmit')
 		const data = {
+			selectedYear: sessionStorage.getItem('JobPostCurrentYear'),
 			userAssociation: userAssociation,
 			periodType: jobPostPeriodType,
 			contractType: informationDisplayOption,
@@ -364,7 +432,7 @@ const OfferThirdPage = () => {
 
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
-			<div className={styles.title}>제안하기</div>
+			<div className={styles.title}>공고 작성</div>
 			<div className={styles.progressBar}></div>
 			<div className={styles.tourInformationDisplayWrapper}>
 				<span className={styles.tourInformationDisplayWrapperTitle}>
