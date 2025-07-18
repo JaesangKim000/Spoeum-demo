@@ -4,17 +4,102 @@ import ToggleButtonGroupController from '../../components/ToggleButtonGroup/Togg
 import { useForm, Controller } from 'react-hook-form'
 import SimpleInputController from '../../components/simpleInput/SimpleInputController'
 import Overseas from './Components/Overseas'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import IncentiveModal from './IncentiveModal'
 import { useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import { ChevronDownIcon } from '@heroicons/react/24/outline'
+import { useAuthStatus } from '../../utils'
+import { InformationCircleIcon } from '@heroicons/react/24/solid'
+import { Tooltip } from 'react-tooltip'
+import OverseasMatchModal from './OverseasMatchModal'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 const OnboardingNext = () => {
+	const [authStatus] = useAuthStatus()
+
 	const navigate = useNavigate()
 	const location = useLocation()
-	const selectedTourIds = sessionStorage.getItem('OnboardSelectedTourList')
+	const selectedTourIds = JSON.parse(sessionStorage.getItem('OnboardSelectedTourList'))
+	const [isGlobalTour, setIsGlobalTour] = useState(false)
+
+	const [isLocalSkipped, setIsLocalSkipped] = useState(false)
+	const [isGlobalSkipped, setIsGlobalSkipped] = useState(false)
+
+	// 드롭다운 관련 상태들
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+	const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
+	const dropdownRef = useRef(null)
+
+	const [isOverseasMatchModalOpen, setIsOverseasMatchModalOpen] = useState(false)
+
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	useEffect(() => {
+		const fetchTours = async () => {
+			if (selectedTourIds.length > 0) {
+				try {
+					const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
+					console.log('서버에 저장된 투어 항목 : ', response)
+
+					// 선택된 투어 ID들과 서버에서 받아온 투어 리스트를 비교
+					const availableTours = response.data
+					const selectedTours = availableTours.filter((tour) =>
+						selectedTourIds.includes(tour.id),
+					)
+
+					console.log('선택된 투어들:', selectedTours)
+
+					// 해외 투어가 하나라도 포함되어 있는지 확인
+					const hasGlobalTour = selectedTours.some(
+						(tour) => tour.region === 'INTERNATIONAL',
+					)
+					setIsGlobalTour(hasGlobalTour)
+
+					console.log('해외 투어 포함 여부:', hasGlobalTour)
+				} catch (error) {
+					console.error('데이터 조회 실패:', error)
+				}
+			}
+		}
+
+		fetchTours()
+	}, [selectedTourIds])
+
+	// 해외대회 지원 항목 옵션
+	const overseasSupportOptions = [
+		{ label: '미지원', value: 0 },
+		{ label: '10%', value: 10 },
+
+		{ label: '30%', value: 30 },
+
+		{ label: '50%', value: 50 },
+
+		{ label: '70%', value: 70 },
+
+		{ label: '90%', value: 90 },
+		{ label: '100%', value: 100 },
+	]
+
+	// 드롭다운 토글 함수
+	const toggleDropdown = () => {
+		setIsDropdownOpen(!isDropdownOpen)
+	}
+
+	// 드롭다운 외부 클릭 시 닫기
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+				setIsDropdownOpen(false)
+			}
+		}
+
+		document.addEventListener('mousedown', handleClickOutside)
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [])
 
 	useEffect(() => {
 		if (selectedTourIds) {
@@ -31,14 +116,15 @@ const OnboardingNext = () => {
 		watch,
 		getValues,
 		setValue,
+		trigger,
 		formState: { errors, isValid },
 	} = useForm({
 		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
 		defaultValues: {
 			preferWhere: 'local',
 			local: {
-				applyTax: '',
-				payPeriod: '',
+				applyTax: 'before',
+				payPeriod: 'week',
 				cutPass: '',
 				cutOut: '',
 				incentiveOption: '',
@@ -48,20 +134,14 @@ const OnboardingNext = () => {
 				jejudoMoney: '',
 			},
 			global: {
-				applyTax: '',
-				payPeriod: '',
+				applyTax: 'before',
+				payPeriod: 'week',
 				cutPass: '',
 				cutOut: '',
 				incentiveOption: '',
 				incentiveSettings: [],
 				sponsorCap: true,
-				overseasSupport: {
-					airplane: false,
-					accomodation: false,
-					food: false,
-					insurance: false,
-					etc: { isEtc: false, value: '' },
-				},
+				overseasSupport: null,
 			},
 		},
 	})
@@ -75,7 +155,8 @@ const OnboardingNext = () => {
 	const jejudo = watch('local.jejudo')
 	const jejudoMoney = watch('local.jejudoMoney')
 
-	const overseasSupport = watch('global.overseasSupport')
+	const localIncentiveOption = watch('local.incentiveOption')
+	const globalIncentiveOption = watch('global.incentiveOption')
 
 	const [isLocalValid, setIsLocalValid] = useState(false)
 	const [isGlobalValid, setIsGlobalValid] = useState(false)
@@ -91,6 +172,15 @@ const OnboardingNext = () => {
 			setIsGlobalValid(isValid)
 		}
 	}, [isValid, preferWhere])
+
+	// preferWhere 변경 시 유효성 검사 실행
+	useEffect(() => {
+		if (preferWhere === 'local') {
+			trigger('local')
+		} else if (preferWhere === 'global') {
+			trigger('global')
+		}
+	}, [preferWhere, trigger])
 
 	const preferWhereOption = [
 		{ label: '국내', value: 'local' },
@@ -133,6 +223,19 @@ const OnboardingNext = () => {
 		setIsModalOpen(false)
 	}
 
+	// 해외 매치 모달 뒤로가기
+	const handleOverseasMatchReturn = () => {
+		setIsOverseasMatchModalOpen(false)
+	}
+
+	// 해외 매치 모달에서 확인 버튼 클릭 시 제출
+	const handleOverseasMatchSubmit = () => {
+		const currentData = getValues()
+		const skipData = { ...currentData, _isGlobalSkipped: true }
+		onSubmit(skipData)
+		setIsOverseasMatchModalOpen(false)
+	}
+
 	const onSubmit = async (data) => {
 		const transformedData = { ...data }
 
@@ -173,15 +276,14 @@ const OnboardingNext = () => {
 		// console.log('데이터 입력 완료 : ', transformedData)
 
 		const domesticContractData = {
-			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
 			isTaxIncluded:
 				transformedData.local.applyTax !== ''
 					? transformedData.local.applyTax === 'after'
 						? true
 						: false
 					: null,
-			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
-			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalary: transformedData.local.cutPass, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: transformedData.local.cutOut, // 폼 필드에 없는 정보 -> api 수정 필요
 			payrollCycles:
 				transformedData.local.payPeriod !== ''
 					? transformedData.local.payPeriod === 'week'
@@ -189,6 +291,7 @@ const OnboardingNext = () => {
 						: 'perGame'
 					: null,
 			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
+			isExpenseReimbursementJeju: transformedData.local.jejudo,
 			expenseReimbursementJeju: transformedData.local.jejudo
 				? Number(transformedData.local.jejudoMoney)
 				: 0, // 미지원 하면 0으로 일단 설정함
@@ -198,25 +301,25 @@ const OnboardingNext = () => {
 					? null
 					: transformedData.local.incentiveOption === 'amountReceived'
 						? 'actual'
-						: 'display',
+						: 'displayed',
 			incentives: transformedData.local.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액 , 상금 실수령액 선택 조건
 		}
 
 		const overseasContractData = {
-			contractType: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			// 폼 필드에 없는 정보 -> api 수정 필요
 			isTaxIncluded:
 				transformedData.global.applyTax !== ''
 					? transformedData.global.applyTax === 'after'
 						? true
 						: false
 					: null,
-			weeklySalary: null, // 폼 필드에 없는 정보 -> api 수정 필요
-			weeklySalaryFail: null, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalary: transformedData.global.cutPass, // 폼 필드에 없는 정보 -> api 수정 필요
+			weeklySalaryFail: transformedData.global.cutOut, // 폼 필드에 없는 정보 -> api 수정 필요
 			payrollCycles:
 				transformedData.global.payPeriod !== ''
 					? transformedData.global.payPeriod === 'week'
@@ -224,46 +327,71 @@ const OnboardingNext = () => {
 						: 'perGame'
 					: null,
 			// payrollCycles에서 anuual 이라는 선택지는 없음 -> api 수정 필요
-			abroadAirfare: transformedData.global.overseasSupport.airplane,
-			abroadLodging: transformedData.global.overseasSupport.accomodation,
-			abroadMeal: transformedData.global.overseasSupport.food,
-			abroadInsurance: transformedData.global.overseasSupport.insurance,
-			abroadEtc: transformedData.global.overseasSupport.etc.isEtc,
-			abroadEtcDetail: transformedData.global.overseasSupport.etc.value,
-			wearSponsoredHat: transformedData.local.sponsorCap,
+			expenseReimbursement: transformedData.global.overseasSupport,
+			wearSponsoredHat: transformedData.global.sponsorCap,
 			prizeType:
 				transformedData.global.incentiveOption === ''
 					? null
 					: transformedData.global.incentiveOption === 'amountReceived'
 						? 'actual'
-						: 'display',
+						: 'displayed',
 			incentives: transformedData.global.incentiveSettings.map((option) => ({
 				startRank: option.start,
-				endRank: option.end,
+				endRank: option.end === 'CUT' ? 0 : option.end,
 				percentage: option.percentage,
 			})),
 			// incentiveOption 누락 : 상금 표기액, 상금 실수령액 선택 조건
 		}
 
 		const dataReadyToSubmit = {
-			userId: 'string', // auth 에서 받기
-			membershipNumber: 'string', // auth 에서 받기
-			englishName: 'string', // auth 에서 받기 (아마도?)
-			englishDescription: 'string', // auth 에서 받기 (아마도?)
-			domesticContract: domesticContractData,
-			overseasContract: overseasContractData,
+			userId: authStatus.user.id, // auth 에서 받기
+			membershipNumber: authStatus.user.membershipNumber, // auth 에서 받기
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
+			contract: {},
+		}
+		if (!isLocalSkipped && !isGlobalSkipped) {
+			dataReadyToSubmit.region = 'BOTH'
+		} else if (!isLocalSkipped) {
+			dataReadyToSubmit.region = 'DOMESTIC'
+		} else if (!isGlobalSkipped) {
+			dataReadyToSubmit.region = 'INTERNATIONAL'
 		}
 
+		// 로컬을 스킵하지 않았다면 국내 계약 데이터 추가
+		if (!isLocalSkipped) {
+			dataReadyToSubmit.contract.domesticContract = domesticContractData
+		}
+
+		// 글로벌을 스킵하지 않았다면 해외 계약 데이터 추가
+		// _isGlobalSkipped 속성이 있으면 글로벌 스킵으로 간주
+		if (!isGlobalSkipped && !data._isGlobalSkipped) {
+			dataReadyToSubmit.contract.overseasContract = overseasContractData
+		}
+		console.log('isLocalSkipped : ', isLocalSkipped)
+		console.log('isGlobalSkipped : ', isGlobalSkipped)
+		console.log('유저상태 : ', authStatus)
 		console.log('서버에 전송할 최종 데이터 : ', dataReadyToSubmit)
 
 		try {
 			console.log(API_ENDPOINT)
+			console.log('isLocalSkipped : ', isLocalSkipped)
+			console.log('isGlobalSkipped : ', isGlobalSkipped)
+			console.log('dataReadyToSubmit : ', dataReadyToSubmit)
 			const response = await axios.post(
 				`${API_ENDPOINT}/users/save-preferred-contract`,
 				dataReadyToSubmit,
 			)
+			console.log('서버 응답:', response)
+
+			// 응답 상태가 200-299 범위이면 성공으로 간주
+			if (response.status >= 200 && response.status < 300) {
+				console.log('제출 성공! 홈으로 이동합니다.')
+				navigate('/')
+			} else {
+				console.error('서버 응답 오류:', response.status, response.data)
+				alert('데이터 저장에 실패했습니다.')
+			}
 		} catch (error) {
 			// await 중 에러가 발생하면 이 부분이 실행됩니다.
 			console.error('데이터 전송 실패:', error)
@@ -318,7 +446,7 @@ const OnboardingNext = () => {
 		<div className={styles.container}>
 			<div className={styles.mainForm}>
 				<div className={styles.contractType}>선호하는 계약 정보를 입력해주세요</div>
-				<div className={styles.chooseIsDomestic}>
+				{/* <div className={styles.chooseIsDomestic}>
 					<ToggleButtonGroupController
 						control={control}
 						name="preferWhere"
@@ -327,14 +455,18 @@ const OnboardingNext = () => {
 						styleMode={styles}
 						rules={{ required: '선호하는 계약 종류를 선택해주세요.' }}
 					/>
-				</div>
+				</div> */}
+
 				{preferWhere === 'local' && (
 					<>
+						<div className={styles.displayRegion}>국내</div>
 						<div className={styles.applyTax}>
 							<ToggleButtonGroupController
 								control={control}
 								name="local.applyTax"
 								toggleFieldLabel="임금 세금 포함 여부"
+								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
 								toggleOption={applyTaxOption}
 								rules={{ required: '임금 세금포함여부 골라주세요' }}
 							/>
@@ -369,7 +501,15 @@ const OnboardingNext = () => {
 							/>
 						</div>
 						<div className={styles.incentive}>
-							인센티브
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip2"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip2" place="top" className={styles.tooltip} />
+							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기
 							</button>
@@ -388,6 +528,11 @@ const OnboardingNext = () => {
 						{activeData?.incentiveSettings &&
 							activeData?.incentiveSettings.length > 0 && (
 								<div className={styles.incentiveDisplaySection}>
+									<div className={styles.incentiveDisplayItem}>
+										{localIncentiveOption === 'amountDisplayed'
+											? '세전'
+											: '세후'}
+									</div>
 									{activeData.incentiveSettings.map((setting) => {
 										if (setting.percentage === null && setting.end === null)
 											return null
@@ -413,18 +558,13 @@ const OnboardingNext = () => {
 									})}
 								</div>
 							)}
-						<div className={styles.sponsorCap}>
-							<ToggleButtonGroupController
-								control={control}
-								name="local.sponsorCap"
-								toggleFieldLabel="선수 스폰서 모자 착용"
-								toggleOption={sponsorCapOption}
-							/>
-						</div>
+
 						<div className={styles.jejudo}>
 							<ToggleButtonGroupController
 								control={control}
 								name="local.jejudo"
+								isNoticeNeed={true}
+								isNoticeNeedText={`제주대회 출전 시 : 세후 금액으로 3.3%으로 제외된 금액`}
 								toggleFieldLabel="제주대회 출전 시"
 								toggleOption={jejudoOption}
 							/>
@@ -437,7 +577,8 @@ const OnboardingNext = () => {
 									onChange={handlePriceInputChange}
 									rules={{
 										validate: (value) => {
-											if (jejudo) {
+											const currentJejudo = watch('local.jejudo')
+											if (currentJejudo === true) {
 												return value && value.trim() !== ''
 													? true
 													: '제주대회 지원금액을 입력해주세요.'
@@ -447,17 +588,62 @@ const OnboardingNext = () => {
 									}}
 								/>
 							</div>
+							<div className={styles.sponsorCap}>
+								<ToggleButtonGroupController
+									control={control}
+									name="local.sponsorCap"
+									toggleFieldLabel="선수 스폰서 모자 착용"
+									toggleOption={sponsorCapOption}
+								/>
+							</div>
+						</div>
+						<div className={styles.nextSection}>
+							<button
+								className={styles.skip}
+								type="button"
+								onClick={() => {
+									setValue('preferWhere', 'global')
+									setIsLocalSkipped(true)
+								}}>
+								Skip
+							</button>
+							<div className={styles.beforeSuccess}>
+								<button
+									className={styles.before}
+									type="button"
+									onClick={() => navigate(-1)}>
+									이전
+								</button>
+								<button
+									className={styles.success}
+									type="button"
+									disabled={!isLocalValid}
+									onClick={() => {
+										setValue('preferWhere', 'global')
+										const localFormData = getValues('local')
+										sessionStorage.setItem(
+											'localData',
+											JSON.stringify(localFormData),
+										)
+									}}>
+									다음
+								</button>
+							</div>
 						</div>
 					</>
 				)}
 				{preferWhere === 'global' && (
 					<>
+						<div className={styles.displayRegion}>해외</div>
 						<div className={styles.applyTax}>
 							<ToggleButtonGroupController
 								control={control}
 								name="global.applyTax"
+								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
 								toggleFieldLabel="임금 세금 포함 여부"
 								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.payPeriod}>
@@ -466,6 +652,7 @@ const OnboardingNext = () => {
 								name="global.payPeriod"
 								toggleFieldLabel="임금 지급 주기"
 								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기를 선택해주세요' }}
 							/>
 						</div>
 						<div className={styles.cutPass}>
@@ -489,7 +676,15 @@ const OnboardingNext = () => {
 							/>
 						</div>
 						<div className={styles.incentive}>
-							인센티브
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip3"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip3" place="top" className={styles.tooltip} />
+							</div>
 							<button type="button" onClick={handleModalOpen}>
 								입력하기
 							</button>
@@ -508,6 +703,11 @@ const OnboardingNext = () => {
 						{activeData?.incentiveSettings &&
 							activeData.incentiveSettings.length > 0 && (
 								<div className={styles.incentiveDisplaySection}>
+									<div className={styles.incentiveDisplayItem}>
+										{globalIncentiveOption === 'amountDisplayed'
+											? '세전'
+											: '세후'}
+									</div>
 									{activeData.incentiveSettings.map((setting) => {
 										if (setting.percentage === null && setting.end === null)
 											return null
@@ -533,6 +733,64 @@ const OnboardingNext = () => {
 									})}
 								</div>
 							)}
+						<div className={styles.overSeasSupport}>
+							<Controller
+								name="global.overseasSupport"
+								control={control}
+								rules={{ required: '해외대회 지원 항목을 선택해주세요' }}
+								render={({ field }) => (
+									<>
+										<div className={styles.overSeasSupportTitle}>
+											해외대회 지원 항목
+										</div>
+										<div
+											className={styles.overSeasSupportContainer}
+											ref={dropdownRef}>
+											<div
+												className={styles.overSeasSupportDropDownInput}
+												onClick={toggleDropdown}
+												role="button"
+												aria-haspopup="listbox"
+												aria-expanded={isDropdownOpen}>
+												{field.value === undefined ||
+												field.value === null ? (
+													<span
+														className={
+															styles.overSeasSupportDropDownPlaceholder
+														}>
+														해외대회 지원 항목을 선택해주세요
+													</span>
+												) : (
+													<span className={styles.overSeasSupportDisplay}>
+														{field.value === 0
+															? '미지원'
+															: field.value + '%'}
+													</span>
+												)}
+												<ChevronDownIcon className={styles.dropDownArrow} />
+											</div>
+											{isDropdownOpen && (
+												<ul
+													className={`${styles.dropDownList} ${isDropdownOpen ? styles.dropDownListOpened : styles.dropDownListClosed}`}>
+													{overseasSupportOptions.map((option) => (
+														<li
+															key={option.value}
+															className={styles.dropDownListItem}
+															onClick={(e) => {
+																e.stopPropagation()
+																field.onChange(option.value)
+																setIsDropdownOpen(false)
+															}}>
+															{option.label}
+														</li>
+													))}
+												</ul>
+											)}
+										</div>
+									</>
+								)}
+							/>
+						</div>
 						<div className={styles.sponsorCap}>
 							<ToggleButtonGroupController
 								control={control}
@@ -541,28 +799,52 @@ const OnboardingNext = () => {
 								toggleOption={sponsorCapOption}
 							/>
 						</div>
-						<div className={styles.overseas}>
-							<Controller
-								name="global.overseasSupport"
-								control={control}
-								rules={{
-									validate: (value) => {
-										if (value && value.etc.isEtc) {
-											return value.etc.value && value.etc.value.trim() !== ''
-												? true
-												: '기타 지원 항목 내용을 입력해주세요.'
-										}
-										return true
-									},
-								}}
-								render={({ field }) => (
-									<Overseas value={field.value} onChange={field.onChange} />
-								)}
-							/>
+						<div className={styles.nextSection}>
+							<button
+								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
+								type="button"
+								onClick={() => {
+									// 해외 투어가 있는 경우 모달을 띄움
+									if (isGlobalTour) {
+										setIsOverseasMatchModalOpen(true)
+									} else {
+										// 해외 투어가 없는 경우 바로 제출
+										const currentData = getValues()
+										// setIsGlobalSkipped(true)
+										const skipData = { ...currentData, _isGlobalSkipped: true }
+										onSubmit(skipData)
+									}
+								}}>
+								Skip
+							</button>
+							<div className={styles.beforeSuccess}>
+								<button
+									className={styles.before}
+									type="button"
+									onClick={() => {
+										setValue('preferWhere', 'local')
+										setIsLocalSkipped(false)
+									}}>
+									이전
+								</button>
+								<button
+									className={styles.success}
+									type="button"
+									disabled={!isGlobalValid}
+									onClick={() => {
+										setIsGlobalSkipped(false)
+										setTimeout(() => {
+											const currentData = getValues()
+											onSubmit(currentData)
+										}, 1)
+									}}>
+									완료
+								</button>
+							</div>
 						</div>
 					</>
 				)}
-				<div className={styles.nextSection}>
+				{/* <div className={styles.nextSection}>
 					<button
 						className={styles.skip}
 						type="button"
@@ -584,12 +866,16 @@ const OnboardingNext = () => {
 							완료
 						</button>
 					</div>
-				</div>
+				</div> */}
 				<IncentiveModal
 					isModalOpen={isModalOpen}
 					onFinish={handleFinishSubmit}
 					onReturn={handleReturn}
 					initialSettings={activeData?.incentiveSettings}></IncentiveModal>
+				<OverseasMatchModal
+					isModalOpen={isOverseasMatchModalOpen}
+					onReturn={handleOverseasMatchReturn}
+					onSubmit={handleOverseasMatchSubmit}></OverseasMatchModal>
 			</div>
 		</div>
 	)
