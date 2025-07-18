@@ -7,9 +7,7 @@ import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import caddieData from './CaddieData.json'
 import { useState, useEffect, useRef } from 'react'
 
-const CaddieDisplay = () => {
-	const caddie = caddieData.tourCaddies[0]
-
+const CaddieDisplay = ({ caddie }) => {
 	const [isOpen, setIsOpen] = useState(false)
 	const [isFavorite, setIsFavorite] = useState(false)
 	const [isDomesticSelected, setIsDomesticSelected] = useState(true)
@@ -458,7 +456,9 @@ const CaddieDisplay = () => {
 					/>
 				)}
 			</div>
-			<div className={`${styles.hiddenArea} ${isOpen ? styles.open : ''}`}>
+			<div
+				className={`${styles.hiddenArea} ${isOpen ? styles.open : ''}`}
+				onClick={(e) => e.stopPropagation()}>
 				<div className={styles.bottomContainer}>{renderDomesticOverseas()}</div>
 				<div className={styles.offerButton} onClick={handleOfferButtonClick}>
 					제안하기

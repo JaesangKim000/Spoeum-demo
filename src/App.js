@@ -91,7 +91,6 @@ function APP() {
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
-					<Route path="/caddie-test" element={<CaddieDisplay />} />
 					<Route path="/" element={<Landing />} />
 					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
 					<Route path="/onboarding/next" element={<OnboardingNext />} />
