@@ -4,7 +4,7 @@ import styles from './CaddieProfile.module.scss'
 export const CaddieProfile = ({ caddieID }) => {
 	const [showDetail, setShowdetail] = useState(false)
 	const [caddie, setCaddie] = useState([])
-	useEffect(() =>
+	useEffect(() => {
 		setCaddie({
 			type: '투어',
 			name: '박캐디',
@@ -12,8 +12,8 @@ export const CaddieProfile = ({ caddieID }) => {
 			company: '소속이름',
 			salarytype: 'weekly',
 			price: '12345',
-		}),
-	)
+		})
+	}, [])
 	return (
 		<div className={styles.profileWrapper}>
 			<div className={styles.shownArea}>
