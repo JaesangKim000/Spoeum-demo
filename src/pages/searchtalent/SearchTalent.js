@@ -9,6 +9,7 @@ import { fetchSelectedTours } from '../../utils/fetchSelectedTours'
 import { ToggleCaddieOnly } from './components/ToggleCaddieOnly'
 import { HandThumbUpIcon } from '@heroicons/react/20/solid'
 import caddieData from '../../components/CaddieDisplay/CaddieData.json'
+import { NoCaddieFound } from './components/NoCaddieFound'
 
 export const SearchTalent = () => {
 	const [caddieList, setCaddieList] = useState([])
@@ -45,6 +46,7 @@ export const SearchTalent = () => {
 			}
 		}
 	}, [keyword])
+	const filteredCaddies = caddieData.tourCaddies.filter((caddie) => caddie.name.includes(keyword))
 
 	return (
 		<div className={styles.searchWrapper}>
@@ -69,9 +71,13 @@ export const SearchTalent = () => {
 			))}
 			*/}
 				<div className={styles.mockCaddieContainer}>
-					{caddieData.tourCaddies.map((caddie) => {
-						return <CaddieDisplay caddie={caddie} />
-					})}
+					{filteredCaddies.length > 0 ? (
+						filteredCaddies.map((caddie) => {
+							return <CaddieDisplay caddie={caddie} />
+						})
+					) : (
+						<NoCaddieFound />
+					)}
 				</div>
 			</div>
 		</div>

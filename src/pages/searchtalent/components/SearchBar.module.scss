@@ -72,12 +72,14 @@
 
 .gapWithMaglass {
 	display: flex;
+	width: 100%;
 	align-items: center;
 	gap: 8px;
 }
 
 .searchInput {
 	display: flex;
+	width: 100%;
 	align-items: center;
 	border: none;
 	padding: 0;
