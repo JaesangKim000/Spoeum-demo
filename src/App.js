@@ -75,7 +75,7 @@ import MockCaddie from './pages/offer/MockCaddie'
 import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
-import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
+import OfferFourthPage from './pages/offer/OfferFourthPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -119,6 +119,7 @@ function APP() {
 					<Route path="/offer/OfferDefaultPage" element={<OfferDefaultPage />} />
 					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
 					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
+					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route

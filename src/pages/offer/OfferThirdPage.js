@@ -697,8 +697,11 @@ const OfferThirdPage = () => {
 								// 각 폼의 제출 로직을 여기서 처리
 								const formData = prepareDataForSubmit()
 								console.log('다음 버튼 클릭', formData)
-								sessionStorage.setItem('ThirdPageData', JSON.stringify(formData))
-								navigate('/test/JobPostFourthPageView')
+								sessionStorage.setItem(
+									'offerThirdPageData',
+									JSON.stringify(formData),
+								)
+								navigate('/offer/offerFourthPage')
 							}}
 							className={
 								(() => {

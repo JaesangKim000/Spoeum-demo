@@ -303,7 +303,7 @@ export const OfferContractSelect = ({
 					</div>
 				)}
 			</div>
-			{selectedContractType === 'period' && (
+			{defineCaddieAvailablePeriod !== 'none' && selectedContractType === 'period' && (
 				<div className={styles.periodContractType}>
 					<div className={styles.periodTypeMessage}>기간계약 세부</div>
 					<div className={styles.targetPeriod}>
