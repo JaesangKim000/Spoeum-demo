@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { SearchBar } from './components/SearchBar'
 import styles from './SearchTalent.module.scss'
 import { useAuthStatus } from '../../utils/auth'
-import { CaddieProfile } from '../../components/CaddieProfile/CaddieProfile'
+import { CaddieDisplay } from '../../components/CaddieDisplay/CaddieDisplay'
 import { fetchCaddieList } from './components/fetchCaddieList'
 import { fetchTours } from '../../utils/fetchTours'
 import { fetchSelectedTours } from '../../utils/fetchSelectedTours'
 import { ToggleCaddieOnly } from './components/ToggleCaddieOnly'
 import { HandThumbUpIcon } from '@heroicons/react/20/solid'
+import caddieData from '../../components/CaddieDisplay/CaddieData.json'
 
 export const SearchTalent = () => {
 	const [caddieList, setCaddieList] = useState([])
@@ -18,7 +19,8 @@ export const SearchTalent = () => {
 	const toggleOnlyCaddie = () => {
 		setOnlyCaddie(!onlyCaddie)
 	}
-	const userName = auth.user?.userName
+	const userName = auth.user?.name
+	console.log('auth: ', auth)
 	console.log('userName: ', userName)
 
 	useEffect(() => {
@@ -32,6 +34,7 @@ export const SearchTalent = () => {
 						setCaddieList(list)
 					}
 				} else {
+					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?
 					const list = await fetchCaddieList(keyword)
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieList(list)
@@ -46,23 +49,31 @@ export const SearchTalent = () => {
 	return (
 		<div className={styles.searchWrapper}>
 			<SearchBar setKeyword={setKeyword} />
-			<div className={styles.searchLabel}>
-				<span>
-					<HandThumbUpIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
-					<span> {userName}께 추천드리는 인재 </span>
-				</span>
-				<ToggleCaddieOnly
-					isOn={onlyCaddie}
-					onToggle={toggleOnlyCaddie}
-					label="투어캐디만"
-				/>
-			</div>
-			{/*
+			<div className={styles.searchBox}>
+				<div className={styles.searchLabel}>
+					<span>
+						<HandThumbUpIcon
+							style={{ width: '18px', height: '18px', color: '#4B4A48' }}
+						/>
+						<span> {userName}님께 추천드리는 인재 </span>
+					</span>
+					<ToggleCaddieOnly
+						isOn={onlyCaddie}
+						onToggle={toggleOnlyCaddie}
+						label="투어캐디만"
+					/>
+				</div>
+				{/*
 			{caddieList.map((caddie) => (
 				<CaddieProfile caddieID={caddie.userid} />
 			))}
 			*/}
-			<CaddieProfile caddieID={userId} />
+				<div className={styles.mockCaddieContainer}>
+					{caddieData.tourCaddies.map((caddie) => {
+						return <CaddieDisplay caddie={caddie} />
+					})}
+				</div>
+			</div>
 		</div>
 	)
 }
