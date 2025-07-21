@@ -305,7 +305,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.target_user_id === auth.user.id &&
 				item.offer.contract_status !== 'REFUSE' &&
 				item.offer.contract_status !== 'CANCEL' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'ACCEPTED'
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
@@ -321,7 +322,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.user_id === auth.user.id &&
 				item.offer.contract_status !== 'REFUSE' &&
 				item.offer.contract_status !== 'CANCEL' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'ACCEPTED'
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
@@ -383,7 +385,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			const isRefusedOrCancelled =
 				item.offer.contract_status === 'REFUSE' ||
 				item.offer.contract_status === 'CANCEL' ||
-				item.offer.contract_status === 'OUTDATED'
+				item.offer.contract_status === 'OUTDATED' ||
+				item.offer.contract_status === 'ACCEPTED'
 
 			if (selectedTab === 'received') {
 				const isReceived = item.offer.target_user_id === auth.user.id
@@ -422,7 +425,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					item.offer.user_id === auth.user.id ||
 					item.offer.target_user_id === auth.user.id
 				const isFinishedStatus =
-					isRefusedOrCancelled || item.offer.contract_status === 'COMPLETE'
+					isRefusedOrCancelled && item.offer.contract_status !== 'ACCEPTED'
 				if (subSelectedTab === 'liked') {
 					return likedContractIds.has(item.offer.id)
 				}
