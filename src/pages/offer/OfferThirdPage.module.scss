@@ -1,0 +1,195 @@
+.jobPostThirdPageContainer {
+	width: 520px;
+	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
+	display: flex;
+	flex-direction: column;
+
+	.title {
+		caret-color: transparent;
+		font-family: Pretendard-Regular;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progressBar {
+		width: 520px;
+		height: 4px;
+		background: linear-gradient(to right, black 75%, #f2f2f2 75%, #f2f2f2 100%);
+		margin-top: 24px;
+		margin-bottom: 30px;
+	}
+}
+
+.tourInformationDisplayWrapper {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+
+	.tourInformationDisplayWrapperTitle {
+		line-height: 100%;
+		font-size: 16px;
+		font-weight: 600;
+		color: #4b4a48;
+		margin-bottom: 8px;
+	}
+}
+
+.tourInformationContainer {
+	width: 100%;
+	border-radius: 6px;
+	background-color: #fbfbfb;
+	border: 1px solid #e4e4e4;
+	padding: 16px;
+	gap: 8px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+}
+
+.tourDisplayContainer {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.userAssociation {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #085e4b;
+}
+
+.contractType {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+	margin-right: 4px;
+}
+
+.contractTypeDetail {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 100%;
+	color: #4b4a48;
+}
+
+.contractPeriod {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+	display: flex;
+	align-items: center;
+}
+
+.contractInfoSubmitFormTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #4b4a48;
+	line-height: 100%;
+	margin-bottom: 12px;
+	margin-top: 44px;
+}
+
+.tourDisplayItem {
+	display: flex;
+	height: 24px;
+	gap: 4px;
+	align-items: center;
+}
+
+.tourRegion {
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #7d7d7d;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	border: 1px solid #e4e4e4;
+	background-color: #0000000a;
+	width: 33px;
+	height: 100%;
+}
+
+// 버튼 스타일 (기존 폼 컴포넌트에서 가져온 스타일)
+.whatsNext {
+	width: 100%;
+	display: flex;
+	margin-top: 20px;
+	position: relative;
+	height: 36px;
+}
+
+.whatsNextButtonContainer {
+	position: absolute;
+	right: 0;
+	display: flex;
+	gap: 4px;
+	height: 100%;
+}
+
+.beforeButton {
+	border: 1px solid #e4e4e4;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 53px;
+	height: 100%;
+	color: #a0a0a0;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: white;
+}
+
+.nextButtonDisabled {
+	width: 53px;
+	height: 100%;
+	color: white;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: #e4e4e4;
+	border: none;
+	border-radius: 4px;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.nextButton {
+	width: 53px;
+	height: 100%;
+	color: white;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	background-color: #000000;
+	border-radius: 4px;
+}
+
+.noticeIcon {
+	width: 14px;
+	height: 14px;
+	margin-left: 4px;
+	outline: none;
+	color: #c5995c;
+}
+
+.tooltip {
+	font-weight: 500 !important;
+	font-size: 12px !important;
+	line-height: 1.5 !important;
+	background-color: #1b1b1b !important;
+	border-radius: 4px !important;
+	padding: 8px 12px !important;
+	border: none !important;
+	white-space: pre-line !important;
+	z-index: 10000 !important;
+}

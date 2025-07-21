@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
 		onChange(null)
 
 		// 4) 로그인 화면으로 리다이렉트
-		navigate('/landing')
+		navigate('/login')
 	}
 	return (
 		<AuthStateContext.Provider value={[authState, onChange, handleLogout]}>

@@ -163,6 +163,7 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 			setIsAlertMessageVisible(true)
 			return
 		}
+		let finalSettings = [...incentiveSettings]
 
 		let finalSettings = [...incentiveSettings]
 

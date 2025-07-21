@@ -2,10 +2,7 @@ import styles from './SearchBar.module.scss'
 import { useState, useRef, useEffect } from 'react'
 import { MagnifyingGlassIcon, ArrowRightCircleIcon } from '@heroicons/react/24/solid'
 
-const getList = () => {
-	//서버에서 캐디 리스트를 가져오는 로직
-}
-export const SearchBar = () => {
+export const SearchBar = ({ setKeyword }) => {
 	const inputRef = useRef(null)
 	const [query, setQuery] = useState('')
 	const [focused, setFocused] = useState(false)
@@ -23,16 +20,9 @@ export const SearchBar = () => {
 		}
 		*/
 	}, [showInputBox])
-	const handleToggle = () => {
-		if (showInputBox) {
-			getList()
-		}
-		setShowInputBox(!showInputBox)
-		setFocused(false)
-	}
 
 	const handleSubmit = () => {
-		getList()
+		setKeyword(query)
 		setFocused(false)
 	}
 
@@ -54,7 +44,7 @@ export const SearchBar = () => {
 								/*setBasicList(false)*/
 							}
 						}}>
-						<span className={styles.btnQuit}>닫기</span>
+						<span style={{ paddingLeft: '6px' }}>닫기</span>
 					</span>
 				) : (
 					<span

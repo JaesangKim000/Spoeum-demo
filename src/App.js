@@ -76,6 +76,10 @@ import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
 import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
+import OfferDefaultPage from './pages/offer/OfferDefaultPage'
+import { OfferSecondPage } from './pages/offer/OfferSecondPage'
+import OfferThirdPage from './pages/offer/OfferThirdPage'
+import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT

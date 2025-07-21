@@ -23,11 +23,13 @@ const SelectField = ({ name, label, optional, placeholder, validation, options }
 						isSearchable={false}
 						options={options.map((opt) => {
 							//에이전시와 메인스폰서 가르는 로직
-							const isAgency = opt.includes('에이전시') //에이전시1, 에이전시2 면 이게 켜진다
-							const isSponsor = opt.includes('스폰서') // 스폰서도 마찬가지
+							const isAgency = name.includes('에이전시') //에이전시1, 에이전시2 면 이게 켜진다
+							const isSponsor = name.includes('스폰서') // 스폰서도 마찬가지
+							const isProCareer = name.includes('경력') //경력또한 마찬가지
 							let label = opt
 							if (isAgency) label = `${opt}`
-							if (isSponsor) label = `${opt}`
+							else if (isSponsor) label = `${opt}`
+							else if (isProCareer) label = `${opt}`
 							return {
 								value: opt,
 								label: label,

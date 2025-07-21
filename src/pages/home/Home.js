@@ -8,7 +8,7 @@ import HomeToggleButtonGroup from './components/HomeToggleButtonGroup'
 import { HomeCalendar } from './components/HomeCalendar'
 import { UpcomingList } from './components/UpcomingList'
 import dayjs from 'dayjs'
-import { ChevronRightIcon } from '@heroicons/react/24/solid'
+import { ChevronRightIcon, CalendarIcon } from '@heroicons/react/24/solid'
 import { fetchSelectedTourIds } from '../../utils/fetchSelectedTours'
 
 export const Home = ({ ...props }) => {
@@ -30,7 +30,16 @@ export const Home = ({ ...props }) => {
 				<HomeToggleButtonGroup />
 			</div>
 			<div classname={styles.schduleBox}>
-				<h2 className={styles.boxLabel}>계약된 일정</h2>
+				<h2 className={styles.boxLabel}>
+					<CalendarIcon
+						style={{
+							width: '18px',
+							height: '18px',
+							color: '#1B1B1B',
+						}}
+					/>
+					<span>계약된 일정</span>
+				</h2>
 				<div className={styles.calendarBox}>
 					<div className={styles.calendar}>
 						<HomeCalendar events={eventsArray} />
