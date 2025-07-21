@@ -189,9 +189,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 			try {
 				// 1. 계약 정보 가져오기 (이제 투어 정보가 각 계약 안에 직접 포함되어 있습니다.)
-				const contractResponse = await axios.get(
-					`${API_BASE_URL}/contract/offer/list`,
-				)
+				const contractResponse = await axios.get(`${API_BASE_URL}/contract/offer/list`)
 				const contractData = contractResponse.data // axios는 응답 데이터를 .data 속성으로 제공
 
 				// 계약 데이터 처리: 각 계약에 연결된 투어 중 가장 빠른 투어를 찾습니다.
@@ -306,7 +304,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.contract_status !== 'REFUSE' &&
 				item.offer.contract_status !== 'CANCEL' &&
 				item.offer.contract_status !== 'OUTDATED' &&
-				item.offer.contract_status !== 'ACCEPTED'
+				item.offer.contract_status !== 'ACCEPTED',
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
@@ -323,7 +321,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.contract_status !== 'REFUSE' &&
 				item.offer.contract_status !== 'CANCEL' &&
 				item.offer.contract_status !== 'OUTDATED' &&
-				item.offer.contract_status !== 'ACCEPTED'
+				item.offer.contract_status !== 'ACCEPTED',
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
@@ -792,7 +790,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 										<div>
 											<Link
-												to={'/'}
+												to={'/test/SuggestManagementDetailView'}
 												onClick={() => {
 													renewIsVisited(item.offer.id)
 													saveOfferIdInSessionStorage(item.offer.id)
@@ -1058,7 +1056,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 										<div>
 											<Link
-												to={'/'}
+												to={'/test/SuggestManagementDetailView'}
 												onClick={() => {
 													renewIsVisited(item.offer.id)
 													saveOfferIdInSessionStorage(item.offer.id)
@@ -1407,7 +1405,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 										</div>
 										<div>
 											<Link
-												to={'/'}
+												to={'/test/SuggestManagementDetailView'}
 												onClick={() => {
 													renewIsVisited(item.offer.id)
 													saveOfferIdInSessionStorage(item.offer.id)
