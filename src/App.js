@@ -80,6 +80,7 @@ import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
+import { SuggestManagementDefaultView } from './pages/suggestmanagement'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -133,7 +134,10 @@ function APP() {
 						path="/test/JobPostFourthPageView"
 						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
-					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route
+						path="/test/SuggestManagementDefaultView"
+						element={<SuggestManagementDefaultView />}
+					/>
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
