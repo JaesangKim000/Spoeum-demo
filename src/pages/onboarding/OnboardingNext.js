@@ -144,31 +144,6 @@ const OnboardingNext = () => {
 				overseasSupport: null,
 			},
 		},
-		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
-		defaultValues: {
-			preferWhere: 'local',
-			local: {
-				applyTax: 'before',
-				payPeriod: 'week',
-				cutPass: '',
-				cutOut: '',
-				incentiveOption: '',
-				incentiveSettings: [],
-				sponsorCap: true,
-				jejudo: true,
-				jejudoMoney: '',
-			},
-			global: {
-				applyTax: 'before',
-				payPeriod: 'week',
-				cutPass: '',
-				cutOut: '',
-				incentiveOption: '',
-				incentiveSettings: [],
-				sponsorCap: true,
-				overseasSupport: null,
-			},
-		},
 	})
 
 	const preferWhere = watch('preferWhere')
@@ -651,7 +626,7 @@ const OnboardingNext = () => {
 											JSON.stringify(localFormData),
 										)
 									}}>
-									완료
+									다음
 								</button>
 							</div>
 						</div>

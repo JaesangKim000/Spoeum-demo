@@ -2,7 +2,6 @@ import React from 'react'
 import defaultStyles from './ToggleButtonGroup.module.scss'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
-
 // 사용법 :
 // toggleFieldLabel : 선택 분야 제목 (ex 성별)
 // toggleFieldVariable : 선택 분야를 저장할 변수 (ex gender) , gender안에 male 또는 female 값 저장

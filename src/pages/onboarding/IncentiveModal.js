@@ -168,6 +168,7 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 		if (finalSettings.length > 1) {
 			// 항목이 2개 이상일 때만 마지막 항목을 검사
 			const lastSetting = finalSettings[finalSettings.length - 1]
+
 			if (lastSetting.end === null || lastSetting.percentage === null) {
 				finalSettings.pop()
 			}
