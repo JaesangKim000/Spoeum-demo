@@ -82,6 +82,7 @@ const SuggestDefaultPage = () => {
 			<CaddieDisplay caddie={selectedCaddie} alreadyOfferPage={true} />
 			<div className={styles.progressBar}></div>
 			<OfferContractSelect
+				defineCaddieAvailablePeriod={defineCaddieAvailablePeriod()}
 				API_ENDPOINT={API_ENDPOINT}
 				nextPath={'/offer/OfferSecondPage'}
 				nextPath_no_checked_tour={'/offer/OfferThirdPage'}
