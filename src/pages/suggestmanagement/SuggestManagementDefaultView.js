@@ -190,7 +190,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			try {
 				// 1. 계약 정보 가져오기 (이제 투어 정보가 각 계약 안에 직접 포함되어 있습니다.)
 				const contractResponse = await axios.get(
-					`${API_BASE_URL}/contract/offer/list/${auth.user.id}`,
+					`${API_BASE_URL}/contract/offer/list`,
 				)
 				const contractData = contractResponse.data // axios는 응답 데이터를 .data 속성으로 제공
 
