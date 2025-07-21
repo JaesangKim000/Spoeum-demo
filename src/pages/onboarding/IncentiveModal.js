@@ -157,16 +157,18 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 	}
 
 	const handleFinishClick = () => {
-		let finalSettings = [...incentiveSettings]
-
-		// 우승(첫번째 등수) 퍼센티지 체크
-		if (finalSettings[0].percentage === null) {
+		// 우승 항목(id: 1)의 퍼센테지가 비어있는지 확인
+		const firstPrizeSetting = incentiveSettings.find((s) => s.id === 1)
+		if (firstPrizeSetting && firstPrizeSetting.percentage === null) {
 			setIsAlertMessageVisible(true)
 			return
 		}
+		let finalSettings = [...incentiveSettings]
 
 		if (finalSettings.length > 1) {
+			// 항목이 2개 이상일 때만 마지막 항목을 검사
 			const lastSetting = finalSettings[finalSettings.length - 1]
+
 			if (lastSetting.end === null || lastSetting.percentage === null) {
 				finalSettings.pop()
 			}
@@ -185,9 +187,9 @@ const IncentiveModal = ({ isModalOpen, onFinish, onReturn, initialSettings }) =>
 					toggleFieldLabel="인센티브"
 					toggleFieldVariable={incentiveTaxOption}
 					toggleOption={incentiveOption}
-					onChange={setIncentiveTaxOption}
 					isNoticeNeed={true}
 					isNoticeNeedText={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+					onChange={setIncentiveTaxOption}
 					styleMode={styles}></ToggleButtonGroup>
 				<div className={styles.prizeSettingContainer}>
 					{incentiveSettings.map((setting) => {

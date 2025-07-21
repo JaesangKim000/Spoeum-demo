@@ -1,4 +1,4 @@
-import './FirstTourproSignup.scss' // 스타일 분리
+import styles from './FirstTourproSignup.module.scss' // 스타일 분리
 import React from 'react'
 import { useForm, FormProvider, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -64,9 +64,9 @@ const FirstTourproSignup = () => {
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleNext)}>
-				<div className="signup-wrapper">
-					<div className="strong-title">투어프로 회원가입</div>
-					<div className="signup-box">
+				<div className={styles.signupWrapper}>
+					<div className={styles.strongTitle}>투어프로 회원가입</div>
+					<div className={styles.signupBox}>
 						{SignupInfos.map((info) => {
 							const Component = info.component || BasicField
 							return (
@@ -91,9 +91,9 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onClick={handleAllCheck}
 								/>
-								<label htmlFor="fullTerms" className="full-terms">
+								<label htmlFor="fullTerms" className={styles.fullTerms}>
 									전체 동의
-									<span className="right">
+									<span className={styles.right}>
 										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
@@ -117,10 +117,10 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onChange={() => handleCheck(`protection`)}
 								/>
-								<label htmlFor="protection" className="terms-label">
-									<div className="label-show">
+								<label htmlFor="protection" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
 										<small>개인정보 처리 방침 </small>
-										<button type="button" className="show-content">
+										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
 												className="h-6 w-6 text-gray-500"
@@ -131,7 +131,7 @@ const FirstTourproSignup = () => {
 											/>
 										</button>
 									</div>
-									<span className="right">
+									<span className={styles.right}>
 										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
@@ -155,10 +155,10 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onChange={() => handleCheck(`useTerms`)}
 								/>
-								<label htmlFor="useTerms" className="terms-label">
-									<div className="label-show">
+								<label htmlFor="useTerms" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
 										<small>서비스 이용약관 </small>
-										<button type="button" className="show-content">
+										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
 												className="h-6 w-6 text-gray-500"
@@ -169,7 +169,7 @@ const FirstTourproSignup = () => {
 											/>
 										</button>
 									</div>
-									<span className="right">
+									<span className={styles.right}>
 										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
@@ -191,10 +191,10 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onChange={() => handleCheck(`cash`)}
 								/>
-								<label htmlFor="cash" className="terms-label">
-									<div className="label-show">
+								<label htmlFor="cash" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
 										<small>전자금융거래 이용 동의서</small>
-										<button type="button" className="show-content">
+										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
 												className="h-6 w-6 text-gray-500"
@@ -205,7 +205,7 @@ const FirstTourproSignup = () => {
 											/>
 										</button>
 									</div>
-									<small className="right">
+									<small className={styles.right}>
 										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
@@ -225,13 +225,13 @@ const FirstTourproSignup = () => {
 									style={{ display: 'none' }}
 									onChange={() => handleCheck(`message`)}
 								/>
-								<label htmlFor="message" className="terms-label">
-									<div className="label-show">
+								<label htmlFor="message" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
 										<small>
 											서비스 알림 수신 동의
 											<span className="choice"> (선택) </span>
 										</small>
-										<button type="button" className="show-content">
+										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
 												className="h-6 w-6 text-gray-500"
@@ -242,7 +242,7 @@ const FirstTourproSignup = () => {
 											/>
 										</button>
 									</div>
-									<small className="right">
+									<small className={styles.right}>
 										<CheckCircleIcon
 											style={{
 												width: '20px',
@@ -258,7 +258,7 @@ const FirstTourproSignup = () => {
 						</div>
 						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}
 						<button
-							className="next-button"
+							className={styles.nextButton}
 							type="submit"
 							style={{
 								backgroundColor: watchedAll.every(Boolean) ? '#1b1b1b' : '#e4e4e4',

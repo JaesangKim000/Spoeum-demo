@@ -1,11 +1,10 @@
 @import '../../../../../public/styles/fonts';
 
-.signup-wrapper {
+.signupWrapper {
 	margin: auto;
 	margin-top: 100px;
 	margin-bottom: 100px;
 	width: 360px;
-	height: 870px;
 	line-height: 1.1;
 	font-family: Pretendard-Regular;
 	font-weight: 700;
@@ -21,7 +20,7 @@ input::placeholder {
 	color: #a0a0a0; // 예시 색상
 }
 
-.signup-box {
+.signupBox {
 	font-family: Pretendard-Regular;
 	display: flex;
 	flex-direction: column;
@@ -33,7 +32,7 @@ input::placeholder {
 	line-height: 1.1;
 }
 
-.show-content {
+.showContent {
 	all: unset;
 	display: flex;
 	flex-direction: none;
@@ -55,7 +54,7 @@ input::placeholder {
 	line-height: 1.1;
 }
 
-.full-terms {
+.fullTerms {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -66,7 +65,7 @@ input::placeholder {
 	line-height: 1.1;
 	border-bottom: 1px #ececec solid;
 }
-.label-left {
+.labelLeft {
 	display: flex;
 	font-family: Pretendard-Regular;
 	max-width: 45px;
@@ -81,7 +80,7 @@ input::placeholder {
 	background-color: transparent;
 	line-height: 1.1;
 }
-.terms-label {
+.termsLabel {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -90,7 +89,7 @@ input::placeholder {
 	padding-top: 12px;
 	padding-bottom: 12px;
 }
-.label-show {
+.labelShow {
 	display: flex;
 	column-gap: 8px;
 	font-family: Pretendard-Regular;
@@ -98,7 +97,7 @@ input::placeholder {
 	line-height: 1.1;
 }
 
-.btn-with-input {
+.btnWithInput {
 	display: flex;
 	align-items: center; // 안에 들어있는걸 수직 정렬
 	justify-content: center; // 수평 정렬
@@ -118,7 +117,7 @@ input::placeholder {
 	white-space: nowrap; // ✅ 줄바꿈 방지
 	line-height: 1.1;
 }
-.next-button {
+.nextButton {
 	display: flex;
 	align-items: center; // 안에 들어있는걸 수직 정렬
 	justify-content: center; // 수평 정렬

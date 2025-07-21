@@ -33,6 +33,14 @@ const SignupInfos = [
 		validationType: 'english',
 	},
 	{
+		name: 'proCareer',
+		label: '경력',
+		component: SelectField,
+		type: 'dropdown',
+		placeholder: '경력을 선택해주세요',
+		options: ['신입(1년 미만)', '1년 ~ 3년차', '4년 ~ 6년차', '10년 이상'],
+	},
+	{
 		name: 'mainSponsor',
 		label: '메인스폰서',
 		component: SelectField,

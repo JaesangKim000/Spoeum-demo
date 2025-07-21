@@ -144,31 +144,6 @@ const OnboardingNext = () => {
 				overseasSupport: null,
 			},
 		},
-		mode: 'onChange', // 실시간 유효성 검사를 위해 'onChange' 모드 사용을 권장합니다.
-		defaultValues: {
-			preferWhere: 'local',
-			local: {
-				applyTax: 'before',
-				payPeriod: 'week',
-				cutPass: '',
-				cutOut: '',
-				incentiveOption: '',
-				incentiveSettings: [],
-				sponsorCap: true,
-				jejudo: true,
-				jejudoMoney: '',
-			},
-			global: {
-				applyTax: 'before',
-				payPeriod: 'week',
-				cutPass: '',
-				cutOut: '',
-				incentiveOption: '',
-				incentiveSettings: [],
-				sponsorCap: true,
-				overseasSupport: null,
-			},
-		},
 	})
 
 	const preferWhere = watch('preferWhere')
@@ -478,48 +453,244 @@ const OnboardingNext = () => {
 						label=""
 						toggleOption={preferWhereOption}
 						styleMode={styles}
+						rules={{ required: '선호하는 계약 종류를 선택해주세요.' }}
 					/>
-				</div>
-				<div className={styles.applyTax}>
-					<ToggleButtonGroupController
-						control={control}
-						name="applyTax"
-						toggleFieldLabel="임금 세금 포함 여부"
-						toggleOption={applyTaxOption}></ToggleButtonGroupController>
-				</div>
-				<div className={styles.payPeriod}>
-					<ToggleButtonGroupController
-						control={control}
-						name="payPeriod"
-						toggleFieldLabel="임금 지급 주기"
-						toggleOption={payPeriodOption}></ToggleButtonGroupController>
-				</div>
-				<div className={styles.cutPass}>
-					<SimpleInputController
-						control={control}
-						name="cutPass"
-						inputLabel="컷통과"
-						inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"></SimpleInputController>
-				</div>
-				<div className={styles.cutOut}>
-					<SimpleInputController
-						control={control}
-						name="cutOut"
-						inputLabel="컷탈락"
-						inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"></SimpleInputController>
-				</div>
-				<div className={styles.incentive}>
-					인센티브
-					<button>입력하기</button>
-				</div>
-				<div className={`${styles.jejudo} ${isDomestic ? '' : styles.none}`}>
-					<ToggleButtonGroupController
-						control={control}
-						name="jejudo"
-						toggleFieldLabel="제주대회 출전 시"
-						toggleOption={jejudoOption}></ToggleButtonGroupController>
-					<div className={`${jejudo ? '' : styles.none}`}>
-						<SimpleInputController
+				</div> */}
+
+				{preferWhere === 'local' && (
+					<>
+						<div className={styles.displayRegion}>국내</div>
+						<div className={styles.applyTax}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.applyTax"
+								toggleFieldLabel="임금 세금 포함 여부"
+								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
+								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부 골라주세요' }}
+							/>
+						</div>
+						<div className={styles.payPeriod}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.payPeriod"
+								toggleFieldLabel="임금 지급 주기"
+								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기 골라주세요' }}
+							/>
+						</div>
+						<div className={styles.cutPass}>
+							<SimpleInputController
+								control={control}
+								name="local.cutPass"
+								rules={{ required: '컷 통과 금액을 입력해주세요' }}
+								inputLabel="컷통과"
+								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.cutOut}>
+							<SimpleInputController
+								control={control}
+								name="local.cutOut"
+								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
+								inputLabel="컷탈락"
+								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.incentive}>
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip2"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip2" place="top" className={styles.tooltip} />
+							</div>
+							<button type="button" onClick={handleModalOpen}>
+								입력하기
+							</button>
+						</div>
+						<Controller
+							name="local.incentiveSettings"
+							control={control}
+							rules={{
+								validate: (value) =>
+									value && value.length > 0
+										? true
+										: '인센티브 설정을 입력해주세요.',
+							}}
+							render={({ field }) => <input type="hidden" {...field} />}
+						/>
+						{activeData?.incentiveSettings &&
+							activeData?.incentiveSettings.length > 0 && (
+								<div className={styles.incentiveDisplaySection}>
+									<div className={styles.incentiveDisplayItem}>
+										{localIncentiveOption === 'amountDisplayed'
+											? '세전'
+											: '세후'}
+									</div>
+									{activeData.incentiveSettings.map((setting) => {
+										if (setting.percentage === null && setting.end === null)
+											return null
+										const displayRank =
+											setting.id === 1
+												? '우승 '
+												: setting.start +
+													(setting.end !== null
+														? ` ~ ${setting.end} `
+														: '~ ')
+										const displayPercentage =
+											setting.percentage !== null
+												? `${setting.percentage}%`
+												: '미입력'
+										return (
+											<div
+												key={setting.id}
+												className={styles.incentiveDisplayItem}>
+												<span>{displayRank}</span>
+												<span>: {displayPercentage}</span>
+											</div>
+										)
+									})}
+								</div>
+							)}
+
+						<div className={styles.jejudo}>
+							<ToggleButtonGroupController
+								control={control}
+								name="local.jejudo"
+								isNoticeNeed={true}
+								isNoticeNeedText={`제주대회 출전 시 : 세후 금액으로 3.3%으로 제외된 금액`}
+								toggleFieldLabel="제주대회 출전 시"
+								toggleOption={jejudoOption}
+							/>
+							<div className={`${jejudo ? styles.jejudoInput : styles.none}`}>
+								<SimpleInputController
+									control={control}
+									name="local.jejudoMoney"
+									isLabel={false}
+									inputPlaceholder="제주대회 지원금액을 입력해주세요"
+									onChange={handlePriceInputChange}
+									rules={{
+										validate: (value) => {
+											const currentJejudo = watch('local.jejudo')
+											if (currentJejudo === true) {
+												return value && value.trim() !== ''
+													? true
+													: '제주대회 지원금액을 입력해주세요.'
+											}
+											return true
+										},
+									}}
+								/>
+							</div>
+							<div className={styles.sponsorCap}>
+								<ToggleButtonGroupController
+									control={control}
+									name="local.sponsorCap"
+									toggleFieldLabel="선수 스폰서 모자 착용"
+									toggleOption={sponsorCapOption}
+								/>
+							</div>
+						</div>
+						<div className={styles.nextSection}>
+							<button
+								className={styles.skip}
+								type="button"
+								onClick={() => {
+									setValue('preferWhere', 'global')
+									setIsLocalSkipped(true)
+								}}>
+								Skip
+							</button>
+							<div className={styles.beforeSuccess}>
+								<button
+									className={styles.before}
+									type="button"
+									onClick={() => navigate(-1)}>
+									이전
+								</button>
+								<button
+									className={styles.success}
+									type="button"
+									disabled={!isLocalValid}
+									onClick={() => {
+										setValue('preferWhere', 'global')
+										const localFormData = getValues('local')
+										sessionStorage.setItem(
+											'localData',
+											JSON.stringify(localFormData),
+										)
+									}}>
+									다음
+								</button>
+							</div>
+						</div>
+					</>
+				)}
+				{preferWhere === 'global' && (
+					<>
+						<div className={styles.displayRegion}>해외</div>
+						<div className={styles.applyTax}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.applyTax"
+								isNoticeNeed={true}
+								isNoticeNeedText={`세전 : 3.3% 제외 후 입금 예정\n세후 : 3.3% 제외된 실 입금 금액`}
+								toggleFieldLabel="임금 세금 포함 여부"
+								toggleOption={applyTaxOption}
+								rules={{ required: '임금 세금포함여부를 선택해주세요' }}
+							/>
+						</div>
+						<div className={styles.payPeriod}>
+							<ToggleButtonGroupController
+								control={control}
+								name="global.payPeriod"
+								toggleFieldLabel="임금 지급 주기"
+								toggleOption={payPeriodOption}
+								rules={{ required: '임금 지급 주기를 선택해주세요' }}
+							/>
+						</div>
+						<div className={styles.cutPass}>
+							<SimpleInputController
+								control={control}
+								name="global.cutPass"
+								rules={{ required: '컷 통과 금액을 입력해주세요' }}
+								inputLabel="컷통과"
+								inputPlaceholder="컷 통과시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.cutOut}>
+							<SimpleInputController
+								control={control}
+								name="global.cutOut"
+								rules={{ required: '컷 탈락 금액을 입력해주세요' }}
+								inputLabel="컷탈락"
+								inputPlaceholder="컷 탈락시 지급할 금액을 입력해주세요"
+								onChange={handlePriceInputChange}
+							/>
+						</div>
+						<div className={styles.incentive}>
+							<div className={styles.incentiveInfo}>
+								인센티브
+								<InformationCircleIcon
+									className={styles.noticeIcon}
+									data-tooltip-id="my-tooltip3"
+									data-tooltip-content={`상금표시액 : 각 투어별 홈페이지에 명시된 금액 \n 상금 실수령액 : KPGA 10%, KLPGA 9.3% 제외된 금액`}
+								/>
+								<Tooltip id="my-tooltip3" place="top" className={styles.tooltip} />
+							</div>
+							<button type="button" onClick={handleModalOpen}>
+								입력하기
+							</button>
+						</div>
+						<Controller
+							name="global.incentiveSettings"
 							control={control}
 							rules={{
 								validate: (value) =>

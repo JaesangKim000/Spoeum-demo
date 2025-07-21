@@ -63,6 +63,8 @@ import {
 	JobPostFirstPageView,
 	JobPostSecondPageView,
 } from './pages'
+import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
+import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
@@ -74,6 +76,10 @@ import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
 import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
+import OfferDefaultPage from './pages/offer/OfferDefaultPage'
+import { OfferSecondPage } from './pages/offer/OfferSecondPage'
+import OfferThirdPage from './pages/offer/OfferThirdPage'
+import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -119,6 +125,14 @@ function APP() {
 					<Route
 						path="/test/JobPostSecondPageView"
 						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostThirdPageView"
+						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFourthPageView"
+						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 					<Route
 						path="/test/SuggestManagementDefaultView"
