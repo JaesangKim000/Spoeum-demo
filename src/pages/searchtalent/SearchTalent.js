@@ -14,6 +14,7 @@ import { NoCaddieFound } from './components/NoCaddieFound'
 export const SearchTalent = () => {
 	const [caddieList, setCaddieList] = useState([])
 	const [auth, onChangeAuth] = useAuthStatus()
+	console.log('auth:', auth)
 	const userId = auth.user?.id
 	const [keyword, setKeyword] = useState('')
 	const [onlyCaddie, setOnlyCaddie] = useState(false)
@@ -28,13 +29,20 @@ export const SearchTalent = () => {
 			const selectedTours = await fetchSelectedTours(userId)
 			try {
 				if (tours.length === 0 || selectedTours.length === 0) {
+					console.log('선호대회 없는걸로 찍힘')
 					const list = await fetchCaddieList({ keyword, onlyCaddie })
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieList(list)
 					}
 				} else {
 					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?
-					const list = await fetchCaddieList({ keyword, onlyCaddie })
+					const isTourSelected = true
+					const list = await fetchCaddieList({
+						keyword,
+						onlyCaddie,
+						isTourSelected,
+						userId,
+					})
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieList(list)
 					}
