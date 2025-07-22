@@ -10,5 +10,13 @@
 }
 
 p {
-	margin-bottom: -40px !important;
+	margin-bottom: -10px !important;
+	margin-right: auto;
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	&:first-child {
+		margin-top: 10px;
+	}
 }

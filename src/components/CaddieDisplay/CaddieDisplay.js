@@ -9,11 +9,19 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
+	console.log('CaddieDisplay 컴포넌트 시작, caddie:', caddie)
+	console.log('caddie type:', typeof caddie)
+	console.log('caddie keys:', caddie ? Object.keys(caddie) : 'null/undefined')
+
 	const [isOpen, setIsOpen] = useState(false)
 	const [isFavorite, setIsFavorite] = useState(false)
 	const [isDomesticSelected, setIsDomesticSelected] = useState(true)
 	const containerRef = useRef(null)
 	const navigate = useNavigate()
+
+	useEffect(() => {
+		console.log('componentcaddie:', caddie)
+	}, [caddie])
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
@@ -27,6 +35,11 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 			document.removeEventListener('mousedown', handleClickOutside)
 		}
 	}, [])
+
+	const sortIncentive = (incentiveSettings) => {
+		const sortedIncentive = incentiveSettings.sort((a, b) => a.rank - b.rank)
+		return sortedIncentive
+	}
 
 	const handleContainerClick = (event) => {
 		// star 아이콘과 chevron 아이콘 클릭은 무시
@@ -52,7 +65,20 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 	}
 
 	const renderDomesticOverseas = () => {
-		if (caddie.preferredContract.domestic && caddie.preferredContract.overseas) {
+		console.log('렌더링')
+		if (
+			caddie.user_preferred_contract === null ||
+			caddie.user_preferred_contract === undefined
+		) {
+			console.log('망')
+			return null
+		}
+		if (
+			caddie.user_preferred_contract[0].domesticContract !== null ||
+			caddie.user_preferred_contract[0].domesticContract !== undefined ||
+			caddie.user_preferred_contract[0].overseasContract !== null ||
+			caddie.user_preferred_contract[0].overseasContract !== undefined
+		) {
 			return (
 				<>
 					<div className={styles.domesticOverseas}>
@@ -77,10 +103,12 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 								<div className={styles.classItemLabel}>세금포함여부</div>
 								<div className={styles.classItemValue}>
 									{isDomesticSelected
-										? caddie.preferredContract.domestic.isTaxIncluded
+										? caddie.user_preferred_contract[0].domesticContract
+												.isSalaryTaxIncluded
 											? '세후'
 											: '세전'
-										: caddie.preferredContract.overseas.isTaxIncluded
+										: caddie.user_preferred_contract[0].overseasContract
+													.isSalaryTaxIncluded
 											? '세후'
 											: '세전'}
 								</div>
@@ -88,18 +116,20 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>
 									{isDomesticSelected
-										? caddie.preferredContract.domestic.isWeekly
+										? caddie.user_preferred_contract[0].domesticContract
+												.payrollCycles === 'weekly'
 											? '주급'
 											: '경기당'
-										: caddie.preferredContract.overseas.isWeekly
+										: caddie.user_preferred_contract[0].overseasContract
+													.payrollCycles === 'weekly'
 											? '주급'
 											: '경기당'}
 								</div>
 								<div className={styles.classItemValue}>
-									{isDomesticSelected
-										? caddie.preferredContract.domestic.isWeekly
+									{/* {isDomesticSelected
+										? caddie.user_preferred_contract.domesticContract.payrollCycles === 'weekly'
 											? `${formatNumber(
-													caddie.preferredContract.domestic.weeklySalary,
+													caddie.user_preferred_contract.domesticContract.weeklySalary,
 												)} 원`
 											: `${formatNumber(
 													caddie.preferredContract.domestic.salaryPerGame,
@@ -110,7 +140,16 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 												)} 원`
 											: `${formatNumber(
 													caddie.preferredContract.overseas.salaryPerGame,
-												)} 원`}
+												)} 원`} */}
+									{isDomesticSelected
+										? `${formatNumber(
+												caddie.user_preferred_contract[0].domesticContract
+													.weeklySalaryCutThrough,
+											)} 원`
+										: `${formatNumber(
+												caddie.user_preferred_contract[0].overseasContract
+													.weeklySalaryCutThrough,
+											)} 원`}
 								</div>
 							</div>
 						</div>
@@ -119,10 +158,12 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 								<div className={styles.classItemLabel}>임금지급방식</div>
 								<div className={styles.classItemValue}>
 									{isDomesticSelected
-										? caddie.preferredContract.domestic.isWeekly
+										? caddie.user_preferred_contract[0].domesticContract
+												.payrollCycles === 'weekly'
 											? '주급'
 											: '경기당'
-										: caddie.preferredContract.overseas.isWeekly
+										: caddie.user_preferred_contract[0].overseasContract
+													.payrollCycles === 'weekly'
 											? '주급'
 											: '경기당'}
 								</div>
@@ -131,12 +172,14 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 								<div className={styles.classItemLabel}>인센티브 세금포함 여부</div>
 								<div className={styles.classItemValue}>
 									{isDomesticSelected
-										? caddie.preferredContract.domestic.isIncentiveTaxIncluded
-											? '세후'
-											: '세전'
-										: caddie.preferredContract.overseas.isIncentiveTaxIncluded
-											? '세후'
-											: '세전'}
+										? caddie.user_preferred_contract[0].domesticContract
+												.prizeType === 'displayed'
+											? '세전'
+											: '세후'
+										: caddie.user_preferred_contract[0].overseasContract
+													.prizeType === 'displayed'
+											? '세전'
+											: '세후'}
 								</div>
 							</div>
 						</div>
@@ -145,8 +188,8 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 								<div className={styles.classItemLabel}>우승 인센티브</div>
 								<div className={styles.classItemValue}>
 									{isDomesticSelected
-										? `${caddie.preferredContract.domestic.incentiveForWinning}%`
-										: `${caddie.preferredContract.overseas.incentiveForWinning}%`}
+										? `${sortIncentive(caddie.user_preferred_contract[0].domesticContract.incentives).find((incentive) => incentive.startRank === 1).percentage}%`
+										: `${sortIncentive(caddie.user_preferred_contract[0].overseasContract.incentives).find((incentive) => incentive.startRank === 1).percentage}%`}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
@@ -156,22 +199,29 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 								<div className={styles.classItemValue}>
 									{isDomesticSelected
 										? `${formatNumber(
-												caddie.preferredContract.domestic.jejudoSupport,
+												caddie.user_preferred_contract[0].domesticContract
+													.expenseReimbursementJeju,
 											)} 원`
 										: `${formatNumber(
-												caddie.preferredContract.overseas.overseasSupport,
+												caddie.user_preferred_contract[0].overseasContract
+													.expenseReimbursement,
 											)}%`}
 								</div>
 							</div>
 						</div>
 						<div className={styles.detail}>
 							<div className={styles.detailLabel}>기타</div>
-							<div className={styles.detailContent}>{caddie.detail}</div>
+							<div className={styles.detailContent}>{caddie.detail || ''}</div>
 						</div>
 					</div>
 				</>
 			)
-		} else if (caddie.preferredContract.domestic) {
+		} else if (
+			caddie.user_preferred_contract[0].domesticContract !== null ||
+			caddie.user_preferred_contract[0].domesticContract !== undefined ||
+			caddie.user_preferred_contract[0].overseasContract === null ||
+			caddie.user_preferred_contract[0].overseasContract === undefined
+		) {
 			return (
 				<>
 					<div className={styles.domesticOverseas}>
@@ -182,23 +232,31 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>세금포함여부</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.domestic.isTaxIncluded
+									{caddie.user_preferred_contract[0].domesticContract
+										.isSalaryTaxIncluded
 										? '세후'
 										: '세전'}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>
-									{caddie.preferredContract.domestic.isWeekly ? '주급' : '경기당'}
+									{caddie.user_preferred_contract[0].domesticContract
+										.payrollCycles === 'weekly'
+										? '주급'
+										: '경기당'}
 								</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.domestic.isWeekly
+									{/* {caddie.user_preferred_contract.domesticContract.payrollCycles === 'weekly'
 										? `${formatNumber(
-												caddie.preferredContract.domestic.weeklySalary,
+												caddie.user_preferred_contract.domesticContract.weeklySalaryCutThrough,
 											)} 원`
 										: `${formatNumber(
-												caddie.preferredContract.domestic.salaryPerGame,
-											)} 원`}
+												caddie.user_preferred_contract.domesticContract.salaryPerGame,
+											)} 원`} */}
+									{`${formatNumber(
+										caddie.user_preferred_contract[0].domesticContract
+											.weeklySalaryCutThrough,
+									)} 원`}
 								</div>
 							</div>
 						</div>
@@ -206,15 +264,19 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>임금지급방식</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.domestic.isWeekly ? '주급' : '경기당'}
+									{caddie.user_preferred_contract[0].domesticContract
+										.payrollCycles === 'weekly'
+										? '주급'
+										: '경기당'}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>인센티브 세금포함 여부</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.domestic.isIncentiveTaxIncluded
-										? '세후'
-										: '세전'}
+									{caddie.user_preferred_contract[0].domesticContract
+										.prizeType === 'displayed'
+										? '세전'
+										: '세후'}
 								</div>
 							</div>
 						</div>
@@ -222,24 +284,29 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>우승 인센티브</div>
 								<div className={styles.classItemValue}>
-									{`${caddie.preferredContract.domestic.incentiveForWinning}%`}
+									{`${sortIncentive(caddie.user_preferred_contract[0].domesticContract.incentives).find((incentive) => incentive.startRank === 1).percentage}%`}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>{'제주도 지원금'}</div>
 								<div className={styles.classItemValue}>
-									{`${formatNumber(caddie.preferredContract.domestic.jejudoSupport)} 원`}
+									{`${formatNumber(caddie.user_preferred_contract[0].domesticContract.expenseReimbursementJeju)} 원`}
 								</div>
 							</div>
 						</div>
 						<div className={styles.detail}>
 							<div className={styles.detailLabel}>기타</div>
-							<div className={styles.detailContent}>{caddie.detail}</div>
+							<div className={styles.detailContent}>{caddie.detail || ''}</div>
 						</div>
 					</div>
 				</>
 			)
-		} else if (caddie.preferredContract.overseas) {
+		} else if (
+			(caddie.user_preferred_contract[0].domesticContract === null ||
+				caddie.user_preferred_contract[0].domesticContract === undefined) &&
+			caddie.user_preferred_contract[0].overseasContract !== null &&
+			caddie.user_preferred_contract[0].overseasContract !== undefined
+		) {
 			return (
 				<>
 					<div className={styles.domesticOverseas}>
@@ -250,23 +317,31 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>세금포함여부</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.overseas.isTaxIncluded
+									{caddie.user_preferred_contract[0].overseasContract
+										.isSalaryTaxIncluded
 										? '세후'
 										: '세전'}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>
-									{caddie.preferredContract.overseas.isWeekly ? '주급' : '경기당'}
+									{caddie.user_preferred_contract[0].overseasContract
+										.payrollCycles === 'weekly'
+										? '주급'
+										: '경기당'}
 								</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.overseas.isWeekly
+									{/* {caddie.user_preferred_contract.overseasContract.payrollCycles === 'weekly'
 										? `${formatNumber(
-												caddie.preferredContract.overseas.weeklySalary,
+												caddie.user_preferred_contract.overseasContract.weeklySalaryCutThrough,
 											)} 원`
 										: `${formatNumber(
 												caddie.preferredContract.overseas.salaryPerGame,
-											)} 원`}
+											)} 원`} */}
+									{`${formatNumber(
+										caddie.user_preferred_contract[0].overseasContract
+											.weeklySalaryCutThrough,
+									)} 원`}
 								</div>
 							</div>
 						</div>
@@ -274,15 +349,19 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>임금지급방식</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.overseas.isWeekly ? '주급' : '경기당'}
+									{caddie.user_preferred_contract[0].overseasContract
+										.payrollCycles === 'weekly'
+										? '주급'
+										: '경기당'}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>인센티브 세금포함 여부</div>
 								<div className={styles.classItemValue}>
-									{caddie.preferredContract.overseas.isIncentiveTaxIncluded
-										? '세후'
-										: '세전'}
+									{caddie.user_preferred_contract[0].overseasContract
+										.prizeType === 'displayed'
+										? '세전'
+										: '세후'}
 								</div>
 							</div>
 						</div>
@@ -290,19 +369,19 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 							<div className={styles.classItemLeft}>
 								<div className={styles.classItemLabel}>우승 인센티브</div>
 								<div className={styles.classItemValue}>
-									{`${caddie.preferredContract.overseas.incentiveForWinning}%`}
+									{`${sortIncentive(caddie.user_preferred_contract[0].overseasContract.incentives).find((incentive) => incentive.startRank === 1).percentage}%`}
 								</div>
 							</div>
 							<div className={styles.classItemRight}>
 								<div className={styles.classItemLabel}>{'해외대회 지원금'}</div>
 								<div className={styles.classItemValue}>
-									{`${formatNumber(caddie.preferredContract.overseas.overseasSupport)}%`}
+									{`${formatNumber(caddie.user_preferred_contract[0].overseasContract.expenseReimbursement)}%`}
 								</div>
 							</div>
 						</div>
 						<div className={styles.detail}>
 							<div className={styles.detailLabel}>기타</div>
-							<div className={styles.detailContent}>{caddie.detail}</div>
+							<div className={styles.detailContent}>{caddie.detail || ''}</div>
 						</div>
 					</div>
 				</>
@@ -314,84 +393,110 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 	const defineMainTitleContent = () => {
 		let mainTitleContent = ''
 		let typeOfCaddie = ''
+		let yearOfService = ''
+		let association = ''
 
-		if (caddie.whichCaddie === 'tourCaddie') {
+		if (caddie.user_type === 'tourCaddie') {
 			typeOfCaddie = '투어'
-		} else {
+		} else if (caddie.user_type === 'houseCaddie') {
 			typeOfCaddie = '하우스'
 		}
 
-		mainTitleContent = `${typeOfCaddie} / ${caddie.name} / ${caddie.yearOfService}년 / ${caddie.association}`
+		// user_tour_caddie가 null이 아닌 경우에만 career_level 체크
+		if (
+			caddie.user_tour_caddie &&
+			caddie.user_tour_caddie !== null &&
+			caddie.user_tour_caddie !== undefined
+		) {
+			if (caddie.user_tour_caddie.career_level === 'NEWBIE') {
+				yearOfService = '신입'
+			} else if (caddie.user_tour_caddie.career_level === 'ONE_TO_THREE') {
+				yearOfService = '1년 ~ 3년차'
+			} else if (caddie.user_tour_caddie.career_level === 'FOUR_TO_SIX') {
+				yearOfService = '4년 ~ 6년차'
+			} else if (caddie.user_tour_caddie.career_level === 'SEVEN_TO_TEN') {
+				yearOfService = '7년 ~ 10년차'
+			} else if (caddie.user_tour_caddie.career_level === 'OVER_TEN') {
+				yearOfService = '10년 이상'
+			}
+
+			association = caddie.user_tour_caddie?.agency_name || ''
+		}
+
+		mainTitleContent = `${typeOfCaddie} / ${caddie.name} / ${yearOfService} / ${association}`
 
 		return mainTitleContent
 	}
 
 	const defineSemiTitleContent = () => {
 		let semiTitleContent = ''
-		caddie.career.map((career, index) => {
-			if (index === 0) {
-				let tempSentence = ''
-				tempSentence = tempSentence.concat(career.tourTitle)
 
-				if (career.rank === '1위') {
-					tempSentence = tempSentence.concat(' 우승')
-				} else {
-					// 숫자 추출 (예: "2위" -> 2, "10위" -> 10)
-					const rankNumber = parseInt(career.rank.match(/\d+/)[0])
-					tempSentence = tempSentence.concat(` TOP ${rankNumber}`)
-				}
-				semiTitleContent = semiTitleContent.concat(tempSentence)
-			} else {
-				let tempSentence = ' / '
-				tempSentence = tempSentence.concat(career.tourTitle)
+		// career가 존재하고 배열인 경우에만 처리
+		if (caddie.career && Array.isArray(caddie.career)) {
+			caddie.career.map((career, index) => {
+				if (index === 0) {
+					let tempSentence = ''
+					tempSentence = tempSentence.concat(career.tour_title)
 
-				if (career.rank === '1위') {
-					tempSentence = tempSentence.concat(' 우승')
+					// if (career.rank === '1위' || career.rank === '우승' || career.rank === 'Top 1') {
+					// 	tempSentence = tempSentence.concat(' 우승')
+					// } else {
+					// 	// 숫자 추출 (예: "2위" -> 2, "10위" -> 10)
+					// 	const rankNumber = parseInt(career.rank.match(/\d+/)[0])
+					// 	tempSentence = tempSentence.concat(` TOP ${rankNumber}`)
+					// }
+					tempSentence = tempSentence.concat(` ${career.rank}`)
+					semiTitleContent = semiTitleContent.concat(tempSentence)
 				} else {
-					// 숫자 추출 (예: "2위" -> 2, "10위" -> 10)
-					const rankNumber = parseInt(career.rank.match(/\d+/)[0])
-					tempSentence = tempSentence.concat(` TOP ${rankNumber}`)
+					let tempSentence = ' / '
+					tempSentence = tempSentence.concat(career.tour_title)
+
+					//
+					tempSentence = tempSentence.concat(` ${career.rank}`)
+					semiTitleContent = semiTitleContent.concat(tempSentence)
 				}
-				semiTitleContent = semiTitleContent.concat(tempSentence)
-			}
-		})
+			})
+		}
 
 		return semiTitleContent
 	}
 
 	const renderDisplayIcon = () => {
+		// user_preferred_contract가 배열이고, 0번째 요소가 존재하는지 체크
+		if (
+			!caddie.user_preferred_contract ||
+			!Array.isArray(caddie.user_preferred_contract) ||
+			caddie.user_preferred_contract.length === 0
+		) {
+			return null
+		}
+
+		const contract = caddie.user_preferred_contract[0]
+
 		return (
 			<>
-				{caddie.preferredContract.domestic && (
+				{contract.domesticContract && (
 					<>
 						<div className={styles.displayIcon}>
-							{caddie.preferredContract.domestic.isWeekly ? '주급' : '경기당'}
+							{contract.domesticContract.payrollCycles === 'weekly'
+								? '주급'
+								: '경기당'}
 						</div>
-						{caddie.preferredContract.domestic.isWeekly ? (
-							<div className={styles.displayIcon}>
-								{`${formatNumber(caddie.preferredContract.domestic.weeklySalary)} 원`}
-							</div>
-						) : (
-							<div className={styles.displayIcon}>
-								{`${formatNumber(caddie.preferredContract.domestic.salaryPerGame)} 원`}
-							</div>
-						)}
+						<div className={styles.displayIcon}>
+							{`${formatNumber(contract.domesticContract.weeklySalaryCutThrough)} 원`}
+						</div>
 					</>
 				)}
-				{!caddie.preferredContract.domestic && caddie.preferredContract.overseas && (
+				{!contract.domesticContract && contract.overseasContract && (
 					<>
 						<div className={styles.displayIcon}>
-							{caddie.preferredContract.overseas.isWeekly ? '주급' : '경기당'}
+							{contract.overseasContract.payrollCycles === 'weekly'
+								? '주급'
+								: '경기당'}
 						</div>
-						{caddie.preferredContract.overseas.isWeekly ? (
-							<div className={styles.displayIcon}>
-								{`${formatNumber(caddie.preferredContract.overseas.weeklySalary)} 원`}
-							</div>
-						) : (
-							<div className={styles.displayIcon}>
-								{`${formatNumber(caddie.preferredContract.overseas.salaryPerGame)} 원`}
-							</div>
-						)}
+						<div className={styles.displayIcon}>
+							{`${formatNumber(contract.overseasContract.weeklySalaryCutThrough)} 원`}
+						</div>
 					</>
 				)}
 			</>
