@@ -78,20 +78,33 @@ export const SuggestManagementDetailView = () => {
 				try {
 					const all_tourCaddieInfo = await axios.get(`${API_ENDPOINT}/users/tourcaddie`)
 					tourCaddieInfo = all_tourCaddieInfo.data.find(
-						(tourCaddie) => tourCaddie.user_id === suggestManagementDetail?.user?.id,
+						(tourCaddie) => tourCaddie.id === suggestManagementDetail?.user?.id,
 					)
+					console.log('all_tourCaddieInfo:', all_tourCaddieInfo)
+					console.log('tourCaddieInfo:', tourCaddieInfo)
 					profileDetail = '투어'
-					careerYear = new Date().getFullYear() - Number(tourCaddieInfo.employment_year)
+
+					if (tourCaddieInfo.user_tour_caddie.career_level === 'OVER_TEN') {
+						careerYear = '10년 이상'
+					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'ONE_TO_THREE') {
+						careerYear = '1년 ~ 3년차'
+					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'FOUR_TO_SIX') {
+						careerYear = '4년 ~ 6년차'
+					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'SEVEN_TO_TEN') {
+						careerYear = '7년 ~ 10년차'
+					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'NEWBIE') {
+						careerYear = '신입'
+					}
 				} catch (error) {
 					console.log('error:', error)
 				}
 			}
 			const name = suggestManagementDetail?.user?.name
 			profileDetail += ` / ${name}`
-			if (careerYear) profileDetail += ` / ${careerYear}년`
-			const association = tourCaddieInfo?.club
+			if (careerYear) profileDetail += ` / ${careerYear}`
+			const association = tourCaddieInfo?.user_tour_caddie?.agency_name
 			if (association) profileDetail += ` / ${association}`
-
+			console.log('profileDetail:', profileDetail)
 			setProfileDetail(profileDetail)
 		}
 		if (suggestManagementDetail) {
@@ -136,14 +149,14 @@ export const SuggestManagementDetailView = () => {
 		if (!incentiveSettings || !Array.isArray(incentiveSettings)) {
 			return []
 		}
-		console.log('정렬 전 incentives:', incentiveSettings)
+
 		const sorted = incentiveSettings.sort((a, b) => {
 			// startRank가 null이나 undefined인 경우 처리
 			const aRank = a.startRank || 999
 			const bRank = b.startRank || 999
 			return aRank - bRank
 		})
-		console.log('정렬 후 incentives:', sorted)
+
 		return sorted
 	}
 
