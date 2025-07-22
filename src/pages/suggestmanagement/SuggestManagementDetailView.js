@@ -441,7 +441,9 @@ export const SuggestManagementDetailView = () => {
 										? '우승 : '
 										: setting.startRank +
 											(setting.endRank !== null
-												? ` ~ ${setting.endRank} :  `
+												? setting.endRank === 0
+													? ` ~ CUT :  `
+													: ` ~ ${setting.endRank} :  `
 												: '~ ')
 								const displayPercentage =
 									setting.percentage !== null
@@ -558,7 +560,9 @@ export const SuggestManagementDetailView = () => {
 													? '우승 : '
 													: setting.startRank +
 														(setting.endRank !== null
-															? ` ~ ${setting.endRank} :  `
+															? setting.endRank === 0
+																? ` ~ CUT :  `
+																: ` ~ ${setting.endRank} :  `
 															: '~ ')
 											const displayPercentage =
 												setting.percentage !== null
@@ -654,7 +658,9 @@ export const SuggestManagementDetailView = () => {
 													? '우승 : '
 													: setting.startRank +
 														(setting.endRank !== null
-															? ` ~ ${setting.endRank} :  `
+															? setting.endRank === 0
+																? ` ~ CUT :  `
+																: ` ~ ${setting.endRank} :  `
 															: '~ ')
 											const displayPercentage =
 												setting.percentage !== null
@@ -746,7 +752,9 @@ export const SuggestManagementDetailView = () => {
 											? '우승 : '
 											: setting.startRank +
 												(setting.endRank !== null
-													? ` ~ ${setting.endRank} :  `
+													? setting.endRank === 0
+														? ` ~ CUT :  `
+														: ` ~ ${setting.endRank} :  `
 													: '~ ')
 									const displayPercentage =
 										setting.percentage !== null
@@ -833,7 +841,9 @@ export const SuggestManagementDetailView = () => {
 											? '우승 : '
 											: setting.startRank +
 												(setting.endRank !== null
-													? ` ~ ${setting.endRank} :  `
+													? setting.endRank === 0
+														? ` ~ CUT :  `
+														: ` ~ ${setting.endRank} :  `
 													: '~ ')
 									const displayPercentage =
 										setting.percentage !== null
