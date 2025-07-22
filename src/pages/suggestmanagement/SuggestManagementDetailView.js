@@ -46,6 +46,7 @@ export const SuggestManagementDetailView = () => {
 		const fetchSuggestManagementDetail = async () => {
 			const offerId = sessionStorage.getItem('suggestManagementTargetOfferId')
 			const response = await axios.get(`${API_ENDPOINT}/contract/offer/${offerId}`)
+			console.log('response:', response.data)
 			setSuggestManagementDetail(response.data)
 		}
 		fetchSuggestManagementDetail()
@@ -168,31 +169,31 @@ export const SuggestManagementDetailView = () => {
 				)}
 				{suggestManagementDetail?.offer?.contract_type === 'long_term' && (
 					<div className={styles.displayIcon}>
-						장기 계약({suggestManagementDetail.tourLength}경기)
+						장기 계약({suggestManagementDetail.tour.length}경기)
 					</div>
 				)}
 				{suggestManagementDetail?.offer?.contract_type === 'year_first_half' && (
 					<div className={styles.displayIcon}>
 						기간계약
-						{suggestManagementDetail.tourLength === 0
+						{suggestManagementDetail.tour.length === 0
 							? '(상반기)'
-							: '(' + suggestManagementDetail.tourLength + '경기' + ')'}
+							: '(' + suggestManagementDetail.tour.length + '경기' + ')'}
 					</div>
 				)}
 				{suggestManagementDetail?.offer?.contract_type === 'year_second_half' && (
 					<div className={styles.displayIcon}>
 						기간계약
-						{suggestManagementDetail.tourLength === 0
+						{suggestManagementDetail.tour.length === 0
 							? '(하반기)'
-							: '(' + suggestManagementDetail.tourLength + '경기' + ')'}
+							: '(' + suggestManagementDetail.tour.length + '경기' + ')'}
 					</div>
 				)}
 				{suggestManagementDetail?.offer?.contract_type === 'both' && (
 					<div className={styles.displayIcon}>
 						기간계약
-						{suggestManagementDetail.tourLength === 0
+						{suggestManagementDetail.tour.length === 0
 							? '(상반기/하반기)'
-							: '(' + suggestManagementDetail.tourLength + '경기' + ')'}
+							: '(' + suggestManagementDetail.tour.length + '경기' + ')'}
 					</div>
 				)}
 				{suggestManagementDetail?.domesticContract !== null && (
