@@ -39,6 +39,8 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 				if (result.success === false) {
 					throw new Error('로그인 실패')
 				} else {
+					// console.log('result:', result)
+					localStorage.setItem('accessToken', result?.token)
 					onChangeAuth(JSON.stringify(result.user))
 					navigate('/matching')
 				}

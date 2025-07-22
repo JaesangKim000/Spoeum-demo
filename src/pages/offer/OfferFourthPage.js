@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from './OfferFourthPage.module.scss'
 import CaddieDisplay from '../../components/CaddieDisplay/CaddieDisplay'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
 
@@ -10,6 +10,11 @@ const OfferFourthPage = () => {
 	const selectedCaddie = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
 	const [text, setText] = useState('')
 	const [textAmount, setTextAmount] = useState(0)
+
+	useEffect(() => {
+		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('offerThirdPageData'))
+		console.log('dataFromThirdPage:', dataFromThirdPage)
+	}, [])
 
 	const onSubmit = async () => {
 		const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -22,6 +27,7 @@ const OfferFourthPage = () => {
 
 		// 다음 페이지로 이동
 		console.log('4차 authStatus:', authStatus)
+		const caddieData = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
 
 		const userId = authStatus.user.id
 
@@ -67,21 +73,8 @@ const OfferFourthPage = () => {
 			)
 		}
 
-		if (
-			dataFromThirdPage.contractType === 'short-contract' ||
-			dataFromThirdPage.contractType === 'long-contract'
-		) {
-			if (dataFromThirdPage.isDomesticContract && dataFromThirdPage.isOverseasContract) {
-				dataForSendingServer.region = 'BOTH'
-			} else if (dataFromThirdPage.isDomesticContract) {
-				dataForSendingServer.region = 'DOMESTIC'
-			} else if (dataFromThirdPage.isOverseasContract) {
-				dataForSendingServer.region = 'INTERNATIONAL'
-			}
-		}
-
+		// dataForSendingServer 선언 이후로 region 관련 코드 이동
 		const dataForSendingServer = {
-			userId: userId,
 			message: text,
 			contractType: contractType,
 			contractStartedAt: contractStartDate,
@@ -90,7 +83,9 @@ const OfferFourthPage = () => {
 				? dataFromThirdPage.selectedToursData.map((tour) => tour.id)
 				: [],
 			contract: {},
+			targetUserId: caddieData.id,
 		}
+
 		if (
 			dataForSendingServer.contractType === 'single' ||
 			dataForSendingServer.contractType === 'long_term'
@@ -178,6 +173,7 @@ const OfferFourthPage = () => {
 			dataForSendingServer.contract.termContract = dataForSendingServerPeriodContract
 		}
 
+		// region 설정은 dataForSendingServer 선언 이후에!
 		if (
 			dataFromThirdPage.contractType === 'short-contract' ||
 			dataFromThirdPage.contractType === 'long-contract'
@@ -194,7 +190,15 @@ const OfferFourthPage = () => {
 		console.log('dataForSendingServer:', dataForSendingServer)
 
 		try {
-			const response = await axios.post(`${API_ENDPOINT}/job-post`, dataForSendingServer)
+			const response = await axios.post(
+				`${API_ENDPOINT}/contract/offer`,
+				dataForSendingServer,
+				{
+					headers: {
+						Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+					},
+				},
+			)
 			console.log('response:', response)
 			// if (response.status >= 200 && response.status < 300) {
 			// 	setIsSuccessMessageOpen(true)
