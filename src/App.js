@@ -82,6 +82,7 @@ import OfferThirdPage from './pages/offer/OfferThirdPage'
 import OfferFourthPage from './pages/offer/OfferFourthPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
+import { MockCaddie } from './components/CaddieDisplay/MockCaddie'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -137,6 +138,7 @@ function APP() {
 						path="/test/JobPostThirdPageView"
 						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
+					<Route path="/MockCaddie" element={<MockCaddie />} />
 					<Route
 						path="/test/JobPostFourthPageView"
 						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}

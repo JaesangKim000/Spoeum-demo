@@ -25,9 +25,9 @@ export const SearchTalent = () => {
 
 	useEffect(() => {
 		const loadCaddieList = async () => {
-			const tours = await fetchTours() //전체 투어와 프로가 선택한 대회를 불러오는 함수
-			const selectedTours = await fetchSelectedTours(userId)
 			try {
+				const tours = await fetchTours() //전체 투어와 프로가 선택한 대회를 불러오는 함수
+				const selectedTours = await fetchSelectedTours(userId)
 				if (tours.length === 0 || selectedTours.length === 0) {
 					console.log('선호대회 없는걸로 찍힘')
 					const list = await fetchCaddieList({ keyword, onlyCaddie })

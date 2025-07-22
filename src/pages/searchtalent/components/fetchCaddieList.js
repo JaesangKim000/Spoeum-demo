@@ -21,9 +21,11 @@ export async function fetchCaddieList({ keyword, isOnlyTourCaddie, isTourSelecte
 					caddie?.preferred_contract.selectedTournaments.map((tour) =>
 						tour.id.includes(),
 					)),
-		)
+		) // includes괄호안에 프로가 선택한 대회id들어간다
 		console.log('filteredCaddies:', filteredCaddies)
+		return filteredCaddies
 		// 2) 각 user.id로 계약 정보 병렬 요청 & 병합
+		/*
 		const merged = await Promise.all(
 			filteredCaddies.map(async (caddie) => {
 				const { data: contractData } = await axios.get(
@@ -37,6 +39,7 @@ export async function fetchCaddieList({ keyword, isOnlyTourCaddie, isTourSelecte
 		)
 		console.log('merged:', merged)
 		return merged
+		*/
 	} catch (err) {
 		console.error('error: ', err)
 		return []

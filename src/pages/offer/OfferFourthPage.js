@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './OfferFourthPage.module.scss'
-import CaddieDisplay from '../../components/CaddieDisplay/CaddieDisplay'
+import { CaddieDisplay } from '../../components/CaddieDisplay/CaddieDisplay'
 import { useState } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'

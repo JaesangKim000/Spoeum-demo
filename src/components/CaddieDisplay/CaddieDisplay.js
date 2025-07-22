@@ -8,7 +8,7 @@ import caddieData from './CaddieData.json'
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
+export const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 	console.log('CaddieDisplay 컴포넌트 시작, caddie:', caddie)
 	console.log('caddie type:', typeof caddie)
 	console.log('caddie keys:', caddie ? Object.keys(caddie) : 'null/undefined')
@@ -74,9 +74,9 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 			return null
 		}
 		if (
-			caddie.user_preferred_contract[0].domesticContract !== null ||
-			caddie.user_preferred_contract[0].domesticContract !== undefined ||
-			caddie.user_preferred_contract[0].overseasContract !== null ||
+			caddie.user_preferred_contract[0].domesticContract !== null &&
+			caddie.user_preferred_contract[0].domesticContract !== undefined &&
+			caddie.user_preferred_contract[0].overseasContract !== null &&
 			caddie.user_preferred_contract[0].overseasContract !== undefined
 		) {
 			return (
