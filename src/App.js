@@ -80,6 +80,7 @@ import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
+import { Login } from './pages/auth/Login'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -114,6 +115,7 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
+					<Route path="/test/login" element={<Login />} />
 					<Route path="/home" element={<Home />} />
 					<Route path="/search/talent" element={<SearchTalent />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />

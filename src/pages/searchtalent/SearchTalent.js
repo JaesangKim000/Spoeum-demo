@@ -14,15 +14,13 @@ import { NoCaddieFound } from './components/NoCaddieFound'
 export const SearchTalent = () => {
 	const [caddieList, setCaddieList] = useState([])
 	const [auth, onChangeAuth] = useAuthStatus()
-	const userId = auth.user?.userId
+	const userId = auth.user?.id
 	const [keyword, setKeyword] = useState('')
 	const [onlyCaddie, setOnlyCaddie] = useState(false)
 	const toggleOnlyCaddie = () => {
 		setOnlyCaddie(!onlyCaddie)
 	}
 	const userName = auth.user?.name
-	console.log('auth: ', auth)
-	console.log('userName: ', userName)
 
 	useEffect(() => {
 		const loadCaddieList = async () => {
@@ -30,13 +28,13 @@ export const SearchTalent = () => {
 			const selectedTours = await fetchSelectedTours(userId)
 			try {
 				if (tours.length === 0 || selectedTours.length === 0) {
-					const list = await fetchCaddieList(keyword)
+					const list = await fetchCaddieList({ keyword, onlyCaddie })
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieList(list)
 					}
 				} else {
 					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?
-					const list = await fetchCaddieList(keyword)
+					const list = await fetchCaddieList({ keyword, onlyCaddie })
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieList(list)
 					}
@@ -45,8 +43,8 @@ export const SearchTalent = () => {
 				console.log('error: ', err)
 			}
 		}
-	}, [keyword])
-	const filteredCaddies = caddieData.tourCaddies.filter((caddie) => caddie.name.includes(keyword))
+		loadCaddieList()
+	}, [keyword, onlyCaddie])
 
 	return (
 		<div className={styles.searchWrapper}>
@@ -71,8 +69,8 @@ export const SearchTalent = () => {
 			))}
 			*/}
 				<div className={styles.mockCaddieContainer}>
-					{filteredCaddies.length > 0 ? (
-						filteredCaddies.map((caddie) => {
+					{caddieList.length > 0 ? (
+						caddieList.map((caddie) => {
 							return <CaddieDisplay caddie={caddie} />
 						})
 					) : (
