@@ -11,6 +11,8 @@
 	background-color: white;
 	overflow-y: auto;
 	scrollbar-width: none;
+	position: relative;
+	z-index: 1001;
 	&::-webkit-scrollbar {
 		display: none;
 	}

@@ -1,11 +1,11 @@
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
-import React, { useState } from 'react'
+import React, { useState, useCallback, useMemo } from 'react'
 import { useEffect, useRef } from 'react'
 import styles from './OfferModal.module.scss'
 
-const OfferModal = ({ isOpen, onClose, data }) => {
+const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 	const [authStatus] = useAuthStatus()
 	const [displayIconContent, setDisplayIconContent] = React.useState(null)
 	const [salaryDisplayContent, setSalaryDisplayContent] = React.useState(null)
@@ -15,7 +15,7 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 
 	const modalRef = useRef(null)
 
-	const sortIncentiveSettings = (incentiveSettings) => {
+	const sortIncentiveSettings = useCallback((incentiveSettings) => {
 		if (!incentiveSettings || !Array.isArray(incentiveSettings)) {
 			return []
 		}
@@ -28,10 +28,10 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 		})
 
 		return sorted
-	}
+	}, [])
 
-	useEffect(() => {
-		const handleClickOutside = (event) => {
+	const handleClickOutside = useCallback(
+		(event) => {
 			// 미리보기 버튼 클릭은 무시
 			if (
 				event.target.closest('button') &&
@@ -43,8 +43,11 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 			if (modalRef.current && !modalRef.current.contains(event.target)) {
 				onClose()
 			}
-		}
+		},
+		[onClose],
+	)
 
+	useEffect(() => {
 		if (isOpen) {
 			document.addEventListener('mousedown', handleClickOutside)
 		}
@@ -52,7 +55,101 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside)
 		}
-	}, [isOpen, onClose])
+	}, [isOpen, handleClickOutside])
+
+	// 천원단위 포맷팅 함수
+	const formatNumber = useCallback((num) => {
+		if (!num) return '0'
+		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+	}, [])
+
+	// 날짜에서 년도 앞 두 글자 제거 함수
+	const formatYear = useCallback((dateString) => {
+		if (!dateString) return ''
+		// YYYY-MM-DD 형식에서 YYYY를 YY로 변환 (앞 두 글자 제거)
+		return dateString.replace(/^\d{2}(\d{2}-)/, '$1')
+	}, [])
+
+	// 투어 데이터 집합 처리 함수
+	const processTourDataCategory = useCallback((selectedToursData) => {
+		if (!selectedToursData || selectedToursData.length === 0) return []
+
+		// 투어 타입별 집합 (중복 제거)
+		const types = [...new Set(selectedToursData.map((tour) => tour.tour.tourCategory))]
+
+		return types
+	}, [])
+
+	const sortTourData = useCallback((tourData) => {
+		if (!tourData || !Array.isArray(tourData)) {
+			return []
+		}
+
+		const sorted = tourData.sort((a, b) => {
+			// tour.tour.started_at 기준으로 정렬 (가장 이른 날짜가 앞에)
+			const aStartDate = new Date(a.tour.started_at)
+			const bStartDate = new Date(b.tour.started_at)
+			return aStartDate - bStartDate
+		})
+
+		return sorted
+	}, [])
+
+	const dataForRender = useMemo(() => {
+		// const { jobPostTitle, jobPostBrief } = writtenData
+
+		const dataForOfferModal = data
+
+		// const setMainTitle = () => {
+		// 	console.log('jobPostTitle:', jobPostTitle)
+		// 	console.log('jobPostContractType:', dataFromThirdPage?.contractType)
+
+		// 	if (dataFromThirdPage?.contractType === 'short-contract') {
+		// 		return '[단기계약] ' + (jobPostTitle || '제목 없음')
+		// 	} else if (dataFromThirdPage?.contractType === 'long-contract') {
+		// 		return '[장기계약] ' + (jobPostTitle || '제목 없음')
+		// 	} else if (
+		// 		dataFromThirdPage?.contractType &&
+		// 		dataFromThirdPage.contractType.includes('period')
+		// 	) {
+		// 		return '[기간계약] ' + (jobPostTitle || '제목 없음')
+		// 	}
+		// 	return jobPostTitle || '제목 없음'
+		// }
+
+		// const mainTitle = setMainTitle()
+		// console.log('mainTitle:', mainTitle)
+
+		// 투어 데이터 집합 처리
+		const tourCategory = processTourDataCategory(dataForOfferModal?.tour)
+		// 투어 데이터 정렬 (시작일 기준)
+		const sortedTourData = sortTourData(dataForOfferModal?.tour)
+
+		const renderData = {
+			// jobPostTitle: jobPostTitle,
+			// jobPostBrief: jobPostBrief,
+			jobPostContractType: dataForOfferModal?.contract_type,
+			isOverseas:
+				dataForOfferModal?.overseasContract !== null ||
+				dataForOfferModal?.termContract?.isOverseasIncluded,
+			isDomestic: dataForOfferModal?.domesticContract !== null,
+			domesticFormData: dataForOfferModal?.domesticContract,
+			overseasFormData: dataForOfferModal?.overseasContract,
+			selectedToursData: sortedTourData,
+			// periodType: dataForOfferModal?.termContract?.periodType,
+			isGeneralContract: dataForOfferModal?.termContract !== null,
+			generalFormData: dataForOfferModal?.termContract,
+			// userAssociation: dataFromThirdPage?.userAssociation,
+
+			tourCategory: tourCategory,
+			// userName: authStatus?.user?.name || '',
+			// mainTitle: mainTitle,
+		}
+
+		console.log('dataForRender:', renderData)
+
+		return renderData
+	}, [data, processTourDataCategory, sortTourData])
 
 	React.useEffect(() => {
 		if (!isOpen) return
@@ -70,29 +167,6 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 	}, [isOpen])
 
 	if (!isOpen) return null
-
-	// 천원단위 포맷팅 함수
-	const formatNumber = (num) => {
-		if (!num) return '0'
-		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-	}
-
-	// 날짜에서 년도 앞 두 글자 제거 함수
-	const formatYear = (dateString) => {
-		if (!dateString) return ''
-		// YYYY-MM-DD 형식에서 YYYY를 YY로 변환 (앞 두 글자 제거)
-		return dateString.replace(/^\d{2}(\d{2}-)/, '$1')
-	}
-
-	// 투어 데이터 집합 처리 함수
-	const processTourDataCategory = (selectedToursData) => {
-		if (!selectedToursData || selectedToursData.length === 0) return []
-
-		// 투어 타입별 집합 (중복 제거)
-		const types = [...new Set(selectedToursData.map((tour) => tour.tour.tourCategory))]
-
-		return types
-	}
 
 	// const renderSalaryDisplay = async () => {
 	// 	if (data.termContract !== null) {
@@ -224,86 +298,14 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 	// 	}
 	// }
 
-	const sortTourData = (tourData) => {
-		if (!tourData || !Array.isArray(tourData)) {
-			return []
-		}
-
-		const sorted = tourData.sort((a, b) => {
-			// tour.tour.started_at 기준으로 정렬 (가장 이른 날짜가 앞에)
-			const aStartDate = new Date(a.tour.started_at)
-			const bStartDate = new Date(b.tour.started_at)
-			return aStartDate - bStartDate
-		})
-
-		return sorted
-	}
-
-	const setDataForRender = () => {
-		// const { jobPostTitle, jobPostBrief } = writtenData
-
-		const dataForOfferModal = data
-
-		// const setMainTitle = () => {
-		// 	console.log('jobPostTitle:', jobPostTitle)
-		// 	console.log('jobPostContractType:', dataFromThirdPage?.contractType)
-
-		// 	if (dataFromThirdPage?.contractType === 'short-contract') {
-		// 		return '[단기계약] ' + (jobPostTitle || '제목 없음')
-		// 	} else if (dataFromThirdPage?.contractType === 'long-contract') {
-		// 		return '[장기계약] ' + (jobPostTitle || '제목 없음')
-		// 	} else if (
-		// 		dataFromThirdPage?.contractType &&
-		// 		dataFromThirdPage.contractType.includes('period')
-		// 	) {
-		// 		return '[기간계약] ' + (jobPostTitle || '제목 없음')
-		// 	}
-		// 	return jobPostTitle || '제목 없음'
-		// }
-
-		// const mainTitle = setMainTitle()
-		// console.log('mainTitle:', mainTitle)
-
-		// 투어 데이터 집합 처리
-		const tourCategory = processTourDataCategory(dataForOfferModal?.tour)
-		// 투어 데이터 정렬 (시작일 기준)
-		const sortedTourData = sortTourData(dataForOfferModal?.tour)
-
-		const renderData = {
-			// jobPostTitle: jobPostTitle,
-			// jobPostBrief: jobPostBrief,
-			jobPostContractType: dataForOfferModal?.contract_type,
-			isOverseas:
-				dataForOfferModal?.overseasContract !== null ||
-				dataForOfferModal?.termContract?.isOverseasIncluded,
-			isDomestic: dataForOfferModal?.domesticContract !== null,
-			domesticFormData: dataForOfferModal?.domesticContract,
-			overseasFormData: dataForOfferModal?.overseasContract,
-			selectedToursData: sortedTourData,
-			// periodType: dataForOfferModal?.termContract?.periodType,
-			isGeneralContract: dataForOfferModal?.termContract !== null,
-			generalFormData: dataForOfferModal?.termContract,
-			// userAssociation: dataFromThirdPage?.userAssociation,
-
-			tourCategory: tourCategory,
-			// userName: authStatus?.user?.name || '',
-			// mainTitle: mainTitle,
-		}
-
-		console.log('dataForRender:', renderData)
-
-		return renderData
-	}
-	const dataForRender = setDataForRender()
-
 	return (
 		<div
 			className={styles.previewModalContainer}
 			ref={modalRef}
 			onClick={(e) => e.stopPropagation()}>
-			<div className={styles.XButtonContainer}>
+			{/* <div className={styles.XButtonContainer}>
 				<XMarkIcon className={styles.XMark} onClick={onClose} />
-			</div>
+			</div> */}
 			{/* <div className={styles.nameHeader}>
 				<div className={styles.names}>
 					<img src={'/images/postPreview.png'} className={styles.previewImage} />
@@ -857,6 +859,6 @@ const OfferModal = ({ isOpen, onClose, data }) => {
 			</div> */}
 		</div>
 	)
-}
+})
 
 export default OfferModal

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import axios from 'axios'
 import styles from './SuggestManagementDetailView.module.scss'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
@@ -6,8 +6,9 @@ import { useNavigate } from 'react-router-dom'
 import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline'
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 import OfferModal from './OfferModal'
+import { useRef } from 'react'
 
-export const SuggestManagementDetailView = () => {
+export const SuggestManagementDetailView = React.memo(() => {
 	const [suggestManagementDetail, setSuggestManagementDetail] = useState(null)
 	const [itemStatus, setItemStatus] = useState(null)
 	const [isFavorite, setIsFavorite] = useState(false)
@@ -22,133 +23,249 @@ export const SuggestManagementDetailView = () => {
 	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
-	useEffect(() => {
-		if (suggestManagementDetail?.tour?.length > 0) {
-			setIsOverseasTourIncluded(
-				suggestManagementDetail?.tour.some(
-					(tour) => tour.tour.region === 'INTERNATIONAL' || tour.tour.region === 'BOTH',
-				),
-			)
-		}
-	}, [suggestManagementDetail])
+	const offerModalRef = useRef(null)
 
-	useEffect(() => {
-		const processTourDataCategory = (selectedToursData) => {
-			if (!selectedToursData || selectedToursData.length === 0) return []
+	// 투어 데이터에서 해외 투어 포함 여부 계산을 useMemo로 최적화
+	const overseasTourIncluded = useMemo(() => {
+		if (!suggestManagementDetail?.tour?.length) return false
+		return suggestManagementDetail.tour.some(
+			(tour) => tour.tour.region === 'INTERNATIONAL' || tour.tour.region === 'BOTH',
+		)
+	}, [suggestManagementDetail?.tour])
 
-			// 투어 타입별 집합 (중복 제거)
-			const types = [...new Set(selectedToursData.map((tour) => tour.tour.tourCategory))]
+	// 투어 카테고리 계산을 useMemo로 최적화
+	const tourCategories = useMemo(() => {
+		if (!suggestManagementDetail?.tour?.length) return []
+		const types = [
+			...new Set(suggestManagementDetail.tour.map((tour) => tour.tour.tourCategory)),
+		]
+		return types
+	}, [suggestManagementDetail?.tour])
 
-			setCategory(types)
-		}
-		processTourDataCategory(suggestManagementDetail?.tour)
-	}, [suggestManagementDetail])
+	// 계약 기간 계산을 useMemo로 최적화
+	const contractPeriods = useMemo(() => {
+		if (!suggestManagementDetail?.tour?.length) return { startDate: null, endDate: null }
 
-	useEffect(() => {
-		const fetchSuggestManagementDetail = async () => {
-			const offerId = sessionStorage.getItem('suggestManagementTargetOfferId')
-			const response = await axios.get(`${API_ENDPOINT}/contract/offer/${offerId}`)
-			console.log('response:', response.data)
-			setSuggestManagementDetail(response.data)
-		}
-		fetchSuggestManagementDetail()
-	}, [])
+		const earliestStartDate = suggestManagementDetail.tour.reduce((earliest, tour) => {
+			return tour.tour.started_at < earliest ? tour.tour.started_at : earliest
+		}, suggestManagementDetail.tour[0].tour.started_at)
 
-	useEffect(() => {
-		if (suggestManagementDetail?.tour && suggestManagementDetail?.tour.length > 0) {
-			// 시작날짜가 가장 이른 것 찾기
-			const earliestStartDate = suggestManagementDetail?.tour.reduce((earliest, tour) => {
-				return tour.tour.started_at < earliest ? tour.tour.started_at : earliest
-			}, suggestManagementDetail?.tour[0].tour.started_at)
+		const latestEndDate = suggestManagementDetail.tour.reduce((latest, tour) => {
+			return tour.tour.ended_at > latest ? tour.tour.ended_at : latest
+		}, suggestManagementDetail.tour[0].tour.ended_at)
 
-			// 끝날짜가 가장 늦은 것 찾기
-			const latestEndDate = suggestManagementDetail?.tour.reduce((latest, tour) => {
-				return tour.tour.ended_at > latest ? tour.tour.ended_at : latest
-			}, suggestManagementDetail?.tour[0].tour.ended_at)
+		return { startDate: earliestStartDate, endDate: latestEndDate }
+	}, [suggestManagementDetail?.tour])
 
-			setContractStartDate(earliestStartDate)
-			setContractEndDate(latestEndDate)
-		}
-	}, [suggestManagementDetail])
+	// 프로필 상세 정보 계산을 useMemo로 최적화 (async 제거하고 useEffect로 처리)
+	const profileDetailInfo = useMemo(() => {
+		if (!suggestManagementDetail?.user) return ''
 
+		let profileDetail = ''
+		const name = suggestManagementDetail.user.name
+		profileDetail += ` / ${name}`
+
+		return profileDetail
+	}, [suggestManagementDetail?.user])
+
+	// 프로필 상세 정보를 위한 별도 useEffect
 	useEffect(() => {
 		const determineProfileDetail = async () => {
-			let profileDetail = ''
+			if (!suggestManagementDetail?.user) return
+
+			let profileDetail = profileDetailInfo
 			let tourCaddieInfo = null
 			let careerYear = null
 
-			if (suggestManagementDetail?.user?.user_type === 'tourCaddie') {
+			if (suggestManagementDetail.user.user_type === 'tourCaddie') {
 				try {
 					const all_tourCaddieInfo = await axios.get(`${API_ENDPOINT}/users/tourcaddie`)
 					tourCaddieInfo = all_tourCaddieInfo.data.find(
-						(tourCaddie) => tourCaddie.id === suggestManagementDetail?.user?.id,
+						(tourCaddie) => tourCaddie.id === suggestManagementDetail.user.id,
 					)
-					console.log('all_tourCaddieInfo:', all_tourCaddieInfo)
-					console.log('tourCaddieInfo:', tourCaddieInfo)
-					profileDetail = '투어'
+					profileDetail = '투어' + profileDetail
 
-					if (tourCaddieInfo.user_tour_caddie.career_level === 'OVER_TEN') {
+					if (tourCaddieInfo?.user_tour_caddie?.career_level === 'OVER_TEN') {
 						careerYear = '10년 이상'
-					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'ONE_TO_THREE') {
+					} else if (tourCaddieInfo?.user_tour_caddie?.career_level === 'ONE_TO_THREE') {
 						careerYear = '1년 ~ 3년차'
-					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'FOUR_TO_SIX') {
+					} else if (tourCaddieInfo?.user_tour_caddie?.career_level === 'FOUR_TO_SIX') {
 						careerYear = '4년 ~ 6년차'
-					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'SEVEN_TO_TEN') {
+					} else if (tourCaddieInfo?.user_tour_caddie?.career_level === 'SEVEN_TO_TEN') {
 						careerYear = '7년 ~ 10년차'
-					} else if (tourCaddieInfo.user_tour_caddie.career_level === 'NEWBIE') {
+					} else if (tourCaddieInfo?.user_tour_caddie?.career_level === 'NEWBIE') {
 						careerYear = '신입'
 					}
 				} catch (error) {
 					console.log('error:', error)
 				}
 			}
-			const name = suggestManagementDetail?.user?.name
-			profileDetail += ` / ${name}`
+
 			if (careerYear) profileDetail += ` / ${careerYear}`
 			const association = tourCaddieInfo?.user_tour_caddie?.agency_name
 			if (association) profileDetail += ` / ${association}`
-			console.log('profileDetail:', profileDetail)
+
 			setProfileDetail(profileDetail)
 		}
-		if (suggestManagementDetail) {
-			determineProfileDetail()
+
+		determineProfileDetail()
+	}, [suggestManagementDetail?.user, API_ENDPOINT, profileDetailInfo])
+
+	// 아이템 상태 계산을 useMemo로 최적화
+	const currentItemStatus = useMemo(() => {
+		if (!suggestManagementDetail?.offer?.contract_status) return null
+
+		const statusMap = {
+			PRE: '대기중',
+			PROCEEDING: '협상중',
+			REFUSE: '거절된 제안',
+			CANCEL: '취소됨',
+			ACCEPT: '수락됨',
 		}
-	}, [suggestManagementDetail])
+
+		return statusMap[suggestManagementDetail.offer.contract_status] || null
+	}, [suggestManagementDetail?.offer?.contract_status])
+
+	// 메인 데이터 fetch를 useCallback으로 최적화
+	const fetchSuggestManagementDetail = useCallback(async () => {
+		try {
+			const offerId = sessionStorage.getItem('suggestManagementTargetOfferId')
+			const response = await axios.get(`${API_ENDPOINT}/contract/offer/${offerId}`)
+			console.log('response:', response.data)
+			setSuggestManagementDetail(response.data)
+		} catch (error) {
+			console.error('제안 관리 상세 정보 가져오기 실패:', error)
+		}
+	}, [API_ENDPOINT])
+
+	// 초기 데이터 로드
+	useEffect(() => {
+		fetchSuggestManagementDetail()
+	}, [fetchSuggestManagementDetail])
+
+	// 계산된 값들을 상태에 반영
+	useEffect(() => {
+		setIsOverseasTourIncluded(overseasTourIncluded)
+	}, [overseasTourIncluded])
 
 	useEffect(() => {
-		const updateItemStatus = () => {
-			if (suggestManagementDetail?.offer?.contract_status === 'PRE') {
-				setItemStatus('대기중')
-			} else if (suggestManagementDetail?.offer?.contract_status === 'PROCEEDING') {
-				setItemStatus('협상중')
-			} else if (suggestManagementDetail?.offer?.contract_status === 'REFUSE') {
-				setItemStatus('거절된 제안')
-			} else if (suggestManagementDetail?.offer?.contract_status === 'CANCEL') {
-				setItemStatus('취소됨')
-			} else if (suggestManagementDetail?.offer?.contract_status === 'ACCEPT') {
-				setItemStatus('수락됨')
+		setCategory(tourCategories)
+	}, [tourCategories])
+
+	useEffect(() => {
+		setContractStartDate(contractPeriods.startDate)
+		setContractEndDate(contractPeriods.endDate)
+	}, [contractPeriods])
+
+	// 이 useEffect는 제거됨 - profileDetailInfo는 이제 동기적으로 처리됨
+
+	useEffect(() => {
+		setItemStatus(currentItemStatus)
+	}, [currentItemStatus])
+
+	// 디버깅용 로그 제거 (성능 최적화)
+	// useEffect(() => {
+	// 	console.log('suggestManagementDetail:', suggestManagementDetail)
+	// }, [suggestManagementDetail])
+
+	const modalRef = useRef(null)
+	const [isDragging, setIsDragging] = useState(false)
+	const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+	const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
+	const [hasBeenDragged, setHasBeenDragged] = useState(false)
+
+	// 마우스 이벤트 핸들러들을 useCallback으로 최적화
+	const handleMouseDown = useCallback((e) => {
+		if (offerModalRef.current) {
+			const rect = offerModalRef.current.getBoundingClientRect()
+			setDragOffset({
+				x: e.clientX - rect.left,
+				y: e.clientY - rect.top,
+			})
+			setIsDragging(true)
+		}
+	}, [])
+
+	const handleMouseMove = useCallback(
+		(e) => {
+			if (isDragging && offerModalRef.current) {
+				const newX = e.clientX - dragOffset.x
+				const newY = e.clientY - dragOffset.y
+
+				// 화면 경계 체크
+				const maxX = window.innerWidth - offerModalRef.current.offsetWidth
+				const maxY = window.innerHeight - offerModalRef.current.offsetHeight
+
+				const clampedX = Math.max(0, Math.min(newX, maxX))
+				const clampedY = Math.max(0, Math.min(newY, maxY))
+
+				offerModalRef.current.style.transform = `translate(${clampedX}px, ${clampedY}px)`
+
+				// 위치 업데이트
+				setModalPosition({ x: clampedX, y: clampedY })
+				setHasBeenDragged(true)
+			}
+		},
+		[isDragging, dragOffset],
+	)
+
+	const handleMouseUp = useCallback(() => {
+		setIsDragging(false)
+	}, [])
+
+	useEffect(() => {
+		if (isDragging) {
+			document.addEventListener('mousemove', handleMouseMove)
+			document.addEventListener('mouseup', handleMouseUp)
+			return () => {
+				document.removeEventListener('mousemove', handleMouseMove)
+				document.removeEventListener('mouseup', handleMouseUp)
 			}
 		}
-		updateItemStatus()
-		console.log('itemStatus:', itemStatus)
-	}, [suggestManagementDetail])
+	}, [isDragging, dragOffset])
 
+	// 모달이 열릴 때 위치 설정
 	useEffect(() => {
-		console.log('suggestManagementDetail:', suggestManagementDetail)
-	}, [suggestManagementDetail])
+		if (offerModalOpen && offerModalRef.current) {
+			let targetX, targetY
 
-	const formatYear = (dateString) => {
+			if (hasBeenDragged) {
+				// 이전에 드래그한 위치가 있으면 그 위치 사용
+				targetX = modalPosition.x
+				targetY = modalPosition.y
+			} else {
+				// 처음 열리는 경우 화면 중앙에 위치
+				const modalWidth = 360
+				const modalHeight = 640
+				targetX = (window.innerWidth - modalWidth) / 2
+				targetY = (window.innerHeight - modalHeight) / 2
+			}
+
+			offerModalRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`
+		}
+	}, [offerModalOpen, hasBeenDragged, modalPosition])
+
+	// 페이지를 벗어날 때 모달 위치 초기화
+	useEffect(() => {
+		return () => {
+			setHasBeenDragged(false)
+			setModalPosition({ x: 0, y: 0 })
+		}
+	}, [])
+
+	// 유틸리티 함수들을 useCallback으로 최적화
+	const formatYear = useCallback((dateString) => {
 		if (!dateString) return ''
 		// YYYY-MM-DD 형식에서 YYYY를 YY로 변환 (앞 두 글자 제거)
 		return dateString.replace(/^\d{2}(\d{2}-)/, '$1')
-	}
+	}, [])
 
-	const formatNumber = (num) => {
+	const formatNumber = useCallback((num) => {
 		if (!num) return '0'
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-	}
+	}, [])
 
-	const sortIncentiveSettings = (incentiveSettings) => {
+	const sortIncentiveSettings = useCallback((incentiveSettings) => {
 		if (!incentiveSettings || !Array.isArray(incentiveSettings)) {
 			return []
 		}
@@ -161,9 +278,12 @@ export const SuggestManagementDetailView = () => {
 		})
 
 		return sorted
-	}
+	}, [])
 
-	const renderDisplayIcon = () => {
+	// displayIcon 렌더링을 useMemo로 최적화
+	const displayIconContent = useMemo(() => {
+		if (!suggestManagementDetail) return null
+
 		return (
 			<>
 				{suggestManagementDetail?.offer?.contract_type === 'single' && (
@@ -250,7 +370,7 @@ export const SuggestManagementDetailView = () => {
 					)}
 			</>
 		)
-	}
+	}, [suggestManagementDetail])
 
 	return (
 		<div className={styles.suggestManagementDetailViewContainer}>
@@ -303,7 +423,7 @@ export const SuggestManagementDetailView = () => {
 						</div>
 						<div className={styles.profileDetailArea}>{profileDetail}</div>
 					</div>
-					<div className={styles.displayIconContainer}>{renderDisplayIcon()}</div>
+					<div className={styles.displayIconContainer}>{displayIconContent}</div>
 				</div>
 				<div className={styles.tabContainer}>
 					<div
@@ -889,11 +1009,33 @@ export const SuggestManagementDetailView = () => {
 						</div>
 					</>
 				)}
-			<OfferModal
+			{offerModalOpen && (
+				<div
+					ref={offerModalRef}
+					style={{
+						width: 'fit-content',
+						height: 'fit-content',
+						position: 'fixed',
+						top: 0,
+						left: 0,
+						zIndex: 1000,
+						cursor: isDragging ? 'grabbing' : 'grab',
+					}}
+					onMouseDown={handleMouseDown}
+					onClick={(e) => e.stopPropagation()}>
+					<OfferModal
+						isOpen={offerModalOpen}
+						onClose={() => setOfferModalOpen(false)}
+						data={suggestManagementDetail}
+					/>
+				</div>
+			)}
+
+			{/* <OfferModal
 				isOpen={offerModalOpen}
 				onClose={() => setOfferModalOpen(false)}
 				data={suggestManagementDetail}
-			/>
+			/> */}
 		</div>
 	)
-}
+})
