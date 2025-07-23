@@ -479,7 +479,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	}
 
 	if (error) {
-		return <div className="suggest-management-default-container">오류: {error}</div>
+		return (
+			<div className="suggest-management-default-container">
+				오류: {error?.message || error?.toString() || '알 수 없는 오류가 발생했습니다.'}
+			</div>
+		)
 	}
 
 	return (

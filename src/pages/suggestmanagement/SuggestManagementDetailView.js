@@ -452,7 +452,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 								'dataForReNegotiation',
 								JSON.stringify(suggestManagementDetail),
 							)
-							navigate('/suggestmanagement/reNegotiation')
+							navigate('/test/ReNegotiationView')
 						}}>
 						조건 재협상하기
 					</div>
