@@ -1,4 +1,9 @@
 @import '../../public/styles/fonts';
+
+.pageFrame {
+	width: 100%;
+}
+
 .exceptHeader {
 	display: flex;
 	flex-direction: row;
@@ -15,6 +20,7 @@
 
 .header {
 	display: flex;
+	min-width: 800px;
 	height: 64px;
 	align-items: center;
 	margin-bottom: auto;
