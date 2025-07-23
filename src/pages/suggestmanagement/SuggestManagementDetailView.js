@@ -65,29 +65,43 @@ export const SuggestManagementDetailView = React.memo(() => {
 
 	// 프로필 상세 정보 계산을 useMemo로 최적화 (async 제거하고 useEffect로 처리)
 	const profileDetailInfo = useMemo(() => {
-		if (!suggestManagementDetail?.user) return ''
+		let whichToLook
+		if (authStatus?.user?.id === suggestManagementDetail?.user?.id) {
+			whichToLook = suggestManagementDetail?.targetUser
+		} else {
+			whichToLook = suggestManagementDetail?.user
+		}
+
+		if (!whichToLook) return ''
 
 		let profileDetail = ''
-		const name = suggestManagementDetail.user.name
+		const name = whichToLook.name
 		profileDetail += ` / ${name}`
 
 		return profileDetail
-	}, [suggestManagementDetail?.user])
+	}, [suggestManagementDetail?.user, authStatus?.user?.id])
 
 	// 프로필 상세 정보를 위한 별도 useEffect
 	useEffect(() => {
 		const determineProfileDetail = async () => {
-			if (!suggestManagementDetail?.user) return
+			let whichToLook
+			if (authStatus?.user?.id === suggestManagementDetail?.user?.id) {
+				whichToLook = suggestManagementDetail?.targetUser
+			} else {
+				whichToLook = suggestManagementDetail?.user
+			}
+
+			if (!whichToLook) return
 
 			let profileDetail = profileDetailInfo
 			let tourCaddieInfo = null
 			let careerYear = null
 
-			if (suggestManagementDetail.user.user_type === 'tourCaddie') {
+			if (whichToLook.user_type === 'tourCaddie') {
 				try {
 					const all_tourCaddieInfo = await axios.get(`${API_ENDPOINT}/users/tourcaddie`)
 					tourCaddieInfo = all_tourCaddieInfo.data.find(
-						(tourCaddie) => tourCaddie.id === suggestManagementDetail.user.id,
+						(tourCaddie) => tourCaddie.id === whichToLook.id,
 					)
 					profileDetail = '투어' + profileDetail
 
@@ -102,14 +116,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 					} else if (tourCaddieInfo?.user_tour_caddie?.career_level === 'NEWBIE') {
 						careerYear = '신입'
 					}
+					if (careerYear) profileDetail += ` / ${careerYear}`
+					const association = tourCaddieInfo?.user_tour_caddie?.agency_name
+					if (association) profileDetail += ` / ${association}`
 				} catch (error) {
 					console.log('error:', error)
 				}
+			} else {
+				profileDetail += ` / ${whichToLook.name}`
 			}
-
-			if (careerYear) profileDetail += ` / ${careerYear}`
-			const association = tourCaddieInfo?.user_tour_caddie?.agency_name
-			if (association) profileDetail += ` / ${association}`
 
 			setProfileDetail(profileDetail)
 		}
@@ -444,50 +459,54 @@ export const SuggestManagementDetailView = React.memo(() => {
 					</div>
 					<div className={styles.displayIconContainer}>{displayIconContent}</div>
 				</div>
-				{!(
-					itemStatus === '거절한 제안' ||
-					itemStatus === '거절된 제안' ||
-					itemStatus === '기한만료'
-				) && (
-					<div className={styles.tabContainer}>
-						<div
-							className={
-								tabStatus === 'offerContract'
-									? styles.tabItem + ' ' + styles.tabItemActive
-									: styles.tabItem
-							}
-							onClick={() => {
-								setTabStatus('offerContract')
-								setOfferModalOpen(true)
-							}}>
-							계약 제안하기
+				{authStatus?.user?.id === suggestManagementDetail?.offer?.user_id ? (
+					<div className={styles.indicateSended}>제안 발송 완료</div>
+				) : (
+					!(
+						itemStatus === '거절한 제안' ||
+						itemStatus === '거절된 제안' ||
+						itemStatus === '기한만료'
+					) && (
+						<div className={styles.tabContainer}>
+							<div
+								className={
+									tabStatus === 'offerContract'
+										? styles.tabItem + ' ' + styles.tabItemActive
+										: styles.tabItem
+								}
+								onClick={() => {
+									setTabStatus('offerContract')
+									setOfferModalOpen(true)
+								}}>
+								계약 제안하기
+							</div>
+							<div
+								className={
+									tabStatus === 'reNegotiation'
+										? styles.tabItem + ' ' + styles.tabItemActive
+										: styles.tabItem
+								}
+								onClick={() => {
+									setTabStatus('reNegotiation')
+									sessionStorage.setItem(
+										'dataForReNegotiation',
+										JSON.stringify(suggestManagementDetail),
+									)
+									navigate('/test/ReNegotiationView')
+								}}>
+								조건 재협상하기
+							</div>
+							<div
+								className={
+									tabStatus === 'refuse'
+										? styles.tabItem + ' ' + styles.tabItemActive
+										: styles.tabItem
+								}
+								onClick={() => setRefuseModalOpen(true)}>
+								거절하기
+							</div>
 						</div>
-						<div
-							className={
-								tabStatus === 'reNegotiation'
-									? styles.tabItem + ' ' + styles.tabItemActive
-									: styles.tabItem
-							}
-							onClick={() => {
-								setTabStatus('reNegotiation')
-								sessionStorage.setItem(
-									'dataForReNegotiation',
-									JSON.stringify(suggestManagementDetail),
-								)
-								navigate('/test/ReNegotiationView')
-							}}>
-							조건 재협상하기
-						</div>
-						<div
-							className={
-								tabStatus === 'refuse'
-									? styles.tabItem + ' ' + styles.tabItemActive
-									: styles.tabItem
-							}
-							onClick={() => setRefuseModalOpen(true)}>
-							거절하기
-						</div>
-					</div>
+					)
 				)}
 			</div>
 			{refuseModalOpen && (
@@ -496,7 +515,9 @@ export const SuggestManagementDetailView = React.memo(() => {
 			<div className={styles.senderHello}>
 				{authStatus?.user?.id === suggestManagementDetail?.offer?.target_user_id
 					? suggestManagementDetail?.offer?.message
-					: '-'}
+					: authStatus?.user?.id === suggestManagementDetail?.offer?.user_id
+						? suggestManagementDetail?.offer?.message
+						: '-'}
 			</div>
 			<div className={styles.basicContractInfoHeader}>기본 계약정보</div>
 			<div className={styles.basicContractInfoTourType}>
