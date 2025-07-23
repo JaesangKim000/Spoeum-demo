@@ -76,10 +76,10 @@ export const SearchBar = ({ setKeyword }) => {
 								setQuery(e.target.value)
 								console.log(query)
 							}}
-							onKeyDown={(e) => {
+							onKeyUp={(e) => {
 								if (e.key === 'Enter') {
 									handleSubmit()
-									setQuery('')
+									console.log('query:', query)
 									setBtnRef(true)
 									inputRef.current.blur()
 								}
@@ -90,7 +90,7 @@ export const SearchBar = ({ setKeyword }) => {
 						className={`${styles.submitBtn}${query ? ` ${styles.active}` : ''}`}
 						onClick={() => {
 							handleSubmit()
-							setQuery('')
+
 							setBtnRef(true)
 							inputRef.current.blur()
 						}}>

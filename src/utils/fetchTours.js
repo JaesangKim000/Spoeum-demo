@@ -9,7 +9,7 @@ export async function fetchTours() {
 		// API 응답: { userSelectedTour: [ { "tour-id": "123-456" }, ... ] }
 		const list = response.data?.data.map((item) => item.id)
 		// 배열안에 들은게 없다면 빈 배열 반환
-		console.log('list: ', list)
+		console.log('tourIdList: ', list)
 		if (!Array.isArray(list)) return []
 
 		return list
