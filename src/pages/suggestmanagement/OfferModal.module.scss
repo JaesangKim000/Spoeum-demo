@@ -3,6 +3,7 @@
 	height: 640px;
 	display: flex;
 	flex-direction: column;
+	// align-items: center;
 	padding: 16px;
 	border: none;
 	border-radius: 8px;
@@ -16,6 +17,7 @@
 	&::-webkit-scrollbar {
 		display: none;
 	}
+	scroll-behavior: auto;
 }
 
 .XButtonContainer {
@@ -47,6 +49,10 @@
 	gap: 4px;
 }
 
+.greenName {
+	color: #085e4b;
+}
+
 .name {
 	font-size: 12px;
 	font-weight: 600;
@@ -73,6 +79,39 @@
 	border-top: 1px solid #ececec;
 }
 
+.title {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #1b1b1b;
+	margin-top: 24px;
+	text-align: center;
+	height: 20px;
+	margin-bottom: 16px;
+}
+
+.isOfferCorrect {
+	width: 199px;
+	height: 58px;
+	// gap: 8px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	padding-left: 24px;
+	padding-right: 24px;
+	background-color: #f2f2f2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 130%;
+	color: #1b1b1b;
+	margin-bottom: 16px;
+}
+
 .mainTitle {
 	max-height: 44px;
 	width: 100%;
@@ -88,6 +127,32 @@
 	text-overflow: ellipsis;
 	word-break: keep-all;
 	word-wrap: break-word;
+}
+.checkPlease {
+	width: 100%;
+	height: 40px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: #7d7d7d;
+	font-size: 14px;
+	line-height: 140%;
+	font-weight: 500;
+	margin-bottom: 16px;
+}
+.viewContract {
+	width: 100%;
+	height: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: underline;
+	font-size: 14px;
+	line-height: 140%;
+	font-weight: 500;
+	color: #085e4b;
+	margin-bottom: 24px;
+	cursor: pointer;
 }
 
 .mainTitleEmpty {
@@ -284,6 +349,7 @@
 	box-sizing: border-box;
 }
 .basicContractInfoHeader {
+	width: 100%;
 	height: 40px;
 	margin-bottom: 8px;
 	background-color: #f2f2f2;
@@ -591,4 +657,135 @@
 .author {
 	padding: 8px;
 	border: none;
+}
+.agreement {
+	width: 100%;
+	height: 36px;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+	margin-top: 24px;
+	display: flex;
+}
+
+.agreementSecond {
+	width: 100%;
+	height: 36px;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+	display: flex;
+}
+.agreementLeftContainer {
+	width: 266px;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #4b4a48;
+
+	span {
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		line-height: 100% !important;
+		color: #4b4a48;
+	}
+}
+.mainAgreementContent {
+	display: flex;
+	align-items: center;
+}
+
+.viewAgreementContent {
+	color: #085e4b;
+	margin-left: 6px;
+	display: flex;
+	align-items: center;
+	width: fit-content;
+}
+.rightIcon {
+	width: 10px;
+	height: 10px;
+	color: #085e4b;
+	margin-left: 2px;
+}
+
+.checkIcon {
+	width: 20px;
+	height: 20px;
+	color: #ececec;
+	cursor: pointer;
+}
+
+.checkedIcon {
+	color: #1b1b1b;
+}
+
+.shareCall {
+	color: #c5995c;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 100%;
+	text-align: center;
+	margin-top: 24px;
+}
+
+.activateButtonContainer {
+	width: 100%;
+	height: 92px;
+	position: fixed;
+	bottom: 0;
+	padding-right: 16px;
+	padding-left: 16px;
+	padding-bottom: 16px;
+	background-color: #ffffff05;
+	backdrop-filter: blur(24px);
+	left: 0;
+}
+
+.closeButton {
+	width: 100%;
+	height: 38px;
+	padding: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: #7d7d7d;
+	background-color: transparent;
+	border: none;
+}
+
+.activateButton {
+	background-color: #e4e4e4;
+	padding: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 100%;
+	color: white;
+	border: none;
+	width: 100%;
+	height: 38px;
+	border-radius: 4px;
+}
+
+.activated {
+	background-color: #1b1b1b;
 }

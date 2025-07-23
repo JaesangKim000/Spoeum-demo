@@ -4,14 +4,28 @@ import axios from 'axios'
 import React, { useState, useCallback, useMemo } from 'react'
 import { useEffect, useRef } from 'react'
 import styles from './OfferModal.module.scss'
+import { ChevronRightIcon } from '@heroicons/react/24/solid'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 
 const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 	const [authStatus] = useAuthStatus()
 	const [displayIconContent, setDisplayIconContent] = React.useState(null)
 	const [salaryDisplayContent, setSalaryDisplayContent] = React.useState(null)
 	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
+	const [firstLevelAgreeChecked, setFirstLevelAgreeChecked] = useState(false)
+	const [secondLevelAgreeChecked, setSecondLevelAgreeChecked] = useState(false)
 
-	console.log(authStatus)
+	const [nextButtonActivated, setNextButtonActivated] = useState(false)
+
+	// console.log(authStatus)
+
+	useEffect(() => {
+		if (firstLevelAgreeChecked && secondLevelAgreeChecked) {
+			setNextButtonActivated(true)
+		} else {
+			setNextButtonActivated(false)
+		}
+	}, [firstLevelAgreeChecked, secondLevelAgreeChecked])
 
 	const modalRef = useRef(null)
 
@@ -34,8 +48,11 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 		(event) => {
 			// 미리보기 버튼 클릭은 무시
 			if (
-				event.target.closest('button') &&
-				event.target.closest('button').textContent === '미리보기'
+				(event.target.closest('button') &&
+					event.target.closest('button').textContent === '미리보기') ||
+				(event.target.closest('button') &&
+					event.target.closest('button').textContent === '계약서 보기') ||
+				event.target.closest('svg')
 			) {
 				return
 			}
@@ -151,178 +168,26 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 		return renderData
 	}, [data, processTourDataCategory, sortTourData])
 
-	React.useEffect(() => {
-		if (!isOpen) return
-
-		// const fetchDisplayIcon = async () => {
-		// 	const content = await renderDisplayIcon()
-		// 	setDisplayIconContent(content)
-		// }
-		// const fetchSalaryDisplay = async () => {
-		// 	const content = await renderSalaryDisplay()
-		// 	setSalaryDisplayContent(content)
-		// }
-		// fetchDisplayIcon()
-		// fetchSalaryDisplay()
-	}, [isOpen])
-
 	if (!isOpen) return null
-
-	// const renderSalaryDisplay = async () => {
-	// 	if (data.termContract !== null) {
-	// 		const periodSalary = data.termContract.salartAmountForPeriod || '0'
-	// 		return (
-	// 			<div className={styles.periodSalaryDisplayContainer}>
-	// 				<span className={styles.periodSalaryDisplayIcon}>기간급여액</span>
-	// 				<span className={styles.moneyDisplay}>{formatNumber(periodSalary)} 원</span>
-	// 			</div>
-	// 		)
-	// 	} else if (dataFromThirdPage.isDomesticContract) {
-	// 		const cutPass = dataFromThirdPage.domesticFormData?.cutPass || '0'
-	// 		const cutOut = dataFromThirdPage.domesticFormData?.cutOut || '0'
-	// 		return (
-	// 			<div className={styles.cutDisplayContainer}>
-	// 				<div className={styles.cutPassDisplayContainer}>
-	// 					<span className={styles.cutPassDisplayIcon}>컷통과</span>
-	// 					<span className={styles.cutMoneyDisplay}>
-	// 						<span className={styles.moneyDisplayText}>{formatNumber(cutPass)}</span>
-	// 						<span className={styles.moneyDisplayText}>원</span>
-	// 					</span>
-	// 				</div>
-	// 				<div className={styles.cutOutDisplayContainer}>
-	// 					<span className={styles.cutOutDisplayIcon}>컷아웃</span>
-	// 					<span className={styles.cutMoneyDisplay}>
-	// 						<span className={styles.moneyDisplayText}>{formatNumber(cutOut)}</span>
-	// 						<span className={styles.moneyDisplayText}>원</span>
-	// 					</span>
-	// 				</div>
-	// 			</div>
-	// 		)
-	// 	} else if (dataFromThirdPage.isOverseasContract) {
-	// 		const cutPass = dataFromThirdPage.overseasFormData?.cutPass || '0'
-	// 		const cutOut = dataFromThirdPage.overseasFormData?.cutOut || '0'
-	// 		return (
-	// 			<div className={styles.cutDisplayContainer}>
-	// 				<div className={styles.cutPassDisplayContainer}>
-	// 					<span className={styles.cutPassDisplayIcon}>컷통과</span>
-	// 					<span className={styles.cutMoneyDisplay}>
-	// 						<span className={styles.moneyDisplayText}>{formatNumber(cutPass)}</span>
-	// 						<span className={styles.moneyDisplayText}>원</span>
-	// 					</span>
-	// 				</div>
-	// 				<div className={styles.cutOutDisplayContainer}>
-	// 					<span className={styles.cutOutDisplayIcon}>컷아웃</span>
-	// 					<span className={styles.cutMoneyDisplay}>
-	// 						<span className={styles.moneyDisplayText}>{formatNumber(cutOut)}</span>
-	// 						<span className={styles.moneyDisplayText}>원</span>
-	// 					</span>
-	// 				</div>
-	// 			</div>
-	// 		)
-	// 	}
-	// }
-
-	// const renderDisplayIcon = async () => {
-	// 	const dataFromThirdPage = JSON.parse(sessionStorage.getItem('ThirdPageData') || '{}')
-
-	// 	const cutPass =
-	// 		dataFromThirdPage.domesticFormData?.cutPass ||
-	// 		dataFromThirdPage.overseasFormData?.cutPass
-	// 	const cutOut =
-	// 		dataFromThirdPage.domesticFormData?.cutOut || dataFromThirdPage.overseasFormData?.cutOut
-
-	// 	if (dataFromThirdPage?.contractType === 'short-contract') {
-	// 		return (
-	// 			<>
-	// 				<span className={styles.displayIcon}>단기계약</span>
-	// 				{dataFromThirdPage.isDomesticContract &&
-	// 					(dataFromThirdPage.domesticFormData?.payPeriod === 'weekly' ||
-	// 						dataFromThirdPage.domesticFormData?.payPeriod === 'oneTime') && (
-	// 						<span className={styles.displayIcon}>
-	// 							{dataFromThirdPage.domesticFormData?.payPeriod === 'weekly'
-	// 								? '주급'
-	// 								: '일시불'}
-	// 						</span>
-	// 					)}
-	// 				{dataFromThirdPage.isOverseasContract &&
-	// 					(dataFromThirdPage.overseasFormData?.payPeriod === 'weekly' ||
-	// 						dataFromThirdPage.overseasFormData?.payPeriod === 'oneTime') && (
-	// 						<span className={styles.displayIcon}>
-	// 							{dataFromThirdPage.overseasFormData?.payPeriod === 'weekly'
-	// 								? '주급'
-	// 								: '일시불'}
-	// 						</span>
-	// 					)}
-	// 				{cutOut && cutPass && (
-	// 					<span className={styles.displayIcon}>
-	// 						{formatNumber(cutPass)} 원 / {formatNumber(cutOut)} 원
-	// 					</span>
-	// 				)}
-	// 			</>
-	// 		)
-	// 	} else if (dataFromThirdPage?.contractType === 'long-contract') {
-	// 		const hasWeekly =
-	// 			(dataFromThirdPage.isDomesticContract &&
-	// 				dataFromThirdPage.domesticFormData?.payPeriod === 'weekly') ||
-	// 			(dataFromThirdPage.isOverseasContract &&
-	// 				dataFromThirdPage.overseasFormData?.payPeriod === 'weekly')
-	// 		const hasOneTime =
-	// 			(dataFromThirdPage.isDomesticContract &&
-	// 				dataFromThirdPage.domesticFormData?.payPeriod === 'oneTime') ||
-	// 			(dataFromThirdPage.isOverseasContract &&
-	// 				dataFromThirdPage.overseasFormData?.payPeriod === 'oneTime')
-
-	// 		return (
-	// 			<>
-	// 				<span className={styles.displayIcon}>장기계약</span>
-	// 				{hasWeekly && <span className={styles.displayIcon}>주급</span>}
-	// 				{hasOneTime && <span className={styles.displayIcon}>일시불</span>}
-	// 				{cutOut && cutPass && (
-	// 					<span className={styles.displayIcon}>
-	// 						{formatNumber(cutPass)} 원 / {formatNumber(cutOut)} 원
-	// 					</span>
-	// 				)}
-	// 			</>
-	// 		)
-	// 	} else if (dataFromThirdPage?.contractType.includes('period')) {
-	// 		return (
-	// 			<>
-	// 				<span className={styles.displayIcon}>기간계약</span>
-	// 				{dataFromThirdPage.generalFormData?.payPeriod === 'weekly' ? (
-	// 					<span className={styles.displayIcon}>주급</span>
-	// 				) : (
-	// 					<span className={styles.displayIcon}>일시불</span>
-	// 				)}
-	// 			</>
-	// 		)
-	// 	}
-	// }
 
 	return (
 		<div
 			className={styles.previewModalContainer}
 			ref={modalRef}
 			onClick={(e) => e.stopPropagation()}>
-			{/* <div className={styles.XButtonContainer}>
-				<XMarkIcon className={styles.XMark} onClick={onClose} />
-			</div> */}
-			{/* <div className={styles.nameHeader}>
-				<div className={styles.names}>
-					<img src={'/images/postPreview.png'} className={styles.previewImage} />
-					<span className={styles.name}>{dataForRender.userName} 선수</span>
-				</div>
-				<span className={styles.time}>16시간 전</span>
-			</div> */}
-			{/* <div className={styles.mainHeader}>
-				<div
-					className={`${styles.mainTitle} ${!dataForRender.jobPostTitle || dataForRender.mainTitle === '제목 없음' ? styles.mainTitleEmpty : ''}`}>
-					{dataForRender.mainTitle}
-				</div>
-			</div> */}
-			{/* <div className={styles.displayIconContainer}>{displayIconContent}</div>
-			<div className={styles.salaryDisplayContainer}>{salaryDisplayContent}</div>
-			<div className={styles.jobPostIntroHeader}>공고소개</div>
-			<div className={styles.jobPostIntroContent}>{dataForRender.jobPostBrief}</div> */}
+			<div className={styles.title}>계약 제안하기</div>
+			<div className={styles.isOfferCorrect}>
+				<span>
+					<span className={styles.greenName}>{`'${data.user.name}' `}</span>
+					<span>님에게</span>
+				</span>
+				<span>계약을 제안하시겠어요?</span>
+			</div>
+			<div className={styles.checkPlease}>
+				<div>계약 제안이 완료되면, 같은 대회가 포함되거나</div>
+				<div>기간이 겹치는 다른 제안서들은 자동으로 거절돼요</div>
+			</div>
+			<div className={styles.viewContract}>계약서 보기</div>
 			<div className={styles.basicContractInfoHeader}>기본 계약정보</div>
 			<div className={styles.basicContractInfoTourType}>
 				<div className={styles.basicLabel}>투어종류</div>
@@ -857,6 +722,48 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 			<div className={styles.author}>
 				{authStatus.user.name + ' / ' + dataForRender.userAssociation}
 			</div> */}
+			<div className={styles.agreement}>
+				<div clasName={styles.agreementLeftContainer}>
+					<div className={styles.mainAgreementContent}>
+						<span className={styles.mainAgreementContentTitle}>
+							주급/연봉에 대한 수수로 부과에 동의합니다.
+						</span>
+						<span className={styles.viewAgreementContent}>
+							내용보기
+							<ChevronRightIcon className={styles.rightIcon} />
+						</span>
+					</div>
+				</div>
+				<CheckCircleIcon
+					className={`${styles.checkIcon} ${firstLevelAgreeChecked ? styles.checkedIcon : ''}`}
+					onClick={() => setFirstLevelAgreeChecked(!firstLevelAgreeChecked)}
+				/>
+			</div>
+			<div className={styles.agreementSecond}>
+				<div clasName={styles.agreementLeftContainer}>
+					<div className={styles.mainAgreementContent}>
+						<span className={styles.mainAgreementContentTitle}>
+							인센티브에 대한 수수로 부과에 동의합니다.
+						</span>
+						<span className={styles.viewAgreementContent}>
+							내용보기
+							<ChevronRightIcon className={styles.rightIcon} />
+						</span>
+					</div>
+				</div>
+				<CheckCircleIcon
+					className={`${styles.checkIcon} ${secondLevelAgreeChecked ? styles.checkedIcon : ''}`}
+					onClick={() => setSecondLevelAgreeChecked(!secondLevelAgreeChecked)}
+				/>
+			</div>
+			<div className={styles.shareCall}>{`[계약이 성사되면 연락처가 공유돼요]`}</div>
+			<div className={styles.activateButtonContainer}>
+				<button
+					className={`${styles.activateButton} ${nextButtonActivated ? styles.activated : ''}`}>
+					계약 제안하기
+				</button>
+				<button className={styles.closeButton}>닫기</button>
+			</div>
 		</div>
 	)
 })

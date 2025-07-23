@@ -25,6 +25,8 @@ export const SuggestManagementDetailView = React.memo(() => {
 
 	const offerModalRef = useRef(null)
 
+	console.log(suggestManagementDetail)
+
 	// 투어 데이터에서 해외 투어 포함 여부 계산을 useMemo로 최적화
 	const overseasTourIncluded = useMemo(() => {
 		if (!suggestManagementDetail?.tour?.length) return false
@@ -463,7 +465,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 			<div className={styles.basicContractInfoTourType}>
 				<div className={styles.basicLabel}>투어종류</div>
 				<div className={styles.basicContent}>
-					{category?.length === 1 ? category[0] : category?.join(', ')}
+					{category?.length === 1 ? category[0] : category?.join(' , ')}
 					{/* {category?.length === 0 && '미정'} */}
 				</div>
 			</div>
