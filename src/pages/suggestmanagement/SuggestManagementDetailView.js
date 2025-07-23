@@ -8,6 +8,7 @@ import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 import OfferModal from './OfferModal'
 import { useRef } from 'react'
 import RefuseModal from './RefuseModal'
+import { useAuthStatus } from '../../utils'
 
 export const SuggestManagementDetailView = React.memo(() => {
 	const [suggestManagementDetail, setSuggestManagementDetail] = useState(null)
@@ -24,6 +25,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
 	const [refuseModalOpen, setRefuseModalOpen] = useState(false)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+	const [authStatus] = useAuthStatus()
 
 	const offerModalRef = useRef(null)
 
@@ -491,7 +493,11 @@ export const SuggestManagementDetailView = React.memo(() => {
 			{refuseModalOpen && (
 				<RefuseModal onClose={() => setRefuseModalOpen(false)} onRefuse={handleRefuse} />
 			)}
-			<div className={styles.senderHello}></div>
+			<div className={styles.senderHello}>
+				{authStatus?.user?.id === suggestManagementDetail?.offer?.target_user_id
+					? suggestManagementDetail?.offer?.message
+					: '-'}
+			</div>
 			<div className={styles.basicContractInfoHeader}>기본 계약정보</div>
 			<div className={styles.basicContractInfoTourType}>
 				<div className={styles.basicLabel}>투어종류</div>
