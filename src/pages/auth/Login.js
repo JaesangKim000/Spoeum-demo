@@ -1,17 +1,24 @@
 import React from 'react'
 import styles from './Login.module.scss'
 import { useForm, FormProvider, useWatch } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
 import { InputField } from '../../components/InputField/InputField'
 import ValidationMap from '../signup/FirstSignup/components/BasicField/ValidationMap'
 import axios from 'axios'
+import { ExclamationCircleIcon } from '@heroicons/react/24/solid'
+import { navigateWithLocal } from '../../utils/navigateWithLocal'
 
 export const Login = () => {
 	const BASE_URL = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm()
+	const navigate = useNavigate()
+
 	const {
 		handleSubmit,
 		register,
 		formState: { errors },
+		setError,
+		clearErrors,
 	} = methods
 
 	const onSubmit = async (data) => {
@@ -21,15 +28,22 @@ export const Login = () => {
 				password: data.password,
 			})
 			console.log('response:', response)
-			const { token, user } = response.data || {}
-			if (token) {
-				localStorage.setItem('token', JSON.stringify(token))
+			const auth = response.data || {}
+			if (auth) {
+				if (auth.user.userType === 'tourPro') {
+					navigateWithLocal(navigate, 'auth', auth, '/home')
+				} else if (auth.user.userType === 'tourCaddie') {
+					navigateWithLocal(navigate, 'auth', auth, '/')
+					console.log('auth:', auth)
+				}
 			}
-			if (user) {
-				localStorage.setItem('user', JSON.stringify(user))
-			}
+
 			console.log('Login data submitted:', data)
 		} catch (err) {
+			setError('root.server', {
+				type: 'server',
+				message: '계정 혹은 비밀번호가 일치하지 않아요',
+			})
 			console.error('error:', err)
 		}
 	}
@@ -47,6 +61,14 @@ export const Login = () => {
 				<div className={styles.loginViewWrapper}>
 					<span className={styles.title}>로그인</span>
 					<div className={styles.loginBox}>
+						{errors.root?.server && (
+							<div className={styles.errorBanner}>
+								<ExclamationCircleIcon
+									style={{ width: '18px', height: '18px', color: '#ff5d5d' }}
+								/>
+								<span>{errors.root.server.message}</span>
+							</div>
+						)}
 						<InputField
 							name="email"
 							label="이메일 계정"

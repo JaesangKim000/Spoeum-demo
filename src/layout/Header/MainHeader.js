@@ -4,12 +4,15 @@ import styles from '../layout.module.scss'
 import { LandingMenu } from './components/LandingMenu'
 import { ButtonBox } from './components/ButtonBox'
 import { navigateWithSession } from '../../utils/navigateWithSession'
-import { sessionData } from '../../utils/sessionData'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../../utils'
+import getAuthFromLocal from '../../utils/getAuthFromLocal'
+import { navigateWithLocal } from '../../utils/navigateWithLocal'
 
 export const MainHeader = ({ ...props }) => {
-	const [auth, onChangeAuth] = useAuthStatus()
+	const auth = getAuthFromLocal()
+	console.log('auth:', auth)
 	const userType = auth.user?.userType
+	console.log('auth.user:', auth.user)
 	const BASE_URL = process.env.REACT_APP_CDN_ENDPOINT
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
@@ -19,7 +22,12 @@ export const MainHeader = ({ ...props }) => {
 			<div className={styles.header}>
 				<span
 					className={styles.headerBrand}
-					onClick={() => navigateWithSession(navigate, 'sessionData', sessionData, '/')}>
+					onClick={() =>
+						(userType === 'tourPro' &&
+							navigateWithLocal(navigate, 'auth', auth, '/')) ||
+						(userType === 'tourCaddie' &&
+							navigateWithLocal(navigate, 'auth', auth, '/home'))
+					}>
 					<img
 						src={`/images/main_001_toplogo.png`}
 						alt="SPOEUM"
