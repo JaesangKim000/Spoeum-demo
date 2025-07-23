@@ -91,7 +91,7 @@ export const ContractManagementListView = ({ ...props }) => {
         } else if (subSelectedTab == 'complete') {
           contractData = contractData.filter(item => item.contract_status === 'ACCEPTED');
         } else if (subSelectedTab == 'refuse') {
-          contractData = contractData.filter(item => item.contract_status === 'REFUSE');
+          contractData = contractData.filter(item => item.contract_status === 'REJECTED');
         } else if (subSelectedTab == 'earlyTermination') {
           contractData = contractData.filter(item => item.contract_status === 'CANCEL');
         }
@@ -250,7 +250,7 @@ export const ContractManagementListView = ({ ...props }) => {
                     </div>
                     <div className='contract_item_body'>
                       <div className='contract_item_body_element'>
-                        <div>{contract.contract_status !== 'REFUSE' ? '계약체결' : '계약거절'}</div>
+                        <div>{contract.contract_status !== 'REJECTED' ? '계약체결' : '계약거절'}</div>
                         {contract.contract_status === 'PRE'
                           ? <div>-</div>
                           : <div>{formatDate(contract.created_at)} {(new Date(contract.created_at)).getHours()}:{(new Date(contract.created_at)).getMinutes()}</div>

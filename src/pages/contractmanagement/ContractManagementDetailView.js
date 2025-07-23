@@ -93,9 +93,9 @@ export const ContractManagementDetailView = ({ ...props }) => {
             setError(null);
 
             try {
-                const offerId = sessionStorage.getItem('ContractManagementContractId');
+                const contractId = sessionStorage.getItem('ContractManagementContractId');
 
-                if (!offerId) {
+                if (!contractId) {
                     console.warn("ContractManagementContractId not found in sessionStorage.");
                     setError("계약 ID를 찾을 수 없습니다.");
                     setLoading(false);
@@ -104,9 +104,11 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 }
 
                 const contractResponse = await axios.get(
-                    `${API_BASE_URL}/contract/offer/${offerId}`,
+                    `${API_BASE_URL}/contract/${contractId}`,
                 );
                 const contractData = contractResponse.data;
+
+                console.log(contractData)
 
                 if(contractData.domesticContract === null && contractData.overseasContract !== null) {
                     setAreaType('oversea')
@@ -145,9 +147,9 @@ export const ContractManagementDetailView = ({ ...props }) => {
         return <div>계약 정보가 없습니다.</div>;
     }
 
-    const tourDates = contract.tour;
+    const tourDates = contract.contractTours;
 
-    const sortedTourItems = [...contract.tour].sort((a, b) => {
+    const sortedTourItems = [...contract.contractTours].sort((a, b) => {
         // 2. started_at을 Date 객체로 변환하여 비교합니다.
         const dateA = new Date(a.tour.started_at);
         const dateB = new Date(b.tour.started_at);
@@ -446,19 +448,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 <div className='contract_item'>
                     <div className='contract_item_header'>
                         <div>{contract.user?.name || '이름 없음'}</div>
-                        <div>{contract.offer.contract_status}</div>
+                        <div>{contract.contract_status}</div>
                     </div>
                     <div className='contract_item_body'>
                         <div className='contract_item_body_element'>
-                            <div>{contract.offer.contract_status !== 'REFUSE' ? '계약체결' : '계약거절'}</div>
-                            {contract.offer.contract_status === 'PRE'
+                            <div>{contract.contract_status !== 'REFUSE' ? '계약체결' : '계약거절'}</div>
+                            {contract.contract_status === 'PRE'
                                 ? <div>-</div>
                                 : (
                                     <div>
-                                        {formatDate(contract.offer.created_at)}
+                                        {formatDate(contract.created_at)}
                                         {' '}
-                                        {(new Date(contract.offer.created_at)).getHours().toString().padStart(2, '0')}:
-                                        {(new Date(contract.offer.created_at)).getMinutes().toString().padStart(2, '0')}
+                                        {(new Date(contract.created_at)).getHours().toString().padStart(2, '0')}:
+                                        {(new Date(contract.created_at)).getMinutes().toString().padStart(2, '0')}
                                     </div>
                                 )
                             }
@@ -470,19 +472,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                                 <div className='contract_region_and_type'>
                                     <div>국내</div>
                                     <div>해외</div>
-                                    {contract.offer.contract_type === 'single' && (
-                                        <div>단일계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'single' && (
+                                        <div>단일계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'long_term' && (
-                                        <div>장기계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'long_term' && (
+                                        <div>장기계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_first_half' && (
+                                    {contract.contract_type === 'year_first_half' && (
                                         <div>기간계약(상반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_second_half' && (
+                                    {contract.contract_type === 'year_second_half' && (
                                         <div>기간계약(하반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'both' && (
+                                    {contract.contract_type === 'both' && (
                                         <div>기간계약(상반기/하반기)</div>
                                     )}
                                 </div>
@@ -490,19 +492,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                             {contract.domesticContract === null && contract.overseasContract !== null && (
                                 <div className='contract_region_and_type'>
                                     <div>해외</div>
-                                    {contract.offer.contract_type === 'single' && (
-                                        <div>단일계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'single' && (
+                                        <div>단일계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'long_term' && (
-                                        <div>장기계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'long_term' && (
+                                        <div>장기계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_first_half' && (
+                                    {contract.contract_type === 'year_first_half' && (
                                         <div>기간계약(상반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_second_half' && (
+                                    {contract.contract_type === 'year_second_half' && (
                                         <div>기간계약(하반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'both' && (
+                                    {contract.contract_type === 'both' && (
                                         <div>기간계약(상반기/하반기)</div>
                                     )}
                                 </div>
@@ -510,19 +512,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                             {contract.domesticContract !== null && contract.overseasContract === null && (
                                 <div className='contract_region_and_type'>
                                     <div>국내</div>
-                                    {contract.offer.contract_type === 'single' && (
-                                        <div>단일계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'single' && (
+                                        <div>단일계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'long_term' && (
-                                        <div>장기계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'long_term' && (
+                                        <div>장기계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_first_half' && (
+                                    {contract.contract_type === 'year_first_half' && (
                                         <div>기간계약(상반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_second_half' && (
+                                    {contract.contract_type === 'year_second_half' && (
                                         <div>기간계약(하반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'both' && (
+                                    {contract.contract_type === 'both' && (
                                         <div>기간계약(상반기/하반기)</div>
                                     )}
                                 </div>
@@ -530,19 +532,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                             {contract.termContract !== null && contract.termContract?.isOverseasIncluded === true && (
                                 <div className='contract_region_and_type'>
                                     <div>해외포함</div>
-                                    {contract.offer.contract_type === 'single' && (
-                                        <div>단일계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'single' && (
+                                        <div>단일계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'long_term' && (
-                                        <div>장기계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'long_term' && (
+                                        <div>장기계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_first_half' && (
+                                    {contract.contract_type === 'year_first_half' && (
                                         <div>기간계약(상반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_second_half' && (
+                                    {contract.contract_type === 'year_second_half' && (
                                         <div>기간계약(하반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'both' && (
+                                    {contract.contract_type === 'both' && (
                                         <div>기간계약(상반기/하반기)</div>
                                     )}
                                 </div>
@@ -550,19 +552,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                             {contract.termContract !== null && contract.termContract?.isOverseasIncluded !== true && (
                                 <div className='contract_region_and_type'>
                                     <div>해외미포함</div>
-                                    {contract.offer.contract_type === 'single' && (
-                                        <div>단일계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'single' && (
+                                        <div>단일계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'long_term' && (
-                                        <div>장기계약({contract.tour?.length || 0}건)</div>
+                                    {contract.contract_type === 'long_term' && (
+                                        <div>장기계약({contract.contractTours?.length || 0}건)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_first_half' && (
+                                    {contract.contract_type === 'year_first_half' && (
                                         <div>기간계약(상반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'year_second_half' && (
+                                    {contract.contract_type === 'year_second_half' && (
                                         <div>기간계약(하반기)</div>
                                     )}
-                                    {contract.offer.contract_type === 'both' && (
+                                    {contract.contract_type === 'both' && (
                                         <div>기간계약(상반기/하반기)</div>
                                     )}
                                 </div>
@@ -580,9 +582,9 @@ export const ContractManagementDetailView = ({ ...props }) => {
                         </div>
                         <div className='contract_item_body_element'>
                             <div>계약대회</div>
-                            {contract.tour?.length === 0
+                            {contract.contractTours?.length === 0
                                 ? <div>대회미정</div>
-                                : contract.tour?.length === 1 ? <div>{truncateText(contract.tour[0].tour.name, 25)}</div> : <div>{truncateText(contract.tour[0].tour.name, 25)} 외 {contract.tour?.length - 1}건</div>
+                                : contract.contractTours?.length === 1 ? <div>{truncateText(contract.contractTours[0].tour.name, 25)}</div> : <div>{truncateText(contract.contractTours[0].tour.name, 25)} 외 {contract.contractTours?.length - 1}건</div>
                             }
                         </div>
                     </div>
@@ -602,7 +604,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                         </div>
                     )))
                     : <div className='detail_tour_status'>
-                        {contract.offer.contract_type === 'year_first_half' && (
+                        {contract.contract_type === 'year_first_half' && (
                             <React.Fragment>
                                 <div>
                                     <div>기간계약(상반기)</div>
@@ -610,7 +612,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                                 <div>나중에 상태 추가</div>
                             </React.Fragment>
                         )}
-                        {contract.offer.contract_type === 'year_second_half' && (
+                        {contract.contract_type === 'year_second_half' && (
                             <React.Fragment>
                                 <div>
                                     <div>기간계약(하반기)</div>
@@ -618,7 +620,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                                 <div>나중에 상태 추가</div>
                             </React.Fragment>
                         )}
-                        {contract.offer.contract_type === 'both' && (
+                        {contract.contract_type === 'both' && (
                             <React.Fragment>
                                 <div>
                                     <div>기간계약(상반기/하반기)</div>
@@ -633,7 +635,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
             ? 
             <div className='basic_contract_information'>
                 <div>기본 계약 정보</div>
-                {contract.offer.post_id !== null 
+                {contract.post_id !== null 
                 ? 
                 <div className='post_information'>
                     <div>지원한 공고명</div>
@@ -650,19 +652,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 </div>
                 <div className='contract_type_information'>
                     <div>계약 종류</div>
-                    {contract.offer.contract_type === 'single' && (
+                    {contract.contract_type === 'single' && (
                         <div>단일계약</div>
                     )}
-                    {contract.offer.contract_type === 'long_term' && (
+                    {contract.contract_type === 'long_term' && (
                         <div>장기계약</div>
                     )}
-                    {contract.offer.contract_type === 'year_first_half' && (
+                    {contract.contract_type === 'year_first_half' && (
                         <div>기간계약(상반기)</div>
                     )}
-                    {contract.offer.contract_type === 'year_second_half' && (
+                    {contract.contract_type === 'year_second_half' && (
                         <div>기간계약(하반기)</div>
                     )}
-                    {contract.offer.contract_type === 'both' && (
+                    {contract.contract_type === 'both' && (
                         <div>기간계약(상반기/하반기)</div>
                     )}
                 </div>
@@ -697,7 +699,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
             :
             <div className='basic_contract_information'>
                 <div>기본 계약 정보</div>
-                {contract.offer.post_id !== null 
+                {contract.post_id !== null 
                 ? 
                 <div className='post_information'>
                     <div>지원한 공고명</div>
@@ -714,19 +716,19 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 </div>
                 <div className='contract_type_information'>
                     <div>계약 종류</div>
-                    {contract.offer.contract_type === 'single' && (
+                    {contract.contract_type === 'single' && (
                         <div>단일계약</div>
                     )}
-                    {contract.offer.contract_type === 'long_term' && (
+                    {contract.contract_type === 'long_term' && (
                         <div>장기계약</div>
                     )}
-                    {contract.offer.contract_type === 'year_first_half' && (
+                    {contract.contract_type === 'year_first_half' && (
                         <div>기간계약(상반기)</div>
                     )}
-                    {contract.offer.contract_type === 'year_second_half' && (
+                    {contract.contract_type === 'year_second_half' && (
                         <div>기간계약(하반기)</div>
                     )}
-                    {contract.offer.contract_type === 'both' && (
+                    {contract.contract_type === 'both' && (
                         <div>기간계약(상반기/하반기)</div>
                     )}
                 </div>
@@ -736,7 +738,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 </div>
                 <div className='tour_list_selection_button'>
                     <div>대회목록</div>
-                    {contract.tour.length === 0 ? (
+                    {contract.contractTours.length === 0 ? (
                         <div 
                         className='user_select_tour'
                         onClick={openTourSelectionModal}
