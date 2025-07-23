@@ -9,6 +9,7 @@ import DomesticContractInfoSubmitForm from '../jobpost/DomesticContractInfoSubmi
 import OverseasContractInfoSubmitForm from '../jobpost/OverseasContractInfoSubmitForm'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
+import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 
 const ReNegotiationView = () => {
 	const navigate = useNavigate()
@@ -16,6 +17,7 @@ const ReNegotiationView = () => {
 	const [userAssociation, setUserAssociation] = useState(null)
 	const [loading, setLoading] = useState(false)
 	const [error, setError] = useState(null)
+	const [prevData, setPrevData] = useState(null)
 
 	const [informationDisplayOption, setInformationDisplayOption] = useState(null)
 	const [previousSessionData, setPreviousSessionData] = useState(null)
@@ -50,6 +52,12 @@ const ReNegotiationView = () => {
 	})
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	useEffect(() => {
+		const prevData = JSON.parse(sessionStorage.getItem('dataForReNegotiation'))
+		console.log('prevData : ', prevData)
+		setPrevData(prevData)
+	}, [])
 
 	useEffect(() => {
 		if (
@@ -375,14 +383,15 @@ const ReNegotiationView = () => {
 
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
+			<div className={styles.goBack}></div>
 			<div className={styles.title}>조건 재협상하기</div>
 			{/* <div className={styles.progressBar}></div> */}
 			<div className={styles.tourInformationDisplayWrapper}>
 				{/* <span className={styles.tourInformationDisplayWrapperTitle}>
 					계약 기간 및 대회정보를 확인해주세요
 				</span> */}
-				<div className={styles.tourInformationContainer}>
-					{/* {authStatus.state === 'loaded' && authStatus.isAuthentication && (
+				{/* <div className={styles.tourInformationContainer}> */}
+				{/* {authStatus.state === 'loaded' && authStatus.isAuthentication && (
 						<>
 							{userAssociation && (
 								<span className={styles.userAssociation}>{userAssociation}</span>
@@ -598,34 +607,35 @@ const ReNegotiationView = () => {
 								)}
 						</>
 					)} */}
-				</div>
-				{informationForDisplay.isGeneralContract && (
+				{/* </div> */}
+				{prevData?.termContract !== null && (
 					<GeneralContractInfoSubmitForm
 						ref={generalFormRef}
 						onValidationChange={handleValidationChange}
 						isOverseas={informationForDisplay.isOverseasContract}
+						isReNegotiation={true}
 					/>
 				)}
-				{!informationForDisplay.isGeneralContract &&
-					informationForDisplay.isDomesticContract && (
-						<DomesticContractInfoSubmitForm
-							ref={domesticFormRef}
-							onValidationChange={handleValidationChange}
-						/>
-					)}
-				{!informationForDisplay.isGeneralContract &&
-					informationForDisplay.isOverseasContract && (
-						<OverseasContractInfoSubmitForm
-							ref={overseasFormRef}
-							onValidationChange={handleValidationChange}
-						/>
-					)}
+				{prevData?.domesticContract !== null && (
+					<DomesticContractInfoSubmitForm
+						ref={domesticFormRef}
+						onValidationChange={handleValidationChange}
+						isReNegotiation={true}
+					/>
+				)}
+				{prevData?.overseasContract !== null && (
+					<OverseasContractInfoSubmitForm
+						ref={overseasFormRef}
+						onValidationChange={handleValidationChange}
+						isReNegotiation={true}
+					/>
+				)}
 			</div>
 
 			{/* 통합 버튼 */}
-			{(informationForDisplay.isGeneralContract ||
-				informationForDisplay.isDomesticContract ||
-				informationForDisplay.isOverseasContract) && (
+			{(prevData?.termContract !== null ||
+				prevData?.domesticContract !== null ||
+				prevData?.overseasContract !== null) && (
 				<div className={styles.whatsNext}>
 					<div className={styles.whatsNextButtonContainer}>
 						<button
@@ -646,27 +656,27 @@ const ReNegotiationView = () => {
 							className={
 								(() => {
 									// 일반 계약인 경우
-									if (informationForDisplay.isGeneralContract) {
+									if (prevData?.termContract !== null) {
 										return formValidations.general
 									}
 									// 국내만 있는 경우
 									if (
-										informationForDisplay.isDomesticContract &&
-										!informationForDisplay.isOverseasContract
+										prevData?.domesticContract !== null &&
+										prevData?.overseasContract === null
 									) {
 										return formValidations.domestic
 									}
 									// 해외만 있는 경우
 									if (
-										informationForDisplay.isOverseasContract &&
-										!informationForDisplay.isDomesticContract
+										prevData?.overseasContract !== null &&
+										prevData?.domesticContract === null
 									) {
 										return formValidations.overseas
 									}
 									// 국내와 해외가 모두 있는 경우 둘 다 통과해야 함
 									if (
-										informationForDisplay.isDomesticContract &&
-										informationForDisplay.isOverseasContract
+										prevData?.domesticContract !== null &&
+										prevData?.overseasContract !== null
 									) {
 										return formValidations.domestic && formValidations.overseas
 									}
