@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useAuthStatus } from '../../utils'
 import { Link } from 'react-router-dom'
+import { TourSectionForContract } from '../../components/TourSectionForContract'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
 
@@ -54,6 +55,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
     const [playerType, setPlayerType] = useState(null);
     const [areaType, setAreaType] = useState('domestic');
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isTourSelectionModalOpen, setIsTourSelectionModalOpen] = useState(false);
 
     const handleAreaType = (areaType) => {
         setAreaType(areaType)
@@ -168,9 +170,14 @@ export const ContractManagementDetailView = ({ ...props }) => {
         setIsModalOpen(true);
     };
 
+    const openTourSelectionModal = () => {
+        setIsTourSelectionModalOpen(true);
+    }
+
     // 모달 닫기 함수
     const closeModal = () => {
         setIsModalOpen(false);
+        setIsTourSelectionModalOpen(false);
     };
 
     // '계약 해지하기' 버튼 클릭 시 실행될 함수
@@ -290,7 +297,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                     </div>
                     :
                     (filteredTourList && filteredTourList.length > 0 && (
-                        <div className="tour-list-container">
+                        <div className="tour_list_container">
                             {filteredTourList.map((tourItem, index) => ( // 필터링된 리스트 맵핑
                                 <div key={tourItem.tour?.id || `tour-${index}`}>
                                     {tourItem.tour?.name || '대회명 없음'}<br />
@@ -344,6 +351,44 @@ export const ContractManagementDetailView = ({ ...props }) => {
                         닫기
                     </button>
                     </div>
+                </div>
+            </div>
+        );
+    };
+
+    const TourSelectionModal = ({ show, onClose, isOverseasIncluded }) => {
+        if (!show) {
+            return null;
+        }
+
+        const [toursCheckedByChild, setToursCheckedByChild] = useState([])
+        const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false)
+
+        const handleSelectedToursFromChild = (selectedIds) => {
+		    setToursCheckedByChild(selectedIds)
+	    }
+
+        const handleNoToursAvailable = (isNoTours) => {
+		    setNoToursForSelectedGender(isNoTours)
+	    }
+
+        return (
+            <div className="modal-overlay" onClick={onClose}>
+                <div className="modal-content" onClick={e => e.stopPropagation()}>
+                    <div className='modal_select_tour_title'>진행할 대회를 지정해주세요(수정불가)</div>
+                    <TourSectionForContract
+                    API_ENDPOINT={API_BASE_URL}
+				    TourCount={false}
+				    selectOnlyOne={false}
+				    onSelectedToursChange={handleSelectedToursFromChild}
+				    onNoToursAvailable={handleNoToursAvailable}
+                    isOverseasIncluded={isOverseasIncluded}
+                    ></TourSectionForContract>
+                    <div className={`tour_selection_complete_button ${toursCheckedByChild.length !== 0 ? 'tour_selection_complete_button_active': 'tour_selection_complete_button_disactive'}`}>완료</div>
+                    <div
+                    className='tour_selection_close_button'
+                    onClick={onClose}
+                    >닫기</div>
                 </div>
             </div>
         );
@@ -482,7 +527,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                                     )}
                                 </div>
                             )}
-                            {contract.termContract !== null && contract.termContract.isOverseasIncluded === true && (
+                            {contract.termContract !== null && contract.termContract?.isOverseasIncluded === true && (
                                 <div className='contract_region_and_type'>
                                     <div>해외포함</div>
                                     {contract.offer.contract_type === 'single' && (
@@ -502,7 +547,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                                     )}
                                 </div>
                             )}
-                            {contract.termContract !== null && contract.termContract.isOverseasIncluded !== true && (
+                            {contract.termContract !== null && contract.termContract?.isOverseasIncluded !== true && (
                                 <div className='contract_region_and_type'>
                                     <div>해외미포함</div>
                                     {contract.offer.contract_type === 'single' && (
@@ -692,7 +737,10 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 <div className='tour_list_selection_button'>
                     <div>대회목록</div>
                     {contract.tour.length === 0 ? (
-                        <div className='user_select_tour'>대회 지정하기</div>
+                        <div 
+                        className='user_select_tour'
+                        onClick={openTourSelectionModal}
+                        >대회 지정하기</div>
                     ) : (
                         <div className='tour_list_outer_container'>
                             {sortedTourItems.map((tourItem, index) => (
@@ -709,7 +757,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 </div>
                 <div className='is_overseas_contract_included'>
                     <div>해외 대회 포함 여부</div>
-                    {(contract.overseasContract !== null || contract.termContract.isOverseasIncluded === true) 
+                    {(contract.overseasContract !== null || contract.termContract?.isOverseasIncluded === true) 
                     ?   <div>해외대회 포함</div> 
                     :   <div>해외대회 미포함</div>
                     }
@@ -840,24 +888,24 @@ export const ContractManagementDetailView = ({ ...props }) => {
                     <React.Fragment>
                         <div className='is_tax_included'>
                             <div>세금포함여부</div>
-                            <div>{contract.termContract.isSalaryTaxIncluded === true ? '세전' : '세후'}</div>
+                            <div>{contract.termContract?.isSalaryTaxIncluded === true ? '세전' : '세후'}</div>
                         </div>
                         <div className='payroll_cycle'>
                             <div>임금 지급 주기</div>
-                            <div>{contract.termContract.payrollCycles === 'weekly' ? '주급' : '일시불제'}</div>
+                            <div>{contract.termContract?.payrollCycles === 'weekly' ? '주급' : '일시불제'}</div>
                         </div>
                         <div className='duration_pay_information'>
                             <div>기간급여액</div>
-                            <div>{contract.termContract.salaryAmountForPeriod.toLocaleString()}</div>
+                            <div>{contract.termContract?.salaryAmountForPeriod.toLocaleString()}</div>
                         </div>
                         <div className='incentive_reward_type'>
                             <div>인센티브 방식</div>
-                            <div>{contract.termContract.prizeType === 'displayed' ? '세전' : '세후'}</div>
+                            <div>{contract.termContract?.prizeType === 'displayed' ? '세전' : '세후'}</div>
                         </div>
                         <div className='incentive_reward_percentage'>
                             <div>인센티브 금액</div>
                             <div>
-                                {contract.termContract.incentives.map(incentiveItem => (
+                                {contract.termContract?.incentives.map(incentiveItem => (
                                     <div key={incentiveItem.id}> 
                                         {incentiveItem.endRank === 1 
                                         ? <div>우승 : {incentiveItem.percentage}%</div> 
@@ -868,11 +916,11 @@ export const ContractManagementDetailView = ({ ...props }) => {
                         </div>
                         <div className='overseastour_assist_money'>
                             <div>해외대회지원금</div>
-                            <div>{contract.termContract.expenseReimbursement}%</div>
+                            <div>{contract.termContract?.expenseReimbursement}%</div>
                         </div>
                         <div className='is_wearing_sponsor_hat'>
                             <div>스폰서 모자 착용 여부</div>
-                            <div>{contract.termContract.wearSponsoredHat === true ? '착용' : '미착용'}</div>
+                            <div>{contract.termContract?.wearSponsoredHat === true ? '착용' : '미착용'}</div>
                         </div>
                     </React.Fragment>
                 </div>
@@ -891,6 +939,20 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 caddieName={contract.user?.name || '캐디'}
                 tourList={sortedTourItems}
             />
+            {contract.termContract?.isOverseasIncluded === true 
+            ?
+            <TourSelectionModal 
+            show={isTourSelectionModalOpen} 
+            onClose={closeModal}
+            isOverseasIncluded={true}
+            />
+            :
+            <TourSelectionModal 
+            show={isTourSelectionModalOpen} 
+            onClose={closeModal} 
+            isOverseasIncluded={false}
+            />
+            }
         </div>
     );
 };

@@ -3379,7 +3379,6 @@
 		}
 
 		.tour-list-container {
-			padding-top: 10px;
 			min-height: 300px;
 			max-height: 300px;
 			overflow-y: auto;
@@ -3391,6 +3390,7 @@
 				align-items: flex-start;
 				padding-left: 10px;
 				padding-bottom: 15px;
+				padding-top: 15px;
 				border-radius: 50px;
 
 				&:has(.tour-checkbox:checked) {
@@ -3453,7 +3453,7 @@
 					}
 				}
 
-				.tour-dates {
+				.tour_dates {
 					font-size: 13px;
 					font-family: Pretendard-Regular;
 					color: #c5995c;
@@ -5003,7 +5003,7 @@
 	}
 
 	/* 8. 대회 목록 컨테이너 */
-	.tour-list-container {
+	.tour_list_container {
 		padding: 15px; /* 내부 여백 */
 		border-radius: 4px; /* 모서리 둥글게 */
 		text-align: left; /* 텍스트 왼쪽 정렬 */
@@ -5058,7 +5058,6 @@
 		font-size: 14px;
 		font-weight: 600;
 		cursor: pointer;
-		transition: background-color 0.2s ease; /* 호버 시 부드러운 전환 효과 */
 	}
 
 	/* 12. 기본 (Primary) 버튼 스타일 */
@@ -5069,18 +5068,14 @@
 
 	/* 13. 보조 (Secondary) 버튼 스타일 */
 	.modal-button.secondary {
-		background-color: #eee;
-		color: #333;
-	}
-
-	.modal-button.secondary:hover {
-		background-color: #ddd; /* 호버 시 색상 변경 */
+		color: #7D7D7D;
+		background-color: white;
 	}
 
 	/* 14. 비활성화된 버튼 스타일 */
 	.modal-button:disabled {
-		background-color: #cccccc;
-		color: #666666;
+		background-color: #E4E4E4;
+		color: white;
 	}
 
 	.modal-button.primary:not(:disabled):hover {
@@ -5233,5 +5228,43 @@
 		position: relative;
 		top: -108.5px;
 		left: 16%;
+	}
+
+	.modal_select_tour_title {
+		display: flex;
+		font-size: 16px;
+		font-weight: 600;
+		color: #4B4A48;
+		margin-bottom: 16px;
+	}
+
+	.tour_selection_complete_button {
+		margin-top: 16px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 38px;
+		border-radius: 4px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.tour_selection_complete_button_active {
+		background-color: #085E4B;
+		color: white;
+	}
+
+	.tour_selection_complete_button_disactive {
+		background-color: #E4E4E4;
+		color: white;
+	}
+
+	.tour_selection_close_button {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 38px;
+		font-size: 14px;
+		font-weight: 600;
 	}
 }
