@@ -5,12 +5,14 @@ import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import { useNavigate } from 'react-router-dom'
 import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline'
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
+import OfferModal from './OfferModal'
 
 export const SuggestManagementDetailView = () => {
 	const [suggestManagementDetail, setSuggestManagementDetail] = useState(null)
 	const [itemStatus, setItemStatus] = useState(null)
 	const [isFavorite, setIsFavorite] = useState(false)
 	const [profileDetail, setProfileDetail] = useState('') // 추가
+	const [offerModalOpen, setOfferModalOpen] = useState(false)
 	const navigate = useNavigate()
 	const [tabStatus, setTabStatus] = useState('offerContract')
 	const [category, setCategory] = useState([])
@@ -310,7 +312,10 @@ export const SuggestManagementDetailView = () => {
 								? styles.tabItem + ' ' + styles.tabItemActive
 								: styles.tabItem
 						}
-						onClick={() => setTabStatus('offerContract')}>
+						onClick={() => {
+							setTabStatus('offerContract')
+							setOfferModalOpen(true)
+						}}>
 						계약 제안하기
 					</div>
 					<div
@@ -884,6 +889,11 @@ export const SuggestManagementDetailView = () => {
 						</div>
 					</>
 				)}
+			<OfferModal
+				isOpen={offerModalOpen}
+				onClose={() => setOfferModalOpen(false)}
+				data={suggestManagementDetail}
+			/>
 		</div>
 	)
 }
