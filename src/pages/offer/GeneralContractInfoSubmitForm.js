@@ -26,6 +26,60 @@ const GeneralContractInfoSubmitForm = forwardRef(
 			},
 		})
 
+		const formatNumber = (value) => {
+			if (!value) return ''
+			return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+		}
+
+		useEffect(() => {
+			let previousData
+			if (isReNegotiation) {
+				previousData = JSON.parse(
+					sessionStorage.getItem('dataForReNegotiation'),
+				).termContract
+				console.log('previousData: ', previousData)
+			}
+			if (previousData) {
+				const parsedData = previousData
+				setValue('general.applyTax', parsedData.isSalaryTaxIncluded ? 'include' : 'exclude')
+				setValue(
+					'general.payPeriod',
+					parsedData.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+				)
+				setValue('general.periodSalary', formatNumber(parsedData.salaryAmountForPeriod))
+				setValue('general.sponsorCap', parsedData.wearSponsoredHat)
+				setValue('general.overseasTour', parsedData.jejuTournamentParticipation)
+				// setValue(
+				// 	'domestic.jejudoSupport',
+				// 	formatNumber(parsedData.expenseReimbursementJeju),
+				// )
+				setValue('general.overseasSupport', parsedData.expenseReimbursement)
+				// 드롭다운 선택 상태 업데이트
+				if (parsedData.expenseReimbursement !== undefined) {
+					setIsDropdownItemSelected(true)
+				}
+				setValue(
+					'general.incentiveSettings',
+					parsedData.incentives
+						.sort((a, b) => a.startRank - b.startRank)
+						.map((setting, index) => {
+							return {
+								id: index + 1,
+								start: setting.startRank,
+								percentage: setting.percentage,
+								end: setting.endRank === 0 ? 'CUT' : setting.endRank,
+							}
+						}),
+				)
+				setValue(
+					'general.incentiveTaxOption',
+					parsedData.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
+				)
+
+				console.log('폼 필드 업데이트 완료')
+			}
+		}, [setValue])
+
 		useEffect(() => {
 			if (isOverseas) {
 				setValue('general.overseasTour', true)

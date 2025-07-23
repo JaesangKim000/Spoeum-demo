@@ -4,9 +4,9 @@ import { useState, useEffect, useRef } from 'react'
 import { useAuthStatus } from '../../utils'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import GeneralContractInfoSubmitForm from '../jobpost/GeneralContractInfoSubmitForm'
-import DomesticContractInfoSubmitForm from '../jobpost/DomesticContractInfoSubmitForm'
-import OverseasContractInfoSubmitForm from '../jobpost/OverseasContractInfoSubmitForm'
+import GeneralContractInfoSubmitForm from '../offer/GeneralContractInfoSubmitForm'
+import DomesticContractInfoSubmitForm from '../offer/DomesticContractInfoSubmitForm'
+import OverseasContractInfoSubmitForm from '../offer/OverseasContractInfoSubmitForm'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
@@ -101,8 +101,8 @@ const ReNegotiationView = () => {
 	// 이전 계약 데이터 가져오기 - informationForDisplay가 설정된 후에만 실행
 	useEffect(() => {
 		const fetchSuggestedContract = async () => {
-			const prevData = sessionStorage.getItem('dataForReNegotiation')
-			console.log('prevData : ', prevData)
+			const prevData = JSON.parse(sessionStorage.getItem('dataForReNegotiation'))
+			// console.log('prevData : ', prevData)
 		}
 		fetchSuggestedContract()
 	}, [])

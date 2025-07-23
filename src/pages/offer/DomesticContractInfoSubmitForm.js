@@ -35,16 +35,24 @@ const DomesticContractInfoSubmitForm = forwardRef(
 
 		// 이전 데이터 로드 - useEffect로 한 번만 실행
 		useEffect(() => {
-			console.log('isReNegotiationㅈㅂㄷㅂㅈㄷㅂㅈㄷㅂㄷ: ', isReNegotiation)
+			console.log('isReNegotiation: ', isReNegotiation)
 			try {
 				let previousData
 				if (isReNegotiation) {
-					previousData = sessionStorage.getItem('dataForReNegotiation').domesticContract
+					previousData = JSON.parse(
+						sessionStorage.getItem('dataForReNegotiation'),
+					).domesticContract
+					console.log('previousData: ', previousData)
 				} else {
 					previousData = sessionStorage.getItem('DomesticContractPreviousData')
 				}
 				if (previousData) {
-					const parsedData = JSON.parse(previousData)
+					let parsedData
+					if (previousData.type === 'string') {
+						parsedData = JSON.parse(previousData)
+					} else {
+						parsedData = previousData
+					}
 					console.log('국내 계약 이전 데이터 로드:', parsedData)
 
 					// 각 필드를 개별적으로 업데이트
