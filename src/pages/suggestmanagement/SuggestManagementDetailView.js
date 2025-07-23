@@ -446,7 +446,14 @@ export const SuggestManagementDetailView = React.memo(() => {
 								? styles.tabItem + ' ' + styles.tabItemActive
 								: styles.tabItem
 						}
-						onClick={() => setTabStatus('reNegotiation')}>
+						onClick={() => {
+							setTabStatus('reNegotiation')
+							sessionStorage.setItem(
+								'dataForReNegotiation',
+								JSON.stringify(suggestManagementDetail),
+							)
+							navigate('/suggestmanagement/reNegotiation')
+						}}>
 						조건 재협상하기
 					</div>
 					<div

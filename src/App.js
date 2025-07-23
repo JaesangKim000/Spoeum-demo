@@ -82,6 +82,7 @@ import OfferThirdPage from './pages/offer/OfferThirdPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
 import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
+import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -143,6 +144,7 @@ function APP() {
 						path="/test/SuggestManagementDetailView"
 						element={<SuggestManagementDetailView />}
 					/>
+					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
