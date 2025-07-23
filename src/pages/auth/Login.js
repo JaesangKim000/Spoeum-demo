@@ -96,7 +96,7 @@ export const Login = () => {
 							<a href="/forgot" className={styles.find}>
 								계정/비밀번호 찾기
 							</a>
-							<a href="/register" className={styles.signup}>
+							<a href="/" className={styles.signup}>
 								회원가입
 							</a>
 						</div>
