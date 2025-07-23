@@ -82,6 +82,7 @@ import OfferThirdPage from './pages/offer/OfferThirdPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
+import { FindCredentials } from './pages/auth/FindCredentials'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -117,6 +118,7 @@ function APP() {
 						}
 					/>
 					<Route path="/test/login" element={<Login />} />
+					<Route path="/test/find/credentials" element={<FindCredentials />} />
 					<Route path="/home" element={<Home />} />
 					<Route path="/search/talent" element={<SearchTalent />} />
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
