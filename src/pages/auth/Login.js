@@ -7,8 +7,10 @@ import ValidationMap from '../signup/FirstSignup/components/BasicField/Validatio
 import axios from 'axios'
 import { ExclamationCircleIcon } from '@heroicons/react/24/solid'
 import { navigateWithLocal } from '../../utils/navigateWithLocal'
+import { useAuthStatus } from '../../utils'
 
 export const Login = () => {
+	const [auth, onChangeAuth] = useAuthStatus()
 	const BASE_URL = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm()
 	const navigate = useNavigate()
@@ -28,12 +30,14 @@ export const Login = () => {
 				password: data.password,
 			})
 			console.log('response:', response)
-			const auth = response.data || {}
-			if (auth) {
-				if (auth.user.userType === 'tourPro') {
-					navigateWithLocal(navigate, 'auth', auth, '/home')
+			const { token, user } = response.data || {}
+			if (token && user) {
+				if (user.userType === 'tourPro') {
+					navigateWithLocal(navigate, 'token', token, '/home')
+					onChangeAuth(JSON.stringify(user))
 				} else if (auth.user.userType === 'tourCaddie') {
-					navigateWithLocal(navigate, 'auth', auth, '/')
+					navigateWithLocal(navigate, 'token', token, '/')
+					onChangeAuth(JSON.stringify(user))
 					console.log('auth:', auth)
 				}
 			}
@@ -93,10 +97,10 @@ export const Login = () => {
 						</button>
 
 						<div className={styles.linkBox}>
-							<a href="/forgot" className={styles.find}>
+							<a href="/test/find/credentials" className={styles.find}>
 								계정/비밀번호 찾기
 							</a>
-							<a href="/" className={styles.signup}>
+							<a href="/signup" className={styles.signup}>
 								회원가입
 							</a>
 						</div>
