@@ -1,9 +1,12 @@
 @import '../../../public/styles/fonts';
 
 .loginViewWrapper {
+	display: flex;
+	flex-direction: column;
 	margin: auto;
 	margin-top: 100px;
 	margin-bottom: 100px;
+	gap: 40px;
 	width: 360px;
 	line-height: 1.1;
 	font-family: Pretendard-Regular;
@@ -11,6 +14,7 @@
 	font-style: Bold;
 	font-size: 18px;
 	line-height: 100%;
+	color: black;
 }
 
 .loginBox {
@@ -18,11 +22,11 @@
 	display: flex;
 	flex-direction: column;
 	gap: 18px;
-	margin-top: 24px;
 	font-weight: 600;
 	font-style: SemiBold;
 	font-size: 14px;
 	line-height: 1.1;
+	color: #4b4a48;
 }
 
 .submitBtn {
@@ -43,4 +47,31 @@
 	width: 100%;
 	white-space: nowrap; // ✅ 줄바꿈 방지
 	line-height: 1.1;
+}
+.linkBox {
+	display: flex;
+	flex-direction: column;
+	margin-top: 12px;
+	gap: 24px;
+	align-items: center;
+}
+.find {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 14px;
+	color: #7d7d7d;
+}
+
+.signup {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 14px;
+	color: #085e4b;
+	text-decoration: {
+		line: underline;
+		style: solid;
+		thickness: 0%;
+		skip-ink: auto;
+	}
+	text-underline-offset: 10%;
 }
