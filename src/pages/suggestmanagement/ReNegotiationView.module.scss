@@ -193,3 +193,23 @@
 	white-space: pre-line !important;
 	z-index: 10000 !important;
 }
+
+.goBack {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	margin-bottom: 40px;
+	color: #7d7d7d;
+}
+
+.goBackIcon {
+	width: 16px;
+	height: 16px;
+}
+
+.goBackText {
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 100%;
+}

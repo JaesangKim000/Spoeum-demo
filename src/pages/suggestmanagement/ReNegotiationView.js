@@ -383,7 +383,10 @@ const ReNegotiationView = () => {
 
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
-			<div className={styles.goBack}></div>
+			<div className={styles.goBack} onClick={() => navigate(-1)}>
+				<ArrowLeftIcon className={styles.goBackIcon} />
+				<span className={styles.goBackText}>뒤로가기</span>
+			</div>
 			<div className={styles.title}>조건 재협상하기</div>
 			{/* <div className={styles.progressBar}></div> */}
 			<div className={styles.tourInformationDisplayWrapper}>

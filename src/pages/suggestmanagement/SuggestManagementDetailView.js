@@ -7,6 +7,7 @@ import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline'
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 import OfferModal from './OfferModal'
 import { useRef } from 'react'
+import RefuseModal from './RefuseModal'
 
 export const SuggestManagementDetailView = React.memo(() => {
 	const [suggestManagementDetail, setSuggestManagementDetail] = useState(null)
@@ -21,6 +22,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const [contractEndDate, setContractEndDate] = useState(null)
 	const [isOverseasTourIncluded, setIsOverseasTourIncluded] = useState(false)
 	const [domesticOverseasSwapContent, setDomesticOverseasSwapContent] = useState(true)
+	const [refuseModalOpen, setRefuseModalOpen] = useState(false)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	const offerModalRef = useRef(null)
@@ -120,9 +122,9 @@ export const SuggestManagementDetailView = React.memo(() => {
 		const statusMap = {
 			PRE: '대기중',
 			PROCEEDING: '협상중',
-			REFUSE: '거절된 제안',
-			CANCEL: '취소됨',
-			ACCEPT: '수락됨',
+			REJECT: '거절한 제안',
+			REJECTED: '거절된 제안',
+			OUTDATED: '기한만료',
 		}
 
 		return statusMap[suggestManagementDetail.offer.contract_status] || null
@@ -282,6 +284,19 @@ export const SuggestManagementDetailView = React.memo(() => {
 		return sorted
 	}, [])
 
+	const handleRefuse = async () => {
+		console.log('handleRefuse')
+		try {
+			const response = await axios.patch(
+				`${API_ENDPOINT}/contract/offer/update/${suggestManagementDetail.offer.id}/REJECT`,
+			)
+			console.log('response:', response.data)
+		} catch (error) {
+			console.error('제안 거절 실패:', error)
+		}
+		setRefuseModalOpen(false)
+	}
+
 	// displayIcon 렌더링을 useMemo로 최적화
 	const displayIconContent = useMemo(() => {
 		if (!suggestManagementDetail) return null
@@ -427,46 +442,55 @@ export const SuggestManagementDetailView = React.memo(() => {
 					</div>
 					<div className={styles.displayIconContainer}>{displayIconContent}</div>
 				</div>
-				<div className={styles.tabContainer}>
-					<div
-						className={
-							tabStatus === 'offerContract'
-								? styles.tabItem + ' ' + styles.tabItemActive
-								: styles.tabItem
-						}
-						onClick={() => {
-							setTabStatus('offerContract')
-							setOfferModalOpen(true)
-						}}>
-						계약 제안하기
+				{!(
+					itemStatus === '거절한 제안' ||
+					itemStatus === '거절된 제안' ||
+					itemStatus === '기한만료'
+				) && (
+					<div className={styles.tabContainer}>
+						<div
+							className={
+								tabStatus === 'offerContract'
+									? styles.tabItem + ' ' + styles.tabItemActive
+									: styles.tabItem
+							}
+							onClick={() => {
+								setTabStatus('offerContract')
+								setOfferModalOpen(true)
+							}}>
+							계약 제안하기
+						</div>
+						<div
+							className={
+								tabStatus === 'reNegotiation'
+									? styles.tabItem + ' ' + styles.tabItemActive
+									: styles.tabItem
+							}
+							onClick={() => {
+								setTabStatus('reNegotiation')
+								sessionStorage.setItem(
+									'dataForReNegotiation',
+									JSON.stringify(suggestManagementDetail),
+								)
+								navigate('/test/ReNegotiationView')
+							}}>
+							조건 재협상하기
+						</div>
+						<div
+							className={
+								tabStatus === 'refuse'
+									? styles.tabItem + ' ' + styles.tabItemActive
+									: styles.tabItem
+							}
+							onClick={() => setRefuseModalOpen(true)}>
+							거절하기
+						</div>
 					</div>
-					<div
-						className={
-							tabStatus === 'reNegotiation'
-								? styles.tabItem + ' ' + styles.tabItemActive
-								: styles.tabItem
-						}
-						onClick={() => {
-							setTabStatus('reNegotiation')
-							sessionStorage.setItem(
-								'dataForReNegotiation',
-								JSON.stringify(suggestManagementDetail),
-							)
-							navigate('/test/ReNegotiationView')
-						}}>
-						조건 재협상하기
-					</div>
-					<div
-						className={
-							tabStatus === 'refuse'
-								? styles.tabItem + ' ' + styles.tabItemActive
-								: styles.tabItem
-						}
-						onClick={() => setTabStatus('refuse')}>
-						거절하기
-					</div>
-				</div>
+				)}
 			</div>
+			{refuseModalOpen && (
+				<RefuseModal onClose={() => setRefuseModalOpen(false)} onRefuse={handleRefuse} />
+			)}
 			<div className={styles.senderHello}></div>
 			<div className={styles.basicContractInfoHeader}>기본 계약정보</div>
 			<div className={styles.basicContractInfoTourType}>
