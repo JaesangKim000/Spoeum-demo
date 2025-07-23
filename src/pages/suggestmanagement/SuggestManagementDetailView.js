@@ -26,6 +26,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const [refuseModalOpen, setRefuseModalOpen] = useState(false)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [authStatus] = useAuthStatus()
+	const [whichToLook, setWhichToLook] = useState(null)
 
 	const offerModalRef = useRef(null)
 
@@ -73,6 +74,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 		}
 
 		if (!whichToLook) return ''
+		setWhichToLook(whichToLook)
 
 		let profileDetail = ''
 		const name = whichToLook.name
@@ -450,7 +452,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 					<div className={styles.mainContent}>
 						<div className={styles.profileImageArea}>
 							<img
-								src={suggestManagementDetail?.user?.profile_type}
+								src={whichToLook?.profile_type}
 								alt="profileImage"
 								className={styles.profileImage}
 							/>
