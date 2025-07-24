@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react'
 import styles from './OfferModal.module.scss'
 import { ChevronRightIcon } from '@heroicons/react/24/solid'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
+import { useNavigate } from 'react-router-dom'
 
 const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 	const [authStatus] = useAuthStatus()
@@ -16,6 +17,8 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 	const [secondLevelAgreeChecked, setSecondLevelAgreeChecked] = useState(false)
 
 	const [nextButtonActivated, setNextButtonActivated] = useState(false)
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+	const navigate = useNavigate()
 
 	// console.log(authStatus)
 
@@ -100,6 +103,28 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 
 		return types
 	}, [])
+
+	const handleOffer = async () => {
+		try {
+			const response = await axios.post(
+				`${API_ENDPOINT}/contract/contract/from-offer/${data.offer.id}`,
+				{},
+				{
+					headers: {
+						Authorization: `Bearer ${JSON.parse(localStorage.getItem('token'))}`,
+					},
+				},
+			)
+
+			if (response.status >= 200 && response.status < 300) {
+				navigate('/')
+			} else {
+				console.error('Error:', response.data)
+			}
+		} catch (error) {
+			console.error('Error:', error)
+		}
+	}
 
 	const sortTourData = useCallback((tourData) => {
 		if (!tourData || !Array.isArray(tourData)) {
@@ -792,7 +817,8 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 			</div>
 			<div className={styles.activateButtonContainer}>
 				<button
-					className={`${styles.activateButton} ${nextButtonActivated ? styles.activated : ''}`}>
+					className={`${styles.activateButton} ${nextButtonActivated ? styles.activated : ''}`}
+					onClick={() => handleOffer()}>
 					계약 제안하기
 				</button>
 				<button
