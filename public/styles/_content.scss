@@ -4503,6 +4503,10 @@
 		padding: 12px;
 		border: 1px solid #ECECEC;
 		border-radius: 1px;
+
+		&:hover {
+			color: black;
+		}
 	}
 
 	.contract_item_header {
@@ -4587,6 +4591,37 @@
 		font-size: 14px;
 		font-weight: 500;
 		background-color: #FBFBFB;
+	}
+
+	.contract_wait, .contract_complete, .contract_refuse, .contract_early_termination {
+		padding-top: 4px;
+		padding-bottom: 4px;
+		padding-right: 8px;
+		padding-left: 8px;
+		border-radius: 100px;
+		color: white;
+	}
+
+	.contract_wait {
+		background-color: #1B1B1B;
+	}
+
+	.contract_complete {
+		background-color: #085E4B;
+	}
+
+	.contract_refuse {
+		background-color: #C9C9C9;
+	} 
+
+	.contract_early_termination {
+		background-color: #FF5D5D;
+	}
+
+	.contract_rejected {
+		.contract_item_body div, .contract_region_and_type {
+			color: #A0A0A0 !important;
+		}
 	}
 }
 
@@ -5266,5 +5301,42 @@
 		height: 38px;
 		font-size: 14px;
 		font-weight: 600;
+	}
+
+	.contract_wait, .contract_complete, .contract_refuse, .contract_early_termination {
+		padding-top: 4px;
+		padding-bottom: 4px;
+		padding-right: 8px;
+		padding-left: 8px;
+		border-radius: 100px;
+		color: white;
+	}
+
+	.contract_wait {
+		background-color: #1B1B1B;
+	}
+
+	.contract_complete {
+		background-color: #085E4B;
+	}
+
+	.contract_refuse {
+		background-color: #C9C9C9;
+	} 
+
+	.contract_early_termination {
+		background-color: #FF5D5D;
+	}
+
+	.waiting_payment {
+		color: #085E4B !important;
+	}
+
+	.under_review {
+		color: #C5995C !important;
+	}
+
+	.payment_disabled div, .payment_disabled > div:first-child > div {
+		color: #A0A0A0 !important;
 	}
 }

@@ -205,11 +205,29 @@ export const ContractManagementDetailView = ({ ...props }) => {
                     params: { tourIds: tourIds }
                 }
             )
+
+            location.reload()
             alert('대회 지정에 성공했습니다.')
         } catch {
             alert("대회 지정에 실패했습니다.")
         }
     }
+
+    const openCotractPaper = () => {
+        let pdfURL = ''
+        if(contract.user.user_type === 'tourCaddie') {
+            if(contract.contract_type === 'single') {
+                pdfURL = 'https://spoeum.s3.ap-northeast-2.amazonaws.com/contract/%5B%EC%B5%9C%EC%A2%85%5D+%EC%9A%A9%EC%97%AD%EC%A0%9C%EA%B3%B5%EA%B3%84%EC%95%BD%EC%84%9C_%ED%88%AC%EC%96%B4%EC%BA%90%EB%94%94(%EB%8B%A8%EA%B8%B0)_%ED%86%B5%ED%95%A9_20250711.pdf'
+            } else {
+                pdfURL = 'https://spoeum.s3.ap-northeast-2.amazonaws.com/contract/%5B%EC%B5%9C%EC%A2%85%5D+%EC%9A%A9%EC%97%AD%EC%A0%9C%EA%B3%B5%EA%B3%84%EC%95%BD%EC%84%9C_%ED%88%AC%EC%96%B4%EC%BA%90%EB%94%94(%EC%9E%A5%EA%B8%B0%5E%EC%97%B0%EA%B3%84%EC%95%BD)_%ED%86%B5%ED%95%A9_20250711+(1).pdf'
+            }
+        } else if (contract.user.user_type === 'houseCaddie') {
+            pdfURL = 'https://spoeum.s3.ap-northeast-2.amazonaws.com/contract/%EC%B5%9C%EC%A2%85+%EC%9A%A9%EC%97%AD%EC%A0%9C%EA%B3%B5%EA%B3%84%EC%95%BD%EC%84%9C_%ED%95%98%EC%9A%B0%EC%8A%A4%EC%BA%90%EB%94%94_250711.pdf'
+        }
+
+        
+        window.open(pdfURL, '_blank');
+    } 
 
     const TerminationModal = ({ show, onClose, onConfirm, caddieName, tourList }) => {
         const [agreed, setAgreed] = useState(false);
@@ -452,13 +470,27 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 </div>
             </div>
 
-            <div className='contract_document_button'>계약서 보기</div>
+            <div 
+            className='contract_document_button'
+            onClick={() => openCotractPaper()}
+            >계약서 보기</div>
 
             <div className='contract_item_container'>
                 <div className='contract_item'>
                     <div className='contract_item_header'>
                         <div>{contract.user?.name || '이름 없음'}</div>
-                        <div>{contract.contract_status}</div>
+                        {contract.contract_status === 'PRE' && (
+                            <div className='contract_wait'>계약 대기</div>
+                        )}
+                        {contract.contract_status === 'ACCEPTED' && (
+                            <div className='contract_complete'>계약 완료</div>
+                        )}
+                        {contract.contract_status === 'REJECTED' && (
+                            <div className='contract_refuse'>계약 거절</div>
+                        )} 
+                        {contract.contract_status === 'CANCEL' && (
+                            <div className='contract_early_termination'>중도 해지</div>
+                        )}
                     </div>
                     <div className='contract_item_body'>
                         <div className='contract_item_body_element'>
@@ -605,12 +637,26 @@ export const ContractManagementDetailView = ({ ...props }) => {
                     {sortedTourItems.length !== 0 
                     ?
                     (sortedTourItems.map((tourItem) => (
-                        <div key={tourItem.tour.id} className='detail_tour_status'>
+                        <div key={tourItem.tour.id} className={`detail_tour_status ${tourItem.paymentStatus === 'PAYMENT_COMPLETED' ? 'payment_disabled' : ''}`}>
                             <div>
                                 <div>{tourItem.tour.name}</div>
                                 <div>{formatDate(tourItem.tour.started_at)} ~ {formatDate(tourItem.tour.ended_at)}</div>
                             </div>
-                            <div>나중에 상태 추가</div>
+                            {tourItem.paymentStatus === 'BEFORE_TOUR_PERIOD' && (
+                                <div className='before_tour'>-</div>
+                            )}
+                            {tourItem.paymentStatus === 'WAITING_FOR_PAYMENT' && (
+                                <div className='waiting_payment'>입금대기</div>
+                            )}
+                            {tourItem.paymentStatus === 'UNDER_REVIEW' && (
+                                <div className='under_review'>검토중</div>
+                            )}
+                            {tourItem.paymentStatus === 'PAYMENT_COMPLETED' && (
+                                <div className='payment_complete'>입금완료</div>
+                            )}
+                            {tourItem.paymentStatus === 'SETTLEMENT_PENDING' && (
+                                <div className='settlement_pending'>정산전</div>
+                            )}
                         </div>
                     )))
                     : <div className='detail_tour_status'>

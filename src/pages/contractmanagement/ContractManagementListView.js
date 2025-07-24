@@ -243,20 +243,20 @@ export const ContractManagementListView = ({ ...props }) => {
                 to={'/test/ContractManagementDetailView'}
                 onClick={() => saveContractIdToSessionStorage(contract.id)}
                 >
-                  <div key={contract.id} className='contract_item'>
+                  <div key={contract.id} className={`contract_item ${contract.contract_status === 'REJECTED' ? 'contract_rejected' : ''}`}>
                     <div className='contract_item_header'>
                       <div>{contract.user.name}</div>
                       {contract.contract_status === 'PRE' && (
-                        <div>계약 대기</div>
+                        <div className='contract_wait'>계약 대기</div>
                       )}
                       {contract.contract_status === 'ACCEPTED' && (
-                        <div>계약 완료</div>
+                        <div className='contract_complete'>계약 완료</div>
                       )}
                       {contract.contract_status === 'REJECTED' && (
-                        <div>계약 거절</div>
+                        <div className='contract_refuse'>계약 거절</div>
                       )} 
                       {contract.contract_status === 'CANCEL' && (
-                        <div>중도 해지</div>
+                        <div className='contract_early_termination'>중도 해지</div>
                       )}
                     </div>
                     <div className='contract_item_body'>
