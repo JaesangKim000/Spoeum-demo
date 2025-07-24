@@ -1,15 +1,24 @@
 import React from 'react'
 import styles from './OfferFourthPage.module.scss'
-import { CaddieDisplay } from '../../components/CaddieDisplay/CaddieDisplay'
-import { useState } from 'react'
+import CaddieDisplay from '../../components/CaddieDisplay/CaddieDisplay'
+import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 
 const OfferFourthPage = () => {
 	const [authStatus] = useAuthStatus()
 	const selectedCaddie = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
 	const [text, setText] = useState('')
 	const [textAmount, setTextAmount] = useState(0)
+	const navigate = useNavigate()
+	const [isSuccessMessageOpen, setIsSuccessMessageOpen] = useState(false)
+
+	useEffect(() => {
+		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('offerThirdPageData'))
+		console.log('dataFromThirdPage:', dataFromThirdPage)
+	}, [])
 
 	const onSubmit = async () => {
 		const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -22,6 +31,7 @@ const OfferFourthPage = () => {
 
 		// 다음 페이지로 이동
 		console.log('4차 authStatus:', authStatus)
+		const caddieData = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
 
 		const userId = authStatus.user.id
 
@@ -67,21 +77,8 @@ const OfferFourthPage = () => {
 			)
 		}
 
-		if (
-			dataFromThirdPage.contractType === 'short-contract' ||
-			dataFromThirdPage.contractType === 'long-contract'
-		) {
-			if (dataFromThirdPage.isDomesticContract && dataFromThirdPage.isOverseasContract) {
-				dataForSendingServer.region = 'BOTH'
-			} else if (dataFromThirdPage.isDomesticContract) {
-				dataForSendingServer.region = 'DOMESTIC'
-			} else if (dataFromThirdPage.isOverseasContract) {
-				dataForSendingServer.region = 'INTERNATIONAL'
-			}
-		}
-
+		// dataForSendingServer 선언 이후로 region 관련 코드 이동
 		const dataForSendingServer = {
-			userId: userId,
 			message: text,
 			contractType: contractType,
 			contractStartedAt: contractStartDate,
@@ -90,7 +87,9 @@ const OfferFourthPage = () => {
 				? dataFromThirdPage.selectedToursData.map((tour) => tour.id)
 				: [],
 			contract: {},
+			targetUserId: caddieData.id,
 		}
+
 		if (
 			dataForSendingServer.contractType === 'single' ||
 			dataForSendingServer.contractType === 'long_term'
@@ -178,6 +177,7 @@ const OfferFourthPage = () => {
 			dataForSendingServer.contract.termContract = dataForSendingServerPeriodContract
 		}
 
+		// region 설정은 dataForSendingServer 선언 이후에!
 		if (
 			dataFromThirdPage.contractType === 'short-contract' ||
 			dataFromThirdPage.contractType === 'long-contract'
@@ -194,16 +194,25 @@ const OfferFourthPage = () => {
 		console.log('dataForSendingServer:', dataForSendingServer)
 
 		try {
-			const response = await axios.post(`${API_ENDPOINT}/job-post`, dataForSendingServer)
+			const response = await axios.post(
+				`${API_ENDPOINT}/contract/offer`,
+				dataForSendingServer,
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
+			)
 			console.log('response:', response)
-			// if (response.status >= 200 && response.status < 300) {
-			// 	setIsSuccessMessageOpen(true)
-			// 	setTimeout(() => {
-			// 		setIsSuccessMessageOpen(false)
-			// 	}, 3000)
-			// } else {
-			// 	alert('공고 작성에 실패했습니다.')
-			// }
+			if (response.status >= 200 && response.status < 300) {
+				setIsSuccessMessageOpen(true)
+				setTimeout(() => {
+					setIsSuccessMessageOpen(false)
+					navigate('/')
+				}, 3000)
+			} else {
+				alert('공고 작성에 실패했습니다.')
+			}
 		} catch (error) {
 			console.error('Error:', error)
 			alert('공고 작성에 실패했습니다.')
@@ -212,6 +221,12 @@ const OfferFourthPage = () => {
 
 	return (
 		<div className={styles.suggestDefaultPageContainer}>
+			{isSuccessMessageOpen && (
+				<div className={styles.successMessage}>
+					<CheckCircleIcon className={styles.checkFinishIcon} />
+					제안하기가 완료되었어요!
+				</div>
+			)}
 			<div className={styles.title}>제안하기</div>
 			<CaddieDisplay caddie={selectedCaddie} alreadyOfferPage={true} />
 			<div className={styles.progressBar}></div>
@@ -234,9 +249,7 @@ const OfferFourthPage = () => {
 			</div>
 			<div className={styles.buttonContainer}>
 				<button className={styles.goBackButton}>이전</button>
-				<button
-					className={`${styles.nextButton} ${textAmount === 0 ? styles.disabled : ''}`}
-					onClick={onSubmit}>
+				<button className={`${styles.nextButton}`} onClick={onSubmit}>
 					제안하기
 				</button>
 			</div>
