@@ -4,6 +4,7 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
+const token = JSON.parse(localStorage.getItem('token'))
 
 const truncateText = (text, maxLength) => {
 	if (text === null || text === undefined) {
@@ -75,7 +76,6 @@ export const ContractManagementListView = ({ ...props }) => {
       setError(null)
 
       try {
-        const token = JSON.parse(localStorage.getItem('token'))
         const contractResponse = await axios.get(
           `${API_BASE_URL}/contract/list`,
           {
@@ -246,7 +246,18 @@ export const ContractManagementListView = ({ ...props }) => {
                   <div key={contract.id} className='contract_item'>
                     <div className='contract_item_header'>
                       <div>{contract.user.name}</div>
-                      <div>{contract.contract_status}</div>
+                      {contract.contract_status === 'PRE' && (
+                        <div>계약 대기</div>
+                      )}
+                      {contract.contract_status === 'ACCEPTED' && (
+                        <div>계약 완료</div>
+                      )}
+                      {contract.contract_status === 'REJECTED' && (
+                        <div>계약 거절</div>
+                      )} 
+                      {contract.contract_status === 'CANCEL' && (
+                        <div>중도 해지</div>
+                      )}
                     </div>
                     <div className='contract_item_body'>
                       <div className='contract_item_body_element'>

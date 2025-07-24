@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useAuthStatus } from '../../utils'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { TourSectionForContract } from '../../components/TourSectionForContract'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
+const token = JSON.parse(localStorage.getItem('token'))
 
 const formatDate = (dateString) => {
     if (!dateString) return '';
@@ -56,6 +57,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
     const [areaType, setAreaType] = useState('domestic');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isTourSelectionModalOpen, setIsTourSelectionModalOpen] = useState(false);
+    const navigate = useNavigate()
 
     const handleAreaType = (areaType) => {
         setAreaType(areaType)
@@ -185,24 +187,29 @@ export const ContractManagementDetailView = ({ ...props }) => {
     // '계약 해지하기' 버튼 클릭 시 실행될 함수
     const handleConfirmTermination = async () => {
         console.log("계약 해지 요청 시작...");
-        // 여기에 실제 계약 해지 API 호출 로직을 구현합니다.
         try {
-            const offerId = sessionStorage.getItem('ContractManagementContractId');
-            if (!offerId) {
-                alert("계약 ID가 없어 해지할 수 없습니다.");
-                return;
-            }
-            // 실제 API 호출 (예시)
-            // await axios.post(`${API_BASE_URL}/contract/terminate`, { offerId: offerId });
-
+            const response = await axios.patch(`${API_BASE_URL}/contract/${contract.id}/${'REJECTED'}`)
             alert("계약 해지 요청이 성공적으로 처리되었습니다!");
             closeModal(); // 모달 닫기
             navigate('/test/ContractManagementListView'); // 계약 목록 페이지로 이동 등
-        } catch (apiError) {
-            console.error("API 계약 해지 실패:", apiError);
-            alert("계약 해지 중 오류가 발생했습니다. 다시 시도해주세요.");
+        } catch {
+            alert("계약 해지 요청이 실패하였습니다.")
         }
     };
+
+    const handleChangeTourIds = async (tourIds) => {
+        try {
+            const response = await axios.patch(`${API_BASE_URL}/contract/${contract.id}`,
+                null,
+                {
+                    params: { tourIds: tourIds }
+                }
+            )
+            alert('대회 지정에 성공했습니다.')
+        } catch {
+            alert("대회 지정에 실패했습니다.")
+        }
+    }
 
     const TerminationModal = ({ show, onClose, onConfirm, caddieName, tourList }) => {
         const [agreed, setAgreed] = useState(false);
@@ -386,7 +393,10 @@ export const ContractManagementDetailView = ({ ...props }) => {
 				    onNoToursAvailable={handleNoToursAvailable}
                     isOverseasIncluded={isOverseasIncluded}
                     ></TourSectionForContract>
-                    <div className={`tour_selection_complete_button ${toursCheckedByChild.length !== 0 ? 'tour_selection_complete_button_active': 'tour_selection_complete_button_disactive'}`}>완료</div>
+                    <div 
+                    className={`tour_selection_complete_button ${toursCheckedByChild.length !== 0 ? 'tour_selection_complete_button_active': 'tour_selection_complete_button_disactive'}`}
+                    onClick={() => handleChangeTourIds(toursCheckedByChild)}
+                    >완료</div>
                     <div
                     className='tour_selection_close_button'
                     onClick={onClose}
@@ -639,7 +649,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 ? 
                 <div className='post_information'>
                     <div>지원한 공고명</div>
-                    <div>이후 추가 예정</div>
+                    <div>{contract.job_post.post_subject}</div>
                 </div> 
                 : 
                 <div className='post_information'>
@@ -703,7 +713,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
                 ? 
                 <div className='post_information'>
                     <div>지원한 공고명</div>
-                    <div>이후 추가 예정</div>
+                    <div>{contract.job_post.post_subject}</div>
                 </div> 
                 : 
                 <div className='post_information'>
