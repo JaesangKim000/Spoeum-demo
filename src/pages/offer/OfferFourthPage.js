@@ -4,12 +4,16 @@ import CaddieDisplay from '../../components/CaddieDisplay/CaddieDisplay'
 import { useState, useEffect } from 'react'
 import { useAuthStatus } from '../../utils'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 
 const OfferFourthPage = () => {
 	const [authStatus] = useAuthStatus()
 	const selectedCaddie = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
 	const [text, setText] = useState('')
 	const [textAmount, setTextAmount] = useState(0)
+	const navigate = useNavigate()
+	const [isSuccessMessageOpen, setIsSuccessMessageOpen] = useState(false)
 
 	useEffect(() => {
 		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('offerThirdPageData'))
@@ -200,14 +204,15 @@ const OfferFourthPage = () => {
 				},
 			)
 			console.log('response:', response)
-			// if (response.status >= 200 && response.status < 300) {
-			// 	setIsSuccessMessageOpen(true)
-			// 	setTimeout(() => {
-			// 		setIsSuccessMessageOpen(false)
-			// 	}, 3000)
-			// } else {
-			// 	alert('공고 작성에 실패했습니다.')
-			// }
+			if (response.status >= 200 && response.status < 300) {
+				setIsSuccessMessageOpen(true)
+				setTimeout(() => {
+					setIsSuccessMessageOpen(false)
+					navigate('/')
+				}, 3000)
+			} else {
+				alert('공고 작성에 실패했습니다.')
+			}
 		} catch (error) {
 			console.error('Error:', error)
 			alert('공고 작성에 실패했습니다.')
@@ -216,6 +221,12 @@ const OfferFourthPage = () => {
 
 	return (
 		<div className={styles.suggestDefaultPageContainer}>
+			{isSuccessMessageOpen && (
+				<div className={styles.successMessage}>
+					<CheckCircleIcon className={styles.checkFinishIcon} />
+					제안하기가 완료되었어요!
+				</div>
+			)}
 			<div className={styles.title}>제안하기</div>
 			<CaddieDisplay caddie={selectedCaddie} alreadyOfferPage={true} />
 			<div className={styles.progressBar}></div>
@@ -238,9 +249,7 @@ const OfferFourthPage = () => {
 			</div>
 			<div className={styles.buttonContainer}>
 				<button className={styles.goBackButton}>이전</button>
-				<button
-					className={`${styles.nextButton} ${textAmount === 0 ? styles.disabled : ''}`}
-					onClick={onSubmit}>
+				<button className={`${styles.nextButton}`} onClick={onSubmit}>
 					제안하기
 				</button>
 			</div>
