@@ -79,6 +79,7 @@ import Landing from './pages/landing/landingPage/Landing'
 import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
+import OfferFourthPage from './pages/offer/OfferFourthPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
@@ -117,7 +118,7 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-					<Route path="/test/login" element={<Login />} />
+					<Route path="/login" element={<Login />} />
 					<Route path="/test/find/credentials" element={<FindCredentials />} />
 					<Route path="/home" element={<Home />} />
 					<Route path="/search/talent" element={<SearchTalent />} />
@@ -130,6 +131,11 @@ function APP() {
 						path="/test/JobPostSecondPageView"
 						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
 					/>
+					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
+					<Route path="/offer/OfferDefaultPage" element={<OfferDefaultPage />} />
+					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
+					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
+					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
 					<Route
 						path="/test/JobPostThirdPageView"
 						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
@@ -161,7 +167,7 @@ function APP() {
 						element={<SponsorshipInquiryUpdateView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route path="/old/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route
 						path="/reset-password"

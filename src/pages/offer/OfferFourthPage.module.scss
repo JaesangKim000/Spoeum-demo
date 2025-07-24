@@ -1,0 +1,131 @@
+.suggestDefaultPageContainer {
+	width: 520px;
+	margin: auto;
+	margin-top: 40px;
+	margin-bottom: 40px;
+
+	.title {
+		caret-color: transparent;
+		font-family: Pretendard-Regular;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.progressBar {
+		width: 520px;
+		height: 4px;
+		background: black;
+		margin-top: 24px;
+		margin-bottom: 30px;
+	}
+}
+
+.detailTitle {
+	margin-top: 16px;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 100%;
+	color: #4b4a48;
+}
+.textWrapper {
+	width: 100%;
+	height: 245px;
+	padding: 16px;
+	border: 1px solid #ececec;
+	border-radius: 8px;
+	margin-top: 8px;
+	display: flex;
+	flex-direction: column;
+}
+
+.textTitle {
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 100%;
+	color: #4b4a48;
+}
+
+.textArea {
+	margin-top: 8px;
+	width: 100%;
+	height: 171px;
+	border-radius: 8px;
+	border: 1px solid #e4e4e4;
+	padding: 12px;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 150%;
+	&::placeholder {
+		color: #c9c9c9;
+	}
+	resize: none;
+	outline: none;
+}
+
+.textAmountContainer {
+	width: 100%;
+	height: 12px;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 100%;
+	color: #a0a0a0;
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 8px;
+}
+
+.buttonContainer {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+	gap: 4px;
+	height: 36px;
+}
+
+.goBackButton {
+	width: 53px;
+	height: 100%;
+	border: 1px solid #e4e4e4;
+	border-radius: 4px;
+	color: #a0a0a0;
+	line-height: 100%;
+	font-weight: 600;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 16px;
+	padding-right: 16px;
+	cursor: pointer;
+	background-color: white;
+	white-space: nowrap;
+}
+
+.nextButton {
+	width: 74px;
+	height: 100%;
+	border: none;
+	border-radius: 4px;
+	background-color: #1b1b1b;
+	color: white;
+	line-height: 100%;
+	font-weight: 600;
+	font-size: 12px;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 16px;
+	padding-right: 16px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.disabled {
+	background-color: #e4e4e4;
+	color: white;
+	cursor: not-allowed;
+}
