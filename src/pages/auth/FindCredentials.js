@@ -7,6 +7,7 @@ import { set } from 'lodash'
 import BackButton from '../../components/buttons/BackButton/BackButton'
 
 export const FindCredentials = () => {
+	const [page, setPage] = useState(0)
 	const { setValue, control } = useForm()
 	const returnURL = `${window.location.origin}/certify/complete`
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
