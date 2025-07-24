@@ -3,6 +3,7 @@
 	margin: auto;
 	margin-top: 40px;
 	margin-bottom: 40px;
+	position: relative;
 
 	.title {
 		caret-color: transparent;
@@ -128,4 +129,34 @@
 	background-color: #e4e4e4;
 	color: white;
 	cursor: not-allowed;
+}
+
+.successMessage {
+	width: 296px;
+	height: 42px;
+	background-color: #e6f9f1;
+	color: #1bbf83;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	border-radius: 8px;
+	border: none;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	padding-left: 16px;
+	padding-right: 16px;
+	backdrop-filter: blur(40px);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.checkFinishIcon {
+	width: 18px;
+	height: 18px;
 }

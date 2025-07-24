@@ -76,6 +76,7 @@ import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
 import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
+import MockCaddie from './pages/offer/MockCaddie'
 import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
@@ -138,6 +139,7 @@ function APP() {
 					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
 					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
 					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
+					<Route path="/offer/MockCaddie" element={<MockCaddie />} />
 					<Route
 						path="/test/JobPostThirdPageView"
 						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
