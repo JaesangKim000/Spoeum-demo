@@ -4,6 +4,7 @@ import styles from './FindCredentials.module.scss'
 import SelfVerification from '../signup/components/SelfVerification/SelfVerification'
 import { certificationNice } from '../../utils'
 import { set } from 'lodash'
+import BackButton from '../../components/buttons/BackButton/BackButton'
 
 export const FindCredentials = () => {
 	const { setValue, control } = useForm()
@@ -24,7 +25,8 @@ export const FindCredentials = () => {
 	})
 
 	return (
-		<div classname={styles.findWrapper}>
+		<div className={styles.findWrapper}>
+			<BackButton />
 			<form className={styles.mainForm}>
 				<div className={styles.title}>계정/비밀번호 찾기</div>
 				<SelfVerification
