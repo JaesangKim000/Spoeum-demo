@@ -15,10 +15,14 @@
 	font-size: 18px;
 	line-height: 100%;
 }
+.searchBox {
+	margin-bottom: 0;
+}
 
 .searchLabel {
 	display: flex;
 	justify-content: space-between;
+	margin-bottom: 16px;
 	gap: 16px;
 	font-family: Pretendard-Regular;
 	font-weight: 600;
@@ -26,12 +30,13 @@
 	color: #1b1b1b;
 }
 
-.mockCaddieContainer {
+.caddieContainer {
 	width: 100%;
 	height: 100%;
 	background-color: white;
 	display: flex;
 	flex-direction: column;
+	gap: 8px;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;

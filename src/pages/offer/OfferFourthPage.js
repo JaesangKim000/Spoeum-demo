@@ -199,7 +199,7 @@ const OfferFourthPage = () => {
 				dataForSendingServer,
 				{
 					headers: {
-						Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
 					},
 				},
 			)
