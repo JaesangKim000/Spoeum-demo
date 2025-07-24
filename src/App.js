@@ -118,7 +118,7 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-					<Route path="/test/login" element={<Login />} />
+					<Route path="/login" element={<Login />} />
 					<Route path="/test/find/credentials" element={<FindCredentials />} />
 					<Route path="/home" element={<Home />} />
 					<Route path="/search/talent" element={<SearchTalent />} />
@@ -167,7 +167,7 @@ function APP() {
 						element={<SponsorshipInquiryUpdateView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route path="/old/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route
 						path="/reset-password"
