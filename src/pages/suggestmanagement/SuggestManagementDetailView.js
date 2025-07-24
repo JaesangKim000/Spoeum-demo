@@ -465,7 +465,16 @@ export const SuggestManagementDetailView = React.memo(() => {
 					<div className={styles.displayIconContainer}>{displayIconContent}</div>
 				</div>
 				{authStatus?.user?.id === suggestManagementDetail?.offer?.user_id ? (
-					<div className={styles.indicateSended}>제안 발송 완료</div>
+					<div
+						className={`${styles.indicateSended} ${
+							itemStatus === '거절한 제안' ||
+							itemStatus === '거절된 제안' ||
+							itemStatus === '기한만료'
+								? styles.none
+								: ''
+						}`}>
+						제안 발송 완료
+					</div>
 				) : (
 					!(
 						itemStatus === '거절한 제안' ||
