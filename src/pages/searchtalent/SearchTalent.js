@@ -81,7 +81,7 @@ export const SearchTalent = () => {
 				<CaddieProfile caddieID={caddie.userid} />
 			))}
 			*/}
-				<div className={styles.mockCaddieContainer}>
+				<div className={styles.caddieContainer}>
 					{caddieData?.map((caddie, index) => {
 						console.log(`caddie ${index}:`, caddie)
 						console.log(`caddie ${index} preferredContract:`, caddie?.preferredContract)
