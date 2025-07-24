@@ -1,0 +1,41 @@
+.userNotFoundContainer {
+	max-width: 100vw;
+	justify-content: center;
+	box-sizing: border-box;
+	margin-block-start: 40px;
+	margin-block-end: 388px;
+}
+
+.userNotFoundTitle {
+	height: 18px;
+	font-size: 18px;
+	margin-bottom: 24px;
+	font-weight: 700;
+	color: black;
+}
+
+.userNotFoundMessage {
+	font-size: 14px;
+	color: #777;
+	margin-bottom: 24px;
+}
+
+.userNotFoundLoginButton {
+	width: 100%;
+	padding: 12px 0;
+	background: #000;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	font-size: 16px;
+	cursor: pointer;
+	margin-bottom: 16px;
+}
+
+.userNotFoundRegisterButton {
+	background: none;
+	border: none;
+	color: #056bc1;
+	font-size: 14px;
+	cursor: pointer;
+}
