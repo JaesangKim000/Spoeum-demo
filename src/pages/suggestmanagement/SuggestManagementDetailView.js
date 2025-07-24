@@ -310,6 +310,9 @@ export const SuggestManagementDetailView = React.memo(() => {
 				`${API_ENDPOINT}/contract/offer/update/${suggestManagementDetail.offer.id}/REJECT`,
 			)
 			console.log('response:', response.data)
+
+			// API 호출 성공 후 서버에서 최신 데이터를 다시 가져옴
+			await fetchSuggestManagementDetail()
 		} catch (error) {
 			console.error('제안 거절 실패:', error)
 		}
