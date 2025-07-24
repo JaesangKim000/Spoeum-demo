@@ -1,6 +1,7 @@
 import React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
 import { UserCircleIcon, DocumentCheckIcon } from '@heroicons/react/24/solid'
 import {
@@ -16,21 +17,49 @@ import styles from './layout.module.scss'
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
 	const BASE_URL = process.env.REACT_APP_CDN_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
+	const userName = auth.user?.name
+	const [proUser, setProUser] = useState(null)
+	const [loading, setLoading] = useState(true)
+
+	useEffect(() => {
+		if (!userName) return
+		const loadUserInfo = async () => {
+			try {
+				setLoading(true)
+				const response = await axios.get(
+					`${API_ENDPOINT}/users/user/pro/search/${userName}`,
+				)
+				const userInfo = response.data[0]
+				console.log('user:', userInfo)
+				setProUser(userInfo)
+				console.log('proUser:', proUser)
+			} catch (err) {
+				console.log('error: ', err)
+			} finally {
+				setLoading(false)
+			}
+		}
+		loadUserInfo()
+	}, [])
 
 	if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
 		return null
 	}
-
+	if (loading) return null
 	return (
 		<div className={styles.sidebar}>
 			<div className={styles.profileBox}>
 				<div className={styles.profileInfo}>
 					<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
 					<span className={styles.user}>
-						<div className={styles.userType}>투어프로/KPGA</div>
-						<div className={styles.userName}>홍길동</div>
+						<div className={styles.userType}>
+							{proUser.user_type === 'tourPro' ? '투어프로' : ''} /{' '}
+							{proUser.user_tour_pro.tour_type}
+						</div>
+						<div className={styles.userName}>{proUser.name}</div>
 					</span>
 				</div>
 				<div className={styles.switchBox}>

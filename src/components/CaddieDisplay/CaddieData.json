@@ -5,6 +5,7 @@
 			"name": "김캐디",
 			"yearOfService": 30,
 			"association": "소속 이름이 이만큼이나 길어져가나다라마바사아자차카타파하",
+			"currentContractEndedAt": "2025-06-30T00:00:00.000Z",
 			"profileImage": "/images/caddieImage1.png",
 			"career": [
 				{
@@ -77,7 +78,7 @@
 			"name": "박캐디",
 			"yearOfService": 15,
 			"association": "서울골프클럽",
-			"currentContractEndedAt": "2025-05-01T00:00:00.000Z",
+			"currentContractEndedAt": "2025-12-31T00:00:00.000Z",
 			"career": [
 				{
 					"tourType": "KLPGA",

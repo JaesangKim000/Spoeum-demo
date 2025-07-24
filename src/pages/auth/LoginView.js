@@ -35,7 +35,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 		})
 			.then(async (response) => {
 				const result = await response.json()
-
+				console.log('result: ', result)
 				if (result.success === false) {
 					throw new Error('로그인 실패')
 				} else {
