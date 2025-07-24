@@ -15,8 +15,10 @@ const BasicField = ({
 }) => {
 	const {
 		register,
+		setValue,
 		formState: { errors },
 	} = useFormContext()
+	const registration = register(name, validation)
 	return (
 		<div className="info-box">
 			<span>
@@ -39,6 +41,17 @@ const BasicField = ({
 							type={name === 'password' ? 'password' : 'text'}
 							placeholder={placeholder}
 							{...register(name, validation)}
+							onBlur={(e) => {
+								const val = e.target.value
+								if ((name === 'lastname' || name === 'firstname') && val) {
+									const newVal = val.charAt(0).toUpperCase() + val.slice(1)
+									setValue(name, newVal, {
+										shouldValidate: true,
+										shouldTouch: true,
+									})
+								}
+								registration.onBlur(e)
+							}}
 						/>
 					</div>
 				)}

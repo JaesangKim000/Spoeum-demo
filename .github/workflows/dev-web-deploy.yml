@@ -89,9 +89,9 @@ jobs:
                   script: |
                       cd /home/ec2-user/spoeum-web-dev
                       ./deploy.sh
-
             - name: Health check
               if: ${{ !inputs.force_deploy }} # force_deploy가 false일 때만 헬스체크 실행
+
               uses: appleboy/ssh-action@v1.0.3
               with:
                   host: ${{ secrets.AWS_HOST }}

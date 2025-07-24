@@ -25,10 +25,13 @@ const checkMemberNumberApI = async (association, memberNumber) => {
 
 	// @@ 백엔드 연동 부분 / 연동은 성공적이나 서버에 있는 값을 몰라 항상 인증 실패함
 	try {
-		const response = await axios.post('http://15.164.255.185:3001/api/users/verify-member', {
-			association: association,
-			membershipNumber: memberNumber,
-		})
+		const response = await axios.post(
+			`${process.env.REACT_APP_API_ENDPOINT}/users/verify-member`,
+			{
+				association: association,
+				membershipNumber: memberNumber,
+			},
+		)
 
 		const result = response.data
 

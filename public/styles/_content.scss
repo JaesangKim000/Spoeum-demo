@@ -3020,18 +3020,7 @@
 	margin: auto;
 	padding-top: 20px;
 	padding-bottom: 20px;
-	width: 360px;
-	margin: auto;
-	padding-top: 20px;
-	padding-bottom: 20px;
 
-	.header-image-container {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
 	.header-image-container {
 		position: relative;
 		display: flex;
@@ -3049,22 +3038,7 @@
 		justify-content: center;
 		align-items: center;
 	}
-	.profile-image-container {
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		border: 1px solid black;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
 
-	.profile-image {
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		object-fit: cover;
-	}
 	.profile-image {
 		width: 80px;
 		height: 80px;
@@ -3608,7 +3582,7 @@
 			width: 100%;
 
 			&:hover {
-				background-color: #0056b3;
+				background-color: #666;
 			}
 		}
 	}
@@ -4137,5 +4111,330 @@
 
 	.primary:hover {
 		background-color: #c5995c;
+	}
+}
+
+.suggest-management-default-container {
+	width: 520px;
+	margin: auto;
+	margin-top: 48px;
+	margin-bottom: 48px;
+
+	.title {
+		display: flex;
+		align-items: flex-end;
+		gap: 12px;
+		margin-bottom: 24px;
+		caret-color: transparent;
+	}
+
+	.title div:first-child {
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.title div:last-child {
+		font-size: 13px;
+		font-weight: 500;
+		color: #7d7d7d;
+	}
+
+	.user-select-type {
+		display: flex;
+		justify-content: center;
+	}
+
+	.user-select-type div {
+		font-size: 14px;
+		font-weight: 600;
+		width: 173px;
+		text-align: center;
+		padding-bottom: 2px;
+		border-bottom: 1.5px solid #c9c9c9;
+		color: #c9c9c9;
+		caret-color: transparent;
+	}
+
+	.user-select-type > .active {
+		color: black;
+		border-bottom: 2px solid black;
+	}
+
+	.user-select-type div:not(.active):hover {
+		background-color: #f2f2f2;
+		cursor: pointer;
+	}
+
+	.contract-list {
+		margin-top: 8px;
+	}
+
+	.contract-item {
+		border: 1px solid #ececec;
+		margin-bottom: 8px;
+		border-radius: 4px;
+	}
+
+	.contract-item > div {
+		padding: 10px;
+	}
+
+	.contract-item-category {
+		display: flex;
+		gap: 4px;
+		margin-bottom: 8px;
+	}
+
+	.contract-item-category > div {
+		padding-top: 8px;
+		padding-bottom: 8px;
+		padding-left: 12px;
+		padding-right: 12px;
+		border: 1px solid #e4e4e4;
+		border-radius: 4px;
+		color: #e4e4e4;
+		font-size: 13px;
+		font-weight: 500;
+		caret-color: transparent;
+	}
+
+	.contract-item-category > .active {
+		background-color: black;
+		color: white;
+	}
+
+	.contract-item-category > div:not(.active):hover {
+		background-color: #f2f2f2;
+		cursor: pointer;
+	}
+
+	.liked_tab {
+		display: flex;
+		gap: 5px;
+	}
+
+	.contract-item-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1px solid #ececec;
+		caret-color: transparent;
+	}
+
+	.contract-item-header-detail {
+		display: flex;
+		margin-bottom: 5px;
+		align-items: center;
+	}
+
+	.contract-item-header-detail .visited_icon {
+		position: relative;
+		left: 2px;
+		bottom: 7px;
+	}
+
+	.contract-item-header-detail div:first-child {
+		font-size: 12px;
+		font-weight: 500;
+		color: #a0a0a0;
+	}
+
+	.contract-item-header-detail div:last-child {
+		margin-left: 12px;
+		font-size: 10px;
+		padding: 4px;
+		background-color: #085e4b;
+		color: white;
+		border-radius: 4px;
+	}
+
+	.contract-item-header-back {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.contract-item-header-back div:first-child div {
+		color: #7d7d7d;
+		font-size: 11px;
+		font-weight: 500;
+		padding-top: 4px;
+		padding-bottom: 4px;
+		padding-left: 6px;
+		padding-right: 6px;
+		background-color: #f2f2f2;
+		border-radius: 100px;
+	}
+
+	.contract-item-header-back > div:last-child {
+		cursor: pointer;
+	}
+
+	.detailed-profile-link {
+		font-size: 11px;
+		font-weight: 500;
+		color: #7d7d7d;
+		text-decoration: underline;
+		text-underline-offset: 1.5px;
+	}
+
+	.contract-item-body {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		margin-top: 3px;
+		margin-bottom: 3px;
+		caret-color: transparent;
+	}
+
+	.contract-item-body > div:first-child {
+		background-color: #ececec;
+		border-radius: 8px;
+	}
+
+	.suggester_information {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.contract-item-body > div:last-child {
+		margin-left: auto;
+	}
+
+	.tour-information {
+		font-size: 12px;
+		font-weight: 600;
+		color: #085e4b;
+		display: flex;
+	}
+
+	.post-detail-button {
+		display: flex;
+		align-items: center;
+	}
+
+	.contract-item-footer {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		caret-color: transparent;
+	}
+
+	.contract-item-footer > div {
+		font-size: 12px;
+		font-weight: 600;
+		padding: 6px;
+		background-color: #f2f2f2;
+		border: 1px solid #e4e4e4;
+		color: #656364;
+		border-radius: 4px;
+	}
+
+	.pagination {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.pagination > button {
+		border: none;
+		background-color: #f2f2f2;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: 500;
+		color: #c9c9c9;
+	}
+
+	.pagination .active {
+		background-color: black;
+		color: white;
+	}
+
+	.previous_button {
+		background-color: white !important;
+		border: 1px solid #c9c9c9 !important;
+	}
+
+	.next_button {
+		background-color: white !important;
+		border: 1px solid #c9c9c9 !important;
+	}
+
+	.no-contract-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		border: 1px solid #ececec;
+		background-color: #fbfbfb;
+		min-height: 366px;
+	}
+
+	.no_contract_title {
+		text-align: center;
+		font-size: 14px;
+		font-weight: 500;
+		margin-bottom: 6px;
+		color: #a0a0a0;
+		caret-color: transparent;
+	}
+
+	.refused {
+		background-color: #ff6666 !important;
+		color: white !important;
+	}
+
+	.suggest_type {
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	.suggest_type div {
+		color: white !important;
+	}
+
+	.no-contract-body {
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+		caret-color: transparent;
+	}
+
+	.no-contract-body > a:first-child > div {
+		padding-top: 12px;
+		padding-bottom: 12px;
+		padding-left: 16px;
+		padding-right: 16px;
+
+		background-color: #085e4b;
+		color: white;
+		border-radius: 4px;
+	}
+
+	.no-contract-body > a:last-child > div {
+		padding-top: 12px;
+		padding-bottom: 12px;
+		padding-left: 16px;
+		padding-right: 16px;
+
+		background-color: black;
+		color: white;
+		border-radius: 4px;
+	}
+
+	.no-contract-body > a > div > div:first-child {
+		opacity: 0.8;
+		font-size: 12px;
+	}
+
+	.no_contract_body_low,
+	.find_member {
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.direct_suggest {
+		background-color: #c5995c !important;
 	}
 }

@@ -63,19 +63,26 @@ import {
 	JobPostFirstPageView,
 	JobPostSecondPageView,
 } from './pages'
+import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
+import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
 import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
 import { formInitState, RequireAuth, ScrollToTop } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
 import SignupVerificationForm from './pages/signup/SignupVerificationForm'
 import CertifyComplete from './pages/signup/CertifyComplete'
+import ChooseMemberType from './pages/signup/ChooseMemberType'
 import OnboardingNext from './pages/onboarding/OnboardingNext'
+import { Home } from './pages/home/Home'
+import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
 import MockCaddie from './pages/offer/MockCaddie'
 import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
 import OfferFourthPage from './pages/offer/OfferFourthPage'
+import { Login } from './pages/auth/Login'
+import { SuggestManagementDefaultView } from './pages/suggestmanagement'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -92,9 +99,17 @@ function APP() {
 				<ScrollToTop />
 				<Routes>
 					<Route path="/" element={<Landing />} />
-					<Route path="signup/tour-pro1" element={<FirstTourproSignup />} />
-					<Route path="/onboarding/next" element={<OnboardingNext />} />
-					<Route path="signup/tour-pro2" element={<SignupVerificationForm />}></Route>
+					<Route path="/signup" element={<ChooseMemberType />} />
+					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
+					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
+					<Route
+						path="/onboarding/select-tournament"
+						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route path="/onboarding/contract-info" element={<OnboardingNext />} />
+					<Route
+						path="signup/tour-pro/verification"
+						element={<SignupVerificationForm />}></Route>
 					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
@@ -102,10 +117,10 @@ function APP() {
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
-					<Route
-						path="/test/OnboardDefaultView"
-						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
-					/>
+					<Route path="/test/login" element={<Login />} />
+					<Route path="/home" element={<Home />} />
+					<Route path="/search/talent" element={<SearchTalent />} />
+					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route
 						path="/test/JobPostFirstPageView"
 						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
@@ -120,6 +135,18 @@ function APP() {
 					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
 					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
 					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
+					<Route
+						path="/test/JobPostThirdPageView"
+						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFourthPageView"
+						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/SuggestManagementDefaultView"
+						element={<SuggestManagementDefaultView />}
+					/>
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
