@@ -84,6 +84,8 @@ import OfferFourthPage from './pages/offer/OfferFourthPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
+import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
+import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { FindCredentials } from './pages/auth/FindCredentials'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -150,6 +152,11 @@ function APP() {
 						path="/test/SuggestManagementDefaultView"
 						element={<SuggestManagementDefaultView />}
 					/>
+					<Route
+						path="/test/SuggestManagementDetailView"
+						element={<SuggestManagementDetailView />}
+					/>
+					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
