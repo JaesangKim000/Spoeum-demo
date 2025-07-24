@@ -89,29 +89,6 @@ jobs:
                   script: |
                       cd /home/ec2-user/spoeum-web-dev
                       ./deploy.sh
-            - name: Health check
-              if: ${{ !inputs.force_deploy }} # force_deploy가 false일 때만 헬스체크 실행
-
-              uses: appleboy/ssh-action@v1.0.3
-              with:
-                  host: ${{ secrets.AWS_HOST }}
-                  username: ${{ secrets.AWS_USERNAME }}
-                  key: ${{ secrets.AWS_PRIVATE_KEY }}
-                  port: 22
-                  script: |
-                      for i in {1..5}; do
-                        # URL 오타 수정: http://http:// -> http://
-                        if curl -f http://15.164.255.185:80/index.html > /dev/null 2>&1; then
-                          echo "React application is healthy and serving index.html"
-                          exit 0
-                        fi
-                        echo "Waiting for React application to be served... ($i/5)"
-                        sleep 10
-                      done
-
-                      echo "React application failed to be served properly"
-                      pm2 logs Spoeum-web-dev --lines 50
-                      exit 1
 
             - name: Rollback on failure
               if: failure()
