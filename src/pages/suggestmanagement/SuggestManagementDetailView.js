@@ -601,7 +601,8 @@ export const SuggestManagementDetailView = React.memo(() => {
 			<div className={styles.isOverSeasTourIncludeContainer}>
 				<div className={styles.isOverSeasTourIncludeLabel}>해외 대회 포함 여부</div>
 				<div className={styles.isOverSeasTourIncludeContent}>
-					{suggestManagementDetail?.termContract.isOverseasIncluded
+					{suggestManagementDetail?.termContract?.isOverseasIncluded ||
+					suggestManagementDetail?.overseasContract !== null
 						? '해외대회 포함'
 						: '해외대회 미포함'}
 				</div>
