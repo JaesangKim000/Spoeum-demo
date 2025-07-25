@@ -14,8 +14,10 @@ import { BellIcon } from '@heroicons/react/24/outline'
 import { navigateWithSession } from '../utils/navigateWithSession'
 import { sessionData } from '../utils/sessionData'
 import styles from './layout.module.scss'
+import { navigateWithLocal } from '../utils/navigateWithLocal'
 export const MainSidebar = ({ ...props }) => {
 	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
+	const token = localStorage.getItem('token')
 	const BASE_URL = process.env.REACT_APP_CDN_ENDPOINT
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const navigate = useNavigate()
@@ -63,13 +65,31 @@ export const MainSidebar = ({ ...props }) => {
 					</span>
 				</div>
 				<div className={styles.switchBox}>
-					<span className={styles.switchLeft}>
+					<span
+						className={styles.switchLeft}
+						onClick={() => {
+							navigateWithSession(
+								navigate,
+								'sessionData',
+								sessionData,
+								'/test/myinfo',
+							)
+						}}>
 						<UserCircleIcon
 							style={{ width: '18px', height: '18px', color: '4B4A48' }}
 						/>
 						<span>내정보</span>
 					</span>
-					<span className={styles.switchRight}>
+					<span
+						className={styles.switchRight}
+						onClick={() => {
+							navigateWithSession(
+								navigate,
+								'sessionData',
+								sessionData,
+								'/test/myinfo',
+							)
+						}}>
 						<BellIcon style={{ width: '18px', height: '18px', color: '4B4A48' }} />
 						<span>알림</span>
 					</span>

@@ -1,7 +1,6 @@
-import React from 'react'
 import styles from './InputField.module.scss'
 import { useFormContext } from 'react-hook-form'
-import ButtonWithInput from '../../pages/signup/components/Button/ButtonWithInput'
+import ButtonWithInput from '../../../pages/signup/components/Button/ButtonWithInput'
 
 export const InputField = ({
 	name,
@@ -9,6 +8,7 @@ export const InputField = ({
 	optional = false,
 	placeholder,
 	validation,
+	isUseButton,
 	children,
 	useChildrenWrapper = true,
 }) => {
