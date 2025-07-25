@@ -255,6 +255,7 @@
 .incentiveOptionContainer,
 .cutPassContainer,
 .cutOutContainer,
+.expenseReimbursementContainer,
 .basicContractInfoTourType {
 	width: 100%;
 	height: 36px;
@@ -270,6 +271,7 @@
 .wearSponserHatLabel,
 .cutPassLabel,
 .cutOutLabel,
+.expenseReimbursementLabel,
 .basicLabel {
 	display: flex;
 	align-items: center;
@@ -291,6 +293,7 @@
 .wearSponserHatContent,
 .cutPassContent,
 .cutOutContent,
+.expenseReimbursementContent,
 .basicContent {
 	width: 373px;
 	height: 100%;
@@ -548,4 +551,8 @@
 	justify-content: center;
 	padding-top: 12px;
 	padding-bottom: 12px;
+}
+
+.changedField {
+	background-color: #085e4b14 !important;
 }

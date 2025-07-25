@@ -27,7 +27,10 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [authStatus] = useAuthStatus()
 	const [whichToLook, setWhichToLook] = useState(null)
-
+	const [offerHistory, setOfferHistory] = useState(null)
+	const [isFirstOffer, setIsFirstOffer] = useState(false)
+	const [latestRenegotiation, setLatestRenegotiation] = useState(null)
+	const [haveToIndicateChanges, setHaveToIndicateChanges] = useState(false)
 	const offerModalRef = useRef(null)
 
 	console.log(suggestManagementDetail)
@@ -90,7 +93,12 @@ export const SuggestManagementDetailView = React.memo(() => {
 			if (authStatus?.user?.id === suggestManagementDetail?.user?.id) {
 				whichToLook = suggestManagementDetail?.targetUser
 			} else {
+				//받는 제안
 				whichToLook = suggestManagementDetail?.user
+				if (!isFirstOffer) {
+					setHaveToIndicateChanges(true)
+					console.log('haveToIndicateChanges:', haveToIndicateChanges)
+				}
 			}
 
 			if (!whichToLook) return
@@ -132,7 +140,13 @@ export const SuggestManagementDetailView = React.memo(() => {
 		}
 
 		determineProfileDetail()
-	}, [suggestManagementDetail?.user, API_ENDPOINT, profileDetailInfo])
+	}, [
+		suggestManagementDetail?.user,
+		API_ENDPOINT,
+		profileDetailInfo,
+		isFirstOffer,
+		latestRenegotiation,
+	])
 
 	// 아이템 상태 계산을 useMemo로 최적화
 	const currentItemStatus = useMemo(() => {
@@ -156,6 +170,21 @@ export const SuggestManagementDetailView = React.memo(() => {
 			const response = await axios.get(`${API_ENDPOINT}/contract/offer/${offerId}`)
 			console.log('response:', response.data)
 			setSuggestManagementDetail(response.data)
+
+			const responseForOfferHistory = await axios.get(
+				`${API_ENDPOINT}/contract/offer/${offerId}/history`,
+			)
+
+			setOfferHistory(responseForOfferHistory.data)
+			setIsFirstOffer(responseForOfferHistory.data.length === 1)
+			if (responseForOfferHistory.data.length > 1) {
+				responseForOfferHistory.data.sort(
+					(a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+				)
+			}
+			console.log('offerHistory:', responseForOfferHistory.data)
+			setLatestRenegotiation(responseForOfferHistory.data[0])
+			console.log('latestRenegotiation:', latestRenegotiation)
 		} catch (error) {
 			console.error('제안 관리 상세 정보 가져오기 실패:', error)
 		}
@@ -287,6 +316,26 @@ export const SuggestManagementDetailView = React.memo(() => {
 		if (!num) return '0'
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 	}, [])
+
+	const sortTourByDate = (tour) => {
+		if (!tour || !Array.isArray(tour)) {
+			return []
+		}
+		return tour.sort((a, b) => {
+			const startDateA = new Date(a.tour.started_at)
+			const startDateB = new Date(b.tour.started_at)
+
+			// 시작 날짜가 다르면 시작 날짜로 정렬 (빠른 순)
+			if (startDateA.getTime() !== startDateB.getTime()) {
+				return startDateA - startDateB
+			}
+
+			// 시작 날짜가 같으면 끝나는 날짜로 정렬 (빨리 끝나는 순)
+			const endDateA = new Date(a.tour.ended_at)
+			const endDateB = new Date(b.tour.ended_at)
+			return endDateA - endDateB
+		})
+	}
 
 	const sortIncentiveSettings = useCallback((incentiveSettings) => {
 		if (!incentiveSettings || !Array.isArray(incentiveSettings)) {
@@ -584,7 +633,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 						suggestManagementDetail?.tour.length === 0) &&
 						'미정'}
 					{suggestManagementDetail?.tour?.length > 0 &&
-						suggestManagementDetail?.tour.map((tour, index) => (
+						sortTourByDate(suggestManagementDetail?.tour).map((tour, index) => (
 							<div key={index} className={styles.tourListItemContainer}>
 								<div className={styles.tourListItemIndex}>({index + 1})</div>
 								<div className={styles.tourListItemMain}>
@@ -610,7 +659,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 			<div className={styles.detailContractHeader}>상세 계약정보</div>
 			{suggestManagementDetail?.termContract !== null && (
 				<>
-					<div className={styles.applyTaxContainer}>
+					<div
+						className={`${styles.applyTaxContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes(
+								'termContract.isSalaryTaxIncluded',
+							)
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.applyTaxLabel}>세금 적용 여부</div>
 						<div className={styles.applyTaxContent}>
 							{!suggestManagementDetail?.termContract.isSalaryTaxIncluded
@@ -618,7 +675,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								: '세후'}
 						</div>
 					</div>
-					<div className={styles.payPeriodContainer}>
+					<div
+						className={`${styles.payPeriodContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes(
+								'termContract.payrollCycles',
+							)
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.payPeriodLabel}>임금 지급 주기</div>
 						<div className={styles.payPeriodContent}>
 							{suggestManagementDetail?.termContract.payrollCycles === 'weekly'
@@ -626,7 +691,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								: '일시불제'}
 						</div>
 					</div>
-					<div className={styles.periodSalaryContainer}>
+					<div
+						className={`${styles.periodSalaryContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes(
+								'termContract.salaryAmountForPeriod',
+							)
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.periodSalaryLabel}>기간 급여액</div>
 						<div className={styles.periodSalaryContent}>
 							{formatNumber(
@@ -635,7 +708,13 @@ export const SuggestManagementDetailView = React.memo(() => {
 							원
 						</div>
 					</div>
-					<div className={styles.incentiveOptionContainer}>
+					<div
+						className={`${styles.incentiveOptionContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes('termContract.prizeType')
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
 						<div className={styles.incentiveOptionContent}>
 							{suggestManagementDetail?.termContract.prizeType === 'displayed'
@@ -643,7 +722,13 @@ export const SuggestManagementDetailView = React.memo(() => {
 								: '세후 '}
 						</div>
 					</div>
-					<div className={styles.incentiveSettingsContainer}>
+					<div
+						className={`${styles.incentiveSettingsContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes('termContract.incentives')
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
 						<div className={styles.incentiveSettingsContent}>
 							{sortIncentiveSettings(
@@ -676,7 +761,34 @@ export const SuggestManagementDetailView = React.memo(() => {
 							})}
 						</div>
 					</div>
-					<div className={styles.wearSponserHatContainer}>
+					<div
+						className={`${styles.expenseReimbursementContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes(
+								'termContract.expenseReimbursement',
+							)
+								? styles.changedField
+								: ''
+						}`}>
+						<div className={styles.expenseReimbursementLabel}>해외대회 지원금</div>
+						<div className={styles.expenseReimbursementContent}>
+							{suggestManagementDetail?.termContract.expenseReimbursement === 0
+								? '미지원'
+								: formatNumber(
+										suggestManagementDetail?.termContract.expenseReimbursement,
+									)}
+							{'%'}
+						</div>
+					</div>
+					<div
+						className={`${styles.wearSponserHatContainer} ${
+							haveToIndicateChanges &&
+							latestRenegotiation?.changedFields?.includes(
+								'termContract.wearSponsoredHat',
+							)
+								? styles.changedField
+								: ''
+						}`}>
 						<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
 						<div className={styles.wearSponserHatContent}>
 							{suggestManagementDetail?.termContract.wearSponsoredHat
@@ -711,16 +823,32 @@ export const SuggestManagementDetailView = React.memo(() => {
 						</div>
 						{domesticOverseasSwapContent && (
 							<>
-								<div className={styles.applyTaxContainer}>
+								<div
+									className={`${styles.applyTaxContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.isSalaryTaxIncluded',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.applyTaxLabel}>세금 적용 여부</div>
 									<div className={styles.applyTaxContent}>
 										{suggestManagementDetail?.domesticContract
 											.isSalaryTaxIncluded
-											? '세전'
-											: '세후'}
+											? '세후'
+											: '세전'}
 									</div>
 								</div>
-								<div className={styles.payPeriodContainer}>
+								<div
+									className={`${styles.payPeriodContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.payrollCycles',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.payPeriodLabel}>임금 지급 주기</div>
 									<div className={styles.payPeriodContent}>
 										{suggestManagementDetail?.domesticContract.payrollCycles ===
@@ -729,7 +857,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 											: '일시불제'}
 									</div>
 								</div>
-								<div className={styles.cutPassContainer}>
+								<div
+									className={`${styles.cutPassContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.weeklySalaryCutThrough',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.cutPassLabel}>컷통과</div>
 									<div className={styles.cutPassContent}>
 										{formatNumber(
@@ -739,7 +875,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										원
 									</div>
 								</div>
-								<div className={styles.cutOutContainer}>
+								<div
+									className={`${styles.cutOutContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.weeklySalaryCutFail',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.cutOutLabel}>컷아웃</div>
 									<div className={styles.cutOutContent}>
 										{formatNumber(
@@ -749,7 +893,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										원
 									</div>
 								</div>
-								<div className={styles.incentiveOptionContainer}>
+								<div
+									className={`${styles.incentiveOptionContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.prizeType',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
 									<div className={styles.incentiveOptionContent}>
 										{suggestManagementDetail?.domesticContract.prizeType ===
@@ -758,7 +910,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 											: '세후 '}
 									</div>
 								</div>
-								<div className={styles.incentiveSettingsContainer}>
+								<div
+									className={`${styles.incentiveSettingsContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.incentives',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.incentiveSettingsLabel}>
 										인센티브 금액
 									</div>
@@ -795,7 +955,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										})}
 									</div>
 								</div>
-								<div className={styles.wearSponserHatContainer}>
+								<div
+									className={`${styles.wearSponserHatContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.wearSponsoredHat',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.wearSponserHatLabel}>
 										스폰서 모자 착용 여부
 									</div>
@@ -809,16 +977,32 @@ export const SuggestManagementDetailView = React.memo(() => {
 						)}
 						{!domesticOverseasSwapContent && (
 							<>
-								<div className={styles.applyTaxContainer}>
+								<div
+									className={`${styles.applyTaxContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.isSalaryTaxIncluded',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.applyTaxLabel}>세금 적용 여부</div>
 									<div className={styles.applyTaxContent}>
 										{!suggestManagementDetail?.overseasContract
 											.isSalaryTaxIncluded
-											? '세전'
-											: '세후'}
+											? '세후'
+											: '세전'}
 									</div>
 								</div>
-								<div className={styles.payPeriodContainer}>
+								<div
+									className={`${styles.payPeriodContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.payrollCycles',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.payPeriodLabel}>임금 지급 주기</div>
 									<div className={styles.payPeriodContent}>
 										{suggestManagementDetail?.overseasContract.payrollCycles ===
@@ -827,7 +1011,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 											: '일시불제'}
 									</div>
 								</div>
-								<div className={styles.cutPassContainer}>
+								<div
+									className={`${styles.cutPassContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.weeklySalaryCutThrough',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.cutPassLabel}>컷통과</div>
 									<div className={styles.cutPassContent}>
 										{formatNumber(
@@ -837,7 +1029,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										원
 									</div>
 								</div>
-								<div className={styles.cutOutContainer}>
+								<div
+									className={`${styles.cutOutContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.weeklySalaryCutFail',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.cutOutLabel}>컷아웃</div>
 									<div className={styles.cutOutContent}>
 										{formatNumber(
@@ -847,7 +1047,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										원
 									</div>
 								</div>
-								<div className={styles.incentiveOptionContainer}>
+								<div
+									className={`${styles.incentiveOptionContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.prizeType',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
 									<div className={styles.incentiveOptionContent}>
 										{suggestManagementDetail?.overseasContract.prizeType ===
@@ -856,7 +1064,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 											: '세후 '}
 									</div>
 								</div>
-								<div className={styles.incentiveSettingsContainer}>
+								<div
+									className={`${styles.incentiveSettingsContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.incentives',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.incentiveSettingsLabel}>
 										인센티브 금액
 									</div>
@@ -893,7 +1109,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 										})}
 									</div>
 								</div>
-								<div className={styles.wearSponserHatContainer}>
+								<div
+									className={`${styles.wearSponserHatContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.wearSponsoredHat',
+										)
+											? styles.changedField
+											: ''
+									}`}>
 									<div className={styles.wearSponserHatLabel}>
 										스폰서 모자 착용 여부
 									</div>
@@ -911,15 +1135,31 @@ export const SuggestManagementDetailView = React.memo(() => {
 			{suggestManagementDetail?.overseasContract !== null &&
 				suggestManagementDetail?.domesticContract === null && (
 					<>
-						<div className={styles.applyTaxContainer}>
+						<div
+							className={`${styles.applyTaxContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.isSalaryTaxIncluded',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.applyTaxLabel}>세금 적용 여부</div>
 							<div className={styles.applyTaxContent}>
 								{!suggestManagementDetail?.overseasContract.isSalaryTaxIncluded
-									? '세전'
-									: '세후'}
+									? '세후'
+									: '세전'}
 							</div>
 						</div>
-						<div className={styles.payPeriodContainer}>
+						<div
+							className={`${styles.payPeriodContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.payrollCycles',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.payPeriodLabel}>임금 지급 주기</div>
 							<div className={styles.payPeriodContent}>
 								{suggestManagementDetail?.overseasContract.payrollCycles ===
@@ -928,7 +1168,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 									: '일시불제'}
 							</div>
 						</div>
-						<div className={styles.cutPassContainer}>
+						<div
+							className={`${styles.cutPassContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.weeklySalaryCutThrough',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.cutPassLabel}>컷통과</div>
 							<div className={styles.cutPassContent}>
 								{formatNumber(
@@ -938,7 +1186,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								원
 							</div>
 						</div>
-						<div className={styles.cutOutContainer}>
+						<div
+							className={`${styles.cutOutContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.weeklySalaryCutFail',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.cutOutLabel}>컷아웃</div>
 							<div className={styles.cutOutContent}>
 								{formatNumber(
@@ -947,7 +1203,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								원
 							</div>
 						</div>
-						<div className={styles.incentiveOptionContainer}>
+						<div
+							className={`${styles.incentiveOptionContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.prizeType',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
 							<div className={styles.incentiveOptionContent}>
 								{suggestManagementDetail?.overseasContract.prizeType === 'displayed'
@@ -955,7 +1219,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 									: '세후 '}
 							</div>
 						</div>
-						<div className={styles.incentiveSettingsContainer}>
+						<div
+							className={`${styles.incentiveSettingsContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.incentives',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
 							<div className={styles.incentiveSettingsContent}>
 								{sortIncentiveSettings(
@@ -987,7 +1259,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								})}
 							</div>
 						</div>
-						<div className={styles.wearSponserHatContainer}>
+						<div
+							className={`${styles.wearSponserHatContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.wearSponsoredHat',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
 							<div className={styles.wearSponserHatContent}>
 								{suggestManagementDetail?.overseasContract.wearSponsoredHat
@@ -1000,15 +1280,31 @@ export const SuggestManagementDetailView = React.memo(() => {
 			{suggestManagementDetail?.domesticContract !== null &&
 				suggestManagementDetail?.overseasContract === null && (
 					<>
-						<div className={styles.applyTaxContainer}>
+						<div
+							className={`${styles.applyTaxContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.isSalaryTaxIncluded',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.applyTaxLabel}>세금 적용 여부</div>
 							<div className={styles.applyTaxContent}>
 								{!suggestManagementDetail?.domesticContract.isSalaryTaxIncluded
-									? '세전'
-									: '세후'}
+									? '세후'
+									: '세전'}
 							</div>
 						</div>
-						<div className={styles.payPeriodContainer}>
+						<div
+							className={`${styles.payPeriodContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.payrollCycles',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.payPeriodLabel}>임금 지급 주기</div>
 							<div className={styles.payPeriodContent}>
 								{suggestManagementDetail?.domesticContract.payrollCycles ===
@@ -1017,7 +1313,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 									: '일시불제'}
 							</div>
 						</div>
-						<div className={styles.cutPassContainer}>
+						<div
+							className={`${styles.cutPassContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.weeklySalaryCutThrough',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.cutPassLabel}>컷통과</div>
 							<div className={styles.cutPassContent}>
 								{formatNumber(
@@ -1027,7 +1331,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								원
 							</div>
 						</div>
-						<div className={styles.cutOutContainer}>
+						<div
+							className={`${styles.cutOutContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.weeklySalaryCutFail',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.cutOutLabel}>컷아웃</div>
 							<div className={styles.cutOutContent}>
 								{formatNumber(
@@ -1036,7 +1348,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								원
 							</div>
 						</div>
-						<div className={styles.incentiveOptionContainer}>
+						<div
+							className={`${styles.incentiveOptionContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.prizeType',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.incentiveOptionLabel}>인센티브 방식</div>
 							<div className={styles.incentiveOptionContent}>
 								{suggestManagementDetail?.domesticContract.prizeType === 'displayed'
@@ -1044,7 +1364,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 									: '세후 '}
 							</div>
 						</div>
-						<div className={styles.incentiveSettingsContainer}>
+						<div
+							className={`${styles.incentiveSettingsContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.incentives',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.incentiveSettingsLabel}>인센티브 금액</div>
 							<div className={styles.incentiveSettingsContent}>
 								{sortIncentiveSettings(
@@ -1076,7 +1404,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 								})}
 							</div>
 						</div>
-						<div className={styles.wearSponserHatContainer}>
+						<div
+							className={`${styles.wearSponserHatContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.wearSponsoredHat',
+								)
+									? styles.changedField
+									: ''
+							}`}>
 							<div className={styles.wearSponserHatLabel}>스폰서 모자 착용 여부</div>
 							<div className={styles.wearSponserHatContent}>
 								{suggestManagementDetail?.domesticContract.wearSponsoredHat
