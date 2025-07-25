@@ -144,7 +144,7 @@ const ReNegotiationView = () => {
 		return converted
 	}
 
-	const handleRenegotiation = () => {
+	const handleRenegotiation = async () => {
 		console.log('handleRenegotiation')
 
 		const newData = {}
@@ -287,6 +287,35 @@ const ReNegotiationView = () => {
 			return
 		} else {
 			console.log('데이터변화 감지됨')
+			const contract = {}
+			if (prevData.termContract !== null) {
+				contract.termContract = newDataConverted.termContract
+			}
+			if (prevData.domesticContract !== null) {
+				contract.domesticContract = newDataConverted.domesticContract
+			}
+			if (prevData.overseasContract !== null) {
+				contract.overseasContract = newDataConverted.overseasContract
+			}
+			try {
+				const response = await axios.post(
+					`${API_ENDPOINT}/contract/offer/${prevData.offer.id}/renegotiate`,
+					{
+						contract: contract,
+					},
+					{
+						headers: {
+							Authorization: `Bearer ${JSON.parse(localStorage.getItem('token'))}`,
+						},
+					},
+				)
+				console.log('response : ', response)
+				if (response.status >= 200 && response.status < 300) {
+					navigate(-1)
+				}
+			} catch {
+				console.log('error')
+			}
 		}
 	}
 
