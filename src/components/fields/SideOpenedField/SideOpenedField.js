@@ -9,7 +9,7 @@ import styles from './SideOpenedField.module.scss'
  * - onAction: function (optional click handler for action button)
  * - actionLabel: string (optional button text)
  */
-export default function SideOpenedField({ label, value, onAction, actionLabel }) {
+export const SideOpenedField = ({ label, value, onAction, actionLabel }) => {
 	return (
 		<div className={styles.fieldRow}>
 			<div className={styles.label}>{label}</div>
