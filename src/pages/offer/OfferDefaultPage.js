@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './OfferDefaultPage.module.scss'
-import { CaddieDisplay } from '../../components/CaddieDisplay/CaddieDisplay'
+import CaddieDisplay from '../../components/CaddieDisplay/CaddieDisplay'
 import { useNavigate } from 'react-router-dom'
 import { OfferContractSelect } from './OfferContractSelect'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'

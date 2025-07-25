@@ -76,6 +76,7 @@ import OnboardingNext from './pages/onboarding/OnboardingNext'
 import { Home } from './pages/home/Home'
 import { SearchTalent } from './pages/searchtalent/SearchTalent'
 import Landing from './pages/landing/landingPage/Landing'
+import MockCaddie from './pages/offer/MockCaddie'
 import OfferDefaultPage from './pages/offer/OfferDefaultPage'
 import { OfferSecondPage } from './pages/offer/OfferSecondPage'
 import OfferThirdPage from './pages/offer/OfferThirdPage'
@@ -83,6 +84,8 @@ import OfferFourthPage from './pages/offer/OfferFourthPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
+import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
+import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { FindCredentials } from './pages/auth/FindCredentials'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -136,6 +139,7 @@ function APP() {
 					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
 					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
 					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
+					<Route path="/offer/MockCaddie" element={<MockCaddie />} />
 					<Route
 						path="/test/JobPostThirdPageView"
 						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
@@ -148,6 +152,11 @@ function APP() {
 						path="/test/SuggestManagementDefaultView"
 						element={<SuggestManagementDefaultView />}
 					/>
+					<Route
+						path="/test/SuggestManagementDetailView"
+						element={<SuggestManagementDetailView />}
+					/>
+					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route

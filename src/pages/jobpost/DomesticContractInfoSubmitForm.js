@@ -35,7 +35,9 @@ const DomesticContractInfoSubmitForm = forwardRef(({ onValidationChange }, ref) 
 	// 이전 데이터 로드 - useEffect로 한 번만 실행
 	useEffect(() => {
 		try {
-			const previousData = sessionStorage.getItem('DomesticContractPreviousData')
+			const previousData =
+				sessionStorage.getItem('DomesticContractPreviousData') ||
+				sessionStorage.getItem('ReNegotiationDomesticContractPreviousData')
 			if (previousData) {
 				const parsedData = JSON.parse(previousData)
 				console.log('국내 계약 이전 데이터 로드:', parsedData)
