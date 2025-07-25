@@ -4,7 +4,7 @@
 	max-width: 100vw;
 	justify-content: center;
 	box-sizing: border-box;
-	margin-block-start: 80px;
+	margin-block-start: 100px;
 	margin-block-end: 388px;
 }
 
@@ -16,7 +16,7 @@
 	border-collapse: collapse;
 	margin-top: 30px;
 	margin-bottom: 20px;
-	gap: 32px;
+	gap: 40px;
 }
 
 .foundTitle {
@@ -45,25 +45,20 @@
 }
 
 .value {
-	flex: 1 1 auto;
+	display: flex;
+	margin-left: auto;
 	font-size: 14px;
 	color: #333;
-	padding: 8px 12px;
-	background: #f7f7f7;
-	border: 1px solid #ddd;
-	border-radius: 4px;
 }
 
-.resetButton {
+.resetBtn {
 	margin-left: auto;
-	padding: 8px;
-	font-size: 14px;
+	padding: 6px 8px;
 	color: white;
 	background: #1b1b1b;
 	border: none;
-	border-radius: 4px;
 	cursor: pointer;
-	border-radius: 8px;
+	border-radius: 4px;
 	font-family: Pretendard-Regular;
 	font-weight: 600;
 	font-size: 12px;

@@ -11,31 +11,43 @@ import { useAuthStatus } from '../../utils'
  * Props:
  *  - userId: string
  */
-export default function UserFound({ userId, page = 1, setPage }) {
+export default function UserFound({ user, page = 1, setPage }) {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [email, setEmail] = useState('')
-	const [auth, onChangeAuth] = useAuthStatus
 	const navigate = useNavigate()
 
 	useEffect(() => {
-		if (!userId) return
-		axios
-			.get(`${API_ENDPOINT}/users/user/pro/search/`)
-			.then((res) => {
-				setEmail(res.data.email || '')
-			})
-			.catch((err) => {
-				console.error('Failed to fetch user email:', err)
-			})
-	}, [userId])
+		console.log('전달된 user:', user)
+		if (user.user_type === 'tourPro') {
+			axios
+				.get(`${API_ENDPOINT}/users/user/pro/search/${user.name}`)
+				.then((res) => {
+					console.log('res:', res)
+					setEmail(res.data[0].email || '')
+				})
+				.catch((err) => {
+					console.error('Failed to fetch user email:', err)
+				})
+		} else if (user.user_type === 'tourCaddie') {
+			axios
+				.get(`${API_ENDPOINT}/users/user/caddie/search/${user.name}`)
+				.then((res) => {
+					console.log('res:', res)
+					setEmail(res.data[0].email || '')
+				})
+				.catch((err) => {
+					console.error('Failed to fetch user email:', err)
+				})
+		}
+	}, [])
 
 	const handleResetPassword = () => {
 		// 비밀번호 재설정 페이지로 이동
 		navigateWithSession(navigate, 'sessionData', sessionData, '/reset/password')
 	}
 
-	const handleSignup = () => {
-		navigateWithSession(navigate, 'sessionData', sessionData, '/signup/tour-pro')
+	const handleSignin = () => {
+		navigateWithSession(navigate, 'sessionData', sessionData, '/login')
 	}
 
 	return (
@@ -52,13 +64,13 @@ export default function UserFound({ userId, page = 1, setPage }) {
 						<label className={styles.label}>비밀번호</label>
 						<button
 							type="button"
-							className={styles.resetButton}
+							className={styles.resetBtn}
 							onClick={handleResetPassword}>
 							비밀번호 재설정
 						</button>
 					</div>
 				</div>
-				<button type="button" className={styles.loginButton} onClick={handleSignup}>
+				<button type="button" className={styles.loginButton} onClick={handleSignin}>
 					로그인하러 가기
 				</button>
 			</form>

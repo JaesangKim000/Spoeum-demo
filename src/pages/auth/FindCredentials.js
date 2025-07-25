@@ -11,6 +11,7 @@ import axios from 'axios'
 export const FindCredentials = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [page, setPage] = useState(0)
+	const [userName, setUserName] = useState('')
 	const [foundUser, setFoundUser] = useState(null)
 	const { setValue, control, getValues, reset } = useForm()
 	const returnURL = `${window.location.origin}/certify/complete`
@@ -33,15 +34,20 @@ export const FindCredentials = () => {
 		// get form values
 		const { name, phoneNumber } = getValues()
 		console.log('name:', name)
-		axios
-			.get(`${API_ENDPOINT}/users/user/pro/search/${name}`)
-			.then((res) => {
-				console.log('res: ', res)
-				const user = res?.data[0]
-				console.log('user:', user)
-				// check phone number match
-				if (user?.phone === phoneNumber) {
-					setFoundUser(user)
+		Promise.all([
+			axios.get(`${API_ENDPOINT}/users/user/pro/search/${name}`),
+			axios.get(`${API_ENDPOINT}/users/user/caddie/search/${name}`),
+		])
+			.then(([proRes, caddieRes]) => {
+				const proUsers = Array.isArray(proRes.data) ? proRes.data : []
+				const caddieUsers = Array.isArray(caddieRes.data) ? caddieRes.data : []
+				const users = [...proUsers, ...caddieUsers]
+				console.log('combined users:', users)
+				const matchedUser = users.find((user) => user.phone === phoneNumber)
+				console.log('matchedUser:', matchedUser)
+				if (matchedUser) {
+					setFoundUser(matchedUser)
+					console.log('foundUser:', foundUser)
 					setPage(1)
 					setVerifiedStatus('notTried')
 					reset()
@@ -52,13 +58,13 @@ export const FindCredentials = () => {
 					reset()
 				}
 			})
-			.catch((res) => {
-				console.log('catch했다')
+			.catch((err) => {
+				console.error('catched err:', err)
 				setPage(2)
 			})
-	}, [])
+	}, [setPage])
 
-	if (page === 1) {
+	if (page === 0) {
 		return (
 			<div className={styles.findWrapper}>
 				<BackButton />
@@ -95,8 +101,8 @@ export const FindCredentials = () => {
 			</div>
 		)
 	}
-	if (page === 0) {
-		return <UserFound page={page} setPage={setPage} />
+	if (page === 1) {
+		return <UserFound user={foundUser} page={page} setPage={setPage} />
 	} else if (page === 2) {
 		console.log('if page === 2까지 왔다')
 		return <UserNotFound page={page} setPage={setPage} />
