@@ -84,6 +84,8 @@ import OfferFourthPage from './pages/offer/OfferFourthPage'
 import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
 import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
+import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
+import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
 import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
@@ -152,6 +154,11 @@ function APP() {
 						path="/test/SuggestManagementDefaultView"
 						element={<SuggestManagementDefaultView />}
 					/>
+					<Route
+						path="/test/SuggestManagementDetailView"
+						element={<SuggestManagementDetailView />}
+					/>
+					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
 					<Route
 						path="/test/ContractManagementListView"
 						element={<ContractManagementListView />}
