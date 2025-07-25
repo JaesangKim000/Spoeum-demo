@@ -12,6 +12,7 @@ import { Tooltip } from 'react-tooltip'
 const GeneralContractInfoSubmitForm = forwardRef(
 	({ onValidationChange, isOverseas, isReNegotiation = false }, ref) => {
 		const { control, handleSubmit, watch, setValue, formState } = useForm({
+			mode: 'onChange',
 			defaultValues: {
 				general: {
 					applyTax: 'exclude', // 세전 (왼쪽 버튼)
@@ -41,6 +42,7 @@ const GeneralContractInfoSubmitForm = forwardRef(
 			}
 			if (previousData) {
 				const parsedData = previousData
+				console.log('parsedData: ', parsedData)
 				setValue('general.applyTax', parsedData.isSalaryTaxIncluded ? 'include' : 'exclude')
 				setValue(
 					'general.payPeriod',
@@ -48,7 +50,7 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				)
 				setValue('general.periodSalary', formatNumber(parsedData.salaryAmountForPeriod))
 				setValue('general.sponsorCap', parsedData.wearSponsoredHat)
-				setValue('general.overseasTour', parsedData.jejuTournamentParticipation)
+				setValue('general.overseasTour', parsedData.isOverseasIncluded)
 				// setValue(
 				// 	'domestic.jejudoSupport',
 				// 	formatNumber(parsedData.expenseReimbursementJeju),
@@ -58,6 +60,7 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				if (parsedData.expenseReimbursement !== undefined) {
 					setIsDropdownItemSelected(true)
 				}
+
 				setValue(
 					'general.incentiveSettings',
 					parsedData.incentives
