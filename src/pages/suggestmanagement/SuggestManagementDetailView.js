@@ -95,7 +95,11 @@ export const SuggestManagementDetailView = React.memo(() => {
 			} else {
 				//받는 제안
 				whichToLook = suggestManagementDetail?.user
-				if (!isFirstOffer) {
+				// 제안을 받은 사람만 변경사항을 확인해야 함 (보낸 사람은 확인할 필요 없음)
+				if (
+					!isFirstOffer &&
+					authStatus?.user?.id === suggestManagementDetail?.offer?.target_user_id
+				) {
 					setHaveToIndicateChanges(true)
 					console.log('haveToIndicateChanges:', haveToIndicateChanges)
 				}

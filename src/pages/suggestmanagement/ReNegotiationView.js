@@ -177,12 +177,21 @@ const ReNegotiationView = () => {
 
 		// termContract 비교 (id 필드 제외, 깊은 비교)
 		if (prevData?.termContract !== null && newDataConverted?.termContract !== null) {
-			const { id, ...prevTermWithoutId } = prevData.termContract
-			const prevTermIncentives =
-				prevTermWithoutId.incentives?.map(({ id, termContractId, ...rest }) => rest) || []
-			const prevTermClean = { ...prevTermWithoutId, incentives: prevTermIncentives }
+			const { id, incentives: prevIncentives, ...prevTermWithoutId } = prevData.termContract
+			const { incentives: newIncentives, ...newTermWithoutIncentives } =
+				newDataConverted.termContract
 
-			// 깊은 비교를 위한 함수
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, termContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('term incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
 			const deepEqual = (obj1, obj2) => {
 				return (
 					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
@@ -190,19 +199,9 @@ const ReNegotiationView = () => {
 				)
 			}
 
-			const isEqual = deepEqual(prevTermClean, newDataConverted.termContract)
+			const isEqual =
+				deepEqual(prevTermWithoutId, newTermWithoutIncentives) && incentivesEqual
 			console.log('termContract 비교:', isEqual ? '동일' : '변경됨')
-			console.log(
-				'debug1 : ',
-				JSON.stringify(prevTermClean, Object.keys(prevTermClean).sort()),
-			)
-			console.log(
-				'debug1 : ',
-				JSON.stringify(
-					newDataConverted.termContract,
-					Object.keys(newDataConverted.termContract).sort(),
-				),
-			)
 			if (!isEqual) {
 				hasChanges = true
 			}
@@ -210,16 +209,25 @@ const ReNegotiationView = () => {
 
 		// domesticContract 비교 (id 필드 제외, 깊은 비교)
 		if (prevData?.domesticContract !== null && newDataConverted?.domesticContract !== null) {
-			const { id, ...prevDomesticWithoutId } = prevData.domesticContract
-			const prevDomesticIncentives =
-				prevDomesticWithoutId.incentives?.map(({ id, termContractId, ...rest }) => rest) ||
-				[]
-			const prevDomesticClean = {
-				...prevDomesticWithoutId,
-				incentives: prevDomesticIncentives,
-			}
+			const {
+				id,
+				incentives: prevIncentives,
+				...prevDomesticWithoutId
+			} = prevData.domesticContract
+			const { incentives: newIncentives, ...newDomesticWithoutIncentives } =
+				newDataConverted.domesticContract
 
-			// 깊은 비교를 위한 함수
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, domesticContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('domestic incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
 			const deepEqual = (obj1, obj2) => {
 				return (
 					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
@@ -227,19 +235,9 @@ const ReNegotiationView = () => {
 				)
 			}
 
-			const isEqual = deepEqual(prevDomesticClean, newDataConverted.domesticContract)
+			const isEqual =
+				deepEqual(prevDomesticWithoutId, newDomesticWithoutIncentives) && incentivesEqual
 			console.log('domesticContract 비교:', isEqual ? '동일' : '변경됨')
-			console.log(
-				'debug2 : ',
-				JSON.stringify(prevDomesticClean, Object.keys(prevDomesticClean).sort()),
-			)
-			console.log(
-				'debug2 : ',
-				JSON.stringify(
-					newDataConverted.domesticContract,
-					Object.keys(newDataConverted.domesticContract).sort(),
-				),
-			)
 			if (!isEqual) {
 				hasChanges = true
 			}
@@ -247,16 +245,25 @@ const ReNegotiationView = () => {
 
 		// overseasContract 비교 (id 필드 제외, 깊은 비교)
 		if (prevData?.overseasContract !== null && newDataConverted?.overseasContract !== null) {
-			const { id, ...prevOverseasWithoutId } = prevData.overseasContract
-			const prevOverseasIncentives =
-				prevOverseasWithoutId.incentives?.map(({ id, termContractId, ...rest }) => rest) ||
-				[]
-			const prevOverseasClean = {
-				...prevOverseasWithoutId,
-				incentives: prevOverseasIncentives,
-			}
+			const {
+				id,
+				incentives: prevIncentives,
+				...prevOverseasWithoutId
+			} = prevData.overseasContract
+			const { incentives: newIncentives, ...newOverseasWithoutIncentives } =
+				newDataConverted.overseasContract
 
-			// 깊은 비교를 위한 함수
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, overseasContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('overseas incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
 			const deepEqual = (obj1, obj2) => {
 				return (
 					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
@@ -264,19 +271,9 @@ const ReNegotiationView = () => {
 				)
 			}
 
-			const isEqual = deepEqual(prevOverseasClean, newDataConverted.overseasContract)
+			const isEqual =
+				deepEqual(prevOverseasWithoutId, newOverseasWithoutIncentives) && incentivesEqual
 			console.log('overseasContract 비교:', isEqual ? '동일' : '변경됨')
-			console.log(
-				'debug3 : ',
-				JSON.stringify(prevOverseasClean, Object.keys(prevOverseasClean).sort()),
-			)
-			console.log(
-				'debug3 : ',
-				JSON.stringify(
-					newDataConverted.overseasContract,
-					Object.keys(newDataConverted.overseasContract).sort(),
-				),
-			)
 			if (!isEqual) {
 				hasChanges = true
 			}
