@@ -639,7 +639,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 								{selectedTab === 'received' && (
 									<div className={styles.contractItem}>
 										<div className="contract-item-header">
-											<div className="contract-item-header-detail">
+											<div
+												className={`contract-item-header-detail ${styles.contractItemHeaderDetail}`}>
 												<div>
 													{formatContractDate(item.offer.created_at)}
 												</div>

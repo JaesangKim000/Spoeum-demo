@@ -9,6 +9,8 @@ import OfferModal from './OfferModal'
 import { useRef } from 'react'
 import RefuseModal from './RefuseModal'
 import { useAuthStatus } from '../../utils'
+import { ArrowsRightLeftIcon } from '@heroicons/react/24/solid'
+import HistoryModal from './HistoryModal'
 
 export const SuggestManagementDetailView = React.memo(() => {
 	const [suggestManagementDetail, setSuggestManagementDetail] = useState(null)
@@ -32,6 +34,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const [latestRenegotiation, setLatestRenegotiation] = useState(null)
 	const [haveToIndicateChanges, setHaveToIndicateChanges] = useState(false)
 	const offerModalRef = useRef(null)
+	const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false)
 
 	console.log(suggestManagementDetail)
 
@@ -466,6 +469,12 @@ export const SuggestManagementDetailView = React.memo(() => {
 
 	return (
 		<div className={styles.suggestManagementDetailViewContainer}>
+			{isHistoryModalOpen && (
+				<HistoryModal
+					onClose={() => setIsHistoryModalOpen(false)}
+					offerHistory={offerHistory}
+				/>
+			)}
 			<div className={styles.backButton} onClick={() => navigate(-1)}>
 				<ArrowLeftIcon className={styles.backButtonIcon} />
 				뒤로
@@ -476,7 +485,15 @@ export const SuggestManagementDetailView = React.memo(() => {
 						<div className={styles.creationDate}>
 							{suggestManagementDetail?.offer?.created_at.slice(0, 10)}
 						</div>
-						<div className={styles.headerStatus}>
+						<div
+							className={styles.headerStatus}
+							onClick={() => setIsHistoryModalOpen(true)}>
+							{!isFirstOffer && (
+								<div className={styles.historyStatus}>
+									<ArrowsRightLeftIcon className={styles.historyStatusIcon} />
+									{offerHistory?.length}
+								</div>
+							)}
 							{itemStatus !== '거절된 제안' && (
 								<div className={styles.itemStatus}>{itemStatus}</div>
 							)}
