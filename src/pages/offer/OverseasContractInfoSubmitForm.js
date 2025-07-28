@@ -42,11 +42,11 @@ const OverseasContractInfoSubmitForm = forwardRef(
 				let previousData
 				if (isReNegotiation) {
 					previousData = JSON.parse(
-						sessionStorage.getItem('dataForReNegotiation'),
-					).overseasContract
+						sessionStorage?.getItem('dataForReNegotiation'),
+					)?.overseasContract
 					parsedData = previousData
 				} else {
-					previousData = sessionStorage.getItem('OverseasContractPreviousData')
+					previousData = sessionStorage?.getItem('OverseasContractPreviousData')
 					parsedData = JSON.parse(previousData)
 				}
 				if (parsedData) {
@@ -55,24 +55,24 @@ const OverseasContractInfoSubmitForm = forwardRef(
 					// 각 필드를 개별적으로 업데이트
 					setValue(
 						'overseas.applyTax',
-						parsedData.isSalaryTaxIncluded ? 'include' : 'exclude',
+						parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
 					)
 					setValue(
 						'overseas.payPeriod',
-						parsedData.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+						parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
 					)
-					setValue('overseas.cutPass', formatNumber(parsedData.weeklySalaryCutThrough))
-					setValue('overseas.cutOut', formatNumber(parsedData.weeklySalaryCutFail))
-					setValue('overseas.sponsorCap', parsedData.wearSponsoredHat)
+					setValue('overseas.cutPass', formatNumber(parsedData?.weeklySalaryCutThrough))
+					setValue('overseas.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
+					setValue('overseas.sponsorCap', parsedData?.wearSponsoredHat)
 					setValue('overseas.overseasTour', true) // 해외 폼이므로 항상 true
-					setValue('overseas.overseasSupport', parsedData.expenseReimbursement)
+					setValue('overseas.overseasSupport', parsedData?.expenseReimbursement)
 					// 드롭다운 선택 상태 업데이트
-					if (parsedData.expenseReimbursement !== undefined) {
+					if (parsedData?.expenseReimbursement !== undefined) {
 						setIsDropdownItemSelected(true)
 					}
 					setValue(
 						'overseas.incentiveSettings',
-						parsedData.incentives
+						parsedData?.incentives
 							.sort((a, b) => a.startRank - b.startRank)
 							.map((setting, index) => {
 								return {
@@ -85,7 +85,9 @@ const OverseasContractInfoSubmitForm = forwardRef(
 					)
 					setValue(
 						'overseas.incentiveTaxOption',
-						parsedData.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
+						parsedData?.prizeType === 'displayed'
+							? 'amountDisplayed'
+							: 'amountReceived',
 					)
 
 					console.log('폼 필드 업데이트 완료')

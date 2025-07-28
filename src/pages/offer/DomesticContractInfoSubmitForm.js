@@ -41,13 +41,13 @@ const DomesticContractInfoSubmitForm = forwardRef(
 				let previousData
 				if (isReNegotiation) {
 					previousData = JSON.parse(
-						sessionStorage.getItem('dataForReNegotiation'),
-					).domesticContract
+						sessionStorage?.getItem('dataForReNegotiation'),
+					)?.domesticContract
 					console.log('previousData: ', previousData)
 					parsedData = previousData
 				} else {
 					console.log('선호계약 가져오기')
-					previousData = sessionStorage.getItem('DomesticContractPreviousData')
+					previousData = sessionStorage?.getItem('DomesticContractPreviousData')
 					parsedData = JSON.parse(previousData)
 				}
 				if (parsedData) {
@@ -72,23 +72,23 @@ const DomesticContractInfoSubmitForm = forwardRef(
 					// 각 필드를 개별적으로 업데이트
 					setValue(
 						'domestic.applyTax',
-						parsedData.isSalaryTaxIncluded ? 'include' : 'exclude',
+						parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
 					)
 					setValue(
 						'domestic.payPeriod',
-						parsedData.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+						parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
 					)
-					setValue('domestic.cutPass', formatNumber(parsedData.weeklySalaryCutThrough))
-					setValue('domestic.cutOut', formatNumber(parsedData.weeklySalaryCutFail))
-					setValue('domestic.sponsorCap', parsedData.wearSponsoredHat)
-					setValue('domestic.isTourJejudo', parsedData.jejuTournamentParticipation)
+					setValue('domestic.cutPass', formatNumber(parsedData?.weeklySalaryCutThrough))
+					setValue('domestic.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
+					setValue('domestic.sponsorCap', parsedData?.wearSponsoredHat)
+					setValue('domestic.isTourJejudo', parsedData?.jejuTournamentParticipation)
 					setValue(
 						'domestic.jejudoSupport',
-						formatNumber(parsedData.expenseReimbursementJeju),
+						formatNumber(parsedData?.expenseReimbursementJeju),
 					)
 					setValue(
 						'domestic.incentiveSettings',
-						parsedData.incentives
+						parsedData?.incentives
 							.sort((a, b) => a.startRank - b.startRank)
 							.map((setting, index) => {
 								return {
@@ -101,7 +101,9 @@ const DomesticContractInfoSubmitForm = forwardRef(
 					)
 					setValue(
 						'domestic.incentiveTaxOption',
-						parsedData.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
+						parsedData?.prizeType === 'displayed'
+							? 'amountDisplayed'
+							: 'amountReceived',
 					)
 
 					console.log('폼 필드 업데이트 완료')
