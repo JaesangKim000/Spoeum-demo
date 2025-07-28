@@ -10,6 +10,7 @@ import OverseasContractInfoSubmitForm from '../offer/OverseasContractInfoSubmitF
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
+import { ExclamationCircleIcon } from '@heroicons/react/24/solid'
 
 const ReNegotiationView = () => {
 	const navigate = useNavigate()
@@ -18,6 +19,7 @@ const ReNegotiationView = () => {
 	const [loading, setLoading] = useState(false)
 	const [error, setError] = useState(null)
 	const [prevData, setPrevData] = useState(null)
+	const [noDataChangedMessageOpen, setNoDataChangedMessageOpen] = useState(false)
 
 	const [informationDisplayOption, setInformationDisplayOption] = useState(null)
 	const [previousSessionData, setPreviousSessionData] = useState(null)
@@ -52,6 +54,267 @@ const ReNegotiationView = () => {
 	})
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	const handleNoDataChanged = () => {
+		setNoDataChangedMessageOpen(true)
+		setTimeout(() => {
+			setNoDataChangedMessageOpen(false)
+		}, 3000)
+	}
+
+	// newData를 prevData 구조에 맞게 변환하는 함수
+	const convertNewDataToPrevDataFormat = (newData) => {
+		const converted = {}
+
+		// termContract 변환
+		if (newData?.termContract) {
+			converted.termContract = {
+				isSalaryTaxIncluded: newData.termContract.applyTax === 'include',
+				payrollCycles: newData.termContract.payPeriod === 'weekly' ? 'weekly' : 'perGame',
+				salaryAmountForPeriod: parseInt(newData.termContract.periodSalary) || 0,
+				wearSponsoredHat: newData.termContract.sponsorCap,
+				isOverseasIncluded: newData.termContract.overseasTour,
+				expenseReimbursement: newData.termContract.overseasSupport,
+				prizeType:
+					newData.termContract.incentiveTaxOption === 'amountDisplayed'
+						? 'displayed'
+						: 'actual',
+				incentives:
+					newData.termContract.incentiveSettings?.map((incentive) => ({
+						startRank: incentive.start,
+						endRank: incentive.end === 'CUT' ? 0 : incentive.end,
+						percentage: incentive.percentage,
+					})) || [],
+			}
+		} else {
+			converted.termContract = null
+		}
+
+		// domesticContract 변환
+		if (newData?.domesticContract) {
+			converted.domesticContract = {
+				isSalaryTaxIncluded: newData.domesticContract.applyTax === 'include',
+				payrollCycles:
+					newData.domesticContract.payPeriod === 'weekly' ? 'weekly' : 'perGame',
+				weeklySalaryCutThrough: parseInt(newData.domesticContract.cutPass) || 0,
+				weeklySalaryCutFail: parseInt(newData.domesticContract.cutOut) || 0,
+				wearSponsoredHat: newData.domesticContract.sponsorCap,
+				jejuTournamentParticipation: newData.domesticContract.isTourJejudo,
+				expenseReimbursementJeju: parseInt(newData.domesticContract.jejudoSupport) || 0,
+				prizeType:
+					newData.domesticContract.incentiveTaxOption === 'amountDisplayed'
+						? 'displayed'
+						: 'actual',
+				incentives:
+					newData.domesticContract.incentiveSettings?.map((incentive) => ({
+						startRank: incentive.start,
+						endRank: incentive.end === 'CUT' ? 0 : incentive.end,
+						percentage: incentive.percentage,
+					})) || [],
+			}
+		} else {
+			converted.domesticContract = null
+		}
+
+		// overseasContract 변환
+		if (newData?.overseasContract) {
+			converted.overseasContract = {
+				isSalaryTaxIncluded: newData.overseasContract.applyTax === 'include',
+				payrollCycles:
+					newData.overseasContract.payPeriod === 'weekly' ? 'weekly' : 'perGame',
+				weeklySalaryCutThrough: parseInt(newData.overseasContract.cutPass) || 0,
+				weeklySalaryCutFail: parseInt(newData.overseasContract.cutOut) || 0,
+				wearSponsoredHat: newData.overseasContract.sponsorCap,
+				expenseReimbursement: newData.overseasContract.overseasSupport,
+				prizeType:
+					newData.overseasContract.incentiveTaxOption === 'amountDisplayed'
+						? 'displayed'
+						: 'actual',
+				incentives:
+					newData.overseasContract.incentiveSettings?.map((incentive) => ({
+						startRank: incentive.start,
+						endRank: incentive.end === 'CUT' ? 0 : incentive.end,
+						percentage: incentive.percentage,
+					})) || [],
+			}
+		} else {
+			converted.overseasContract = null
+		}
+
+		return converted
+	}
+
+	const handleRenegotiation = async () => {
+		console.log('handleRenegotiation')
+
+		const newData = {}
+
+		if (prevData?.termContract !== null) {
+			newData.termContract = generalFormRef.current?.getFormData?.()
+		} else {
+			newData.termContract = null
+		}
+		if (prevData?.domesticContract !== null) {
+			newData.domesticContract = domesticFormRef.current?.getFormData?.()
+		} else {
+			newData.domesticContract = null
+		}
+		if (prevData?.overseasContract !== null) {
+			newData.overseasContract = overseasFormRef.current?.getFormData?.()
+		} else {
+			newData.overseasContract = null
+		}
+
+		// newData를 prevData 구조에 맞게 변환
+		const newDataConverted = convertNewDataToPrevDataFormat(newData)
+
+		// 디버깅을 위한 로그 추가
+		console.log('prevData:', prevData)
+		console.log('newDataConverted:', newDataConverted)
+
+		// 각 계약 타입별로 개별 비교
+		let hasChanges = false
+
+		// termContract 비교 (id 필드 제외, 깊은 비교)
+		if (prevData?.termContract !== null && newDataConverted?.termContract !== null) {
+			const { id, incentives: prevIncentives, ...prevTermWithoutId } = prevData.termContract
+			const { incentives: newIncentives, ...newTermWithoutIncentives } =
+				newDataConverted.termContract
+
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, termContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('term incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
+			const deepEqual = (obj1, obj2) => {
+				return (
+					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
+					JSON.stringify(obj2, Object.keys(obj2).sort())
+				)
+			}
+
+			const isEqual =
+				deepEqual(prevTermWithoutId, newTermWithoutIncentives) && incentivesEqual
+			console.log('termContract 비교:', isEqual ? '동일' : '변경됨')
+			if (!isEqual) {
+				hasChanges = true
+			}
+		}
+
+		// domesticContract 비교 (id 필드 제외, 깊은 비교)
+		if (prevData?.domesticContract !== null && newDataConverted?.domesticContract !== null) {
+			const {
+				id,
+				incentives: prevIncentives,
+				...prevDomesticWithoutId
+			} = prevData.domesticContract
+			const { incentives: newIncentives, ...newDomesticWithoutIncentives } =
+				newDataConverted.domesticContract
+
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, domesticContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('domestic incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
+			const deepEqual = (obj1, obj2) => {
+				return (
+					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
+					JSON.stringify(obj2, Object.keys(obj2).sort())
+				)
+			}
+
+			const isEqual =
+				deepEqual(prevDomesticWithoutId, newDomesticWithoutIncentives) && incentivesEqual
+			console.log('domesticContract 비교:', isEqual ? '동일' : '변경됨')
+			if (!isEqual) {
+				hasChanges = true
+			}
+		}
+
+		// overseasContract 비교 (id 필드 제외, 깊은 비교)
+		if (prevData?.overseasContract !== null && newDataConverted?.overseasContract !== null) {
+			const {
+				id,
+				incentives: prevIncentives,
+				...prevOverseasWithoutId
+			} = prevData.overseasContract
+			const { incentives: newIncentives, ...newOverseasWithoutIncentives } =
+				newDataConverted.overseasContract
+
+			// incentives 별도 비교
+			const prevIncentivesClean =
+				prevIncentives?.map(({ id, overseasContractId, ...rest }) => rest) || []
+			const newIncentivesClean = newIncentives || []
+
+			// incentives 비교
+			const incentivesEqual =
+				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('overseas incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+
+			// 나머지 속성 비교
+			const deepEqual = (obj1, obj2) => {
+				return (
+					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
+					JSON.stringify(obj2, Object.keys(obj2).sort())
+				)
+			}
+
+			const isEqual =
+				deepEqual(prevOverseasWithoutId, newOverseasWithoutIncentives) && incentivesEqual
+			console.log('overseasContract 비교:', isEqual ? '동일' : '변경됨')
+			if (!isEqual) {
+				hasChanges = true
+			}
+		}
+
+		if (!hasChanges) {
+			handleNoDataChanged()
+			return
+		} else {
+			console.log('데이터변화 감지됨')
+			const contract = {}
+			if (prevData.termContract !== null) {
+				contract.termContract = newDataConverted.termContract
+			}
+			if (prevData.domesticContract !== null) {
+				contract.domesticContract = newDataConverted.domesticContract
+			}
+			if (prevData.overseasContract !== null) {
+				contract.overseasContract = newDataConverted.overseasContract
+			}
+			try {
+				const response = await axios.post(
+					`${API_ENDPOINT}/contract/offer/${prevData.offer.id}/renegotiate`,
+					{
+						contract: contract,
+					},
+					{
+						headers: {
+							Authorization: `Bearer ${JSON.parse(localStorage.getItem('token'))}`,
+						},
+					},
+				)
+				console.log('response : ', response)
+				if (response.status >= 200 && response.status < 300) {
+					navigate(-1)
+				}
+			} catch {
+				console.log('error')
+			}
+		}
+	}
 
 	useEffect(() => {
 		const prevData = JSON.parse(sessionStorage.getItem('dataForReNegotiation'))
@@ -107,11 +370,6 @@ const ReNegotiationView = () => {
 		fetchSuggestedContract()
 	}, [])
 
-	// 컴포넌트 마운트 시 이전 ThirdPageData 삭제
-	// useEffect(() => {
-	// 	sessionStorage.removeItem('ThirdPageData')
-	// }, [])
-
 	// validation 상태를 상위 컴포넌트로 전달
 	const handleValidationChange = (formType, isValid) => {
 		setFormValidations((prev) => ({
@@ -120,269 +378,14 @@ const ReNegotiationView = () => {
 		}))
 	}
 
-	// const setDataFromPreviousPage = async () => {
-	// 	const jobPostContractType = sessionStorage.getItem('JobPostContractType')
-	// 	const jobPostSelectedTours = sessionStorage.getItem('JobPostSelectedTours')
-	// 	const jobPostCurrentYear = sessionStorage.getItem('JobPostCurrentYear')
-	// 	const periodType = sessionStorage.getItem('JobPostPeriodType')
-	// 	setJobPostPeriodType(periodType)
-
-	// 	console.log('계약 타입:', jobPostContractType)
-	// 	console.log('선택된 투어:', jobPostSelectedTours)
-	// 	// console.log('기간 타입:', jobPostPeriodType)
-
-	// 	if (jobPostContractType === 'period' && jobPostSelectedTours === '[]') {
-	// 		const isGeneralContract = true
-	// 		console.log('선택된 투어가 없습니다.')
-
-	// 		let endDate = ''
-	// 		let displayOption = ''
-
-	// 		if (periodType.includes('last-half') && periodType.includes('first-half')) {
-	// 			console.log('상하반기 선택됨')
-	// 			endDate = `${jobPostCurrentYear}-12-31`
-	// 			displayOption = 'period-no-tour-first-half-last-half'
-	// 		} else if (periodType.includes('first-half')) {
-	// 			console.log('상반기 선택됨')
-	// 			endDate = `${jobPostCurrentYear}-06-30`
-	// 			displayOption = 'period-no-tour-first-half'
-	// 		} else if (periodType.includes('last-half')) {
-	// 			console.log('하반기 선택됨')
-	// 			endDate = `${jobPostCurrentYear}-12-31`
-	// 			displayOption = 'period-no-tour-last-half'
-	// 		}
-
-	// 		setInformationForDisplay({
-	// 			contractType: jobPostContractType,
-	// 			selectedTours: jobPostSelectedTours,
-	// 			contractStartDate: '계약일',
-	// 			contractEndDate: endDate,
-	// 			periodType: periodType,
-	// 			isTourSelected: false,
-	// 			currentYear: jobPostCurrentYear,
-	// 			isGeneralContract: isGeneralContract,
-	// 		})
-
-	// 		setInformationDisplayOption(displayOption)
-	// 		console.log('설정된 정보:', {
-	// 			contractType: jobPostContractType,
-	// 			selectedTours: jobPostSelectedTours,
-	// 			contractStartDate: '계약일',
-	// 			contractEndDate: endDate,
-	// 			periodType: periodType,
-	// 			isTourSelected: false,
-	// 			currentYear: jobPostCurrentYear,
-	// 		})
-	// 		console.log('설정할 displayOption : ', displayOption)
-	// 	} else if (jobPostContractType === 'period' && jobPostSelectedTours !== '[]') {
-	// 		const isGeneralContract = true
-	// 		try {
-	// 			const allTours = await axios.get(
-	// 				`${process.env.REACT_APP_API_ENDPOINT}/admin/db-manage/tours`,
-	// 			)
-	// 			const selectedToursIds = JSON.parse(jobPostSelectedTours)
-	// 			const selectedTours = allTours.data.filter((tour) =>
-	// 				selectedToursIds.includes(tour.id),
-	// 			)
-	// 			const selectedToursData = selectedTours.map((tour) => ({
-	// 				id: tour.id,
-	// 				name: tour.name,
-	// 				startDate: tour.startedAt,
-	// 				endDate: tour.endedAt,
-	// 				region: tour.region,
-	// 				category: tour.TourCategory,
-	// 			}))
-	// 			console.log('selectedToursData : ', selectedToursData)
-	// 			const displayOption = 'period-tour-selected'
-	// 			setInformationDisplayOption(displayOption)
-
-	// 			// 지역별 계약 타입 설정
-	// 			let isDomesticContract = false
-	// 			let isOverseasContract = false
-	// 			selectedToursData.forEach((tour) => {
-	// 				if (tour.region === 'DOMESTIC') {
-	// 					isDomesticContract = true
-	// 				} else if (tour.region === 'INTERNATIONAL') {
-	// 					isOverseasContract = true
-	// 				}
-	// 			})
-
-	// 			setInformationForDisplay((prev) => ({
-	// 				...prev,
-	// 				isGeneralContract: isGeneralContract,
-	// 				selectedToursData: selectedToursData,
-	// 				isDomesticContract: isDomesticContract,
-	// 				isOverseasContract: isOverseasContract,
-	// 			}))
-	// 		} catch (err) {
-	// 			console.error('데이터 가져오기 실패:', err)
-	// 			console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
-	// 		}
-	// 	} else if (jobPostContractType === 'short') {
-	// 		const isShortContract = true
-	// 		try {
-	// 			const allTours = await axios.get(
-	// 				`${process.env.REACT_APP_API_ENDPOINT}/admin/db-manage/tours`,
-	// 			)
-	// 			const selectedToursIds = JSON.parse(jobPostSelectedTours)
-	// 			const selectedTours = allTours.data.filter((tour) =>
-	// 				selectedToursIds.includes(tour.id),
-	// 			)
-	// 			const selectedToursData = selectedTours.map((tour) => ({
-	// 				id: tour.id,
-	// 				name: tour.name,
-	// 				startDate: tour.startedAt,
-	// 				endDate: tour.endedAt,
-	// 				region: tour.region,
-	// 				category: tour.TourCategory,
-	// 			}))
-	// 			console.log('selectedToursData : ', selectedToursData)
-	// 			const displayOption = 'short-contract'
-	// 			setInformationDisplayOption(displayOption)
-
-	// 			// 지역별 계약 타입 설정
-	// 			let isDomesticContract = false
-	// 			let isOverseasContract = false
-	// 			selectedToursData.forEach((tour) => {
-	// 				if (tour.region === 'DOMESTIC') {
-	// 					isDomesticContract = true
-	// 				} else if (tour.region === 'INTERNATIONAL') {
-	// 					isOverseasContract = true
-	// 				}
-	// 			})
-
-	// 			setInformationForDisplay((prev) => ({
-	// 				...prev,
-	// 				isShortContract: isShortContract,
-	// 				selectedToursData: selectedToursData,
-	// 				isDomesticContract: isDomesticContract,
-	// 				isOverseasContract: isOverseasContract,
-	// 			}))
-	// 		} catch (err) {
-	// 			console.error('데이터 가져오기 실패:', err)
-	// 			console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
-	// 		}
-	// 	} else if (jobPostContractType === 'long') {
-	// 		const isLongContract = true
-	// 		try {
-	// 			const allTours = await axios.get(
-	// 				`${process.env.REACT_APP_API_ENDPOINT}/admin/db-manage/tours`,
-	// 			)
-	// 			const selectedToursIds = JSON.parse(jobPostSelectedTours)
-	// 			const selectedTours = allTours.data.filter((tour) =>
-	// 				selectedToursIds.includes(tour.id),
-	// 			)
-	// 			const selectedToursData = selectedTours.map((tour) => ({
-	// 				id: tour.id,
-	// 				name: tour.name,
-	// 				startDate: tour.startedAt,
-	// 				endDate: tour.endedAt,
-	// 				region: tour.region,
-	// 				category: tour.TourCategory,
-	// 			}))
-	// 			console.log('selectedToursData : ', selectedToursData)
-	// 			const displayOption = 'long-contract'
-	// 			setInformationDisplayOption(displayOption)
-
-	// 			// 지역별 계약 타입 설정
-	// 			let isDomesticContract = false
-	// 			let isOverseasContract = false
-	// 			selectedToursData.forEach((tour) => {
-	// 				if (tour.region === 'DOMESTIC') {
-	// 					isDomesticContract = true
-	// 				} else if (tour.region === 'INTERNATIONAL') {
-	// 					isOverseasContract = true
-	// 				}
-	// 			})
-
-	// 			setInformationForDisplay((prev) => ({
-	// 				...prev,
-	// 				isLongContract: isLongContract,
-	// 				selectedToursData: selectedToursData,
-	// 				isDomesticContract: isDomesticContract,
-	// 				isOverseasContract: isOverseasContract,
-	// 			}))
-	// 		} catch (err) {
-	// 			console.error('데이터 가져오기 실패:', err)
-	// 			console.error('에러 메시지:', err.message || '데이터를 가져오는데 실패했습니다.')
-	// 		}
-	// 	}
-	// }
-
-	// useEffect(() => {
-	// 	const initializeData = async () => {
-	// 		await setDataFromPreviousPage()
-	// 	}
-	// 	initializeData()
-
-	// 	const fetchData = async () => {
-	// 		// 인증 상태가 로드되었고 사용자가 인증된 경우에만 요청
-	// 		if (authStatus.state === 'loaded' && authStatus.isAuthentication && authStatus.user) {
-	// 			const userId = authStatus.user.id
-
-	// 			if (userId) {
-	// 				setLoading(true)
-	// 				setError(null)
-
-	// 				try {
-	// 					const response = await axios.get(
-	// 						`${process.env.REACT_APP_API_ENDPOINT}/users/player/email?userId=${userId}`,
-	// 					)
-
-	// 					setUserAssociation(response.data.playerType)
-	// 				} catch (err) {
-	// 					console.error('데이터 가져오기 실패:', err)
-	// 					console.error(
-	// 						'에러 메시지:',
-	// 						err.message || '데이터를 가져오는데 실패했습니다.',
-	// 					)
-	// 				} finally {
-	// 					setLoading(false)
-	// 				}
-	// 			}
-	// 		} else if (authStatus.state === 'loaded' && !authStatus.isAuthentication) {
-	// 			console.log('사용자가 로그인되지 않았습니다.')
-	// 		}
-	// 	}
-
-	// 	fetchData()
-	// }, [authStatus])
-
-	// informationDisplayOption 상태 변화 감지
-	// useEffect(() => {
-	// 	console.log('informationDisplayOption 상태 업데이트됨:', informationDisplayOption)
-	// }, [informationDisplayOption])
-
-	// const prepareDataForSubmit = () => {
-	// 	console.log('prepareDataForSubmit')
-	// 	const data = {
-	// 		selectedYear: sessionStorage.getItem('JobPostCurrentYear'),
-	// 		userAssociation: userAssociation,
-	// 		periodType: jobPostPeriodType,
-	// 		contractType: informationDisplayOption,
-	// 		isGeneralContract: informationForDisplay.isGeneralContract,
-	// 		isOverseasContract: informationForDisplay.isOverseasContract,
-	// 		isDomesticContract: informationForDisplay.isDomesticContract,
-	// 		selectedToursData: informationForDisplay.selectedToursData,
-	// 	}
-
-	// 	// 각 폼의 데이터 수집
-	// 	if (informationForDisplay.isGeneralContract) {
-	// 		data.generalFormData = generalFormRef.current?.getFormData?.()
-	// 	}
-	// 	if (informationForDisplay.isDomesticContract) {
-	// 		data.domesticFormData = domesticFormRef.current?.getFormData?.()
-	// 	}
-	// 	if (informationForDisplay.isOverseasContract) {
-	// 		data.overseasFormData = overseasFormRef.current?.getFormData?.()
-	// 	}
-
-	// 	console.log('data : ', data)
-	// 	return data
-	// }
-
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
+			{noDataChangedMessageOpen && (
+				<div className={styles.noDataChangedMessage}>
+					<ExclamationCircleIcon className={styles.noDataChangedMessageIcon} />
+					변경된 항목이 없어요.
+				</div>
+			)}
 			<div className={styles.goBack} onClick={() => navigate(-1)}>
 				<ArrowLeftIcon className={styles.goBackIcon} />
 				<span className={styles.goBackText}>뒤로가기</span>
@@ -427,13 +430,9 @@ const ReNegotiationView = () => {
 						</button> */}
 						<button
 							type="button"
-							// onClick={() => {
-							// 	// 각 폼의 제출 로직을 여기서 처리
-							// 	const formData = prepareDataForSubmit()
-							// 	console.log('다음 버튼 클릭', formData)
-							// 	sessionStorage.setItem('ThirdPageData', JSON.stringify(formData))
-							// 	navigate('/test/JobPostFourthPageView')
-							// }}
+							onClick={() => {
+								handleRenegotiation()
+							}}
 							className={
 								(() => {
 									// 일반 계약인 경우
