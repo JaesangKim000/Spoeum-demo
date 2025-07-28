@@ -52,7 +52,7 @@ const formatPhoneNumber = (phoneNumber) => {
 	return cleaned
 }
 
-export const ContractManagementDetailView = ({ ...props }) => {
+const ContractManagementDetailView = ({ ...props }) => {
 	const [auth, onChangeAuthStatus] = useAuthStatus()
 	const [loading, setLoading] = useState(true)
 	const [error, setError] = useState(null)
@@ -209,7 +209,7 @@ export const ContractManagementDetailView = ({ ...props }) => {
 				params: { tourIds: tourIds },
 			})
 
-			location.reload()
+			window.location.reload()
 			alert('대회 지정에 성공했습니다.')
 		} catch {
 			alert('대회 지정에 실패했습니다.')
@@ -471,12 +471,12 @@ export const ContractManagementDetailView = ({ ...props }) => {
 	}
 
 	const TourSelectionModal = ({ show, onClose, isOverseasIncluded }) => {
+		const [toursCheckedByChild, setToursCheckedByChild] = useState([])
+		const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false)
+
 		if (!show) {
 			return null
 		}
-
-		const [toursCheckedByChild, setToursCheckedByChild] = useState([])
-		const [noToursForSelectedGender, setNoToursForSelectedGender] = useState(false)
 
 		const handleSelectedToursFromChild = (selectedIds) => {
 			setToursCheckedByChild(selectedIds)
@@ -1247,3 +1247,5 @@ export const ContractManagementDetailView = ({ ...props }) => {
 		</div>
 	)
 }
+
+export default ContractManagementDetailView

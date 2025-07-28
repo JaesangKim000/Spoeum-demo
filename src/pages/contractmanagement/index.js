@@ -1,2 +1,2 @@
 export * from './ContractManagementListView'
-export * from './ContractManagementDetailView'
+export { default as ContractManagementDetailView } from './ContractManagementDetailView'
