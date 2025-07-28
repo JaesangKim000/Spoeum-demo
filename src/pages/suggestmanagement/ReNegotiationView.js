@@ -177,7 +177,14 @@ const ReNegotiationView = () => {
 
 		// termContract 비교 (id 필드 제외, 깊은 비교)
 		if (prevData?.termContract !== null && newDataConverted?.termContract !== null) {
-			const { id, incentives: prevIncentives, ...prevTermWithoutId } = prevData.termContract
+			const {
+				id,
+				incentives: prevIncentives,
+				paymentStatus,
+				amount,
+				payed_at,
+				...prevTermWithoutId
+			} = prevData.termContract
 			const { incentives: newIncentives, ...newTermWithoutIncentives } =
 				newDataConverted.termContract
 
@@ -189,6 +196,8 @@ const ReNegotiationView = () => {
 			// incentives 비교
 			const incentivesEqual =
 				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
+			console.log('prevIncentivesClean:', JSON.stringify(prevIncentivesClean))
+			console.log('newIncentivesClean:', JSON.stringify(newIncentivesClean))
 			console.log('term incentives 비교:', incentivesEqual ? '동일' : '변경됨')
 
 			// 나머지 속성 비교
@@ -198,6 +207,9 @@ const ReNegotiationView = () => {
 					JSON.stringify(obj2, Object.keys(obj2).sort())
 				)
 			}
+
+			console.log('prevTermWithoutId:', JSON.stringify(prevTermWithoutId))
+			console.log('newTermWithoutIncentives:', JSON.stringify(newTermWithoutIncentives))
 
 			const isEqual =
 				deepEqual(prevTermWithoutId, newTermWithoutIncentives) && incentivesEqual
