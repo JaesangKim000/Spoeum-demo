@@ -65,7 +65,7 @@ export const ButtonBox = ({ userType }) => {
 							navigate,
 							'sessionData',
 							sessionData,
-							`/signup/tour-pro1`,
+							`/signup/tour-pro`,
 						)
 					}>
 					회원가입

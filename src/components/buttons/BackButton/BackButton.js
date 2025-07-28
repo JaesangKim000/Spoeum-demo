@@ -1,12 +1,16 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeftIcon } from '@heroicons/react/16/solid'
 import styles from './BackButton.module.scss'
+//onBack에는 단일 페이지 컴포넌트에서 (page)--를 하는 함수를 넣으면 된다 <BackButton onBack={() => setPage(page - 1)} />처럼
 
-export default function BackButton({ fallback = '/' }) {
+export default function BackButton({ fallback = '/', onBack }) {
 	const navigate = useNavigate()
 
 	const handleBack = () => {
-		if (window.history.length > 1) {
+		if (onBack) {
+			onBack()
+			return
+		} else if (window.history.length > 1) {
 			navigate(-1) // 브라우저 히스토리 한 칸 뒤로
 		} else {
 			navigate(fallback, { replace: true }) // 히스토리가 없으면 지정한 경로로
