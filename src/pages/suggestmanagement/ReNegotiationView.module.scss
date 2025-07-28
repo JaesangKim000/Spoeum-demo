@@ -212,32 +212,3 @@
 	font-weight: 500;
 	line-height: 100%;
 }
-
-.noDataChangedMessage {
-	border-radius: 8px;
-	background-color: #ffebeb;
-	backdrop-filter: blur(40px);
-	color: #ff5d5d;
-	padding-top: 12px;
-	padding-bottom: 12px;
-	padding-left: 16px;
-	padding-right: 16px;
-	font-size: 14px;
-	font-weight: 500;
-	line-height: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 296px;
-	height: 42px;
-	position: fixed;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	z-index: 10000;
-}
-
-.noDataChangedMessageIcon {
-	width: 18px;
-	height: 18px;
-}

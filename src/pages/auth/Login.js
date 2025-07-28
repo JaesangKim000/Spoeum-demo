@@ -35,7 +35,7 @@ export const Login = () => {
 				if (user.userType === 'tourPro') {
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
-				} else if (user.userType === 'tourCaddie') {
+				} else if (auth.user.userType === 'tourCaddie') {
 					navigateWithLocal(navigate, 'token', token, '/')
 					onChangeAuth(JSON.stringify(user))
 					console.log('auth:', auth)
