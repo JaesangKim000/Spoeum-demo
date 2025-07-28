@@ -200,12 +200,20 @@ const ReNegotiationView = () => {
 			console.log('newIncentivesClean:', JSON.stringify(newIncentivesClean))
 			console.log('term incentives 비교:', incentivesEqual ? '동일' : '변경됨')
 
-			// 나머지 속성 비교
+			// 나머지 속성 비교 - 속성 순서 정렬
+			const normalizeObject = (obj) => {
+				const sortedKeys = Object.keys(obj).sort()
+				const normalized = {}
+				sortedKeys.forEach((key) => {
+					normalized[key] = obj[key]
+				})
+				return normalized
+			}
+
 			const deepEqual = (obj1, obj2) => {
-				return (
-					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
-					JSON.stringify(obj2, Object.keys(obj2).sort())
-				)
+				const normalized1 = normalizeObject(obj1)
+				const normalized2 = normalizeObject(obj2)
+				return JSON.stringify(normalized1) === JSON.stringify(normalized2)
 			}
 
 			console.log('prevTermWithoutId:', JSON.stringify(prevTermWithoutId))
@@ -224,6 +232,9 @@ const ReNegotiationView = () => {
 			const {
 				id,
 				incentives: prevIncentives,
+				paymentStatus,
+				amount,
+				payed_at,
 				...prevDomesticWithoutId
 			} = prevData.domesticContract
 			const { incentives: newIncentives, ...newDomesticWithoutIncentives } =
@@ -239,12 +250,26 @@ const ReNegotiationView = () => {
 				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
 			console.log('domestic incentives 비교:', incentivesEqual ? '동일' : '변경됨')
 
-			// 나머지 속성 비교
+			console.log('prevDomesticWithoutId:', JSON.stringify(prevDomesticWithoutId))
+			console.log(
+				'newDomesticWithoutIncentives:',
+				JSON.stringify(newDomesticWithoutIncentives),
+			)
+
+			// 나머지 속성 비교 - 속성 순서 정렬
+			const normalizeObject = (obj) => {
+				const sortedKeys = Object.keys(obj).sort()
+				const normalized = {}
+				sortedKeys.forEach((key) => {
+					normalized[key] = obj[key]
+				})
+				return normalized
+			}
+
 			const deepEqual = (obj1, obj2) => {
-				return (
-					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
-					JSON.stringify(obj2, Object.keys(obj2).sort())
-				)
+				const normalized1 = normalizeObject(obj1)
+				const normalized2 = normalizeObject(obj2)
+				return JSON.stringify(normalized1) === JSON.stringify(normalized2)
 			}
 
 			const isEqual =
@@ -260,6 +285,9 @@ const ReNegotiationView = () => {
 			const {
 				id,
 				incentives: prevIncentives,
+				paymentStatus,
+				amount,
+				payed_at,
 				...prevOverseasWithoutId
 			} = prevData.overseasContract
 			const { incentives: newIncentives, ...newOverseasWithoutIncentives } =
@@ -274,13 +302,26 @@ const ReNegotiationView = () => {
 			const incentivesEqual =
 				JSON.stringify(prevIncentivesClean) === JSON.stringify(newIncentivesClean)
 			console.log('overseas incentives 비교:', incentivesEqual ? '동일' : '변경됨')
+			console.log('prevOverseasWithoutId:', JSON.stringify(prevOverseasWithoutId))
+			console.log(
+				'newOverseasWithoutIncentives:',
+				JSON.stringify(newOverseasWithoutIncentives),
+			)
 
-			// 나머지 속성 비교
+			// 나머지 속성 비교 - 속성 순서 정렬
+			const normalizeObject = (obj) => {
+				const sortedKeys = Object.keys(obj).sort()
+				const normalized = {}
+				sortedKeys.forEach((key) => {
+					normalized[key] = obj[key]
+				})
+				return normalized
+			}
+
 			const deepEqual = (obj1, obj2) => {
-				return (
-					JSON.stringify(obj1, Object.keys(obj1).sort()) ===
-					JSON.stringify(obj2, Object.keys(obj2).sort())
-				)
+				const normalized1 = normalizeObject(obj1)
+				const normalized2 = normalizeObject(obj2)
+				return JSON.stringify(normalized1) === JSON.stringify(normalized2)
 			}
 
 			const isEqual =
@@ -321,6 +362,8 @@ const ReNegotiationView = () => {
 				console.log('response : ', response)
 				if (response.status >= 200 && response.status < 300) {
 					navigate(-1)
+				} else if (response.status === 400) {
+					handleNoDataChanged()
 				}
 			} catch {
 				console.log('error')
