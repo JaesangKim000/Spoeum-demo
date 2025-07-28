@@ -36,6 +36,7 @@ const DomesticContractInfoSubmitForm = forwardRef(
 		// 이전 데이터 로드 - useEffect로 한 번만 실행
 		useEffect(() => {
 			console.log('isReNegotiation: ', isReNegotiation)
+			let parsedData
 			try {
 				let previousData
 				if (isReNegotiation) {
@@ -43,18 +44,31 @@ const DomesticContractInfoSubmitForm = forwardRef(
 						sessionStorage.getItem('dataForReNegotiation'),
 					).domesticContract
 					console.log('previousData: ', previousData)
+					parsedData = previousData
 				} else {
+					console.log('선호계약 가져오기')
 					previousData = sessionStorage.getItem('DomesticContractPreviousData')
+					parsedData = JSON.parse(previousData)
 				}
-				if (previousData) {
-					let parsedData
-					if (previousData.type === 'string') {
-						parsedData = JSON.parse(previousData)
-					} else {
-						parsedData = previousData
-					}
+				if (parsedData) {
 					console.log('국내 계약 이전 데이터 로드:', parsedData)
-
+					console.log('parsedData.type: ', parsedData.type)
+					console.log('parsedData.isSalaryTaxIncluded: ', parsedData.isSalaryTaxIncluded)
+					console.log('parsedData.payrollCycles: ', parsedData.payrollCycles)
+					console.log(
+						'parsedData.weeklySalaryCutThrough: ',
+						parsedData.weeklySalaryCutThrough,
+					)
+					console.log('parsedData.weeklySalaryCutFail: ', parsedData.weeklySalaryCutFail)
+					console.log('parsedData.wearSponsoredHat: ', parsedData.wearSponsoredHat)
+					console.log(
+						'parsedData.jejuTournamentParticipation: ',
+						parsedData.jejuTournamentParticipation,
+					)
+					console.log(
+						'parsedData.expenseReimbursementJeju: ',
+						parsedData.expenseReimbursementJeju,
+					)
 					// 각 필드를 개별적으로 업데이트
 					setValue(
 						'domestic.applyTax',

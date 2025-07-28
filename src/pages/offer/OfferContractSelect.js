@@ -14,12 +14,12 @@ const Gender = {
 }
 
 export const OfferContractSelect = ({
-	API_ENDPOINT,
 	nextPath,
 	nextPath_no_checked_tour,
 	defineCaddieAvailablePeriod,
 }) => {
 	const navigate = useNavigate()
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
 	const currentDate = new Date()
 	let currentYear = currentDate.getFullYear()
@@ -96,6 +96,7 @@ export const OfferContractSelect = ({
 	const getTourList = async () => {
 		try {
 			const response = await axios.get(`${API_ENDPOINT}/admin/db-manage/tours`)
+			console.log(response.data)
 			setTourList(response.data)
 		} catch (error) {
 			console.error('대회 목록을 가져오는 중 오류 발생:', error)

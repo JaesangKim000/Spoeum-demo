@@ -118,7 +118,12 @@ export const MainSidebar = ({ ...props }) => {
 				<span
 					className={styles.option}
 					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+						navigateWithSession(
+							navigate,
+							'sessionData',
+							sessionData,
+							'/test/SuggestManagementDefaultView',
+						)
 					}>
 					<EnvelopeIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
 					<span>제안관리</span>
@@ -126,7 +131,12 @@ export const MainSidebar = ({ ...props }) => {
 				<span
 					className={styles.option}
 					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+						navigateWithSession(
+							navigate,
+							'sessionData',
+							sessionData,
+							'/test/ContractManagementListView',
+						)
 					}>
 					<DocumentCheckIcon
 						style={{ width: '18px', height: '18px', color: '#4B4A48' }}

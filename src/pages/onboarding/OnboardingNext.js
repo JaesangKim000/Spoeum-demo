@@ -381,6 +381,11 @@ const OnboardingNext = () => {
 			const response = await axios.post(
 				`${API_ENDPOINT}/users/save-preferred-contract`,
 				dataReadyToSubmit,
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
 			)
 			console.log('서버 응답:', response)
 

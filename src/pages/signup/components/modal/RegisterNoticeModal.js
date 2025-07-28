@@ -34,7 +34,8 @@ const RegisterNoticeModal = ({
 					onClick={() => {
 						// 모달 버튼 클릭 시, onSubmitFinalData에 직접 2를 전달합니다.
 						// onFormSubmit(onFinalDataSubmit)이 반환하는 함수를 즉시 실행합니다.
-						onFormSubmit((data) => onFinalDataSubmit(data, 2))() // <-- 핵심 수정
+						const submitFunction = onFormSubmit((data) => onFinalDataSubmit(data, 2))
+						submitFunction() // <-- 핵심 수정
 						changeIsModalOpened(false) // 모달 닫기
 					}}
 					type="submit">

@@ -86,6 +86,8 @@ import { Login } from './pages/auth/Login'
 import { SuggestManagementDefaultView } from './pages/suggestmanagement'
 import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
 import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
+import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
+import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
 import { MyInfo } from './pages/myinfo/MyInfo'
 import { BasicInfo } from './pages/myinfo/BasicInfo'
@@ -198,6 +200,15 @@ function APP() {
 						element={<SuggestManagementDetailView />}
 					/>
 					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
+					<Route
+						path="/test/ContractManagementListView"
+						element={<ContractManagementListView />}
+					/>
+					<Route
+						path="/test/ContractManagementDetailView"
+						element={<ContractManagementDetailView />}
+					/>
+
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
