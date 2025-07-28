@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { useAuthStatus } from '../../utils' // 경로는 당신의 프로젝트에 맞게 확인하세요.
 import axios from 'axios'
 import { Link } from 'react-router-dom'
-import styles from './SuggestManagementDefaultView.module.scss'
 
 // 백엔드 API의 기본 URL을 설정합니다. NestJS 앱의 포트와 주소에 맞게 조정하세요.
 // process.env.REACT_APP_API_ENDPOINT와 동일하다면 이 부분을 맞춰주시면 됩니다.
@@ -637,10 +636,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							<div key={item.offer.id} className="contract-item">
 								{/* 'received' 탭 내용 */}
 								{selectedTab === 'received' && (
-									<div className={styles.contractItem}>
+									<div>
 										<div className="contract-item-header">
-											<div
-												className={`contract-item-header-detail ${styles.contractItemHeaderDetail}`}>
+											<div className="contract-item-header-detail">
 												<div>
 													{formatContractDate(item.offer.created_at)}
 												</div>
@@ -662,8 +660,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													</div>
 												)}
 												{item.offer.post_id === null ? (
-													<div
-														className={`suggest_type direct_suggest ${styles.directSuggest}`}>
+													<div className="suggest_type direct_suggest">
 														<div>직접 제안자</div>
 														<svg
 															width="11"
@@ -911,7 +908,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 								)}
 								{/* 'sent' 탭 내용 */}
 								{selectedTab === 'sent' && (
-									<div className={styles.contractItem}>
+									<div>
 										<div className="contract-item-header">
 											<div className="contract-item-header-detail">
 												<div>
@@ -1184,7 +1181,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 								)}
 								{/* 'past' 탭 내용 */}
 								{selectedTab === 'past' && (
-									<div className={styles.contractItem}>
+									<div>
 										<div className="contract-item-header">
 											<div className="contract-item-header-detail">
 												<div>
