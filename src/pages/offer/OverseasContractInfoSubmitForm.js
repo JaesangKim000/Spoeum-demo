@@ -37,22 +37,19 @@ const OverseasContractInfoSubmitForm = forwardRef(
 		// 이전 데이터 로드 - useEffect로 한 번만 실행
 		useEffect(() => {
 			console.log('isReNegotiation: ', isReNegotiation)
+			let parsedData
 			try {
 				let previousData
 				if (isReNegotiation) {
 					previousData = JSON.parse(
 						sessionStorage.getItem('dataForReNegotiation'),
 					).overseasContract
+					parsedData = previousData
 				} else {
 					previousData = sessionStorage.getItem('OverseasContractPreviousData')
+					parsedData = JSON.parse(previousData)
 				}
-				if (previousData) {
-					let parsedData
-					if (previousData.type === 'string') {
-						parsedData = JSON.parse(previousData)
-					} else {
-						parsedData = previousData
-					}
+				if (parsedData) {
 					console.log('해외 계약 이전 데이터 로드:', parsedData)
 
 					// 각 필드를 개별적으로 업데이트
