@@ -380,8 +380,8 @@ export const TourSectionForContract = ({
 					</div>
 					{isOverseasIncluded === true && (
 						<div
-						className={`overseas ${selectedRegion === TourRegion.INTERNATIONAL ? 'active' : ''}`}
-						onClick={() => handleRegionChange(TourRegion.INTERNATIONAL)}>
+							className={`overseas ${selectedRegion === TourRegion.INTERNATIONAL ? 'active' : ''}`}
+							onClick={() => handleRegionChange(TourRegion.INTERNATIONAL)}>
 							해외
 						</div>
 					)}

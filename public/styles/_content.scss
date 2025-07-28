@@ -4460,7 +4460,7 @@
 		.small_title {
 			font-size: 13px;
 			font-weight: 500;
-			color: #7D7D7D;
+			color: #7d7d7d;
 		}
 	}
 
@@ -4477,8 +4477,8 @@
 		padding-right: 12px;
 		font-size: 13px;
 		font-weight: 600;
-		border: 1px solid #E4E4E4;
-		color: #B6B6B6;
+		border: 1px solid #e4e4e4;
+		color: #b6b6b6;
 		border-radius: 4px;
 		caret-color: transparent;
 	}
@@ -4489,7 +4489,7 @@
 	}
 
 	.select_type div:not(.active):hover {
-		background-color: #ECECEC;
+		background-color: #ececec;
 	}
 
 	.contract_item_container {
@@ -4501,7 +4501,7 @@
 
 	.contract_item {
 		padding: 12px;
-		border: 1px solid #ECECEC;
+		border: 1px solid #ececec;
 		border-radius: 1px;
 
 		&:hover {
@@ -4513,7 +4513,7 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		border-bottom: 1px solid #ECECEC;
+		border-bottom: 1px solid #ececec;
 		padding-bottom: 8px;
 	}
 
@@ -4542,13 +4542,13 @@
 	.contract_item_body_element > div:first-child {
 		font-size: 14px;
 		font-weight: 600;
-		color: #A0A0A0;
+		color: #a0a0a0;
 	}
 
 	.contract_item_body_element div:last-child {
 		font-size: 14px;
 		font-weight: 500;
-		color: #4B4A48;
+		color: #4b4a48;
 	}
 
 	.contract_region_and_type {
@@ -4558,9 +4558,9 @@
 
 	.contract_region_and_type > div {
 		padding: 2px;
-		border: 1px solid #E4E4E4;
+		border: 1px solid #e4e4e4;
 		border-radius: 4px;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		color: #656364 !important;
 	}
 
@@ -4586,14 +4586,17 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border: 1px solid #ECECEC;
-		color: #A0A0A0;
+		border: 1px solid #ececec;
+		color: #a0a0a0;
 		font-size: 14px;
 		font-weight: 500;
-		background-color: #FBFBFB;
+		background-color: #fbfbfb;
 	}
 
-	.contract_wait, .contract_complete, .contract_refuse, .contract_early_termination {
+	.contract_wait,
+	.contract_complete,
+	.contract_refuse,
+	.contract_early_termination {
 		padding-top: 4px;
 		padding-bottom: 4px;
 		padding-right: 8px;
@@ -4603,24 +4606,25 @@
 	}
 
 	.contract_wait {
-		background-color: #1B1B1B;
+		background-color: #1b1b1b;
 	}
 
 	.contract_complete {
-		background-color: #085E4B;
+		background-color: #085e4b;
 	}
 
 	.contract_refuse {
-		background-color: #C9C9C9;
-	} 
+		background-color: #c9c9c9;
+	}
 
 	.contract_early_termination {
-		background-color: #FF5D5D;
+		background-color: #ff5d5d;
 	}
 
 	.contract_rejected {
-		.contract_item_body div, .contract_region_and_type {
-			color: #A0A0A0 !important;
+		.contract_item_body div,
+		.contract_region_and_type {
+			color: #a0a0a0 !important;
 		}
 	}
 }
@@ -4632,14 +4636,14 @@
 	margin-bottom: 64px;
 
 	img {
-        width: 48px;
-        height: 48px;
-        border-radius: 8px;
-        object-fit: cover;
+		width: 48px;
+		height: 48px;
+		border-radius: 8px;
+		object-fit: cover;
 	}
 
 	.no_img {
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		border-radius: 8px;
 	}
 
@@ -4655,13 +4659,13 @@
 		top: 2px;
 		font-size: 12px;
 		font-weight: 500;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	.caddie_total_container {
 		padding: 12px;
 		padding-bottom: 4px;
-		border: 1px solid #ECECEC;
+		border: 1px solid #ececec;
 	}
 
 	.caddie_phone_number {
@@ -4672,17 +4676,17 @@
 		padding: 6px;
 		padding-top: 3px;
 		padding-bottom: 3px;
-		border: 1px solid #E4E4E4;
+		border: 1px solid #e4e4e4;
 		border-radius: 4px;
 		margin-top: 9px;
 		margin-bottom: 5px;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 	}
 
 	.caddie_phone_number > div:last-child {
 		font-size: 12px;
 		font-weight: 600;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	.caddie_information_container {
@@ -4694,9 +4698,9 @@
 	.caddie_information_container > div:nth-child(2) > div:first-child {
 		font-size: 11px;
 		font-weight: 500;
-		color: #7D7D7D;
+		color: #7d7d7d;
 		text-decoration: underline;
-		text-decoration-color: #7D7D7D;
+		text-decoration-color: #7d7d7d;
 		text-underline-offset: 1.5px;
 	}
 
@@ -4712,13 +4716,13 @@
 	.tour_list_outer_container > div > div:nth-child(2) > div:first-child {
 		font-size: 14px;
 		font-weight: 500;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	.tour_list_outer_container > div > div:nth-child(2) > div:last-child {
 		font-size: 12px;
 		font-weight: 500;
-		color: #085E4B;
+		color: #085e4b;
 	}
 
 	.caddie_information_container > div:nth-child(2) > div:last-child {
@@ -4734,7 +4738,7 @@
 		height: 42px;
 		margin-top: 8px;
 		margin-bottom: 8px;
-		background-color: #085E4B;
+		background-color: #085e4b;
 		border-radius: 4px;
 		color: white;
 	}
@@ -4748,7 +4752,7 @@
 
 	.contract_item {
 		padding: 12px;
-		border: 1px solid #ECECEC;
+		border: 1px solid #ececec;
 		border-radius: 1px;
 	}
 
@@ -4756,7 +4760,7 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		border-bottom: 1px solid #ECECEC;
+		border-bottom: 1px solid #ececec;
 		padding-bottom: 8px;
 	}
 
@@ -4785,13 +4789,13 @@
 	.contract_item_body_element > div:first-child {
 		font-size: 14px;
 		font-weight: 600;
-		color: #A0A0A0;
+		color: #a0a0a0;
 	}
 
 	.contract_item_body_element div:last-child {
 		font-size: 14px;
 		font-weight: 500;
-		color: #4B4A48;
+		color: #4b4a48;
 	}
 
 	.contract_region_and_type {
@@ -4801,9 +4805,9 @@
 
 	.contract_region_and_type > div {
 		padding: 2px;
-		border: 1px solid #E4E4E4;
+		border: 1px solid #e4e4e4;
 		border-radius: 4px;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		color: #656364 !important;
 	}
 
@@ -4811,8 +4815,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		border-top: 1px solid #ECECEC;
-		border-bottom: 1px solid #ECECEC;
+		border-top: 1px solid #ececec;
+		border-bottom: 1px solid #ececec;
 	}
 
 	.detail_tour_status > div {
@@ -4835,14 +4839,24 @@
 	.detail_tour_status > div > div:last-child {
 		font-size: 10px;
 		font-weight: 500;
-		color: #A0A0A0;
+		color: #a0a0a0;
 	}
 
-	.post_information, .tour_type_information, .contract_type_information, .contract_duration_information, .is_overseas_contract_included, .tour_list_selection_button {
+	.post_information,
+	.tour_type_information,
+	.contract_type_information,
+	.contract_duration_information,
+	.is_overseas_contract_included,
+	.tour_list_selection_button {
 		display: flex;
 	}
 
-	.post_information > div:first-child, .tour_type_information > div:first-child, .contract_type_information > div:first-child, .contract_duration_information > div:first-child, .is_overseas_contract_included > div:first-child, .tour_list_selection_button > div:first-child{
+	.post_information > div:first-child,
+	.tour_type_information > div:first-child,
+	.contract_type_information > div:first-child,
+	.contract_duration_information > div:first-child,
+	.is_overseas_contract_included > div:first-child,
+	.tour_list_selection_button > div:first-child {
 		width: 147px;
 	}
 
@@ -4858,19 +4872,35 @@
 		padding-bottom: 8px;
 		padding-left: 12px;
 		padding-right: 12px;
-		border: 1px solid #E4E4E4;
-		color: #B6B6B6;
+		border: 1px solid #e4e4e4;
+		color: #b6b6b6;
 		border-radius: 4px;
 		font-size: 13px;
 		font-weight: 600;
 	}
 
-	.is_tax_included, .payroll_cycle, .cut_through, .cut_fail, .incentive_reward_type, .incentive_reward_percentage, .overseastour_assist_money, .is_wearing_sponsor_hat, .duration_pay_information {
+	.is_tax_included,
+	.payroll_cycle,
+	.cut_through,
+	.cut_fail,
+	.incentive_reward_type,
+	.incentive_reward_percentage,
+	.overseastour_assist_money,
+	.is_wearing_sponsor_hat,
+	.duration_pay_information {
 		display: flex;
 		align-items: center;
 	}
-	
-	.is_tax_included > div:first-child, .payroll_cycle > div:first-child, .cut_through > div:first-child, .cut_fail > div:first-child, .incentive_reward_type > div:first-child, .incentive_reward_percentage > div:first-child, .overseastour_assist_money > div:first-child, .is_wearing_sponsor_hat > div:first-child, .duration_pay_information > div:first-child{
+
+	.is_tax_included > div:first-child,
+	.payroll_cycle > div:first-child,
+	.cut_through > div:first-child,
+	.cut_fail > div:first-child,
+	.incentive_reward_type > div:first-child,
+	.incentive_reward_percentage > div:first-child,
+	.overseastour_assist_money > div:first-child,
+	.is_wearing_sponsor_hat > div:first-child,
+	.duration_pay_information > div:first-child {
 		width: 147px;
 	}
 
@@ -4879,7 +4909,7 @@
 	}
 
 	.basic_contract_information > div > div:first-child {
-		color: #4B4A48;;
+		color: #4b4a48;
 		font-size: 14px;
 		font-weight: 600;
 	}
@@ -4887,7 +4917,7 @@
 	.basic_contract_information > div > div:last-child {
 		font-size: 14px;
 		font-weight: 500;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	.basic_contract_information > div:first-child {
@@ -4896,21 +4926,21 @@
 		align-items: center;
 		font-size: 16px;
 		font-weight: 600;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		padding: 6px;
 		color: black;
 	}
 
 	.basic_contract_information > div {
 		padding: 8px;
-		border-bottom: 1px solid #ECECEC;
+		border-bottom: 1px solid #ececec;
 	}
 
 	.detail_contract_information > div:first-child {
 		height: 40px;
 		display: flex;
 		align-items: center;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		padding: 6px;
 		font-size: 16px;
 		font-weight: 600;
@@ -4920,18 +4950,18 @@
 	.detail_contract_information_item_container > div > div:first-child {
 		font-size: 14px;
 		font-weight: 600;
-		color: #4B4A48;
+		color: #4b4a48;
 	}
 
 	.detail_contract_information_item_container > div > div:last-child {
 		font-size: 14px;
 		font-weight: 500;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	.detail_contract_information_item_container > div {
 		padding: 8px;
-		border-bottom: 1px solid #ECECEC;
+		border-bottom: 1px solid #ececec;
 	}
 
 	.cancel_button {
@@ -4939,19 +4969,19 @@
 		margin-top: 24px;
 		font-size: 14px;
 		font-weight: 500;
-		color: #085E4B;
+		color: #085e4b;
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
 
 	.user_select_tour {
 		padding: 8px;
-		border: 1px solid #085E4B7A;
-		background-color: #085E4B14;
+		border: 1px solid #085e4b7a;
+		background-color: #085e4b14;
 		border-radius: 4px;
 		font-size: 12px !important;
 		font-weight: 600 !important;
-		color: #085E4B !important;
+		color: #085e4b !important;
 	}
 
 	.modal-overlay {
@@ -4999,20 +5029,20 @@
 		padding-left: 24px;
 		padding-right: 24px;
 		margin-bottom: 20px;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		border-radius: 8px;
 	}
 
 	/* 5. 캐디 이름 강조 (main-question 내부의 span) */
 	.main-question .caddie-name {
 		font-weight: bold;
-		color: #085E4B; /* 강조 색상 */
+		color: #085e4b; /* 강조 색상 */
 	}
 
 	/* 6. 안내 문구 */
 	.info-text {
 		font-size: 14px;
-		color: #7D7D7D;
+		color: #7d7d7d;
 		margin-bottom: 20px;
 	}
 
@@ -5020,7 +5050,7 @@
 	.policy-link {
 		font-size: 14px;
 		font-weight: 500;
-		color: #085E4B;
+		color: #085e4b;
 		text-decoration: underline; /* 밑줄 */
 		margin-top: -10px; /* 위쪽 여백 줄이기 (필요에 따라 조절) */
 		display: block; /* 블록 요소로 만들어 margin-top 적용 가능하게 함 */
@@ -5031,7 +5061,7 @@
 		height: 40px;
 		display: flex;
 		align-items: center;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		font-size: 16px;
 		font-weight: 600;
 		padding: 8px;
@@ -5049,14 +5079,16 @@
 		color: #555;
 	}
 
-	.tour-list-container > div { /* 각 대회 항목 */
+	.tour-list-container > div {
+		/* 각 대회 항목 */
 		margin-bottom: 8px;
 	}
 
-	.tour-list-container .tour-dates { /* 각 대회 항목 내 날짜 */
+	.tour-list-container .tour-dates {
+		/* 각 대회 항목 내 날짜 */
 		display: block; /* 날짜를 새 줄로 */
 		font-size: 14px;
-		color: #7D7D7D;
+		color: #7d7d7d;
 	}
 
 	/* 9. 동의 체크박스 영역 */
@@ -5067,10 +5099,10 @@
 		margin-bottom: 25px;
 		font-size: 12px;
 		font-weight: 600;
-		color: #4B4A48;
+		color: #4b4a48;
 	}
 
-	.agree-check input[type="checkbox"] {
+	.agree-check input[type='checkbox'] {
 		margin-right: 8px; /* 체크박스 오른쪽 여백 */
 		width: 18px; /* 크기 */
 		height: 18px;
@@ -5097,19 +5129,19 @@
 
 	/* 12. 기본 (Primary) 버튼 스타일 */
 	.modal-button.primary {
-		background-color: #085E4B;
+		background-color: #085e4b;
 		color: white;
 	}
 
 	/* 13. 보조 (Secondary) 버튼 스타일 */
 	.modal-button.secondary {
-		color: #7D7D7D;
+		color: #7d7d7d;
 		background-color: white;
 	}
 
 	/* 14. 비활성화된 버튼 스타일 */
 	.modal-button:disabled {
-		background-color: #E4E4E4;
+		background-color: #e4e4e4;
 		color: white;
 	}
 
@@ -5119,7 +5151,7 @@
 
 	/* CustomCheckbox.css */
 
-/* 1. 기본 체크박스 (input)를 시각적으로 숨김 */
+	/* 1. 기본 체크박스 (input)를 시각적으로 숨김 */
 	.hidden-checkbox {
 		position: absolute;
 		opacity: 0;
@@ -5142,15 +5174,14 @@
 		position: relative; /* SVG를 이 label 기준으로 위치시키기 위함 */
 		cursor: pointer;
 		user-select: none;
-		
+
 		/* 텍스트와 아이콘 사이에 간격 + 아이콘 크기만큼의 오른쪽 여백 확보 */
 		padding-right: 26px; /* 아이콘 너비 18px + 아이콘과 텍스트 사이 여백 8px */
-		
+
 		color: #333;
 		font-size: 16px;
 		line-height: 18px; /* 텍스트와 아이콘의 세로 정렬을 위해 아이콘 높이에 맞춤 */
 	}
-
 
 	/* 3. 체크되지 않은 상태의 SVG 아이콘 스타일 */
 	.checkbox-icon-unchecked {
@@ -5158,7 +5189,7 @@
 		right: 0; /* label의 오른쪽 끝에 배치 */
 		top: 50%; /* label 세로 중앙에 배치 */
 		transform: translateY(-50%); /* 정확한 세로 중앙 정렬 */
-		
+
 		width: 18px;
 		height: 18px;
 		display: block; /* 기본적으로 표시 */
@@ -5171,13 +5202,12 @@
 		right: 0; /* label의 오른쪽 끝에 배치 */
 		top: 50%; /* label 세로 중앙에 배치 */
 		transform: translateY(-50%); /* 정확한 세로 중앙 정렬 */
-		
+
 		width: 18px;
 		height: 18px;
 		display: none; /* 기본적으로 숨김 */
 		transition: opacity 0.2s ease-in-out;
 	}
-
 
 	/* 5. input이 체크되었을 때의 스타일 제어 */
 
@@ -5197,11 +5227,11 @@
 	}
 
 	.tour-dates {
-		color: #085E4B !important;
+		color: #085e4b !important;
 	}
 
 	.active {
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		color: black !important;
 	}
 
@@ -5212,7 +5242,7 @@
 		height: 40px;
 		font-size: 16px;
 		font-weight: 600;
-		background-color: #F2F2F2;
+		background-color: #f2f2f2;
 		margin-bottom: 24px;
 	}
 
@@ -5225,41 +5255,41 @@
 		width: 109px;
 		font-size: 13px;
 		font-weight: 600;
-		color: #4B4A48;
+		color: #4b4a48;
 	}
 
 	.progress_bar {
 		width: 100%;
 		height: 1px;
-		background-color: #E4E4E4;
+		background-color: #e4e4e4;
 		margin-top: 20px;
 		margin-bottom: 30px;
 	}
 
-	.progress_bar div:nth-child(1){
+	.progress_bar div:nth-child(1) {
 		position: relative;
 		top: -13px;
 		right: 30.5%;
 	}
 
-	.progress_bar div:nth-child(2){
+	.progress_bar div:nth-child(2) {
 		position: relative;
 		top: -36.5px;
 	}
 
-	.progress_bar div:nth-child(3){
+	.progress_bar div:nth-child(3) {
 		position: relative;
 		top: -60.5px;
 		left: 31.5%;
 	}
 
-	.progress_bar div:nth-child(4){
+	.progress_bar div:nth-child(4) {
 		position: relative;
 		top: -85px;
 		right: 17%;
 	}
 
-	.progress_bar div:nth-child(5){
+	.progress_bar div:nth-child(5) {
 		position: relative;
 		top: -108.5px;
 		left: 16%;
@@ -5269,7 +5299,7 @@
 		display: flex;
 		font-size: 16px;
 		font-weight: 600;
-		color: #4B4A48;
+		color: #4b4a48;
 		margin-bottom: 16px;
 	}
 
@@ -5285,12 +5315,12 @@
 	}
 
 	.tour_selection_complete_button_active {
-		background-color: #085E4B;
+		background-color: #085e4b;
 		color: white;
 	}
 
 	.tour_selection_complete_button_disactive {
-		background-color: #E4E4E4;
+		background-color: #e4e4e4;
 		color: white;
 	}
 
@@ -5303,7 +5333,10 @@
 		font-weight: 600;
 	}
 
-	.contract_wait, .contract_complete, .contract_refuse, .contract_early_termination {
+	.contract_wait,
+	.contract_complete,
+	.contract_refuse,
+	.contract_early_termination {
 		padding-top: 4px;
 		padding-bottom: 4px;
 		padding-right: 8px;
@@ -5313,30 +5346,31 @@
 	}
 
 	.contract_wait {
-		background-color: #1B1B1B;
+		background-color: #1b1b1b;
 	}
 
 	.contract_complete {
-		background-color: #085E4B;
+		background-color: #085e4b;
 	}
 
 	.contract_refuse {
-		background-color: #C9C9C9;
-	} 
+		background-color: #c9c9c9;
+	}
 
 	.contract_early_termination {
-		background-color: #FF5D5D;
+		background-color: #ff5d5d;
 	}
 
 	.waiting_payment {
-		color: #085E4B !important;
+		color: #085e4b !important;
 	}
 
 	.under_review {
-		color: #C5995C !important;
+		color: #c5995c !important;
 	}
 
-	.payment_disabled div, .payment_disabled > div:first-child > div {
-		color: #A0A0A0 !important;
+	.payment_disabled div,
+	.payment_disabled > div:first-child > div {
+		color: #a0a0a0 !important;
 	}
 }

@@ -167,7 +167,7 @@ function APP() {
 						path="/test/ContractManagementDetailView"
 						element={<ContractManagementDetailView />}
 					/>
-					
+
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
