@@ -1,0 +1,70 @@
+@import '../../../public/styles/fonts';
+
+.myInfoWrapper {
+	font-family: Pretendard-Bold;
+	font-style: bold;
+	max-width: 600px;
+	margin: 48px auto 390px auto;
+	padding: 24px 16px;
+}
+
+.myInfoLabel {
+	display: flex;
+	align-items: baseline;
+	margin-bottom: 24px;
+}
+
+.myInfoTitle {
+	font-weight: 600;
+	font-size: 24px;
+	color: #1b1b1b;
+}
+
+.explain {
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 13px;
+	margin-left: 8px;
+	color: #7d7d7d;
+}
+
+.myInfoMenu {
+	display: flex;
+	flex-direction: column;
+	min-width: 520px;
+	gap: 12px;
+}
+
+.infoOption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 15px 12px 15px 12px;
+	cursor: pointer;
+}
+
+.optionTitle {
+	display: flex;
+	align-items: center;
+	flex: 1;
+}
+
+.optionLabel {
+	font-size: 16px;
+	color: #1b1b1b;
+	font-weight: 500;
+	font-family: Pretendard-Bold;
+	line-height: 1.2;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.optionExplain {
+	font-size: 14px;
+	line-height: 1.2;
+	color: #c5995c;
+	margin-left: 8px;
+}

@@ -223,9 +223,9 @@ export const OfferDetailView = ({ API_ENDPOINT, PROFILE_BUCKET, ...props }) => {
 																	src={
 																		!!apply?.user?.profile_type
 																			? PROFILE_BUCKET +
-																			  apply?.user?.id +
-																			  '.' +
-																			  apply?.user
+																				apply?.user?.id +
+																				'.' +
+																				apply?.user
 																					?.profile_type
 																			: `/images/noImg.png`
 																	}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { StateMachineProvider, createStore } from 'little-state-machine'
 import { SpoeumLayout } from './layout'
 import {
@@ -59,33 +59,145 @@ import {
 	CompleteNiceView,
 	PaymentView,
 	OneInquiryDetailView,
+	OnboardDefaultView,
+	JobPostFirstPageView,
+	JobPostSecondPageView,
 } from './pages'
+import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
+import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
+import { FirstTourproSignup } from './pages/signup/FirstSignup/FirstTourproSignup/FirstTourproSignup'
 import { RecruitDetailView } from './pages/recruit/RecruitDetailView'
-import { formInitState, RequireAuth, ScrollToTop } from './utils'
+import { formInitState, RequireAuth, ScrollToTop, useAuthStatus } from './utils'
 import { NiceTestView } from './pages/NiceTestView'
+import SignupVerificationForm from './pages/signup/SignupVerificationForm'
+import CertifyComplete from './pages/signup/CertifyComplete'
+import ChooseMemberType from './pages/signup/ChooseMemberType'
+import OnboardingNext from './pages/onboarding/OnboardingNext'
+import { Home } from './pages/home/Home'
+import { SearchTalent } from './pages/searchtalent/SearchTalent'
+import Landing from './pages/landing/landingPage/Landing'
+import MockCaddie from './pages/offer/MockCaddie'
+import OfferDefaultPage from './pages/offer/OfferDefaultPage'
+import { OfferSecondPage } from './pages/offer/OfferSecondPage'
+import OfferThirdPage from './pages/offer/OfferThirdPage'
+import OfferFourthPage from './pages/offer/OfferFourthPage'
+import CaddieDisplay from './components/CaddieDisplay/CaddieDisplay'
+import { Login } from './pages/auth/Login'
+import { SuggestManagementDefaultView } from './pages/suggestmanagement'
+import { SuggestManagementDetailView } from './pages/suggestmanagement/SuggestManagementDetailView'
+import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
+import { FindCredentials } from './pages/auth/FindCredentials'
+import { MyInfo } from './pages/myinfo/MyInfo'
+import { BasicInfo } from './pages/myinfo/BasicInfo'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
 const BUSINESS_BUCKET = process.env.REACT_APP_S3_BUSINESS_BUCKET
 
+// 인증 체크용 래퍼 컴포넌트
+function PrivateRoute({ children }) {
+	const [auth] = useAuthStatus()
+	const token = localStorage.getItem('token')
+	console.log('auth:', auth)
+	return auth.isAuthentication && token ? children : <Login replace />
+}
+
 // form input state
 createStore(formInitState)
-
+// JaesangKim 주석 추가 1
 function APP() {
 	return (
 		<SpoeumLayout API_ENDPOINT={API_ENDPOINT}>
 			<StateMachineProvider>
 				<ScrollToTop />
 				<Routes>
+					<Route path="/" element={<Landing />} />
+					<Route path="/signup" element={<ChooseMemberType />} />
+					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
+					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
+					<Route
+						path="/onboarding/select-tournament"
+						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route path="/onboarding/contract-info" element={<OnboardingNext />} />
+					<Route
+						path="signup/tour-pro/verification"
+						element={<SignupVerificationForm />}></Route>
+					<Route path="/certify/complete" element={<CertifyComplete />} />
 					<Route
 						path="/nice"
 						element={
 							<NiceTestView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
+					<Route path="/login" element={<Login />} />
+					<Route path="/test/find/credentials" element={<FindCredentials />} />
 
+					<Route
+						path="/home"
+						element={
+							<PrivateRoute>
+								<Home />
+							</PrivateRoute>
+						}
+					/>
+					<Route
+						path="/test/myinfo"
+						element={
+							<PrivateRoute>
+								<MyInfo />
+							</PrivateRoute>
+						}
+					/>
+					<Route
+						path="/test/basicinfo"
+						element={
+							<PrivateRoute>
+								<BasicInfo />
+							</PrivateRoute>
+						}
+					/>
+					<Route
+						path="/search/talent"
+						element={
+							<PrivateRoute>
+								<SearchTalent />
+							</PrivateRoute>
+						}
+					/>
 					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route
+						path="/test/JobPostFirstPageView"
+						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostSecondPageView"
+						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
+					<Route path="/offer/OfferDefaultPage" element={<OfferDefaultPage />} />
+					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
+					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
+					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
+					<Route path="/offer/MockCaddie" element={<MockCaddie />} />
+					<Route
+						path="/test/JobPostThirdPageView"
+						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/JobPostFourthPageView"
+						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
+					/>
+					<Route
+						path="/test/SuggestManagementDefaultView"
+						element={<SuggestManagementDefaultView />}
+					/>
+					<Route
+						path="/test/SuggestManagementDetailView"
+						element={<SuggestManagementDetailView />}
+					/>
+					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
 					<Route
@@ -105,17 +217,17 @@ function APP() {
 						element={<SponsorshipInquiryUpdateView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route path="/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
+					<Route path="/old/login" element={<LoginView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/find-id" element={<FindIdView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route
 						path="/reset-password"
 						element={<ResetPasswordView API_ENDPOINT={API_ENDPOINT} />}
 					/>
 
-					<Route
+					{/* <Route
 						path="/certify/complete"
 						element={<CompleteNiceView CDN_ENDPOINT={CDN_ENDPOINT} />}
-					/>
+					/> */}
 					<Route path="/register" element={<RegisterHomeView />} />
 					<Route
 						path="/register/main"

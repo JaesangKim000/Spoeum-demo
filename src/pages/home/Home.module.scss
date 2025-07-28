@@ -1,0 +1,194 @@
+@import '/public/styles/fonts';
+
+.homeviewWrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 60px;
+	margin-top: 100px;
+	margin-bottom: 100px;
+	width: 520px;
+	height: 100%;
+	line-height: 1.1;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Bold;
+	font-size: 18px;
+	line-height: 100%;
+}
+
+.upperBox {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+}
+
+.boxLabel {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 18px;
+	display: flex;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 18px;
+}
+
+.subtitle {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 13px;
+	color: #7d7d7d;
+	line-height: 1;
+}
+
+.titleBox {
+	display: flex;
+	gap: 9px;
+	align-items: baseline;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 18px;
+	color: #1b1b1b;
+}
+
+.schduleBox {
+	display: flex;
+	flex-direction: column;
+	column-gap: 20px;
+}
+
+.calendarBox {
+	display: flex;
+	flex-direction: row;
+	row-gap: 8px;
+}
+
+.calendar {
+	width: 256px;
+}
+
+.fc-header-toolbar {
+	font-size: 18px !important;
+}
+.fc .fc-theme-bootstrap5 {
+	width: 256px;
+}
+
+.tournamentInfo {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	gap: 12px;
+	padding: 12px 16px;
+	padding-left: 0;
+	border: 1px solid #ddd;
+	border-left: none;
+	border-right: none;
+	align-items: flex-start;
+	background-color: #f9f9f9;
+}
+
+.caddyImg {
+	width: 56px;
+	height: 56px;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.infoContent {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	width: 100%;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 14px;
+	color: #7d7d7d;
+}
+
+.description {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 14px;
+
+	color: #555;
+	padding: none;
+	font-size: 14px;
+}
+
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	font-size: 14px;
+	padding: none;
+}
+.name {
+	font-weight: 700;
+	color: #222;
+}
+
+.contractType,
+.phone {
+	font-family: Pretendard-Regular;
+	font-size: 12px;
+	line-height: 1.2;
+	padding: 6px;
+	background-color: #0000000a;
+	border-radius: 6px;
+	color: #7d7d7d;
+	border: 1px solid #e4e4e4;
+	line-height: 1;
+}
+
+.checkButton {
+	display: flex;
+	justify-content: center;
+	padding: 6px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.2;
+	color: #7d7d7d;
+	background-color: #f9f9f9;
+	vertical-align:middle &:hover {
+		background-color: #f1f1f1;
+		cursor: pointer;
+	}
+}
+.upcomingDate {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 16px;
+	color: #656364;
+}
+.myUpcomingBox {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.upcomingTitle {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.boxLabel {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-size: 18px;
+	color: #1b1b1b;
+}
+
+.setting {
+	font-size: 13px;
+	color: gray;
+	cursor: pointer;
+}

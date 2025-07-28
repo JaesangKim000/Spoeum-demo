@@ -1,0 +1,156 @@
+import React from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { DEFAULT_USER_SESSION_COOKIE_NAME, removeCookie, useAuthStatus } from '../utils'
+import { UserCircleIcon, DocumentCheckIcon } from '@heroicons/react/24/solid'
+import {
+	HomeIcon,
+	ClipboardIcon,
+	EnvelopeIcon,
+	CurrencyDollarIcon,
+} from '@heroicons/react/20/solid'
+import { BellIcon } from '@heroicons/react/24/outline'
+import { navigateWithSession } from '../utils/navigateWithSession'
+import { sessionData } from '../utils/sessionData'
+import styles from './layout.module.scss'
+import { navigateWithLocal } from '../utils/navigateWithLocal'
+export const MainSidebar = ({ ...props }) => {
+	const [auth, onChangeAuth, handleLogout] = useAuthStatus()
+	const token = localStorage.getItem('token')
+	const BASE_URL = process.env.REACT_APP_CDN_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+	const navigate = useNavigate()
+	const { pathname } = useLocation()
+	const userName = auth.user?.name
+	const [proUser, setProUser] = useState(null)
+	const [loading, setLoading] = useState(true)
+
+	useEffect(() => {
+		if (!userName) return
+		const loadUserInfo = async () => {
+			try {
+				setLoading(true)
+				const response = await axios.get(
+					`${API_ENDPOINT}/users/user/pro/search/${userName}`,
+				)
+				const userInfo = response.data[0]
+				console.log('user:', userInfo)
+				setProUser(userInfo)
+				console.log('proUser:', proUser)
+			} catch (err) {
+				console.log('error: ', err)
+			} finally {
+				setLoading(false)
+			}
+		}
+		loadUserInfo()
+	}, [])
+
+	if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
+		return null
+	}
+	if (loading) return null
+	return (
+		<div className={styles.sidebar}>
+			<div className={styles.profileBox}>
+				<div className={styles.profileInfo}>
+					<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
+					<span className={styles.user}>
+						<div className={styles.userType}>
+							{proUser.user_type === 'tourPro' ? '투어프로' : ''} /{' '}
+							{proUser.user_tour_pro.tour_type}
+						</div>
+						<div className={styles.userName}>{proUser.name}</div>
+					</span>
+				</div>
+				<div className={styles.switchBox}>
+					<span
+						className={styles.switchLeft}
+						onClick={() => {
+							navigateWithSession(
+								navigate,
+								'sessionData',
+								sessionData,
+								'/test/myinfo',
+							)
+						}}>
+						<UserCircleIcon
+							style={{ width: '18px', height: '18px', color: '4B4A48' }}
+						/>
+						<span>내정보</span>
+					</span>
+					<span
+						className={styles.switchRight}
+						onClick={() => {
+							navigateWithSession(
+								navigate,
+								'sessionData',
+								sessionData,
+								'/test/myinfo',
+							)
+						}}>
+						<BellIcon style={{ width: '18px', height: '18px', color: '4B4A48' }} />
+						<span>알림</span>
+					</span>
+				</div>
+			</div>
+			<div className={styles.menuBox}>
+				<div
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<HomeIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
+					<span>홈</span>
+				</div>
+				<span
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<ClipboardIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
+					<span>공고관리</span>
+				</span>
+				<span
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<EnvelopeIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
+					<span>제안관리</span>
+				</span>
+				<span
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<DocumentCheckIcon
+						style={{ width: '18px', height: '18px', color: '#4B4A48' }}
+					/>
+					<span>계약관리</span>
+				</span>
+				<span
+					className={styles.option}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+					}>
+					<CurrencyDollarIcon
+						style={{ width: '18px', height: '18px', color: '#4B4A48' }}
+					/>
+					<span>정산관리</span>
+				</span>
+			</div>
+			<div className={styles.underBox}>
+				<span
+					className={styles.btnGrayBorder}
+					onClick={() => {
+						handleLogout()
+					}}>
+					로그아웃
+				</span>
+				<span className={styles.btnGrayBorder2}>채용공고</span>
+			</div>
+		</div>
+	)
+}

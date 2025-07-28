@@ -1,0 +1,46 @@
+.calendar-box {
+	display: flex;
+	flex-direction: row;
+	row-gap: 8px;
+	.calendar {
+		width: 256px;
+		.fc .fc-theme-bootstrap5 {
+			width: 256px;
+		}
+	}
+	.fc-header-toolbar {
+		font-size: 18px !important;
+	}
+}
+
+.fc-toolbar-title {
+	font-size: 16px !important;
+}
+
+.calendar {
+	width: 256px;
+}
+
+.fc .fc-theme-bootstrap5 {
+	width: 256px;
+}
+
+.fc-header-toolbar {
+	font-size: 18px !important;
+}
+.fc-header-toolbar.fc-header-toolbar {
+	padding-bottom: 6px !important;
+	margin-bottom: 4px !important;
+}
+.fc-header-toolbar.fc-toolbar {
+	font-size: 10px;
+}
+.fc-col-header-cell-cushion {
+	font-size: 12px !important;
+}
+.fc .fc-daygrid-day-number {
+	font-size: 16px !important;
+}
+.fc .fc-daygrid-day-top {
+	justify-content: center;
+}
