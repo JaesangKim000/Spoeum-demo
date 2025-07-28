@@ -51,6 +51,9 @@ export const MainSidebar = ({ ...props }) => {
 		return null
 	}
 	if (loading) return null
+	if (pathname.includes('/onboarding')) {
+		return null
+	}
 	return (
 		<div className={styles.sidebar}>
 			<div className={styles.profileBox}>
