@@ -304,7 +304,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.target_user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
@@ -629,7 +630,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					</div>
 				)}
 
-				{currentItems.length > 0 ? (
+				{currentItems.filter((item) => item.offer.contract_status !== 'CONTRACT_PROPOSED')
+					.length > 0 ? (
 					currentItems.map((item) => {
 						if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
 							return null
