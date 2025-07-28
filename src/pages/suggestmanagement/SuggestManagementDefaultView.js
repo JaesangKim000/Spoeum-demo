@@ -320,7 +320,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
