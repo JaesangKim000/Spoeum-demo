@@ -34,6 +34,7 @@ export const TourSectionForContract = ({
 	onNoToursAvailable,
 	year,
 	isOverseasIncluded,
+	previousSelectedTours = [],
 }) => {
 	const [tourList, setTourList] = useState([])
 	const [selectedTourIds, setSelectedTourIds] = useState([])
@@ -182,6 +183,12 @@ export const TourSectionForContract = ({
 			onSelectedToursChange(newSelectedTourIds)
 		}
 	}
+
+	useEffect(() => {
+		if (previousSelectedTours && previousSelectedTours.length > 0) {
+			setSelectedTourIds(previousSelectedTours)
+		}
+	}, [previousSelectedTours])
 
 	useEffect(() => {
 		setSelectedTourCount(selectedTourIds.length)

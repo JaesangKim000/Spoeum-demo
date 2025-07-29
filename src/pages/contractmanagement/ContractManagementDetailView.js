@@ -3,6 +3,7 @@ import axios from 'axios'
 import { useAuthStatus } from '../../utils'
 import { Link, useNavigate } from 'react-router-dom'
 import { TourSectionForContract } from '../../components/TourSectionForContract'
+import styles from './ContractManagementDetailView.module.scss'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
 const token = JSON.parse(localStorage.getItem('token'))
@@ -61,7 +62,9 @@ const ContractManagementDetailView = ({ ...props }) => {
 	const [areaType, setAreaType] = useState('domestic')
 	const [isModalOpen, setIsModalOpen] = useState(false)
 	const [isTourSelectionModalOpen, setIsTourSelectionModalOpen] = useState(false)
+	const [tourSelectConfirmModalOpen, setTourSelectConfirmModalOpen] = useState(false)
 	const navigate = useNavigate()
+	const [savedTours, setSavedTours] = useState([])
 
 	const handleAreaType = (areaType) => {
 		setAreaType(areaType)
@@ -498,10 +501,44 @@ const ContractManagementDetailView = ({ ...props }) => {
 						selectOnlyOne={false}
 						onSelectedToursChange={handleSelectedToursFromChild}
 						onNoToursAvailable={handleNoToursAvailable}
+						previousSelectedTours={savedTours}
 						isOverseasIncluded={isOverseasIncluded}></TourSectionForContract>
+					{tourSelectConfirmModalOpen && (
+						<div className={styles.confirmModalContainer}>
+							<span className={styles.confirmMain}>
+								선택한 대회로 확정하시겠어요?
+							</span>
+							<span className={styles.confirmSub}>
+								대회를 한번 지정한 이후에는 수정이 불가능해요.
+							</span>
+							<span className={styles.confirmSub}>이대로 대회를 확정하시겠어요?</span>
+							<div className={styles.buttons}>
+								<button
+									className={styles.cancel}
+									onClick={() => {
+										setSavedTours([])
+										setTourSelectConfirmModalOpen(false)
+									}}>
+									취소
+								</button>
+								<button
+									className={styles.confirm}
+									onClick={() => {
+										handleChangeTourIds(savedTours)
+										setTourSelectConfirmModalOpen(false)
+									}}>
+									확정하기
+								</button>
+							</div>
+						</div>
+					)}
 					<div
 						className={`tour_selection_complete_button ${toursCheckedByChild.length !== 0 ? 'tour_selection_complete_button_active' : 'tour_selection_complete_button_disactive'}`}
-						onClick={() => handleChangeTourIds(toursCheckedByChild)}>
+						// onClick={() => handleChangeTourIds(toursCheckedByChild)}>
+						onClick={() => {
+							setSavedTours(toursCheckedByChild)
+							setTourSelectConfirmModalOpen(true)
+						}}>
 						완료
 					</div>
 					<div className="tour_selection_close_button" onClick={onClose}>
