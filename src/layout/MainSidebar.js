@@ -46,22 +46,21 @@ export const MainSidebar = ({ ...props }) => {
 		}
 		loadUserInfo()
 	}, [])
-
 	if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
 		return null
 	}
-	if (loading) return null
 	if (pathname.includes('/onboarding')) {
 		return null
 	}
-	return (
+	return loading ? null : (
 		<div className={styles.sidebar}>
 			<div className={styles.profileBox}>
 				<div className={styles.profileInfo}>
 					<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
 					<span className={styles.user}>
 						<div className={styles.userType}>
-							{proUser.user_type === 'tourPro' ? '투어프로' : ''} /{' '}
+							{auth.user?.userType === 'tourPro' ? '투어프로' : ''} /{' '}
+							{console.log('proUser:', proUser)}
 							{proUser.user_tour_pro.tour_type}
 						</div>
 						<div className={styles.userName}>{proUser.name}</div>

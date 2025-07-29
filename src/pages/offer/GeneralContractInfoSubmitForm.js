@@ -36,34 +36,37 @@ const GeneralContractInfoSubmitForm = forwardRef(
 			let previousData
 			if (isReNegotiation) {
 				previousData = JSON.parse(
-					sessionStorage.getItem('dataForReNegotiation'),
-				).termContract
+					sessionStorage?.getItem('dataForReNegotiation'),
+				)?.termContract
 				console.log('previousData: ', previousData)
 			}
 			if (previousData) {
 				const parsedData = previousData
 				console.log('parsedData: ', parsedData)
-				setValue('general.applyTax', parsedData.isSalaryTaxIncluded ? 'include' : 'exclude')
+				setValue(
+					'general.applyTax',
+					parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
+				)
 				setValue(
 					'general.payPeriod',
-					parsedData.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+					parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
 				)
-				setValue('general.periodSalary', formatNumber(parsedData.salaryAmountForPeriod))
-				setValue('general.sponsorCap', parsedData.wearSponsoredHat)
-				setValue('general.overseasTour', parsedData.isOverseasIncluded)
+				setValue('general.periodSalary', formatNumber(parsedData?.salaryAmountForPeriod))
+				setValue('general.sponsorCap', parsedData?.wearSponsoredHat)
+				setValue('general.overseasTour', parsedData?.isOverseasIncluded)
 				// setValue(
 				// 	'domestic.jejudoSupport',
 				// 	formatNumber(parsedData.expenseReimbursementJeju),
 				// )
-				setValue('general.overseasSupport', parsedData.expenseReimbursement)
+				setValue('general.overseasSupport', parsedData?.expenseReimbursement)
 				// 드롭다운 선택 상태 업데이트
-				if (parsedData.expenseReimbursement !== undefined) {
+				if (parsedData?.expenseReimbursement !== undefined) {
 					setIsDropdownItemSelected(true)
 				}
 
 				setValue(
 					'general.incentiveSettings',
-					parsedData.incentives
+					parsedData?.incentives
 						.sort((a, b) => a.startRank - b.startRank)
 						.map((setting, index) => {
 							return {
@@ -76,7 +79,7 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				)
 				setValue(
 					'general.incentiveTaxOption',
-					parsedData.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
+					parsedData?.prizeType === 'displayed' ? 'amountDisplayed' : 'amountReceived',
 				)
 
 				console.log('폼 필드 업데이트 완료')
@@ -158,7 +161,13 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
 
 			onValidationChange && onValidationChange('general', isValid)
-		}, [formState.isValid, incentiveSettings, isOverseasTour, isDropdownItemSelected])
+		}, [
+			formState.isValid,
+			incentiveSettings,
+			isOverseasTour,
+			isDropdownItemSelected,
+			onValidationChange,
+		])
 
 		// 가격 입력 처리 함수
 		const handlePriceInputChange = (e, fieldOnChange) => {

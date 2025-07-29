@@ -288,7 +288,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			}
 		}
 
-		fetchContractsAndTours() // 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
+		fetchContractsAndTours()
+		console.log('contracts:', contracts)
+		// 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
 	}, [auth.user?.id]) // auth.user?.id가 변경될 때마다 재실행
 
 	// 카운트 계산 로직을 별도의 useEffect 또는 useCallback으로 분리 (선택 사항이지만 명확성을 위해)
@@ -304,7 +306,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.target_user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
@@ -320,7 +323,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
@@ -332,13 +336,15 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 		const pastFiltered = contracts.filter(
 			(item) =>
-				(item.offer &&
-					(item.offer.user_id === auth.user.id ||
-						item.offer.target_user_id === auth.user.id) &&
-					item.offer.contract_status === 'REJECTED') ||
-				item.offer.contract_status === 'REJECT' ||
-				item.offer.contract_status === 'OUTDATED',
+				item.offer &&
+				(item.offer.user_id === auth.user.id ||
+					item.offer.target_user_id === auth.user.id) &&
+				(item.offer.contract_status === 'REJECTED' ||
+					item.offer.contract_status === 'REJECT' ||
+					item.offer.contract_status === 'OUTDATED'),
 		)
+		console.log('auth.user.id:', auth.user.id)
+		console.log('pastFiltered:', pastFiltered)
 		setpastAllCount(pastFiltered.length)
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
 
@@ -628,7 +634,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					</div>
 				)}
 
-				{currentItems.length > 0 ? (
+				{currentItems.filter((item) => item.offer.contract_status !== 'CONTRACT_PROPOSED')
+					.length > 0 ? (
 					currentItems.map((item) => {
 						if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
 							return null
@@ -705,7 +712,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													)}
 													{item.offer.contract_status ===
 														'PROCEEDING' && <div>협상 중</div>}
-													{item.offer.contract_status === 'REFUSE' && (
+													{item.offer.contract_status === 'REJECT' && (
+														<div>거절한 제안</div>
+													)}
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
@@ -977,7 +987,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													)}
 													{item.offer.contract_status ===
 														'PROCEEDING' && <div>협상 중</div>}
-													{item.offer.contract_status === 'REFUSE' && (
+													{item.offer.contract_status === 'REJECT' &&
+													item.offer.user_id === auth.user.id ? (
+														<div className="refused">거절된 제안</div>
+													) : (
+														<div>거절한 제안</div>
+													)}
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
@@ -1245,7 +1261,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 											<div className="contract-item-header-back">
 												<div>
-													{item.offer.contract_status === 'REFUSE' && (
+													{item.offer.contract_status === 'REJECT' &&
+													item.offer.user_id === auth.user.id ? (
+														<div className="refused">거절된 제안</div>
+													) : (
+														<div>거절한 제안</div>
+													)}
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (

@@ -308,6 +308,29 @@ const OfferHistoryItem = ({ data, haveToIndicateChanges = true }) => {
 								</div>
 							</div>
 							<div
+								className={`${styles.expenseReimbursementJejuContainer} ${
+									(haveToIndicateChanges &&
+										data?.changedFields?.includes(
+											'domesticContract.expenseReimbursementJeju',
+										)) ||
+									data?.changedFields?.includes(
+										'domesticContract.jejuTournamentParticipation',
+									)
+										? styles.changedField
+										: ''
+								}`}>
+								<div className={styles.expenseReimbursementJejuLabel}>
+									제주 대회 지원금
+								</div>
+								<div className={styles.expenseReimbursementJejuContent}>
+									{data?.domesticContract.expenseReimbursementJeju === 0
+										? '미지원'
+										: formatNumber(
+												data?.domesticContract.expenseReimbursementJeju,
+											) + ' 원'}
+								</div>
+							</div>
+							<div
 								className={`${styles.wearSponserHatContainer} ${
 									haveToIndicateChanges &&
 									data?.changedFields?.includes(
@@ -439,6 +462,26 @@ const OfferHistoryItem = ({ data, haveToIndicateChanges = true }) => {
 								</div>
 							</div>
 							<div
+								className={`${styles.expenseReimbursementContainer} ${
+									haveToIndicateChanges &&
+									data?.changedFields?.includes(
+										'overseasContract.expenseReimbursement',
+									)
+										? styles.changedField
+										: ''
+								}`}>
+								<div className={styles.expenseReimbursementLabel}>
+									해외 대회 지원금
+								</div>
+								<div className={styles.expenseReimbursementContent}>
+									{data?.overseasContract.expenseReimbursement === 0
+										? '미지원'
+										: formatNumber(
+												data?.overseasContract.expenseReimbursement,
+											) + ' %'}
+								</div>
+							</div>
+							<div
 								className={`${styles.wearSponserHatContainer} ${
 									haveToIndicateChanges &&
 									data?.changedFields?.includes(
@@ -562,6 +605,20 @@ const OfferHistoryItem = ({ data, haveToIndicateChanges = true }) => {
 						</div>
 					</div>
 					<div
+						className={`${styles.expenseReimbursementContainer} ${
+							haveToIndicateChanges &&
+							data?.changedFields?.includes('overseasContract.expenseReimbursement')
+								? styles.changedField
+								: ''
+						}`}>
+						<div className={styles.expenseReimbursementLabel}>해외 대회 지원금</div>
+						<div className={styles.expenseReimbursementContent}>
+							{data?.overseasContract.expenseReimbursement === 0
+								? '미지원'
+								: formatNumber(data?.overseasContract.expenseReimbursement) + ' %'}
+						</div>
+					</div>
+					<div
 						className={`${styles.wearSponserHatContainer} ${
 							haveToIndicateChanges &&
 							data?.changedFields?.includes('overseasContract.wearSponsoredHat')
@@ -675,6 +732,26 @@ const OfferHistoryItem = ({ data, haveToIndicateChanges = true }) => {
 									)
 								},
 							)}
+						</div>
+					</div>
+					<div
+						className={`${styles.expenseReimbursementJejuContainer} ${
+							(haveToIndicateChanges &&
+								data?.changedFields?.includes(
+									'domesticContract.expenseReimbursementJeju',
+								)) ||
+							data?.changedFields?.includes(
+								'domesticContract.jejuTournamentParticipation',
+							)
+								? styles.changedField
+								: ''
+						}`}>
+						<div className={styles.expenseReimbursementJejuLabel}>제주 대회 지원금</div>
+						<div className={styles.expenseReimbursementJejuContent}>
+							{data?.domesticContract.expenseReimbursementJeju === 0
+								? '미지원'
+								: formatNumber(data?.domesticContract.expenseReimbursementJeju) +
+									' 원'}
 						</div>
 					</div>
 					<div

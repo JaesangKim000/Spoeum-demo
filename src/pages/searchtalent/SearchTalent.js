@@ -10,15 +10,15 @@ import { ToggleCaddieOnly } from './components/ToggleCaddieOnly'
 import { HandThumbUpIcon } from '@heroicons/react/20/solid'
 import caddieData from '../../components/CaddieDisplay/CaddieData.json'
 import { NoCaddieFound } from './components/NoCaddieFound'
+import CaddieLoading from './components/CaddieLoading'
 
 export const SearchTalent = () => {
-	const [caddieList, setCaddieList] = useState([])
 	const [auth, onChangeAuth] = useAuthStatus()
 	const userId = auth.user?.id
 	const [keyword, setKeyword] = useState('')
-	const [onlyCaddie, setOnlyCaddie] = useState(false)
-	const toggleOnlyCaddie = () => {
-		setOnlyCaddie(!onlyCaddie)
+	const [onlyTourCaddie, setOnlyTourCaddie] = useState(false)
+	const toggleOnlyTourCaddie = () => {
+		setOnlyTourCaddie(!onlyTourCaddie)
 	}
 	const userName = auth.user?.name
 	const [caddieData, setCaddieData] = useState([])
@@ -30,24 +30,27 @@ export const SearchTalent = () => {
 				setLoading(true)
 				const tours = await fetchTours() //전체 투어와 프로가 선택한 대회를 불러오는 함수
 				const selectedTours = await fetchSelectedTours(userId)
+				const selectedTourIds = selectedTours.map((tour) => tour.id)
+				console.log('selectedTourIds:', selectedTourIds)
+
 				if (tours.length === 0 || selectedTours.length === 0) {
-					const list = await fetchCaddieList({ keyword, onlyCaddie })
-					console.log('list: ', list)
+					console.log('정말 하나도 없다고?')
+					const list = await fetchCaddieList({ keyword, onlyTourCaddie })
 					if (Array.isArray(list) && list.length > 0) {
 						setCaddieData(list)
 						console.log('caddieData:', caddieData)
 					}
 				} else {
-					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?
+					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?)
 					const isTourSelected = true
 					const list = await fetchCaddieList({
 						keyword,
-						onlyCaddie,
+						onlyTourCaddie,
 						isTourSelected,
 						userId,
+						selectedTourIds,
 					})
-
-					if (Array.isArray(list) && list.length > 0) {
+					if (Array.isArray(list)) {
 						setCaddieData(list)
 					}
 				}
@@ -58,7 +61,7 @@ export const SearchTalent = () => {
 			}
 		}
 		loadCaddieList()
-	}, [keyword, onlyCaddie])
+	}, [keyword, onlyTourCaddie, userId])
 
 	return (
 		<div className={styles.searchWrapper}>
@@ -72,8 +75,8 @@ export const SearchTalent = () => {
 						<span> {userName}님께 추천드리는 인재 </span>
 					</span>
 					<ToggleCaddieOnly
-						isOn={onlyCaddie}
-						onToggle={toggleOnlyCaddie}
+						isOn={onlyTourCaddie}
+						onToggle={toggleOnlyTourCaddie}
 						label="투어캐디만"
 					/>
 				</div>
@@ -83,10 +86,12 @@ export const SearchTalent = () => {
 			))}
 			*/}
 				<div className={styles.caddieContainer}>
-					{Array.isArray(caddieData) && caddieData.length > 0 ? (
+					{loading ? (
+						<CaddieLoading count={5} />
+					) : caddieData.length > 0 ? (
 						caddieData.map((caddie, index) => (
 							<div key={index}>
-								{caddie.user_preferred_contract?.[0] !== null && (
+								{caddie?.user_preferred_contract?.[0] != null && (
 									<CaddieDisplay caddie={caddie} />
 								)}
 							</div>
@@ -94,14 +99,6 @@ export const SearchTalent = () => {
 					) : (
 						<NoCaddieFound />
 					)}
-					{/*
-					{caddieList.length > 0 ? (
-						caddieList.map((caddie) => {
-							return <CaddieDisplay caddie={caddie} />
-						})
-					) : (
-						<NoCaddieFound />
-					)}*/}
 				</div>
 			</div>
 		</div>
