@@ -89,6 +89,7 @@ import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
 import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
+import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -166,6 +167,10 @@ function APP() {
 					<Route
 						path="/test/ContractManagementDetailView"
 						element={<ContractManagementDetailView />}
+					/>
+					<Route
+						path="/test/PaymentManageDefaultPage"
+						element={<PaymentManageDefaultPage />}
 					/>
 
 					<Route path="/about" element={<AboutView />} />
