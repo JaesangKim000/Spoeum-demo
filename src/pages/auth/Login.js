@@ -33,7 +33,12 @@ export const Login = () => {
 			})
 			console.log('response:', response)
 			const { token, user } = response.data || {}
-			if (token && user) {
+			if (!response) {
+				setError('root.server', {
+					type: 'server',
+					message: '계정 혹은 비밀번호가 일치하지 않아요',
+				})
+			} else if (token && user) {
 				if (user.userType === 'tourPro') {
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
