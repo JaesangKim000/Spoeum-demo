@@ -229,7 +229,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						tourList: contractData.tour,
 						tourLength: item.tour.length,
 						offerHistory: history,
-						isFirstOffer: history.length === 0,
+						isFirstOffer: history.length === 1,
 					}
 				})
 
@@ -729,21 +729,25 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 												<div>
 													{item.offer.contract_status === 'PRE' && (
-														<div>대기 중</div>
+														<div className={styles.status}>대기 중</div>
 													)}
 													{item.offer.contract_status ===
-														'PROCEEDING' && <div>협상 중</div>}
+														'PROCEEDING' && (
+														<div className={styles.status}>협상 중</div>
+													)}
 													{item.offer.contract_status === 'REJECT' && (
-														<div>거절한 제안</div>
+														<div className={styles.status}>
+															거절한 제안
+														</div>
 													)}
 													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'ACCEPT' && (
-														<div>수락됨</div>
+														<div className={styles.status}>수락됨</div>
 													)}
 												</div>
 												{selectedTab !== 'past' && (
@@ -1012,10 +1016,12 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 												<div>
 													{item.offer.contract_status === 'PRE' && (
-														<div>대기 중</div>
+														<div className={styles.status}>대기 중</div>
 													)}
 													{item.offer.contract_status ===
-														'PROCEEDING' && <div>협상 중</div>}
+														'PROCEEDING' && (
+														<div className={styles.status}>협상 중</div>
+													)}
 													{item.offer.contract_status === 'REJECT' &&
 														item.offer.user_id === auth.user.id && (
 															<div className="refused">
@@ -1023,16 +1029,18 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															</div>
 														)}
 													{item.offer.contract_status === 'REJECT' && (
-														<div>거절한 제안</div>
+														<div className={styles.status}>
+															거절한 제안
+														</div>
 													)}
 													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'ACCEPT' && (
-														<div>수락됨</div>
+														<div className={styles.status}>수락됨</div>
 													)}
 												</div>
 												{selectedTab !== 'past' && (
@@ -1302,22 +1310,26 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 												<div>
 													{item.offer.contract_status === 'REJECT' &&
-														item.offer.user_id === auth.user.id && (
+														(item.offer.user_id === auth.user.id ? (
 															<div className="refused">
 																거절된 제안
 															</div>
-														)}
-													{item.offer.contract_status === 'REJECT' && (
-														<div>거절한 제안</div>
-													)}
+														) : (
+															<div className={styles.status}>
+																거절한 제안
+															</div>
+														))}
+
 													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'OUTDATED' && (
-														<div>기간 만료</div>
+														<div className={styles.status}>
+															기간 만료
+														</div>
 													)}
 												</div>
 												<div onClick={() => handleSvgClick(item.offer.id)}>
