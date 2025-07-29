@@ -33,6 +33,7 @@ export const Login = () => {
 			})
 			console.log('response:', response)
 			const { token, user } = response.data || {}
+			const userName = auth.user?.name
 			if (!response) {
 				setError('root.server', {
 					type: 'server',
@@ -40,9 +41,48 @@ export const Login = () => {
 				})
 			} else if (token && user) {
 				if (user.userType === 'tourPro') {
+					/* 가입대기 여부 확인 keyword로 검색시 승인된 사용자들만 로그인 하게끔*/
+					try {
+						const profRes = await axios.get(
+							`${BASE_URL}/users/user/pro/search/${userName}`,
+						)
+						if (!profRes.data || profRes.data.length === 0) {
+							setError('root.server', {
+								type: 'server',
+								message: '가입 대기 중인 상태에요.',
+							})
+							return
+						}
+					} catch (profileErr) {
+						setError('root.server', {
+							type: 'server',
+							message: '계정 정보 조회 중 오류가 발생했어요.',
+						})
+						return
+					}
+
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
 				} else if (user.userType === 'tourCaddie') {
+					/* 가입대기 여부 확인 keyword로 검색시 승인된 사용자들만 로그인 하게끔*/
+					try {
+						const profRes = await axios.get(
+							`${BASE_URL}/users/user/caddie/search/${userName}`,
+						)
+						if (!profRes.data || profRes.data.length === 0) {
+							setError('root.server', {
+								type: 'server',
+								message: '가입 대기 중인 상태에요.',
+							})
+							return
+						}
+					} catch (profileErr) {
+						setError('root.server', {
+							type: 'server',
+							message: '계정 정보 조회 중 오류가 발생했어요.',
+						})
+						return
+					}
 					navigateWithLocal(navigate, 'token', token, '/')
 					onChangeAuth(JSON.stringify(user))
 					console.log('auth:', auth)
