@@ -10,7 +10,10 @@ import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
 
 const DomesticContractInfoSubmitForm = forwardRef(
-	({ onValidationChange, isReNegotiation = false }, ref) => {
+	(
+		{ onValidationChange, isReNegotiation = false, hasDomesticPreferredContract = false },
+		ref,
+	) => {
 		// 숫자 포맷팅 함수
 		const formatNumber = (value) => {
 			if (!value) return ''
@@ -35,7 +38,9 @@ const DomesticContractInfoSubmitForm = forwardRef(
 
 		// 이전 데이터 로드 - useEffect로 한 번만 실행
 		useEffect(() => {
+			console.log('hasDomesticPreferredContract: ', hasDomesticPreferredContract)
 			console.log('isReNegotiation: ', isReNegotiation)
+
 			let parsedData
 			try {
 				let previousData
@@ -43,75 +48,67 @@ const DomesticContractInfoSubmitForm = forwardRef(
 					previousData = JSON.parse(
 						sessionStorage?.getItem('dataForReNegotiation'),
 					)?.domesticContract
-					console.log('previousData: ', previousData)
 					parsedData = previousData
 				} else {
-					console.log('선호계약 가져오기')
 					previousData = sessionStorage?.getItem('DomesticContractPreviousData')
 					parsedData = JSON.parse(previousData)
 				}
 				if (parsedData) {
 					console.log('국내 계약 이전 데이터 로드:', parsedData)
-					console.log('parsedData.type: ', parsedData.type)
-					console.log('parsedData.isSalaryTaxIncluded: ', parsedData.isSalaryTaxIncluded)
-					console.log('parsedData.payrollCycles: ', parsedData.payrollCycles)
-					console.log(
-						'parsedData.weeklySalaryCutThrough: ',
-						parsedData.weeklySalaryCutThrough,
-					)
-					console.log('parsedData.weeklySalaryCutFail: ', parsedData.weeklySalaryCutFail)
-					console.log('parsedData.wearSponsoredHat: ', parsedData.wearSponsoredHat)
-					console.log(
-						'parsedData.jejuTournamentParticipation: ',
-						parsedData.jejuTournamentParticipation,
-					)
-					console.log(
-						'parsedData.expenseReimbursementJeju: ',
-						parsedData.expenseReimbursementJeju,
-					)
-					// 각 필드를 개별적으로 업데이트
-					setValue(
-						'domestic.applyTax',
-						parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
-					)
-					setValue(
-						'domestic.payPeriod',
-						parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
-					)
-					setValue('domestic.cutPass', formatNumber(parsedData?.weeklySalaryCutThrough))
-					setValue('domestic.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
-					setValue('domestic.sponsorCap', parsedData?.wearSponsoredHat)
-					setValue('domestic.isTourJejudo', parsedData?.jejuTournamentParticipation)
-					setValue(
-						'domestic.jejudoSupport',
-						formatNumber(parsedData?.expenseReimbursementJeju),
-					)
-					setValue(
-						'domestic.incentiveSettings',
-						parsedData?.incentives
-							.sort((a, b) => a.startRank - b.startRank)
-							.map((setting, index) => {
-								return {
-									id: index + 1,
-									start: setting.startRank,
-									percentage: setting.percentage,
-									end: setting.endRank === 0 ? 'CUT' : setting.endRank,
-								}
-							}),
-					)
-					setValue(
-						'domestic.incentiveTaxOption',
-						parsedData?.prizeType === 'displayed'
-							? 'amountDisplayed'
-							: 'amountReceived',
-					)
 
-					console.log('폼 필드 업데이트 완료')
+					// hasDomesticPreferredContract가 true일 때만 setValue 실행
+					if (hasDomesticPreferredContract) {
+						// 각 필드를 개별적으로 업데이트
+						setValue(
+							'domestic.applyTax',
+							parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
+						)
+						setValue(
+							'domestic.payPeriod',
+							parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+						)
+						setValue(
+							'domestic.cutPass',
+							formatNumber(parsedData?.weeklySalaryCutThrough),
+						)
+						setValue('domestic.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
+						setValue('domestic.sponsorCap', parsedData?.wearSponsoredHat)
+						setValue('domestic.isTourJejudo', parsedData?.jejuTournamentParticipation)
+						setValue(
+							'domestic.jejudoSupport',
+							formatNumber(parsedData?.expenseReimbursementJeju),
+						)
+						setValue(
+							'domestic.incentiveSettings',
+							parsedData?.incentives
+								.sort((a, b) => a.startRank - b.startRank)
+								.map((setting, index) => {
+									return {
+										id: index + 1,
+										start: setting.startRank,
+										percentage: setting.percentage,
+										end: setting.endRank === 0 ? 'CUT' : setting.endRank,
+									}
+								}),
+						)
+						setValue(
+							'domestic.incentiveTaxOption',
+							parsedData?.prizeType === 'displayed'
+								? 'amountDisplayed'
+								: 'amountReceived',
+						)
+
+						console.log('폼 필드 업데이트 완료')
+					} else {
+						console.log(
+							'hasDomesticPreferredContract가 false이므로 폼 필드 업데이트하지 않음',
+						)
+					}
 				}
 			} catch (error) {
 				console.error('이전 데이터 로드 실패:', error)
 			}
-		}, [setValue])
+		}, [setValue, isReNegotiation, hasDomesticPreferredContract])
 
 		// 토글 옵션들
 		const applyTaxOption = [
@@ -150,7 +147,7 @@ const DomesticContractInfoSubmitForm = forwardRef(
 					(isTourJejudo === true && jejudoSupport && jejudoSupport.trim() !== ''))
 
 			onValidationChange && onValidationChange('domestic', isValid)
-		}, [formState.isValid, incentiveSettings, isTourJejudo, jejudoSupport])
+		}, [formState.isValid, incentiveSettings, isTourJejudo, jejudoSupport, onValidationChange])
 
 		// 가격 입력 처리 함수
 		const handlePriceInputChange = (e, fieldOnChange) => {

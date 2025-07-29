@@ -10,7 +10,10 @@ import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
 
 const OverseasContractInfoSubmitForm = forwardRef(
-	({ onValidationChange, isReNegotiation = false }, ref) => {
+	(
+		{ onValidationChange, isReNegotiation = false, hasOverSeasPreferredContract = false },
+		ref,
+	) => {
 		// 숫자 포맷팅 함수
 		const formatNumber = (value) => {
 			if (!value) return ''
@@ -37,6 +40,7 @@ const OverseasContractInfoSubmitForm = forwardRef(
 		// 이전 데이터 로드 - useEffect로 한 번만 실행
 		useEffect(() => {
 			console.log('isReNegotiation: ', isReNegotiation)
+			console.log('hasOverSeasPreferredContract: ', hasOverSeasPreferredContract)
 			let parsedData
 			try {
 				let previousData
@@ -52,50 +56,60 @@ const OverseasContractInfoSubmitForm = forwardRef(
 				if (parsedData) {
 					console.log('해외 계약 이전 데이터 로드:', parsedData)
 
-					// 각 필드를 개별적으로 업데이트
-					setValue(
-						'overseas.applyTax',
-						parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
-					)
-					setValue(
-						'overseas.payPeriod',
-						parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
-					)
-					setValue('overseas.cutPass', formatNumber(parsedData?.weeklySalaryCutThrough))
-					setValue('overseas.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
-					setValue('overseas.sponsorCap', parsedData?.wearSponsoredHat)
-					setValue('overseas.overseasTour', true) // 해외 폼이므로 항상 true
-					setValue('overseas.overseasSupport', parsedData?.expenseReimbursement)
-					// 드롭다운 선택 상태 업데이트
-					if (parsedData?.expenseReimbursement !== undefined) {
-						setIsDropdownItemSelected(true)
-					}
-					setValue(
-						'overseas.incentiveSettings',
-						parsedData?.incentives
-							.sort((a, b) => a.startRank - b.startRank)
-							.map((setting, index) => {
-								return {
-									id: index + 1,
-									start: setting.startRank,
-									percentage: setting.percentage,
-									end: setting.endRank === 0 ? 'CUT' : setting.endRank,
-								}
-							}),
-					)
-					setValue(
-						'overseas.incentiveTaxOption',
-						parsedData?.prizeType === 'displayed'
-							? 'amountDisplayed'
-							: 'amountReceived',
-					)
+					// hasOverSeasPreferredContract가 true일 때만 setValue 실행
+					if (hasOverSeasPreferredContract) {
+						// 각 필드를 개별적으로 업데이트
+						setValue(
+							'overseas.applyTax',
+							parsedData?.isSalaryTaxIncluded ? 'include' : 'exclude',
+						)
+						setValue(
+							'overseas.payPeriod',
+							parsedData?.payrollCycles === 'weekly' ? 'weekly' : 'oneTime',
+						)
+						setValue(
+							'overseas.cutPass',
+							formatNumber(parsedData?.weeklySalaryCutThrough),
+						)
+						setValue('overseas.cutOut', formatNumber(parsedData?.weeklySalaryCutFail))
+						setValue('overseas.sponsorCap', parsedData?.wearSponsoredHat)
+						setValue('overseas.overseasTour', true) // 해외 폼이므로 항상 true
+						setValue('overseas.overseasSupport', parsedData?.expenseReimbursement)
+						// 드롭다운 선택 상태 업데이트
+						if (parsedData?.expenseReimbursement !== undefined) {
+							setIsDropdownItemSelected(true)
+						}
+						setValue(
+							'overseas.incentiveSettings',
+							parsedData?.incentives
+								.sort((a, b) => a.startRank - b.startRank)
+								.map((setting, index) => {
+									return {
+										id: index + 1,
+										start: setting.startRank,
+										percentage: setting.percentage,
+										end: setting.endRank === 0 ? 'CUT' : setting.endRank,
+									}
+								}),
+						)
+						setValue(
+							'overseas.incentiveTaxOption',
+							parsedData?.prizeType === 'displayed'
+								? 'amountDisplayed'
+								: 'amountReceived',
+						)
 
-					console.log('폼 필드 업데이트 완료')
+						console.log('폼 필드 업데이트 완료')
+					} else {
+						console.log(
+							'hasOverSeasPreferredContract가 false이므로 폼 필드 업데이트하지 않음',
+						)
+					}
 				}
 			} catch (error) {
 				console.error('이전 데이터 로드 실패:', error)
 			}
-		}, [setValue])
+		}, [setValue, isReNegotiation, hasOverSeasPreferredContract])
 		const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 		const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 		const dropdownRef = useRef(null)
@@ -162,7 +176,7 @@ const OverseasContractInfoSubmitForm = forwardRef(
 				isDropdownItemSelected
 
 			onValidationChange && onValidationChange('overseas', isValid)
-		}, [formState.isValid, incentiveSettings, isDropdownItemSelected])
+		}, [formState.isValid, incentiveSettings, isDropdownItemSelected, onValidationChange])
 
 		// 가격 입력 처리 함수
 		const handlePriceInputChange = (e, fieldOnChange) => {

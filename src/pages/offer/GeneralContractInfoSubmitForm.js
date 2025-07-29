@@ -161,7 +161,13 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				(isOverseasTour === false || (isOverseasTour === true && isDropdownItemSelected))
 
 			onValidationChange && onValidationChange('general', isValid)
-		}, [formState.isValid, incentiveSettings, isOverseasTour, isDropdownItemSelected])
+		}, [
+			formState.isValid,
+			incentiveSettings,
+			isOverseasTour,
+			isDropdownItemSelected,
+			onValidationChange,
+		])
 
 		// 가격 입력 처리 함수
 		const handlePriceInputChange = (e, fieldOnChange) => {
