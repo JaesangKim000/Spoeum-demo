@@ -977,6 +977,31 @@ export const SuggestManagementDetailView = React.memo(() => {
 									</div>
 								</div>
 								<div
+									className={`${styles.expenseReimbursementJejuContainer} ${
+										(haveToIndicateChanges &&
+											latestRenegotiation?.changedFields?.includes(
+												'domesticContract.expenseReimbursementJeju',
+											)) ||
+										latestRenegotiation?.changedFields?.includes(
+											'domesticContract.jejuTournamentParticipation',
+										)
+											? styles.changedField
+											: ''
+									}`}>
+									<div className={styles.expenseReimbursementJejuLabel}>
+										제주 대회 지원금
+									</div>
+									<div className={styles.expenseReimbursementJejuContent}>
+										{suggestManagementDetail?.domesticContract
+											.expenseReimbursementJeju === 0
+											? '미지원'
+											: formatNumber(
+													suggestManagementDetail?.domesticContract
+														.expenseReimbursementJeju,
+												) + ' 원'}
+									</div>
+								</div>
+								<div
 									className={`${styles.wearSponserHatContainer} ${
 										haveToIndicateChanges &&
 										latestRenegotiation?.changedFields?.includes(
@@ -1131,6 +1156,28 @@ export const SuggestManagementDetailView = React.memo(() => {
 									</div>
 								</div>
 								<div
+									className={`${styles.expenseReimbursementContainer} ${
+										haveToIndicateChanges &&
+										latestRenegotiation?.changedFields?.includes(
+											'overseasContract.expenseReimbursement',
+										)
+											? styles.changedField
+											: ''
+									}`}>
+									<div className={styles.expenseReimbursementLabel}>
+										해외 대회 지원금
+									</div>
+									<div className={styles.expenseReimbursementContent}>
+										{suggestManagementDetail?.overseasContract
+											.expenseReimbursement === 0
+											? '미지원'
+											: formatNumber(
+													suggestManagementDetail?.overseasContract
+														.expenseReimbursement,
+												) + ' %'}
+									</div>
+								</div>
+								<div
 									className={`${styles.wearSponserHatContainer} ${
 										haveToIndicateChanges &&
 										latestRenegotiation?.changedFields?.includes(
@@ -1281,6 +1328,26 @@ export const SuggestManagementDetailView = React.memo(() => {
 							</div>
 						</div>
 						<div
+							className={`${styles.expenseReimbursementContainer} ${
+								haveToIndicateChanges &&
+								latestRenegotiation?.changedFields?.includes(
+									'overseasContract.expenseReimbursement',
+								)
+									? styles.changedField
+									: ''
+							}`}>
+							<div className={styles.expenseReimbursementLabel}>해외 대회 지원금</div>
+							<div className={styles.expenseReimbursementContent}>
+								{suggestManagementDetail?.overseasContract.expenseReimbursement ===
+								0
+									? '미지원'
+									: formatNumber(
+											suggestManagementDetail?.overseasContract
+												.expenseReimbursement,
+										) + ' %'}
+							</div>
+						</div>
+						<div
 							className={`${styles.wearSponserHatContainer} ${
 								haveToIndicateChanges &&
 								latestRenegotiation?.changedFields?.includes(
@@ -1423,6 +1490,31 @@ export const SuggestManagementDetailView = React.memo(() => {
 										</div>
 									)
 								})}
+							</div>
+						</div>
+						<div
+							className={`${styles.expenseReimbursementJejuContainer} ${
+								(haveToIndicateChanges &&
+									latestRenegotiation?.changedFields?.includes(
+										'domesticContract.expenseReimbursementJeju',
+									)) ||
+								latestRenegotiation?.changedFields?.includes(
+									'domesticContract.jejuTournamentParticipation',
+								)
+									? styles.changedField
+									: ''
+							}`}>
+							<div className={styles.expenseReimbursementJejuLabel}>
+								제주 대회 지원금
+							</div>
+							<div className={styles.expenseReimbursementJejuContent}>
+								{suggestManagementDetail?.domesticContract
+									.expenseReimbursementJeju === 0
+									? '미지원'
+									: formatNumber(
+											suggestManagementDetail?.domesticContract
+												.expenseReimbursementJeju,
+										) + ' 원'}
 							</div>
 						</div>
 						<div
