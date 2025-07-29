@@ -40,7 +40,7 @@ export const SearchTalent = () => {
 						setCaddieData(list)
 					}
 				} else {
-					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?
+					//selectedTours에서 불러온 대회 id들과 캐디들의 선호 대회(기간이 겹친다?)
 					const isTourSelected = true
 					const list = await fetchCaddieList({
 						keyword,
@@ -49,7 +49,7 @@ export const SearchTalent = () => {
 						userId,
 						selectedTourIds,
 					})
-					if (Array.isArray(list) && list.length > 0) {
+					if (Array.isArray(list)) {
 						setCaddieData(list)
 					}
 				}

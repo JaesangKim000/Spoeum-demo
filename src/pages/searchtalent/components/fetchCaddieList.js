@@ -8,6 +8,7 @@ export async function fetchCaddieList({
 	selectedTourIds = [],
 }) {
 	//키워드 전달이 제대로 안되고 있음
+	console.log('keyword:', keyword)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	try {
 		/*
@@ -20,10 +21,13 @@ export async function fetchCaddieList({
 		console.log('users:', users)
 		const filteredCaddies = await users.filter(
 			(caddie) =>
-				((keyword === '' || caddie?.name.includes(keyword)) &&
-					(!onlyTourCaddie || caddie?.user_type.includes('tourCaddie')) &&
-					(!isTourSelected || selectedTourIds.length === 0)) ||
-				caddie?.selectedTournaments.some((tour) => selectedTourIds.includes(tour.tour_id)),
+				(keyword === '' || caddie?.name.includes(keyword)) &&
+				(!onlyTourCaddie || caddie?.user_type.includes('tourCaddie')) &&
+				(!isTourSelected ||
+					(selectedTourIds.length !== 0 &&
+						caddie?.selectedTournaments.some((tour) =>
+							selectedTourIds.includes(tour.tour_id),
+						))),
 		) // includes괄호안에 프로가 선택한 대회id들어간다
 		console.log('filteredCaddies:', filteredCaddies)
 		return filteredCaddies
