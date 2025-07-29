@@ -57,7 +57,7 @@ const DomesticContractInfoSubmitForm = forwardRef(
 					console.log('국내 계약 이전 데이터 로드:', parsedData)
 
 					// hasDomesticPreferredContract가 true일 때만 setValue 실행
-					if (hasDomesticPreferredContract) {
+					if (hasDomesticPreferredContract || isReNegotiation) {
 						// 각 필드를 개별적으로 업데이트
 						setValue(
 							'domestic.applyTax',

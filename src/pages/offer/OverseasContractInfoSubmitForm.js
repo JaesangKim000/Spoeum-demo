@@ -57,7 +57,7 @@ const OverseasContractInfoSubmitForm = forwardRef(
 					console.log('해외 계약 이전 데이터 로드:', parsedData)
 
 					// hasOverSeasPreferredContract가 true일 때만 setValue 실행
-					if (hasOverSeasPreferredContract) {
+					if (hasOverSeasPreferredContract || isReNegotiation) {
 						// 각 필드를 개별적으로 업데이트
 						setValue(
 							'overseas.applyTax',
