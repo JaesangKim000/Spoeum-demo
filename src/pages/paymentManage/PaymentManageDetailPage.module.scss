@@ -1,0 +1,126 @@
+.paymentManageDetailPage {
+	margin-top: 48px;
+	margin-left: auto;
+	margin-right: auto;
+	display: flex;
+	flex-direction: column;
+	width: 520px;
+}
+.goBackWrapper {
+	display: flex;
+	justify-content: flex-start;
+	height: 14px;
+}
+.goBackContainer {
+	display: flex;
+	height: 100%;
+	gap: 4px;
+	color: #7d7d7d;
+	cursor: pointer;
+}
+.goBackIcon {
+	width: 14px;
+	height: 14px;
+}
+.goBackText {
+	font-size: 12px;
+	line-height: 100%;
+	font-weight: 500;
+}
+
+.statusTitle {
+	font-size: 18px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #1b1b1b;
+	margin-top: 24px;
+	margin-bottom: 20px;
+}
+
+.statusDetailText {
+	font-size: 13px;
+	line-height: 100%;
+	font-weight: 500;
+	color: #085e4b;
+	margin-top: 20px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 24px;
+}
+
+.space_1 {
+	height: 8px;
+	width: 100%;
+}
+
+.space_2 {
+	height: 48px;
+	width: 100%;
+}
+
+.adjustContentWrapper {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.adjustContentHeader {
+	display: flex;
+	width: 100%;
+	height: 18px;
+	justify-content: space-between;
+}
+
+.adjustContentTitle {
+	font-size: 18px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #1b1b1b;
+	margin-right: 8px;
+}
+
+.adjustContentHeaderleft {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	width: 122px;
+	justify-content: space-between;
+}
+.adjustContentHeaderRight {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	width: fit-content;
+}
+.adjustDetail {
+	font-size: 11px;
+	line-height: 100%;
+	font-weight: 500;
+	color: #7d7d7d;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.depositButton {
+	width: 58px;
+	height: 28px;
+	border-radius: 4px;
+	background-color: #085e4b14;
+	border: 1px solid #085e4b7a;
+	font-size: 12px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #085e4b;
+	outline: none;
+}
+.depositFinished {
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #c5995c;
+}
+.paymentFinished {
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #a0a0a0;
+}
