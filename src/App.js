@@ -19,8 +19,6 @@ import {
 	MyInfoView,
 	MyPaymentView,
 	MyContractInfoView,
-	FaqListView,
-	NoticeListView,
 	ScheduleCheckView,
 	RequesterDetailView,
 	OfferListView,
@@ -523,7 +521,6 @@ function APP() {
 					{/*	element={<TourRecruitInfoFormView API_ENDPOINT={API_ENDPOINT} />}*/}
 					{/*/>*/}
 
-					<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
 					<Route path="/notice" element={<NoticeMain />} />
 
 					<Route

@@ -1,2 +1,1 @@
-export * from './FaqListView'
-export * from './NoticeListView'
+export * from './NoticeMain'
