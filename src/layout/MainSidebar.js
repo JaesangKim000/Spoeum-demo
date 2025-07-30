@@ -61,9 +61,9 @@ export const MainSidebar = ({ ...props }) => {
 						<div className={styles.userType}>
 							{auth.user?.userType === 'tourPro' ? '투어프로' : ''} /{' '}
 							{console.log('proUser:', proUser)}
-							{proUser.user_tour_pro.tour_type}
+							{proUser?.user_tour_pro.tour_type}
 						</div>
-						<div className={styles.userName}>{proUser.name}</div>
+						<div className={styles.userName}>{proUser?.name}</div>
 					</span>
 				</div>
 				<div className={styles.switchBox}>
