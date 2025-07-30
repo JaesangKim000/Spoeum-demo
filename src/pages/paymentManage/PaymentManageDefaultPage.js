@@ -42,9 +42,33 @@ const PaymentManageDefaultPage = () => {
 	// 정렬된 아이템들
 	const sortedItems = [...filteredItems].sort((a, b) => {
 		if (sortIndex === '최신순') {
-			return new Date(b.date) - new Date(a.date)
+			// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
+			const aDates = a.tourDate.split(' ~ ')
+			const bDates = b.tourDate.split(' ~ ')
+			const aStartDate = new Date(aDates[0])
+			const bStartDate = new Date(bDates[0])
+			const aEndDate = new Date(aDates[1])
+			const bEndDate = new Date(bDates[1])
+
+			// 시작 날짜가 같으면 끝나는 날짜로 비교
+			if (aStartDate.getTime() === bStartDate.getTime()) {
+				return bEndDate - aEndDate
+			}
+			return bStartDate - aStartDate
 		} else {
-			return new Date(a.date) - new Date(b.date)
+			// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
+			const aDates = a.tourDate.split(' ~ ')
+			const bDates = b.tourDate.split(' ~ ')
+			const aStartDate = new Date(aDates[0])
+			const bStartDate = new Date(bDates[0])
+			const aEndDate = new Date(aDates[1])
+			const bEndDate = new Date(bDates[1])
+
+			// 시작 날짜가 같으면 끝나는 날짜로 비교
+			if (aStartDate.getTime() === bStartDate.getTime()) {
+				return aEndDate - bEndDate
+			}
+			return aStartDate - bStartDate
 		}
 	})
 
