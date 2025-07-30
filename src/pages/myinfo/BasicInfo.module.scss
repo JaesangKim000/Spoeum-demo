@@ -1,0 +1,102 @@
+@import '../../../public/styles/fonts';
+
+.headerImageContainer {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+.profileImageContainer {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.profileImage {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.changeImageContainer {
+	position: relative;
+	top: -25px;
+	left: 20px;
+	background-color: black;
+	border-radius: 50%;
+	width: 22.5px;
+	height: 22.5px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+}
+
+.changeImage {
+	width: 10.6px;
+	height: 10.6px;
+}
+
+.fullTerms {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	line-height: 1.1;
+	border-bottom: 1px #ececec solid;
+}
+
+.labelLeft {
+	display: flex;
+	font-family: Pretendard-Regular;
+	max-width: 45px;
+	row-gap: 8px;
+	align-items: center;
+	line-height: 1.1;
+}
+.right {
+	font-family: Pretendard-Regular;
+	margin-left: auto;
+	justify-content: flex-end;
+	background-color: transparent;
+	line-height: 1.1;
+}
+.termsLabel {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+.labelShow {
+	display: flex;
+	column-gap: 8px;
+	font-family: Pretendard-Regular;
+	align-items: center;
+	line-height: 1.1;
+}
+
+.showContent {
+	all: unset;
+	display: flex;
+	flex-direction: none;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 12px;
+	letter-spacing: 0;
+	color: #085e4b;
+	line-height: 1.1;
+}
