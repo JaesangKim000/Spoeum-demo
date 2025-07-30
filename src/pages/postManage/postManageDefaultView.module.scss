@@ -1,0 +1,46 @@
+.postManageDefaultView {
+	display: flex;
+	flex-direction: column;
+	width: 520px;
+	margin-top: 48px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.postManageTitle {
+	font-size: 24px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #1b1b1b;
+}
+
+.tabContainer {
+	display: flex;
+	margin-top: 40px;
+	width: 100%;
+	height: 26px;
+}
+
+.tabItem {
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #c9c9c9;
+	letter-spacing: 0%;
+	display: flex;
+	justify-content: center;
+	border-bottom: 1px solid #c9c9c9;
+	flex: 1;
+	cursor: pointer;
+}
+
+.activeTab {
+	color: #1b1b1b !important;
+	border-bottom: 2px solid #1b1b1b !important;
+}
+
+.postManageList {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
