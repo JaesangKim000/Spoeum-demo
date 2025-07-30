@@ -1,0 +1,259 @@
+/* src/pages/CaddyAcademy/CaddyAcademy.module.scss */
+@import '../../../public/styles/fonts';
+
+.CaddyAcademy {
+	background-color: white;
+
+	.hero {
+		background-color: #1b1b1b;
+		position: relative;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+		color: white;
+		min-height: 80vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
+		text-align: center;
+		padding: 5rem 2rem 0;
+
+		h1 {
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 700;
+			font-size: 32px;
+			color: #f2f2f2;
+			margin-bottom: 1rem;
+			span {
+				display: block;
+			}
+			span + span {
+				margin-top: 0.7rem;
+			}
+		}
+		p {
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 1.4;
+			color: #656364;
+			max-width: 600px;
+			margin: 0;
+		}
+		.hero-buttons {
+			display: flex;
+			gap: 4px;
+			margin-top: 1rem;
+		}
+		.btn {
+			width: 151px;
+			height: 42px;
+			border-radius: 4px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 600;
+			font-size: 13px;
+			transition: opacity 0.2s ease;
+			&.primary {
+				background-color: #c5995c29;
+				color: #f4bc6e;
+			}
+			&.secondary {
+				background-color: #085e4b24;
+				color: #21b897;
+			}
+		}
+		.heroImage {
+			position: absolute;
+			width: 280px;
+			height: 280px;
+			left: 50%;
+			top: 280px;
+			transform: translateX(-50%);
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+			}
+		}
+	}
+
+	.content {
+		background-color: white;
+		padding: 4rem 2rem;
+		position: relative;
+	}
+
+	.section2Heading {
+		font-family: 'Pretendard-Regular', sans-serif;
+		font-weight: 700;
+		font-size: 32px;
+		text-align: center;
+		color: #1b1b1b;
+		margin-bottom: 2rem;
+		span {
+			display: block;
+		}
+		span + span {
+			margin-top: 0.7rem;
+		}
+	}
+
+	.features {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 2rem;
+		position: relative; /* dot, SVG 절대위치 기준 */
+		padding-left: 2rem;
+	}
+
+	.featureBox {
+		position: relative; /* dot 배치 기준 */
+		width: 520px;
+		display: flex;
+		align-items: center;
+		padding: 0.75rem 1rem;
+		border-radius: 7px;
+		box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+		font-family: 'Pretendard-Regular', sans-serif;
+		font-weight: 700;
+		font-size: 18px;
+
+		&:nth-child(1) {
+			background-color: #00000005;
+			color: #4b4a48;
+		}
+		&:nth-child(2) {
+			background-color: #0000001f;
+			color: #4b4a48;
+		}
+		&:nth-child(3) {
+			background-color: #0000003d;
+			color: #4b4a48;
+		}
+		&:nth-child(4) {
+			background-color: #0000007a;
+			color: #ffffff;
+		}
+		&:nth-child(5) {
+			background-color: #000000a3;
+			color: #ffffff;
+		}
+		&:nth-child(6) {
+			background-color: #000000e5;
+			color: #ffffff;
+		}
+
+		.boxSubtitle {
+			display: block;
+			margin-top: 0.5rem;
+			font-weight: 500;
+			font-size: 14px;
+		}
+		.featureIcon {
+			margin-right: 0.75rem;
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	.dot {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		background-color: currentColor;
+		border-radius: 50%;
+		color: #085e4b;
+	}
+
+	.connectorSvg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		overflow: visible;
+		vector-effect: non-scaling-stroke;
+	}
+	.locationImage {
+		display: block;
+		width: 64px;
+		height: 64px;
+		margin: 0 auto 2rem;
+	}
+	.professionalImage {
+		width: 450px;
+		height: auto;
+		margin-right: -50px;
+	}
+	.professionalBlock {
+		margin-top: 3rem;
+		display: flex;
+		justify-content: center; /* 이미지+텍스트 블록 전체를 가로 중앙에 정렬 */
+		align-items: center;
+		gap: 0;
+		margin-bottom: 2rem;
+		justify-content: center;
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 360px; /* 왼쪽 여백만큼 줄임 */
+			right: 310px; /* 오른쪽만큼 늘림 */
+			border-bottom: 1.4px solid black;
+		}
+	}
+	.professionalTitle {
+		display: flex;
+		flex-direction: column;
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 600;
+		font-style: normal;
+		font-size: 20px;
+		line-height: 100%;
+		letter-spacing: 0;
+		color: #1b1b1b;
+		margin: 0 0 0.5rem;
+	}
+
+	.professionalList {
+		list-style: disc inside; /* 불릿이 잘 보이도록 */
+		padding-left: 1.25rem;
+		margin: 0;
+
+		li {
+			font-family: 'Pretendard', sans-serif;
+			font-weight: 500;
+			font-style: normal;
+			font-size: 13px;
+			line-height: 160%;
+			letter-spacing: 0;
+			text-align: justify;
+			color: #7d7d7d; /* 필요한 경우 우선순위 보강 */
+			margin-bottom: 0.5rem;
+		}
+	}
+	.professionalHeader {
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+	.professionalJob {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 500;
+		font-style: normal;
+		font-size: 14px;
+		line-height: 100%;
+		letter-spacing: 0;
+		color: #1b1b1b;
+		margin: 0;
+	}
+}
