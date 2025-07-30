@@ -163,7 +163,10 @@ const PaymentManageDefaultPage = () => {
 							{currentItems.map((item) => (
 								<div key={item.id} className={styles.itemCard}>
 									<div className={styles.itemLeftContainer}>
-										<div className={styles.tourTitle}>{item.title}</div>
+										<div
+											className={`${styles.tourTitle} ${item.status === '지급완료' ? styles.tourTitle_gray : ''}`}>
+											{item.title}
+										</div>
 										<div className={styles.caddieName}>{item.caddieName}</div>
 										<div className={styles.tourDate}>{item.tourDate}</div>
 									</div>

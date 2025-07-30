@@ -1,5 +1,7 @@
 import React from 'react'
 import styles from './Pagination.module.scss'
+import { ChevronDoubleRightIcon } from '@heroicons/react/24/solid'
+import { ChevronDoubleLeftIcon } from '@heroicons/react/24/solid'
 
 const Pagination = ({ currentPage, totalPages, onPageChange, itemsPerPage = 10 }) => {
 	const pageNumbers = []
@@ -18,22 +20,12 @@ const Pagination = ({ currentPage, totalPages, onPageChange, itemsPerPage = 10 }
 
 	return (
 		<div className={styles.paginationContainer}>
-			<button
-				className={`${styles.pageButton} ${styles.navButton}`}
-				onClick={() => onPageChange(currentPage - 1)}
-				disabled={currentPage === 1}>
-				이전
-			</button>
-
-			{startPage > 1 && (
-				<>
-					<button
-						className={`${styles.pageButton} ${styles.pageNumber}`}
-						onClick={() => onPageChange(1)}>
-						1
-					</button>
-					{startPage > 2 && <span className={styles.ellipsis}>...</span>}
-				</>
+			{currentPage > 1 && (
+				<button
+					className={`${styles.nextButton}`}
+					onClick={() => onPageChange(currentPage - 1)}>
+					<ChevronDoubleLeftIcon className={styles.icon} />
+				</button>
 			)}
 
 			{pageNumbers.map((number) => (
@@ -47,23 +39,13 @@ const Pagination = ({ currentPage, totalPages, onPageChange, itemsPerPage = 10 }
 				</button>
 			))}
 
-			{endPage < totalPages && (
-				<>
-					{endPage < totalPages - 1 && <span className={styles.ellipsis}>...</span>}
-					<button
-						className={`${styles.pageButton} ${styles.pageNumber}`}
-						onClick={() => onPageChange(totalPages)}>
-						{totalPages}
-					</button>
-				</>
+			{currentPage < totalPages && (
+				<button
+					className={`${styles.nextButton}`}
+					onClick={() => onPageChange(currentPage + 1)}>
+					<ChevronDoubleRightIcon className={styles.icon} />
+				</button>
 			)}
-
-			<button
-				className={`${styles.pageButton} ${styles.navButton}`}
-				onClick={() => onPageChange(currentPage + 1)}
-				disabled={currentPage === totalPages}>
-				다음
-			</button>
 		</div>
 	)
 }
