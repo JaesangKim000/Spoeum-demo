@@ -89,6 +89,7 @@ import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
 import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
+import { NoticeMain } from './pages/board/NoticeMain'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -523,10 +524,7 @@ function APP() {
 					{/*/>*/}
 
 					<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
-					<Route
-						path="/notice"
-						element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />}
-					/>
+					<Route path="/notice" element={<NoticeMain />} />
 
 					<Route
 						path="/payment"

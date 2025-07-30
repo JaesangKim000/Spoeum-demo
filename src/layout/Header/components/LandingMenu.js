@@ -32,7 +32,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 				<span
 					className={styles.menuOption}
 					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/search/talent')
+						navigateWithSession(navigate, 'sessionData', sessionData, '/notice')
 					}>
 					공지사항
 				</span>
