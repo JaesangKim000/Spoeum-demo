@@ -40,7 +40,7 @@ export const LoginView = ({ API_ENDPOINT, ...props }) => {
 					throw new Error('로그인 실패')
 				} else {
 					// console.log('result:', result)
-					localStorage.setItem('accessToken', result?.token)
+					localStorage.setItem('token', result?.token)
 					onChangeAuth(JSON.stringify(result.user))
 					navigate('/matching')
 				}
