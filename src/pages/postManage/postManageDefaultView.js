@@ -141,7 +141,7 @@ const PostManageDefaultView = () => {
 						))}
 					</div>
 				)}
-				{!loading && !error && tab === '진행중' && activeMyPostList.length === 0 && (
+				{!loading && !error && tab === '진행중' && activeMyPostList?.length === 0 && (
 					<div className={styles.noActivePostWrapper}>
 						<span className={styles.noPostText}>진행중인 공고가 없어요.</span>
 						<span className={styles.noPostText}>

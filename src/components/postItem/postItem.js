@@ -3,12 +3,18 @@ import styles from './postItem.module.scss'
 import { EllipsisVerticalIcon } from '@heroicons/react/24/solid'
 import { useEffect, useState, useRef } from 'react'
 import PreviewModal from './PreviewModal'
+import { useNavigate } from 'react-router-dom'
 
 const PostItem = ({ data }) => {
 	const [itemTitle, setItemTitle] = useState('')
 	const [itemData, setItemData] = useState(data)
 	const [timePassed, setTimePassed] = useState('')
 	const [isOpen, setIsOpen] = useState(false)
+	const navigate = useNavigate()
+
+	// 드롭다운 관련 상태
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+	const dropdownRef = useRef(null)
 
 	// Drag 관련 상태들
 	const modalRef = useRef(null)
@@ -16,6 +22,20 @@ const PostItem = ({ data }) => {
 	const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
 	const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
 	const [hasBeenDragged, setHasBeenDragged] = useState(false)
+
+	// 드롭다운 외부 클릭 감지
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+				setIsDropdownOpen(false)
+			}
+		}
+
+		document.addEventListener('mousedown', handleClickOutside)
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [])
 
 	// Drag 관련 함수들
 	const handleMouseDown = (e) => {
@@ -51,6 +71,26 @@ const PostItem = ({ data }) => {
 
 	const handleMouseUp = () => {
 		setIsDragging(false)
+	}
+
+	const handleDropDown = (e) => {
+		e.stopPropagation() // 이벤트 버블링 방지
+		setIsDropdownOpen(!isDropdownOpen)
+	}
+
+	const handleDropdownAction = (action) => {
+		console.log('Dropdown action:', action)
+		if (action === 'edit') {
+			console.log('edit')
+			sessionStorage.setItem('editPostItem', JSON.stringify(itemData))
+			sessionStorage.setItem('timePassed', timePassed)
+			navigate('/test/postManage/edit')
+		} else if (action === 'close') {
+			console.log('close')
+		} else if (action === 'delete') {
+			console.log('delete')
+		}
+		setIsDropdownOpen(false)
 	}
 
 	// Drag 이벤트 리스너
@@ -271,7 +311,31 @@ const PostItem = ({ data }) => {
 			<div className={styles.postItemContainer} onClick={() => setIsOpen(true)}>
 				<div className={styles.postItemFirstClassContainer}>
 					<div className={styles.postItemFirstClassTitle}>{itemTitle}</div>
-					<EllipsisVerticalIcon className={styles.threeDots} />
+					<div className={styles.dropdownContainer} ref={dropdownRef}>
+						<EllipsisVerticalIcon
+							className={styles.threeDots}
+							onClick={handleDropDown}
+						/>
+						{isDropdownOpen && (
+							<div className={styles.dropdownMenu}>
+								<div
+									className={styles.dropdownItem}
+									onClick={() => handleDropdownAction('edit')}>
+									수정
+								</div>
+								<div
+									className={styles.dropdownItem}
+									onClick={() => handleDropdownAction('close')}>
+									마감
+								</div>
+								<div
+									className={`${styles.dropdownItem} ${styles.deleteItem}`}
+									onClick={() => handleDropdownAction('delete')}>
+									삭제
+								</div>
+							</div>
+						)}
+					</div>
 				</div>
 				<div className={styles.postItemSecondClassContainer}>{renderDisplayIcon()}</div>
 				<div className={styles.postItemThirdClassContainer}>

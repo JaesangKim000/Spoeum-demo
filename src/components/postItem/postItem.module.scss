@@ -35,6 +35,59 @@
 	cursor: pointer;
 }
 
+.dropdownContainer {
+	position: relative;
+}
+
+.dropdownMenu {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	background: white;
+	border: 1px solid #ececec;
+	// border-radius: 8px;
+	// box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	box-shadow: 0px 8px 16px 0px #0000002e;
+	z-index: 1000;
+	width: 100px;
+	height: 123px;
+	margin-top: 4px;
+	display: flex;
+	flex-direction: column;
+}
+
+.dropdownItem {
+	height: 41px;
+	width: 100%;
+	padding: 12px 16px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #656364;
+	line-height: 100%;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	&:hover {
+		background-color: #f5f5f5;
+	}
+
+	&:first-child {
+		border-radius: 8px 8px 0 0;
+	}
+
+	&:last-child {
+		border-radius: 0 0 8px 8px;
+	}
+
+	&:not(:last-child) {
+		border-bottom: 1px solid #f0f0f0;
+	}
+}
+
 .postItemSecondClassContainer {
 	display: flex;
 	align-items: center;
@@ -66,4 +119,8 @@
 	line-height: 100%;
 	color: #a0a0a0;
 	margin-top: 8px;
+}
+
+.deleteItem {
+	color: #ff6969;
 }
