@@ -91,6 +91,8 @@ import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
 import PostManageDefaultView from './pages/postManage/postManageDefaultView'
 import PostManageEdit from './pages/postManage/PostManageEdit'
+import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
+import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -171,6 +173,14 @@ function APP() {
 					/>
 					<Route path="/test/postManageDefaultView" element={<PostManageDefaultView />} />
 					<Route path="/test/postManage/edit" element={<PostManageEdit />} />
+					<Route
+						path="/test/PaymentManageDefaultPage"
+						element={<PaymentManageDefaultPage />}
+					/>
+					<Route
+						path="/test/PaymentManageDetailPage"
+						element={<PaymentManageDetailPage />}
+					/>
 
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />
