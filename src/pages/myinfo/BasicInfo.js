@@ -1,17 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './BasicInfo.module.scss'
 import BackButton from '../../components/buttons/BackButton/BackButton'
 import { SideOpenedField } from '../../components/fields/SideOpenedField/SideOpenedField'
 import axios from 'axios'
-import { convertURLtoFile, uploadS3, useAuthStatus } from '../../utils'
+import { certificationNice, convertURLtoFile, uploadS3, useAuthStatus } from '../../utils'
 import { PasswordChangeModal } from '../../components/modal/PasswordChangeModal'
 import { PhoneChangeModal } from '../../components/modal/PhoneChangeModal'
-import { useForm, useWatch } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { CheckCircleIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 
 export const BasicInfo = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm()
+	const [isChanged, setIsChanged] = useState(false)
+	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
+	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
+	const [message, setMessage] = useState('')
 
 	const handleCheck = (target) => {
 		const current = methods.getValues(target)
@@ -35,9 +39,36 @@ export const BasicInfo = () => {
 	const handleImageChangeClick = () => {
 		fileInputRef.current.click()
 	}
+	const onSubmit = async (data) => {
+		try {
+			console.log('data:', data)
+			await axios.patch(`${API_ENDPOINT}/users/${userId}`, {
+				name: data.name,
+				phone: data.phoneNumber,
+			})
+			//password:data.password
+			//
+			//notification:data.notification 들도 보내야한다.
+		} catch (error) {
+			console.error(error)
+		}
+	}
+
+	const handleVerificationSuccess = useCallback(
+		(info) => {
+			methods.setValue('name', info.name)
+			methods.setValue('phoneNumber', info.phoneNumber)
+			setIsChanged(true)
+		},
+		[methods.setValue],
+	)
 
 	const handleChangePassword = () => {
-		setPasswordModalOpen(true)
+		if (verifiedStatus === 'success') {
+			setPasswordModalOpen(true)
+		} else if (verifiedStatus === 'notTried') {
+			handleVerificationNice()
+		}
 	}
 
 	const handleClosePasswordModal = () => {
@@ -107,7 +138,71 @@ export const BasicInfo = () => {
 		}
 	}
 
+	const handleMessageFromPopup = useCallback(
+		(event) => {
+			// IMPORTANT: Validate the origin for security!
+			// This should match the exact domain of your parent page (where SelfVerification is rendered).
+			// For local development, it might be 'http://localhost:3000'.
+			// For production, it must be 'https://your-actual-domain.com'.
+			// The popup (CertifyComplete.jsx) sends with window.location.origin.
+			if (event.origin !== window.location.origin) {
+				console.warn('Message received from unknown origin:', event.origin)
+				return // Ignore messages from untrusted origins
+			}
+
+			// Check if it's the specific message type from your Nice certification complete page
+			if (event.data && event.data.type === 'niceCertificationFinalResult') {
+				const { status, message: popupMessage, userInfo } = event.data
+
+				if (status === 'success') {
+					console.log('Nice 본인인증 최종 성공! 받은 데이터:', userInfo)
+					const newInfo = {
+						name: userInfo.name,
+						phoneNumber: userInfo.phoneNumber, // Ensure this matches your backend's field name (phone vs phoneNumber)
+					}
+					setInfo(newInfo) // Update local state for display
+					setVerifiedStatus('success') // Update status in parent for UI logic
+					setMessage('본인인증에 성공했습니다.') // Display success message
+					handleVerificationSuccess(newInfo) // Callback to parent to fill form fields
+				} else {
+					console.error('Nice 본인인증 최종 실패:', popupMessage)
+					setInfo({ name: '', phoneNumber: '' }) // Clear info on failure
+					setVerifiedStatus('failed') // Update status in parent
+					setMessage(`본인인증에 실패했어요: ${popupMessage}`) // Display failure message
+				}
+			}
+		},
+		[setVerifiedStatus, handleVerificationSuccess],
+	) // Dependencies for useCallback
+	const handleVerificationNice = async () => {
+		try {
+			const returnURL = `${window.location.origin}/certify/complete`
+			console.log('시도중')
+			await certificationNice(returnURL) // 나중에 백엔드 연동할 부분
+			console.log('certificationNice가 잘 실행되었다')
+			// const result = await randomCheckVerification()
+
+			// if (result.success) {
+			// 	const newInfo = { name: result.name, phoneNumber: result.phoneNumber }
+			// 	setInfo(newInfo)
+			// 	changeVerifiedStatus('success')
+			// 	setMessage('본인인증에 성공했습니다')
+			// 	onVerificationSuccess(newInfo)
+			// 	console.log('성공')
+			// } else {
+			// 	setInfo({ classNameame: '', phoneNumber: '' })
+			// 	changeVerifiedStatus('failed')
+			// 	setMessage('본인인증에 실패했어요')
+			// }
+		} catch (error) {
+			setInfo({ name: '', phoneNumber: '' })
+			setVerifiedStatus('failed')
+			setMessage('인증 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
+			console.error('인증 오류:', error)
+		}
+	}
 	useEffect(() => {
+		window.addEventListener('message', handleMessageFromPopup)
 		axios
 			.get(`${API_ENDPOINT}/users/my-page/${userId}`)
 			.then((res) => {
@@ -119,207 +214,235 @@ export const BasicInfo = () => {
 				//setNotification(res?.data?.notification)
 			})
 			.catch(console.error)
-	}, [userId])
+	}, [userId, handleMessageFromPopup])
 
 	return (
-		<div className={styles.basicWrapper}>
-			<BackButton />
-			<div className={styles.basicForm}>
-				<div className={styles.headerImageContainer}>
-					<div className={styles.profileImageContainer}>
-						<img
-							src={profileImage}
-							alt="프로필 이미지"
-							className={styles.profileImage}
+		<FormProvider {...methods}>
+			<div className={styles.basicWrapper}>
+				<BackButton />
+				<form className={styles.basicForm} onSubmit={methods.handleSubmit(onSubmit)}>
+					<div className={styles.headerImageContainer}>
+						<div className={styles.profileImageContainer}>
+							<img
+								src={profileImage}
+								alt="프로필 이미지"
+								className={styles.profileImage}
+							/>
+						</div>
+						<div
+							className={styles.changeImageContainer}
+							onClick={handleImageChangeClick}>
+							<img src="/images/pencil-icon.png" className={styles.changeImage} />
+						</div>
+						<input
+							type="file"
+							ref={fileInputRef}
+							style={{ display: 'none' }}
+							accept="image/*"
+							onChange={handleFileChange}
 						/>
 					</div>
-					<div className={styles.changeImageContainer} onClick={handleImageChangeClick}>
-						<img src="/images/pencil-icon.png" className={styles.changeImage} />
-					</div>
-					<input
-						type="file"
-						ref={fileInputRef}
-						style={{ display: 'none' }}
-						accept="image/*"
-						onChange={handleFileChange}
-					/>
-				</div>
-				<div className={styles.basicBox}>
-					<SideOpenedField position="top" label="이름" value={name} />
-					<SideOpenedField label="계정" value={email} />
-					<SideOpenedField
-						label="비밀번호"
-						onAction={handleChangePassword}
-						actionLabel="비밀번호 재설정"
-					/>
-					<SideOpenedField
-						label="연락처"
-						value={phoneNumber}
-						onAction={handleChangePhone}
-						actionLabel="변경"
-					/>
-					<div style={{ borderBottom: '1px solid #ECECEC' }}>
-						<div>
-							<input
-								type="checkbox"
-								id="protection"
-								{...methods.register('protection', {
-									required: '필수 약관입니다.',
-								})}
-								style={{ display: 'none' }}
-								onChange={() => handleCheck(`protection`)}
-							/>
-							<label htmlFor="protection" className={styles.termsLabel}>
-								<div className={styles.labelShow}>
-									<small>개인정보 처리 방침 </small>
-									<button type="button" className={styles.showContent}>
-										내용보기{' '}
-										<ChevronRightIcon
+					<div className={styles.basicBox}>
+						<SideOpenedField position="top" label="이름" value={name} />
+						<SideOpenedField label="계정" value={email} />
+						<SideOpenedField
+							label="비밀번호"
+							onAction={handleChangePassword}
+							actionLabel="비밀번호 재설정"
+						/>
+						<SideOpenedField
+							label="연락처"
+							value={phoneNumber}
+							onAction={handleChangePhone}
+							actionLabel="변경"
+						/>
+						<div style={{ borderBottom: '1px solid #ECECEC' }}>
+							<div>
+								<input
+									type="checkbox"
+									id="protection"
+									{...methods.register('protection', {
+										required: '필수 약관입니다.',
+									})}
+									style={{ display: 'none' }}
+									onChange={() => handleCheck(`protection`)}
+								/>
+								<label htmlFor="protection" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
+										<small>개인정보 처리 방침 </small>
+										<button type="button" className={styles.showContent}>
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
+										</button>
+									</div>
+									<span className={styles.right}>
+										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
-												width: '10px',
-												height: '10px',
+												width: '20px',
+												height: '20px',
+												color: methods.watch('protection')
+													? '#1B1B1B'
+													: 'ECECEC',
 											}}
 										/>
-									</button>
-								</div>
-								<span className={styles.right}>
-									<CheckCircleIcon
-										className="h-6 w-6 text-gray-500"
-										style={{
-											width: '20px',
-											height: '20px',
-											color: methods.watch('protection')
-												? '#1B1B1B'
-												: 'ECECEC',
-										}}
-									/>
-								</span>
-							</label>
-						</div>
-						<div>
-							<input
-								type="checkbox"
-								id="useTerms"
-								{...methods.register('useTerms', {
-									required: '필수 약관입니다.',
-								})}
-								style={{ display: 'none' }}
-								onChange={() => handleCheck(`useTerms`)}
-							/>
-							<label htmlFor="useTerms" className={styles.termsLabel}>
-								<div className={styles.labelShow}>
-									<small>서비스 이용약관 </small>
-									<button type="button" className={styles.showContent}>
-										내용보기{' '}
-										<ChevronRightIcon
+									</span>
+								</label>
+							</div>
+							<div>
+								<input
+									type="checkbox"
+									id="useTerms"
+									{...methods.register('useTerms', {
+										required: '필수 약관입니다.',
+									})}
+									style={{ display: 'none' }}
+									onChange={() => handleCheck(`useTerms`)}
+								/>
+								<label htmlFor="useTerms" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
+										<small>서비스 이용약관 </small>
+										<button type="button" className={styles.showContent}>
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
+										</button>
+									</div>
+									<span className={styles.right}>
+										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
-												width: '10px',
-												height: '10px',
+												width: '20px',
+												height: '20px',
+												color: methods.watch('useTerms')
+													? '#1B1B1B'
+													: 'ECECEC',
 											}}
 										/>
-									</button>
-								</div>
-								<span className={styles.right}>
-									<CheckCircleIcon
-										className="h-6 w-6 text-gray-500"
-										style={{
-											width: '20px',
-											height: '20px',
-											color: methods.watch('useTerms') ? '#1B1B1B' : 'ECECEC',
-										}}
-									/>
-								</span>
-							</label>
-						</div>
-						<div>
-							<input
-								type="checkbox"
-								id="cash"
-								{...methods.register('cash', { required: '필수 약관입니다.' })}
-								style={{ display: 'none' }}
-								onChange={() => handleCheck(`cash`)}
-							/>
-							<label htmlFor="cash" className={styles.termsLabel}>
-								<div className={styles.labelShow}>
-									<small>전자금융거래 이용 동의서</small>
-									<button type="button" className={styles.showContent}>
-										내용보기{' '}
-										<ChevronRightIcon
+									</span>
+								</label>
+							</div>
+							<div>
+								<input
+									type="checkbox"
+									id="cash"
+									{...methods.register('cash', { required: '필수 약관입니다.' })}
+									style={{ display: 'none' }}
+									onChange={() => handleCheck(`cash`)}
+								/>
+								<label htmlFor="cash" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
+										<small>전자금융거래 이용 동의서</small>
+										<button type="button" className={styles.showContent}>
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
+										</button>
+									</div>
+									<small className={styles.right}>
+										<CheckCircleIcon
 											className="h-6 w-6 text-gray-500"
 											style={{
-												width: '10px',
-												height: '10px',
+												width: '20px',
+												height: '20px',
+												color: methods.watch('cash') ? '#1B1B1B' : 'ECECEC',
 											}}
 										/>
-									</button>
-								</div>
-								<small className={styles.right}>
-									<CheckCircleIcon
-										className="h-6 w-6 text-gray-500"
-										style={{
-											width: '20px',
-											height: '20px',
-											color: methods.watch('cash') ? '#1B1B1B' : 'ECECEC',
-										}}
-									/>
-								</small>
-							</label>
-						</div>
-						<div>
-							<input
-								type="checkbox"
-								id="message"
-								{...methods.register('message')}
-								style={{ display: 'none' }}
-								onChange={() => handleCheck(`message`)}
-							/>
-							<label htmlFor="message" className={styles.termsLabel}>
-								<div className={styles.labelShow}>
-									<small>
-										서비스 알림 수신 동의
-										<span className="choice"> (선택) </span>
 									</small>
-									<button type="button" className={styles.showContent}>
-										내용보기{' '}
-										<ChevronRightIcon
-											className="h-6 w-6 text-gray-500"
+								</label>
+							</div>
+							<div>
+								<input
+									type="checkbox"
+									id="message"
+									{...methods.register('message')}
+									style={{ display: 'none' }}
+									onChange={() => handleCheck(`message`)}
+								/>
+								<label htmlFor="message" className={styles.termsLabel}>
+									<div className={styles.labelShow}>
+										<small>
+											서비스 알림 수신 동의
+											<span className="choice"> (선택) </span>
+										</small>
+										<button type="button" className={styles.showContent}>
+											내용보기{' '}
+											<ChevronRightIcon
+												className="h-6 w-6 text-gray-500"
+												style={{
+													width: '10px',
+													height: '10px',
+												}}
+											/>
+										</button>
+									</div>
+									<small className={styles.right}>
+										<CheckCircleIcon
 											style={{
-												width: '10px',
-												height: '10px',
+												width: '20px',
+												height: '20px',
+												color: methods.watch('message')
+													? '#1B1B1B'
+													: 'ECECEC',
 											}}
 										/>
-									</button>
-								</div>
-								<small className={styles.right}>
-									<CheckCircleIcon
-										style={{
-											width: '20px',
-											height: '20px',
-											color: methods.watch('message') ? '#1B1B1B' : 'ECECEC',
-										}}
-									/>
-								</small>
-							</label>
+									</small>
+								</label>
+							</div>
+						</div>
+						<div>
+							{isPasswordModalOpen && (
+								<PasswordChangeModal
+									isOpen={isPasswordModalOpen}
+									onClose={handleClosePasswordModal}
+									onSubmit={onSubmit}
+								/>
+							)}
+							{isChangePhoneModalOpen && (
+								<PhoneChangeModal
+									isOpen={isChangePhoneModalOpen}
+									onClose={handleChangePhoneModal}
+									name={name}
+									phoneNumber={phoneNumber}
+									onSubmit={onSubmit}
+								/>
+							)}
+							{/*nice 서버에 submit할 form*/}
+							<form
+								name="form"
+								id="form"
+								action="https://nice.checkplus.co.kr/CheckPlusSafeModel/service.cb">
+								<input type="hidden" id="m" name="m" value="service" />
+								<input
+									type="hidden"
+									id="token_version_id"
+									name="token_version_id"
+									value=""
+								/>
+								<input type="hidden" id="enc_data" name="enc_data" />
+								<input type="hidden" id="integrity_value" name="integrity_value" />
+								<input type="hidden" name="ReturnURL" value="" />
+							</form>
 						</div>
 					</div>
-					<div>
-						{isPasswordModalOpen && (
-							<PasswordChangeModal
-								isOpen={isPasswordModalOpen}
-								onClose={handleClosePasswordModal}
-							/>
-						)}
-						{isChangePhoneModalOpen && (
-							<PhoneChangeModal
-								isOpen={isChangePhoneModalOpen}
-								onClose={handleChangePhoneModal}
-							/>
-						)}
-					</div>
-				</div>
+				</form>
 			</div>
-		</div>
+		</FormProvider>
 	)
 }

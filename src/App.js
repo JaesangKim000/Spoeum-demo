@@ -152,14 +152,7 @@ function APP() {
 							</PrivateRoute>
 						}
 					/>
-					<Route
-						path="/test/basicinfo"
-						element={
-							<PrivateRoute>
-								<BasicInfo />
-							</PrivateRoute>
-						}
-					/>
+					<Route path="/test/basicinfo" element={<BasicInfo />} />
 					<Route
 						path="/search/talent"
 						element={

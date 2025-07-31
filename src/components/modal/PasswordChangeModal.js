@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export const PasswordChangeModal = ({ isOpen, onClose }) => {
+export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 	const [currentPassword, setCurrentPassword] = useState('')
 	const [newPassword, setNewPassword] = useState('')
 	const [confirmPassword, setConfirmPassword] = useState('')
@@ -28,6 +28,7 @@ export const PasswordChangeModal = ({ isOpen, onClose }) => {
 		justifyContent: 'center',
 		zIndex: 1000,
 	}
+
 	const modalStyle = {
 		backgroundColor: '#fff',
 		padding: '20px',

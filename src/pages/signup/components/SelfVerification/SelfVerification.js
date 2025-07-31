@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import styles from './SelfVerification.module.scss'
 import InformationDisplay from '../../../../components/InformationDisplay/InformationDisplay'
 import { useCallback, useEffect } from 'react'

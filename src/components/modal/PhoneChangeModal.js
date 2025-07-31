@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
 import styles from './PhoneChangeModal.module.scss'
 import { certificationNice } from '../../utils'
-import { useForm } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 
 export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit }) => {
-	const [isEditing, setIsEditing] = useState(false)
+	const [isChanged, setIsChanged] = useState(false)
 	const [newName, setNewName] = useState(name)
 	const [newPhone, setNewPhone] = useState(phoneNumber)
 	const [error, setError] = useState('')
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	const [message, setMessage] = useState('')
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
-	const { getValues, setValue } = useForm()
+	const { getValues, setValue } = useFormContext()
 
 	const infoList = [
 		{ label: '이름', value: info.name },
@@ -21,6 +21,7 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 		(info) => {
 			setValue('name', info.name)
 			setValue('phoneNumber', info.phoneNumber)
+			setIsChanged(true)
 		},
 		[setValue],
 	)
@@ -63,7 +64,7 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 	) // Dependencies for useCallback
 
 	const handleCancel = () => {
-		setIsEditing(false)
+		setIsChanged(false)
 		setNewName(name)
 		setNewPhone(phoneNumber)
 		setError('')
@@ -71,12 +72,15 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 	}
 
 	const handleComplete = () => {
-		if (!isEditing) return
+		if (!isChanged) return
 		if (newName !== name) {
 			setError('기존 회원정보와 일치하지 않아요.')
 			return
 		}
-		onSubmit({ name: newName, phoneNumber: newPhone })
+		onSubmit({ name: getValues('name'), phoneNumber: getValues('phoneNumber') })
+		console.log('name 키에는 이게 담겨있고 ', getValues('name'))
+		console.log('phoneNumber 키에는 이게 담겨있다 ', getValues('phoneNumber'))
+
 		onClose()
 	}
 
@@ -154,24 +158,16 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 						<input type="hidden" name="ReturnURL" value="" />
 					</form>
 				</div>
-				{isEditing && (
+				{isChanged && (
 					<div className={styles.section}>
 						<div className={styles.sectionTitle}>[변경 정보]</div>
 						<div className={styles.row}>
 							<div className={styles.label}>이름</div>
-							<input
-								className={styles.input}
-								value={newName}
-								onChange={(e) => setNewName(e.target.value)}
-							/>
+							<div className={styles.value}>{getValues('name')}</div>
 						</div>
 						<div className={styles.row}>
 							<div className={styles.label}>연락처</div>
-							<input
-								className={styles.input}
-								value={newPhone}
-								onChange={(e) => setNewPhone(e.target.value)}
-							/>
+							<div className={styles.value}>{getValues('phoneNumber')}</div>
 						</div>
 					</div>
 				)}
@@ -183,7 +179,7 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 					<button
 						className={styles.completeButton}
 						onClick={handleComplete}
-						disabled={!isEditing}>
+						disabled={!isChanged}>
 						완료
 					</button>
 				</div>
