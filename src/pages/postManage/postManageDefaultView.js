@@ -99,14 +99,21 @@ const PostManageDefaultView = () => {
 		console.log('closedMyPostList:', closedMyPostList)
 	}, [myPostList])
 
-	// 임시 데이터 (실제로는 API에서 가져올 데이터)
-	const totalItems = myPostList.length // 실제 데이터 길이 사용
+	// 페이지네이션 관련 계산
 	const itemsPerPage = 5 // 페이지당 아이템 수
+
+	// 현재 탭에 따른 데이터 선택
+	const currentTabData = tab === '진행중' ? activeMyPostList : closedMyPostList
+	const totalItems = currentTabData.length
 	const totalPages = Math.ceil(totalItems / itemsPerPage)
+
+	// 현재 페이지의 데이터 계산
+	const startIndex = (currentPage - 1) * itemsPerPage
+	const endIndex = startIndex + itemsPerPage
+	const currentPageData = currentTabData.slice(startIndex, endIndex)
 
 	const handlePageChange = (page) => {
 		setCurrentPage(page)
-		// 여기서 해당 페이지의 데이터를 가져오는 로직 추가
 		console.log(`페이지 ${page}로 이동`)
 	}
 
@@ -126,12 +133,18 @@ const PostManageDefaultView = () => {
 			<div className={styles.tabContainer}>
 				<div
 					className={`${styles.tabItem} ${tab === '진행중' ? styles.activeTab : ''}`}
-					onClick={() => setTab('진행중')}>
+					onClick={() => {
+						setTab('진행중')
+						setCurrentPage(1) // 탭 변경 시 첫 페이지로 리셋
+					}}>
 					진행중 {activeMyPostList.length}
 				</div>
 				<div
 					className={`${styles.tabItem} ${tab === '마감' ? styles.activeTab : ''}`}
-					onClick={() => setTab('마감')}>
+					onClick={() => {
+						setTab('마감')
+						setCurrentPage(1) // 탭 변경 시 첫 페이지로 리셋
+					}}>
 					마감 {closedMyPostList.length}
 				</div>
 			</div>
@@ -148,46 +161,25 @@ const PostManageDefaultView = () => {
 					</div>
 				)}
 
-				{!loading &&
-					!error &&
-					tab === '진행중' &&
-					activeMyPostList &&
-					activeMyPostList?.length > 0 && (
-						<div className={styles.postItemContainer}>
-							{activeMyPostList.map((post) => (
-								<PostItem
-									key={post.id}
-									data={post}
-									onDelete={handleDeletePost}
-									onClose={handleClosePost}
-								/>
-							))}
-						</div>
-					)}
-
-				{!loading &&
-					!error &&
-					tab === '마감' &&
-					closedMyPostList &&
-					closedMyPostList?.length > 0 && (
-						<div className={styles.postItemContainer}>
-							{closedMyPostList.map((post) => (
-								<PostItem
-									key={post.id}
-									data={post}
-									status="closed"
-									onDelete={handleDeletePost}
-									onClose={handleClosePost}
-								/>
-							))}
-						</div>
-					)}
+				{!loading && !error && currentPageData && currentPageData.length > 0 && (
+					<div className={styles.postItemContainer}>
+						{currentPageData.map((post) => (
+							<PostItem
+								key={post.id}
+								data={post}
+								status={tab === '마감' ? 'closed' : 'active'}
+								onDelete={handleDeletePost}
+								onClose={handleClosePost}
+							/>
+						))}
+					</div>
+				)}
 				{!loading &&
 					!error &&
 					dataLoaded &&
 					tab === '진행중' &&
-					activeMyPostList &&
-					activeMyPostList?.length === 0 && (
+					currentTabData &&
+					currentTabData.length === 0 && (
 						<div className={styles.noActivePostWrapper}>
 							<span className={styles.noPostText}>진행중인 공고가 없어요.</span>
 							<span className={styles.noPostText}>
@@ -209,22 +201,22 @@ const PostManageDefaultView = () => {
 						</div>
 					)}
 
-				{!loading && !error && tab === '마감' && closedMyPostList.length === 0 && (
+				{!loading && !error && tab === '마감' && currentTabData.length === 0 && (
 					<div className={styles.noClosedPostWrapper}>
 						<span className={styles.noClosedPostText}>마감된 공고가 아직 없어요.</span>
 					</div>
 				)}
 
 				{/* 페이지네이션 - 6개 이상일 때만 표시 */}
-				{totalPages > 1 && (
-					<Pagination
-						currentPage={currentPage}
-						totalPages={totalPages}
-						onPageChange={handlePageChange}
-						itemsPerPage={itemsPerPage}
-					/>
-				)}
 			</div>
+			{totalPages > 1 && (
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					onPageChange={handlePageChange}
+					itemsPerPage={itemsPerPage}
+				/>
+			)}
 		</div>
 	)
 }
