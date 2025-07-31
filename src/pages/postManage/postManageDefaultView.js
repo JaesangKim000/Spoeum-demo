@@ -20,66 +20,67 @@ const PostManageDefaultView = () => {
 	const navigate = useNavigate()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
-	useEffect(() => {
-		const fetchMyPostList = async () => {
-			try {
-				setLoading(true)
-				setError(null)
+	const fetchMyPostList = async () => {
+		try {
+			setLoading(true)
+			setError(null)
 
-				const token = localStorage.getItem('token')
-				console.log('토큰 확인:', token)
+			const token = localStorage.getItem('token')
+			console.log('토큰 확인:', token)
 
-				if (!token) {
-					setError('로그인이 필요합니다.')
-					return
-				}
-
-				const parsedToken = JSON.parse(token)
-				console.log('파싱된 토큰:', parsedToken)
-				console.log('API 요청 시작:', `${API_ENDPOINT}/job-post/user/me`)
-				console.log('헤더:', { Authorization: 'Bearer ' + parsedToken })
-
-				const response = await axios.get(`${API_ENDPOINT}/job-post/user/me`, {
-					headers: {
-						Authorization: 'Bearer ' + parsedToken,
-					},
-					timeout: 10000, // 10초 타임아웃 설정
-				})
-
-				console.log('서버 응답 데이터:', response.data)
-				setMyPostList(response.data)
-				setDataLoaded(true)
-			} catch (err) {
-				console.error('API 요청 실패:', err)
-				console.error('에러 상세:', {
-					message: err.message,
-					code: err.code,
-					response: err.response?.data,
-					status: err.response?.status,
-				})
-
-				if (err.code === 'NETWORK_ERROR' || err.message === 'Network Error') {
-					setError('네트워크 연결을 확인해주세요.')
-				} else if (err.response) {
-					// 서버에서 응답을 받았지만 에러 상태인 경우
-					if (err.response.status === 401) {
-						setError('인증이 만료되었습니다. 다시 로그인해주세요.')
-					} else {
-						setError(`서버 오류: ${err.response.status}`)
-					}
-				} else if (err.request) {
-					// 요청은 보냈지만 응답을 받지 못한 경우
-					setError('서버에 연결할 수 없습니다.')
-				} else {
-					setError('알 수 없는 오류가 발생했습니다.')
-				}
-
-				setMyPostList([])
-				setDataLoaded(true)
-			} finally {
-				setLoading(false)
+			if (!token) {
+				setError('로그인이 필요합니다.')
+				return
 			}
+
+			const parsedToken = JSON.parse(token)
+			console.log('파싱된 토큰:', parsedToken)
+			console.log('API 요청 시작:', `${API_ENDPOINT}/job-post/user/me`)
+			console.log('헤더:', { Authorization: 'Bearer ' + parsedToken })
+
+			const response = await axios.get(`${API_ENDPOINT}/job-post/user/me`, {
+				headers: {
+					Authorization: 'Bearer ' + parsedToken,
+				},
+				timeout: 10000, // 10초 타임아웃 설정
+			})
+
+			console.log('서버 응답 데이터:', response.data)
+			setMyPostList(response.data)
+			setDataLoaded(true)
+		} catch (err) {
+			console.error('API 요청 실패:', err)
+			console.error('에러 상세:', {
+				message: err.message,
+				code: err.code,
+				response: err.response?.data,
+				status: err.response?.status,
+			})
+
+			if (err.code === 'NETWORK_ERROR' || err.message === 'Network Error') {
+				setError('네트워크 연결을 확인해주세요.')
+			} else if (err.response) {
+				// 서버에서 응답을 받았지만 에러 상태인 경우
+				if (err.response.status === 401) {
+					setError('인증이 만료되었습니다. 다시 로그인해주세요.')
+				} else {
+					setError(`서버 오류: ${err.response.status}`)
+				}
+			} else if (err.request) {
+				// 요청은 보냈지만 응답을 받지 못한 경우
+				setError('서버에 연결할 수 없습니다.')
+			} else {
+				setError('알 수 없는 오류가 발생했습니다.')
+			}
+
+			setMyPostList([])
+			setDataLoaded(true)
+		} finally {
+			setLoading(false)
 		}
+	}
+
+	useEffect(() => {
 		fetchMyPostList()
 	}, [])
 
@@ -107,6 +108,16 @@ const PostManageDefaultView = () => {
 		setCurrentPage(page)
 		// 여기서 해당 페이지의 데이터를 가져오는 로직 추가
 		console.log(`페이지 ${page}로 이동`)
+	}
+
+	const handleDeletePost = (deletedPostId) => {
+		// 삭제 후 데이터를 다시 가져옴
+		fetchMyPostList()
+	}
+
+	const handleClosePost = (closedPostId) => {
+		// 마감 후 데이터를 다시 가져옴
+		fetchMyPostList()
 	}
 
 	return (
@@ -144,7 +155,30 @@ const PostManageDefaultView = () => {
 					activeMyPostList?.length > 0 && (
 						<div className={styles.postItemContainer}>
 							{activeMyPostList.map((post) => (
-								<PostItem key={post.id} data={post} />
+								<PostItem
+									key={post.id}
+									data={post}
+									onDelete={handleDeletePost}
+									onClose={handleClosePost}
+								/>
+							))}
+						</div>
+					)}
+
+				{!loading &&
+					!error &&
+					tab === '마감' &&
+					closedMyPostList &&
+					closedMyPostList?.length > 0 && (
+						<div className={styles.postItemContainer}>
+							{closedMyPostList.map((post) => (
+								<PostItem
+									key={post.id}
+									data={post}
+									status="closed"
+									onDelete={handleDeletePost}
+									onClose={handleClosePost}
+								/>
 							))}
 						</div>
 					)}

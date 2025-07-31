@@ -4,12 +4,14 @@ import { EllipsisVerticalIcon } from '@heroicons/react/24/solid'
 import { useEffect, useState, useRef } from 'react'
 import PreviewModal from './PreviewModal'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 
-const PostItem = ({ data }) => {
+const PostItem = ({ data, status = 'active', onDelete, onClose }) => {
 	const [itemTitle, setItemTitle] = useState('')
 	const [itemData, setItemData] = useState(data)
 	const [timePassed, setTimePassed] = useState('')
 	const [isOpen, setIsOpen] = useState(false)
+	const [isDeleteConfirmModalOpen, setIsDeleteConfirmModalOpen] = useState(false)
 	const navigate = useNavigate()
 
 	// 드롭다운 관련 상태
@@ -78,7 +80,7 @@ const PostItem = ({ data }) => {
 		setIsDropdownOpen(!isDropdownOpen)
 	}
 
-	const handleDropdownAction = (action) => {
+	const handleDropdownAction = async (action, e) => {
 		console.log('Dropdown action:', action)
 		if (action === 'edit') {
 			console.log('edit')
@@ -87,8 +89,37 @@ const PostItem = ({ data }) => {
 			navigate('/test/postManage/edit')
 		} else if (action === 'close') {
 			console.log('close')
+			try {
+				e.stopPropagation()
+				const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+				const response = await axios.patch(
+					`${API_ENDPOINT}/job-post/${itemData.id}/close`,
+					{},
+					{
+						headers: {
+							Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+						},
+					},
+				)
+				console.log('response: ', response)
+				if (response.status >= 200 && response.status < 300) {
+					// 마감 성공 시 콜백 함수 호출
+					if (onClose) {
+						onClose(itemData.id)
+					} else {
+						// 콜백이 없으면 기존처럼 새로고침
+						navigate(0)
+					}
+				} else {
+					alert('공고 마감에 실패했습니다.')
+				}
+			} catch (error) {
+				console.error('Error closing job post:', error)
+			}
 		} else if (action === 'delete') {
 			console.log('delete')
+			e.stopPropagation()
+			setIsDeleteConfirmModalOpen(true)
 		}
 		setIsDropdownOpen(false)
 	}
@@ -197,6 +228,33 @@ const PostItem = ({ data }) => {
 			calculateTimePassed()
 		}
 	}, [itemData.createdAt])
+
+	const handleDeleteConfirm = async () => {
+		console.log('deleteConfirm')
+		try {
+			const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+			const response = await axios.delete(`${API_ENDPOINT}/job-post/${itemData.id}`, {
+				headers: {
+					Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+				},
+			})
+			console.log('response: ', response)
+			if (response.status >= 200 && response.status < 300) {
+				setIsDeleteConfirmModalOpen(false)
+				// 삭제 성공 시 콜백 함수 호출
+				if (onDelete) {
+					onDelete(itemData.id)
+				} else {
+					// 콜백이 없으면 기존처럼 새로고침
+					navigate(0)
+				}
+			} else {
+				alert('공고 삭제에 실패했습니다.')
+			}
+		} catch (error) {
+			console.error('Error deleting job post:', error)
+		}
+	}
 
 	const renderDisplayIcon = () => {
 		const isTerm = itemData.termContract !== null
@@ -308,9 +366,31 @@ const PostItem = ({ data }) => {
 
 	return (
 		<>
+			{isDeleteConfirmModalOpen && (
+				<div className={styles.deleteConfirmModal}>
+					<div className={styles.deleteConfirmModalTitle}>공고를 삭제하시겠어요?</div>
+					<div className={styles.deleteConfirmModalButtons}>
+						<button
+							className={styles.deleteCancelButton}
+							onClick={() => setIsDeleteConfirmModalOpen(false)}>
+							취소
+						</button>
+						<button
+							className={styles.deleteConfirmButton}
+							onClick={() => handleDeleteConfirm()}>
+							삭제
+						</button>
+					</div>
+				</div>
+			)}
 			<div className={styles.postItemContainer} onClick={() => setIsOpen(true)}>
 				<div className={styles.postItemFirstClassContainer}>
-					<div className={styles.postItemFirstClassTitle}>{itemTitle}</div>
+					<div
+						className={`${styles.postItemFirstClassTitle} ${
+							status === 'closed' ? styles.closedPostTitle : ''
+						}`}>
+						{itemTitle}
+					</div>
 					<div className={styles.dropdownContainer} ref={dropdownRef}>
 						<EllipsisVerticalIcon
 							className={styles.threeDots}
@@ -319,18 +399,22 @@ const PostItem = ({ data }) => {
 						{isDropdownOpen && (
 							<div className={styles.dropdownMenu}>
 								<div
-									className={styles.dropdownItem}
-									onClick={() => handleDropdownAction('edit')}>
+									className={`${styles.dropdownItem} ${
+										status === 'closed' ? styles.closedDropdownItem : ''
+									}`}
+									onClick={(e) => handleDropdownAction('edit', e)}>
 									수정
 								</div>
 								<div
-									className={styles.dropdownItem}
-									onClick={() => handleDropdownAction('close')}>
+									className={`${styles.dropdownItem} ${
+										status === 'closed' ? styles.closedDropdownItem : ''
+									}`}
+									onClick={(e) => handleDropdownAction('close', e)}>
 									마감
 								</div>
 								<div
 									className={`${styles.dropdownItem} ${styles.deleteItem}`}
-									onClick={() => handleDropdownAction('delete')}>
+									onClick={(e) => handleDropdownAction('delete', e)}>
 									삭제
 								</div>
 							</div>
