@@ -85,6 +85,10 @@ export const AskTab = () => {
 				setValue('email', userData.email)
 				setValue('phone', userData.phone)
 			} catch (error) {
+				setError('root.server', {
+					type: 'server',
+					message: '유저 정보 불러오기 실패',
+				})
 				console.error('error:', error)
 			}
 		}
