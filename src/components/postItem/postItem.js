@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './postItem.module.scss'
 import { EllipsisVerticalIcon } from '@heroicons/react/24/solid'
 import { useEffect, useState, useRef } from 'react'
-import PreviewModal from '../../pages/jobpost/PreviewModal'
+import PreviewModal from './PreviewModal'
 
 const PostItem = ({ data }) => {
 	const [itemTitle, setItemTitle] = useState('')
@@ -286,7 +286,8 @@ const PostItem = ({ data }) => {
 						top: 0,
 						left: 0,
 						zIndex: 1000,
-						cursor: isDragging ? 'grabbing' : 'grab',
+						// cursor: isDragging ? 'grabbing' : 'grab',
+						cursor: 'default',
 					}}
 					onMouseDown={handleMouseDown}
 					onClick={(e) => e.stopPropagation()}>
@@ -299,7 +300,6 @@ const PostItem = ({ data }) => {
 						}}
 						data={itemData}
 						timePassed={timePassed}
-						isUsedAtManagement={true}
 					/>
 				</div>
 			)}
