@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import styles from './NoticeMain.module.scss'
 import { NoticeTab } from './NoticeTab'
 import { FaqTab } from './FaqTab'
-import { AskTab } from './AskTab'
+import { InquiryTab } from './InquiryTab'
 
 export const NoticeMain = () => {
 	const [activeTab, setActiveTab] = useState('NoticeTab')
@@ -10,7 +10,7 @@ export const NoticeMain = () => {
 	const tabs = [
 		{ id: 'NoticeTab', label: '공지사항' },
 		{ id: 'FaqTab', label: 'FAQ' },
-		{ id: 'AskTab', label: '문의하기' },
+		{ id: 'InquiryTab', label: '문의하기' },
 	]
 
 	return (
@@ -46,7 +46,7 @@ export const NoticeMain = () => {
 			<div className={styles.tabContent}>
 				{activeTab === 'NoticeTab' && <NoticeTab />}
 				{activeTab === 'FaqTab' && <FaqTab />}
-				{activeTab === 'AskTab' && <AskTab />}
+				{activeTab === 'InquiryTab' && <InquiryTab />}
 			</div>
 		</div>
 	)
