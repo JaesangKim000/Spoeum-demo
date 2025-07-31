@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/solid'
-import styles from './AskTab.module.scss'
-import ValidationMap from '../signup/FirstSignup/components/BasicField/ValidationMap'
+import styles from './InquiryTab.module.scss'
+import ValidationMap from './ValidationMap'
 import axios from 'axios'
 
-export const AskTab = () => {
+export const InquiryTab = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [alert, setAlert] = useState({ message: '', type: '' })
 
@@ -43,7 +43,7 @@ export const AskTab = () => {
 			)
 			setAlert({ message: '문의가 성공적으로 접수되었어요!', type: 'success' })
 			reset()
-			console.log('Ask submitted:', response)
+			console.log('Inquiry submitted:', response)
 		} catch (err) {
 			setError('root.server', {
 				type: 'server',
@@ -54,7 +54,10 @@ export const AskTab = () => {
 	}
 
 	const onInvalid = (errors) => {
-		if (errors.consent) {
+		const errorKeys = Object.keys(errors)
+
+		// 오직 consent만 오류일 때만 알림 띄우기
+		if (errorKeys.length === 1 && errorKeys[0] === 'consent') {
 			setAlert({
 				message: '개인정보 수집 및 이용동의를 체크해주세요',
 				type: 'error',
@@ -99,7 +102,7 @@ export const AskTab = () => {
 		<FormProvider {...methods}>
 			<form className={styles.inputInfo} onSubmit={handleSubmit(onValid, onInvalid)}>
 				<div className={styles.inputBlock}>
-					<span className={styles.askLabel}>문의 제목</span>
+					<span className={styles.inquiryLabel}>문의 제목</span>
 					<input
 						{...register('title', ValidationMap.required)}
 						className={`${styles.fillinput} ${errors.title ? styles.invalid : ''}`}
@@ -113,7 +116,7 @@ export const AskTab = () => {
 
 				<div className={styles.inputBlock}>
 					<div className={styles.contentHeader}>
-						<span className={styles.askLabel}>문의 내용</span>
+						<span className={styles.inquiryLabel}>문의 내용</span>
 						<span className={styles.lengthChecker}>
 							<span className={styles.currentLength}>
 								{inputContent?.length || 0}
@@ -133,7 +136,7 @@ export const AskTab = () => {
 				</div>
 
 				<div className={styles.inputBlock}>
-					<span className={styles.askLabel}>이메일</span>
+					<span className={styles.inquiryLabel}>이메일</span>
 					<input
 						{...register('email', ValidationMap.email)}
 						className={`${styles.fillinput} ${errors.email ? styles.invalid : ''}`}
@@ -145,9 +148,9 @@ export const AskTab = () => {
 				</div>
 
 				<div className={styles.inputBlock}>
-					<span className={styles.askLabel}>휴대폰 번호</span>
+					<span className={styles.inquiryLabel}>휴대폰 번호</span>
 					<input
-						{...register('phone', ValidationMap.required)}
+						{...register('phone', ValidationMap.phone)}
 						className={`${styles.fillinput} ${errors.phone ? styles.invalid : ''}`}
 						placeholder="답변 받을 휴대폰 번호를 입력해주세요"
 					/>
@@ -167,7 +170,7 @@ export const AskTab = () => {
 							className={styles.hiddenCheckbox}
 						/>
 						<div className={styles.termsLabel}>
-							<span className={styles.askLabel} style={{ fontSize: '12px' }}>
+							<span className={styles.inquiryLabel} style={{ fontSize: '12px' }}>
 								개인정보 수집 및 이용 동의
 							</span>
 						</div>

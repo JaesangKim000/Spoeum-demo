@@ -36,9 +36,9 @@ export const NoticeTab = () => {
 				const noticeData = noticeResponse.data
 				const mapped = noticeData.map((item, index) => {
 					const id = item.id ?? index + 1
-					const title = item.title ?? '공지사항'
+					const title = item.subject ?? '공지사항'
 					const content = item.content ?? ''
-					const dateObj = new Date(item.createdAt || Date.now())
+					const dateObj = new Date(item.created_at || Date.now())
 					const yyyy = dateObj.getFullYear()
 					const mm = String(dateObj.getMonth() + 1).padStart(2, '0')
 					const dd = String(dateObj.getDate()).padStart(2, '0')
