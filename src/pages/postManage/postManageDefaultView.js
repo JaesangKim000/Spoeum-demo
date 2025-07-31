@@ -15,6 +15,7 @@ const PostManageDefaultView = () => {
 	const [activeMyPostList, setActiveMyPostList] = useState([])
 	const [closedMyPostList, setClosedMyPostList] = useState([])
 	const [loading, setLoading] = useState(false)
+	const [dataLoaded, setDataLoaded] = useState(false)
 	const [error, setError] = useState(null)
 	const navigate = useNavigate()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -47,6 +48,7 @@ const PostManageDefaultView = () => {
 
 				console.log('서버 응답 데이터:', response.data)
 				setMyPostList(response.data)
+				setDataLoaded(true)
 			} catch (err) {
 				console.error('API 요청 실패:', err)
 				console.error('에러 상세:', {
@@ -73,6 +75,7 @@ const PostManageDefaultView = () => {
 				}
 
 				setMyPostList([])
+				setDataLoaded(true)
 			} finally {
 				setLoading(false)
 			}
@@ -134,34 +137,43 @@ const PostManageDefaultView = () => {
 					</div>
 				)}
 
-				{!loading && !error && tab === '진행중' && activeMyPostList.length > 0 && (
-					<div className={styles.postItemContainer}>
-						{activeMyPostList.map((post) => (
-							<PostItem key={post.id} data={post} />
-						))}
-					</div>
-				)}
-				{!loading && !error && tab === '진행중' && activeMyPostList?.length === 0 && (
-					<div className={styles.noActivePostWrapper}>
-						<span className={styles.noPostText}>진행중인 공고가 없어요.</span>
-						<span className={styles.noPostText}>
-							지금 바로 인재를 찾는 공고를 작성해보세요!
-						</span>
-						<div
-							className={styles.jobPostButton}
-							onClick={() => navigate('/test/JobPostFirstPageView')}>
-							<span className={styles.jobPostButtonText}>
-								여러 캐디 지원자를 받아보고 싶어요
+				{!loading &&
+					!error &&
+					tab === '진행중' &&
+					activeMyPostList &&
+					activeMyPostList?.length > 0 && (
+						<div className={styles.postItemContainer}>
+							{activeMyPostList.map((post) => (
+								<PostItem key={post.id} data={post} />
+							))}
+						</div>
+					)}
+				{!loading &&
+					!error &&
+					dataLoaded &&
+					tab === '진행중' &&
+					activeMyPostList &&
+					activeMyPostList?.length === 0 && (
+						<div className={styles.noActivePostWrapper}>
+							<span className={styles.noPostText}>진행중인 공고가 없어요.</span>
+							<span className={styles.noPostText}>
+								지금 바로 인재를 찾는 공고를 작성해보세요!
 							</span>
-							<div className={styles.jobPostButtonSecond}>
-								<PencilIcon className={styles.jobPostButtonSecondIcon} />
-								<span className={styles.jobPostButtonSecondText}>
-									공고작성 바로가기
+							<div
+								className={styles.jobPostButton}
+								onClick={() => navigate('/test/JobPostFirstPageView')}>
+								<span className={styles.jobPostButtonText}>
+									여러 캐디 지원자를 받아보고 싶어요
 								</span>
+								<div className={styles.jobPostButtonSecond}>
+									<PencilIcon className={styles.jobPostButtonSecondIcon} />
+									<span className={styles.jobPostButtonSecondText}>
+										공고작성 바로가기
+									</span>
+								</div>
 							</div>
 						</div>
-					</div>
-				)}
+					)}
 
 				{!loading && !error && tab === '마감' && closedMyPostList.length === 0 && (
 					<div className={styles.noClosedPostWrapper}>
