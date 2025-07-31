@@ -89,6 +89,8 @@ import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
 import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
+import PostManageDefaultView from './pages/postManage/postManageDefaultView'
+import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 
@@ -169,6 +171,8 @@ function APP() {
 						path="/test/ContractManagementDetailView"
 						element={<ContractManagementDetailView />}
 					/>
+					<Route path="/test/postManageDefaultView" element={<PostManageDefaultView />} />
+					<Route path="/test/postManage/edit" element={<PostManageEdit />} />
 					<Route
 						path="/test/PaymentManageDefaultPage"
 						element={<PaymentManageDefaultPage />}

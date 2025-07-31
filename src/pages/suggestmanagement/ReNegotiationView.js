@@ -209,6 +209,7 @@ const ReNegotiationView = () => {
 				})
 				return normalized
 			}
+			//eslint
 
 			const deepEqual = (obj1, obj2) => {
 				const normalized1 = normalizeObject(obj1)
@@ -359,6 +360,7 @@ const ReNegotiationView = () => {
 						},
 					},
 				)
+				//eslint
 				console.log('response : ', response)
 				if (response.status >= 200 && response.status < 300) {
 					navigate(-1)

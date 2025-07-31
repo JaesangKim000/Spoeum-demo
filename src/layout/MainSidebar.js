@@ -87,7 +87,12 @@ export const MainSidebar = ({ ...props }) => {
 				<span
 					className={styles.option}
 					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/home')
+						navigateWithSession(
+							navigate,
+							'sessionData',
+							sessionData,
+							'/test/postManageDefaultView',
+						)
 					}>
 					<ClipboardIcon style={{ width: '18px', height: '18px', color: '#4B4A48' }} />
 					<span>공고관리</span>
