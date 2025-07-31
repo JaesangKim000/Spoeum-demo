@@ -3,7 +3,7 @@ import styles from './FaqTab.module.scss'
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline'
 import { Pagination } from './Pagination'
 import { SortBar } from './SortBar'
-import { TagFilter } from './TagFilter'
+import { CategoryFilter } from './CategoryFilter'
 import axios from 'axios'
 
 export const FaqTab = () => {
@@ -11,70 +11,70 @@ export const FaqTab = () => {
 	const [openId, setOpenId] = useState(null)
 	const [isNewestFirst, setIsNewestFirst] = useState(true)
 	const [currentPage, setCurrentPage] = useState(1)
-	const itemsPerPage = 10
-	const tagList = ['결제', '오류', '계약', '문의', '기타']
-	const [selectedTag, setSelectedTag] = useState('전체')
-	const [faqs, setFaqs] = useState([])
+	const [selectedCategory, setSelectedCategory] = useState('전체')
+	const [faqs, setFaqs] = useState(null)
 
-	// 임시 FAQ 목록 생성
-	// const faqs = useMemo(() => {
-	// 	return Array.from({ length: 40 }, (_, i) => {
-	// 		const id = i + 1
-	// 		const date = new Date(2025, 5, 1 + i)
-	// 		const yyyy = date.getFullYear()
-	// 		const mm = String(date.getMonth() + 1).padStart(2, '0')
-	// 		const dd = String(date.getDate()).padStart(2, '0')
-	// 		const randomTag = tagList[Math.floor(Math.random() * tagList.length)]
-	// 		return {
-	// 			id,
-	// 			tag: randomTag,
-	// 			question: `자주 묻는 질문 ${id}`,
-	// 			answer: `이것은 자주 묻는 질문 ${id}에 대한 답변입니다.`,
-	// 			date: `${yyyy}.${mm}.${dd}`,
-	// 		}
-	// 	})
-	// }, [])
+	const categoryList = ['결제', '오류', '계약', '문의', '기타']
+	const categoryMap = {
+		payment: '결제',
+		error: '오류',
+		contract: '계약',
+		inquiry: '문의',
+		etc: '기타',
+	}
+	const reverseCategoryMap = Object.fromEntries(
+		Object.entries(categoryMap).map(([k, v]) => [v, k]),
+	)
 
 	useEffect(() => {
 		const fetchFaq = async () => {
 			try {
-				const params = selectedTag !== '전체' ? { tag: selectedTag } : undefined
-				const FaqResponse = await axios.get(`${API_ENDPOINT}/boards/faq`, { params })
-				console.log('Faq response:', FaqResponse)
-				const FaqData = FaqResponse.data
-				const mapped = FaqData.map((item, index) => {
-					const tag = item.tag ?? ''
-					const id = item.id ?? index + 1
-					const title = item.subject ?? '공지사항'
+				const paramCategory =
+					selectedCategory !== '전체' ? reverseCategoryMap[selectedCategory] : undefined
+				const res = await axios.get(`${API_ENDPOINT}/boards/faq`, {
+					params: paramCategory ? { category: paramCategory } : undefined,
+				})
+				const mapped = res.data.map((item, index) => {
+					const category = categoryMap[item.category] ?? ''
+					const title = item.subject ?? '자주 묻는'
 					const content = item.content ?? ''
 					const dateObj = new Date(item.created_at || Date.now())
 					const yyyy = dateObj.getFullYear()
 					const mm = String(dateObj.getMonth() + 1).padStart(2, '0')
 					const dd = String(dateObj.getDate()).padStart(2, '0')
 					const date = `${yyyy}.${mm}.${dd}`
-
-					return { tag, id, title, content, date }
+					return {
+						id: index + 1,
+						category,
+						title,
+						content,
+						date,
+					}
 				})
 				setFaqs(mapped)
-			} catch (error) {
-				console.error('error:', error)
+			} catch (err) {
+				console.error('FAQ fetch error:', err)
+				setFaqs([])
 			}
 		}
 		fetchFaq()
-	}, [selectedTag])
+	}, [selectedCategory])
 
 	useEffect(() => {
 		setOpenId(null)
-	}, [currentPage, isNewestFirst, selectedTag])
+	}, [currentPage, isNewestFirst, selectedCategory])
 
-	const filteredFaqs =
-		selectedTag === '전체' ? faqs : [...faqs].filter((faq) => faq.tag === selectedTag)
+	const itemsPerPage = 10
 
-	const sortedFaqs = [...filteredFaqs].sort((a, b) => {
-		const dateA = new Date(a.date)
-		const dateB = new Date(b.date)
-		return isNewestFirst ? dateB - dateA : dateA - dateB
-	})
+	const sortedFaqs = useMemo(() => {
+		if (!faqs) return []
+		const sorted = [...faqs].sort((a, b) => {
+			const dateA = new Date(a.date)
+			const dateB = new Date(b.date)
+			return isNewestFirst ? dateB - dateA : dateA - dateB
+		})
+		return sorted
+	}, [faqs, isNewestFirst])
 
 	const totalPages = Math.ceil(sortedFaqs.length / itemsPerPage)
 	const currentItems = sortedFaqs.slice(
@@ -89,48 +89,59 @@ export const FaqTab = () => {
 	return (
 		<div className={styles.faqPanel}>
 			<div className={styles.faqFeature}>
-				<TagFilter tagList={tagList} selectedTag={selectedTag} onSelect={setSelectedTag} />
+				<CategoryFilter
+					categoryList={categoryList}
+					selectedCategory={selectedCategory}
+					onSelect={setSelectedCategory}
+				/>
 				<SortBar
 					isNewestFirst={isNewestFirst}
 					onToggle={() => setIsNewestFirst((prev) => !prev)}
 				/>
 			</div>
+
 			<div className={styles.faqWrapper}>
-				<ul className={styles.faqList}>
-					{faqs.length === 0 ? (
-						<div className={styles.emptyState}>자주 묻는 질문이 없습니다.</div>
-					) : (
-						currentItems.map((faq) => (
-							<div key={faq.id} className={styles.faqItem}>
-								<div className={styles.faqHeader} onClick={() => toggle(faq.id)}>
-									<div className={styles.faqLabel}>
-										<span className={styles.faqTag}>{faq.tag}</span>
-										<span className={styles.faqQuestion}>{faq.question}</span>
+				{faqs === null ? null : faqs.length === 0 ? (
+					<p className={styles.emptyState}>자주 묻는 질문이 없습니다.</p>
+				) : (
+					<>
+						<ul className={styles.faqList}>
+							{currentItems.map((faq) => (
+								<li key={faq.id} className={styles.faqItem}>
+									<div
+										className={styles.faqHeader}
+										onClick={() => toggle(faq.id)}>
+										<div className={styles.faqLabel}>
+											<span className={styles.faqCategory}>
+												{faq.category}
+											</span>
+											<span className={styles.faqQuestion}>{faq.title}</span>
+										</div>
+										<div className={styles.faqMeta}>
+											<span className={styles.faqDate}>{faq.date}</span>
+											{openId === faq.id ? (
+												<ChevronUpIcon className={styles.faqIcon} />
+											) : (
+												<ChevronDownIcon className={styles.faqIcon} />
+											)}
+										</div>
 									</div>
-									<div className={styles.faqMeta}>
-										<span className={styles.faqDate}>{faq.date}</span>
-										{openId === faq.id ? (
-											<ChevronUpIcon className={styles.faqIcon} />
-										) : (
-											<ChevronDownIcon className={styles.faqIcon} />
-										)}
-									</div>
-								</div>
-								{openId === faq.id && (
-									<div className={styles.faqContent}>
-										<div className={styles.divider}></div>
-										{faq.answer}
-									</div>
-								)}
-							</div>
-						))
-					)}
-				</ul>
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					onPageChange={setCurrentPage}
-				/>
+									{openId === faq.id && (
+										<div className={styles.faqContent}>
+											<div className={styles.divider}></div>
+											{faq.content}
+										</div>
+									)}
+								</li>
+							))}
+						</ul>
+						<Pagination
+							currentPage={currentPage}
+							totalPages={totalPages}
+							onPageChange={setCurrentPage}
+						/>
+					</>
+				)}
 			</div>
 		</div>
 	)
