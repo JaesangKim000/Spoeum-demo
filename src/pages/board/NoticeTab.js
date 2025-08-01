@@ -18,16 +18,16 @@ export const NoticeTab = () => {
 		const fetchNotice = async () => {
 			try {
 				const res = await axios.get(`${API_ENDPOINT}/boards/notice`)
+				const noticeLength = res.data.length
 				const mapped = res.data.map((item, index) => {
-					const id = index + 1
+					const id = noticeLength - index
 					const title = item.subject ?? '공지사항'
 					const content = item.content ?? ''
-					const dateObj = new Date(item.created_at || Date.now())
+					const dateObj = new Date(item.createdAt || Date.now())
 					const yyyy = dateObj.getFullYear()
 					const mm = String(dateObj.getMonth() + 1).padStart(2, '0')
 					const dd = String(dateObj.getDate()).padStart(2, '0')
 					const date = `${yyyy}.${mm}.${dd}`
-
 					return { id, title, content, date }
 				})
 				setNotices(mapped)
@@ -43,6 +43,11 @@ export const NoticeTab = () => {
 		? [...notices].sort((a, b) => {
 				const dateA = new Date(a.date)
 				const dateB = new Date(b.date)
+
+				if (dateA.getTime() === dateB.getTime()) {
+					return isNewestFirst ? b.id - a.id : a.id - b.id
+				}
+
 				return isNewestFirst ? dateB - dateA : dateA - dateB
 			})
 		: []
@@ -73,7 +78,9 @@ export const NoticeTab = () => {
 					<>
 						<ul className={styles.noticeList}>
 							{currentItems.map((notice) => (
-								<li key={notice.id} className={styles.noticeItem}>
+								<li
+									key={notice.id}
+									className={`${styles.noticeItem} ${openId === notice.id ? styles.active : ''}`}>
 									<div
 										className={styles.noticeHeader}
 										onClick={() => toggle(notice.id)}>

@@ -34,6 +34,7 @@ export const FaqTab = () => {
 				const res = await axios.get(`${API_ENDPOINT}/boards/faq`, {
 					params: paramCategory ? { category: paramCategory } : undefined,
 				})
+				const faqLength = res.data.length
 				const mapped = res.data.map((item, index) => {
 					const category = categoryMap[item.category] ?? ''
 					const title = item.subject ?? '자주 묻는'
@@ -44,7 +45,7 @@ export const FaqTab = () => {
 					const dd = String(dateObj.getDate()).padStart(2, '0')
 					const date = `${yyyy}.${mm}.${dd}`
 					return {
-						id: index + 1,
+						id: faqLength - index - 1,
 						category,
 						title,
 						content,
@@ -107,7 +108,9 @@ export const FaqTab = () => {
 					<>
 						<ul className={styles.faqList}>
 							{currentItems.map((faq) => (
-								<li key={faq.id} className={styles.faqItem}>
+								<li
+									key={faq.id}
+									className={`${styles.faqItem} ${openId === faq.id ? styles.active : ''}`}>
 									<div
 										className={styles.faqHeader}
 										onClick={() => toggle(faq.id)}>

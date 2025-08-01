@@ -22,9 +22,8 @@
 .inquiryLabel {
 	display: flex;
 	align-items: center;
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 600;
-	font-style: SemiBold;
 	font-size: 14px;
 	color: #4b4a48;
 }
@@ -32,7 +31,7 @@
 .fillinput {
 	display: flex;
 	align-items: center;
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 14px;
@@ -46,7 +45,7 @@
 	text-overflow: ellipsis;
 
 	&::placeholder {
-		font-family: Pretendard-Regular;
+		font-family: Pretendard;
 		font-weight: 500;
 		font-style: Medium;
 		font-size: 14px;
@@ -68,7 +67,7 @@
 
 .contentArea {
 	display: flex;
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 14px;
@@ -82,7 +81,7 @@
 	text-overflow: ellipsis;
 
 	&::placeholder {
-		font-family: Pretendard-Regular;
+		font-family: Pretendard;
 		font-weight: 500;
 		font-style: Medium;
 		font-size: 14px;
@@ -107,7 +106,7 @@
 }
 
 .currentLength {
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 12px;
@@ -116,7 +115,7 @@
 
 .maxLength {
 	display: flex;
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 12px;
@@ -153,9 +152,8 @@
 	justify-content: center;
 	align-items: center;
 	background: #085e4b;
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 600;
-	font-style: SemiBold;
 	font-size: 14px;
 	color: #ffffff;
 	border: none;
@@ -208,7 +206,7 @@
 }
 
 .subText {
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 12px;
@@ -223,7 +221,7 @@
 }
 
 .kakaotalkLink {
-	font-family: Pretendard-Regular;
+	font-family: Pretendard;
 	font-weight: 500;
 	font-style: Medium;
 	font-size: 12px;

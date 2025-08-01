@@ -20,7 +20,7 @@ export const NoticeMain = () => {
 					{tabs.find((tab) => tab.id === activeTab)?.label}
 				</span>
 
-				<div className={styles.buttonBox} role="tablist" aria-label="공지사항 탭">
+				<div className={styles.buttonBox} role="tablist" aria-label="탭 이동">
 					{tabs.map((tab) => (
 						<button
 							key={tab.id}
