@@ -19,8 +19,6 @@ import {
 	MyInfoView,
 	MyPaymentView,
 	MyContractInfoView,
-	FaqListView,
-	NoticeListView,
 	ScheduleCheckView,
 	RequesterDetailView,
 	OfferListView,
@@ -89,6 +87,7 @@ import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { ContractManagementListView } from './pages/contractmanagement/ContractManagementListView'
 import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
+import { NoticeMain } from './pages/board/NoticeMain'
 import PostManageDefaultView from './pages/postManage/postManageDefaultView'
 import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
@@ -649,11 +648,7 @@ function APP() {
 					{/*	element={<TourRecruitInfoFormView API_ENDPOINT={API_ENDPOINT} />}*/}
 					{/*/>*/}
 
-					<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
-					<Route
-						path="/notice"
-						element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />}
-					/>
+					<Route path="/notice" element={<NoticeMain />} />
 
 					<Route
 						path="/payment"

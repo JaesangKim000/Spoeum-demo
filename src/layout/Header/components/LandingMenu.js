@@ -37,13 +37,9 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 				</span>
 				<span
 					className={styles.menuOption}
-					onClick={() => {
-						if (auth.isAuthentication) {
-							navigate('/search/talent')
-						} else {
-							navigate('/login')
-						}
-					}}>
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/notice')
+					}>
 					공지사항
 				</span>
 				<button

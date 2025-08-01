@@ -1,13 +1,30 @@
 {
-	"extends": ["react-app", "react-app/jest", "plugin:prettier/recommended"],
-	"plugins": ["prettier", "import"],
+	"extends": [
+		"react-app",
+		"react-app/jest",
+		"plugin:prettier/recommended"
+	],
+	"plugins": [
+		"prettier",
+		"import"
+	],
 	"rules": {
 		"prettier/prettier": "error",
 		"import/order": [
 			"warn",
 			{
-				"groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
-				"alphabetize": { "order": "asc", "caseInsensitive": true }
+				"groups": [
+					"builtin",
+					"external",
+					"internal",
+					"parent",
+					"sibling",
+					"index"
+				],
+				"alphabetize": {
+					"order": "asc",
+					"caseInsensitive": true
+				}
 			}
 		]
 	}
