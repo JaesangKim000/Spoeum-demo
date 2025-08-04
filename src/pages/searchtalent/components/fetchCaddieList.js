@@ -17,10 +17,7 @@ export async function fetchCaddieList({ keyword, isOnlyTourCaddie, isTourSelecte
 			(caddie) =>
 				caddie?.name.includes(keyword) &&
 				(!isOnlyTourCaddie || caddie?.user_type.includes('tourCaddie')) &&
-				(!isTourSelected ||
-					caddie?.preferred_contract.selectedTournaments.map((tour) =>
-						tour.id.includes(),
-					)),
+				(!isTourSelected || caddie?.selectedTournaments.map((tour) => tour.id.includes())),
 		) // includes괄호안에 프로가 선택한 대회id들어간다
 		console.log('filteredCaddies:', filteredCaddies)
 		return filteredCaddies

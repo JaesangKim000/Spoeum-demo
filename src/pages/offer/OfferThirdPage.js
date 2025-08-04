@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './OfferThirdPage.module.scss'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useAuthStatus } from '../../utils'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -16,6 +16,9 @@ const OfferThirdPage = () => {
 	const [userAssociation, setUserAssociation] = useState(null)
 	const [loading, setLoading] = useState(false)
 	const [error, setError] = useState(null)
+	const [hasOverSeasPreferredContract, setHasOverSeasPreferredContract] = useState(false)
+	const [hasDomesticPreferredContract, setHasDomesticPreferredContract] = useState(false)
+	const [hasGeneralPreferredContract, setHasGeneralPreferredContract] = useState(false)
 
 	const [informationDisplayOption, setInformationDisplayOption] = useState(null)
 	const [previousSessionData, setPreviousSessionData] = useState(null)
@@ -116,30 +119,26 @@ const OfferThirdPage = () => {
 						response.data?.domesticContract,
 					)
 
-					// 해외 계약 폼이 있고 이전 데이터가 있는 경우
-					if (
-						informationForDisplay.isOverseasContract &&
-						response.data?.overseasContract
-					) {
+					// 해외 계약 이전 데이터가 있는 경우
+					if (response.data?.overseasContract) {
 						// 이전 해외 계약 데이터를 sessionStorage에 저장하여 폼에서 사용할 수 있도록 함
 						sessionStorage.setItem(
 							'OverseasContractPreviousData',
 							JSON.stringify(response.data.overseasContract),
 						)
 						console.log('해외 계약 이전 데이터 저장:', response.data.overseasContract)
+						setHasOverSeasPreferredContract(true)
 					}
 
-					// 국내 계약 폼이 있고 이전 데이터가 있는 경우
-					if (
-						informationForDisplay.isDomesticContract &&
-						response.data?.domesticContract
-					) {
+					// 국내 계약 이전 데이터가 있는 경우
+					if (response.data?.domesticContract) {
 						// 이전 국내 계약 데이터를 sessionStorage에 저장하여 폼에서 사용할 수 있도록 함
 						sessionStorage.setItem(
 							'DomesticContractPreviousData',
 							JSON.stringify(response.data.domesticContract),
 						)
 						console.log('국내 계약 이전 데이터 저장:', response.data.domesticContract)
+						setHasDomesticPreferredContract(true)
 					}
 
 					// 일반 계약 폼이 있고 이전 데이터가 있는 경우
@@ -162,12 +161,17 @@ const OfferThirdPage = () => {
 	}, [])
 
 	// validation 상태를 상위 컴포넌트로 전달
-	const handleValidationChange = (formType, isValid) => {
-		setFormValidations((prev) => ({
-			...prev,
-			[formType]: isValid,
-		}))
-	}
+	const handleValidationChange = useCallback((formType, isValid) => {
+		console.log(`Validation changed for ${formType}:`, isValid)
+		setFormValidations((prev) => {
+			const newState = {
+				...prev,
+				[formType]: isValid,
+			}
+			console.log('New formValidations state:', newState)
+			return newState
+		})
+	}, [])
 
 	const setDataFromPreviousPage = async () => {
 		const jobPostContractType = sessionStorage.getItem('JobPostContractType')
@@ -668,6 +672,7 @@ const OfferThirdPage = () => {
 						<DomesticContractInfoSubmitForm
 							ref={domesticFormRef}
 							onValidationChange={handleValidationChange}
+							hasDomesticPreferredContract={hasDomesticPreferredContract}
 						/>
 					)}
 				{!informationForDisplay.isGeneralContract &&
@@ -675,6 +680,7 @@ const OfferThirdPage = () => {
 						<OverseasContractInfoSubmitForm
 							ref={overseasFormRef}
 							onValidationChange={handleValidationChange}
+							hasOverSeasPreferredContract={hasOverSeasPreferredContract}
 						/>
 					)}
 			</div>
@@ -705,8 +711,21 @@ const OfferThirdPage = () => {
 							}}
 							className={
 								(() => {
+									console.log('Button validation check:', {
+										isGeneralContract: informationForDisplay.isGeneralContract,
+										isDomesticContract:
+											informationForDisplay.isDomesticContract,
+										isOverseasContract:
+											informationForDisplay.isOverseasContract,
+										formValidations,
+									})
+
 									// 일반 계약인 경우
 									if (informationForDisplay.isGeneralContract) {
+										console.log(
+											'General contract validation:',
+											formValidations.general,
+										)
 										return formValidations.general
 									}
 									// 국내만 있는 경우
@@ -714,6 +733,10 @@ const OfferThirdPage = () => {
 										informationForDisplay.isDomesticContract &&
 										!informationForDisplay.isOverseasContract
 									) {
+										console.log(
+											'Domestic only validation:',
+											formValidations.domestic,
+										)
 										return formValidations.domestic
 									}
 									// 해외만 있는 경우
@@ -721,6 +744,10 @@ const OfferThirdPage = () => {
 										informationForDisplay.isOverseasContract &&
 										!informationForDisplay.isDomesticContract
 									) {
+										console.log(
+											'Overseas only validation:',
+											formValidations.overseas,
+										)
 										return formValidations.overseas
 									}
 									// 국내와 해외가 모두 있는 경우 둘 다 통과해야 함
@@ -728,8 +755,16 @@ const OfferThirdPage = () => {
 										informationForDisplay.isDomesticContract &&
 										informationForDisplay.isOverseasContract
 									) {
-										return formValidations.domestic && formValidations.overseas
+										const bothValid =
+											formValidations.domestic && formValidations.overseas
+										console.log('Both contracts validation:', {
+											domestic: formValidations.domestic,
+											overseas: formValidations.overseas,
+											bothValid,
+										})
+										return bothValid
 									}
+									console.log('No matching condition, returning false')
 									return false
 								})()
 									? styles.nextButton

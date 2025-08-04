@@ -45,7 +45,7 @@ export const SearchTalent = () => {
 						userId,
 					})
 					if (Array.isArray(list) && list.length > 0) {
-						setCaddieList(list)
+						setCaddieData(list)
 					}
 				}
 			} catch (err) {
@@ -55,6 +55,7 @@ export const SearchTalent = () => {
 			}
 		}
 		loadCaddieList()
+		console.log('caddieData: ', caddieData)
 	}, [keyword, onlyCaddie])
 
 	return (
@@ -85,6 +86,10 @@ export const SearchTalent = () => {
 						console.log(`caddie ${index} preferredContract:`, caddie?.preferredContract)
 						console.log(`caddie ${index} name:`, caddie?.name)
 						console.log(`caddie ${index} whichCaddie:`, caddie?.whichCaddie)
+						console.log(
+							`caddie ${index} user_preferred_contract:`,
+							caddie?.user_preferred_contract,
+						)
 
 						// CaddieDisplay 렌더링 시도
 						try {

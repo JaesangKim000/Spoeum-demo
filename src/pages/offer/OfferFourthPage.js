@@ -208,8 +208,8 @@ const OfferFourthPage = () => {
 				setIsSuccessMessageOpen(true)
 				setTimeout(() => {
 					setIsSuccessMessageOpen(false)
-					navigate('/')
-				}, 3000)
+				}, 2000)
+				navigate('/test/SuggestManagementDefaultView')
 			} else {
 				alert('공고 작성에 실패했습니다.')
 			}

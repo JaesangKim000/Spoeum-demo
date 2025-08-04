@@ -61,12 +61,7 @@ export const ButtonBox = ({ userType }) => {
 				<button
 					className={styles.btnGreen2}
 					onClick={() =>
-						navigateWithSession(
-							navigate,
-							'sessionData',
-							sessionData,
-							`/signup/tour-pro`,
-						)
+						navigateWithSession(navigate, 'sessionData', sessionData, `/signup`)
 					}>
 					회원가입
 				</button>
