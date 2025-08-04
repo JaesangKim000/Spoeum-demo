@@ -35,6 +35,25 @@ export const SuggestManagementDetailView = React.memo(() => {
 	const [haveToIndicateChanges, setHaveToIndicateChanges] = useState(false)
 	const offerModalRef = useRef(null)
 	const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false)
+	const [isHistoryModalDragging, setIsHistoryModalDragging] = useState(false)
+	const [historyModalDragOffset, setHistoryModalDragOffset] = useState({ x: 0, y: 0 })
+	const [historyModalPosition, setHistoryModalPosition] = useState({ x: 0, y: 0 })
+	const [historyModalHasBeenDragged, setHistoryModalHasBeenDragged] = useState(false)
+
+	// ESC 키로 모달 닫기
+	const handleKeyDown = useCallback(
+		(e) => {
+			if (e.key === 'Escape') {
+				if (isHistoryModalOpen) {
+					setIsHistoryModalOpen(false)
+				}
+				if (offerModalOpen) {
+					setOfferModalOpen(false)
+				}
+			}
+		},
+		[isHistoryModalOpen, offerModalOpen],
+	)
 
 	console.log(suggestManagementDetail)
 
@@ -202,6 +221,14 @@ export const SuggestManagementDetailView = React.memo(() => {
 		fetchSuggestManagementDetail()
 	}, [fetchSuggestManagementDetail])
 
+	// ESC 키 이벤트 리스너 추가
+	useEffect(() => {
+		document.addEventListener('keydown', handleKeyDown)
+		return () => {
+			document.removeEventListener('keydown', handleKeyDown)
+		}
+	}, [handleKeyDown])
+
 	// 계산된 값들을 상태에 반영
 	useEffect(() => {
 		setIsOverseasTourIncluded(overseasTourIncluded)
@@ -228,6 +255,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 	// }, [suggestManagementDetail])
 
 	const modalRef = useRef(null)
+	const historyModalRef = useRef(null)
 	const [isDragging, setIsDragging] = useState(false)
 	const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
 	const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
@@ -242,6 +270,17 @@ export const SuggestManagementDetailView = React.memo(() => {
 				y: e.clientY - rect.top,
 			})
 			setIsDragging(true)
+		}
+	}, [])
+
+	const handleHistoryModalMouseDown = useCallback((e) => {
+		if (historyModalRef.current) {
+			const rect = historyModalRef.current.getBoundingClientRect()
+			setHistoryModalDragOffset({
+				x: e.clientX - rect.left,
+				y: e.clientY - rect.top,
+			})
+			setIsHistoryModalDragging(true)
 		}
 	}, [])
 
@@ -268,20 +307,50 @@ export const SuggestManagementDetailView = React.memo(() => {
 		[isDragging, dragOffset],
 	)
 
+	const handleHistoryModalMouseMove = useCallback(
+		(e) => {
+			if (isHistoryModalDragging && historyModalRef.current) {
+				const newX = e.clientX - historyModalDragOffset.x
+				const newY = e.clientY - historyModalDragOffset.y
+
+				// 화면 경계 체크
+				const maxX = window.innerWidth - historyModalRef.current.offsetWidth
+				const maxY = window.innerHeight - historyModalRef.current.offsetHeight
+
+				const clampedX = Math.max(0, Math.min(newX, maxX))
+				const clampedY = Math.max(0, Math.min(newY, maxY))
+
+				historyModalRef.current.style.transform = `translate(${clampedX}px, ${clampedY}px)`
+
+				// 위치 업데이트
+				setHistoryModalPosition({ x: clampedX, y: clampedY })
+				setHistoryModalHasBeenDragged(true)
+			}
+		},
+		[isHistoryModalDragging, historyModalDragOffset],
+	)
+
 	const handleMouseUp = useCallback(() => {
 		setIsDragging(false)
+		setIsHistoryModalDragging(false)
 	}, [])
 
 	useEffect(() => {
-		if (isDragging) {
-			document.addEventListener('mousemove', handleMouseMove)
+		if (isDragging || isHistoryModalDragging) {
+			document.addEventListener(
+				'mousemove',
+				isDragging ? handleMouseMove : handleHistoryModalMouseMove,
+			)
 			document.addEventListener('mouseup', handleMouseUp)
 			return () => {
-				document.removeEventListener('mousemove', handleMouseMove)
+				document.removeEventListener(
+					'mousemove',
+					isDragging ? handleMouseMove : handleHistoryModalMouseMove,
+				)
 				document.removeEventListener('mouseup', handleMouseUp)
 			}
 		}
-	}, [isDragging, dragOffset])
+	}, [isDragging, isHistoryModalDragging, dragOffset, historyModalDragOffset])
 
 	// 모달이 열릴 때 위치 설정
 	useEffect(() => {
@@ -304,11 +373,34 @@ export const SuggestManagementDetailView = React.memo(() => {
 		}
 	}, [offerModalOpen, hasBeenDragged, modalPosition])
 
+	// 히스토리 모달이 열릴 때 위치 설정
+	useEffect(() => {
+		if (isHistoryModalOpen && historyModalRef.current) {
+			let targetX, targetY
+
+			if (historyModalHasBeenDragged) {
+				// 이전에 드래그한 위치가 있으면 그 위치 사용
+				targetX = historyModalPosition.x
+				targetY = historyModalPosition.y
+			} else {
+				// 처음 열리는 경우 왼쪽 30%, 위쪽 50% 위치
+				const modalWidth = 400
+				const modalHeight = 500
+				targetX = window.innerWidth * 0.3 - modalWidth / 2
+				targetY = window.innerHeight * 0.5 - modalHeight / 2
+			}
+
+			historyModalRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`
+		}
+	}, [isHistoryModalOpen, historyModalHasBeenDragged, historyModalPosition])
+
 	// 페이지를 벗어날 때 모달 위치 초기화
 	useEffect(() => {
 		return () => {
 			setHasBeenDragged(false)
 			setModalPosition({ x: 0, y: 0 })
+			setHistoryModalHasBeenDragged(false)
+			setHistoryModalPosition({ x: 0, y: 0 })
 		}
 	}, [])
 
@@ -470,10 +562,35 @@ export const SuggestManagementDetailView = React.memo(() => {
 	return (
 		<div className={styles.suggestManagementDetailViewContainer}>
 			{isHistoryModalOpen && (
-				<HistoryModal
-					onClose={() => setIsHistoryModalOpen(false)}
-					offerHistory={offerHistory}
-				/>
+				<div
+					style={{
+						position: 'fixed',
+						top: 0,
+						left: 0,
+						width: '100%',
+						height: '100%',
+						zIndex: 999,
+					}}
+					onClick={() => setIsHistoryModalOpen(false)}>
+					<div
+						ref={historyModalRef}
+						style={{
+							width: 'fit-content',
+							height: 'fit-content',
+							position: 'fixed',
+							top: 0,
+							left: 0,
+							zIndex: 1000,
+							cursor: isHistoryModalDragging ? 'grabbing' : 'grab',
+						}}
+						onMouseDown={handleHistoryModalMouseDown}
+						onClick={(e) => e.stopPropagation()}>
+						<HistoryModal
+							onClose={() => setIsHistoryModalOpen(false)}
+							offerHistory={offerHistory}
+						/>
+					</div>
+				</div>
 			)}
 			<div className={styles.backButton} onClick={() => navigate(-1)}>
 				<ArrowLeftIcon className={styles.backButtonIcon} />
@@ -485,11 +602,11 @@ export const SuggestManagementDetailView = React.memo(() => {
 						<div className={styles.creationDate}>
 							{suggestManagementDetail?.offer?.created_at.slice(0, 10)}
 						</div>
-						<div
-							className={styles.headerStatus}
-							onClick={() => setIsHistoryModalOpen(true)}>
+						<div className={styles.headerStatus}>
 							{!isFirstOffer && (
-								<div className={styles.historyStatus}>
+								<div
+									className={styles.historyStatus}
+									onClick={() => setIsHistoryModalOpen(true)}>
 									<ArrowsRightLeftIcon className={styles.historyStatusIcon} />
 									{offerHistory?.length}
 								</div>
@@ -1537,23 +1654,34 @@ export const SuggestManagementDetailView = React.memo(() => {
 				)}
 			{offerModalOpen && (
 				<div
-					ref={offerModalRef}
 					style={{
-						width: 'fit-content',
-						height: 'fit-content',
 						position: 'fixed',
 						top: 0,
 						left: 0,
-						zIndex: 1000,
-						cursor: isDragging ? 'grabbing' : 'grab',
+						width: '100%',
+						height: '100%',
+						zIndex: 999,
 					}}
-					onMouseDown={handleMouseDown}
-					onClick={(e) => e.stopPropagation()}>
-					<OfferModal
-						isOpen={offerModalOpen}
-						onClose={() => setOfferModalOpen(false)}
-						data={suggestManagementDetail}
-					/>
+					onClick={() => setOfferModalOpen(false)}>
+					<div
+						ref={offerModalRef}
+						style={{
+							width: 'fit-content',
+							height: 'fit-content',
+							position: 'fixed',
+							top: 0,
+							left: 0,
+							zIndex: 1000,
+							cursor: isDragging ? 'grabbing' : 'grab',
+						}}
+						onMouseDown={handleMouseDown}
+						onClick={(e) => e.stopPropagation()}>
+						<OfferModal
+							isOpen={offerModalOpen}
+							onClose={() => setOfferModalOpen(false)}
+							data={suggestManagementDetail}
+						/>
+					</div>
 				</div>
 			)}
 

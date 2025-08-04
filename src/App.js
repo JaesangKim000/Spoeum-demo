@@ -19,8 +19,6 @@ import {
 	MyInfoView,
 	MyPaymentView,
 	MyContractInfoView,
-	FaqListView,
-	NoticeListView,
 	ScheduleCheckView,
 	RequesterDetailView,
 	OfferListView,
@@ -91,6 +89,11 @@ import { ContractManagementDetailView } from './pages/contractmanagement'
 import { FindCredentials } from './pages/auth/FindCredentials'
 import { MyInfo } from './pages/myinfo/MyInfo'
 import { BasicInfo } from './pages/myinfo/BasicInfo'
+import { NoticeMain } from './pages/board/NoticeMain'
+import PostManageDefaultView from './pages/postManage/postManageDefaultView'
+import PostManageEdit from './pages/postManage/PostManageEdit'
+import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
+import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -120,9 +123,20 @@ function APP() {
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
 					<Route
 						path="/onboarding/select-tournament"
-						element={<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<OnboardDefaultView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
-					<Route path="/onboarding/contract-info" element={<OnboardingNext />} />
+					<Route
+						path="/onboarding/contract-info"
+						element={
+							<RequireAuth>
+								<OnboardingNext />
+							</RequireAuth>
+						}
+					/>
 					<Route
 						path="signup/tour-pro/verification"
 						element={<SignupVerificationForm />}></Route>
@@ -135,71 +149,160 @@ function APP() {
 					/>
 					<Route path="/login" element={<Login />} />
 					<Route path="/test/find/credentials" element={<FindCredentials />} />
-
 					<Route
 						path="/home"
 						element={
-							<PrivateRoute>
+							<RequireAuth>
 								<Home />
-							</PrivateRoute>
-						}
-					/>
-					<Route
-						path="/test/myinfo"
-						element={
-							<PrivateRoute>
-								<MyInfo />
-							</PrivateRoute>
+							</RequireAuth>
 						}
 					/>
 					<Route path="/test/basicinfo" element={<BasicInfo />} />
 					<Route
 						path="/search/talent"
 						element={
-							<PrivateRoute>
+							<RequireAuth>
 								<SearchTalent />
-							</PrivateRoute>
+							</RequireAuth>
 						}
 					/>
-					<Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} />
+					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
 					<Route
 						path="/test/JobPostFirstPageView"
-						element={<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<JobPostFirstPageView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path="/test/JobPostSecondPageView"
-						element={<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<JobPostSecondPageView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
 					{/* <Route path="/" element={<HomeView API_ENDPOINT={API_ENDPOINT} />} /> */}
-					<Route path="/offer/OfferDefaultPage" element={<OfferDefaultPage />} />
-					<Route path="/offer/OfferSecondPage" element={<OfferSecondPage />} />
-					<Route path="/offer/OfferThirdPage" element={<OfferThirdPage />} />
-					<Route path="/offer/OfferFourthPage" element={<OfferFourthPage />} />
-					<Route path="/offer/MockCaddie" element={<MockCaddie />} />
+					<Route
+						path="/offer/OfferDefaultPage"
+						element={
+							<RequireAuth>
+								<OfferDefaultPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/offer/OfferSecondPage"
+						element={
+							<RequireAuth>
+								<OfferSecondPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/offer/OfferThirdPage"
+						element={
+							<RequireAuth>
+								<OfferThirdPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/offer/MockCaddie"
+						element={
+							<RequireAuth>
+								<MockCaddie />
+							</RequireAuth>
+						}
+					/>
 					<Route
 						path="/test/JobPostThirdPageView"
-						element={<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<JobPostThirdPageView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path="/test/JobPostFourthPageView"
-						element={<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />}
+						element={
+							<RequireAuth>
+								<JobPostFourthPageView API_ENDPOINT={API_ENDPOINT} />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path="/test/SuggestManagementDefaultView"
-						element={<SuggestManagementDefaultView />}
+						element={
+							<RequireAuth>
+								<SuggestManagementDefaultView />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path="/test/SuggestManagementDetailView"
-						element={<SuggestManagementDetailView />}
+						element={
+							<RequireAuth>
+								<SuggestManagementDetailView />
+							</RequireAuth>
+						}
 					/>
-					<Route path="/test/ReNegotiationView" element={<ReNegotiationView />} />
+					<Route
+						path="/test/ReNegotiationView"
+						element={
+							<RequireAuth>
+								<ReNegotiationView />
+							</RequireAuth>
+						}
+					/>
 					<Route
 						path="/test/ContractManagementListView"
-						element={<ContractManagementListView />}
+						element={
+							<RequireAuth>
+								<ContractManagementListView />
+							</RequireAuth>
+						}
 					/>
 					<Route
 						path="/test/ContractManagementDetailView"
-						element={<ContractManagementDetailView />}
+						element={
+							<RequireAuth>
+								<ContractManagementDetailView />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/test/postManageDefaultView"
+						element={
+							<RequireAuth>
+								<PostManageDefaultView />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/test/postManage/edit"
+						element={
+							<RequireAuth>
+								<PostManageEdit />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/test/PaymentManageDefaultPage"
+						element={
+							<RequireAuth>
+								<PaymentManageDefaultPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/test/PaymentManageDetailPage"
+						element={
+							<RequireAuth>
+								<PaymentManageDetailPage />
+							</RequireAuth>
+						}
 					/>
 
 					<Route path="/about" element={<AboutView />} />
@@ -556,11 +659,7 @@ function APP() {
 					{/*	element={<TourRecruitInfoFormView API_ENDPOINT={API_ENDPOINT} />}*/}
 					{/*/>*/}
 
-					<Route path="/faq" element={<FaqListView API_ENDPOINT={API_ENDPOINT} />} />
-					<Route
-						path="/notice"
-						element={<NoticeListView API_ENDPOINT={API_ENDPOINT} />}
-					/>
+					<Route path="/notice" element={<NoticeMain />} />
 
 					<Route
 						path="/payment"

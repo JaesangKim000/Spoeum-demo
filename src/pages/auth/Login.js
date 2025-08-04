@@ -33,7 +33,6 @@ export const Login = () => {
 			})
 			console.log('response:', response)
 			const { token, user } = response.data || {}
-			const userName = auth.user?.name
 			if (token && user) {
 				if (user.userType === 'tourPro') {
 					/* 가입대기 여부 확인 keyword로 검색시 승인된 사용자들만 로그인 하게끔 

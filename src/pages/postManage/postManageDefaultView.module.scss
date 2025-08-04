@@ -1,0 +1,124 @@
+.postManageDefaultView {
+	display: flex;
+	flex-direction: column;
+	width: 520px;
+	margin-top: 48px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.postManageTitle {
+	font-size: 24px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #1b1b1b;
+}
+
+.tabContainer {
+	display: flex;
+	margin-top: 40px;
+	width: 100%;
+	height: 26px;
+}
+
+.tabItem {
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #c9c9c9;
+	letter-spacing: 0%;
+	display: flex;
+	justify-content: center;
+	border-bottom: 1px solid #c9c9c9;
+	flex: 1;
+	cursor: pointer;
+}
+
+.activeTab {
+	color: #1b1b1b !important;
+	border-bottom: 2px solid #1b1b1b !important;
+}
+
+.postManageList {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 445px;
+}
+
+.noActivePostWrapper {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	flex-direction: column;
+	padding-top: 140px;
+	padding-bottom: 140px;
+	height: 388px;
+}
+
+.noPostText {
+	color: #a0a0a0;
+	line-height: 140%;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.jobPostButton {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background-color: #085e4b;
+	border-radius: 4px;
+	border: none;
+	padding: 12px 16px;
+	box-shadow: 0px 4px 16px 0px #00000014;
+	color: #ffffffcc;
+	width: 239px;
+	height: fit-content;
+	margin-top: 10px;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.jobPostButtonText {
+	color: #ffffffcc;
+	font-size: 12px;
+	line-height: 100%;
+	font-weight: 500;
+}
+
+.jobPostButtonSecondIcon {
+	width: 14px;
+	height: 14px;
+	margin-right: 8px;
+	color: white;
+}
+
+.jobPostButtonSecondText {
+	color: white;
+	font-size: 16px;
+	line-height: 100%;
+	font-weight: 600;
+}
+
+.noClosedPostWrapper {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	flex-direction: column;
+	padding-top: 140px;
+	padding-bottom: 140px;
+	height: 300px;
+	justify-content: center;
+}
+
+.noClosedPostText {
+	color: #a0a0a0;
+	line-height: 140%;
+	font-size: 14px;
+	font-weight: 500;
+}
