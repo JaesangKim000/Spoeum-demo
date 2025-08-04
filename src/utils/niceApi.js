@@ -19,12 +19,18 @@ export const certificationNice = async (returnUrl) => {
 		if (form && result) {
 			console.log('서버로부터 토큰 받기 성공!')
 			const { tokenVersionId, encData, integrityValue } = result
+			console.log('result:', result)
 			window.open('', 'nicePopup', option)
 
 			form.target = 'nicePopup'
+			console.log('form before assignments:', form)
 			form.enc_data.value = encData
+			console.log('form before assignments:', form)
 			form.token_version_id.value = tokenVersionId
+			console.log('form before assignments:', form)
 			form.integrity_value.value = integrityValue
+			console.log('form before assignments:', form)
+			console.log('form:', form)
 			form.submit()
 		}
 	} catch (error) {

@@ -3,7 +3,8 @@ import styles from './BasicInfo.module.scss'
 import BackButton from '../../components/buttons/BackButton/BackButton'
 import { SideOpenedField } from '../../components/fields/SideOpenedField/SideOpenedField'
 import axios from 'axios'
-import { certificationNice, convertURLtoFile, uploadS3, useAuthStatus } from '../../utils'
+import { convertURLtoFile, uploadS3, useAuthStatus } from '../../utils'
+import { certificateNice } from '../../utils/certificateNice'
 import { PasswordChangeModal } from '../../components/modal/PasswordChangeModal'
 import { PhoneChangeModal } from '../../components/modal/PhoneChangeModal'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
@@ -79,7 +80,7 @@ export const BasicInfo = () => {
 			info.name === auth?.user.name &&
 			info.phoneNumber === auth?.user.phone
 		) {
-			setVerifyingError('본인인증이 완료되었습니다.')
+			setVerifyingError('본인인증이 완료된 상태입니다.')
 			setPasswordModalOpen(true)
 		} else {
 			setVerifyingError('개인정보가 일치하지 않습니다.')
@@ -204,7 +205,7 @@ export const BasicInfo = () => {
 							newInfo.name === auth.user.name &&
 							newInfo.phoneNumber === auth.user.phone
 						) {
-							setVerifyingError('본인인증이 완료되었습니다.')
+							setVerifyingError('본인인증이 완료된 상태입니다.')
 							setPasswordModalOpen(true)
 						} else {
 							setVerifyingError('개인정보가 일치하지 않습니다.')
@@ -225,8 +226,8 @@ export const BasicInfo = () => {
 		try {
 			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
-			await certificationNice(returnURL) // 나중에 백엔드 연동할 부분
-			console.log('certificationNice가 잘 실행되었다')
+			await certificateNice(returnURL) // 나중에 백엔드 연동할 부분
+			console.log('certificateNice가 잘 실행되었다')
 			// const result = await randomCheckVerification()
 
 			// if (result.success) {
@@ -261,7 +262,7 @@ export const BasicInfo = () => {
 				//setNotification(res?.data?.notification)
 			})
 			.catch(console.error)
-	}, [userId, handleMessageFromPopup, setVerifyingError])
+	}, [userId, setVerifyingError])
 
 	return (
 		<FormProvider {...methods}>
@@ -471,22 +472,6 @@ export const BasicInfo = () => {
 									onSubmit={onSubmit}
 								/>
 							)}
-							{/*nice 서버에 submit할 form*/}
-							<form
-								name="form"
-								id="form"
-								action="https://nice.checkplus.co.kr/CheckPlusSafeModel/service.cb">
-								<input type="hidden" id="m" name="m" value="service" />
-								<input
-									type="hidden"
-									id="token_version_id"
-									name="token_version_id"
-									value=""
-								/>
-								<input type="hidden" id="enc_data" name="enc_data" />
-								<input type="hidden" id="integrity_value" name="integrity_value" />
-								<input type="hidden" name="ReturnURL" value="" />
-							</form>
 						</div>
 					</div>
 				</form>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import styles from './PhoneChangeModal.module.scss'
-import { certificationNice } from '../../utils'
+import { certificateNice } from '../../utils/certificateNice'
 import { useFormContext } from 'react-hook-form'
 
 export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit }) => {
@@ -88,8 +88,8 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 		try {
 			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
-			await certificationNice(returnURL) // 나중에 백엔드 연동할 부분
-			console.log('certificationNice가 잘 실행되었다')
+			await certificateNice(returnURL) // 나중에 백엔드 연동할 부분
+			console.log('certificateNice가 잘 실행되었다')
 			// const result = await randomCheckVerification()
 
 			// if (result.success) {
@@ -141,22 +141,6 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 							변경
 						</button>
 					</div>
-					{/*nice 서버에 submit할 form*/}
-					<form
-						name="form"
-						id="form"
-						action="https://nice.checkplus.co.kr/CheckPlusSafeModel/service.cb">
-						<input type="hidden" id="m" name="m" value="service" />
-						<input
-							type="hidden"
-							id="token_version_id"
-							name="token_version_id"
-							value=""
-						/>
-						<input type="hidden" id="enc_data" name="enc_data" />
-						<input type="hidden" id="integrity_value" name="integrity_value" />
-						<input type="hidden" name="ReturnURL" value="" />
-					</form>
 				</div>
 				{isChanged && (
 					<div className={styles.section}>
