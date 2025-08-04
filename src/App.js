@@ -94,6 +94,7 @@ import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefault
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 import SignupTourCaddieFirstPage from './pages/signup/tourCaddie/SignupTourCaddieFirstPage'
 import SignupTourCaddieVerfication from './pages/signup/tourCaddie/SignupTourCaddieVerfication'
+import { OnboardingCaddieDomestic } from './pages/onboarding/OnboardingCaddieDomestic'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -118,6 +119,10 @@ function APP() {
 						element={<SignupTourCaddieVerfication />}
 					/>
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
+					<Route
+						path="/onboarding/caddie-domestic"
+						element={<OnboardingCaddieDomestic API_ENDPOINT={API_ENDPOINT} />}
+					/>
 					<Route
 						path="/onboarding/select-tournament"
 						element={
