@@ -4,6 +4,8 @@ import { NoticeTab } from './NoticeTab'
 import { FaqTab } from './FaqTab'
 import { InquiryTab } from './InquiryTab'
 
+// 공지사항, Faq, 문의하기를 이동하기 위한 메인 화면
+
 export const NoticeMain = () => {
 	const [activeTab, setActiveTab] = useState('NoticeTab')
 
@@ -20,6 +22,7 @@ export const NoticeMain = () => {
 					{tabs.find((tab) => tab.id === activeTab)?.label}
 				</span>
 
+				{/*탭 이동 */}
 				<div className={styles.buttonBox} role="tablist" aria-label="탭 이동">
 					{tabs.map((tab) => (
 						<button

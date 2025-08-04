@@ -9,13 +9,13 @@
 
 .faqPanel {
 	display: flex;
-	gap: 8px;
+	gap: 12px;
 	flex-direction: column;
 }
 
 .faqFeature {
 	display: flex;
-	align-items: center;
+	align-items: end;
 	justify-content: space-between;
 }
 

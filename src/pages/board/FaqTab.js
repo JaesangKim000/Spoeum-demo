@@ -6,6 +6,8 @@ import { SortBar } from './SortBar'
 import { CategoryFilter } from './CategoryFilter'
 import axios from 'axios'
 
+// Faq 탭
+
 export const FaqTab = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [openId, setOpenId] = useState(null)
@@ -26,6 +28,7 @@ export const FaqTab = () => {
 		Object.entries(categoryMap).map(([k, v]) => [v, k]),
 	)
 
+	//faq 목록
 	useEffect(() => {
 		const fetchFaq = async () => {
 			try {
@@ -61,12 +64,14 @@ export const FaqTab = () => {
 		fetchFaq()
 	}, [selectedCategory])
 
+	// 정렬 변경 시 열려있는 faq 닫기
 	useEffect(() => {
 		setOpenId(null)
 	}, [currentPage, isNewestFirst, selectedCategory])
 
 	const itemsPerPage = 10
 
+	// 날짜 순 정렬
 	const sortedFaqs = useMemo(() => {
 		if (!faqs) return []
 		const sorted = [...faqs].sort((a, b) => {
@@ -77,12 +82,14 @@ export const FaqTab = () => {
 		return sorted
 	}, [faqs, isNewestFirst])
 
+	// 각 페이지마다 보이는 공지 설정
 	const totalPages = Math.ceil(sortedFaqs.length / itemsPerPage)
 	const currentItems = sortedFaqs.slice(
 		(currentPage - 1) * itemsPerPage,
 		currentPage * itemsPerPage,
 	)
 
+	// 열고 닫기
 	const toggle = (id) => {
 		setOpenId((prev) => (prev === id ? null : id))
 	}
