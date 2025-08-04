@@ -89,6 +89,7 @@ import ReNegotiationView from './pages/suggestmanagement/ReNegotiationView'
 import { FindCredentials } from './pages/auth/FindCredentials'
 import { MyInfo } from './pages/myinfo/MyInfo'
 import { BasicInfo } from './pages/myinfo/BasicInfo'
+import { JobBoard } from './pages/jobboard'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -564,6 +565,8 @@ function APP() {
 							<PaymentView API_ENDPOINT={API_ENDPOINT} CDN_ENDPOINT={CDN_ENDPOINT} />
 						}
 					/>
+
+					<Route path="/jobboard" element={<JobBoard API_ENDPOINT={API_ENDPOINT} />} />
 
 					{/*<Route*/}
 					{/*	path="/payment/completed"*/}

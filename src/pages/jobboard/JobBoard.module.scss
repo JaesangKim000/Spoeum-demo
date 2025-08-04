@@ -1,0 +1,68 @@
+@import '../../../public/styles/fonts';
+
+.jobBoardWrapper {
+	display: flex;
+	font-family: Pretendard;
+	gap: 8px;
+	opacity: 1;
+	padding-top: 64px;
+	padding-bottom: 120px;
+}
+
+.jobBoardPanel {
+	display: flex;
+	flex-direction: column;
+	width: 520px;
+	gap: 40px;
+}
+
+.jobBoardPremium {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.jobBoardAll {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.jobBoardImage {
+	display: flex;
+	width: 100%;
+}
+
+.jobBoardIcon {
+	display: flex;
+	width: 40px;
+	height: 40px;
+}
+
+.jobBoardLabel {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.jobBoardTitle {
+	display: flex;
+	font-family: Pretendard;
+	font-weight: 600;
+	font-size: 20px;
+	color: #1b1b1b;
+}
+
+.jobBoardList {
+	display: flex;
+	min-height: 220px;
+	justify-content: center;
+	align-items: center;
+	font-family: Pretendard;
+	font-weight: 500;
+	font-size: 14px;
+	border-width: 1px 0px 1px 0px;
+	border-style: solid;
+	border-color: #ececec;
+	color: #a0a0a0;
+}
