@@ -12,12 +12,20 @@ import { CheckCircleIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 
 export const BasicInfo = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
-	const methods = useForm()
+	const methods = useForm({
+		defaultValues: {
+			protection: true,
+			useTerms: true,
+			cash: true,
+			//message: methods.getValues('message')
+		},
+	})
 	const [isChanged, setIsChanged] = useState(false)
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	const [message, setMessage] = useState('')
 	const [isPasswordChanging, setIsPasswordChanging] = useState(false)
+
 	const handleCheck = (target) => {
 		const current = methods.getValues(target)
 		methods.setValue(target, !current)
@@ -259,7 +267,15 @@ export const BasicInfo = () => {
 				setName(res?.data?.name)
 				setEmail(res?.data?.email)
 				setPhoneNumber(res?.data?.phone)
-				//setNotification(res?.data?.notification)
+			})
+			.catch(console.error)
+		axios
+			.get(`${API_ENDPOINT}/users/user/pro/search/${auth.user?.name}`)
+			.then((res) => {
+				console.log('res:', res.data)
+				const User = res.data.filter((user) => auth.user?.id === user.id)
+				const proUser = User[0]
+				methods.setValue('message', proUser?.notification)
 			})
 			.catch(console.error)
 	}, [userId, setVerifyingError])
