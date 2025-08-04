@@ -11,7 +11,7 @@ import { useAuthStatus } from '../../utils'
 
 export const Login = () => {
 	const [auth, onChangeAuth] = useAuthStatus()
-	const BASE_URL = process.env.REACT_APP_API_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm()
 	const navigate = useNavigate()
 
@@ -27,7 +27,7 @@ export const Login = () => {
 
 	const onSubmit = async (data) => {
 		try {
-			const response = await axios.post(`${BASE_URL}/auth/signin`, {
+			const response = await axios.post(`${API_ENDPOINT}/auth/signin`, {
 				email: data.email,
 				password: data.password,
 			})
@@ -88,7 +88,7 @@ export const Login = () => {
 
 			console.log('Login data submitted:', data)
 		} catch (err) {
-			if ((err.status = '404')) {
+			if (err.status === '404') {
 				setError('root.server', {
 					type: 'server',
 					message: '가입 대기 중인 상태에요.',
