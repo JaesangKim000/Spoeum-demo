@@ -348,7 +348,7 @@ const OnboardingNext = ({
 		}
 
 		const dataReadyToSubmit = {
-			userId: authStatus.user.id, // auth 에서 받기
+			// userId: authStatus.user.id, // auth 에서 받기
 			membershipNumber: authStatus.user.membershipNumber, // auth 에서 받기
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
