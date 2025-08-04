@@ -133,8 +133,8 @@ const SignupTourCaddieVerfication = () => {
 			name: data.name,
 			// firstName: dataFromPrev.firstname,
 			// lastName: dataFromPrev.lastname,
-			gender: dataFromPrev.gender,
-			nationality: dataFromPrev.nationality,
+			gender: dataFromPrev.gender === 'male' ? 'MALE' : 'FEMALE',
+			nationality: dataFromPrev.nationality === 'DOMESTIC' ? 'DOMESTIC' : 'FOREIGN',
 			email: dataFromPrev.email,
 			password: dataFromPrev.password,
 			phone: cleanedPhoneNumber,
@@ -145,7 +145,7 @@ const SignupTourCaddieVerfication = () => {
 			// tourType: data.association,
 			// fullMembershipNumber: membershipNumberValue,
 			// mainSponser: dataFromPrev.mainSponser?.label ?? '',
-			agencyName: dataFromPrev.agency?.label ?? '',
+			caddieTeamName: dataFromPrev.caddieTeam?.value ?? '',
 			// businessLicense: businessLicenseValue,
 			careerLevel: career,
 		}
@@ -164,6 +164,7 @@ const SignupTourCaddieVerfication = () => {
 			)
 
 			console.log('API 응답 성공:', response.data)
+			console.log(response)
 			// alert('회원가입 성공!') // 사용자에게 성공 알림
 			// 성공 후 다음 페이지로 이동 (예: 로그인 페이지 또는 성공 메시지 페이지)
 			// navigate('/signup/success'); // 실제 경로로 변경
@@ -218,8 +219,9 @@ const SignupTourCaddieVerfication = () => {
 				console.log('랜딩페이지로')
 				navigate('/')
 			} else if (typeNum === 3) {
-				if (response.data.success) {
+				if (response.status >= 200 && response.status < 300) {
 					setIsModalOpened(true)
+					console.log('모달 열림')
 				} else {
 					alert('회원가입 실패')
 				}
@@ -242,7 +244,7 @@ const SignupTourCaddieVerfication = () => {
 				alert('요청 처리 중 오류가 발생했습니다.')
 			}
 		}
-		setIsModalOpened(false)
+		// setIsModalOpened(false)
 	}
 
 	const handleVerificationSuccess = useCallback(
@@ -294,7 +296,10 @@ const SignupTourCaddieVerfication = () => {
 				{/* MembershipNumber 내부에 제출 버튼이 있으므로 여기에는 따로 버튼을 두지 않습니다. */}
 				<div className={styles.buttonWrapper}>
 					<div className={styles.buttonContainer}>
-						<button className={styles.beforeButton} type="button">
+						<button
+							className={styles.beforeButton}
+							type="button"
+							onClick={() => navigate(-1)}>
 							이전
 						</button>
 						<button
@@ -307,13 +312,15 @@ const SignupTourCaddieVerfication = () => {
 						</button>
 					</div>
 				</div>
-
-				<RegisterNoticeModal
-					setSubmitType={setSubmitType}
-					isOpen={isModalOpened}
-					changeIsModalOpened={setIsModalOpened}
-					onFormSubmit={handleSubmitWithoutMemberNumber} // 멤버 넘버를 제외한 유효성 검사
-					onFinalDataSubmit={onSubmitFinalData}></RegisterNoticeModal>
+				{isModalOpened && (
+					<RegisterNoticeModal
+						setSubmitType={setSubmitType}
+						isOpen={isModalOpened}
+						changeIsModalOpened={setIsModalOpened}
+						onFormSubmit={handleSubmitWithoutMemberNumber} // 멤버 넘버를 제외한 유효성 검사
+						onFinalDataSubmit={onSubmitFinalData}
+						tourCaddie={true}></RegisterNoticeModal>
+				)}
 			</form>
 
 			<div>
