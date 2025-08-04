@@ -9,6 +9,7 @@ export const RequireAuth = ({ children, ...props }) => {
 
 	if (!auth.isAuthentication) {
 		navigate('/login', { state: { from: location } })
+		return null
 	}
 
 	return children
