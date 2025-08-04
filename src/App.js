@@ -60,7 +60,6 @@ import {
 	OnboardDefaultView,
 	JobPostFirstPageView,
 	JobPostSecondPageView,
-	CaddyAcademy,
 } from './pages'
 import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
 import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
@@ -109,7 +108,6 @@ function APP() {
 				<ScrollToTop />
 				<Routes>
 					<Route path="/" element={<Landing />} />
-					<Route path="/academy" element={<CaddyAcademy />} />
 					<Route path="/signup" element={<ChooseMemberType />} />
 					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
