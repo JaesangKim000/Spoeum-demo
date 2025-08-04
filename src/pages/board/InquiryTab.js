@@ -24,7 +24,9 @@ export const InquiryTab = () => {
 
 	const consent = watch('consent')
 	const inputContent = watch('content')
-	const token = JSON.parse(localStorage.getItem('token'))
+	//token이 없으면 안가져옴
+	const rawToken = localStorage.getItem('token')
+	const token = rawToken ? JSON.parse(rawToken) : null
 	// 입력 조건을 모두 통과한 경우 post
 	const onValid = async (data) => {
 		try {
@@ -80,6 +82,7 @@ export const InquiryTab = () => {
 
 	// 유저 email, phone 받아오기
 	useEffect(() => {
+		if (!token) return
 		const fetchUserInfo = async () => {
 			try {
 				const userResponse = await axios.get(`${API_ENDPOINT}/boards/inquiry/user-info`, {
