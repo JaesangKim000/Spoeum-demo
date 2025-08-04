@@ -363,13 +363,10 @@ function APP() {
 					/>
 
 					<Route
-						path="/mypages/info"
+						path="/test/myinfo"
 						element={
 							<RequireAuth>
-								<MyInfoView
-									API_ENDPOINT={API_ENDPOINT}
-									PROFILE_BUCKET={PROFILE_BUCKET}
-								/>
+								<MyInfo />
 							</RequireAuth>
 						}
 					/>

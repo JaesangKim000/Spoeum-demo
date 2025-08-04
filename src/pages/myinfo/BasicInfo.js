@@ -36,18 +36,23 @@ export const BasicInfo = () => {
 	const [auth, onChangeAuth] = useAuthStatus()
 	console.log('auth:', auth)
 	const userId = auth.user?.id
+	const token = localStorage.getItem('token').replace(/"/g, '')
+	console.log('token:', token)
 	const handleImageChangeClick = () => {
 		fileInputRef.current.click()
 	}
 	const onSubmit = async (data) => {
 		try {
 			console.log('data:', data)
-			await axios.patch(`${API_ENDPOINT}/users/${userId}`, {
-				name: data.name,
-				phone: data.phoneNumber,
-			})
+			await axios.patch(
+				`${API_ENDPOINT}/users/update`,
+				{
+					name: data.name,
+					phone: data.phoneNumber,
+				},
+				{ headers: { Authorization: `Bearer ${token}` } },
+			)
 			//password:data.password
-			//
 			//notification:data.notification 들도 보내야한다.
 		} catch (error) {
 			console.error(error)
@@ -112,9 +117,12 @@ export const BasicInfo = () => {
 
 					// 데이터베이스에 이미지 URL 저장
 					const updateProfileResponse = await axios.patch(
-						`${API_ENDPOINT}/users/${userId}`,
+						`${API_ENDPOINT}/users/update`,
 						{
 							profileType: imageUrl, // 'profileType' 필드에 이미지 URL 저장
+						},
+						{
+							headers: { Authorization: `Bearer ${token}` },
 						},
 					)
 
