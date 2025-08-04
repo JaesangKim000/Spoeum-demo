@@ -16,7 +16,7 @@ export const BasicInfo = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	const [message, setMessage] = useState('')
-
+	const [isPasswordChanging, setIsPasswordChanging] = useState(false)
 	const handleCheck = (target) => {
 		const current = methods.getValues(target)
 		methods.setValue(target, !current)
@@ -29,6 +29,7 @@ export const BasicInfo = () => {
 	const [phoneNumber, setPhoneNumber] = useState('')
 	const [notification, setNotification] = useState(false)
 
+	const [verifyingError, setVerifyingError] = useState('')
 	const [isPasswordModalOpen, setPasswordModalOpen] = useState(false)
 	const [isChangePhoneModalOpen, setChangePhoneModalOpen] = useState(false)
 
@@ -68,13 +69,39 @@ export const BasicInfo = () => {
 		[methods.setValue],
 	)
 
-	const handleChangePassword = () => {
-		if (verifiedStatus === 'success') {
+	const handleChangePassword = useCallback(async () => {
+		if (verifiedStatus !== 'success') {
+			setIsPasswordChanging(true)
+			await handleVerificationNice()
+		} else if (
+			//만약 의존성 배열때문에 이 함수가 다시 실행 되었을때 실행할 조건문
+			verifiedStatus === 'success' &&
+			info.name === auth?.user.name &&
+			info.phoneNumber === auth?.user.phone
+		) {
+			setVerifyingError('본인인증이 완료되었습니다.')
 			setPasswordModalOpen(true)
-		} else if (verifiedStatus === 'notTried') {
-			handleVerificationNice()
+		} else {
+			setVerifyingError('개인정보가 일치하지 않습니다.')
+			setVerifiedStatus('notTried')
 		}
-	}
+		/*
+		if (verifiedStatus === 'notTried') {
+			await handleVerificationNice()
+			if (
+				//만약 의존성 배열때문에 이 함수가 다시 실행 되었을때 실행할 조건문
+				verifiedStatus === 'success' &&
+				info.name === auth?.user.name &&
+				info.phoneNumber === auth?.user.phone
+			) {
+				setPasswordModalOpen(true)
+			}
+		} else {
+			console.log('개인정보 불일치 메세지 변수 설정은 됨')
+			setVerifyingError('개인정보가 일치하지 않습니다.')
+			setVerifiedStatus('notTried')
+		}*/
+	}, [verifiedStatus, setVerifyingError, setVerifiedStatus, setPasswordModalOpen])
 
 	const handleClosePasswordModal = () => {
 		setPasswordModalOpen(false)
@@ -172,6 +199,18 @@ export const BasicInfo = () => {
 					setVerifiedStatus('success') // Update status in parent for UI logic
 					setMessage('본인인증에 성공했습니다.') // Display success message
 					handleVerificationSuccess(newInfo) // Callback to parent to fill form fields
+					if (isPasswordChanging) {
+						if (
+							newInfo.name === auth.user.name &&
+							newInfo.phoneNumber === auth.user.phone
+						) {
+							setVerifyingError('본인인증이 완료되었습니다.')
+							setPasswordModalOpen(true)
+						} else {
+							setVerifyingError('개인정보가 일치하지 않습니다.')
+							setVerifiedStatus('notTried')
+						}
+					}
 				} else {
 					console.error('Nice 본인인증 최종 실패:', popupMessage)
 					setInfo({ name: '', phoneNumber: '' }) // Clear info on failure
@@ -180,7 +219,7 @@ export const BasicInfo = () => {
 				}
 			}
 		},
-		[setVerifiedStatus, handleVerificationSuccess],
+		[setVerifiedStatus, handleVerificationSuccess, setPasswordModalOpen],
 	) // Dependencies for useCallback
 	const handleVerificationNice = async () => {
 		try {
@@ -222,7 +261,7 @@ export const BasicInfo = () => {
 				//setNotification(res?.data?.notification)
 			})
 			.catch(console.error)
-	}, [userId, handleMessageFromPopup])
+	}, [userId, handleMessageFromPopup, setVerifyingError])
 
 	return (
 		<FormProvider {...methods}>
@@ -255,6 +294,7 @@ export const BasicInfo = () => {
 						<SideOpenedField label="계정" value={email} />
 						<SideOpenedField
 							label="비밀번호"
+							value={verifyingError}
 							onAction={handleChangePassword}
 							actionLabel="비밀번호 재설정"
 						/>
