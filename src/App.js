@@ -93,6 +93,7 @@ import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 import SignupTourCaddieFirstPage from './pages/signup/tourCaddie/SignupTourCaddieFirstPage'
+import SignupTourCaddieVerfication from './pages/signup/tourCaddie/SignupTourCaddieVerfication'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -112,6 +113,10 @@ function APP() {
 					<Route path="/signup" element={<ChooseMemberType />} />
 					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
 					<Route path="signup/tour-caddie" element={<SignupTourCaddieFirstPage />} />
+					<Route
+						path="signup/tour-caddie/verification"
+						element={<SignupTourCaddieVerfication />}
+					/>
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
 					<Route
 						path="/onboarding/select-tournament"

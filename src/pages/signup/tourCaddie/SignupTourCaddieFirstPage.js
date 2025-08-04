@@ -3,13 +3,19 @@ import React from 'react'
 import { useForm, FormProvider, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import BasicField from '../FirstSignup/components/BasicField/BasicField'
-import SignupInfos from '../FirstSignup/components/BasicField/SignupInfos'
+import SignupInfos from './SignupInfos'
 import ValidationMap from '../FirstSignup/components/BasicField/ValidationMap'
 import { CheckCircleIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
+import ToggleButtonGroup from '../../../components/ToggleButtonGroup/ToggleButtonGroup'
 
 const SignupTourCaddieFirstPage = () => {
 	const navigate = useNavigate()
-	const methods = useForm()
+	const methods = useForm({
+		defaultValues: {
+			gender: 'female',
+			nationality: 'domestic',
+		},
+	})
 	const [emailCheckResult, setEmailCheckResult] = React.useState(null)
 
 	const handleNext = async (data) => {
@@ -24,8 +30,16 @@ const SignupTourCaddieFirstPage = () => {
 		}
 
 		console.log('제출된 데이터:', data)
-		sessionStorage.setItem('SignupFirstData', JSON.stringify(data))
-		navigate('/signup/tour-pro/verification')
+		sessionStorage.setItem('SignupCaddieFirstData', JSON.stringify(data))
+		navigate('/signup/tour-caddie/verification')
+	}
+
+	const handleToggle = (value) => {
+		methods.setValue('gender', value)
+	}
+
+	const handleToggleNationality = (value) => {
+		methods.setValue('nationality', value)
 	}
 
 	const handleCheck = (target) => {
@@ -55,7 +69,7 @@ const SignupTourCaddieFirstPage = () => {
 		(info) => ValidationMap[info.validationType]?.required,
 	).map((info) => info.name)
 
-	const allRequiredFields = [...requiredFields, 'protection', 'useTerms', 'cash']
+	const allRequiredFields = [...requiredFields, 'gender', 'protection', 'useTerms', 'cash']
 
 	const watchedAll = useWatch({
 		control: methods.control,
@@ -65,8 +79,26 @@ const SignupTourCaddieFirstPage = () => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleNext)}>
 				<div className={styles.signupWrapper}>
-					<div className={styles.strongTitle}>투어프로 회원가입</div>
+					<div className={styles.strongTitle}>투어캐디 회원가입</div>
 					<div className={styles.signupBox}>
+						<ToggleButtonGroup
+							toggleFieldLabel="성별"
+							toggleFieldVariable={methods.watch('gender')}
+							toggleOption={[
+								{ label: '여자', value: 'female' },
+								{ label: '남자', value: 'male' },
+							]}
+							onChange={handleToggle}
+						/>
+						<ToggleButtonGroup
+							toggleFieldLabel="국적"
+							toggleFieldVariable={methods.watch('nationality')}
+							toggleOption={[
+								{ label: '내국인', value: 'domestic' },
+								{ label: '외국인', value: 'foreign' },
+							]}
+							onChange={handleToggleNationality}
+						/>
 						{SignupInfos.map((info) => {
 							const Component = info.component || BasicField
 							return (
