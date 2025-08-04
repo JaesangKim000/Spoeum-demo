@@ -198,6 +198,15 @@ function APP() {
 						}
 					/>
 					<Route
+						path="/offer/OfferFourthPage"
+						element={
+							<RequireAuth>
+								<OfferFourthPage />
+							</RequireAuth>
+						}
+					/>
+
+					<Route
 						path="/offer/MockCaddie"
 						element={
 							<RequireAuth>
