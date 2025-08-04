@@ -271,7 +271,8 @@ const JobPostFourthPageView = () => {
 				setIsSuccessMessageOpen(true)
 				setTimeout(() => {
 					setIsSuccessMessageOpen(false)
-				}, 3000)
+					navigate('/test/postManageDefaultView')
+				}, 1500)
 			} else {
 				alert('공고 작성에 실패했습니다.')
 			}
