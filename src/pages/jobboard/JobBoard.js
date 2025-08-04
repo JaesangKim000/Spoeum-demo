@@ -1,23 +1,44 @@
 import React, { useState } from 'react'
 import styles from './JobBoard.module.scss'
 import { SortBar } from './SortBar'
-import { CategoryFilter } from './CategoryFilter'
+import { TypeFilter } from './TypeFilter'
 import { PaginationButtons } from './PaginationButtons'
 import { PaginationCompact } from './PaginationCompact'
 
 export const JobBoard = () => {
 	const [isNewestFirst, setIsNewestFirst] = useState(true)
-	const [selectedCategoryAll, setSelectedCategoryAll] = useState('전체')
-	const [selectedCategoryPremium, setSelectedCategoryPremium] = useState('전체')
+	const [selectedTypeAll, setSelectedTypeAll] = useState('전체')
+	const [selectedTypePremium, setSelectedTypePremium] = useState('전체')
 	const [currentPagePremium, setCurrentPagePremium] = useState(1)
 	const [currentPageAll, setCurrentPageAll] = useState(1)
 
 	const itemsPerPagePremium = 5
 	const itemsPerPageAll = 10
 
-	const categoryList = ['KLPGA', 'KPGA', '기타']
+	const typeList = ['KLPGA', 'KPGA', '기타']
 
-	const sortedNotices = [
+	const PremiumList = [
+		'데모 값1',
+		'데모 값2',
+		'데모 값3',
+		'데모 값4',
+		'데모 값5',
+		'데모 값6',
+		'데모 값7',
+		'데모 값8',
+		'데모 값9',
+		'데모 값10',
+	]
+
+	// const sortedNotices = notices
+	// 	? [...notices].sort((a, b) => {
+	// 			const dateA = new Date(a.date)
+	// 			const dateB = new Date(b.date)
+	// 			return isNewestFirst ? dateB - dateA : dateA - dateB
+	// 		})
+	// 	: []
+
+	const sortedAllList = [
 		'데모 값1',
 		'데모 값2',
 		'데모 값3',
@@ -40,13 +61,13 @@ export const JobBoard = () => {
 		'데모 값20',
 	]
 
-	const totalPagesPremium = Math.ceil(sortedNotices.length / itemsPerPagePremium)
-	const totalPagesAll = Math.ceil(sortedNotices.length / itemsPerPageAll)
-	const currentItemsPremium = sortedNotices.slice(
+	const totalPagesPremium = Math.ceil(PremiumList.length / itemsPerPagePremium)
+	const totalPagesAll = Math.ceil(sortedAllList.length / itemsPerPageAll)
+	const currentItemsPremium = PremiumList.slice(
 		(currentPagePremium - 1) * itemsPerPagePremium,
 		currentPagePremium * itemsPerPagePremium,
 	)
-	const currentItemsAll = sortedNotices.slice(
+	const currentItemsAll = sortedAllList.slice(
 		(currentPageAll - 1) * itemsPerPageAll,
 		currentPageAll * itemsPerPageAll,
 	)
@@ -71,10 +92,10 @@ export const JobBoard = () => {
 						</span>
 					</div>
 					<div className={styles.jobBoardUtils}>
-						<CategoryFilter
-							categoryList={categoryList}
-							selectedCategory={selectedCategoryPremium}
-							onSelect={setSelectedCategoryPremium}
+						<TypeFilter
+							typeList={typeList}
+							selectedType={selectedTypePremium}
+							onSelect={setSelectedTypePremium}
 						/>
 						<PaginationCompact
 							currentPagePremium={currentPagePremium}
@@ -103,10 +124,10 @@ export const JobBoard = () => {
 						<span className={styles.jobBoardTitle}>전체 공고</span>
 					</div>
 					<div className={styles.jobBoardUtils}>
-						<CategoryFilter
-							categoryList={categoryList}
-							selectedCategory={selectedCategoryAll}
-							onSelect={setSelectedCategoryAll}
+						<TypeFilter
+							typeList={typeList}
+							selectedType={selectedTypeAll}
+							onSelect={setSelectedTypeAll}
 						/>
 						<SortBar
 							isNewestFirst={isNewestFirst}
