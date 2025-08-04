@@ -45,6 +45,11 @@
 	gap: 8px;
 }
 
+.jobBoardUtils {
+	display: flex;
+	justify-content: space-between;
+}
+
 .jobBoardTitle {
 	display: flex;
 	font-family: Pretendard;
@@ -55,14 +60,17 @@
 
 .jobBoardList {
 	display: flex;
-	min-height: 220px;
 	justify-content: center;
 	align-items: center;
+	flex-direction: column;
 	font-family: Pretendard;
 	font-weight: 500;
 	font-size: 14px;
 	border-width: 1px 0px 1px 0px;
 	border-style: solid;
 	border-color: #ececec;
-	color: #a0a0a0;
+	&.empty {
+		min-height: 220px;
+		color: #a0a0a0;
+	}
 }

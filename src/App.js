@@ -92,6 +92,7 @@ import PostManageDefaultView from './pages/postManage/postManageDefaultView'
 import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
+import { JobBoard } from './pages/jobboard'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
