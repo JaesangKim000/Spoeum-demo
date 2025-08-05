@@ -456,6 +456,12 @@ export const SuggestManagementDetailView = React.memo(() => {
 		try {
 			const response = await axios.patch(
 				`${API_ENDPOINT}/contract/offer/update/${suggestManagementDetail.offer.id}/REJECT`,
+				{},
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
 			)
 			console.log('response:', response.data)
 
