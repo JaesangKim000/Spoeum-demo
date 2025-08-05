@@ -7,7 +7,7 @@ import { useAuthStatus } from '../../../utils'
 export function DeleteAccountModal({ isOpen, onClose }) {
 	const [step, setStep] = useState('confirm') // 'confirm' or 'completed'
 	const navigate = useNavigate()
-	const [auth] = useAuthStatus()
+	const [auth, handleLogout] = useAuthStatus()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const token = localStorage.getItem('token')?.replace(/"/g, '')
 
@@ -20,7 +20,9 @@ export function DeleteAccountModal({ isOpen, onClose }) {
 
 	const handleConfirm = async () => {
 		try {
-			await axios.delete(`${API_ENDPOINT}/users/${auth.user.id}`, {
+			console.log('userid:', auth.user.id)
+			handleLogout()
+			await axios.patch(`${API_ENDPOINT}/users/${auth.user?.id}/delete`, {
 				headers: { Authorization: `Bearer ${token}` },
 			})
 		} catch (error) {
@@ -44,11 +46,11 @@ export function DeleteAccountModal({ isOpen, onClose }) {
 							<div> 정말 탈퇴하시겠어요?</div>
 						</div>
 						<div className={styles.buttonGroup}>
-							<button className={styles.cancelButton} onClick={handleCancel}>
-								<span className={styles.btnContent}>회원 유지하기</span>
-							</button>
-							<button className={styles.confirmButton} onClick={handleConfirm}>
+							<button className={styles.cancelButton} onClick={handleConfirm}>
 								<span className={styles.btnContent}>탈퇴하기</span>
+							</button>
+							<button className={styles.firstConfirmButton} onClick={handleCancel}>
+								<span className={styles.btnContent}>회원 유지하기</span>
 							</button>
 						</div>
 					</div>
@@ -56,10 +58,10 @@ export function DeleteAccountModal({ isOpen, onClose }) {
 					<div>
 						<div className={styles.title}>탈퇴 처리가 완료되었어요</div>
 						<div className={styles.subtitle}>
-							그동안 저희 스포이음을 이용해주셔서 감사합니다. 언제든 필요하시면 다시
-							찾아주세요.
+							<div>그동안 저희 스포이음을 이용해주셔서 감사합니다.</div>{' '}
+							<div>언제든 필요하시면 다시 찾아주세요.</div>
 						</div>
-						<button className={styles.confirmButton} onClick={handleCompleted}>
+						<button className={styles.secondConfirmButton} onClick={handleCompleted}>
 							확인
 						</button>
 					</div>
