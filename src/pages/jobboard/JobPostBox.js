@@ -1,12 +1,24 @@
 import React from 'react'
 import styles from './JobPostBox.module.scss'
 import { getRelativeTime, getDayDiff } from './getRelativeTime'
+import { useNavigate } from 'react-router-dom'
+import { useAuthStatus } from '../../utils'
 
 export const JobPostBox = ({ jobPost }) => {
+	const navigate = useNavigate()
+	const [auth] = useAuthStatus()
 	const SalaryType = jobPost.termContract ? 'term' : 'weekly'
 	const DayDiff = getDayDiff(jobPost.contract_started_at, jobPost.contract_ended_at)
 	return (
-		<div className={styles.jobPostBox}>
+		<div
+			className={styles.jobPostBox}
+			onClick={() => {
+				if (auth.isAuthentication) {
+					navigate('/search/talent')
+				} else {
+					navigate('/login')
+				}
+			}}>
 			<div className={styles.mainJobPost}>
 				{jobPost.contract_type === 'long_term' ? '[장기계약] / ' : ''}{' '}
 				{jobPost.post_subject} / {jobPost.post_content} /{' '}

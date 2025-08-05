@@ -20,6 +20,7 @@ export const JobBoard = () => {
 		2: [],
 		3: [],
 	})
+	const [AllJobPostList, setAllJobPostList] = useState([])
 
 	const itemsPerPageAll = 10
 	const categoryIds = [1, 2, 3]
@@ -61,32 +62,33 @@ export const JobBoard = () => {
 
 	// 현재 보여줄 카테고리
 	const currentItemsCategory = activeCategoryMap?.[currentPageCategory - 1] ?? null
-	console.log(currentItemsCategory)
 	const categoryJobPosts = currentItemsCategory?.[1]?.jobPosts ?? []
-	console.log(categoryJobPosts)
 
-	const sortedAllList = [
-		'데모 값1',
-		'데모 값2',
-		'데모 값3',
-		'데모 값4',
-		'데모 값5',
-		'데모 값6',
-		'데모 값7',
-		'데모 값8',
-		'데모 값9',
-		'데모 값10',
-		'데모 값11',
-		'데모 값12',
-		'데모 값13',
-		'데모 값14',
-		'데모 값15',
-		'데모 값16',
-		'데모 값17',
-		'데모 값18',
-		'데모 값19',
-		'데모 값20',
-	]
+	useEffect(() => {
+		const fetchAllJobPost = async () => {
+			try {
+				const responses = await axios.get(`${API_ENDPOINT}/job-post`, {
+					params: {
+						...(selectedTypeAll && { tourType: selectedTypeAll }),
+					},
+				})
+				setAllJobPostList(responses.data)
+			} catch (err) {
+				console.error('전체 데이터 로딩 실패:', err)
+			}
+		}
+		fetchAllJobPost()
+	}, [selectedTypeAll])
+
+	console.log(AllJobPostList)
+
+	const sortedAllList = AllJobPostList
+		? [...AllJobPostList].sort((a, b) => {
+				const dateA = new Date(a.createdAt)
+				const dateB = new Date(b.createdAt)
+				return isNewestFirst ? dateB - dateA : dateA - dateB
+			})
+		: []
 
 	const totalPagesAll = Math.ceil(sortedAllList.length / itemsPerPageAll)
 
@@ -107,7 +109,13 @@ export const JobBoard = () => {
 					<div className={styles.jobBoardLabel}>
 						<img
 							className={styles.jobBoardIcon}
-							src="/images/jobboard_category1_icon.png"
+							src={
+								currentPageCategory === 1
+									? '/images/jobboard_category1_icon.png'
+									: currentPageCategory === 2
+										? '/images/jobboard_category2_icon.png'
+										: '/images/jobboard_category3_icon.png'
+							}
 							alt="카테고리 채용공고 아이콘"
 						/>
 						<span className={styles.jobBoardTitle}>
@@ -136,7 +144,6 @@ export const JobBoard = () => {
 									<JobPostBox key={jobPost.id ?? index} jobPost={jobPost} />
 								))}
 					</div>
-					{console.log('props:', categoryJobPosts[0])}
 				</div>
 				<div className={styles.jobBoardAll}>
 					<div className={styles.jobBoardLabel}>
@@ -162,10 +169,8 @@ export const JobBoard = () => {
 						className={`${styles.jobBoardList} ${currentItemsAll.length === 0 ? styles.empty : ''}`}>
 						{currentItemsAll.length === 0
 							? '공고가 아직 없어요'
-							: currentItemsAll.map((item, index) => (
-									<div key={index} className={styles.jobBoardItem}>
-										{item}
-									</div>
+							: currentItemsAll.map((jobPost, index) => (
+									<JobPostBox key={jobPost.id ?? index} jobPost={jobPost} />
 								))}
 					</div>
 					<PaginationButtons
