@@ -1,5 +1,6 @@
 import React from 'react'
 import styles from './JobPostBox.module.scss'
+import { getRelativeTime } from './getRelativeTime'
 
 export const JobPostBox = ({ jobPost }) => {
 	return (
@@ -13,7 +14,7 @@ export const JobPostBox = ({ jobPost }) => {
 				<div>주급</div>
 				<div>123,200,000원 / 12,700,000원</div>
 			</div>
-			<div className={styles.timeCreated}>16시간 전</div>
+			<div className={styles.timeCreated}>{getRelativeTime(jobPost.created_at)}</div>
 		</div>
 	)
 }
