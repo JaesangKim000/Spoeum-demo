@@ -63,7 +63,7 @@ const OfferFourthPage = () => {
 			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
 		} else if (dataFromThirdPage.contractType === 'period-no-tour-last-half') {
 			contractStartDate = new Date()
-			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
+			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-12-31')
 		} else if (
 			dataFromThirdPage.selectedToursData &&
 			dataFromThirdPage.selectedToursData.length > 0

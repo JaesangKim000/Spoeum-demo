@@ -95,6 +95,8 @@ import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPa
 import SignupTourCaddieFirstPage from './pages/signup/tourCaddie/SignupTourCaddieFirstPage'
 import SignupTourCaddieVerfication from './pages/signup/tourCaddie/SignupTourCaddieVerfication'
 import { OnboardingCaddieDomestic } from './pages/onboarding/OnboardingCaddieDomestic'
+import SearchPro from './pages/offerCaddie/SearchPro'
+import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -223,6 +225,22 @@ function APP() {
 						element={
 							<RequireAuth>
 								<MockCaddie />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieDefaultPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieDefaultPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/search/pro"
+						element={
+							<RequireAuth>
+								<SearchPro />
 							</RequireAuth>
 						}
 					/>
