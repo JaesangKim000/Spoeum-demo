@@ -9,8 +9,11 @@ import { PasswordChangeModal } from '../../components/modal/PasswordChangeModal'
 import { PhoneChangeModal } from '../../components/modal/PhoneChangeModal'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { CheckCircleIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
+import { useNavigate } from 'react-router-dom'
+import { DeleteAccountModal } from './components/DeleteAccountModal'
 
 export const BasicInfo = () => {
+	const navigate = useNavigate()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm({
 		defaultValues: {
@@ -24,7 +27,6 @@ export const BasicInfo = () => {
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
 	const [info, setInfo] = useState({ name: '', phoneNumber: '' })
 	const [message, setMessage] = useState('')
-	const [isPasswordChanging, setIsPasswordChanging] = useState(false)
 
 	const handleCheck = (target) => {
 		const current = methods.getValues(target)
@@ -36,11 +38,11 @@ export const BasicInfo = () => {
 	const [name, setName] = useState('')
 	const [email, setEmail] = useState('')
 	const [phoneNumber, setPhoneNumber] = useState('')
-	const [notification, setNotification] = useState(false)
 
 	const [verifyingError, setVerifyingError] = useState('')
 	const [isPasswordModalOpen, setPasswordModalOpen] = useState(false)
 	const [isChangePhoneModalOpen, setChangePhoneModalOpen] = useState(false)
+	const [isDeleteAccountModalOpen, setDeleteAccountModalOpen] = useState(false)
 
 	const fileInputRef = useRef(null)
 	const [auth, onChangeAuth] = useAuthStatus()
@@ -58,9 +60,11 @@ export const BasicInfo = () => {
 				{
 					name: data.name,
 					phone: data.phoneNumber,
+					notification: data.message,
 				},
 				{ headers: { Authorization: `Bearer ${token}` } },
 			)
+			navigate(-1)
 			//password:data.password
 			//notification:data.notification 들도 보내야한다.
 		} catch (error) {
@@ -80,7 +84,6 @@ export const BasicInfo = () => {
 	const handleChangePassword = useCallback(async () => {
 		console.log('verifiedStatus:', verifiedStatus)
 		if (verifiedStatus !== 'success') {
-			setIsPasswordChanging(true)
 			await handleVerificationNice()
 		} else if (
 			//만약 의존성 배열때문에 이 함수가 다시 실행 되었을때 실행할 조건문
@@ -88,7 +91,7 @@ export const BasicInfo = () => {
 			info.name === auth?.user.name &&
 			info.phoneNumber === auth?.user.phone
 		) {
-			setVerifyingError('본인인증이 완료된 상태입니다.')
+			setVerifyingError('본인인증이 완료되었습니다.')
 			setPasswordModalOpen(true)
 		} else {
 			setVerifyingError('개인정보가 일치하지 않습니다.')
@@ -115,12 +118,19 @@ export const BasicInfo = () => {
 	const handleClosePasswordModal = () => {
 		setPasswordModalOpen(false)
 	}
+
 	const handleChangePhone = () => {
 		setChangePhoneModalOpen(true)
 	}
 
 	const handleChangePhoneModal = () => {
 		setChangePhoneModalOpen(false)
+	}
+	const handleDeleteAccountModal = () => {
+		setDeleteAccountModalOpen(true)
+	}
+	const handleCloseDeleteAccountModal = () => {
+		setDeleteAccountModalOpen(false)
 	}
 
 	const handleFileChange = async (event) => {
@@ -452,6 +462,9 @@ export const BasicInfo = () => {
 											서비스 알림 수신 동의
 											<span className="choice"> (선택) </span>
 										</small>
+										<div className={styles.comment}>
+											(계약 제안·승인 등 중요한 알림이 실시간으로 전달됩니다)
+										</div>
 										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
@@ -477,7 +490,17 @@ export const BasicInfo = () => {
 								</label>
 							</div>
 						</div>
-						<div></div>
+						<div className={styles.belowBtns}>
+							<button
+								className={styles.outBtn}
+								type="button"
+								onClick={handleDeleteAccountModal}>
+								회원탈퇴
+							</button>
+							<button className={styles.nextButton} type="submit">
+								저장
+							</button>
+						</div>
 					</div>
 				</form>
 				{isPasswordModalOpen && (
@@ -494,6 +517,12 @@ export const BasicInfo = () => {
 						name={name}
 						phoneNumber={phoneNumber}
 						onSubmit={onSubmit}
+					/>
+				)}
+				{isDeleteAccountModalOpen && (
+					<DeleteAccountModal
+						isOpen={isDeleteAccountModalOpen}
+						onClose={handleCloseDeleteAccountModal}
 					/>
 				)}
 			</div>
