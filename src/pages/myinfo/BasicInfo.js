@@ -31,7 +31,7 @@ export const BasicInfo = () => {
 		methods.setValue(target, !current)
 		methods.setValue('fullTerms', false)
 	}
-
+	const popupRef = useRef(null)
 	const [profileImage, setProfileImage] = useState('/images/Onboard-default-image.png')
 	const [name, setName] = useState('')
 	const [email, setEmail] = useState('')
@@ -47,7 +47,6 @@ export const BasicInfo = () => {
 	console.log('auth:', auth)
 	const userId = auth.user?.id
 	const token = localStorage.getItem('token').replace(/"/g, '')
-	console.log('token:', token)
 	const handleImageChangeClick = () => {
 		fileInputRef.current.click()
 	}
@@ -91,7 +90,6 @@ export const BasicInfo = () => {
 		) {
 			setVerifyingError('본인인증이 완료된 상태입니다.')
 			setPasswordModalOpen(true)
-			setVerifiedStatus(false)
 		} else {
 			setVerifyingError('개인정보가 일치하지 않습니다.')
 			setVerifiedStatus('notTried')
@@ -186,6 +184,7 @@ export const BasicInfo = () => {
 
 	const handleMessageFromPopup = useCallback(
 		(event) => {
+			if (event.source !== popupRef.current) return
 			// IMPORTANT: Validate the origin for security!
 			// This should match the exact domain of your parent page (where SelfVerification is rendered).
 			// For local development, it might be 'http://localhost:3000'.
@@ -210,9 +209,11 @@ export const BasicInfo = () => {
 					setVerifiedStatus('success') // Update status in parent for UI logic
 					setMessage('본인인증에 성공했습니다.') // Display success message
 					handleVerificationSuccess(newInfo) // Callback to parent to fill form fields
+					console.log(newInfo)
+					console.log('auth:', auth)
 					if (
-						newInfo.name === auth.user.name &&
-						newInfo.phoneNumber === auth.user.phone
+						newInfo.name === auth.user?.name &&
+						newInfo.phoneNumber === auth.user?.phone
 					) {
 						setVerifyingError('본인인증이 완료된 상태입니다.')
 						setPasswordModalOpen(true)
@@ -228,14 +229,19 @@ export const BasicInfo = () => {
 				}
 			}
 		},
-		[setVerifiedStatus, handleVerificationSuccess, setPasswordModalOpen],
+		[
+			setVerifiedStatus,
+			handleVerificationSuccess,
+			setPasswordModalOpen,
+			auth.user?.name,
+			auth.user?.phone,
+		],
 	) // Dependencies for useCallback
 	const handleVerificationNice = async () => {
 		try {
 			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
-			await certificateNice(returnURL) // 나중에 백엔드 연동할 부분
-			console.log('certificateNice가 잘 실행되었다')
+			popupRef.current = await certificateNice(returnURL, 'popupForPassword') // 나중에 백엔드 연동할 부분			console.log('certificateNice가 잘 실행되었다')
 			// const result = await randomCheckVerification()
 
 			// if (result.success) {
@@ -471,26 +477,25 @@ export const BasicInfo = () => {
 								</label>
 							</div>
 						</div>
-						<div>
-							{isPasswordModalOpen && (
-								<PasswordChangeModal
-									isOpen={isPasswordModalOpen}
-									onClose={handleClosePasswordModal}
-									onSubmit={onSubmit}
-								/>
-							)}
-							{isChangePhoneModalOpen && (
-								<PhoneChangeModal
-									isOpen={isChangePhoneModalOpen}
-									onClose={handleChangePhoneModal}
-									name={name}
-									phoneNumber={phoneNumber}
-									onSubmit={onSubmit}
-								/>
-							)}
-						</div>
+						<div></div>
 					</div>
 				</form>
+				{isPasswordModalOpen && (
+					<PasswordChangeModal
+						isOpen={isPasswordModalOpen}
+						onClose={handleClosePasswordModal}
+						onSubmit={onSubmit}
+					/>
+				)}
+				{isChangePhoneModalOpen && (
+					<PhoneChangeModal
+						isOpen={isChangePhoneModalOpen}
+						onClose={handleChangePhoneModal}
+						name={name}
+						phoneNumber={phoneNumber}
+						onSubmit={onSubmit}
+					/>
+				)}
 			</div>
 		</FormProvider>
 	)

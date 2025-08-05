@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export const certificateNice = async (returnUrl) => {
+export async function certificateNice(returnUrl, popupName = 'nicePopup') {
 	const option = `width=500, height=550, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no`
 	const parsedReturnUrl = encodeURIComponent(returnUrl) // 본인인증 결과를 전달받을 api url
 
@@ -24,7 +24,7 @@ export const certificateNice = async (returnUrl) => {
 			const dynamicForm = document.createElement('form')
 			dynamicForm.method = 'post'
 			dynamicForm.action = 'https://nice.checkplus.co.kr/CheckPlusSafeModel/service.cb'
-			dynamicForm.target = 'nicePopup'
+			dynamicForm.target = popupName
 			dynamicForm.style.display = 'none'
 
 			// helper to create hidden inputs
@@ -43,9 +43,10 @@ export const certificateNice = async (returnUrl) => {
 			dynamicForm.appendChild(createHiddenInput('ReturnURL', returnUrl))
 
 			document.body.appendChild(dynamicForm)
-			window.open('', 'nicePopup', option)
+			const popup = window.open('', popupName, option)
 			dynamicForm.submit()
 			document.body.removeChild(dynamicForm)
+			return popup
 		}
 	} catch (error) {
 		console.error('본인인증 요청 중 오류 발생:', error)

@@ -10,9 +10,10 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 	const handleSubmit = (e) => {
 		e.preventDefault()
 		if (!passwordPattern.test(newPassword)) {
-			alert('영문, 숫자 등이 포함된 10~16자 비밀번호를 입력해 주세요.')
+			console.log('영문, 숫자 등이 포함된 10~16자 비밀번호를 입력해 주세요.')
+			return
 		} else if (newPassword !== confirmPassword) {
-			alert('새 비밀번호와 확인이 일치하지 않습니다.')
+			console.log('새 비밀번호와 확인이 일치하지 않습니다.')
 			return
 		}
 		// TODO: 비밀번호 변경 로직 구현
@@ -50,7 +51,9 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 						<button type="button" onClick={onClose} style={{ marginRight: '8px' }}>
 							취소
 						</button>
-						<button type="submit">변경</button>
+						<button type="submit" onClick={handleSubmit}>
+							변경
+						</button>
 					</div>
 				</form>
 			</div>

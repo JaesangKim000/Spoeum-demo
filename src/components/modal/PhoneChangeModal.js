@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './PhoneChangeModal.module.scss'
 import { certificateNice } from '../../utils/certificateNice'
 import { useFormContext } from 'react-hook-form'
 
 export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit }) => {
+	const popupRef = useRef(null)
 	const [isChanged, setIsChanged] = useState(false)
 	const [newName, setNewName] = useState(name)
 	const [newPhone, setNewPhone] = useState(phoneNumber)
@@ -28,6 +29,7 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 
 	const handleMessageFromPopup = useCallback(
 		(event) => {
+			if (event.source !== popupRef.current) return
 			// IMPORTANT: Validate the origin for security!
 			// This should match the exact domain of your parent page (where SelfVerification is rendered).
 			// For local development, it might be 'http://localhost:3000'.
@@ -88,7 +90,7 @@ export const PhoneChangeModal = ({ isOpen, onClose, name, phoneNumber, onSubmit 
 		try {
 			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
-			await certificateNice(returnURL) // 나중에 백엔드 연동할 부분
+			popupRef.current = await certificateNice(returnURL, 'popupForPhone') // 나중에 백엔드 연동할 부분
 			console.log('certificateNice가 잘 실행되었다')
 			// const result = await randomCheckVerification()
 
