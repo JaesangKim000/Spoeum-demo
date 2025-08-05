@@ -97,6 +97,7 @@ import SignupTourCaddieVerfication from './pages/signup/tourCaddie/SignupTourCad
 import { OnboardingCaddieDomestic } from './pages/onboarding/OnboardingCaddieDomestic'
 import SearchPro from './pages/offerCaddie/SearchPro'
 import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
+import { OfferCaddieSecondPage } from './pages/offerCaddie/OfferCaddieSecondPage'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -233,6 +234,14 @@ function APP() {
 						element={
 							<RequireAuth>
 								<OfferCaddieDefaultPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieSecondPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieSecondPage />
 							</RequireAuth>
 						}
 					/>

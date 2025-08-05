@@ -248,7 +248,9 @@ const OfferFourthPage = () => {
 				</div>
 			</div>
 			<div className={styles.buttonContainer}>
-				<button className={styles.goBackButton}>이전</button>
+				<button className={styles.goBackButton} onClick={() => navigate(-1)}>
+					이전
+				</button>
 				<button className={`${styles.nextButton}`} onClick={onSubmit}>
 					제안하기
 				</button>

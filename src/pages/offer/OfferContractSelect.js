@@ -19,6 +19,7 @@ export const OfferContractSelect = ({
 	defineCaddieAvailablePeriod,
 	isCaddieView = false,
 	prodata = null,
+	caddieViewPeriodContractPath = null,
 }) => {
 	const navigate = useNavigate()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -380,7 +381,13 @@ export const OfferContractSelect = ({
 					</div>
 				</div>
 			)}
-			<Link to={nextPath} onClick={handleNextClick}>
+			<Link
+				to={
+					isCaddieView && selectedContractType === 'period'
+						? caddieViewPeriodContractPath
+						: nextPath
+				}
+				onClick={handleNextClick}>
 				<div
 					className={`${styles.next} ${isNextButtonDisabled ? styles.nextButtonDisabled : ''}`}>
 					다음

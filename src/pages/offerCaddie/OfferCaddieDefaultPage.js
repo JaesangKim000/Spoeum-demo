@@ -42,8 +42,9 @@ const OfferCaddieDefaultPage = () => {
 			<OfferContractSelect
 				defineCaddieAvailablePeriod={'last'}
 				API_ENDPOINT={API_ENDPOINT}
-				nextPath={'/offer/OfferSecondPage'}
-				nextPath_no_checked_tour={'/offer/OfferThirdPage'}
+				nextPath={'/caddieView/offerCaddieSecondPage'}
+				nextPath_no_checked_tour={'/caddieView/offerCaddieSecondPage'}
+				caddieViewPeriodContractPath={'/offer/OfferThirdPage'}
 				isCaddieView={true}
 				prodata={proData}
 			/>
