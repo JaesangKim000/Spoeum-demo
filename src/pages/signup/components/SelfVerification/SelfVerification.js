@@ -22,6 +22,8 @@ const SelfVerification = ({
 	changeVerifiedStatus,
 	onVerificationSuccess, // 콜백함수 -> form 의 데이터 채우기
 	certification, // 나중에 백엔드 연동할 부분
+	noMarginTop = false,
+	noGap = false,
 }) => {
 	const [message, setMessage] = useState('')
 	const verifiedStatusClassname = styles[verifiedStatus]
@@ -136,7 +138,7 @@ const SelfVerification = ({
 
 	return (
 		<>
-			<div className={styles.selfAuthBox}>
+			<div className={`${styles.selfAuthBox} ${noMarginTop ? styles.noMarginTop : ''}`}>
 				본인인증
 				<button className={styles.selfAuth} type="button" onClick={handleVerificationNice}>
 					인증하기
@@ -149,7 +151,10 @@ const SelfVerification = ({
 				넘어가기
 			</button> */}
 			<div className={`${verifiedStatusClassname}`}>{message}</div>
-			<div className={`${styles.flexCol} ${verifiedStatus === 'success' ? '' : styles.none}`}>
+			<div
+				className={`${styles.flexCol} ${verifiedStatus === 'success' ? '' : styles.none} ${
+					noGap ? styles.noGap : ''
+				}`}>
 				<InformationDisplay infoList={infoList}></InformationDisplay>
 			</div>
 		</>

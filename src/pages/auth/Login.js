@@ -25,6 +25,21 @@ export const Login = () => {
 		clearErrors,
 	} = methods
 
+	const fetchCaddiePreferredContract = async (user) => {
+		try {
+			const response = await axios.get(`${BASE_URL}/users/${user.id}/preferred-contract`)
+			console.log('response:', response)
+			// 선호계약정보가 없는 경우 true 반환
+			return (
+				response.data.domesticContract === null || response.data.overseasContract === null
+			)
+		} catch (err) {
+			console.error('error:', err)
+			// 에러 발생 시 선호계약정보가 없다고 가정
+			return true
+		}
+	}
+
 	const onSubmit = async (data) => {
 		try {
 			const response = await axios.post(`${BASE_URL}/auth/signin`, {
@@ -38,9 +53,17 @@ export const Login = () => {
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
 				} else if (user.userType === 'tourCaddie') {
-					navigateWithLocal(navigate, 'token', token, '/')
 					onChangeAuth(JSON.stringify(user))
 					console.log('auth:', auth)
+					const hasNoPreferredContract = await fetchCaddiePreferredContract(user)
+					console.log('hasNoPreferredContract:', hasNoPreferredContract)
+					if (hasNoPreferredContract) {
+						// 선호계약정보가 없는 경우 온보딩 페이지로 이동
+						navigateWithLocal(navigate, 'token', token, '/onboarding/caddie-domestic')
+					} else {
+						// 선호계약정보가 있는 경우 홈페이지로 이동
+						navigateWithLocal(navigate, 'token', token, '/')
+					}
 				}
 			}
 
