@@ -84,8 +84,8 @@ export const JobBoard = () => {
 
 	const sortedAllList = AllJobPostList
 		? [...AllJobPostList].sort((a, b) => {
-				const dateA = new Date(a.createdAt)
-				const dateB = new Date(b.createdAt)
+				const dateA = new Date(a.created_at)
+				const dateB = new Date(b.created_at)
 				return isNewestFirst ? dateB - dateA : dateA - dateB
 			})
 		: []
