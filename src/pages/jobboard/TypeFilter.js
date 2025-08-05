@@ -11,7 +11,7 @@ export const TypeFilter = ({ typeList, selectedType, onSelect }) => {
 						key={type}
 						onClick={() => onSelect(isActive ? null : type)} // 누르면 toggle
 						className={`${styles.typeButton} ${isActive ? styles.active : ''}`}>
-						{type}
+						{type === 'OTHER' ? '기타' : type}
 					</button>
 				)
 			})}

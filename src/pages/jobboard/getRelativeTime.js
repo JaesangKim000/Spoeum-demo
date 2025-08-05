@@ -1,26 +1,31 @@
 export const getRelativeTime = (isoDateString) => {
 	const now = new Date()
-	const createdAt = new Date(isoDateString)
-	const diff = now - createdAt // 밀리초 차이
+	const past = new Date(isoDateString)
 
+	const diff = now - past // milliseconds
 	const seconds = Math.floor(diff / 1000)
-	const minutes = Math.floor(diff / (1000 * 60))
+	const minutes = Math.floor(diff / 60)
 	const hours = Math.floor(diff / (1000 * 60 * 60))
 	const days = Math.floor(diff / (1000 * 60 * 60 * 24))
 
-	const nowYear = now.getFullYear()
-	const createdYear = createdAt.getFullYear()
+	if (seconds < 60) return `${seconds}초 전`
+	if (minutes < 60) return `${Math.floor(seconds / 60)}분 전`
+	if (hours < 24) return `${Math.floor(seconds / 3600)}시간 전`
+	if (days < 30) return `${days}일 전`
 
-	const nowMonth = now.getMonth() + 1 // 0-based
-	const createdMonth = createdAt.getMonth() + 1
+	// 월 단위 이상은 날짜를 기준으로 계산
+	const yearDiff = now.getFullYear() - past.getFullYear()
+	const monthDiff = now.getMonth() - past.getMonth() + yearDiff * 12
 
-	const nowDate = now.getDate()
-	const createdDate = createdAt.getDate()
+	if (monthDiff < 12) return `${monthDiff}개월 전`
+	return `${Math.floor(monthDiff / 12)}년 전`
+}
 
-	if (createdYear < nowYear) return `${nowYear - createdYear}년 전`
-	if (createdMonth < nowMonth) return `${nowMonth - createdMonth}개월 전`
-	if (createdDate < nowDate) return `${nowDate - createdDate}일 전`
-	if (hours > 0) return `${hours}시간 전`
-	if (minutes > 0) return `${minutes}분 전`
-	return `${seconds}초 전`
+export const getDayDiff = (isoDateStart, isoDateEnd) => {
+	const DateStart = new Date(isoDateStart)
+	const DateEnd = new Date(isoDateEnd)
+	const Day1 = DateStart.getDate()
+	const Day2 = DateEnd.getDate()
+
+	return Day2 - Day1
 }

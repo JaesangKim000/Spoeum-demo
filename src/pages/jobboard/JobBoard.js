@@ -23,7 +23,7 @@ export const JobBoard = () => {
 
 	const itemsPerPageAll = 10
 	const categoryIds = [1, 2, 3]
-	const typeList = ['KLPGA', 'KPGA', '기타']
+	const typeList = ['KLPGA', 'KPGA', 'OTHER']
 
 	useEffect(() => {
 		const fetchAllCategories = async () => {
@@ -111,7 +111,9 @@ export const JobBoard = () => {
 							alt="카테고리 채용공고 아이콘"
 						/>
 						<span className={styles.jobBoardTitle}>
-							{currentItemsCategory?.[1]?.categoryTitle ?? ''}
+							{currentPageCategory === 1 && '단기간 고수익을 보장하는 프리미엄 공고'}
+							{currentPageCategory === 2 && '글로벌 꿈의 무대, 해외 대회 동행 기회'}
+							{currentPageCategory === 3 && '안정성 최고의 대우, 연봉제 캐디 포지션'}
 						</span>
 					</div>
 					<div className={styles.jobBoardUtils}>
