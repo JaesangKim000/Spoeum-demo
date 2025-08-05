@@ -1,42 +1,69 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from './JobBoard.module.scss'
 import { SortBar } from './SortBar'
 import { TypeFilter } from './TypeFilter'
 import { PaginationButtons } from './PaginationButtons'
-import { PaginationCompact } from './PaginationCompact'
+import { CategoryTab } from './CategoryTab'
+import axios from 'axios'
+import _ from 'lodash'
+import { JobPostBox } from './JobPostBox'
 
 export const JobBoard = () => {
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [isNewestFirst, setIsNewestFirst] = useState(true)
-	const [selectedTypeAll, setSelectedTypeAll] = useState('전체')
-	const [selectedTypePremium, setSelectedTypePremium] = useState('전체')
-	const [currentPagePremium, setCurrentPagePremium] = useState(1)
+	const [selectedTypeAll, setSelectedTypeAll] = useState(null)
+	const [selectedTypeCategory, setSelectedTypeCategory] = useState(null)
+	const [currentPageCategory, setCurrentPageCategory] = useState(1)
 	const [currentPageAll, setCurrentPageAll] = useState(1)
+	const [categoryJobPostMap, setCategoryJobPostMap] = useState({
+		1: [],
+		2: [],
+		3: [],
+	})
 
-	const itemsPerPagePremium = 5
 	const itemsPerPageAll = 10
-
+	const categoryIds = [1, 2, 3]
 	const typeList = ['KLPGA', 'KPGA', '기타']
 
-	const PremiumList = [
-		'데모 값1',
-		'데모 값2',
-		'데모 값3',
-		'데모 값4',
-		'데모 값5',
-		'데모 값6',
-		'데모 값7',
-		'데모 값8',
-		'데모 값9',
-		'데모 값10',
-	]
+	useEffect(() => {
+		const fetchAllCategories = async () => {
+			try {
+				const responses = await Promise.all(
+					categoryIds.map((id) =>
+						axios
+							.get(`${API_ENDPOINT}/job-post/category`, {
+								params: {
+									category: id,
+									...(selectedTypeCategory && { tourType: selectedTypeCategory }),
+								},
+							})
+							.then((res) => [id, res.data]),
+					),
+				)
 
-	// const sortedNotices = notices
-	// 	? [...notices].sort((a, b) => {
-	// 			const dateA = new Date(a.date)
-	// 			const dateB = new Date(b.date)
-	// 			return isNewestFirst ? dateB - dateA : dateA - dateB
-	// 		})
-	// 	: []
+				const dataMap = Object.fromEntries(responses)
+				console.log(dataMap)
+				setCategoryJobPostMap(dataMap)
+			} catch (err) {
+				console.error('카테고리별 데이터 로딩 실패:', err)
+			}
+		}
+		fetchAllCategories()
+	}, [selectedTypeCategory])
+
+	// 활성 카테고리 ID 목록 구하기
+	const activeCategoryMap = Object.entries(categoryJobPostMap).filter(
+		([_, obj]) => Array.isArray(obj.jobPosts) && obj.jobPosts.length > 0,
+	)
+
+	// 전체 페이지 수는 데이터 있는 카테고리 수
+	const activeCategoryCount = activeCategoryMap.length
+
+	// 현재 보여줄 카테고리
+	const currentItemsCategory = activeCategoryMap?.[currentPageCategory - 1] ?? null
+	console.log(currentItemsCategory)
+	const categoryJobPosts = currentItemsCategory?.[1]?.jobPosts ?? []
+	console.log(categoryJobPosts)
 
 	const sortedAllList = [
 		'데모 값1',
@@ -61,12 +88,8 @@ export const JobBoard = () => {
 		'데모 값20',
 	]
 
-	const totalPagesPremium = Math.ceil(PremiumList.length / itemsPerPagePremium)
 	const totalPagesAll = Math.ceil(sortedAllList.length / itemsPerPageAll)
-	const currentItemsPremium = PremiumList.slice(
-		(currentPagePremium - 1) * itemsPerPagePremium,
-		currentPagePremium * itemsPerPagePremium,
-	)
+
 	const currentItemsAll = sortedAllList.slice(
 		(currentPageAll - 1) * itemsPerPageAll,
 		currentPageAll * itemsPerPageAll,
@@ -80,39 +103,38 @@ export const JobBoard = () => {
 					src="/images/jobboard.png"
 					alt="채용공고 배너"
 				/>
-				<div className={styles.jobBoardPremium}>
+				<div className={styles.jobBoardCategory}>
 					<div className={styles.jobBoardLabel}>
 						<img
 							className={styles.jobBoardIcon}
-							src="/images/jobboard_premium_icon.png"
-							alt="프리미엄 채용공고 아이콘"
+							src="/images/jobboard_category1_icon.png"
+							alt="카테고리 채용공고 아이콘"
 						/>
 						<span className={styles.jobBoardTitle}>
-							단기간 고수익을 보장하는 프리미엄 공고
+							{currentItemsCategory?.[1]?.categoryTitle ?? ''}
 						</span>
 					</div>
 					<div className={styles.jobBoardUtils}>
 						<TypeFilter
 							typeList={typeList}
-							selectedType={selectedTypePremium}
-							onSelect={setSelectedTypePremium}
+							selectedType={selectedTypeCategory}
+							onSelect={setSelectedTypeCategory}
 						/>
-						<PaginationCompact
-							currentPagePremium={currentPagePremium}
-							totalPages={totalPagesPremium}
-							onPageChange={setCurrentPagePremium}
+						<CategoryTab
+							currentPageCategory={currentPageCategory}
+							activeCategoryCount={activeCategoryCount}
+							onPageChange={setCurrentPageCategory}
 						/>
 					</div>
 					<div
-						className={`${styles.jobBoardList} ${currentItemsAll.length === 0 ? styles.empty : ''}`}>
-						{currentItemsPremium.length === 0
+						className={`${styles.jobBoardList} ${categoryJobPosts.length === 0 ? styles.empty : ''}`}>
+						{categoryJobPosts.length === 0
 							? '공고가 아직 없어요'
-							: currentItemsPremium.map((item, index) => (
-									<div key={index} className={styles.jobBoardItem}>
-										{item}
-									</div>
+							: categoryJobPosts.map((jobPost, index) => (
+									<JobPostBox key={jobPost.id ?? index} jobPost={jobPost} />
 								))}
 					</div>
+					{console.log('props:', categoryJobPosts[0])}
 				</div>
 				<div className={styles.jobBoardAll}>
 					<div className={styles.jobBoardLabel}>
