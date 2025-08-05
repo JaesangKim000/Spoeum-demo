@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import styles from './PasswordChangeModal.module.scss'
 
 export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 	const [currentPassword, setCurrentPassword] = useState('')
@@ -12,45 +13,16 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 			return
 		}
 		// TODO: 비밀번호 변경 로직 구현
+
 		console.log({ currentPassword, newPassword })
 		onClose()
 	}
 
-	const overlayStyle = {
-		position: 'fixed',
-		top: 0,
-		left: 0,
-		right: 0,
-		bottom: 0,
-		backgroundColor: 'rgba(0,0,0,0.5)',
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'center',
-		zIndex: 1000,
-	}
-
-	const modalStyle = {
-		backgroundColor: '#fff',
-		padding: '20px',
-		borderRadius: '8px',
-		width: '400px',
-		maxWidth: '90%',
-	}
 	return (
-		<div style={overlayStyle}>
-			<div style={modalStyle}>
-				<h2>비밀번호 변경</h2>
+		<div className={styles.overlayStyle}>
+			<div className={styles.modalStyle}>
+				<h2 className={styles.title}>비밀번호 변경</h2>
 				<form onSubmit={handleSubmit}>
-					<div>
-						<label>현재 비밀번호</label>
-						<br />
-						<input
-							type="password"
-							value={currentPassword}
-							onChange={(e) => setCurrentPassword(e.target.value)}
-							required
-						/>
-					</div>
 					<div>
 						<label>새 비밀번호</label>
 						<br />
