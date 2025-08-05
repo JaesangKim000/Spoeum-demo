@@ -98,7 +98,8 @@ import { OnboardingCaddieDomestic } from './pages/onboarding/OnboardingCaddieDom
 import SearchPro from './pages/offerCaddie/SearchPro'
 import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
 import { OfferCaddieSecondPage } from './pages/offerCaddie/OfferCaddieSecondPage'
-
+import OfferCaddieThirdPage from './pages/offerCaddie/OfferCaddieThirdPage'
+import OfferCaddieFourthPage from './pages/offerCaddie/OfferCaddieFourthPage'
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
@@ -242,6 +243,22 @@ function APP() {
 						element={
 							<RequireAuth>
 								<OfferCaddieSecondPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieThirdPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieThirdPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieFourthPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieFourthPage />
 							</RequireAuth>
 						}
 					/>

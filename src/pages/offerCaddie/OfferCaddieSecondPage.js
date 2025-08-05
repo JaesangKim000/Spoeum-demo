@@ -93,7 +93,7 @@ export const OfferCaddieSecondPage = () => {
 								<div className="before">이전</div>
 							</Link>
 							<Link
-								to="/offer/OfferThirdPage"
+								to="/caddieView/offerCaddieThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
@@ -119,11 +119,11 @@ export const OfferCaddieSecondPage = () => {
 							year={currentYear}
 						/>
 						<div className="next-select-buttons">
-							<Link to="/offer/OfferDefaultPage">
-								<div className="before">이전</div>
-							</Link>
+							<div className={styles.backButton} onClick={() => navigate(-1)}>
+								이전
+							</div>
 							<Link
-								to="/offer/OfferThirdPage"
+								to="/caddieView/offerCaddieThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
@@ -153,7 +153,7 @@ export const OfferCaddieSecondPage = () => {
 								이전
 							</div>
 							<Link
-								to="/offer/OfferThirdPage"
+								to="/caddieView/offerCaddieThirdPage"
 								onClick={(e) => isNextButtonDisabled && e.preventDefault()}>
 								<div
 									className={
