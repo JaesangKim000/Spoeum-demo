@@ -1,11 +1,48 @@
 @import '../../../public/styles/fonts';
 
+.basicWrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	margin: 48px auto 390px auto;
+}
+
+.basicForm {
+	display: flex;
+	flex-direction: column;
+}
+
 .headerImageContainer {
 	position: relative;
 	display: flex;
+	max-height: fit-content;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
+	margin-top: 32px;
+	margin-bottom: 24px;
+}
+
+.basicInfoTitleBox {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: 16px;
+}
+
+.basicInfoTitle {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 24px;
+}
+
+.explain {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 13px;
+	color: #7d7d7d;
 }
 
 .profileImageContainer {

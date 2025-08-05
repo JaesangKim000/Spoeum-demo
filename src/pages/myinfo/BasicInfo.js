@@ -301,6 +301,11 @@ export const BasicInfo = () => {
 			<div className={styles.basicWrapper}>
 				<BackButton />
 				<form className={styles.basicForm} onSubmit={methods.handleSubmit(onSubmit)}>
+					<div className={styles.basicInfoTitleBox}>
+						<h2 className={styles.basicInfoTitle}>기본 정보</h2>
+
+						<span className={styles.explain}> 계정, 연락처, 서비스 동의 등</span>
+					</div>
 					<div className={styles.headerImageContainer}>
 						<div className={styles.profileImageContainer}>
 							<img
