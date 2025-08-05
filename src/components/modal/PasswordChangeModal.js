@@ -2,13 +2,16 @@ import { useState } from 'react'
 import styles from './PasswordChangeModal.module.scss'
 
 export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
+	const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[^\s]{10,16}$/
 	const [currentPassword, setCurrentPassword] = useState('')
 	const [newPassword, setNewPassword] = useState('')
 	const [confirmPassword, setConfirmPassword] = useState('')
 	if (!isOpen) return null
 	const handleSubmit = (e) => {
 		e.preventDefault()
-		if (newPassword !== confirmPassword) {
+		if (!passwordPattern.test(newPassword)) {
+			alert('영문, 숫자 등이 포함된 10~16자 비밀번호를 입력해 주세요.')
+		} else if (newPassword !== confirmPassword) {
 			alert('새 비밀번호와 확인이 일치하지 않습니다.')
 			return
 		}

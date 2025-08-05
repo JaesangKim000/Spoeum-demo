@@ -79,6 +79,7 @@ export const BasicInfo = () => {
 	)
 
 	const handleChangePassword = useCallback(async () => {
+		console.log('verifiedStatus:', verifiedStatus)
 		if (verifiedStatus !== 'success') {
 			setIsPasswordChanging(true)
 			await handleVerificationNice()
@@ -90,6 +91,7 @@ export const BasicInfo = () => {
 		) {
 			setVerifyingError('본인인증이 완료된 상태입니다.')
 			setPasswordModalOpen(true)
+			setVerifiedStatus(false)
 		} else {
 			setVerifyingError('개인정보가 일치하지 않습니다.')
 			setVerifiedStatus('notTried')
@@ -208,17 +210,15 @@ export const BasicInfo = () => {
 					setVerifiedStatus('success') // Update status in parent for UI logic
 					setMessage('본인인증에 성공했습니다.') // Display success message
 					handleVerificationSuccess(newInfo) // Callback to parent to fill form fields
-					if (isPasswordChanging) {
-						if (
-							newInfo.name === auth.user.name &&
-							newInfo.phoneNumber === auth.user.phone
-						) {
-							setVerifyingError('본인인증이 완료된 상태입니다.')
-							setPasswordModalOpen(true)
-						} else {
-							setVerifyingError('개인정보가 일치하지 않습니다.')
-							setVerifiedStatus('notTried')
-						}
+					if (
+						newInfo.name === auth.user.name &&
+						newInfo.phoneNumber === auth.user.phone
+					) {
+						setVerifyingError('본인인증이 완료된 상태입니다.')
+						setPasswordModalOpen(true)
+					} else {
+						setVerifyingError('개인정보가 일치하지 않습니다.')
+						setVerifiedStatus('notTried')
 					}
 				} else {
 					console.error('Nice 본인인증 최종 실패:', popupMessage)
