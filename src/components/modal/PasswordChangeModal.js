@@ -2,6 +2,7 @@ import { useState } from 'react'
 import styles from './PasswordChangeModal.module.scss'
 import { ExclamationCircleIcon } from '@heroicons/react/20/solid'
 import axios from 'axios'
+import { InputField } from '../fields/InputField/InputField'
 
 export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -23,7 +24,6 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 			setErrorMsg('새 비밀번호와 비밀번호 확인이 일치하지 않습니다.')
 			return
 		}
-		// TODO: 비밀번호 변경 로직 구현
 		try {
 			await axios.patch(
 				`${API_ENDPOINT}/users/update`,
@@ -47,39 +47,41 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 				<h2 className={styles.title}>비밀번호 변경</h2>
 				<form onSubmit={handleSubmit}>
 					<div>
-						<label>새 비밀번호</label>
-						<br />
-						<input
+						<InputField
+							name="newPassword"
+							label="새 비밀번호"
+							placeholder="새 비밀번호를 입력해주세요"
+							validation={passwordPattern}
+						/>
+						<InputField
+							name="newPassword"
+							label="비밀번호 확인"
+							placeholder="새 비밀번호를 입력해주세요"
+							validation={passwordPattern}
+						/>
+						{/*<input
+							className={styles.inputPassword}
 							type="password"
+							placeholder="새 비밀번호를 입력해주세요"
 							value={newPassword}
 							onChange={(e) => setNewPassword(e.target.value)}
 							required
-						/>
+						/>*/}
+						{errorMsg && (
+							<div className={styles.errorBanner}>
+								<ExclamationCircleIcon
+									style={{ width: '18px', height: '18px', color: '#ff5d5d' }}
+								/>
+								{errorMsg}
+							</div>
+						)}
 					</div>
-					<div>
-						<label>비밀번호 확인</label>
-						<br />
-						<input
-							type="password"
-							value={confirmPassword}
-							onChange={(e) => setConfirmPassword(e.target.value)}
-							required
-						/>
-					</div>
-					{errorMsg && (
-						<div className={styles.errorBanner}>
-							<ExclamationCircleIcon
-								style={{ width: '18px', height: '18px', color: '#ff5d5d' }}
-							/>
-							{errorMsg}
-						</div>
-					)}
 					<div style={{ marginTop: '16px', textAlign: 'center' }}>
 						<button type="button" onClick={onClose} style={{ marginRight: '8px' }}>
-							취소
+							닫기
 						</button>
 						<button type="submit" onClick={handleSubmit}>
-							변경
+							완료
 						</button>
 					</div>
 				</form>
