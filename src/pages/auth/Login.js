@@ -59,7 +59,7 @@ export const Login = () => {
 					console.log('hasNoPreferredContract:', hasNoPreferredContract)
 					if (hasNoPreferredContract) {
 						// 선호계약정보가 없는 경우 온보딩 페이지로 이동
-						navigate('/onboarding/caddie-domestic')
+						navigateWithLocal(navigate, 'token', token, '/onboarding/caddie-domestic')
 					} else {
 						// 선호계약정보가 있는 경우 홈페이지로 이동
 						navigateWithLocal(navigate, 'token', token, '/')
