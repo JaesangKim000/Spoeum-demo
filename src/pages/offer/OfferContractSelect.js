@@ -17,6 +17,9 @@ export const OfferContractSelect = ({
 	nextPath,
 	nextPath_no_checked_tour,
 	defineCaddieAvailablePeriod,
+	isCaddieView = false,
+	prodata = null,
+	caddieViewPeriodContractPath = null,
 }) => {
 	const navigate = useNavigate()
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
@@ -43,6 +46,8 @@ export const OfferContractSelect = ({
 	const [tourList, setTourList] = useState([])
 	const [selectedTourIds, setSelectedTourIds] = useState([])
 	const [selectedGender, setSelectedGender] = useState(null)
+	const [proGenderTourList, setProGenderTourList] = useState([])
+	const [proGender, setProGender] = useState(null)
 
 	const [selectedContractType, setSelectedContractType] = useState(null)
 	const [selectedPeriodTypes, setSelectedPeriodTypes] = useState([])
@@ -108,6 +113,30 @@ export const OfferContractSelect = ({
 	}, [defineCaddieAvailablePeriod])
 
 	useEffect(() => {
+		if (isCaddieView) {
+			console.log('caddieView')
+			prodata?.user_tour_pro?.tour_type === 'KPGA'
+				? setProGender(Gender.MALE)
+				: setProGender(Gender.FEMALE)
+			setSelectedGender(
+				prodata?.user_tour_pro?.tour_type === 'KPGA' ? Gender.MALE : Gender.FEMALE,
+			)
+
+			const filterProGenderTourList = () => {
+				if (selectedGender === Gender.MALE) {
+					console.log('male')
+					return tourList.filter((tour) => tour.type === 'KPGA')
+				} else if (selectedGender === Gender.FEMALE) {
+					console.log('female')
+					return tourList.filter((tour) => tour.type === 'KLPGA')
+				}
+			}
+			setProGenderTourList(filterProGenderTourList())
+			console.log('proGenderTourList:', proGenderTourList)
+		}
+	}, [isCaddieView])
+
+	useEffect(() => {
 		const fetchDataAndInitialize = async () => {
 			setIsLoadingData(true)
 			try {
@@ -149,8 +178,8 @@ export const OfferContractSelect = ({
 	const isShortLongContractDisabled = useMemo(() => {
 		if (isLoadingData) return true
 
-		return filteredTourList.length === 0 || selectedTourIds.length === 0
-	}, [filteredTourList, selectedTourIds, isLoadingData])
+		return !isCaddieView && (filteredTourList.length === 0 || selectedTourIds.length === 0)
+	}, [filteredTourList, selectedTourIds, isLoadingData, isCaddieView])
 
 	useEffect(() => {
 		if (!isLoadingData && selectedContractType === null) {
@@ -225,6 +254,13 @@ export const OfferContractSelect = ({
 			return
 		}
 
+		if (isCaddieView && selectedContractType === 'period') {
+			e.preventDefault()
+			sessionStorage.setItem('JobPostSelectedTours', JSON.stringify([]))
+			navigate(caddieViewPeriodContractPath)
+			return
+		}
+
 		if (selectedTourIds.length === 0 && selectedContractType === 'period') {
 			e.preventDefault()
 			sessionStorage.setItem('JobPostSelectedTours', JSON.stringify([]))
@@ -235,7 +271,7 @@ export const OfferContractSelect = ({
 
 	return (
 		<div className={styles.suggestContractSelectContainer}>
-			{selectedTourIds.length === 0 && filteredTourList.length !== 0 && (
+			{!isCaddieView && selectedTourIds.length === 0 && filteredTourList.length !== 0 && (
 				<div className={styles.warningMessageContainer}>
 					<div className={styles.warningMessage}>
 						<div>
@@ -262,24 +298,27 @@ export const OfferContractSelect = ({
 					</Link>
 				</div>
 			)}
-			{filteredTourList.length === 0 && (
-				<div className={styles.emptyWarningMessage}>
-					<svg
-						width="14"
-						height="14"
-						viewBox="0 0 14 14"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg">
-						<path
-							fill-rule="evenodd"
-							clip-rule="evenodd"
-							d="M0.5 7C0.5 3.41015 3.41015 0.5 7 0.5C10.5899 0.5 13.5 3.41015 13.5 7C13.5 10.5899 10.5899 13.5 7 13.5C3.41015 13.5 0.5 10.5899 0.5 7ZM7 4.5C7.27614 4.5 7.5 4.72386 7.5 5V7.5C7.5 7.77614 7.27614 8 7 8C6.72386 8 6.5 7.77614 6.5 7.5V5C6.5 4.72386 6.72386 4.5 7 4.5ZM7 10C7.27614 10 7.5 9.77614 7.5 9.5C7.5 9.22386 7.27614 9 7 9C6.72386 9 6.5 9.22386 6.5 9.5C6.5 9.77614 6.72386 10 7 10Z"
-							fill="#656364"
-						/>
-					</svg>
-					<div>현재 참여 가능한 대회 일정이 공개되지 않았어요. 기간계약만 가능해요!</div>
-				</div>
-			)}
+			{(!isCaddieView && filteredTourList.length === 0) ||
+				(isCaddieView && proGenderTourList?.length === 0 && (
+					<div className={styles.emptyWarningMessage}>
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 14 14"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M0.5 7C0.5 3.41015 3.41015 0.5 7 0.5C10.5899 0.5 13.5 3.41015 13.5 7C13.5 10.5899 10.5899 13.5 7 13.5C3.41015 13.5 0.5 10.5899 0.5 7ZM7 4.5C7.27614 4.5 7.5 4.72386 7.5 5V7.5C7.5 7.77614 7.27614 8 7 8C6.72386 8 6.5 7.77614 6.5 7.5V5C6.5 4.72386 6.72386 4.5 7 4.5ZM7 10C7.27614 10 7.5 9.77614 7.5 9.5C7.5 9.22386 7.27614 9 7 9C6.72386 9 6.5 9.22386 6.5 9.5C6.5 9.77614 6.72386 10 7 10Z"
+								fill="#656364"
+							/>
+						</svg>
+						<div>
+							현재 참여 가능한 대회 일정이 공개되지 않았어요. 기간계약만 가능해요!
+						</div>
+					</div>
+				))}
 
 			<div className={styles.contractTypeMessage}>계약 유형</div>
 			<div className={styles.contractType}>
@@ -349,7 +388,13 @@ export const OfferContractSelect = ({
 					</div>
 				</div>
 			)}
-			<Link to={nextPath} onClick={handleNextClick}>
+			<Link
+				to={
+					isCaddieView && selectedContractType === 'period'
+						? caddieViewPeriodContractPath
+						: nextPath
+				}
+				onClick={handleNextClick}>
 				<div
 					className={`${styles.next} ${isNextButtonDisabled ? styles.nextButtonDisabled : ''}`}>
 					다음

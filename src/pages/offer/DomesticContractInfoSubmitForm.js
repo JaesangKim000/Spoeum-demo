@@ -19,7 +19,7 @@ const DomesticContractInfoSubmitForm = forwardRef(
 			if (!value) return ''
 			return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 		}
-		const { control, handleSubmit, watch, setValue, formState, reset } = useForm({
+		const { control, handleSubmit, watch, setValue, formState, reset, trigger } = useForm({
 			defaultValues: {
 				domestic: {
 					applyTax: 'exclude', // 세전 (왼쪽 버튼)
@@ -99,6 +99,11 @@ const DomesticContractInfoSubmitForm = forwardRef(
 						)
 
 						console.log('폼 필드 업데이트 완료')
+
+						// 유효성 검사 트리거
+						setTimeout(() => {
+							trigger()
+						}, 100)
 					} else {
 						console.log(
 							'hasDomesticPreferredContract가 false이므로 폼 필드 업데이트하지 않음',
@@ -108,7 +113,7 @@ const DomesticContractInfoSubmitForm = forwardRef(
 			} catch (error) {
 				console.error('이전 데이터 로드 실패:', error)
 			}
-		}, [setValue, isReNegotiation, hasDomesticPreferredContract])
+		}, [setValue, trigger, isReNegotiation, hasDomesticPreferredContract])
 
 		// 토글 옵션들
 		const applyTaxOption = [

@@ -16,6 +16,10 @@
 	margin-top: 18px;
 }
 
+.noMarginTop {
+	margin-top: 0px !important;
+}
+
 .selfAuth {
 	box-sizing: border-box;
 	margin: 8px 0px 8px 8px;
@@ -34,6 +38,10 @@
 	flex-direction: column;
 	box-sizing: border-box;
 	gap: 10px;
+}
+
+.noGap {
+	gap: 0px !important;
 }
 
 .none {

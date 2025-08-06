@@ -78,7 +78,7 @@ export const ContractManagementListView = ({ ...props }) => {
 			try {
 				const contractResponse = await axios.get(`${API_BASE_URL}/contract/list`, {
 					headers: {
-						Authorization: `Bearer ${token}`,
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
 					},
 				})
 				let contractData = contractResponse.data

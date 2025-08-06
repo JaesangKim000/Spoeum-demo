@@ -25,6 +25,21 @@ export const Login = () => {
 		clearErrors,
 	} = methods
 
+	const fetchCaddiePreferredContract = async (user) => {
+		try {
+			const response = await axios.get(`${API_ENDPOINT}/users/${user.id}/preferred-contract`)
+			console.log('response:', response)
+			// 선호계약정보가 없는 경우 true 반환
+			return (
+				response.data.domesticContract === null || response.data.overseasContract === null
+			)
+		} catch (err) {
+			console.error('error:', err)
+			// 에러 발생 시 선호계약정보가 없다고 가정
+			return true
+		}
+	}
+
 	const onSubmit = async (data) => {
 		try {
 			const response = await axios.post(`${API_ENDPOINT}/auth/signin`, {
@@ -59,29 +74,17 @@ export const Login = () => {
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
 				} else if (user.userType === 'tourCaddie') {
-					/* 가입대기 여부 확인 keyword로 검색시 승인된 사용자들만 로그인 하게끔
-					try {
-						const profRes = await axios.get(
-							`${BASE_URL}/users/user/caddie/search/${userName}`,
-						)
-						if (!profRes.data || profRes.data.length === 0) {
-							setError('root.server', {
-								type: 'server',
-								message: '계정 정보 조회중 오류가 발생했어요.',
-							})
-							return
-						}
-					} catch (profileErr) {
-						setError('root.server', {
-							type: 'server',
-							message: '계정 정보 조회 중 오류가 발생했어요.',
-						})
-						return
-					}
-					*/
-					navigateWithLocal(navigate, 'token', token, '/')
 					onChangeAuth(JSON.stringify(user))
 					console.log('auth:', auth)
+					const hasNoPreferredContract = await fetchCaddiePreferredContract(user)
+					console.log('hasNoPreferredContract:', hasNoPreferredContract)
+					if (hasNoPreferredContract) {
+						// 선호계약정보가 없는 경우 온보딩 페이지로 이동
+						navigateWithLocal(navigate, 'token', token, '/onboarding/caddie-domestic')
+					} else {
+						// 선호계약정보가 있는 경우 홈페이지로 이동
+						navigateWithLocal(navigate, 'token', token, '/')
+					}
 				}
 			}
 

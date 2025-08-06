@@ -50,7 +50,7 @@ export const SearchTalent = () => {
 						userId,
 						selectedTourIds,
 					})
-					if (Array.isArray(list)) {
+					if (Array.isArray(list) && list.length > 0) {
 						setCaddieData(list)
 					}
 				}
@@ -61,7 +61,8 @@ export const SearchTalent = () => {
 			}
 		}
 		loadCaddieList()
-	}, [keyword, onlyTourCaddie, userId])
+		console.log('caddieData: ', caddieData)
+	}, [keyword, onlyTourCaddie])
 
 	return (
 		<div className={styles.searchWrapper}>
@@ -86,19 +87,34 @@ export const SearchTalent = () => {
 			))}
 			*/}
 				<div className={styles.caddieContainer}>
-					{loading ? (
-						<CaddieLoading count={5} />
-					) : caddieData.length > 0 ? (
-						caddieData.map((caddie, index) => (
-							<div key={index}>
-								{caddie?.user_preferred_contract?.[0] != null && (
-									<CaddieDisplay caddie={caddie} />
-								)}
-							</div>
-						))
-					) : (
-						<NoCaddieFound />
-					)}
+					{caddieData?.map((caddie, index) => {
+						console.log(`caddie ${index}:`, caddie)
+						console.log(`caddie ${index} preferredContract:`, caddie?.preferredContract)
+						console.log(`caddie ${index} name:`, caddie?.name)
+						console.log(`caddie ${index} whichCaddie:`, caddie?.whichCaddie)
+						console.log(
+							`caddie ${index} user_preferred_contract:`,
+							caddie?.user_preferred_contract,
+						)
+
+						// CaddieDisplay 렌더링 시도
+						try {
+							return (
+								<div key={index}>
+									{caddie?.user_preferred_contract[0] != null && (
+										<CaddieDisplay caddie={caddie} />
+									)}
+								</div>
+							)
+						} catch (error) {
+							console.error(`CaddieDisplay 렌더링 에러 (index ${index}):`, error)
+							return (
+								<div key={index}>
+									<p>에러 발생: {error.message}</p>
+								</div>
+							)
+						}
+					})}
 				</div>
 			</div>
 		</div>

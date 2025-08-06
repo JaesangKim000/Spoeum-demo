@@ -20,7 +20,7 @@ const OverseasContractInfoSubmitForm = forwardRef(
 			return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 		}
 
-		const { control, handleSubmit, watch, setValue, formState, reset } = useForm({
+		const { control, handleSubmit, watch, setValue, formState, reset, trigger } = useForm({
 			defaultValues: {
 				overseas: {
 					applyTax: 'exclude', // 세전 (왼쪽 버튼)
@@ -100,6 +100,11 @@ const OverseasContractInfoSubmitForm = forwardRef(
 						)
 
 						console.log('폼 필드 업데이트 완료')
+
+						// 유효성 검사 트리거
+						setTimeout(() => {
+							trigger()
+						}, 100)
 					} else {
 						console.log(
 							'hasOverSeasPreferredContract가 false이므로 폼 필드 업데이트하지 않음',
@@ -109,7 +114,7 @@ const OverseasContractInfoSubmitForm = forwardRef(
 			} catch (error) {
 				console.error('이전 데이터 로드 실패:', error)
 			}
-		}, [setValue, isReNegotiation, hasOverSeasPreferredContract])
+		}, [setValue, trigger, isReNegotiation, hasOverSeasPreferredContract])
 		const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 		const [isDropdownItemSelected, setIsDropdownItemSelected] = useState(false)
 		const dropdownRef = useRef(null)
