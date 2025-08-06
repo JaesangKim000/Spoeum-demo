@@ -16,11 +16,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 				<span
 					className={styles.menuOption}
 					onClick={() => {
-						if (auth.isAuthentication) {
-							navigate('/search/talent')
-						} else {
-							navigate('/login')
-						}
+						navigate('/jobboard')
 					}}>
 					채용공고
 				</span>

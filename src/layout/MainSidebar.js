@@ -169,7 +169,13 @@ export const MainSidebar = ({ ...props }) => {
 					}}>
 					로그아웃
 				</span>
-				<span className={styles.btnGrayBorder2}>채용공고</span>
+				<span
+					className={styles.btnGrayBorder2}
+					onClick={() => {
+						navigate('/jobboard')
+					}}>
+					채용공고
+				</span>
 			</div>
 		</div>
 	)
