@@ -27,7 +27,7 @@ export const Login = () => {
 
 	const fetchCaddiePreferredContract = async (user) => {
 		try {
-			const response = await axios.get(`${BASE_URL}/users/${user.id}/preferred-contract`)
+			const response = await axios.get(`${API_ENDPOINT}/users/${user.id}/preferred-contract`)
 			console.log('response:', response)
 			// 선호계약정보가 없는 경우 true 반환
 			return (

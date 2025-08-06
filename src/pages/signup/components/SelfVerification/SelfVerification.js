@@ -23,6 +23,8 @@ const SelfVerification = ({
 	onVerificationSuccess, // 콜백함수 -> form 의 데이터 채우기
 	certification, // 나중에 백엔드 연동할 부분
 	onCertData,
+	noMarginTop = false,
+	noGap = false,
 }) => {
 	const [message, setMessage] = useState('')
 	const verifiedStatusClassname = styles[verifiedStatus]
