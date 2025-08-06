@@ -61,12 +61,19 @@ export const BasicInfo = () => {
 					name: data.name,
 					phone: data.phoneNumber,
 					notification: data.message,
+					password: data.password,
 				},
 				{ headers: { Authorization: `Bearer ${token}` } },
 			)
-			navigate(-1)
+
+			if (!isPasswordModalOpen && !isChangePhoneModalOpen) {
+				console.log('basicInfo에 있는 onSubmit 함수가 잘 실행되었다')
+				navigate(-1)
+			} else {
+				setPasswordModalOpen(false)
+				setChangePhoneModalOpen(false)
+			}
 			//password:data.password
-			//notification:data.notification 들도 보내야한다.
 		} catch (error) {
 			console.error(error)
 		}
