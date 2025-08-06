@@ -1,0 +1,145 @@
+.proDisplayContainer {
+	width: 520px;
+	height: 100px;
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid #ececec;
+	border-radius: 4px;
+	background-color: white;
+}
+
+.firstLayer {
+	display: flex;
+	width: 100%;
+	height: 48px;
+}
+
+.firstLayerLeft {
+	display: flex;
+	align-items: center;
+	margin-right: 4px;
+}
+
+.firstLayerTextArea {
+	width: 414px;
+	height: 34px;
+	display: flex;
+	flex-direction: column;
+	// margin-left: 12px;
+}
+
+.firstLayerFirstText {
+	width: 100%;
+	height: 14px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #4b4a48;
+	line-height: 100%;
+	margin-bottom: 8px;
+}
+
+.firstLayerSecondText {
+	display: flex;
+	height: 12px;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 100%;
+	color: #7d7d7d;
+}
+
+.profileImageArea {
+	width: 48px;
+	height: 48px;
+	border-radius: 8px;
+	border: 1px solid #ececec;
+	margin-right: 12px;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 8px;
+	}
+}
+
+.starIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px !important;
+	height: 18px !important;
+	cursor: pointer;
+}
+
+.isFavorite {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	// background-color: #085e4b;
+	color: #085e4b;
+	width: 18px !important;
+	height: 18px !important;
+	cursor: pointer;
+}
+
+.secondLayer {
+	display: flex;
+	width: 100%;
+	height: 24px;
+	justify-content: space-between;
+	margin-top: 8px;
+}
+
+.secondLayerLeft {
+	width: fit-content;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.secondLayerRight {
+	width: fit-content;
+	height: 100%;
+	font-size: 12px;
+	font-weight: 600;
+	color: white;
+	background-color: #1b1b1b;
+	border-radius: 4px;
+	padding: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.displayIcon {
+	height: 100%;
+	background-color: #0000000a;
+	border: 1px solid #e4e4e4;
+	border-radius: 4px;
+	padding: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 600;
+	color: #656364;
+	line-height: 100%;
+	margin-right: 6px;
+}
+
+.jobPostCount {
+	border: 1px solid #085e4b;
+	color: #085e4b;
+	background-color: #085e4b0a;
+	cursor: pointer;
+}
+
+.chevronIcon {
+	width: 12px;
+	height: 12px;
+	margin-left: 2px;
+}

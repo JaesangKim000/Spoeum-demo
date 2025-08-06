@@ -22,7 +22,15 @@ const ChooseMemberType = () => {
 		// 선택된 유형을 세션 스토리지에 저장
 		sessionStorage.setItem('selectedMemberType', selectedType)
 		// 다음 페이지로 이동 (예: 회원가입 폼)
-		navigate('/signup/tour-pro')
+		if (selectedType === 'tourPro') {
+			navigate('/signup/tour-pro')
+		} else if (selectedType === 'tourCaddie') {
+			navigate('/signup/tour-caddie')
+		} else if (selectedType === 'houseCaddie') {
+			navigate('/signup/house-caddie')
+		} else if (selectedType === 'agency') {
+			navigate('/signup/agency')
+		}
 	}
 
 	const handleBack = () => {

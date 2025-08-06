@@ -94,7 +94,14 @@ import PostManageDefaultView from './pages/postManage/postManageDefaultView'
 import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
-
+import SignupTourCaddieFirstPage from './pages/signup/tourCaddie/SignupTourCaddieFirstPage'
+import SignupTourCaddieVerfication from './pages/signup/tourCaddie/SignupTourCaddieVerfication'
+import { OnboardingCaddieDomestic } from './pages/onboarding/OnboardingCaddieDomestic'
+import SearchPro from './pages/offerCaddie/SearchPro'
+import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
+import { OfferCaddieSecondPage } from './pages/offerCaddie/OfferCaddieSecondPage'
+import OfferCaddieThirdPage from './pages/offerCaddie/OfferCaddieThirdPage'
+import OfferCaddieFourthPage from './pages/offerCaddie/OfferCaddieFourthPage'
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
@@ -120,7 +127,16 @@ function APP() {
 					<Route path="/" element={<Landing />} />
 					<Route path="/signup" element={<ChooseMemberType />} />
 					<Route path="signup/tour-pro" element={<FirstTourproSignup />} />
+					<Route path="signup/tour-caddie" element={<SignupTourCaddieFirstPage />} />
+					<Route
+						path="signup/tour-caddie/verification"
+						element={<SignupTourCaddieVerfication />}
+					/>
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
+					<Route
+						path="/onboarding/caddie-domestic"
+						element={<OnboardingCaddieDomestic API_ENDPOINT={API_ENDPOINT} />}
+					/>
 					<Route
 						path="/onboarding/select-tournament"
 						element={
@@ -209,10 +225,59 @@ function APP() {
 						}
 					/>
 					<Route
+						path="/offer/OfferFourthPage"
+						element={
+							<RequireAuth>
+								<OfferFourthPage />
+							</RequireAuth>
+						}
+					/>
+
+					<Route
 						path="/offer/MockCaddie"
 						element={
 							<RequireAuth>
 								<MockCaddie />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieDefaultPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieDefaultPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieSecondPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieSecondPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieThirdPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieThirdPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/caddieView/offerCaddieFourthPage"
+						element={
+							<RequireAuth>
+								<OfferCaddieFourthPage />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/search/pro"
+						element={
+							<RequireAuth>
+								<SearchPro />
 							</RequireAuth>
 						}
 					/>

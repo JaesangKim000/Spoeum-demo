@@ -432,11 +432,11 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 		let semiTitleContent = ''
 
 		// career가 존재하고 배열인 경우에만 처리
-		if (caddie.career && Array.isArray(caddie.career)) {
-			caddie.career.map((career, index) => {
+		if (caddie.user_career && Array.isArray(caddie.user_career)) {
+			caddie.user_career.map((user_career, index) => {
 				if (index === 0) {
 					let tempSentence = ''
-					tempSentence = tempSentence.concat(career.tour_title)
+					tempSentence = tempSentence.concat(user_career.tour_title)
 
 					// if (career.rank === '1위' || career.rank === '우승' || career.rank === 'Top 1') {
 					// 	tempSentence = tempSentence.concat(' 우승')
@@ -445,14 +445,14 @@ const CaddieDisplay = ({ caddie, alreadyOfferPage = false }) => {
 					// 	const rankNumber = parseInt(career.rank.match(/\d+/)[0])
 					// 	tempSentence = tempSentence.concat(` TOP ${rankNumber}`)
 					// }
-					tempSentence = tempSentence.concat(` ${career.rank}`)
+					tempSentence = tempSentence.concat(` ${user_career.rank}`)
 					semiTitleContent = semiTitleContent.concat(tempSentence)
 				} else {
 					let tempSentence = ' / '
-					tempSentence = tempSentence.concat(career.tour_title)
+					tempSentence = tempSentence.concat(user_career.tour_title)
 
 					//
-					tempSentence = tempSentence.concat(` ${career.rank}`)
+					tempSentence = tempSentence.concat(` ${user_career.rank}`)
 					semiTitleContent = semiTitleContent.concat(tempSentence)
 				}
 			})
