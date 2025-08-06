@@ -70,6 +70,10 @@ const ContractManagementDetailView = ({ ...props }) => {
 		setAreaType(areaType)
 	}
 
+	useEffect(() => {
+		console.log('auth : ', auth)
+	}, [auth])
+
 	const sendPlayerType = async () => {
 		try {
 			const response = await axios.get(`${API_BASE_URL}/users/player/email`, {
@@ -973,7 +977,10 @@ const ContractManagementDetailView = ({ ...props }) => {
 					<div className="tour_list_selection_button">
 						<div>대회목록</div>
 						{contract.contractTours.length === 0 ? (
-							<div className="user_select_tour" onClick={openTourSelectionModal}>
+							<div
+								className="user_select_tour"
+								onClick={openTourSelectionModal}
+								style={{ cursor: 'pointer' }}>
 								대회 지정하기
 							</div>
 						) : (
@@ -1252,13 +1259,15 @@ const ContractManagementDetailView = ({ ...props }) => {
 				)}
 			</div>
 			{/* 중도 해지 버튼 */}
-			<div className="cancel_button_container">
-				{' '}
-				{/* 버튼을 감싸는 div */}
-				<div className="cancel_button" onClick={openModal}>
-					중도해지
+			{auth.user?.userType === 'tourPro' && (
+				<div className="cancel_button_container">
+					{' '}
+					{/* 버튼을 감싸는 div */}
+					<div className="cancel_button" onClick={openModal}>
+						중도해지
+					</div>
 				</div>
-			</div>
+			)}
 
 			{/* 모달 컴포넌트 렌더링 */}
 			<TerminationModal
