@@ -14,32 +14,38 @@ export const MainHeader = ({ ...props }) => {
 	const navigate = useNavigate()
 	const { pathname } = useLocation()
 	const isLandingMenu = pathname === `/`
-	return (
-		<div>
-			<div className={styles.header}>
-				<span
-					className={styles.headerBrand}
-					onClick={() => navigateWithSession(navigate, 'sessionData', sessionData, '/')}>
-					<img
-						src={`/images/main_001_toplogo.png`}
-						alt="SPOEUM"
-						className={styles.mainLogo}
-					/>
-					{auth.isAuthentication ? (
-						userType === 'tourPro' ? (
-							<span className={styles.headerType}>투어 프로</span>
+	if (pathname.includes('/onboarding')) {
+		return null
+	} else {
+		return (
+			<div>
+				<div className={styles.header}>
+					<span
+						className={styles.headerBrand}
+						onClick={() =>
+							navigateWithSession(navigate, 'sessionData', sessionData, '/')
+						}>
+						<img
+							src={`/images/main_001_toplogo.png`}
+							alt="SPOEUM"
+							className={styles.mainLogo}
+						/>
+						{auth.isAuthentication ? (
+							userType === 'tourPro' ? (
+								<span className={styles.headerType}>투어 프로</span>
+							) : (
+								<span className={styles.headerType}>투어 캐디</span>
+							)
 						) : (
-							<span className={styles.headerType}>투어 캐디</span>
-						)
-					) : (
-						''
-					)}
-				</span>
-				<LandingMenu userType={userType} isLandingMenu={isLandingMenu} />
-				<ButtonBox userType={userType} />
+							''
+						)}
+					</span>
+					<LandingMenu userType={userType} isLandingMenu={isLandingMenu} />
+					<ButtonBox userType={userType} />
+				</div>
 			</div>
-		</div>
-	)
+		)
+	}
 }
 
 /*

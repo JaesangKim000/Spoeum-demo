@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './Login.module.scss'
 import { useForm, FormProvider, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { InputField } from '../../components/InputField/InputField'
+import { InputField } from '../../components/fields/InputField/InputField'
 import ValidationMap from '../signup/FirstSignup/components/BasicField/ValidationMap'
 import axios from 'axios'
 import { ExclamationCircleIcon } from '@heroicons/react/24/solid'
@@ -11,7 +11,7 @@ import { useAuthStatus } from '../../utils'
 
 export const Login = () => {
 	const [auth, onChangeAuth] = useAuthStatus()
-	const BASE_URL = process.env.REACT_APP_API_ENDPOINT
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const methods = useForm()
 	const navigate = useNavigate()
 
@@ -27,7 +27,7 @@ export const Login = () => {
 
 	const fetchCaddiePreferredContract = async (user) => {
 		try {
-			const response = await axios.get(`${BASE_URL}/users/${user.id}/preferred-contract`)
+			const response = await axios.get(`${API_ENDPOINT}/users/${user.id}/preferred-contract`)
 			console.log('response:', response)
 			// 선호계약정보가 없는 경우 true 반환
 			return (
@@ -42,7 +42,7 @@ export const Login = () => {
 
 	const onSubmit = async (data) => {
 		try {
-			const response = await axios.post(`${BASE_URL}/auth/signin`, {
+			const response = await axios.post(`${API_ENDPOINT}/auth/signin`, {
 				email: data.email,
 				password: data.password,
 			})
@@ -50,6 +50,27 @@ export const Login = () => {
 			const { token, user } = response.data || {}
 			if (token && user) {
 				if (user.userType === 'tourPro') {
+					/* 가입대기 여부 확인 keyword로 검색시 승인된 사용자들만 로그인 하게끔 
+					try {
+						const profRes = await axios.get(
+							`${BASE_URL}/users/user/pro/search/${userName}`,
+						)
+						console.log('profRes:', profRes)
+						if (!profRes.data || profRes.data.length === 0) {
+							setError('root.server', {
+								type: 'server',
+								message: '계정 정보 조회 중 오류가 발생했어요.',
+							})
+							return
+						}
+					} catch (profileErr) {
+						setError('root.server', {
+							type: 'server',
+							message: '가입 대기 중인 상태에요.',
+						})
+						return
+					}
+					*/
 					navigateWithLocal(navigate, 'token', token, '/home')
 					onChangeAuth(JSON.stringify(user))
 				} else if (user.userType === 'tourCaddie') {
@@ -69,6 +90,13 @@ export const Login = () => {
 
 			console.log('Login data submitted:', data)
 		} catch (err) {
+			if (err.status === '404') {
+				setError('root.server', {
+					type: 'server',
+					message: '가입 대기 중인 상태에요.',
+				})
+				return
+			}
 			setError('root.server', {
 				type: 'server',
 				message: '계정 혹은 비밀번호가 일치하지 않아요',
