@@ -44,7 +44,7 @@ const OfferCaddieDefaultPage = () => {
 				API_ENDPOINT={API_ENDPOINT}
 				nextPath={'/caddieView/offerCaddieSecondPage'}
 				nextPath_no_checked_tour={'/caddieView/offerCaddieSecondPage'}
-				caddieViewPeriodContractPath={'/offer/OfferThirdPage'}
+				caddieViewPeriodContractPath={'/caddieView/offerCaddieThirdPage'}
 				isCaddieView={true}
 				prodata={proData}
 			/>
