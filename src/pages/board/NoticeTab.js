@@ -42,7 +42,7 @@ export const NoticeTab = () => {
 		fetchNotice()
 	}, [])
 
-	// 정렬 변경 시 열려있는 faq 닫기
+	// 정렬 변경 시 열려있는 공지사항 닫기
 	useEffect(() => {
 		setOpenId(null)
 	}, [currentPage, isNewestFirst])
@@ -119,12 +119,17 @@ export const NoticeTab = () => {
 											)}
 										</div>
 									</div>
-									{openId === notice.id && (
+									<div
+										className={`${styles.noticeContentWrapper} ${
+											openId === notice.id ? styles.open : ''
+										}`}>
 										<div className={styles.noticeContent}>
-											<div className={styles.divider}></div>
-											{notice.content}
+											{openId === notice.id && (
+												<div className={styles.divider}></div>
+											)}
+											{openId === notice.id && notice.content}
 										</div>
-									)}
+									</div>
 								</li>
 							))}
 						</ul>

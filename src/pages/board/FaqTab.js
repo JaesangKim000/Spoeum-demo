@@ -136,12 +136,17 @@ export const FaqTab = () => {
 											)}
 										</div>
 									</div>
-									{openId === faq.id && (
+									<div
+										className={`${styles.faqContentWrapper} ${
+											openId === faq.id ? styles.open : ''
+										}`}>
 										<div className={styles.faqContent}>
-											<div className={styles.divider}></div>
-											{faq.content}
+											{openId === faq.id && (
+												<div className={styles.divider}></div>
+											)}
+											{openId === faq.id && faq.content}
 										</div>
-									)}
+									</div>
 								</li>
 							))}
 						</ul>
