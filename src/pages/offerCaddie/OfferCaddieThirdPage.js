@@ -9,6 +9,7 @@ import DomesticContractInfoSubmitForm from '../offer/DomesticContractInfoSubmitF
 import OverseasContractInfoSubmitForm from '../offer/OverseasContractInfoSubmitForm'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { Tooltip } from 'react-tooltip'
+import ProDisplay from '../../components/ProDisplay/ProDisplay'
 
 const OfferCaddieThirdPage = () => {
 	const navigate = useNavigate()
@@ -19,6 +20,7 @@ const OfferCaddieThirdPage = () => {
 	const [hasOverSeasPreferredContract, setHasOverSeasPreferredContract] = useState(false)
 	const [hasDomesticPreferredContract, setHasDomesticPreferredContract] = useState(false)
 	const [hasGeneralPreferredContract, setHasGeneralPreferredContract] = useState(false)
+	const [selectedPro, setSelectedPro] = useState(null)
 
 	const [informationDisplayOption, setInformationDisplayOption] = useState(null)
 	const [previousSessionData, setPreviousSessionData] = useState(null)
@@ -53,6 +55,12 @@ const OfferCaddieThirdPage = () => {
 	})
 	const [jobPostPeriodType, setJobPostPeriodType] = useState(null)
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	useEffect(() => {
+		const selectedProData = JSON.parse(sessionStorage.getItem('selectedProData'))
+		setSelectedPro(selectedProData)
+		console.log('selectedProData : ', selectedProData)
+	}, [])
 
 	useEffect(() => {
 		if (
@@ -379,7 +387,7 @@ const OfferCaddieThirdPage = () => {
 
 					try {
 						const response = await axios.get(
-							`${process.env.REACT_APP_API_ENDPOINT}/users/player/email?userId=${userId}`,
+							`${process.env.REACT_APP_API_ENDPOINT}/users/player/email?userId=${selectedPro?.id}`,
 						)
 
 						setUserAssociation(response.data.playerType)
@@ -437,6 +445,9 @@ const OfferCaddieThirdPage = () => {
 	return (
 		<div className={styles.jobPostThirdPageContainer}>
 			<div className={styles.title}>제안하기</div>
+			<div className={styles.margin24}></div>
+			<ProDisplay pro={selectedPro} alreadyOffer={true} />
+			<div className={styles.margin40}></div>
 			<div className={styles.progressBar}></div>
 			<div className={styles.tourInformationDisplayWrapper}>
 				<span className={styles.tourInformationDisplayWrapperTitle}>

@@ -254,6 +254,13 @@ export const OfferContractSelect = ({
 			return
 		}
 
+		if (isCaddieView && selectedContractType === 'period') {
+			e.preventDefault()
+			sessionStorage.setItem('JobPostSelectedTours', JSON.stringify([]))
+			navigate(caddieViewPeriodContractPath)
+			return
+		}
+
 		if (selectedTourIds.length === 0 && selectedContractType === 'period') {
 			e.preventDefault()
 			sessionStorage.setItem('JobPostSelectedTours', JSON.stringify([]))

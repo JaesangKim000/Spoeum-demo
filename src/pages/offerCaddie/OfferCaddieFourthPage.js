@@ -16,13 +16,13 @@ const OfferCaddieFourthPage = () => {
 	const [isSuccessMessageOpen, setIsSuccessMessageOpen] = useState(false)
 
 	useEffect(() => {
-		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('offerThirdPageData'))
+		const dataFromThirdPage = JSON.parse(sessionStorage.getItem('offerCaddieThirdPageData'))
 		console.log('dataFromThirdPage:', dataFromThirdPage)
 	}, [])
 
 	const onSubmit = async () => {
 		const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
-		const dataFromThirdPageString = sessionStorage.getItem('offerThirdPageData')
+		const dataFromThirdPageString = sessionStorage.getItem('offerCaddieThirdPageData')
 		const dataFromThirdPage = dataFromThirdPageString ? JSON.parse(dataFromThirdPageString) : {}
 		console.log('dataFromThirdPage:', dataFromThirdPage)
 		console.log('dataFromThirdPage.contractType:', dataFromThirdPage.contractType)
@@ -31,7 +31,7 @@ const OfferCaddieFourthPage = () => {
 
 		// 다음 페이지로 이동
 		console.log('4차 authStatus:', authStatus)
-		const caddieData = JSON.parse(sessionStorage.getItem('selectedCaddieData'))
+		const proData = JSON.parse(sessionStorage.getItem('selectedProData'))
 
 		const userId = authStatus.user.id
 
@@ -87,7 +87,7 @@ const OfferCaddieFourthPage = () => {
 				? dataFromThirdPage.selectedToursData.map((tour) => tour.id)
 				: [],
 			contract: {},
-			targetUserId: caddieData.id,
+			targetUserId: proData.id,
 		}
 
 		if (
@@ -228,6 +228,7 @@ const OfferCaddieFourthPage = () => {
 				</div>
 			)}
 			<div className={styles.title}>제안하기</div>
+			<div className={styles.margin24}></div>
 			<ProDisplay pro={selectedPro} alreadyOffer={true} />
 			<div className={styles.progressBar}></div>
 			<div className={styles.detailTitle}>간략 제안 메세지를 입력해주세요</div>
