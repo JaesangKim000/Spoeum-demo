@@ -9,6 +9,10 @@
 	margin-bottom: 388px;
 }
 
+.noMarginTop {
+	margin-top: 0px !important;
+}
+
 .mainForm {
 	display: flex;
 	flex-direction: column;
@@ -18,10 +22,14 @@
 	margin-top: 52px;
 }
 
+.mainFormMarginTop24px {
+	margin-top: 24px !important;
+}
+
 .contractType {
 	height: 16px;
 	font-size: 16px;
-	margin-bottom: 24px;
+	// margin-bottom: 24px;
 	font-weight: 600;
 }
 
@@ -169,6 +177,11 @@ button:focus {
 	display: flex;
 	justify-content: space-between;
 	margin-top: 24px;
+}
+
+.skipBtnDisabled {
+	justify-content: flex-end !important;
+	width: 100% !important;
 }
 
 .skip {

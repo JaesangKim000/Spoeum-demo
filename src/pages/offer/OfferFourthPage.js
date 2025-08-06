@@ -63,7 +63,7 @@ const OfferFourthPage = () => {
 			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
 		} else if (dataFromThirdPage.contractType === 'period-no-tour-last-half') {
 			contractStartDate = new Date()
-			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-06-30')
+			contractEndDate = new Date(dataFromThirdPage.selectedYear + '-12-31')
 		} else if (
 			dataFromThirdPage.selectedToursData &&
 			dataFromThirdPage.selectedToursData.length > 0
@@ -208,8 +208,8 @@ const OfferFourthPage = () => {
 				setIsSuccessMessageOpen(true)
 				setTimeout(() => {
 					setIsSuccessMessageOpen(false)
-					navigate('/')
-				}, 3000)
+				}, 2000)
+				navigate('/test/SuggestManagementDefaultView')
 			} else {
 				alert('공고 작성에 실패했습니다.')
 			}
@@ -248,7 +248,9 @@ const OfferFourthPage = () => {
 				</div>
 			</div>
 			<div className={styles.buttonContainer}>
-				<button className={styles.goBackButton}>이전</button>
+				<button className={styles.goBackButton} onClick={() => navigate(-1)}>
+					이전
+				</button>
 				<button className={`${styles.nextButton}`} onClick={onSubmit}>
 					제안하기
 				</button>

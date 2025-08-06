@@ -16,6 +16,8 @@ export const FindCredentials = () => {
 	const { setValue, control, getValues, reset } = useForm()
 	const returnURL = `${window.location.origin}/certify/complete`
 	const [verifiedStatus, setVerifiedStatus] = useState('notTried')
+	const [encData, setEncData] = useState('')
+	const [tokenVersionId, setTokenVersionId] = useState('')
 
 	const handleVerificationSuccess = useCallback(
 		(info) => {
@@ -24,6 +26,11 @@ export const FindCredentials = () => {
 		},
 		[setValue],
 	)
+
+	const handleCertData = useCallback(({ encData, tokenVersionId }) => {
+		setEncData(encData)
+		setTokenVersionId(tokenVersionId)
+	}, [])
 
 	const watchedAll = useWatch({
 		control: control,
@@ -75,6 +82,7 @@ export const FindCredentials = () => {
 						changeVerifiedStatus={setVerifiedStatus}
 						onVerificationSuccess={handleVerificationSuccess}
 						certification={() => certificationNice(returnURL)}
+						onCertData={handleCertData}
 					/>
 				</form>
 				<button
@@ -102,7 +110,15 @@ export const FindCredentials = () => {
 		)
 	}
 	if (page === 1) {
-		return <UserFound user={foundUser} page={page} setPage={setPage} />
+		return (
+			<UserFound
+				user={foundUser}
+				page={page}
+				setPage={setPage}
+				encData={encData}
+				tokenVersionId={tokenVersionId}
+			/>
+		)
 	} else if (page === 2) {
 		console.log('if page === 2까지 왔다')
 		return <UserNotFound page={page} setPage={setPage} />

@@ -1,0 +1,187 @@
+@import '../../../public/styles/fonts';
+
+.basicWrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	margin: 48px auto 390px auto;
+}
+
+.basicForm {
+	display: flex;
+	flex-direction: column;
+}
+
+.headerImageContainer {
+	position: relative;
+	display: flex;
+	max-height: fit-content;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	margin-top: 32px;
+	margin-bottom: 24px;
+}
+
+.basicInfoTitleBox {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: 16px;
+}
+
+.basicInfoTitle {
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	font-style: SemiBold;
+	font-size: 24px;
+}
+
+.explain {
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 13px;
+	color: #7d7d7d;
+}
+
+.profileImageContainer {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.profileImage {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.changeImageContainer {
+	position: relative;
+	top: -25px;
+	left: 20px;
+	background-color: black;
+	border-radius: 50%;
+	width: 22.5px;
+	height: 22.5px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+}
+
+.changeImage {
+	width: 10.6px;
+	height: 10.6px;
+}
+
+.fullTerms {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	line-height: 1.1;
+	border-bottom: 1px #ececec solid;
+}
+
+.labelLeft {
+	display: flex;
+	font-family: Pretendard-Regular;
+	max-width: 45px;
+	row-gap: 8px;
+	align-items: center;
+	line-height: 1.1;
+}
+.right {
+	font-family: Pretendard-Regular;
+	margin-left: auto;
+	justify-content: flex-end;
+	background-color: transparent;
+	line-height: 1.1;
+}
+.termsLabel {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	cursor: pointer;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+.labelShow {
+	display: flex;
+	column-gap: 8px;
+	font-family: Pretendard-Regular;
+	align-items: center;
+	line-height: 1.1;
+}
+
+.showContent {
+	all: unset;
+	display: flex;
+	flex-direction: none;
+	align-items: center;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 12px;
+	letter-spacing: 0;
+	color: #085e4b;
+	line-height: 1.1;
+}
+
+.belowBtns {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 16px;
+	flex-direction: row;
+	align-items: center;
+}
+
+.nextButton {
+	display: flex;
+	align-items: center; // 안에 들어있는걸 수직 정렬
+	justify-content: center; // 수평 정렬
+	max-height: 28px;
+	border-radius: 4px;
+	padding: 12px 16px 12px 16px;
+	border: none;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	// "SemiBold"는 CSS에서 인식 못할 수 있음
+	font-size: 12px;
+	color: white;
+	line-height: 100%;
+	width: fit-content;
+	white-space: nowrap; // ✅ 줄바꿈 방지
+	line-height: 1.1;
+	background-color: #1b1b1b;
+}
+
+.comment {
+	font-family: Pretendard-Regular;
+	font-size: 11px;
+}
+
+.outBtn {
+	all: unset;
+	font-family: Pretendard-Regular;
+	font-weight: 500;
+	font-size: 14px;
+	color: #a0a0a0;
+	text-decoration: {
+		line: underline;
+		style: solid;
+		thickness: 0%;
+		skip-ink: auto;
+	}
+	text-underline-offset: 10%;
+}

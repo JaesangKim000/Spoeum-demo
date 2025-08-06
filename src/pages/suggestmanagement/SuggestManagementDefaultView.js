@@ -1,7 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useAuthStatus } from '../../utils' // 경로는 당신의 프로젝트에 맞게 확인하세요.
 import axios from 'axios'
 import { Link } from 'react-router-dom'
+import styles from './SuggestManagementDefaultView.module.scss'
+import { ArrowsRightLeftIcon } from '@heroicons/react/24/solid'
+import HistoryModal from './HistoryModal'
 
 // 백엔드 API의 기본 URL을 설정합니다. NestJS 앱의 포트와 주소에 맞게 조정하세요.
 // process.env.REACT_APP_API_ENDPOINT와 동일하다면 이 부분을 맞춰주시면 됩니다.
@@ -78,6 +81,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [sentNegotiatingCount, setSentNegotiatingCount] = useState(0)
 
 	const [pastAllCount, setpastAllCount] = useState(0)
+
+	const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false)
+	const [historyModalData, setHistoryModalData] = useState(null)
+	const [isHistoryModalDragging, setIsHistoryModalDragging] = useState(false)
+	const [historyModalDragOffset, setHistoryModalDragOffset] = useState({ x: 0, y: 0 })
+	const [historyModalPosition, setHistoryModalPosition] = useState({ x: 0, y: 0 })
+	const [historyModalHasBeenDragged, setHistoryModalHasBeenDragged] = useState(false)
+	const historyModalRef = useRef(null)
 
 	// ==========================================================
 	// 관심 목록 상태 관리 (localStorage 제거, 서버 연동)
@@ -193,7 +204,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				const contractData = contractResponse.data // axios는 응답 데이터를 .data 속성으로 제공
 
 				// 계약 데이터 처리: 각 계약에 연결된 투어 중 가장 빠른 투어를 찾습니다.
-				let updatedContracts = contractData.map((item) => {
+				const contractPromises = contractData.map(async (item) => {
+					const offerId = item.offer.id
+					const responseForHistory = await axios.get(
+						`${API_BASE_URL}/contract/offer/${offerId}/history`,
+					)
+					const history = responseForHistory.data
+					console.log('history:', history)
+
 					let associatedTour = undefined
 					// 'tour' 배열이 존재하고 비어있지 않다면
 					if (item.tour && item.tour.length > 0) {
@@ -219,8 +237,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 						tour: associatedTour, // 각 계약에 가장 빠른 투어 정보를 'tour' 속성으로 추가
 						tourList: contractData.tour,
 						tourLength: item.tour.length,
+						offerHistory: history,
+						isFirstOffer: history.length === 1,
 					}
 				})
+
+				// Promise.all을 사용하여 모든 비동기 작업이 완료될 때까지 기다립니다
+				let updatedContracts = await Promise.all(contractPromises)
 
 				// 오늘 날짜 문자열을 가져옵니다. (이 함수는 'YYYY-MM-DD' 형식으로 오늘 날짜를 반환해야 합니다.)
 				const todayString = getTodayDateString()
@@ -287,7 +310,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			}
 		}
 
-		fetchContractsAndTours() // 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
+		fetchContractsAndTours()
+		console.log('contracts:', contracts)
+		// 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
 	}, [auth.user?.id]) // auth.user?.id가 변경될 때마다 재실행
 
 	// 카운트 계산 로직을 별도의 useEffect 또는 useCallback으로 분리 (선택 사항이지만 명확성을 위해)
@@ -303,7 +328,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.target_user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setReceivedAllCount(receivedFiltered.length)
 		setReceivedPendingCount(
@@ -319,7 +345,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.user_id === auth.user.id &&
 				item.offer.contract_status !== 'REJECTED' &&
 				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED',
+				item.offer.contract_status !== 'OUTDATED' &&
+				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
 		setSentAllCount(sentFiltered.length)
 		setSentPendingCount(
@@ -331,13 +358,15 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 		const pastFiltered = contracts.filter(
 			(item) =>
-				(item.offer &&
-					(item.offer.user_id === auth.user.id ||
-						item.offer.target_user_id === auth.user.id) &&
-					item.offer.contract_status === 'REJECTED') ||
-				item.offer.contract_status === 'REJECT' ||
-				item.offer.contract_status === 'OUTDATED',
+				item.offer &&
+				(item.offer.user_id === auth.user.id ||
+					item.offer.target_user_id === auth.user.id) &&
+				(item.offer.contract_status === 'REJECTED' ||
+					item.offer.contract_status === 'REJECT' ||
+					item.offer.contract_status === 'OUTDATED'),
 		)
+		console.log('auth.user.id:', auth.user.id)
+		console.log('pastFiltered:', pastFiltered)
 		setpastAllCount(pastFiltered.length)
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
 
@@ -369,6 +398,92 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			return newIds
 		})
 	}, []) // 의존성 배열 비워두어 한 번만 생성
+
+	// 히스토리 모달 관련 핸들링 함수들
+	const handleHistoryModalMouseDown = useCallback((e) => {
+		if (historyModalRef.current) {
+			const rect = historyModalRef.current.getBoundingClientRect()
+			setHistoryModalDragOffset({
+				x: e.clientX - rect.left,
+				y: e.clientY - rect.top,
+			})
+			setIsHistoryModalDragging(true)
+		}
+	}, [])
+
+	const handleHistoryModalMouseMove = useCallback(
+		(e) => {
+			if (isHistoryModalDragging && historyModalRef.current) {
+				const newX = e.clientX - historyModalDragOffset.x
+				const newY = e.clientY - historyModalDragOffset.y
+
+				// 화면 경계 체크
+				const maxX = window.innerWidth - historyModalRef.current.offsetWidth
+				const maxY = window.innerHeight - historyModalRef.current.offsetHeight
+
+				const clampedX = Math.max(0, Math.min(newX, maxX))
+				const clampedY = Math.max(0, Math.min(newY, maxY))
+
+				historyModalRef.current.style.transform = `translate(${clampedX}px, ${clampedY}px)`
+
+				// 위치 업데이트
+				setHistoryModalPosition({ x: clampedX, y: clampedY })
+				setHistoryModalHasBeenDragged(true)
+			}
+		},
+		[isHistoryModalDragging, historyModalDragOffset],
+	)
+
+	const handleHistoryModalMouseUp = useCallback(() => {
+		setIsHistoryModalDragging(false)
+	}, [])
+
+	// 히스토리 모달 관련 useEffect들
+	useEffect(() => {
+		if (isHistoryModalDragging) {
+			document.addEventListener('mousemove', handleHistoryModalMouseMove)
+			document.addEventListener('mouseup', handleHistoryModalMouseUp)
+			return () => {
+				document.removeEventListener('mousemove', handleHistoryModalMouseMove)
+				document.removeEventListener('mouseup', handleHistoryModalMouseUp)
+			}
+		}
+	}, [isHistoryModalDragging, handleHistoryModalMouseMove, handleHistoryModalMouseUp])
+
+	// 히스토리 모달이 열릴 때 위치 설정
+	useEffect(() => {
+		if (isHistoryModalOpen && historyModalRef.current) {
+			let targetX, targetY
+
+			if (historyModalHasBeenDragged) {
+				// 이전에 드래그한 위치가 있으면 그 위치 사용
+				targetX = historyModalPosition.x
+				targetY = historyModalPosition.y
+			} else {
+				// 처음 열리는 경우 왼쪽 30%, 위쪽 50% 위치
+				const modalWidth = 400
+				const modalHeight = 500
+				targetX = window.innerWidth * 0.3 - modalWidth / 2
+				targetY = window.innerHeight * 0.5 - modalHeight / 2
+			}
+
+			historyModalRef.current.style.transform = `translate(${targetX}px, ${targetY}px)`
+		}
+	}, [isHistoryModalOpen, historyModalHasBeenDragged, historyModalPosition])
+
+	// ESC 키로 히스토리 모달 닫기
+	useEffect(() => {
+		const handleKeyDown = (e) => {
+			if (e.key === 'Escape' && isHistoryModalOpen) {
+				setIsHistoryModalOpen(false)
+			}
+		}
+
+		document.addEventListener('keydown', handleKeyDown)
+		return () => {
+			document.removeEventListener('keydown', handleKeyDown)
+		}
+	}, [isHistoryModalOpen])
 
 	// 필터링 로직 (이전과 동일)
 	const filteredContracts = useMemo(() => {
@@ -485,6 +600,37 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 	return (
 		<div className="suggest-management-default-container">
+			{isHistoryModalOpen && (
+				<div
+					style={{
+						position: 'fixed',
+						top: 0,
+						left: 0,
+						width: '100%',
+						height: '100%',
+						zIndex: 999,
+					}}
+					onClick={() => setIsHistoryModalOpen(false)}>
+					<div
+						ref={historyModalRef}
+						style={{
+							width: 'fit-content',
+							height: 'fit-content',
+							position: 'fixed',
+							top: 0,
+							left: 0,
+							zIndex: 1000,
+							cursor: isHistoryModalDragging ? 'grabbing' : 'grab',
+						}}
+						onMouseDown={handleHistoryModalMouseDown}
+						onClick={(e) => e.stopPropagation()}>
+						<HistoryModal
+							onClose={() => setIsHistoryModalOpen(false)}
+							offerHistory={historyModalData}
+						/>
+					</div>
+				</div>
+			)}
 			<div className="title">
 				<div>제안 관리</div>
 				<div>관심있는 인재에게 제안을 보내고 받아보세요!</div>
@@ -627,7 +773,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					</div>
 				)}
 
-				{currentItems.length > 0 ? (
+				{currentItems.filter((item) => item.offer.contract_status !== 'CONTRACT_PROPOSED')
+					.length > 0 ? (
 					currentItems.map((item) => {
 						if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
 							return null
@@ -636,9 +783,10 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							<div key={item.offer.id} className="contract-item">
 								{/* 'received' 탭 내용 */}
 								{selectedTab === 'received' && (
-									<div>
+									<div className={styles.contractItem}>
 										<div className="contract-item-header">
-											<div className="contract-item-header-detail">
+											<div
+												className={`contract-item-header-detail ${styles.contractItemHeaderDetail}`}>
 												<div>
 													{formatContractDate(item.offer.created_at)}
 												</div>
@@ -660,7 +808,8 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 													</div>
 												)}
 												{item.offer.post_id === null ? (
-													<div className="suggest_type direct_suggest">
+													<div
+														className={`suggest_type direct_suggest ${styles.directSuggest}`}>
 														<div>직접 제안자</div>
 														<svg
 															width="11"
@@ -696,20 +845,40 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 											</div>
 											<div className="contract-item-header-back">
+												{!item.isFirstOffer && (
+													<div
+														className={styles.historyStatus}
+														onClick={() => {
+															setHistoryModalData(item.offerHistory)
+															setIsHistoryModalOpen(true)
+														}}>
+														<ArrowsRightLeftIcon
+															className={styles.historyStatusIcon}
+														/>
+														{item.offerHistory?.length}
+													</div>
+												)}
 												<div>
 													{item.offer.contract_status === 'PRE' && (
-														<div>대기 중</div>
+														<div className={styles.status}>대기 중</div>
 													)}
 													{item.offer.contract_status ===
-														'PROCEEDING' && <div>협상 중</div>}
-													{item.offer.contract_status === 'REFUSE' && (
+														'PROCEEDING' && (
+														<div className={styles.status}>협상 중</div>
+													)}
+													{item.offer.contract_status === 'REJECT' && (
+														<div className={styles.status}>
+															거절한 제안
+														</div>
+													)}
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'ACCEPT' && (
-														<div>수락됨</div>
+														<div className={styles.status}>수락됨</div>
 													)}
 												</div>
 												{selectedTab !== 'past' && (
@@ -908,7 +1077,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 								)}
 								{/* 'sent' 탭 내용 */}
 								{selectedTab === 'sent' && (
-									<div>
+									<div className={styles.contractItem}>
 										<div className="contract-item-header">
 											<div className="contract-item-header-detail">
 												<div>
@@ -968,20 +1137,46 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 											</div>
 											<div className="contract-item-header-back">
+												{!item.isFirstOffer && (
+													<div
+														className={styles.historyStatus}
+														onClick={() => {
+															setHistoryModalData(item.offerHistory)
+															setIsHistoryModalOpen(true)
+														}}>
+														<ArrowsRightLeftIcon
+															className={styles.historyStatusIcon}
+														/>
+														{item.offerHistory?.length}
+													</div>
+												)}
 												<div>
 													{item.offer.contract_status === 'PRE' && (
-														<div>대기 중</div>
+														<div className={styles.status}>대기 중</div>
 													)}
 													{item.offer.contract_status ===
-														'PROCEEDING' && <div>협상 중</div>}
-													{item.offer.contract_status === 'REFUSE' && (
+														'PROCEEDING' && (
+														<div className={styles.status}>협상 중</div>
+													)}
+													{item.offer.contract_status === 'REJECT' &&
+														item.offer.user_id === auth.user.id && (
+															<div className="refused">
+																거절된 제안
+															</div>
+														)}
+													{item.offer.contract_status === 'REJECT' && (
+														<div className={styles.status}>
+															거절한 제안
+														</div>
+													)}
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'ACCEPT' && (
-														<div>수락됨</div>
+														<div className={styles.status}>수락됨</div>
 													)}
 												</div>
 												{selectedTab !== 'past' && (
@@ -1181,7 +1376,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 								)}
 								{/* 'past' 탭 내용 */}
 								{selectedTab === 'past' && (
-									<div>
+									<div className={styles.contractItem}>
 										<div className="contract-item-header">
 											<div className="contract-item-header-detail">
 												<div>
@@ -1241,15 +1436,41 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												)}
 											</div>
 											<div className="contract-item-header-back">
+												{!item.isFirstOffer && (
+													<div
+														className={styles.historyStatus}
+														onClick={() => {
+															setHistoryModalData(item.offerHistory)
+															setIsHistoryModalOpen(true)
+														}}>
+														<ArrowsRightLeftIcon
+															className={styles.historyStatusIcon}
+														/>
+														{item.offerHistory?.length}
+													</div>
+												)}
 												<div>
-													{item.offer.contract_status === 'REFUSE' && (
+													{item.offer.contract_status === 'REJECT' &&
+														(item.offer.user_id === auth.user.id ? (
+															<div className="refused">
+																거절된 제안
+															</div>
+														) : (
+															<div className={styles.status}>
+																거절한 제안
+															</div>
+														))}
+
+													{item.offer.contract_status === 'REJECTED' && (
 														<div className="refused">거절된 제안</div>
 													)}
 													{item.offer.contract_status === 'CANCEL' && (
-														<div>취소됨</div>
+														<div className={styles.status}>취소됨</div>
 													)}
 													{item.offer.contract_status === 'OUTDATED' && (
-														<div>기간 만료</div>
+														<div className={styles.status}>
+															기간 만료
+														</div>
 													)}
 												</div>
 												<div onClick={() => handleSvgClick(item.offer.id)}>

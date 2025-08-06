@@ -1,0 +1,40 @@
+.tourDisplayContainer {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: fit-content;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	padding: 12px;
+	border-radius: 8px;
+	gap: 8px;
+}
+
+.tourName {
+	font-size: 14px;
+	line-height: 130%;
+	font-weight: 600;
+	color: #4b4a48;
+	width: 100%;
+	display: -webkit-box;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	word-break: keep-all;
+	word-wrap: break-word;
+}
+
+.caddieName {
+	line-height: 100%;
+	font-size: 12px;
+	font-weight: 500;
+	color: #1b1b1b;
+}
+
+.tourDate {
+	line-height: 100%;
+	font-size: 14px;
+	font-weight: 500;
+	color: #4b4a48;
+}

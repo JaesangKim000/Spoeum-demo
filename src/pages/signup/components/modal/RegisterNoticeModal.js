@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from './RegisterNoticeModal.module.scss'
 import { set } from 'lodash'
+import { useNavigate } from 'react-router-dom'
 
 const closeModal = (changeIsModalOpened) => {
 	changeIsModalOpened(false)
@@ -12,7 +13,9 @@ const RegisterNoticeModal = ({
 	changeIsModalOpened,
 	onFormSubmit,
 	onFinalDataSubmit,
+	tourCaddie = false,
 }) => {
+	const navigate = useNavigate()
 	if (isOpen === false) {
 		return null
 	}
@@ -32,10 +35,18 @@ const RegisterNoticeModal = ({
 				<button
 					className={styles.closeModalBtn}
 					onClick={() => {
+						if (tourCaddie) {
+							changeIsModalOpened(false)
+							navigate('/')
+						} else {
+							const submitFunction = onFormSubmit((data) =>
+								onFinalDataSubmit(data, 2),
+							)
+							submitFunction() // <-- 핵심 수정
+							changeIsModalOpened(false) // 모달 닫기
+						}
 						// 모달 버튼 클릭 시, onSubmitFinalData에 직접 2를 전달합니다.
 						// onFormSubmit(onFinalDataSubmit)이 반환하는 함수를 즉시 실행합니다.
-						onFormSubmit((data) => onFinalDataSubmit(data, 2))() // <-- 핵심 수정
-						changeIsModalOpened(false) // 모달 닫기
 					}}
 					type="submit">
 					확인

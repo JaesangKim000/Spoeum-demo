@@ -8,7 +8,9 @@ export const InputField = ({
 	optional = false,
 	placeholder,
 	validation,
-	isUseButton,
+	type,
+	buttonLabel,
+	buttonAction,
 	children,
 	useChildrenWrapper = true,
 }) => {
@@ -28,7 +30,7 @@ export const InputField = ({
 				<div className={`${styles.fillinBox} ${errors?.[name] ? styles.error : ''}`}>
 					<input
 						className={styles.fillinInput}
-						type={name}
+						type={type || name}
 						placeholder={placeholder}
 						{...register(name, validation)}
 						onBlur={(e) => {

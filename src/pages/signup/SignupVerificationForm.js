@@ -75,6 +75,29 @@ const SignupVerificationForm = () => {
 		},
 	})
 
+	// 멤버 넘버를 제외한 유효성 검사를 위한 커스텀 함수
+	const handleSubmitWithoutMemberNumber = useCallback(
+		(onSubmit) => {
+			return () => {
+				// 현재 폼 데이터 가져오기
+				const currentData = watch()
+
+				// memberNumber를 제외한 필드들만 검증
+				const { memberNumber, ...dataWithoutMemberNumber } = currentData
+
+				// 필수 필드들이 모두 있는지 확인
+				if (
+					dataWithoutMemberNumber.name &&
+					dataWithoutMemberNumber.phoneNumber &&
+					dataWithoutMemberNumber.association
+				) {
+					onSubmit(currentData)
+				}
+			}
+		},
+		[watch],
+	)
+
 	const onSubmitFinalData = async (data, typeNum) => {
 		console.log('Final Form Data :', data)
 
@@ -93,6 +116,18 @@ const SignupVerificationForm = () => {
 
 		// membershipNumber가 verified가 아니면 빈 문자열로 설정
 		const membershipNumberValue = verifiedStatus === 'verified' ? data.memberNumber : undefined
+		let career
+		if (dataFromPrev) {
+			if (dataFromPrev.proCareer.value === '신입(1년 미만)') {
+				career = 'NEWBIE'
+			} else if (dataFromPrev.proCareer.value === '1년 ~ 3년차') {
+				career = 'ONE_TO_THREE'
+			} else if (dataFromPrev.proCareer.value === '4년 ~ 6년차') {
+				career = 'FOUR_TO_SIX'
+			} else if (dataFromPrev.proCareer.value === '10년 이상') {
+				career = 'OVER_TEN'
+			}
+		}
 
 		const finalSubmissionData = {
 			name: data.name,
@@ -110,18 +145,21 @@ const SignupVerificationForm = () => {
 			mainSponser: dataFromPrev.mainSponser?.label ?? '',
 			agencyName: dataFromPrev.agency?.label ?? '',
 			businessLicense: businessLicenseValue,
+			careerLevel: career,
 		}
 		console.log('최종데이터 : ', finalSubmissionData)
 
 		const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT // 예: 'https://api.example.com/users/register'
 
 		try {
-			const response = await axios.post(`${API_ENDPOINT}/users/player`, finalSubmissionData, {
-				headers: {
-					'Content-Type': 'application/json',
-					// 'Authorization': `Bearer ${yourAuthToken}`, // 인증 토큰이 필요하다면 추가
-				},
-			})
+			const response = await axios.post(
+				`${API_ENDPOINT}/users/player`,
+				finalSubmissionData,
+				// headers: {
+				// 	'Content-Type': 'application/json',
+				// 	// 'Authorization': `Bearer ${yourAuthToken}`, // 인증 토큰이 필요하다면 추가
+				// },
+			)
 
 			console.log('API 응답 성공:', response.data)
 			// alert('회원가입 성공!') // 사용자에게 성공 알림
@@ -248,7 +286,7 @@ const SignupVerificationForm = () => {
 					setSubmitType={setSubmitType}
 					isOpen={isModalOpened}
 					changeIsModalOpened={setIsModalOpened}
-					onFormSubmit={handleSubmit} // react-hook-form의 handleSubmit
+					onFormSubmit={handleSubmitWithoutMemberNumber} // 멤버 넘버를 제외한 유효성 검사
 					onFinalDataSubmit={onSubmitFinalData}></RegisterNoticeModal>
 			</form>
 

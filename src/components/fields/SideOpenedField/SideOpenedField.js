@@ -9,12 +9,21 @@ import styles from './SideOpenedField.module.scss'
  * - onAction: function (optional click handler for action button)
  * - actionLabel: string (optional button text)
  */
-export default function SideOpenedField({ label, value, onAction, actionLabel }) {
+export const SideOpenedField = ({
+	position = 'middle',
+	label = '라벨',
+	value = '',
+	onAction = null,
+	actionLabel = '',
+}) => {
 	return (
-		<div className={styles.fieldRow}>
+		<div
+			className={`${styles.fieldRow}${
+				position === 'middle' ? ` ${styles['fieldRowmiddle']}` : ''
+			}`}>
 			<div className={styles.label}>{label}</div>
 			<div className={styles.valueContainer}>
-				<div className={styles.value}>{value}</div>
+				{value && <div className={styles.value}>{value}</div>}
 				{onAction && actionLabel && (
 					<button type="button" className={styles.actionButton} onClick={onAction}>
 						{actionLabel}
@@ -27,12 +36,7 @@ export default function SideOpenedField({ label, value, onAction, actionLabel })
 
 SideOpenedField.propTypes = {
 	label: PropTypes.string.isRequired,
-	value: PropTypes.oneOfType([PropTypes.string, PropTypes.node]).isRequired,
+	value: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
 	onAction: PropTypes.func,
 	actionLabel: PropTypes.string,
-}
-
-SideOpenedField.defaultProps = {
-	onAction: null,
-	actionLabel: '',
 }

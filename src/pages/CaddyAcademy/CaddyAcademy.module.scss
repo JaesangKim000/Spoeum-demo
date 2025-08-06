@@ -1,0 +1,554 @@
+/* src/pages/CaddyAcademy/CaddyAcademy.module.scss */
+@import '../../../public/styles/fonts';
+
+.CaddyAcademy {
+	background-color: white;
+
+	.hero {
+		background-color: #1b1b1b;
+		position: relative;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+		color: white;
+		min-height: 80vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
+		text-align: center;
+		padding: 5rem 2rem 0;
+
+		h1 {
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 700;
+			font-size: 32px;
+			color: #f2f2f2;
+			margin-bottom: 1rem;
+			span {
+				display: block;
+			}
+			span + span {
+				margin-top: 0.7rem;
+			}
+		}
+		p {
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 1.4;
+			color: #656364;
+			max-width: 600px;
+			margin: 0;
+		}
+		.hero-buttons {
+			display: flex;
+			gap: 4px;
+			margin-top: 1rem;
+		}
+		.btn {
+			width: 151px;
+			height: 42px;
+			border-radius: 4px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: 'Pretendard-Regular', sans-serif;
+			font-weight: 600;
+			font-size: 13px;
+			transition: opacity 0.2s ease;
+			&.primary {
+				background-color: #c5995c29;
+				color: #f4bc6e;
+			}
+			&.secondary {
+				background-color: #085e4b24;
+				color: #21b897;
+			}
+		}
+		.heroImage {
+			position: static; /* 문서 흐름에 포함 */
+			width: 80%; /* 반응형을 위해 %, 필요시 max-width */
+			max-width: 280px;
+			margin: 2rem auto 0; /* 위쪽 여백 주고 가로 중앙 정렬 */
+			img {
+				width: 100%;
+				height: auto; /* 비율 유지 */
+				object-fit: contain;
+				display: block;
+			}
+		}
+	}
+
+	.content {
+		background-color: white;
+		padding: 4rem 2rem;
+		position: relative;
+	}
+
+	.section2Heading {
+		font-family: 'Pretendard-Regular', sans-serif;
+		font-weight: 700;
+		font-size: 32px;
+		text-align: center;
+		color: #1b1b1b;
+		margin-bottom: 2rem;
+		span {
+			display: block; /* 두 줄로 유지 */
+			white-space: nowrap; /* 내부에서 자동 줄바꿈 방지 */
+			overflow: hidden; /* 너비 초과 시 숨김 */
+		}
+		span + span {
+			margin-top: 0.7rem; /* 두 줄 사이 간격 유지 */
+		}
+	}
+
+	.featuresWrapper {
+		position: relative; // SVG/dot 절대위치 기준
+		width: 100%; // 부모 전체 너비
+		display: flex; // 플렉스 컨테이너
+		justify-content: center;
+	}
+
+	.features {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		/* 필요하다면 최대 폭 제한 */
+		max-width: 520px;
+		padding-left: 2rem; // 기존 패딩 유지
+	}
+
+	.featureBox {
+		position: relative; /* dot 배치 기준 */
+		width: 520px;
+		display: flex;
+		align-items: center;
+		padding: 0.75rem 1rem;
+		border-radius: 7px;
+		box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+		font-family: 'Pretendard-Regular', sans-serif;
+		font-weight: 700;
+		font-size: 18px;
+
+		&:nth-child(1) {
+			background-color: #00000005;
+			color: #4b4a48;
+		}
+		&:nth-child(2) {
+			background-color: #0000001f;
+			color: #4b4a48;
+		}
+		&:nth-child(3) {
+			background-color: #0000003d;
+			color: #4b4a48;
+		}
+		&:nth-child(4) {
+			background-color: #0000007a;
+			color: #ffffff;
+		}
+		&:nth-child(5) {
+			background-color: #000000a3;
+			color: #ffffff;
+		}
+		&:nth-child(6) {
+			background-color: #000000e5;
+			color: #ffffff;
+		}
+
+		.boxSubtitle {
+			display: block;
+			margin-top: 0.5rem;
+			font-weight: 500;
+			font-size: 14px;
+		}
+		.featureIcon {
+			margin-right: 0.75rem;
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	.connectorSvg {
+		position: absolute;
+		top: 0;
+		left: 50%; /* move its left edge to container’s center */
+		transform: translateX(-50%); /* pull it back by half its own width */
+		width: 100%; /* or whatever full width you need */
+		height: 100%;
+		pointer-events: none;
+		overflow: visible;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.dot {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background-color: currentColor;
+		color: #085e4b;
+	}
+	.locationImage {
+		display: block;
+		width: 64px;
+		height: 64px;
+		margin: 0 auto 2rem;
+	}
+	.professionalImage {
+		width: 450px;
+		height: auto;
+		margin-right: -50px;
+	}
+	.professionalBlock {
+		margin-top: 3rem;
+		display: flex;
+		justify-content: center; /* 이미지+텍스트 블록 전체를 가로 중앙에 정렬 */
+		align-items: center;
+		gap: 0;
+		margin-bottom: 2rem;
+		justify-content: center;
+		position: relative;
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			/* 전체화면에서 원하는 픽셀 너비로 고정 */
+			width: 700px; /* ← 여기 값은 전체화면에서 보이던 길이(px) 로 조정 */
+			left: 50%;
+			transform: translateX(-45%);
+			border-bottom: 1.4px solid black;
+		}
+	}
+	.professionalTitle {
+		display: flex;
+		flex-direction: column;
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 600;
+		font-style: normal;
+		font-size: 20px;
+		line-height: 100%;
+		letter-spacing: 0;
+		color: #1b1b1b;
+		margin: 0 0 0.5rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.professionalList {
+		list-style: disc inside; /* 불릿이 잘 보이도록 */
+		padding-left: 1.25rem;
+		margin: 0;
+
+		li {
+			font-family: 'Pretendard', sans-serif;
+			font-weight: 500;
+			font-style: normal;
+			font-size: 13px;
+			line-height: 160%;
+			letter-spacing: 0;
+			text-align: justify;
+			color: #7d7d7d; /* 필요한 경우 우선순위 보강 */
+			margin-bottom: 0.5rem;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+	.professionalHeader {
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+	.professionalJob {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 500;
+		font-style: normal;
+		font-size: 14px;
+		line-height: 100%;
+		letter-spacing: 0;
+		color: #1b1b1b;
+		margin: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.btnIcon {
+		width: 16px;
+		height: 16px;
+		margin-left: 0.5rem;
+		vertical-align: middle;
+	}
+	.chatBubble {
+		display: block;
+		width: 80px;
+		height: 80px;
+		margin: 0 auto 2rem;
+	}
+	.reviewBoxes {
+		display: flex;
+		justify-content: center; /* + 박스가 왼쪽에서 차례대로 붙도록 */
+		overflow-x: auto; /* + 화면이 좁아지면 가로 스크롤 */
+		gap: 1rem;
+		margin-top: 4rem;
+	}
+	.reviewBox {
+		flex-shrink: 0;
+		width: 288px;
+		height: 312px;
+		background-color: white;
+		border: 1px solid #000;
+		padding: -1rem 1.5rem 1.5rem;
+	}
+	.reviewTitle {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 600;
+		font-size: 18px;
+		line-height: 1.2;
+		margin: 0 0 0.75rem;
+		margin-bottom: 0.1rem;
+	}
+
+	.reviewContent {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1.6;
+		color: #7d7d7d;
+		margin: 0 0 1rem;
+	}
+
+	.reviewAuthor {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 500;
+		font-size: 14px;
+		line-height: 1.2;
+		color: #a0a0a0;
+		text-align: left;
+		margin: -0.3rem 0 0;
+	}
+	.reviewFooter {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.reviewBadge {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 500;
+		font-size: 14px;
+		line-height: 1.2;
+		color: #a0a0a0;
+		margin: -0.3rem 0 0;
+	}
+	.reviewDivider {
+		border: none;
+		border-top: 1px solid #7d7d7d;
+		margin: 0.3rem 0;
+	}
+	.reviewTextGroup {
+		margin-top: 0.7rem;
+		padding: 0 1rem;
+	}
+	.darkBlock {
+		background-color: #1b1b1b;
+	}
+	.faq {
+		display: flex;
+		flex-direction: column;
+		align-items: center; /* 전체 중앙은 유지하되, 아이템 내부는 왼쪽 정렬로 */
+		gap: 1rem;
+	}
+	.faqItem {
+		position: relative;
+		width: 680px;
+		max-width: 90%;
+		margin: 0 auto;
+		text-align: left;
+		top: 40px;
+	}
+
+	.faqQuestion {
+		width: 100%;
+		/* 버튼 내부 콘텐츠를 왼쪽(질문)·오른쪽(아이콘)으로 분리 */
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.75rem 1rem;
+
+		background: none;
+		border: none;
+		outline: none;
+		appearance: none;
+		font-size: 20px;
+		cursor: pointer;
+		position: relative;
+		border-bottom: 1px solid #444;
+
+		color: #c9c9c9; /* 기본 텍스트 색 */
+		transition: color 0.2s ease; /* 부드러운 색 전환 */
+
+		&:hover {
+			color: #ffffff; /* 마우스 오버 시 흰색으로 */
+		}
+	}
+
+	.toggleIcon {
+		position: absolute;
+		right: 16px; /* 버튼 안쪽에서 살짝 띄우기 */
+		top: 50%;
+		transform: translateY(-50%);
+	}
+	.faqAnswer {
+		width: 100%;
+		text-align: left;
+		color: #c9c9c9; /* 기존 색상 유지하거나 조정 */
+		padding: 0.5rem 0 1rem;
+		margin: 0;
+		font-size: 16px;
+	}
+	.blockIconWrapper {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 1rem;
+		position: relative; /* 추가 */
+		top: -15px;
+	}
+
+	/* SVG 아이콘 크기 조정 */
+	.blockIcon {
+		width: 40px;
+		height: 40px;
+		color: #ffffff; /* 필요에 따라 색상 변경 */
+	}
+	.zoomTitleMain {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 550;
+		font-size: 32px;
+		line-height: 100%;
+		letter-spacing: 0;
+		text-align: center;
+		color: #ffffff;
+		margin: 0 0 1rem; /* 아래쪽 여백 */
+		position: relative;
+		top: -12px; /* 위로 12px 올리기 (필요시 조절) */
+	}
+
+	/* 서브 카피 */
+	.zoomSubtitle {
+		font-family: 'Pretendard', sans-serif;
+		font-weight: 500;
+		font-size: 14px;
+		line-height: 1.4;
+		text-align: center;
+		color: #ffffff;
+		margin: 0 0 2rem; /* 아래쪽 여백 */
+		white-space: nowrap; /* 줄바꿈 금지 */
+		overflow: hidden; /* 넘친 텍스트 숨김 */
+	}
+	/* Zoom Putting 블록 전용 버튼 그룹 */
+	.zoomButtons {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	.zoomButtons {
+		display: flex;
+		justify-content: center;
+		gap: 1rem; /* 버튼 간 간격 */
+		margin-top: 1.5rem;
+	}
+
+	/* 공통 버튼 스타일 */
+	.zoomPrimary,
+	.zoomSecondary {
+		display: flex; /* flex 컨테이너로 전환 */
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem; /* 텍스트와 아이콘 사이 간격 */
+
+		width: 151px;
+		height: 42px;
+		border-radius: 4px;
+
+		font-family: 'Pretendard-Regular', sans-serif;
+		font-weight: 600;
+		font-size: 13px;
+		color: #ffffff;
+		text-decoration: none;
+		transition: opacity 0.2s ease;
+	}
+
+	/* 첫 번째 버튼 배경 */
+	.zoomPrimary {
+		background-color: #c5995c66;
+	}
+
+	/* 두 번째 버튼 배경 */
+	.zoomSecondary {
+		background-color: #085e4b66;
+	}
+
+	/* 기존에 있던 btnIcon 스타일을 그대로 재활용 */
+	.btnIcon {
+		width: 16px;
+		height: 16px;
+		margin-left: 0; /* gap 으로 대체했으니 필요 없다면 0으로 */
+	}
+	/* ────────────────────────────────── */
+	/* 1) Hero 섹션 전용 fullSection */
+	.fullSection_hero {
+		position: relative;
+		width: 100%;
+		margin: 0 auto;
+		padding: 5rem 2rem 0; /* hero 특화 패딩 */
+		min-height: 80vh; /* hero 전용 높이 */
+		overflow: visible;
+		/* 브라우저 가로폭 전체를 채우기 */
+		width: 100vw;
+		/* 좌우 여백 제거하고 화면 중앙 기준으로 풀브리드(Full-bleed) */
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+
+		/* 박스 사이즈 계산 시 padding 포함 */
+		box-sizing: border-box;
+	}
+
+	/* 2) Content(2·3·4번) 전용 fullSection */
+	.fullSection_content {
+		position: relative;
+		width: 100%;
+		margin: 0 auto;
+		padding: 4rem 2rem; /* 공통 패딩 */
+		min-height: 100vh; /* 공통 높이 */
+		overflow: visible;
+
+		/* 브라우저 가로폭 전체를 채우기 */
+		width: 100vw;
+		/* 좌우 여백 제거하고 화면 중앙 기준으로 풀브리드(Full-bleed) */
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+
+		/* 박스 사이즈 계산 시 padding 포함 */
+		box-sizing: border-box;
+		/* 예: 섹션 사이 여백 */
+		&:not(:last-of-type) {
+			margin-bottom: 0;
+		}
+	}
+
+	/* 3) FAQ 전용 fullSection */
+	.fullSection_faq {
+		@extend .fullSection_content;
+		padding-bottom: 7rem; /* ↓ 여백을 반으로 줄입니다 */
+		background-color: #1b1b1b;
+		color: #ffffff;
+		min-height: auto; /* ↑ 컨텐츠 높이에 따라 자동으로 늘어나게 */
+	}
+}
