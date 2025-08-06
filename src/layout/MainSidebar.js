@@ -92,7 +92,9 @@ export const MainSidebar = ({ ...props }) => {
 						</span>
 					</div>
 					<div className={styles.switchBox}>
-						<span className={styles.switchLeft}>
+						<span
+							className={styles.switchLeft}
+							onClick={() => navigate('/test/myinfo')}>
 							<UserCircleIcon
 								style={{ width: '18px', height: '18px', color: '4B4A48' }}
 							/>
