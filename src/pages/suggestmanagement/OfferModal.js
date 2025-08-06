@@ -87,6 +87,10 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 	}, [])
 
+	useEffect(() => {
+		console.log('data : ', data)
+	}, [data])
+
 	// 날짜에서 년도 앞 두 글자 제거 함수
 	const formatYear = useCallback((dateString) => {
 		if (!dateString) return ''
@@ -245,12 +249,11 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 					}>
 					<div className={styles.periodLabel}>계약기간</div>
 					<div className={styles.periodContent}>
-						{dataForRender.isGeneralContract &&
-						dataForRender.jobPostContractType === 'both'
+						{dataForRender.isGeneralContract && data?.offer?.contract_type === 'both'
 							? '상반기 / 하반기'
-							: dataForRender.jobPostContractType === 'year_first_half'
+							: data?.offer?.contract_type === 'year_first_half'
 								? '상반기'
-								: dataForRender.jobPostContractType === 'year_second_half'
+								: data?.offer?.contract_type === 'year_second_half'
 									? '하반기'
 									: ''}
 						{!dataForRender.isGeneralContract &&
