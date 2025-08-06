@@ -42,20 +42,22 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 					}>
 					공지사항
 				</span>
-				<button
-					className={styles.btnBlack}
-					onClick={() => {
-						if (auth.isAuthentication) {
-							navigate('/search/talent')
-						} else {
-							navigate('/login')
-						}
-					}}>
-					<MagnifyingGlassIcon
-						style={{ width: '12px', height: '12px', color: 'white' }}
-					/>
-					<span>인재탐색</span>
-				</button>
+				{userType === 'tourCaddie' && (
+					<button
+						className={styles.btnBlack}
+						onClick={() => {
+							if (auth.isAuthentication) {
+								navigate('/search/pro')
+							} else {
+								navigate('/login')
+							}
+						}}>
+						<MagnifyingGlassIcon
+							style={{ width: '12px', height: '12px', color: 'white' }}
+						/>
+						<span>프로탐색</span>
+					</button>
+				)}
 			</div>
 		)
 	} else if (isLandingMenu === true) {
