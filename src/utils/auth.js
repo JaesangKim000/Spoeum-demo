@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
 	const handleLogout = (user) => {
 		// 1) 세션 스토리지에 저장된 유저 정보 제거
 
-		sessionStorage.removeItem('user') // 키가 다르면 그 키로 바꿔주세요
+		localStorage.removeItem('token') // 키가 다르면 그 키로 바꿔주세요
 		// 또는 전체 초기화: sessionStorage.clear()
 
 		// 2) 쿠키에 남아 있는 세션 토큰 제거
