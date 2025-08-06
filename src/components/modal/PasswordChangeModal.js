@@ -10,10 +10,8 @@ export const PasswordChangeModal = ({ isOpen, onClose, onSubmit }) => {
 	const methods = useFormContext()
 	const { handleSubmit, getValues } = methods
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
-	const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[^\s]{10,16}$/
 
 	const [errorMsg, setErrorMsg] = useState('')
-	const token = localStorage.getItem('token').replace(/"/g, '')
 
 	const [password, confirmPassword] = useWatch({
 		control: methods.control,

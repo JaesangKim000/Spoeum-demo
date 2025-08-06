@@ -32,6 +32,9 @@ export const certificationNice = async (returnUrl) => {
 			console.log('form before assignments:', form)
 			console.log('form:', form)
 			form.submit()
+			console.log('극초기 encData:', encData)
+			console.log('극초기 tokenVersionId:', tokenVersionId)
+			return { encData, tokenVersionId }
 		}
 	} catch (error) {
 		console.error('본인인증 요청 중 오류 발생:', error)
