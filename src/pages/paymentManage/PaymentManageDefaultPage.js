@@ -5,6 +5,7 @@ import { ArrowsUpDownIcon } from '@heroicons/react/24/solid'
 import { useState, useEffect, useMemo } from 'react'
 import Pagination from '../../components/Pagination/Pagination'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 
 const PaymentManageDefaultPage = () => {
 	const [tabIndex, setTabIndex] = useState('전체')
@@ -18,6 +19,27 @@ const PaymentManageDefaultPage = () => {
 	const navigate = useNavigate()
 
 	// 샘플 데이터 (실제로는 API에서 가져올 데이터)
+
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+
+	const fetchPaymentManageItems = async () => {
+		try {
+			const response = await axios.get(`${API_ENDPOINT}/payment/my-payments`, {
+				headers: {
+					Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+				},
+			})
+			console.log('response : ', response.data)
+		} catch (error) {
+			console.error('Payment manage items fetch error:', error)
+			return []
+		}
+	}
+
+	useEffect(() => {
+		fetchPaymentManageItems()
+	}, [])
+
 	const sampleItems = useMemo(() => {
 		const items = []
 
