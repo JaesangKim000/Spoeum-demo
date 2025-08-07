@@ -44,7 +44,7 @@ const CaddieBriefDisplay = ({ data }) => {
 			} else if (caddieDetail?.user_tour_caddie?.career_level === 'SEVEN_TO_TEN') {
 				career = '7~10년차'
 			} else if (caddieDetail?.user_tour_caddie?.career_level === 'OVER_TEN') {
-				career = '10이상'
+				career = '10년이상'
 			}
 			let caddieTeam = ''
 			if (caddieDetail?.user_tour_caddie?.caddie_team_name) {

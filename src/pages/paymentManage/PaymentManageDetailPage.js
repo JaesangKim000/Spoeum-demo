@@ -66,6 +66,9 @@ const PaymentManageDetailPage = () => {
 						)}
 					</div>
 					<div className={styles.adjustContentHeaderRight}>
+						{item && item.status === '정산전' && (
+							<span className={styles.beforeAdjust}>정산전</span>
+						)}
 						{item && item.status === '입금대기' && (
 							<button className={styles.depositButton}>입금하기</button>
 						)}
@@ -76,6 +79,34 @@ const PaymentManageDetailPage = () => {
 							<span className={styles.paymentFinished}>지급완료</span>
 						)}
 					</div>
+				</div>
+				<div className={styles.adjustContentBody_1}>
+					<div className={styles.adjustContentBodyLayer}>
+						<span className={styles.adjustContentBodyLayerLabel}>총상금</span>
+						<span className={styles.adjustContentBodyLayerValue}>-</span>
+					</div>
+					<div className={styles.adjustContentBodyLayer}>
+						<span className={styles.adjustContentBodyLayerLabel}>실수령액</span>
+						<span className={styles.adjustContentBodyLayerValue}>-</span>
+					</div>
+				</div>
+				<div className={styles.adjustContentBody_2}>
+					<div className={styles.adjustContentBodyLayer}>
+						<span className={styles.adjustContentBodyLayerLabel}>주급</span>
+						<span className={styles.adjustContentBodyLayerValue}>-</span>
+					</div>
+					<div className={styles.adjustContentBodyLayer}>
+						<span className={styles.adjustContentBodyLayerLabel}>인센티브</span>
+						<span className={styles.adjustContentBodyLayerValue}>-</span>
+					</div>
+					<div className={styles.adjustContentBodyLayer}>
+						<span className={styles.adjustContentBodyLayerLabel}>수수료</span>
+						<span className={styles.adjustContentBodyLayerValue}>-</span>
+					</div>
+				</div>
+				<div className={styles.totalAmountContainer}>
+					<span className={styles.totalAmountLabel}>총지급액</span>
+					<span className={styles.totalAmountValue}>-</span>
 				</div>
 			</div>
 		</div>
