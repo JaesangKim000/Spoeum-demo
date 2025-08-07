@@ -274,6 +274,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							},
 						}
 					}
+					console.log('updating item : ', item)
 					return item // 상태 변경이 필요 없으면 원본 아이템 반환
 				})
 
@@ -285,6 +286,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 							.patch(
 								// PATCH 메서드 사용
 								`${API_BASE_URL}/contract/offer/update/${update.contractId}/${update.newStatus}`,
+								{},
+								{
+									headers: {
+										Authorization:
+											'Bearer ' + JSON.parse(localStorage.getItem('token')),
+									},
+								},
 							)
 							.catch((err) => {
 								console.error(

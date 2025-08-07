@@ -183,7 +183,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 			PROCEEDING: '협상중',
 			REJECT: '거절한 제안',
 			REJECTED: '거절된 제안',
-			OUTDATED: '기한만료',
+			OUTDATED: '기간만료',
 		}
 
 		return statusMap[suggestManagementDetail.offer.contract_status] || null
@@ -662,7 +662,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 						className={`${styles.indicateSended} ${
 							itemStatus === '거절한 제안' ||
 							itemStatus === '거절된 제안' ||
-							itemStatus === '기한만료'
+							itemStatus === '기간만료'
 								? styles.none
 								: ''
 						}`}>
@@ -672,7 +672,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 					!(
 						itemStatus === '거절한 제안' ||
 						itemStatus === '거절된 제안' ||
-						itemStatus === '기한만료'
+						itemStatus === '기간만료'
 					) && (
 						<div className={styles.tabContainer}>
 							<div
