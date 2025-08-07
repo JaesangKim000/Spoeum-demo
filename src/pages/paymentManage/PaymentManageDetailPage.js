@@ -10,6 +10,12 @@ const PaymentManageDetailPage = () => {
 	const [item, setItem] = useState(null)
 	const [statusDetailText, setStatusDetailText] = useState('')
 	const navigate = useNavigate()
+	const [isPeriodContract, setIsPeriodContract] = useState(false)
+
+	const formatNumber = (num) => {
+		if (!num) return '0'
+		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+	}
 
 	useEffect(() => {
 		if (item) {
@@ -25,6 +31,14 @@ const PaymentManageDetailPage = () => {
 		}
 	}, [item])
 
+	useEffect(() => {
+		if (item) {
+			if (item.title.includes('기간계약')) {
+				setIsPeriodContract(true)
+			}
+		}
+	}, [item])
+
 	const handleGoBack = () => {
 		sessionStorage.removeItem('paymentManageItem')
 		navigate('/test/PaymentManageDefaultPage')
@@ -32,7 +46,7 @@ const PaymentManageDetailPage = () => {
 
 	useEffect(() => {
 		const item = JSON.parse(sessionStorage.getItem('paymentManageItem'))
-		console.log(item)
+		console.log('item : ', item)
 		setItem(item)
 	}, [])
 
@@ -80,34 +94,126 @@ const PaymentManageDetailPage = () => {
 						)}
 					</div>
 				</div>
-				<div className={styles.adjustContentBody_1}>
-					<div className={styles.adjustContentBodyLayer}>
-						<span className={styles.adjustContentBodyLayerLabel}>총상금</span>
-						<span className={styles.adjustContentBodyLayerValue}>-</span>
-					</div>
-					<div className={styles.adjustContentBodyLayer}>
-						<span className={styles.adjustContentBodyLayerLabel}>실수령액</span>
-						<span className={styles.adjustContentBodyLayerValue}>-</span>
-					</div>
-				</div>
-				<div className={styles.adjustContentBody_2}>
-					<div className={styles.adjustContentBodyLayer}>
-						<span className={styles.adjustContentBodyLayerLabel}>주급</span>
-						<span className={styles.adjustContentBodyLayerValue}>-</span>
-					</div>
-					<div className={styles.adjustContentBodyLayer}>
-						<span className={styles.adjustContentBodyLayerLabel}>인센티브</span>
-						<span className={styles.adjustContentBodyLayerValue}>-</span>
-					</div>
-					<div className={styles.adjustContentBodyLayer}>
-						<span className={styles.adjustContentBodyLayerLabel}>수수료</span>
-						<span className={styles.adjustContentBodyLayerValue}>-</span>
-					</div>
-				</div>
-				<div className={styles.totalAmountContainer}>
-					<span className={styles.totalAmountLabel}>총지급액</span>
-					<span className={styles.totalAmountValue}>-</span>
-				</div>
+				{item && item.status === '정산전' && (
+					<>
+						<div className={styles.adjustContentBody_1}>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>총상금</span>
+								<span className={styles.adjustContentBodyLayerValue}>-</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>실수령액</span>
+								<span className={styles.adjustContentBodyLayerValue}>-</span>
+							</div>
+						</div>
+						<div className={styles.adjustContentBody_2}>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>주급</span>
+								<span className={styles.adjustContentBodyLayerValue}>-</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>인센티브</span>
+								<span className={styles.adjustContentBodyLayerValue}>-</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>수수료</span>
+								<span className={styles.adjustContentBodyLayerValue}>-</span>
+							</div>
+						</div>
+						<div className={styles.totalAmountContainer}>
+							<span className={styles.totalAmountLabel}>총지급액</span>
+							<span className={styles.totalAmountValue}>-</span>
+						</div>
+					</>
+				)}
+				{item && item.status === '입금대기' && isPeriodContract && (
+					<>
+						<div className={styles.adjustContentBody_1}>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>
+									기간급여액
+								</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.periodSalary
+										? formatNumber(item?.contractPayment?.periodSalary) + ' 원'
+										: '-'}
+								</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>수수료</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.proCommission
+										? formatNumber(item?.contractPayment?.proCommission) + ' 원'
+										: '-'}
+								</span>
+							</div>
+						</div>
+						<div className={styles.totalAmountContainer}>
+							<span className={styles.totalAmountLabel}>총지급액</span>
+							<span className={styles.totalAmountValue}>
+								{item?.contractPayment?.proTotalPayment
+									? formatNumber(item?.contractPayment?.proTotalPayment) + ' 원'
+									: '-'}
+							</span>
+						</div>
+					</>
+				)}
+				{item && item.status === '입금대기' && !isPeriodContract && (
+					<>
+						<div className={styles.adjustContentBody_1}>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>총상금</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.totalPrize
+										? formatNumber(item?.contractPayment?.totalPrize) + ' 원'
+										: '-'}
+								</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>실수령액</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.totalPayment
+										? formatNumber(item?.contractPayment?.totalPayment) + ' 원'
+										: '-'}
+								</span>
+							</div>
+						</div>
+						<div className={styles.adjustContentBody_2}>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>주급</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.weeklySalary
+										? formatNumber(item?.contractPayment?.weeklySalary) + ' 원'
+										: '-'}
+								</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>인센티브</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.incentive
+										? formatNumber(item?.contractPayment?.incentive) + ' 원'
+										: '-'}
+								</span>
+							</div>
+							<div className={styles.adjustContentBodyLayer}>
+								<span className={styles.adjustContentBodyLayerLabel}>수수료</span>
+								<span className={styles.adjustContentBodyLayerValue}>
+									{item?.contractPayment?.proCommission
+										? formatNumber(item?.contractPayment?.proCommission) + ' 원'
+										: '-'}
+								</span>
+							</div>
+						</div>
+						<div className={styles.totalAmountContainer}>
+							<span className={styles.totalAmountLabel}>총지급액</span>
+							<span className={styles.totalAmountValue}>
+								{item?.contractPayment?.proTotalPayment
+									? formatNumber(item?.contractPayment?.proTotalPayment) + ' 원'
+									: '-'}
+							</span>
+						</div>
+					</>
+				)}
 			</div>
 		</div>
 	)

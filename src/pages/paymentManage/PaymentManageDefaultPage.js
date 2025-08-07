@@ -116,6 +116,7 @@ const PaymentManageDefaultPage = () => {
 						caddieName: item?.counterpartyProfile?.name,
 						tourDate: `${formatDate(contractStartDate)} ~ ${formatDate(contractEndDate)}`,
 						status: paymentStatus,
+						contractPayment: item?.contractPayment,
 					}
 				} else {
 					processedItem = {
@@ -130,6 +131,7 @@ const PaymentManageDefaultPage = () => {
 						caddieName: item?.counterpartyProfile?.name,
 						tourDate: `${formatDate(startDate)} ~ ${formatDate(endDate)}`,
 						status: paymentStatus,
+						contractPayment: item?.contractPayment,
 					}
 				}
 
@@ -293,7 +295,7 @@ const PaymentManageDefaultPage = () => {
 	const currentItems = sortedItems.slice(startIndex, endIndex)
 
 	const handleItemClick = (item) => {
-		console.log(item)
+		console.log('saving item : ', item)
 		sessionStorage.setItem('paymentManageItem', JSON.stringify(item))
 		navigate('/test/PaymentManageDetailPage')
 	}
