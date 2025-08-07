@@ -286,9 +286,16 @@ const ContractManagementDetailView = ({ ...props }) => {
 
 	const handleChangeTourIds = async (tourIds) => {
 		try {
-			const response = await axios.patch(`${API_BASE_URL}/contract/${contract.id}`, null, {
-				params: { tourIds: tourIds },
-			})
+			const response = await axios.post(
+				`${API_BASE_URL}/contract/${contract.id}/add-tours`,
+				{ tourIds: tourIds },
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
+			)
+			console.log('response for add-tours: ', response)
 
 			window.location.reload()
 			alert('대회 지정에 성공했습니다.')
@@ -729,7 +736,10 @@ const ContractManagementDetailView = ({ ...props }) => {
 			</div>
 
 			{auth?.user?.userType === 'tourPro' && (
-				<div className="contract_document_button" onClick={() => openCotractPaper()}>
+				<div
+					className="contract_document_button"
+					onClick={() => openCotractPaper()}
+					style={{ cursor: 'pointer' }}>
 					계약서 보기
 				</div>
 			)}
