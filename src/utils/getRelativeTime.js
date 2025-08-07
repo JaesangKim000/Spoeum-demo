@@ -22,10 +22,11 @@ export const getRelativeTime = (isoDateString) => {
 }
 
 export const getDayDiff = (isoDateStart, isoDateEnd) => {
-	const DateStart = new Date(isoDateStart)
-	const DateEnd = new Date(isoDateEnd)
-	const Day1 = DateStart.getDate()
-	const Day2 = DateEnd.getDate()
+	const start = new Date(isoDateStart)
+	const end = new Date(isoDateEnd)
 
-	return Day2 - Day1
+	const diffMs = end - start // 밀리초 차이
+	const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+
+	return diffDays
 }

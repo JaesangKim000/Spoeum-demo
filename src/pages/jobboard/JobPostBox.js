@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './JobPostBox.module.scss'
-import { getRelativeTime, getDayDiff } from './getRelativeTime'
+import { getRelativeTime, getDayDiff } from '../../utils/getRelativeTime'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStatus } from '../../utils'
 
@@ -15,7 +15,7 @@ export const JobPostBox = ({ jobPost }) => {
 			onClick={() => {
 				if (auth.isAuthentication) {
 					sessionStorage.setItem('dataForDetail', JSON.stringify(jobPost))
-					navigate('/notice')
+					navigate('/jobpost/detail')
 				} else {
 					navigate('/login')
 				}
@@ -31,11 +31,13 @@ export const JobPostBox = ({ jobPost }) => {
 				<div>
 					{' '}
 					{SalaryType === 'weekly'
-						? jobPost.domesticContract.weeklySalaryCutThrough
-						: jobPost.termContract.salaryAmountForPeriod}
+						? Number(jobPost.domesticContract.weeklySalaryCutThrough).toLocaleString()
+						: Number(jobPost.termContract.salaryAmountForPeriod).toLocaleString()}
 					원
 					{SalaryType === 'weekly'
-						? ' / ' + jobPost.domesticContract.weeklySalaryCutFail + '원'
+						? ' / ' +
+							Number(jobPost.domesticContract.weeklySalaryCutFail).toLocaleString() +
+							'원'
 						: ''}
 				</div>
 			</div>

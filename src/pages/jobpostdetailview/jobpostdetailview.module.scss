@@ -19,12 +19,6 @@
 	margin-bottom: 16px; /* 컨테이너와 제목 사이 여유 */
 }
 
-.backIcon {
-	width: 11.375px;
-	height: 9.625px;
-	color: #a0a0a0;
-}
-
 .backText {
 	margin-left: 4px;
 	font-family: 'Pretendard', sans-serif;
@@ -34,9 +28,8 @@
 .authorHeader {
 	display: flex;
 	align-items: center;
-	align-self: flex-start; /* 왼쪽 정렬 유지 */
+	justify-content: space-between;
 	gap: 8px; /* 이미지와 텍스트 사이 간격 */
-	margin-bottom: 16px; /* 위 요소와 간격 */
 	width: 520px;
 }
 
@@ -54,6 +47,7 @@
 	line-height: 100%;
 	color: #7d7d7d;
 }
+
 .avatarCircle {
 	width: 18px;
 	height: 18px;
@@ -62,6 +56,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	margin-top: 4px;
+	margin-bottom: 4px;
 }
 
 .authorAvatar {
@@ -85,17 +81,6 @@
 	color: #a0a0a0;
 }
 
-.starIcon {
-	width: 14px;
-	height: 13.4px;
-	cursor: pointer;
-	color: #b6b6b6;
-}
-
-.starActive {
-	color: #085e4b;
-}
-
 .headerDivider {
 	width: 520px; /* 컨테이너 폭과 동일 */
 	border-bottom: 1px solid #ececec;
@@ -103,10 +88,9 @@
 	margin-top: 1px;
 }
 .titleBox {
-	width: 520px;
-	height: 44px;
-
-	font-family: 'Pretendard', sans-serif;
+	display: flex;
+	width: 100%;
+	font-family: 'Pretendard';
 	font-weight: 600; /* SemiBold */
 	font-size: 16px;
 	line-height: 1.4; /* 140% */
