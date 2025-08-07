@@ -14,7 +14,8 @@ export const JobPostBox = ({ jobPost }) => {
 			className={styles.jobPostBox}
 			onClick={() => {
 				if (auth.isAuthentication) {
-					navigate('/search/talent')
+					sessionStorage.setItem('dataForDetail', JSON.stringify(jobPost))
+					navigate('/notice')
 				} else {
 					navigate('/login')
 				}
