@@ -18,6 +18,8 @@ const PaymentManageDefaultPage = () => {
 	const [afterPaymentCount, setAfterPaymentCount] = useState(0)
 	const [paymentManageIntialData, setPaymentManageIntialData] = useState([])
 	const [paymentManageProcessedData, setPaymentManageProcessedData] = useState([])
+	const [filteredItems, setFilteredItems] = useState([])
+	const [sortedItems, setSortedItems] = useState([])
 	const navigate = useNavigate()
 
 	// 샘플 데이터 (실제로는 API에서 가져올 데이터)
@@ -56,10 +58,20 @@ const PaymentManageDefaultPage = () => {
 			}
 
 			const processedItems = paymentManageIntialData.map((item, index) => {
+				let idx = index + 1
 				console.log(`처리 중인 아이템 ${index}:`, item)
+				let contractStartDate, contractEndDate
 
 				const startDate = new Date(item.tourStartDate)
 				const endDate = new Date(item.tourEndDate)
+				if (
+					item?.contractType === 'year_second_half' ||
+					item?.contractType === 'year_first_half' ||
+					item?.contractType === 'both'
+				) {
+					contractStartDate = new Date(item.contractStartDate)
+					contractEndDate = new Date(item.contractEndDate)
+				}
 				let paymentStatus = ''
 				if (item?.contractPayment?.paymentStatus === 'SETTLEMENT_PENDING') {
 					paymentStatus = '정산전'
@@ -80,18 +92,45 @@ const PaymentManageDefaultPage = () => {
 					return `${year}-${month}-${day}`
 				}
 
-				const processedItem = {
-					id: item.contractId,
-					type:
-						item?.counterpartyProfile?.profile_type === 'tourCaddie'
-							? '투어캐디'
-							: item?.counterpartyProfile?.profile_type === 'tourPro'
-								? '투어프로'
-								: '',
-					title: item?.tourName,
-					caddieName: item?.counterpartyProfile?.name,
-					tourDate: `${formatDate(startDate)} ~ ${formatDate(endDate)}`,
-					status: paymentStatus,
+				let processedItem = {}
+
+				if (
+					item?.contractType === 'year_second_half' ||
+					item?.contractType === 'year_first_half' ||
+					item?.contractType === 'both'
+				) {
+					processedItem = {
+						id: idx,
+						type:
+							item?.counterpartyProfile?.profile_type === 'tourCaddie'
+								? '투어캐디'
+								: item?.counterpartyProfile?.profile_type === 'tourPro'
+									? '투어프로'
+									: '',
+						title:
+							item?.contractType === 'year_second_half'
+								? '기간계약(하반기)'
+								: item?.contractType === 'year_first_half'
+									? '기간계약(상반기)'
+									: '기간계약(상반기/하반기)',
+						caddieName: item?.counterpartyProfile?.name,
+						tourDate: `${formatDate(contractStartDate)} ~ ${formatDate(contractEndDate)}`,
+						status: paymentStatus,
+					}
+				} else {
+					processedItem = {
+						id: idx,
+						type:
+							item?.counterpartyProfile?.profile_type === 'tourCaddie'
+								? '투어캐디'
+								: item?.counterpartyProfile?.profile_type === 'tourPro'
+									? '투어프로'
+									: '',
+						title: item?.tourName,
+						caddieName: item?.counterpartyProfile?.name,
+						tourDate: `${formatDate(startDate)} ~ ${formatDate(endDate)}`,
+						status: paymentStatus,
+					}
 				}
 
 				console.log(`처리된 아이템 ${index}:`, processedItem)
@@ -203,43 +242,49 @@ const PaymentManageDefaultPage = () => {
 	}, [paymentManageProcessedData])
 
 	// 필터링된 아이템들
-	const filteredItems = paymentManageProcessedData.filter((item) => {
-		if (tabIndex === '전체') return true
-		return item.status === tabIndex
-	})
+	useEffect(() => {
+		const filteredItems = paymentManageProcessedData.filter((item) => {
+			if (tabIndex === '전체') return true
+			return item.status === tabIndex
+		})
+		setFilteredItems(filteredItems)
+	}, [tabIndex, paymentManageProcessedData])
 
 	// 정렬된 아이템들
-	const sortedItems = [...filteredItems].sort((a, b) => {
-		if (sortIndex === '최신순') {
-			// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
-			const aDates = a.tourDate.split(' ~ ')
-			const bDates = b.tourDate.split(' ~ ')
-			const aStartDate = new Date(aDates[0])
-			const bStartDate = new Date(bDates[0])
-			const aEndDate = new Date(aDates[1])
-			const bEndDate = new Date(bDates[1])
+	useEffect(() => {
+		const sortedItems = filteredItems.sort((a, b) => {
+			if (sortIndex === '최신순') {
+				// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
+				const aDates = a.tourDate.split(' ~ ')
+				const bDates = b.tourDate.split(' ~ ')
+				const aStartDate = new Date(aDates[0])
+				const bStartDate = new Date(bDates[0])
+				const aEndDate = new Date(aDates[1])
+				const bEndDate = new Date(bDates[1])
 
-			// 시작 날짜가 같으면 끝나는 날짜로 비교
-			if (aStartDate.getTime() === bStartDate.getTime()) {
-				return bEndDate - aEndDate
-			}
-			return bStartDate - aStartDate
-		} else {
-			// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
-			const aDates = a.tourDate.split(' ~ ')
-			const bDates = b.tourDate.split(' ~ ')
-			const aStartDate = new Date(aDates[0])
-			const bStartDate = new Date(bDates[0])
-			const aEndDate = new Date(aDates[1])
-			const bEndDate = new Date(bDates[1])
+				// 시작 날짜가 같으면 끝나는 날짜로 비교
+				if (aStartDate.getTime() === bStartDate.getTime()) {
+					return bEndDate - aEndDate
+				}
+				return bStartDate - aStartDate
+			} else {
+				// tourDate에서 시작 날짜와 끝나는 날짜를 추출하여 정렬
+				const aDates = a.tourDate.split(' ~ ')
+				const bDates = b.tourDate.split(' ~ ')
+				const aStartDate = new Date(aDates[0])
+				const bStartDate = new Date(bDates[0])
+				const aEndDate = new Date(aDates[1])
+				const bEndDate = new Date(bDates[1])
 
-			// 시작 날짜가 같으면 끝나는 날짜로 비교
-			if (aStartDate.getTime() === bStartDate.getTime()) {
-				return aEndDate - bEndDate
+				// 시작 날짜가 같으면 끝나는 날짜로 비교
+				if (aStartDate.getTime() === bStartDate.getTime()) {
+					return aEndDate - bEndDate
+				}
+				return aStartDate - bStartDate
 			}
-			return aStartDate - bStartDate
-		}
-	})
+		})
+		setSortedItems(sortedItems)
+	}, [filteredItems, sortIndex])
 
 	// 페이지네이션 계산
 	const totalPages = Math.ceil(sortedItems.length / itemsPerPage)
