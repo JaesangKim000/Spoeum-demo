@@ -23,11 +23,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 				<span
 					className={styles.menuOption}
 					onClick={() => {
-						if (auth.isAuthentication) {
-							navigate('/training-program')
-						} else {
-							navigate('/login')
-						}
+						navigate('/test/CaddyAcademy')
 					}}>
 					캐디 아카데미
 				</span>

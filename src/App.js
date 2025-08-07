@@ -60,6 +60,7 @@ import {
 	OnboardDefaultView,
 	JobPostFirstPageView,
 	JobPostSecondPageView,
+	CaddyAcademy,
 } from './pages'
 import JobPostThirdPageView from './pages/jobpost/JobPostThirdPageView'
 import JobPostFourthPageView from './pages/jobpost/JobPostFourthPageView'
@@ -93,6 +94,7 @@ import PostManageEdit from './pages/postManage/PostManageEdit'
 import PaymentManageDefaultPage from './pages/paymentManage/PaymentManageDefaultPage'
 import PaymentManageDetailPage from './pages/paymentManage/PaymentManageDetailPage'
 import { JobBoard } from './pages/jobboard'
+import { JobPostDetailView } from './pages/jobpostdetailview'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
@@ -311,6 +313,8 @@ function APP() {
 							</RequireAuth>
 						}
 					/>
+					<Route path="/jobpost/detail" element={<JobPostDetailView testMode={true} />} />
+					<Route path="/test/CaddyAcademy" element={<CaddyAcademy />} />
 
 					<Route path="/about" element={<AboutView />} />
 					<Route path="/training-program" element={<TraningProgramView />} />

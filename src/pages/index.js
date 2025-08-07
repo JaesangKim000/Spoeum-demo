@@ -20,3 +20,5 @@ export * from './CompleteNiceView'
 export * from './onboarding'
 
 export * from './jobpost'
+
+export * from './CaddyAcademy'
