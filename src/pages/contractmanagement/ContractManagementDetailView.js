@@ -1416,7 +1416,10 @@ const ContractManagementDetailView = ({ ...props }) => {
 				<div className="cancel_button_container">
 					{' '}
 					{/* 버튼을 감싸는 div */}
-					<div className="cancel_button" onClick={openModal}>
+					<div
+						className="cancel_button"
+						onClick={openModal}
+						style={{ cursor: 'pointer' }}>
 						중도해지
 					</div>
 				</div>
