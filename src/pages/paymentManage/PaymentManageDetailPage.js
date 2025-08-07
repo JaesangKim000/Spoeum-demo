@@ -5,12 +5,14 @@ import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import { useNavigate } from 'react-router-dom'
 import TourDisplay from '../../components/tourDisplay/TourDisplay'
 import CaddieBriefDisplay from '../../components/CaddieBriefDisplay/CaddieBriefDisplay'
+import DepositDefaultModal from './DepositDefaultModal'
 
 const PaymentManageDetailPage = () => {
 	const [item, setItem] = useState(null)
 	const [statusDetailText, setStatusDetailText] = useState('')
 	const navigate = useNavigate()
 	const [isPeriodContract, setIsPeriodContract] = useState(false)
+	const [isDepositDefaultModalOpen, setIsDepositDefaultModalOpen] = useState(false)
 
 	const formatNumber = (num) => {
 		if (!num) return '0'
@@ -52,6 +54,7 @@ const PaymentManageDetailPage = () => {
 
 	return (
 		<div className={styles.paymentManageDetailPage}>
+			{isDepositDefaultModalOpen && <DepositDefaultModal item={item} />}
 			<div className={styles.goBackWrapper}>
 				<div className={styles.goBackContainer} onClick={handleGoBack}>
 					<ArrowLeftIcon className={styles.goBackIcon} />
@@ -84,7 +87,11 @@ const PaymentManageDetailPage = () => {
 							<span className={styles.beforeAdjust}>정산전</span>
 						)}
 						{item && item.status === '입금대기' && (
-							<button className={styles.depositButton}>입금하기</button>
+							<button
+								className={styles.depositButton}
+								onClick={() => setIsDepositDefaultModalOpen(true)}>
+								입금하기
+							</button>
 						)}
 						{item && item.status === '입금완료' && (
 							<span className={styles.depositFinished}>입금완료</span>
