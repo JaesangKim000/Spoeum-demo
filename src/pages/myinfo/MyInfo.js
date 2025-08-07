@@ -16,7 +16,12 @@ export const MyInfo = () => {
 				<div
 					className={styles.infoOption}
 					onClick={() =>
-						navigateWithSession(navigate, 'sessionData', sessionData, '/test/basicinfo')
+						navigateWithSession(
+							navigate,
+							'sessionData',
+							sessionData,
+							'/myinfo/basicinfo',
+						)
 					}>
 					<span className={styles.optionTitle}>
 						<span className={styles.optionLabel}>기본 정보</span>
@@ -24,7 +29,11 @@ export const MyInfo = () => {
 					</span>
 					<ChevronRightIcon style={{ width: '16px', height: '16px', color: '#A0A0A0' }} />
 				</div>
-				<div className={styles.infoOption}>
+				<div
+					className={styles.infoOption}
+					onClick={() =>
+						navigateWithSession(navigate, 'sessionData', sessionData, '/myinfo/proinfo')
+					}>
 					<span className={styles.optionTitle}>
 						<span className={styles.optionLabel}>선수 정보</span>
 						<span className={styles.optionExplain}>영문명, 회원번호, 스폰서 등</span>

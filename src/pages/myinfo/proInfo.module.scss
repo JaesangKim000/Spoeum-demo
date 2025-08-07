@@ -1,0 +1,32 @@
+@import '../../../public/styles/fonts';
+
+.proInfoWrapper {
+	display: flex;
+	flex-direction: column;
+	font-family: Pretendard-Bold;
+	font-style: bold;
+	width: 600px;
+	margin: 48px auto 390px auto;
+	padding: 24px 16px;
+	gap: 40px;
+}
+
+.titleBox {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+}
+
+.proInfoTitle {
+	font-weight: 600;
+	font-size: 24px;
+	color: #1b1b1b;
+}
+
+.explain {
+	font-weight: 500;
+	font-style: Medium;
+	font-size: 13px;
+	margin-left: 8px;
+	color: #7d7d7d;
+}

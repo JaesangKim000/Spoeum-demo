@@ -102,6 +102,8 @@ import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
 import { OfferCaddieSecondPage } from './pages/offerCaddie/OfferCaddieSecondPage'
 import OfferCaddieThirdPage from './pages/offerCaddie/OfferCaddieThirdPage'
 import OfferCaddieFourthPage from './pages/offerCaddie/OfferCaddieFourthPage'
+import { ProInfo } from './pages/myinfo/ProInfo'
+
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
@@ -173,7 +175,23 @@ function APP() {
 							</RequireAuth>
 						}
 					/>
-					<Route path="/test/basicinfo" element={<BasicInfo />} />
+					<Route
+						path="/myinfo/basicinfo"
+						element={
+							<RequireAuth>
+								<ProInfo />
+							</RequireAuth>
+						}
+					/>
+					<Route
+						path="/myinfo/proinfo"
+						element={
+							<RequireAuth>
+								<ProInfo />
+							</RequireAuth>
+						}
+					/>
+
 					<Route
 						path="/search/talent"
 						element={
