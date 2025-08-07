@@ -55,7 +55,7 @@ const PaymentManageDetailPage = () => {
 				/>
 			)}
 			<div className={styles.space_1}></div>
-			{item && <CaddieBriefDisplay caddieName={item.caddieName} />}
+			{item && <CaddieBriefDisplay data={item} />}
 			<div className={styles.space_2}></div>
 			<div className={styles.adjustContentWrapper}>
 				<div className={styles.adjustContentHeader}>
