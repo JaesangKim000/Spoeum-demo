@@ -50,7 +50,7 @@ const MyIcon = () => (
 	</svg>
 )
 
-const CaddyAcademy = () => {
+export const CaddyAcademy = () => {
 	// 박스 텍스트 데이터
 	const boxData = [
 		{ title: '골프 용어와 골프 룰 알기', subtitle: '골프 용어와 골프 룰 알기' },
@@ -192,19 +192,6 @@ const CaddyAcademy = () => {
 		// 같은 걸 클릭하면 닫히도록 돼 있던 로직
 		setOpenIdx((prev) => (prev === i ? null : i))
 	}
-
-	/*
-	// 만약 하나는 무조건 열리게 하고 싶다면
-	// 1) 첫 번째 질문이 디폴트로 열려 있게 0으로 초기화
-	const [openIdx, setOpenIdx] = useState(0)
-	// 2) 같은 질문 클릭해도 절대 닫히지 않고,
-	// 다른 질문을 클릭하면 해당 인덱스만 열리도록
-	const toggle = (i) => {
-		if (openIdx !== i) {
-			setOpenIdx(i)
-		}
-	}
-*/
 
 	return (
 		<div className={styles.CaddyAcademy}>
@@ -609,5 +596,3 @@ const CaddyAcademy = () => {
 		</div>
 	)
 }
-
-export default CaddyAcademy

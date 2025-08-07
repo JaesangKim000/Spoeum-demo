@@ -21,4 +21,4 @@ export * from './onboarding'
 
 export * from './jobpost'
 
-export { default as CaddyAcademy } from './CaddyAcademy/CaddyAcademy'
+export * from './CaddyAcademy'
