@@ -19,6 +19,7 @@ export default function UserFound({ user, page = 1, setPage, encData, tokenVersi
 	const navigate = useNavigate()
 	const methods = useForm()
 	const [isPasswordModalOpen, setPasswordModalOpen] = useState(false)
+	const [userId, setUserId] = useState('')
 
 	const onSubmit = async (data) => {
 		try {
@@ -27,9 +28,8 @@ export default function UserFound({ user, page = 1, setPage, encData, tokenVersi
 			console.log('newPassword:', newPassword)
 			console.log('encData:', encData)
 			console.log('tokenVersionId:', tokenVersionId)
-			axios.post(`${API_ENDPOINT}/users/reset-password`, {
-				encData: encData,
-				tokenVersionId: tokenVersionId,
+			axios.post(`${API_ENDPOINT}/users/reset-password-simple`, {
+				userId: userId,
 				newPassword: newPassword,
 			})
 			setPasswordModalOpen(false)
@@ -46,6 +46,7 @@ export default function UserFound({ user, page = 1, setPage, encData, tokenVersi
 				.then((res) => {
 					console.log('res:', res)
 					setEmail(res.data[0].email || '')
+					setUserId(res.data[0].id || '')
 				})
 				.catch((err) => {
 					console.error('Failed to fetch user email:', err)

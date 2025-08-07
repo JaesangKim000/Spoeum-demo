@@ -10,6 +10,7 @@ const BasicField = ({
 	validation,
 	children,
 	useChildrenWrapper = true,
+	value = '',
 	showCheckButton,
 	onCheck,
 }) => {
@@ -52,6 +53,7 @@ const BasicField = ({
 								}
 								registration.onBlur(e)
 							}}
+							value={value}
 						/>
 					</div>
 				)}
