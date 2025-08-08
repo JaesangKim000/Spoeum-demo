@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import styles from './SuggestManagementDefaultView.module.scss'
 import { ArrowsRightLeftIcon } from '@heroicons/react/24/solid'
 import HistoryModal from './HistoryModal'
+import { ChevronRightIcon } from '@heroicons/react/24/solid'
 
 // 백엔드 API의 기본 URL을 설정합니다. NestJS 앱의 포트와 주소에 맞게 조정하세요.
 // process.env.REACT_APP_API_ENDPOINT와 동일하다면 이 부분을 맞춰주시면 됩니다.
@@ -70,8 +71,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [itemsPerPage] = useState(5)
 	const [pageGroupSize] = useState(5)
 	const [currentPageGroupStart, setCurrentPageGroupStart] = useState(1)
+	const [pageNumbers, setPageNumbers] = useState([])
 
 	// 각 서브 탭별 항목 개수 상태
+	const [recievedFiltered, setRecievedFiltered] = useState([])
+	const [sentFiltered, setSentFiltered] = useState([])
+	const [pastFiltered, setPastFiltered] = useState([])
+
 	const [receivedAllCount, setReceivedAllCount] = useState(0)
 	const [receivedPendingCount, setReceivedPendingCount] = useState(0)
 	const [receivedNegotiatingCount, setReceivedNegotiatingCount] = useState(0)
@@ -89,6 +95,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [historyModalPosition, setHistoryModalPosition] = useState({ x: 0, y: 0 })
 	const [historyModalHasBeenDragged, setHistoryModalHasBeenDragged] = useState(false)
 	const historyModalRef = useRef(null)
+	const [caddiePendingContracts, setCaddiePendingContracts] = useState([])
 
 	// ==========================================================
 	// 관심 목록 상태 관리 (localStorage 제거, 서버 연동)
@@ -177,6 +184,37 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		}
 	}, [likedContractIds, auth?.user?.id, API_BASE_URL])
 
+	const fetchContractsPending = async () => {
+		try {
+			const response = await axios.get(`${API_BASE_URL}/contract/list`, {
+				headers: {
+					Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+				},
+			})
+			const contractData = response.data
+			console.log('contractData:', contractData)
+			const pendingContracts = contractData.filter((item) => item?.contract_status === 'PRE')
+			console.log('pendingContracts:', pendingContracts)
+			setCaddiePendingContracts(pendingContracts)
+		} catch (err) {
+			console.error('Error fetching contracts:', err)
+		}
+	}
+
+	const convertPendingContractsToItem = () => {
+		const convertedPendingContracts = caddiePendingContracts.map((item) => {
+			return {
+				...item,
+				offer: item.offer,
+			}
+		})
+		console.log('convertedPendingContracts:', convertedPendingContracts)
+	}
+
+	// useEffect(() => {
+	// 	fetchContractsPending()
+	// }, [])
+
 	// 날짜 포맷팅 헬퍼 함수
 	const formatContractDate = (isoString) => {
 		if (!isoString) return '날짜 없음'
@@ -202,6 +240,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				// 1. 계약 정보 가져오기 (이제 투어 정보가 각 계약 안에 직접 포함되어 있습니다.)
 				const contractResponse = await axios.get(`${API_BASE_URL}/contract/offer/list`)
 				const contractData = contractResponse.data // axios는 응답 데이터를 .data 속성으로 제공
+				console.log('contractData:', contractData)
 
 				// 계약 데이터 처리: 각 계약에 연결된 투어 중 가장 빠른 투어를 찾습니다.
 				const contractPromises = contractData.map(async (item) => {
@@ -319,9 +358,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		}
 
 		fetchContractsAndTours()
-		console.log('contracts:', contracts)
+		// console.log('contracts:', contracts)
 		// 컴포넌트 마운트 시 또는 의존성 변경 시 함수 실행
 	}, [auth.user?.id]) // auth.user?.id가 변경될 때마다 재실행
+
+	useEffect(() => {
+		console.log('contracts:', contracts)
+	}, [contracts])
 
 	// 카운트 계산 로직을 별도의 useEffect 또는 useCallback으로 분리 (선택 사항이지만 명확성을 위해)
 	// contracts 또는 likedContractIds가 변경될 때마다 카운트를 재계산합니다.
@@ -329,23 +372,57 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		if (!auth.user?.id || !contracts) {
 			return
 		}
+		console.log('receiveFilter 이전 contracts:', contracts)
 
-		const receivedFiltered = contracts.filter(
-			(item) =>
-				item.offer &&
-				item.offer.target_user_id === auth.user.id &&
-				item.offer.contract_status !== 'REJECTED' &&
-				item.offer.contract_status !== 'REJECT' &&
-				item.offer.contract_status !== 'OUTDATED' &&
-				item.offer.contract_status !== 'CONTRACT_PROPOSED',
-		)
-		setReceivedAllCount(receivedFiltered.length)
-		setReceivedPendingCount(
-			receivedFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
-		)
-		setReceivedNegotiatingCount(
-			receivedFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
-		)
+		const processReceivedFiltered = async () => {
+			let receivedFiltered = contracts.filter(
+				(item) =>
+					item.offer &&
+					(item.offer.target_user_id === auth.user.id ||
+						(item.offer.contract_status === 'CONTRACT_PROPOSED' &&
+							item.offer.user_id === auth.user.id)) &&
+					item.offer.contract_status !== 'REJECTED' &&
+					item.offer.contract_status !== 'REJECT' &&
+					item.offer.contract_status !== 'OUTDATED',
+			)
+
+			let finalReceivedFiltered = []
+
+			for (const item of receivedFiltered) {
+				if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+					if (item.offer.contract_id === null) {
+						continue
+					}
+					try {
+						const response = await axios.get(
+							`${API_BASE_URL}/contract/${item.offer.contract_id}`,
+						)
+						if (response.data.contract_status === 'PRE') {
+							finalReceivedFiltered.push(item)
+						}
+					} catch (err) {
+						console.error('Error fetching contract:', err)
+					}
+				} else {
+					finalReceivedFiltered.push(item)
+				}
+			}
+
+			setRecievedFiltered(finalReceivedFiltered)
+			console.log('finalReceivedFiltered:', finalReceivedFiltered)
+		}
+
+		processReceivedFiltered()
+		// setReceivedPendingCount(
+		// 	receivedFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
+		// )
+		// console.log(
+		// 	'receivedFiltered:',
+		// 	receivedFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
+		// )
+		// setReceivedNegotiatingCount(
+		// 	receivedFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
+		// )
 
 		const sentFiltered = contracts.filter(
 			(item) =>
@@ -356,13 +433,13 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 				item.offer.contract_status !== 'OUTDATED' &&
 				item.offer.contract_status !== 'CONTRACT_PROPOSED',
 		)
-		setSentAllCount(sentFiltered.length)
-		setSentPendingCount(
-			sentFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
-		)
-		setSentNegotiatingCount(
-			sentFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
-		)
+		setSentFiltered(sentFiltered)
+		// setSentPendingCount(
+		// 	sentFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
+		// )
+		// setSentNegotiatingCount(
+		// 	sentFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
+		// )
 
 		const pastFiltered = contracts.filter(
 			(item) =>
@@ -375,8 +452,29 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		)
 		console.log('auth.user.id:', auth.user.id)
 		console.log('pastFiltered:', pastFiltered)
-		setpastAllCount(pastFiltered.length)
+		setPastFiltered(pastFiltered)
 	}, [contracts, likedContractIds, auth.user]) // contracts, likedContractIds, auth.user에 따라 카운트 재계산
+
+	useEffect(() => {
+		console.log('recievedFiltered useEffect:', recievedFiltered)
+		console.log('sentFiltered useEffect:', sentFiltered)
+		console.log('pastFiltered useEffect:', pastFiltered)
+		setReceivedAllCount(recievedFiltered.length)
+		setSentAllCount(sentFiltered.length)
+		setpastAllCount(pastFiltered.length)
+		setReceivedPendingCount(
+			recievedFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
+		)
+		setReceivedNegotiatingCount(
+			recievedFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
+		)
+		setSentPendingCount(
+			sentFiltered.filter((item) => item.offer.contract_status === 'PRE').length,
+		)
+		setSentNegotiatingCount(
+			sentFiltered.filter((item) => item.offer.contract_status === 'PROCEEDING').length,
+		)
+	}, [recievedFiltered, sentFiltered, pastFiltered])
 
 	// 메인 탭 변경 핸들러 (이전과 동일)
 	const handleTabChange = (tab) => {
@@ -493,71 +591,133 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 		}
 	}, [isHistoryModalOpen])
 
-	// 필터링 로직 (이전과 동일)
-	const filteredContracts = useMemo(() => {
-		return contracts.filter((item) => {
-			if (!auth.user || !auth.user.id || !item.offer) {
-				console.warn("Item missing 'contract' object or auth info:", item)
-				return false
+	// 필터링 로직 - 비동기 처리 지원
+	const [filteredContracts, setFilteredContracts] = useState([])
+
+	useEffect(() => {
+		const filterContracts = async () => {
+			const filtered = []
+
+			for (const item of contracts) {
+				if (!auth.user || !auth.user.id || !item.offer) {
+					console.warn("Item missing 'contract' object or auth info:", item)
+					continue
+				}
+
+				const isRefusedOrCancelled =
+					item.offer.contract_status === 'REJECTED' ||
+					item.offer.contract_status === 'REJECT' ||
+					item.offer.contract_status === 'OUTDATED'
+
+				if (selectedTab === 'received') {
+					const isReceived =
+						item.offer.target_user_id === auth.user.id ||
+						(item.offer.contract_status === 'CONTRACT_PROPOSED' &&
+							item.offer.user_id === auth.user.id)
+					const isActiveStatus = !isRefusedOrCancelled
+
+					if (!isReceived || !isActiveStatus) continue
+
+					// CONTRACT_PROPOSED 상태는 API 호출로 확인
+					if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+						if (item.offer?.contract_id === null) {
+							continue
+						}
+						try {
+							const response = await axios.get(
+								`${API_BASE_URL}/contract/${item.offer.contract_id}`,
+							)
+							if (response.data.contract_status === 'PRE') {
+								try {
+									const offerId = item.offer.id
+									const responseForHistory = await axios.get(
+										`${API_BASE_URL}/contract/offer/${offerId}/history`,
+									)
+									const history = responseForHistory.data
+									console.log('history:', history)
+									item.offerHistory = history
+									item.isFirstOffer = history.length === 1
+									filtered.push(item)
+								} catch (err) {
+									console.error('Error fetching history:', err)
+								}
+							}
+						} catch (err) {
+							console.error('Error fetching contract:', err)
+						}
+						continue
+					}
+
+					if (subSelectedTab === 'all') {
+						filtered.push(item)
+					} else if (subSelectedTab === 'pending') {
+						if (item.offer.contract_status === 'PRE') {
+							filtered.push(item)
+						}
+					} else if (subSelectedTab === 'negotiating') {
+						if (item.offer.contract_status === 'PROCEEDING') {
+							filtered.push(item)
+						}
+					} else if (subSelectedTab === 'liked') {
+						if (likedContractIds.has(item.offer.id)) {
+							filtered.push(item)
+						}
+					}
+				} else if (selectedTab === 'sent') {
+					const isSent = item.offer.user_id === auth.user.id
+					const isActiveStatus = !isRefusedOrCancelled
+
+					if (!isSent || !isActiveStatus) continue
+
+					if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+						continue
+					}
+
+					if (subSelectedTab === 'all') {
+						filtered.push(item)
+					} else if (subSelectedTab === 'pending') {
+						if (item.offer.contract_status === 'PRE') {
+							filtered.push(item)
+						}
+					} else if (subSelectedTab === 'negotiating') {
+						if (item.offer.contract_status === 'PROCEEDING') {
+							filtered.push(item)
+						}
+					} else if (subSelectedTab === 'liked') {
+						if (likedContractIds.has(item.offer.id)) {
+							filtered.push(item)
+						}
+					}
+				} else if (selectedTab === 'past') {
+					const isRelatedToUser =
+						item.offer.user_id === auth.user.id ||
+						item.offer.target_user_id === auth.user.id
+					const isFinishedStatus =
+						isRefusedOrCancelled && item.offer.contract_status !== 'ACCEPTED'
+					if (subSelectedTab === 'liked') {
+						if (likedContractIds.has(item.offer.id)) {
+							filtered.push(item)
+						}
+					} else if (isRelatedToUser && isFinishedStatus) {
+						filtered.push(item)
+					}
+				}
 			}
 
-			const isRefusedOrCancelled =
-				item.offer.contract_status === 'REJECTED' ||
-				item.offer.contract_status === 'REJECT' ||
-				item.offer.contract_status === 'OUTDATED'
+			setFilteredContracts(filtered)
+		}
 
-			if (selectedTab === 'received') {
-				const isReceived = item.offer.target_user_id === auth.user.id
-				const isActiveStatus = !isRefusedOrCancelled
-
-				if (!isReceived || !isActiveStatus) return false
-
-				if (subSelectedTab === 'all') {
-					return true
-				} else if (subSelectedTab === 'pending') {
-					return item.offer.contract_status === 'PRE'
-				} else if (subSelectedTab === 'negotiating') {
-					return item.offer.contract_status === 'PROCEEDING'
-				} else if (subSelectedTab === 'liked') {
-					return likedContractIds.has(item.offer.id)
-				}
-				return false
-			} else if (selectedTab === 'sent') {
-				const isSent = item.offer.user_id === auth.user.id
-				const isActiveStatus = !isRefusedOrCancelled
-
-				if (!isSent || !isActiveStatus) return false
-
-				if (subSelectedTab === 'all') {
-					return true
-				} else if (subSelectedTab === 'pending') {
-					return item.offer.contract_status === 'PRE'
-				} else if (subSelectedTab === 'negotiating') {
-					return item.offer.contract_status === 'PROCEEDING'
-				} else if (subSelectedTab === 'liked') {
-					return likedContractIds.has(item.offer.id)
-				}
-				return false
-			} else if (selectedTab === 'past') {
-				const isRelatedToUser =
-					item.offer.user_id === auth.user.id ||
-					item.offer.target_user_id === auth.user.id
-				const isFinishedStatus =
-					isRefusedOrCancelled && item.offer.contract_status !== 'ACCEPTED'
-				if (subSelectedTab === 'liked') {
-					return likedContractIds.has(item.offer.id)
-				}
-				return isRelatedToUser && isFinishedStatus
-			}
-			return false
-		})
-	}, [contracts, auth.user, selectedTab, subSelectedTab, likedContractIds]) // 의존성 배열에 모든 관련 상태 포함
+		filterContracts()
+	}, [contracts, auth.user, selectedTab, subSelectedTab, likedContractIds])
 
 	// 페이지네이션 로직 (이전과 동일)
 	const indexOfLastItem = currentPage * itemsPerPage
 	const indexOfFirstItem = indexOfLastItem - itemsPerPage
 	const currentItems = filteredContracts.slice(indexOfFirstItem, indexOfLastItem)
 	const totalPages = Math.ceil(filteredContracts.length / itemsPerPage)
+	useEffect(() => {
+		console.log('filteredContracts:', filteredContracts)
+	}, [filteredContracts])
 	const paginate = (pageNumber) => {
 		setCurrentPage(pageNumber)
 		if (
@@ -586,11 +746,26 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 			setCurrentPage(1)
 		}
 	}
-	const pageNumbers = []
-	const currentGroupEnd = Math.min(currentPageGroupStart + pageGroupSize - 1, totalPages)
-	for (let i = currentPageGroupStart; i <= currentGroupEnd; i++) {
-		pageNumbers.push(i)
-	}
+	useEffect(() => {
+		let pages = []
+		console.log('currentPageGroupStart:', currentPageGroupStart)
+		console.log('pageGroupSize:', pageGroupSize)
+		console.log('totalPages:', totalPages)
+		const currentGroupEnd = Math.min(currentPageGroupStart + pageGroupSize - 1, totalPages)
+		for (let i = currentPageGroupStart; i <= currentGroupEnd; i++) {
+			pages.push(i)
+		}
+		setPageNumbers(pages)
+		console.log('pageNumbers:', pages)
+	}, [currentPageGroupStart, pageGroupSize, totalPages])
+	// const pageNumbers = []
+	// const currentGroupEnd = Math.min(currentPageGroupStart + pageGroupSize - 1, totalPages)
+	// for (let i = currentPageGroupStart; i <= currentGroupEnd; i++) {
+	// 	pageNumbers.push(i)
+	// }
+	// useEffect(() => {
+	// 	console.log('pageNumbers:', pageNumbers)
+	// }, [pageNumbers])
 
 	if (loading) {
 		return (
@@ -781,746 +956,537 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 					</div>
 				)}
 
-				{currentItems.filter((item) => item.offer.contract_status !== 'CONTRACT_PROPOSED')
-					.length > 0 ? (
+				{currentItems.length > 0 ? (
 					currentItems.map((item) => {
-						if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+						if (
+							item.offer.contract_status === 'CONTRACT_PROPOSED' &&
+							selectedTab !== 'received'
+						) {
 							return null
 						}
 						return (
-							<div key={item.offer.id} className="contract-item">
-								{/* 'received' 탭 내용 */}
-								{selectedTab === 'received' && (
-									<div className={styles.contractItem}>
-										<div className="contract-item-header">
-											<div
-												className={`contract-item-header-detail ${styles.contractItemHeaderDetail}`}>
-												<div>
-													{formatContractDate(item.offer.created_at)}
-												</div>
-												{item.offer.is_visited === false && (
-													<div className="visited_icon">
-														<svg
-															width="6"
-															height="6"
-															viewBox="0 0 6 6"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<circle
-																cx="2.88574"
-																cy="2.73438"
-																r="2.5"
-																fill="#FF6969"
-															/>
-														</svg>
-													</div>
-												)}
-												{item.offer.post_id === null ? (
+							<>
+								<div key={item.offer.id} className="contract-item">
+									{/* 'received' 탭 내용 */}
+									{selectedTab === 'received' && (
+										<>
+											<div className={styles.contractItem}>
+												<div className="contract-item-header">
 													<div
-														className={`suggest_type direct_suggest ${styles.directSuggest}`}>
-														<div>직접 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												) : (
-													<div className="suggest_type">
-														<div>공고 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												)}
-											</div>
-											<div className="contract-item-header-back">
-												{!item.isFirstOffer && (
-													<div
-														className={styles.historyStatus}
-														onClick={() => {
-															setHistoryModalData(item.offerHistory)
-															setIsHistoryModalOpen(true)
-														}}>
-														<ArrowsRightLeftIcon
-															className={styles.historyStatusIcon}
-														/>
-														{item.offerHistory?.length}
-													</div>
-												)}
-												<div>
-													{item.offer.contract_status === 'PRE' && (
-														<div className={styles.status}>대기 중</div>
-													)}
-													{item.offer.contract_status ===
-														'PROCEEDING' && (
-														<div className={styles.status}>협상 중</div>
-													)}
-													{item.offer.contract_status === 'REJECT' && (
-														<div className={styles.status}>
-															거절한 제안
-														</div>
-													)}
-													{item.offer.contract_status === 'REJECTED' && (
-														<div className="refused">거절된 제안</div>
-													)}
-													{item.offer.contract_status === 'CANCEL' && (
-														<div className={styles.status}>취소됨</div>
-													)}
-													{item.offer.contract_status === 'ACCEPT' && (
-														<div className={styles.status}>수락됨</div>
-													)}
-												</div>
-												{selectedTab !== 'past' && (
-													<div
-														onClick={() =>
-															handleSvgClick(item.offer.id)
-														}>
-														<svg
-															width="16"
-															height="18"
-															viewBox="0 1 16 16"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
-																stroke="#A0A0A0"
-																fill={
-																	likedContractIds.has(
-																		item.offer.id,
-																	)
-																		? '#C5995C'
-																		: 'none'
-																}
-																strokeLinecap="round"
-																strokeLinejoin="round"
-															/>
-														</svg>
-													</div>
-												)}
-											</div>
-										</div>
-										<div className="detailed-profile-link">프로필 상세</div>
-										<div className="contract-item-body">
-											<div>
-												{item.user?.profile_type && (
-													<img
-														src={item.user.profile_type}
-														alt={`${item.user.name} 프로필`}
-														style={{
-															width: '48px',
-															height: '48px',
-															borderRadius: '50%',
-															objectFit: 'cover',
-														}}
-													/>
-												)}
-												{!item.user?.profile_type && (
-													<div
-														style={{
-															width: '48px',
-															height: '48px',
-															borderRadius: '15px',
-															backgroundColor: '#eee',
-															display: 'flex',
-															alignItems: 'center',
-															justifyContent: 'center',
-															fontSize: '12px',
-															color: '#666',
-														}}>
-														<img
-															src="/images/Onboard-default-image.png"
-															style={{
-																width: '48px',
-																height: '48px',
-																objectFit: 'cover',
-															}}
-														/>
-													</div>
-												)}
-											</div>
-											<div>
-												{(item.user?.user_type === 'tourCaddie' ||
-													item.user?.user_type === 'houseCaddie') && (
-													<div className="suggester_information">
-														캐디 / {item.user?.name}
-													</div>
-												)}
-												<div className="tour-information">
-													<div>
-														{truncateText(item.tour?.name, 20) ||
-															'대회 미정'}
-													</div>
-													<div>
-														{getTourDateString(
-															new Date(item.tour?.started_at),
-														) || ''}
-													</div>
-												</div>
-											</div>
-											<div>
-												<Link
-													to={'/test/SuggestManagementDetailView'}
-													onClick={() => {
-														renewIsVisited(item.offer.id)
-														saveOfferIdInSessionStorage(item.offer.id)
-													}}>
-													<svg
-														width="6"
-														height="11"
-														viewBox="0 0 6 11"
-														fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															fill-rule="evenodd"
-															clip-rule="evenodd"
-															d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
-															fill="#A0A0A0"
-														/>
-													</svg>
-												</Link>
-											</div>
-										</div>
-										<div className="contract-item-footer">
-											{item.offer.contract_type === 'single' && (
-												<div>단기 계약(1개 대회)</div>
-											)}
-											{item.offer.contract_type === 'long_term' && (
-												<div>장기 계약({item.tourLength}개 대회)</div>
-											)}
-											{item.offer.contract_type === 'year_first_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'year_second_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'both' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기/하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.domesticContract !== null && (
-												<React.Fragment>
-													<div>
-														{item.domesticContract.payrollCycles ===
-														'weekly' ? (
-															<div>주급</div>
-														) : (
-															<div>일시불제</div>
-														)}
-													</div>
-													<div>
-														{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
-															' 원'}
-													</div>
-												</React.Fragment>
-											)}
-											{item.domesticContract === null &&
-												item.overseasContract !== null && (
-													<React.Fragment>
+														className={`contract-item-header-detail ${styles.contractItemHeaderDetail}`}>
 														<div>
-															{item.overseasContract.payrollCycles ===
-															'weekly' ? (
-																<div>주급</div>
-															) : (
-																<div>일시불제</div>
+															{formatContractDate(
+																item.offer.created_at,
 															)}
 														</div>
-														<div>
-															{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
-																' 원'}
-														</div>
-													</React.Fragment>
-												)}
-											{item.domesticContract === null &&
-												item.overseasContract === null && (
-													<React.Fragment>
-														<div>
-															{item.termContract.payrollCycles ===
-															'weekly' ? (
-																<div>주급</div>
-															) : (
-																<div>일시불제</div>
-															)}
-														</div>
-														<div>
-															{item.termContract.salaryAmountForPeriod.toLocaleString() +
-																' 원'}
-														</div>
-													</React.Fragment>
-												)}
-										</div>
-									</div>
-								)}
-								{/* 'sent' 탭 내용 */}
-								{selectedTab === 'sent' && (
-									<div className={styles.contractItem}>
-										<div className="contract-item-header">
-											<div className="contract-item-header-detail">
-												<div>
-													{formatContractDate(item.offer.created_at)}
-												</div>
-												{item.offer.is_visited === false && (
-													<div className="visited_icon">
-														<svg
-															width="6"
-															height="6"
-															viewBox="0 0 6 6"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<circle
-																cx="2.88574"
-																cy="2.73438"
-																r="2.5"
-																fill="#FF6969"
-															/>
-														</svg>
-													</div>
-												)}
-												{item.offer.post_id === null ? (
-													<div className="suggest_type direct_suggest">
-														<div>직접 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												) : (
-													<div className="suggest_type">
-														<div>공고 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												)}
-											</div>
-											<div className="contract-item-header-back">
-												{!item.isFirstOffer && (
-													<div
-														className={styles.historyStatus}
-														onClick={() => {
-															setHistoryModalData(item.offerHistory)
-															setIsHistoryModalOpen(true)
-														}}>
-														<ArrowsRightLeftIcon
-															className={styles.historyStatusIcon}
-														/>
-														{item.offerHistory?.length}
-													</div>
-												)}
-												<div>
-													{item.offer.contract_status === 'PRE' && (
-														<div className={styles.status}>대기 중</div>
-													)}
-													{item.offer.contract_status ===
-														'PROCEEDING' && (
-														<div className={styles.status}>협상 중</div>
-													)}
-													{item.offer.contract_status === 'REJECT' &&
-														item.offer.user_id === auth.user.id && (
-															<div className="refused">
-																거절된 제안
+														{item.offer.is_visited === false && (
+															<div className="visited_icon">
+																<svg
+																	width="6"
+																	height="6"
+																	viewBox="0 0 6 6"
+																	fill="none"
+																	xmlns="http://www.w3.org/2000/svg">
+																	<circle
+																		cx="2.88574"
+																		cy="2.73438"
+																		r="2.5"
+																		fill="#FF6969"
+																	/>
+																</svg>
 															</div>
 														)}
-													{item.offer.contract_status === 'REJECT' && (
-														<div className={styles.status}>
-															거절한 제안
-														</div>
-													)}
-													{item.offer.contract_status === 'REJECTED' && (
-														<div className="refused">거절된 제안</div>
-													)}
-													{item.offer.contract_status === 'CANCEL' && (
-														<div className={styles.status}>취소됨</div>
-													)}
-													{item.offer.contract_status === 'ACCEPT' && (
-														<div className={styles.status}>수락됨</div>
-													)}
-												</div>
-												{selectedTab !== 'past' && (
-													<div
-														onClick={() =>
-															handleSvgClick(item.offer.id)
-														}>
-														<svg
-															width="16"
-															height="18"
-															viewBox="0 1 16 16"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
-																stroke="#A0A0A0"
-																fill={
-																	likedContractIds.has(
-																		item.offer.id,
-																	)
-																		? '#C5995C'
-																		: 'none'
-																}
-																strokeLinecap="round"
-																strokeLinejoin="round"
-															/>
-														</svg>
-													</div>
-												)}
-											</div>
-										</div>
-										<div className="detailed-profile-link">프로필 상세</div>
-										<div className="contract-item-body">
-											<div>
-												{item.targetUser?.profile_type && (
-													<img
-														src={item.targetUser.profile_type}
-														alt={`${item.targetUser.name} 프로필`}
-														style={{
-															width: '48px',
-															height: '48px',
-															borderRadius: '50%',
-															objectFit: 'cover',
-														}}
-													/>
-												)}
-												{!item.targetUser?.profile_type && (
-													<div
-														style={{
-															width: '48px',
-															height: '48px',
-															borderRadius: '15px',
-															backgroundColor: '#eee',
-															display: 'flex',
-															alignItems: 'center',
-															justifyContent: 'center',
-															fontSize: '12px',
-															color: '#666',
-														}}>
-														<img
-															src="/images/Onboard-default-image.png"
-															style={{
-																width: '48px',
-																height: '48px',
-																objectFit: 'cover',
-															}}
-														/>
-													</div>
-												)}
-											</div>
-											<div>
-												{(item.targetUser?.user_type === 'tourCaddie' ||
-													item.targetUser?.user_type ===
-														'houseCaddie') && (
-													<div className="suggester_information">
-														캐디 / {item.targetUser?.name}
-													</div>
-												)}
-												<div className="tour-information">
-													<div>
-														{truncateText(item.tour?.name, 20) ||
-															'대회 미정'}
-													</div>
-													<div>
-														{getTourDateString(
-															new Date(item.tour?.started_at),
-														) || ''}
-													</div>
-												</div>
-											</div>
-											<div>
-												<Link
-													to={'/test/SuggestManagementDetailView'}
-													onClick={() => {
-														renewIsVisited(item.offer.id)
-														saveOfferIdInSessionStorage(item.offer.id)
-													}}>
-													<svg
-														width="6"
-														height="11"
-														viewBox="0 0 6 11"
-														fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															fill-rule="evenodd"
-															clip-rule="evenodd"
-															d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
-															fill="#A0A0A0"
-														/>
-													</svg>
-												</Link>
-											</div>
-										</div>
-										<div className="contract-item-footer">
-											{item.offer.contract_type === 'single' && (
-												<div>단기 계약(1개 대회)</div>
-											)}
-											{item.offer.contract_type === 'long_term' && (
-												<div>장기 계약({item.tourLength}개 대회)</div>
-											)}
-											{item.offer.contract_type === 'year_first_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'year_second_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'both' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기/하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.domesticContract !== null && (
-												<React.Fragment>
-													<div>
-														{item.domesticContract.payrollCycles ===
-														'weekly' ? (
-															<div>주급</div>
+														{item.offer.post_id === null ? (
+															<div
+																className={`suggest_type direct_suggest ${styles.directSuggest}`}>
+																<div>직접 제안자</div>
+																<svg
+																	width="11"
+																	height="10"
+																	viewBox="0 0 11 10"
+																	fill="none"
+																	xmlns="http://www.w3.org/2000/svg">
+																	<path
+																		fill-rule="evenodd"
+																		clip-rule="evenodd"
+																		d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																		fill="white"
+																	/>
+																</svg>
+															</div>
 														) : (
-															<div>일시불제</div>
+															<div className="suggest_type">
+																<div>공고 제안자</div>
+																<svg
+																	width="11"
+																	height="10"
+																	viewBox="0 0 11 10"
+																	fill="none"
+																	xmlns="http://www.w3.org/2000/svg">
+																	<path
+																		fill-rule="evenodd"
+																		clip-rule="evenodd"
+																		d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																		fill="white"
+																	/>
+																</svg>
+															</div>
+														)}
+													</div>
+													<div className="contract-item-header-back">
+														{!item.isFirstOffer && (
+															<div
+																className={styles.historyStatus}
+																onClick={() => {
+																	setHistoryModalData(
+																		item.offerHistory,
+																	)
+																	setIsHistoryModalOpen(true)
+																}}>
+																<ArrowsRightLeftIcon
+																	className={
+																		styles.historyStatusIcon
+																	}
+																/>
+																{item.offerHistory?.length}
+															</div>
+														)}
+														<div>
+															{item.offer.contract_status ===
+																'PRE' && (
+																<div className={styles.status}>
+																	대기 중
+																</div>
+															)}
+															{item.offer.contract_status ===
+																'PROCEEDING' && (
+																<div className={styles.status}>
+																	협상 중
+																</div>
+															)}
+															{item.offer.contract_status ===
+																'REJECT' && (
+																<div className={styles.status}>
+																	거절한 제안
+																</div>
+															)}
+															{item.offer.contract_status ===
+																'REJECTED' && (
+																<div className="refused">
+																	거절된 제안
+																</div>
+															)}
+															{item.offer.contract_status ===
+																'CANCEL' && (
+																<div className={styles.status}>
+																	취소됨
+																</div>
+															)}
+															{item.offer.contract_status ===
+																'ACCEPT' && (
+																<div className={styles.status}>
+																	수락됨
+																</div>
+															)}
+														</div>
+														{selectedTab !== 'past' && (
+															<div
+																onClick={() =>
+																	handleSvgClick(item.offer.id)
+																}>
+																<svg
+																	width="16"
+																	height="18"
+																	viewBox="0 1 16 16"
+																	fill="none"
+																	xmlns="http://www.w3.org/2000/svg">
+																	<path
+																		d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
+																		stroke="#A0A0A0"
+																		fill={
+																			likedContractIds.has(
+																				item.offer.id,
+																			)
+																				? '#C5995C'
+																				: 'none'
+																		}
+																		strokeLinecap="round"
+																		strokeLinejoin="round"
+																	/>
+																</svg>
+															</div>
+														)}
+													</div>
+												</div>
+												<div className="detailed-profile-link">
+													프로필 상세
+												</div>
+												<div className="contract-item-body">
+													<div>
+														{item.user?.profile_type && (
+															<img
+																src={item.user.profile_type}
+																alt={`${item.user.name} 프로필`}
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	borderRadius: '50%',
+																	objectFit: 'cover',
+																}}
+															/>
+														)}
+														{!item.user?.profile_type && (
+															<div
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	borderRadius: '15px',
+																	backgroundColor: '#eee',
+																	display: 'flex',
+																	alignItems: 'center',
+																	justifyContent: 'center',
+																	fontSize: '12px',
+																	color: '#666',
+																}}>
+																<img
+																	src="/images/Onboard-default-image.png"
+																	style={{
+																		width: '48px',
+																		height: '48px',
+																		objectFit: 'cover',
+																	}}
+																/>
+															</div>
 														)}
 													</div>
 													<div>
-														{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
-															' 원'}
-													</div>
-												</React.Fragment>
-											)}
-											{item.domesticContract === null &&
-												item.overseasContract !== null && (
-													<React.Fragment>
-														<div>
-															{item.overseasContract.payrollCycles ===
-															'weekly' ? (
-																<div>주급</div>
-															) : (
-																<div>일시불제</div>
-															)}
-														</div>
-														<div>
-															{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
-																' 원'}
-														</div>
-													</React.Fragment>
-												)}
-											{item.domesticContract === null &&
-												item.overseasContract === null && (
-													<React.Fragment>
-														<div>
-															{item.termContract.payrollCycles ===
-															'weekly' ? (
-																<div>주급</div>
-															) : (
-																<div>일시불제</div>
-															)}
-														</div>
-														<div>
-															{item.termContract.salaryAmountForPeriod.toLocaleString() +
-																' 원'}
-														</div>
-													</React.Fragment>
-												)}
-										</div>
-									</div>
-								)}
-								{/* 'past' 탭 내용 */}
-								{selectedTab === 'past' && (
-									<div className={styles.contractItem}>
-										<div className="contract-item-header">
-											<div className="contract-item-header-detail">
-												<div>
-													{formatContractDate(item.offer.created_at)}
-												</div>
-												{item.offer.is_visited === false && (
-													<div className="visited_icon">
-														<svg
-															width="6"
-															height="6"
-															viewBox="0 0 6 6"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<circle
-																cx="2.88574"
-																cy="2.73438"
-																r="2.5"
-																fill="#FF6969"
-															/>
-														</svg>
-													</div>
-												)}
-												{item.offer.post_id === null ? (
-													<div className="suggest_type direct_suggest">
-														<div>직접 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												) : (
-													<div className="suggest_type">
-														<div>공고 제안자</div>
-														<svg
-															width="11"
-															height="10"
-															viewBox="0 0 11 10"
-															fill="none"
-															xmlns="http://www.w3.org/2000/svg">
-															<path
-																fill-rule="evenodd"
-																clip-rule="evenodd"
-																d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
-																fill="white"
-															/>
-														</svg>
-													</div>
-												)}
-											</div>
-											<div className="contract-item-header-back">
-												{!item.isFirstOffer && (
-													<div
-														className={styles.historyStatus}
-														onClick={() => {
-															setHistoryModalData(item.offerHistory)
-															setIsHistoryModalOpen(true)
-														}}>
-														<ArrowsRightLeftIcon
-															className={styles.historyStatusIcon}
-														/>
-														{item.offerHistory?.length}
-													</div>
-												)}
-												<div>
-													{item.offer.contract_status === 'REJECT' &&
-														(item.offer.user_id === auth.user.id ? (
-															<div className="refused">
-																거절된 제안
+														{(item.user?.user_type === 'tourCaddie' ||
+															item.user?.user_type ===
+																'houseCaddie') && (
+															<div className="suggester_information">
+																캐디 / {item.user?.name}
 															</div>
-														) : (
+														)}
+														<div className="tour-information">
+															<div>
+																{truncateText(
+																	item.tour?.name,
+																	20,
+																) || '대회 미정'}
+															</div>
+															<div>
+																{getTourDateString(
+																	new Date(item.tour?.started_at),
+																) || ''}
+															</div>
+														</div>
+													</div>
+													<div>
+														<Link
+															to={'/test/SuggestManagementDetailView'}
+															onClick={() => {
+																renewIsVisited(item.offer.id)
+																saveOfferIdInSessionStorage(
+																	item.offer.id,
+																)
+															}}>
+															<svg
+																width="6"
+																height="11"
+																viewBox="0 0 6 11"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	fill-rule="evenodd"
+																	clip-rule="evenodd"
+																	d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+																	fill="#A0A0A0"
+																/>
+															</svg>
+														</Link>
+													</div>
+												</div>
+												<div className="contract-item-footer">
+													{item.offer.contract_type === 'single' && (
+														<div>단기 계약(1개 대회)</div>
+													)}
+													{item.offer.contract_type === 'long_term' && (
+														<div>
+															장기 계약({item.tourLength}개 대회)
+														</div>
+													)}
+													{item.offer.contract_type ===
+														'year_first_half' && (
+														<div>
+															기간계약
+															{item.tourLength === 0
+																? '(상반기)'
+																: '(' +
+																	item.tourLength +
+																	'개 대회' +
+																	')'}
+														</div>
+													)}
+													{item.offer.contract_type ===
+														'year_second_half' && (
+														<div>
+															기간계약
+															{item.tourLength === 0
+																? '(하반기)'
+																: '(' +
+																	item.tourLength +
+																	'개 대회' +
+																	')'}
+														</div>
+													)}
+													{item.offer.contract_type === 'both' && (
+														<div>
+															기간계약
+															{item.tourLength === 0
+																? '(상반기/하반기)'
+																: '(' +
+																	item.tourLength +
+																	'개 대회' +
+																	')'}
+														</div>
+													)}
+													{item.domesticContract !== null && (
+														<React.Fragment>
+															<div>
+																{item.domesticContract
+																	.payrollCycles === 'weekly' ? (
+																	<div>주급</div>
+																) : (
+																	<div>일시불제</div>
+																)}
+															</div>
+															<div>
+																{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
+																	' 원'}
+															</div>
+														</React.Fragment>
+													)}
+													{item.domesticContract === null &&
+														item.overseasContract !== null && (
+															<React.Fragment>
+																<div>
+																	{item.overseasContract
+																		.payrollCycles ===
+																	'weekly' ? (
+																		<div>주급</div>
+																	) : (
+																		<div>일시불제</div>
+																	)}
+																</div>
+																<div>
+																	{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
+																		' 원'}
+																</div>
+															</React.Fragment>
+														)}
+													{item.domesticContract === null &&
+														item.overseasContract === null && (
+															<React.Fragment>
+																<div>
+																	{item.termContract
+																		.payrollCycles ===
+																	'weekly' ? (
+																		<div>주급</div>
+																	) : (
+																		<div>일시불제</div>
+																	)}
+																</div>
+																<div>
+																	{item.termContract.salaryAmountForPeriod.toLocaleString() +
+																		' 원'}
+																</div>
+															</React.Fragment>
+														)}
+												</div>
+											</div>
+											{selectedTab === 'received' &&
+												auth?.user?.userType === 'tourCaddie' &&
+												item.offer.contract_status ===
+													'CONTRACT_PROPOSED' && (
+													<div
+														className={
+															styles.alertContractPendingContainer
+														}>
+														<span
+															className={
+																styles.alertContractPendingText
+															}>
+															계약 제안이 왔어요! 3일내 계약을
+															수락해주세요.
+														</span>
+														<button
+															className={
+																styles.alertContractPendingButton
+															}>
+															상세보기
+															<ChevronRightIcon
+																className={
+																	styles.alertContractPendingButtonIcon
+																}
+															/>
+														</button>
+													</div>
+												)}
+										</>
+									)}
+									{/* 'sent' 탭 내용 */}
+									{selectedTab === 'sent' && (
+										<div className={styles.contractItem}>
+											<div className="contract-item-header">
+												<div className="contract-item-header-detail">
+													<div>
+														{formatContractDate(item.offer.created_at)}
+													</div>
+													{item.offer.is_visited === false && (
+														<div className="visited_icon">
+															<svg
+																width="6"
+																height="6"
+																viewBox="0 0 6 6"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<circle
+																	cx="2.88574"
+																	cy="2.73438"
+																	r="2.5"
+																	fill="#FF6969"
+																/>
+															</svg>
+														</div>
+													)}
+													{item.offer.post_id === null ? (
+														<div className="suggest_type direct_suggest">
+															<div>직접 제안자</div>
+															<svg
+																width="11"
+																height="10"
+																viewBox="0 0 11 10"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	fill-rule="evenodd"
+																	clip-rule="evenodd"
+																	d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																	fill="white"
+																/>
+															</svg>
+														</div>
+													) : (
+														<div className="suggest_type">
+															<div>공고 제안자</div>
+															<svg
+																width="11"
+																height="10"
+																viewBox="0 0 11 10"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	fill-rule="evenodd"
+																	clip-rule="evenodd"
+																	d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																	fill="white"
+																/>
+															</svg>
+														</div>
+													)}
+												</div>
+												<div className="contract-item-header-back">
+													{!item.isFirstOffer && (
+														<div
+															className={styles.historyStatus}
+															onClick={() => {
+																setHistoryModalData(
+																	item.offerHistory,
+																)
+																setIsHistoryModalOpen(true)
+															}}>
+															<ArrowsRightLeftIcon
+																className={styles.historyStatusIcon}
+															/>
+															{item.offerHistory?.length}
+														</div>
+													)}
+													<div>
+														{item.offer.contract_status === 'PRE' && (
+															<div className={styles.status}>
+																대기 중
+															</div>
+														)}
+														{item.offer.contract_status ===
+															'PROCEEDING' && (
+															<div className={styles.status}>
+																협상 중
+															</div>
+														)}
+														{item.offer.contract_status === 'REJECT' &&
+															item.offer.user_id === auth.user.id && (
+																<div className="refused">
+																	거절된 제안
+																</div>
+															)}
+														{item.offer.contract_status ===
+															'REJECT' && (
 															<div className={styles.status}>
 																거절한 제안
 															</div>
-														))}
-
-													{item.offer.contract_status === 'REJECTED' && (
-														<div className="refused">거절된 제안</div>
-													)}
-													{item.offer.contract_status === 'CANCEL' && (
-														<div className={styles.status}>취소됨</div>
-													)}
-													{item.offer.contract_status === 'OUTDATED' && (
-														<div className={styles.status}>
-															기간 만료
+														)}
+														{item.offer.contract_status ===
+															'REJECTED' && (
+															<div className="refused">
+																거절된 제안
+															</div>
+														)}
+														{item.offer.contract_status ===
+															'CANCEL' && (
+															<div className={styles.status}>
+																취소됨
+															</div>
+														)}
+														{item.offer.contract_status ===
+															'ACCEPT' && (
+															<div className={styles.status}>
+																수락됨
+															</div>
+														)}
+													</div>
+													{selectedTab !== 'past' && (
+														<div
+															onClick={() =>
+																handleSvgClick(item.offer.id)
+															}>
+															<svg
+																width="16"
+																height="18"
+																viewBox="0 1 16 16"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
+																	stroke="#A0A0A0"
+																	fill={
+																		likedContractIds.has(
+																			item.offer.id,
+																		)
+																			? '#C5995C'
+																			: 'none'
+																	}
+																	strokeLinecap="round"
+																	strokeLinejoin="round"
+																/>
+															</svg>
 														</div>
 													)}
 												</div>
-												<div onClick={() => handleSvgClick(item.offer.id)}>
-													<svg
-														width="16"
-														height="18"
-														viewBox="0 1 16 16"
-														fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
-															stroke="#A0A0A0"
-															fill={
-																likedContractIds.has(item.offer.id)
-																	? '#C5995C'
-																	: 'none'
-															}
-															strokeLinecap="round"
-															strokeLinejoin="round"
-														/>
-													</svg>
-												</div>
 											</div>
-										</div>
-										<div className="detailed-profile-link">프로필 상세</div>
-										<div className="contract-item-body">
-											<div>
-												{selectedTab === 'received' &&
-													item.user?.profile_type && (
-														<img
-															src={item.user.profile_type}
-															alt={`${item.user.name} 프로필`}
-															style={{
-																width: '48px',
-																height: '48px',
-																borderRadius: '50%',
-																objectFit: 'cover',
-															}}
-														/>
-													)}
-												{selectedTab === 'sent' &&
-													item.targetUser?.profile_type && (
+											<div className="detailed-profile-link">프로필 상세</div>
+											<div className="contract-item-body">
+												<div>
+													{item.targetUser?.profile_type && (
 														<img
 															src={item.targetUser.profile_type}
 															alt={`${item.targetUser.name} 프로필`}
@@ -1532,38 +1498,400 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															}}
 														/>
 													)}
-												{((selectedTab === 'received' &&
-													!item.user?.profile_type) ||
-													(selectedTab === 'sent' &&
-														!item.targetUser?.profile_type)) && (
-													<div
-														style={{
-															width: '48px',
-															height: '48px',
-															borderRadius: '15px',
-															backgroundColor: '#eee',
-															display: 'flex',
-															alignItems: 'center',
-															justifyContent: 'center',
-															fontSize: '12px',
-															color: '#666',
-														}}>
-														<img
-															src="/images/Onboard-default-image.png"
+													{!item.targetUser?.profile_type && (
+														<div
 															style={{
 																width: '48px',
 																height: '48px',
-																objectFit: 'cover',
-															}}
-														/>
+																borderRadius: '15px',
+																backgroundColor: '#eee',
+																display: 'flex',
+																alignItems: 'center',
+																justifyContent: 'center',
+																fontSize: '12px',
+																color: '#666',
+															}}>
+															<img
+																src="/images/Onboard-default-image.png"
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	objectFit: 'cover',
+																}}
+															/>
+														</div>
+													)}
+												</div>
+												<div>
+													{(item.targetUser?.user_type === 'tourCaddie' ||
+														item.targetUser?.user_type ===
+															'houseCaddie') && (
+														<div className="suggester_information">
+															캐디 / {item.targetUser?.name}
+														</div>
+													)}
+													<div className="tour-information">
+														<div>
+															{truncateText(item.tour?.name, 20) ||
+																'대회 미정'}
+														</div>
+														<div>
+															{getTourDateString(
+																new Date(item.tour?.started_at),
+															) || ''}
+														</div>
+													</div>
+												</div>
+												<div>
+													<Link
+														to={'/test/SuggestManagementDetailView'}
+														onClick={() => {
+															renewIsVisited(item.offer.id)
+															saveOfferIdInSessionStorage(
+																item.offer.id,
+															)
+														}}>
+														<svg
+															width="6"
+															height="11"
+															viewBox="0 0 6 11"
+															fill="none"
+															xmlns="http://www.w3.org/2000/svg">
+															<path
+																fill-rule="evenodd"
+																clip-rule="evenodd"
+																d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+																fill="#A0A0A0"
+															/>
+														</svg>
+													</Link>
+												</div>
+											</div>
+											<div className="contract-item-footer">
+												{item.offer.contract_type === 'single' && (
+													<div>단기 계약(1개 대회)</div>
+												)}
+												{item.offer.contract_type === 'long_term' && (
+													<div>장기 계약({item.tourLength}개 대회)</div>
+												)}
+												{item.offer.contract_type === 'year_first_half' && (
+													<div>
+														기간계약
+														{item.tourLength === 0
+															? '(상반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
 													</div>
 												)}
-												{selectedTab === 'past' &&
-													(item.offer.target_user_id === auth.user.id ? (
-														item.user?.profile_type ? (
+												{item.offer.contract_type ===
+													'year_second_half' && (
+													<div>
+														기간계약
+														{item.tourLength === 0
+															? '(하반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
+													</div>
+												)}
+												{item.offer.contract_type === 'both' && (
+													<div>
+														기간계약
+														{item.tourLength === 0
+															? '(상반기/하반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
+													</div>
+												)}
+												{item.domesticContract !== null && (
+													<React.Fragment>
+														<div>
+															{item.domesticContract.payrollCycles ===
+															'weekly' ? (
+																<div>주급</div>
+															) : (
+																<div>일시불제</div>
+															)}
+														</div>
+														<div>
+															{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
+																' 원'}
+														</div>
+													</React.Fragment>
+												)}
+												{item.domesticContract === null &&
+													item.overseasContract !== null && (
+														<React.Fragment>
+															<div>
+																{item.overseasContract
+																	.payrollCycles === 'weekly' ? (
+																	<div>주급</div>
+																) : (
+																	<div>일시불제</div>
+																)}
+															</div>
+															<div>
+																{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
+																	' 원'}
+															</div>
+														</React.Fragment>
+													)}
+												{item.domesticContract === null &&
+													item.overseasContract === null && (
+														<React.Fragment>
+															<div>
+																{item.termContract.payrollCycles ===
+																'weekly' ? (
+																	<div>주급</div>
+																) : (
+																	<div>일시불제</div>
+																)}
+															</div>
+															<div>
+																{item.termContract.salaryAmountForPeriod.toLocaleString() +
+																	' 원'}
+															</div>
+														</React.Fragment>
+													)}
+											</div>
+										</div>
+									)}
+									{/* 'past' 탭 내용 */}
+									{selectedTab === 'past' && (
+										<div className={styles.contractItem}>
+											<div className="contract-item-header">
+												<div className="contract-item-header-detail">
+													<div>
+														{formatContractDate(item.offer.created_at)}
+													</div>
+													{item.offer.is_visited === false && (
+														<div className="visited_icon">
+															<svg
+																width="6"
+																height="6"
+																viewBox="0 0 6 6"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<circle
+																	cx="2.88574"
+																	cy="2.73438"
+																	r="2.5"
+																	fill="#FF6969"
+																/>
+															</svg>
+														</div>
+													)}
+													{item.offer.post_id === null ? (
+														<div className="suggest_type direct_suggest">
+															<div>직접 제안자</div>
+															<svg
+																width="11"
+																height="10"
+																viewBox="0 0 11 10"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	fill-rule="evenodd"
+																	clip-rule="evenodd"
+																	d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																	fill="white"
+																/>
+															</svg>
+														</div>
+													) : (
+														<div className="suggest_type">
+															<div>공고 제안자</div>
+															<svg
+																width="11"
+																height="10"
+																viewBox="0 0 11 10"
+																fill="none"
+																xmlns="http://www.w3.org/2000/svg">
+																<path
+																	fill-rule="evenodd"
+																	clip-rule="evenodd"
+																	d="M3.7155 0.899378C4.12759 0.425466 4.73572 0.125 5.41406 0.125C6.09237 0.125 6.70048 0.425436 7.11256 0.899307C7.73911 0.855532 8.38167 1.07308 8.86138 1.55279C9.34108 2.03249 9.55863 2.67504 9.51486 3.3016C9.98867 3.71368 10.2891 4.32174 10.2891 5C10.2891 5.67838 9.98856 6.28655 9.51459 6.69864C9.55827 7.32509 9.34072 7.96751 8.86109 8.44713C8.38147 8.92675 7.73906 9.14431 7.11261 9.10063C6.70052 9.57454 6.0924 9.875 5.41406 9.875C4.73576 9.875 4.12766 9.57457 3.71558 9.10071C3.08902 9.14449 2.44646 8.92694 1.96675 8.44723C1.48704 7.96752 1.26949 7.32496 1.31327 6.69841C0.839455 6.28632 0.539062 5.67826 0.539062 5C0.539062 4.32171 0.839486 3.71361 1.31334 3.30153C1.26961 2.67502 1.48717 2.03254 1.96683 1.55287C2.4465 1.0732 3.089 0.855647 3.7155 0.899378ZM7.21921 4.09296C7.33959 3.92443 7.30056 3.69023 7.13203 3.56985C6.9635 3.44947 6.72929 3.48851 6.60891 3.65704L4.99121 5.92182L4.17923 5.10984C4.03278 4.96339 3.79534 4.96339 3.6489 5.10984C3.50245 5.25628 3.50245 5.49372 3.6489 5.64016L4.7739 6.76517C4.85184 6.84311 4.96014 6.88281 5.06999 6.87372C5.17985 6.86463 5.28014 6.80766 5.34421 6.71796L7.21921 4.09296Z"
+																	fill="white"
+																/>
+															</svg>
+														</div>
+													)}
+												</div>
+												<div className="contract-item-header-back">
+													{!item.isFirstOffer && (
+														<div
+															className={styles.historyStatus}
+															onClick={() => {
+																setHistoryModalData(
+																	item.offerHistory,
+																)
+																setIsHistoryModalOpen(true)
+															}}>
+															<ArrowsRightLeftIcon
+																className={styles.historyStatusIcon}
+															/>
+															{item.offerHistory?.length}
+														</div>
+													)}
+													<div>
+														{item.offer.contract_status === 'REJECT' &&
+															(item.offer.user_id === auth.user.id ? (
+																<div className="refused">
+																	거절된 제안
+																</div>
+															) : (
+																<div className={styles.status}>
+																	거절한 제안
+																</div>
+															))}
+
+														{item.offer.contract_status ===
+															'REJECTED' && (
+															<div className="refused">
+																거절된 제안
+															</div>
+														)}
+														{item.offer.contract_status ===
+															'CANCEL' && (
+															<div className={styles.status}>
+																취소됨
+															</div>
+														)}
+														{item.offer.contract_status ===
+															'OUTDATED' && (
+															<div className={styles.status}>
+																기간 만료
+															</div>
+														)}
+													</div>
+													<div
+														onClick={() =>
+															handleSvgClick(item.offer.id)
+														}>
+														<svg
+															width="16"
+															height="18"
+															viewBox="0 1 16 16"
+															fill="none"
+															xmlns="http://www.w3.org/2000/svg">
+															<path
+																d="M8.71308 1.19384C8.48883 0.503094 7.51158 0.503094 7.28658 1.19384L6.14733 4.69934C6.09826 4.84983 6.00284 4.98094 5.87472 5.07389C5.74660 5.16685 5.59236 5.21689 5.43408 5.21684H1.74858C1.02258 5.21684 0.719577 6.14684 1.30758 6.57434L4.28958 8.74034C4.41767 8.83347 4.513 8.96474 4.56191 9.11537C4.61081 9.266 4.61079 9.42824 4.56183 9.57884L3.42333 13.0843C3.19833 13.7751 3.98958 14.3503 4.57683 13.9228L7.55883 11.7568C7.68699 11.6637 7.84137 11.6135 7.99983 11.6135C8.15828 11.6135 8.31266 11.6637 8.44083 11.7568L11.4228 13.9228C12.0101 14.3503 12.8013 13.7758 12.5763 13.0843L11.4378 9.57884C11.3889 9.42824 11.3888 9.266 11.4377 9.11537C11.4867 8.96474 11.582 8.83347 11.7101 8.74034L14.6921 6.57434C15.2793 6.14684 14.9778 5.21684 14.2511 5.21684H10.5648C10.4067 5.21673 10.2526 5.16662 10.1246 5.07367C9.99667 4.98073 9.90136 4.84971 9.85233 4.69934L8.71308 1.19384Z"
+																stroke="#A0A0A0"
+																fill={
+																	likedContractIds.has(
+																		item.offer.id,
+																	)
+																		? '#C5995C'
+																		: 'none'
+																}
+																strokeLinecap="round"
+																strokeLinejoin="round"
+															/>
+														</svg>
+													</div>
+												</div>
+											</div>
+											<div className="detailed-profile-link">프로필 상세</div>
+											<div className="contract-item-body">
+												<div>
+													{selectedTab === 'received' &&
+														item.user?.profile_type && (
 															<img
 																src={item.user.profile_type}
 																alt={`${item.user.name} 프로필`}
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	borderRadius: '50%',
+																	objectFit: 'cover',
+																}}
+															/>
+														)}
+													{selectedTab === 'sent' &&
+														item.targetUser?.profile_type && (
+															<img
+																src={item.targetUser.profile_type}
+																alt={`${item.targetUser.name} 프로필`}
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	borderRadius: '50%',
+																	objectFit: 'cover',
+																}}
+															/>
+														)}
+													{((selectedTab === 'received' &&
+														!item.user?.profile_type) ||
+														(selectedTab === 'sent' &&
+															!item.targetUser?.profile_type)) && (
+														<div
+															style={{
+																width: '48px',
+																height: '48px',
+																borderRadius: '15px',
+																backgroundColor: '#eee',
+																display: 'flex',
+																alignItems: 'center',
+																justifyContent: 'center',
+																fontSize: '12px',
+																color: '#666',
+															}}>
+															<img
+																src="/images/Onboard-default-image.png"
+																style={{
+																	width: '48px',
+																	height: '48px',
+																	objectFit: 'cover',
+																}}
+															/>
+														</div>
+													)}
+													{selectedTab === 'past' &&
+														(item.offer.target_user_id ===
+														auth.user.id ? (
+															item.user?.profile_type ? (
+																<img
+																	src={item.user.profile_type}
+																	alt={`${item.user.name} 프로필`}
+																	style={{
+																		width: '48px',
+																		height: '48px',
+																		borderRadius: '50%',
+																		objectFit: 'cover',
+																	}}
+																/>
+															) : (
+																<div
+																	style={{
+																		width: '48px',
+																		height: '48px',
+																		borderRadius: '15px',
+																		backgroundColor: '#eee',
+																		display: 'flex',
+																		alignItems: 'center',
+																		justifyContent: 'center',
+																		fontSize: '12px',
+																		color: '#666',
+																	}}>
+																	<img
+																		src="/images/Onboard-default-image.png"
+																		style={{
+																			width: '48px',
+																			height: '48px',
+																			objectFit: 'cover',
+																		}}
+																	/>
+																</div>
+															)
+														) : item.targetUser?.profile_type ? ( // 수정됨
+															<img
+																src={item.targetUser.profile_type} // 수정됨
+																alt={`${item.targetUser.name} 프로필`} // 수정됨
 																style={{
 																	width: '48px',
 																	height: '48px',
@@ -1593,140 +1921,102 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 																	}}
 																/>
 															</div>
-														)
-													) : item.targetUser?.profile_type ? ( // 수정됨
-														<img
-															src={item.targetUser.profile_type} // 수정됨
-															alt={`${item.targetUser.name} 프로필`} // 수정됨
-															style={{
-																width: '48px',
-																height: '48px',
-																borderRadius: '50%',
-																objectFit: 'cover',
-															}}
-														/>
-													) : (
-														<div
-															style={{
-																width: '48px',
-																height: '48px',
-																borderRadius: '15px',
-																backgroundColor: '#eee',
-																display: 'flex',
-																alignItems: 'center',
-																justifyContent: 'center',
-																fontSize: '12px',
-																color: '#666',
-															}}>
-															<img
-																src="/images/Onboard-default-image.png"
-																style={{
-																	width: '48px',
-																	height: '48px',
-																	objectFit: 'cover',
-																}}
+														))}
+												</div>
+												<div>
+													<div className="suggester_information">
+														{selectedTab === 'received' &&
+															`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`}
+														{selectedTab === 'sent' &&
+															`${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
+														{selectedTab === 'past' &&
+															(item.offer.target_user_id ===
+															auth.user.id
+																? `${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`
+																: `${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
+													</div>
+													<div className="tour-information">
+														<div>
+															{truncateText(item.tour?.name, 20) ||
+																'대회 미정'}
+														</div>
+														<div>
+															{getTourDateString(
+																new Date(item.tour?.started_at),
+															) || ''}
+														</div>
+													</div>
+												</div>
+												<div>
+													<Link
+														to={'/test/SuggestManagementDetailView'}
+														onClick={() => {
+															renewIsVisited(item.offer.id)
+															saveOfferIdInSessionStorage(
+																item.offer.id,
+															)
+														}}>
+														<svg
+															width="6"
+															height="11"
+															viewBox="0 0 6 11"
+															fill="none"
+															xmlns="http://www.w3.org/2000/svg">
+															<path
+																fill-rule="evenodd"
+																clip-rule="evenodd"
+																d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
+																fill="#A0A0A0"
 															/>
-														</div>
-													))}
-											</div>
-											<div>
-												<div className="suggester_information">
-													{selectedTab === 'received' &&
-														`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`}
-													{selectedTab === 'sent' &&
-														`${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
-													{selectedTab === 'past' &&
-														(item.offer.target_user_id === auth.user.id
-															? `${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`
-															: `${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
-												</div>
-												<div className="tour-information">
-													<div>
-														{truncateText(item.tour?.name, 20) ||
-															'대회 미정'}
-													</div>
-													<div>
-														{getTourDateString(
-															new Date(item.tour?.started_at),
-														) || ''}
-													</div>
+														</svg>
+													</Link>
 												</div>
 											</div>
-											<div>
-												<Link
-													to={'/test/SuggestManagementDetailView'}
-													onClick={() => {
-														renewIsVisited(item.offer.id)
-														saveOfferIdInSessionStorage(item.offer.id)
-													}}>
-													<svg
-														width="6"
-														height="11"
-														viewBox="0 0 6 11"
-														fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															fill-rule="evenodd"
-															clip-rule="evenodd"
-															d="M5.85355 5.14645C6.04882 5.34171 6.04882 5.65829 5.85355 5.85355L0.853554 10.8536C0.658292 11.0488 0.341709 11.0488 0.146447 10.8536C-0.0488153 10.6583 -0.0488153 10.3417 0.146447 10.1464L4.79289 5.5L0.146447 0.853552C-0.0488156 0.65829 -0.0488156 0.341708 0.146447 0.146446C0.341709 -0.0488167 0.658292 -0.0488167 0.853553 0.146446L5.85355 5.14645Z"
-															fill="#A0A0A0"
-														/>
-													</svg>
-												</Link>
-											</div>
-										</div>
-										<div className="contract-item-footer">
-											{item.offer.contract_type === 'single' && (
-												<div>단기 계약(1개 대회)</div>
-											)}
-											{item.offer.contract_type === 'long_term' && (
-												<div>장기 계약({item.tourLength}개 대회)</div>
-											)}
-											{item.offer.contract_type === 'year_first_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'year_second_half' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.offer.contract_type === 'both' && (
-												<div>
-													기간계약
-													{item.tourLength === 0
-														? '(상반기/하반기)'
-														: '(' + item.tourLength + '개 대회' + ')'}
-												</div>
-											)}
-											{item.domesticContract !== null && (
-												<React.Fragment>
+											<div className="contract-item-footer">
+												{item.offer.contract_type === 'single' && (
+													<div>단기 계약(1개 대회)</div>
+												)}
+												{item.offer.contract_type === 'long_term' && (
+													<div>장기 계약({item.tourLength}개 대회)</div>
+												)}
+												{item.offer.contract_type === 'year_first_half' && (
 													<div>
-														{item.domesticContract.payrollCycles ===
-														'weekly' ? (
-															<div>주급</div>
-														) : (
-															<div>일시불제</div>
-														)}
+														기간계약
+														{item.tourLength === 0
+															? '(상반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
 													</div>
+												)}
+												{item.offer.contract_type ===
+													'year_second_half' && (
 													<div>
-														{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
-															' 원'}
+														기간계약
+														{item.tourLength === 0
+															? '(하반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
 													</div>
-												</React.Fragment>
-											)}
-											{item.domesticContract === null &&
-												item.overseasContract !== null && (
+												)}
+												{item.offer.contract_type === 'both' && (
+													<div>
+														기간계약
+														{item.tourLength === 0
+															? '(상반기/하반기)'
+															: '(' +
+																item.tourLength +
+																'개 대회' +
+																')'}
+													</div>
+												)}
+												{item.domesticContract !== null && (
 													<React.Fragment>
 														<div>
-															{item.overseasContract.payrollCycles ===
+															{item.domesticContract.payrollCycles ===
 															'weekly' ? (
 																<div>주급</div>
 															) : (
@@ -1734,32 +2024,50 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															)}
 														</div>
 														<div>
-															{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
+															{item.domesticContract.weeklySalaryCutThrough.toLocaleString() +
 																' 원'}
 														</div>
 													</React.Fragment>
 												)}
-											{item.domesticContract === null &&
-												item.overseasContract === null && (
-													<React.Fragment>
-														<div>
-															{item.termContract.payrollCycles ===
-															'weekly' ? (
-																<div>주급</div>
-															) : (
-																<div>일시불제</div>
-															)}
-														</div>
-														<div>
-															{item.termContract.salaryAmountForPeriod.toLocaleString() +
-																' 원'}
-														</div>
-													</React.Fragment>
-												)}
+												{item.domesticContract === null &&
+													item.overseasContract !== null && (
+														<React.Fragment>
+															<div>
+																{item.overseasContract
+																	.payrollCycles === 'weekly' ? (
+																	<div>주급</div>
+																) : (
+																	<div>일시불제</div>
+																)}
+															</div>
+															<div>
+																{item.overseasContract.weeklySalaryCutThrough.toLocaleString() +
+																	' 원'}
+															</div>
+														</React.Fragment>
+													)}
+												{item.domesticContract === null &&
+													item.overseasContract === null && (
+														<React.Fragment>
+															<div>
+																{item.termContract.payrollCycles ===
+																'weekly' ? (
+																	<div>주급</div>
+																) : (
+																	<div>일시불제</div>
+																)}
+															</div>
+															<div>
+																{item.termContract.salaryAmountForPeriod.toLocaleString() +
+																	' 원'}
+															</div>
+														</React.Fragment>
+													)}
+											</div>
 										</div>
-									</div>
-								)}
-							</div>
+									)}
+								</div>
+							</>
 						)
 					})
 				) : (

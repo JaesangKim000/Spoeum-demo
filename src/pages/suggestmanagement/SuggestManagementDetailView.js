@@ -451,6 +451,10 @@ export const SuggestManagementDetailView = React.memo(() => {
 		return sorted
 	}, [])
 
+	useEffect(() => {
+		console.log('authStatus:', authStatus)
+	}, [authStatus])
+
 	const handleRefuse = async () => {
 		console.log('handleRefuse')
 		try {
@@ -685,7 +689,9 @@ export const SuggestManagementDetailView = React.memo(() => {
 									setTabStatus('offerContract')
 									setOfferModalOpen(true)
 								}}>
-								계약 제안하기
+								{authStatus?.user?.userType === 'tourPro'
+									? '계약 제안하기'
+									: '제안 수락하기'}
 							</div>
 							<div
 								className={
