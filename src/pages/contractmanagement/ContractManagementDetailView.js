@@ -642,7 +642,7 @@ const ContractManagementDetailView = ({ ...props }) => {
 					onAccept={handleContractAccept}
 				/>
 			)}
-			<Link to={'/test/ContractManagementListView'} className="back_button">
+			<div className="back_button" onClick={() => navigate(-1)} style={{ cursor: 'pointer' }}>
 				<div>
 					<svg
 						width="12"
@@ -659,7 +659,7 @@ const ContractManagementDetailView = ({ ...props }) => {
 					</svg>
 				</div>
 				<div>뒤로</div>
-			</Link>
+			</div>
 
 			<div className="caddie_total_container">
 				<div className="caddie_information_container">
