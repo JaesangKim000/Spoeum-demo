@@ -6,6 +6,7 @@ import styles from './SuggestManagementDefaultView.module.scss'
 import { ArrowsRightLeftIcon } from '@heroicons/react/24/solid'
 import HistoryModal from './HistoryModal'
 import { ChevronRightIcon } from '@heroicons/react/24/solid'
+import { useNavigate } from 'react-router-dom'
 
 // 백엔드 API의 기본 URL을 설정합니다. NestJS 앱의 포트와 주소에 맞게 조정하세요.
 // process.env.REACT_APP_API_ENDPOINT와 동일하다면 이 부분을 맞춰주시면 됩니다.
@@ -96,6 +97,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 	const [historyModalHasBeenDragged, setHistoryModalHasBeenDragged] = useState(false)
 	const historyModalRef = useRef(null)
 	const [caddiePendingContracts, setCaddiePendingContracts] = useState([])
+	const navigate = useNavigate()
 
 	// ==========================================================
 	// 관심 목록 상태 관리 (localStorage 제거, 서버 연동)
@@ -593,6 +595,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 	// 필터링 로직 - 비동기 처리 지원
 	const [filteredContracts, setFilteredContracts] = useState([])
+
+	const handleContractClick = (item) => {
+		sessionStorage.setItem('ContractManagementContractId', item.offer.contract_id)
+		navigate('/test/ContractManagementDetailView')
+	}
 
 	useEffect(() => {
 		const filterContracts = async () => {
@@ -1320,6 +1327,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															수락해주세요.
 														</span>
 														<button
+															onClick={() =>
+																handleContractClick(item)
+															}
 															className={
 																styles.alertContractPendingButton
 															}>
