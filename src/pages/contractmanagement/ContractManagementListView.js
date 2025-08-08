@@ -4,7 +4,7 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
-const token = JSON.parse(localStorage.getItem('token'))
+// const token = JSON.parse(localStorage.getItem('token'))
 
 const truncateText = (text, maxLength) => {
 	if (text === null || text === undefined) {
@@ -37,6 +37,10 @@ export const ContractManagementListView = ({ ...props }) => {
 	const [startPage, setStartPage] = useState(1)
 	const itemsPerPage = 5
 	const maxPagesToShow = 5
+
+	useEffect(() => {
+		console.log('auth : ', auth)
+	}, [auth])
 
 	const handleSubSelectedTab = (selectedTab) => {
 		setSubSelectedTab(selectedTab)
@@ -78,7 +82,7 @@ export const ContractManagementListView = ({ ...props }) => {
 			try {
 				const contractResponse = await axios.get(`${API_BASE_URL}/contract/list`, {
 					headers: {
-						Authorization: `Bearer ${token}`,
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
 					},
 				})
 				let contractData = contractResponse.data
@@ -199,26 +203,31 @@ export const ContractManagementListView = ({ ...props }) => {
 			<div className="select_type">
 				<div
 					className={`all ${subSelectedTab === 'all' ? 'active' : ''}`}
+					style={{ cursor: 'pointer' }}
 					onClick={() => handleSubSelectedTab('all')}>
 					전체
 				</div>
 				<div
 					className={`wait ${subSelectedTab === 'wait' ? 'active' : ''}`}
+					style={{ cursor: 'pointer' }}
 					onClick={() => handleSubSelectedTab('wait')}>
 					계약대기
 				</div>
 				<div
 					className={`complete ${subSelectedTab === 'complete' ? 'active' : ''}`}
+					style={{ cursor: 'pointer' }}
 					onClick={() => handleSubSelectedTab('complete')}>
 					계약완료
 				</div>
 				<div
 					className={`refuse ${subSelectedTab === 'refuse' ? 'active' : ''}`}
+					style={{ cursor: 'pointer' }}
 					onClick={() => handleSubSelectedTab('refuse')}>
 					계약거절
 				</div>
 				<div
 					className={`earlyTermination ${subSelectedTab === 'earlyTermination' ? 'active' : ''}`}
+					style={{ cursor: 'pointer' }}
 					onClick={() => handleSubSelectedTab('earlyTermination')}>
 					중도해지
 				</div>
@@ -255,7 +264,11 @@ export const ContractManagementListView = ({ ...props }) => {
 										key={contract.id}
 										className={`contract_item ${contract.contract_status === 'REJECTED' ? 'contract_rejected' : ''}`}>
 										<div className="contract_item_header">
-											<div>{contract.user.name}</div>
+											<div>
+												{auth.user?.id === contract?.target_user_id
+													? contract.user?.name
+													: contract.targetUser?.name}
+											</div>
 											{contract.contract_status === 'PRE' && (
 												<div className="contract_wait">계약 대기</div>
 											)}

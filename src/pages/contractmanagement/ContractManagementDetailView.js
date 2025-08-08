@@ -4,6 +4,7 @@ import { useAuthStatus } from '../../utils'
 import { Link, useNavigate } from 'react-router-dom'
 import { TourSectionForContract } from '../../components/TourSectionForContract'
 import styles from './ContractManagementDetailView.module.scss'
+import ContractAcceptModal from './ContractAcceptModal'
 
 const API_BASE_URL = process.env.REACT_APP_API_ENDPOINT
 const token = JSON.parse(localStorage.getItem('token'))
@@ -65,10 +66,68 @@ const ContractManagementDetailView = ({ ...props }) => {
 	const [tourSelectConfirmModalOpen, setTourSelectConfirmModalOpen] = useState(false)
 	const navigate = useNavigate()
 	const [savedTours, setSavedTours] = useState([])
+	const [d_day, setD_day] = useState(0)
+	const [acceptDeadline, setAcceptDeadline] = useState(null)
+	const [isContractAcceptModalOpen, setIsContractAcceptModalOpen] = useState(false)
 
 	const handleAreaType = (areaType) => {
 		setAreaType(areaType)
 	}
+
+	useEffect(() => {
+		const defineContractAcceptDeadline = () => {
+			if (!contract?.expiresAt) {
+				console.log('expiresAt이 없습니다.')
+				return
+			}
+
+			// 오늘 날짜 (시간 제거)
+			const today = new Date()
+			today.setHours(0, 0, 0, 0)
+
+			// 마감일 (UTC를 로컬 날짜로 변환)
+			const expiresDate = new Date(contract.expiresAt)
+			const localExpiresDate = new Date(
+				expiresDate.getUTCFullYear(),
+				expiresDate.getUTCMonth(),
+				expiresDate.getUTCDate(),
+			)
+
+			// 유효한 날짜인지 확인
+			if (isNaN(localExpiresDate.getTime())) {
+				console.log('유효하지 않은 expiresAt 날짜입니다:', contract.expiresAt)
+				return
+			}
+
+			const d_day = Math.ceil((localExpiresDate - today) / (1000 * 60 * 60 * 24))
+			console.log('d_day : ', d_day)
+			console.log('expiresAt : ', contract.expiresAt)
+			console.log('expiresDate (UTC) : ', expiresDate)
+			console.log('localExpiresDate (로컬) : ', localExpiresDate)
+			console.log('today : ', today)
+			console.log('today.getTime() : ', today.getTime())
+			console.log('localExpiresDate.getTime() : ', localExpiresDate.getTime())
+			console.log('차이(밀리초) : ', localExpiresDate.getTime() - today.getTime())
+			console.log(
+				'차이(일) : ',
+				(localExpiresDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
+			)
+			if (d_day === 0) {
+				setD_day('Day')
+			} else {
+				setD_day(d_day)
+			}
+			setAcceptDeadline(
+				`${localExpiresDate.getFullYear()}년 ${String(localExpiresDate.getMonth() + 1)}월 ${String(localExpiresDate.getDate())}일 자정`,
+			)
+			console.log('acceptDeadline : ', acceptDeadline)
+		}
+		defineContractAcceptDeadline()
+	}, [contract])
+
+	useEffect(() => {
+		console.log('auth : ', auth)
+	}, [auth])
 
 	const sendPlayerType = async () => {
 		try {
@@ -87,6 +146,25 @@ const ContractManagementDetailView = ({ ...props }) => {
 			if (error.response) {
 				console.error('에러 응답:', error.response.data)
 			}
+		}
+	}
+
+	const handleContractAccept = async () => {
+		try {
+			const response = await axios.patch(
+				`${API_BASE_URL}/contract/accept/${contract.id}`,
+				{},
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
+			)
+			console.log('response : ', response)
+			setIsContractAcceptModalOpen(false)
+			// window.location.reload()
+		} catch (error) {
+			console.error('계약 수락 실패:', error)
 		}
 	}
 
@@ -115,7 +193,7 @@ const ContractManagementDetailView = ({ ...props }) => {
 				const contractResponse = await axios.get(`${API_BASE_URL}/contract/${contractId}`)
 				const contractData = contractResponse.data
 
-				console.log(contractData)
+				console.log('contractData : ', contractData)
 
 				if (
 					contractData.domesticContract === null &&
@@ -138,7 +216,7 @@ const ContractManagementDetailView = ({ ...props }) => {
 		}
 
 		fetchContractDetail()
-	}, [auth.user?.id])
+	}, [auth.user?.id, isContractAcceptModalOpen])
 
 	useEffect(() => {
 		console.log('Contract state updated:', contract)
@@ -208,9 +286,16 @@ const ContractManagementDetailView = ({ ...props }) => {
 
 	const handleChangeTourIds = async (tourIds) => {
 		try {
-			const response = await axios.patch(`${API_BASE_URL}/contract/${contract.id}`, null, {
-				params: { tourIds: tourIds },
-			})
+			const response = await axios.post(
+				`${API_BASE_URL}/contract/${contract.id}/add-tours`,
+				{ tourIds: tourIds },
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
+			)
+			console.log('response for add-tours: ', response)
 
 			window.location.reload()
 			alert('대회 지정에 성공했습니다.')
@@ -551,6 +636,12 @@ const ContractManagementDetailView = ({ ...props }) => {
 
 	return (
 		<div className="contract_management_detail_container">
+			{isContractAcceptModalOpen && (
+				<ContractAcceptModal
+					onClose={() => setIsContractAcceptModalOpen(false)}
+					onAccept={handleContractAccept}
+				/>
+			)}
 			<Link to={'/test/ContractManagementListView'} className="back_button">
 				<div>
 					<svg
@@ -573,7 +664,28 @@ const ContractManagementDetailView = ({ ...props }) => {
 			<div className="caddie_total_container">
 				<div className="caddie_information_container">
 					<div>
-						{contract.user?.profile_type ? (
+						{auth.user?.id === contract?.target_user_id ? (
+							contract.user?.profile_type ? (
+								<img
+									src={contract.user.profile_type}
+									alt={`${contract.user.name} 프로필`}
+								/>
+							) : (
+								<div className="no_img">
+									<img src="/images/Onboard-default-image.png" />
+								</div>
+							)
+						) : contract.targetUser?.profile_type ? (
+							<img
+								src={contract.targetUser.profile_type}
+								alt={`${contract.targetUser.name} 프로필`}
+							/>
+						) : (
+							<div className="no_img">
+								<img src="/images/Onboard-default-image.png" />
+							</div>
+						)}
+						{/* {contract.user?.profile_type ? (
 							<img
 								src={contract.user.profile_type}
 								alt={`${contract.user.name} 프로필`}
@@ -582,14 +694,18 @@ const ContractManagementDetailView = ({ ...props }) => {
 							<div className="no_img">
 								<img src="/images/Onboard-default-image.png" />
 							</div>
-						)}
+						)} */}
 					</div>
 					<div>
 						<div>프로필상세</div>
-						<div>캐디 / {contract.user?.name}</div>
+						{auth.user?.userType === 'tourCaddie' ? (
+							<div>프로 / {contract.targetUser?.name}</div>
+						) : (
+							<div>캐디 / {contract.user?.name}</div>
+						)}
 					</div>
 				</div>
-				<div className="caddie_phone_number">
+				<div className="caddie_phone_number" style={{ width: 'fit-content' }}>
 					<div>
 						<svg
 							width="12"
@@ -605,13 +721,47 @@ const ContractManagementDetailView = ({ ...props }) => {
 							/>
 						</svg>
 					</div>
-					<div>{formatPhoneNumber(contract.user?.phone)}</div>
+					{auth.user?.userType === 'tourCaddie' ? (
+						contract.contract_status === 'PRE' ? (
+							<div style={{ whiteSpace: 'nowrap' }}>
+								계약이 체결되면 연락처 공유가 가능해요
+							</div>
+						) : (
+							<div>{formatPhoneNumber(contract.targetUser?.phone)}</div>
+						)
+					) : (
+						<div>{formatPhoneNumber(contract.user?.phone)}</div>
+					)}
 				</div>
 			</div>
 
-			<div className="contract_document_button" onClick={() => openCotractPaper()}>
-				계약서 보기
-			</div>
+			{auth?.user?.userType === 'tourPro' && (
+				<div
+					className="contract_document_button"
+					onClick={() => openCotractPaper()}
+					style={{ cursor: 'pointer' }}>
+					계약서 보기
+				</div>
+			)}
+			{/* {auth?.user?.userType === 'tourCaddie' && (
+				<div className="contract_document_button" onClick={() => openCotractPaper()}>
+					계약서 보기
+				</div>
+			)} */}
+			{auth?.user?.userType === 'tourCaddie' && contract.contract_status === 'PRE' && (
+				<div
+					className={styles.contract_accept_button}
+					onClick={() => setIsContractAcceptModalOpen(true)}>
+					<span className={styles.contract_accept_firstText}>
+						게약 수락하기 (D-{d_day})
+					</span>
+					<span className={styles.contract_accept_secondText}>{acceptDeadline}까지</span>
+				</div>
+			)}
+
+			{auth?.user?.userType === 'tourCaddie' && contract.contract_status === 'PRE' && (
+				<div className={styles.contract_reject_button}>거절하기</div>
+			)}
 
 			<div className="contract_item_container">
 				<div className="contract_item">
@@ -808,67 +958,74 @@ const ContractManagementDetailView = ({ ...props }) => {
 					</div>
 				</div>
 			</div>
-			<div className="detailed_tour_list_container">
-				<div>
-					{sortedTourItems.length !== 0 ? (
-						sortedTourItems.map((tourItem) => (
-							<div
-								key={tourItem.tour.id}
-								className={`detail_tour_status ${tourItem.paymentStatus === 'PAYMENT_COMPLETED' ? 'payment_disabled' : ''}`}>
-								<div>
-									<div>{tourItem.tour.name}</div>
+			{auth.user?.userType === 'tourCaddie' && contract.contract_status === 'PRE' && (
+				<div className={styles.watchContractPaperButton} onClick={() => openCotractPaper()}>
+					계약서 보기
+				</div>
+			)}
+			{!(auth.user?.userType === 'tourCaddie' && contract.contract_status === 'PRE') && (
+				<div className="detailed_tour_list_container">
+					<div>
+						{sortedTourItems.length !== 0 ? (
+							sortedTourItems.map((tourItem) => (
+								<div
+									key={tourItem.tour.id}
+									className={`detail_tour_status ${tourItem.paymentStatus === 'PAYMENT_COMPLETED' ? 'payment_disabled' : ''}`}>
 									<div>
-										{formatDate(tourItem.tour.started_at)} ~{' '}
-										{formatDate(tourItem.tour.ended_at)}
+										<div>{tourItem.tour.name}</div>
+										<div>
+											{formatDate(tourItem.tour.started_at)} ~{' '}
+											{formatDate(tourItem.tour.ended_at)}
+										</div>
 									</div>
+									{tourItem.paymentStatus === 'BEFORE_TOUR_PERIOD' && (
+										<div className="before_tour">-</div>
+									)}
+									{tourItem.paymentStatus === 'WAITING_FOR_PAYMENT' && (
+										<div className="waiting_payment">입금대기</div>
+									)}
+									{tourItem.paymentStatus === 'UNDER_REVIEW' && (
+										<div className="under_review">검토중</div>
+									)}
+									{tourItem.paymentStatus === 'PAYMENT_COMPLETED' && (
+										<div className="payment_complete">입금완료</div>
+									)}
+									{tourItem.paymentStatus === 'SETTLEMENT_PENDING' && (
+										<div className="settlement_pending">정산전</div>
+									)}
 								</div>
-								{tourItem.paymentStatus === 'BEFORE_TOUR_PERIOD' && (
-									<div className="before_tour">-</div>
+							))
+						) : (
+							<div className="detail_tour_status">
+								{contract.contract_type === 'year_first_half' && (
+									<React.Fragment>
+										<div>
+											<div>기간계약(상반기)</div>
+										</div>
+										<div>나중에 상태 추가</div>
+									</React.Fragment>
 								)}
-								{tourItem.paymentStatus === 'WAITING_FOR_PAYMENT' && (
-									<div className="waiting_payment">입금대기</div>
+								{contract.contract_type === 'year_second_half' && (
+									<React.Fragment>
+										<div>
+											<div>기간계약(하반기)</div>
+										</div>
+										<div>나중에 상태 추가</div>
+									</React.Fragment>
 								)}
-								{tourItem.paymentStatus === 'UNDER_REVIEW' && (
-									<div className="under_review">검토중</div>
-								)}
-								{tourItem.paymentStatus === 'PAYMENT_COMPLETED' && (
-									<div className="payment_complete">입금완료</div>
-								)}
-								{tourItem.paymentStatus === 'SETTLEMENT_PENDING' && (
-									<div className="settlement_pending">정산전</div>
+								{contract.contract_type === 'both' && (
+									<React.Fragment>
+										<div>
+											<div>기간계약(상반기/하반기)</div>
+										</div>
+										<div>나중에 상태 추가</div>
+									</React.Fragment>
 								)}
 							</div>
-						))
-					) : (
-						<div className="detail_tour_status">
-							{contract.contract_type === 'year_first_half' && (
-								<React.Fragment>
-									<div>
-										<div>기간계약(상반기)</div>
-									</div>
-									<div>나중에 상태 추가</div>
-								</React.Fragment>
-							)}
-							{contract.contract_type === 'year_second_half' && (
-								<React.Fragment>
-									<div>
-										<div>기간계약(하반기)</div>
-									</div>
-									<div>나중에 상태 추가</div>
-								</React.Fragment>
-							)}
-							{contract.contract_type === 'both' && (
-								<React.Fragment>
-									<div>
-										<div>기간계약(상반기/하반기)</div>
-									</div>
-									<div>나중에 상태 추가</div>
-								</React.Fragment>
-							)}
-						</div>
-					)}
+						)}
+					</div>
 				</div>
-			</div>
+			)}
 			{contract.termContract === null ? (
 				<div className="basic_contract_information">
 					<div>기본 계약 정보</div>
@@ -973,7 +1130,10 @@ const ContractManagementDetailView = ({ ...props }) => {
 					<div className="tour_list_selection_button">
 						<div>대회목록</div>
 						{contract.contractTours.length === 0 ? (
-							<div className="user_select_tour" onClick={openTourSelectionModal}>
+							<div
+								className="user_select_tour"
+								onClick={openTourSelectionModal}
+								style={{ cursor: 'pointer' }}>
 								대회 지정하기
 							</div>
 						) : (
@@ -1252,13 +1412,18 @@ const ContractManagementDetailView = ({ ...props }) => {
 				)}
 			</div>
 			{/* 중도 해지 버튼 */}
-			<div className="cancel_button_container">
-				{' '}
-				{/* 버튼을 감싸는 div */}
-				<div className="cancel_button" onClick={openModal}>
-					중도해지
+			{auth.user?.userType === 'tourPro' && (
+				<div className="cancel_button_container">
+					{' '}
+					{/* 버튼을 감싸는 div */}
+					<div
+						className="cancel_button"
+						onClick={openModal}
+						style={{ cursor: 'pointer' }}>
+						중도해지
+					</div>
 				</div>
-			</div>
+			)}
 
 			{/* 모달 컴포넌트 렌더링 */}
 			<TerminationModal

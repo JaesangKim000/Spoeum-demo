@@ -5,6 +5,7 @@
 	display: flex;
 	flex-direction: column;
 	width: 520px;
+	margin-bottom: 347px;
 }
 .goBackWrapper {
 	display: flex;
@@ -69,6 +70,7 @@
 	width: 100%;
 	height: 18px;
 	justify-content: space-between;
+	position: relative;
 }
 
 .adjustContentTitle {
@@ -111,6 +113,9 @@
 	font-weight: 600;
 	color: #085e4b;
 	outline: none;
+	position: absolute;
+	bottom: 0;
+	right: 0;
 }
 .depositFinished {
 	font-size: 14px;
@@ -123,4 +128,71 @@
 	line-height: 100%;
 	font-weight: 600;
 	color: #a0a0a0;
+}
+.beforeAdjust {
+	font-size: 14px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #a0a0a0;
+}
+
+.adjustContentBody_1 {
+	margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	border-top: 1px solid #ececec;
+	border-bottom: 1px solid #ececec;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	gap: 10px;
+}
+.adjustContentBodyLayer {
+	display: flex;
+	justify-content: space-between;
+}
+
+.adjustContentBodyLayerLabel {
+	font-size: 12px;
+	font-weight: 500;
+	color: #656364;
+	line-height: 100%;
+}
+.adjustContentBodyLayerValue {
+	font-size: 12px;
+	font-weight: 500;
+	color: #656364;
+	line-height: 100%;
+}
+
+.adjustContentBody_2 {
+	margin-top: 12px;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+
+	border-bottom: 1px solid #ececec;
+
+	padding-bottom: 12px;
+	gap: 10px;
+}
+
+.totalAmountContainer {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 12px;
+}
+
+.totalAmountLabel {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1b1b1b;
+	line-height: 100%;
+}
+
+.totalAmountValue {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1b1b1b;
+	line-height: 100%;
 }

@@ -11,7 +11,7 @@ import { Tooltip } from 'react-tooltip'
 
 const GeneralContractInfoSubmitForm = forwardRef(
 	({ onValidationChange, isOverseas, isReNegotiation = false }, ref) => {
-		const { control, handleSubmit, watch, setValue, formState } = useForm({
+		const { control, handleSubmit, watch, setValue, formState, trigger } = useForm({
 			mode: 'onChange',
 			defaultValues: {
 				general: {
@@ -83,8 +83,13 @@ const GeneralContractInfoSubmitForm = forwardRef(
 				)
 
 				console.log('폼 필드 업데이트 완료')
+
+				// 유효성 검사 트리거
+				setTimeout(() => {
+					trigger()
+				}, 100)
 			}
-		}, [setValue])
+		}, [setValue, trigger])
 
 		useEffect(() => {
 			if (isOverseas) {

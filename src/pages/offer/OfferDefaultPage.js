@@ -15,10 +15,16 @@ const SuggestDefaultPage = () => {
 		let currentMonth = currentDate.getMonth() + 1 // 1-12월로 변환
 		let currentDay = currentDate.getDate()
 
-		const currentContractEndedAt = new Date(selectedCaddie.currentContractEndedAt)
+		const currentContractEndedAt = new Date(
+			selectedCaddie.user_tour_caddie.current_contract_ended_at,
+		)
 		const contractEndYear = currentContractEndedAt.getFullYear()
 		const contractEndMonth = currentContractEndedAt.getMonth() + 1 // 1-12월로 변환
 		const contractEndDay = currentContractEndedAt.getDate()
+
+		console.log('contractEndDay:', currentContractEndedAt)
+		console.log(selectedCaddie.currentContractEndedAt)
+		console.log(selectedCaddie)
 
 		// 올해 12월 31일인 경우 다음 해로 넘어가기
 		if (currentMonth === 12 && currentDay === 31) {
@@ -28,6 +34,7 @@ const SuggestDefaultPage = () => {
 		}
 
 		if (contractEndYear > currentYear) {
+			console.log('none period')
 			return 'none'
 		}
 
@@ -35,9 +42,11 @@ const SuggestDefaultPage = () => {
 		if (contractEndYear < currentYear) {
 			// 이미 상반기가 지난 경우
 			if (currentMonth > 6) {
+				console.log('last period')
 				return 'last'
 			} else {
 				// 상반기가 아직 남은 경우
+				console.log('both period')
 				return 'both'
 			}
 		}
@@ -46,13 +55,16 @@ const SuggestDefaultPage = () => {
 		if (contractEndYear === currentYear && contractEndMonth <= 6) {
 			// 이미 상반기가 지난 경우
 			if (currentMonth > 6) {
+				console.log('last period')
 				return 'last'
 			} else {
 				// 6월 30일에 끝나는 경우는 하반기만 가능
 				if (contractEndMonth === 6 && contractEndDay === 30) {
+					console.log('last period')
 					return 'last'
 				} else {
 					// 상반기가 아직 남은 경우
+					console.log('both period')
 					return 'both'
 				}
 			}
@@ -62,8 +74,10 @@ const SuggestDefaultPage = () => {
 		if (contractEndYear === currentYear && contractEndMonth > 6) {
 			// 12월 31일에 끝나는 경우는 다음 해 상반기만 가능
 			if (contractEndMonth === 12 && contractEndDay === 31) {
+				console.log('none period')
 				return 'none'
 			} else {
+				console.log('last period')
 				return 'last'
 			}
 		}

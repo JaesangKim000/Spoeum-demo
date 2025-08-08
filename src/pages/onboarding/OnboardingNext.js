@@ -16,7 +16,11 @@ import OverseasMatchModal from './OverseasMatchModal'
 
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 
-const OnboardingNext = () => {
+const OnboardingNext = ({
+	noMarginTop = false,
+	mainFormMarginTop24px = false,
+	isSkipDisabled = false,
+}) => {
 	const [authStatus] = useAuthStatus()
 
 	const navigate = useNavigate()
@@ -344,7 +348,7 @@ const OnboardingNext = () => {
 		}
 
 		const dataReadyToSubmit = {
-			userId: authStatus.user.id, // auth 에서 받기
+			// userId: authStatus.user.id, // auth 에서 받기
 			membershipNumber: authStatus.user.membershipNumber, // auth 에서 받기
 			selectedTournaments: selectedTourIds,
 			// 컷통과 금액, 컷 패스 금액 누락
@@ -448,8 +452,9 @@ const OnboardingNext = () => {
 	}
 
 	return (
-		<div className={styles.container}>
-			<div className={styles.mainForm}>
+		<div className={`${styles.container} ${noMarginTop ? styles.noMarginTop : ''}`}>
+			<div
+				className={`${styles.mainForm} ${mainFormMarginTop24px ? styles.mainFormMarginTop24px : ''}`}>
 				<div className={styles.contractType}>선호하는 계약 정보를 입력해주세요</div>
 				{/* <div className={styles.chooseIsDomestic}>
 					<ToggleButtonGroupController
@@ -602,16 +607,19 @@ const OnboardingNext = () => {
 								/>
 							</div>
 						</div>
-						<div className={styles.nextSection}>
-							<button
-								className={styles.skip}
-								type="button"
-								onClick={() => {
-									setValue('preferWhere', 'global')
-									setIsLocalSkipped(true)
-								}}>
-								Skip
-							</button>
+						<div
+							className={`${styles.nextSection} ${isSkipDisabled ? styles.skipBtnDisabled : ''}`}>
+							{!isSkipDisabled && (
+								<button
+									className={styles.skip}
+									type="button"
+									onClick={() => {
+										setValue('preferWhere', 'global')
+										setIsLocalSkipped(true)
+									}}>
+									Skip
+								</button>
+							)}
 							<div className={styles.beforeSuccess}>
 								<button
 									className={styles.before}
@@ -804,24 +812,30 @@ const OnboardingNext = () => {
 								toggleOption={sponsorCapOption}
 							/>
 						</div>
-						<div className={styles.nextSection}>
-							<button
-								className={isLocalSkipped ? styles.skipDisabled : styles.skip}
-								type="button"
-								onClick={() => {
-									// 해외 투어가 있는 경우 모달을 띄움
-									if (isGlobalTour) {
-										setIsOverseasMatchModalOpen(true)
-									} else {
-										// 해외 투어가 없는 경우 바로 제출
-										const currentData = getValues()
-										// setIsGlobalSkipped(true)
-										const skipData = { ...currentData, _isGlobalSkipped: true }
-										onSubmit(skipData)
-									}
-								}}>
-								Skip
-							</button>
+						<div
+							className={`${styles.nextSection} ${isSkipDisabled ? styles.skipBtnDisabled : ''}`}>
+							{!isSkipDisabled && (
+								<button
+									className={isLocalSkipped ? styles.skipDisabled : styles.skip}
+									type="button"
+									onClick={() => {
+										// 해외 투어가 있는 경우 모달을 띄움
+										if (isGlobalTour) {
+											setIsOverseasMatchModalOpen(true)
+										} else {
+											// 해외 투어가 없는 경우 바로 제출
+											const currentData = getValues()
+											// setIsGlobalSkipped(true)
+											const skipData = {
+												...currentData,
+												_isGlobalSkipped: true,
+											}
+											onSubmit(skipData)
+										}
+									}}>
+									Skip
+								</button>
+							)}
 							<div className={styles.beforeSuccess}>
 								<button
 									className={styles.before}
