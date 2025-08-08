@@ -20,7 +20,7 @@ const ValidationMap = {
 	required: {
 		required: '필수 입력입니다.',
 	},
-	optional: {}, // 선택 항목은 검증 없음
+	optional: {},
 }
 
 export default ValidationMap

@@ -5,6 +5,8 @@ import styles from './InquiryTab.module.scss'
 import ValidationMap from './ValidationMap'
 import axios from 'axios'
 
+// 문의하기 탭
+
 export const InquiryTab = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [alert, setAlert] = useState({ message: '', type: '' })
@@ -22,10 +24,12 @@ export const InquiryTab = () => {
 
 	const consent = watch('consent')
 	const inputContent = watch('content')
-	const token = JSON.parse(localStorage.getItem('token'))
+	//token이 없으면 안가져옴
+	const rawToken = localStorage.getItem('token')
+	const token = rawToken ? JSON.parse(rawToken) : null
+	// 입력 조건을 모두 통과한 경우 post
 	const onValid = async (data) => {
 		try {
-			console.log('인자로 전달된 data:', data)
 			const response = await axios.post(
 				`${API_ENDPOINT}/boards/inquiry`,
 				{
@@ -56,7 +60,7 @@ export const InquiryTab = () => {
 	const onInvalid = (errors) => {
 		const errorKeys = Object.keys(errors)
 
-		// 오직 consent만 오류일 때만 알림 띄우기
+		// 오직 consent만 오류일 때 알림 띄우기
 		if (errorKeys.length === 1 && errorKeys[0] === 'consent') {
 			setAlert({
 				message: '개인정보 수집 및 이용동의를 체크해주세요',
@@ -65,6 +69,7 @@ export const InquiryTab = () => {
 		}
 	}
 
+	// 팝업 메세지 타이머
 	useEffect(() => {
 		let timer
 		if (alert.message) {
@@ -75,7 +80,9 @@ export const InquiryTab = () => {
 		return () => clearTimeout(timer)
 	}, [alert.message])
 
+	// 유저 email, phone 받아오기
 	useEffect(() => {
+		if (!token) return
 		const fetchUserInfo = async () => {
 			try {
 				const userResponse = await axios.get(`${API_ENDPOINT}/boards/inquiry/user-info`, {

@@ -2,6 +2,8 @@
 import styles from './CategoryFilter.module.scss'
 import { CheckIcon } from '@heroicons/react/20/solid'
 
+//faq 카테고리 별 분류
+
 export const CategoryFilter = ({ categoryList, selectedCategory, onSelect }) => {
 	return (
 		<div className={styles.categoryFilter}>

@@ -5,6 +5,8 @@ import { Pagination } from './Pagination'
 import { SortBar } from './SortBar'
 import axios from 'axios'
 
+// 공지사항 탭
+
 export const NoticeTab = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 	const [notices, setNotices] = useState(null)
@@ -14,57 +16,78 @@ export const NoticeTab = () => {
 
 	const itemsPerPage = 10
 
+	// 공지사항 불러오기
 	useEffect(() => {
 		const fetchNotice = async () => {
 			try {
 				const res = await axios.get(`${API_ENDPOINT}/boards/notice`)
+				const noticeLength = res.data.length
 				const mapped = res.data.map((item, index) => {
-					const id = index + 1
-					const title = item.subject ?? '공지사항'
-					const content = item.content ?? ''
-					const dateObj = new Date(item.created_at || Date.now())
+					const id = noticeLength - index // 공지사항 key
+					const title = item.subject ?? '공지사항' // 제목
+					const content = item.content ?? '' // 내용
+					const dateObj = new Date(item.createdAt || Date.now()) // 생성일자
 					const yyyy = dateObj.getFullYear()
 					const mm = String(dateObj.getMonth() + 1).padStart(2, '0')
 					const dd = String(dateObj.getDate()).padStart(2, '0')
 					const date = `${yyyy}.${mm}.${dd}`
-
 					return { id, title, content, date }
 				})
 				setNotices(mapped)
 			} catch (err) {
 				console.error('error:', err)
-				setNotices([]) // 실패해도 빈 배열 처리
+				setNotices([]) // 실패하면 빈 배열 처리
 			}
 		}
 		fetchNotice()
 	}, [])
 
+	// 정렬 변경 시 열려있는 공지사항 닫기
+	useEffect(() => {
+		setOpenId(null)
+	}, [currentPage, isNewestFirst])
+
+	// 날짜순 정렬 (최신순/오래된 순)
 	const sortedNotices = notices
-		? [...notices].sort((a, b) => {
-				const dateA = new Date(a.date)
-				const dateB = new Date(b.date)
-				return isNewestFirst ? dateB - dateA : dateA - dateB
-			})
+		? [...notices]
+				.sort((a, b) => {
+					const dateA = new Date(a.date)
+					const dateB = new Date(b.date)
+
+					if (dateA.getTime() === dateB.getTime()) {
+						return isNewestFirst ? b.id - a.id : a.id - b.id
+					}
+
+					return isNewestFirst ? dateB - dateA : dateA - dateB
+				})
+				// 제목 옆 번호 할당
+				.map((item, index, arr) => ({
+					...item,
+					displayId: isNewestFirst ? arr.length - index : index + 1,
+				}))
 		: []
 
+	// 각 페이지마다 보이는 공지 설정
 	const totalPages = Math.ceil(sortedNotices.length / itemsPerPage)
 	const currentItems = sortedNotices.slice(
 		(currentPage - 1) * itemsPerPage,
 		currentPage * itemsPerPage,
 	)
 
+	// 열고 닫기
 	const toggle = (id) => {
 		setOpenId((prev) => (prev === id ? null : id))
 	}
 
 	return (
 		<div className={styles.noticePanel}>
+			{/*최신순/오래된 순 정렬 바 */}
 			<SortBar
 				isNewestFirst={isNewestFirst}
 				onToggle={() => setIsNewestFirst((prev) => !prev)}
 			/>
-
 			<div className={styles.noticeWrapper}>
+				{/*공지사항 수 확인 */}
 				{notices === null ? (
 					<p className={styles.loading}></p>
 				) : notices.length === 0 ? (
@@ -73,12 +96,16 @@ export const NoticeTab = () => {
 					<>
 						<ul className={styles.noticeList}>
 							{currentItems.map((notice) => (
-								<li key={notice.id} className={styles.noticeItem}>
+								<li
+									key={notice.id}
+									className={`${styles.noticeItem} ${openId === notice.id ? styles.active : ''}`}>
 									<div
 										className={styles.noticeHeader}
 										onClick={() => toggle(notice.id)}>
 										<div className={styles.noticeLabel}>
-											<span className={styles.noticeId}>{notice.id}</span>
+											<span className={styles.noticeId}>
+												{notice.displayId}
+											</span>
 											<span className={styles.noticeTitle}>
 												{notice.title}
 											</span>
@@ -92,12 +119,17 @@ export const NoticeTab = () => {
 											)}
 										</div>
 									</div>
-									{openId === notice.id && (
+									<div
+										className={`${styles.noticeContentWrapper} ${
+											openId === notice.id ? styles.open : ''
+										}`}>
 										<div className={styles.noticeContent}>
-											<div className={styles.divider}></div>
-											{notice.content}
+											{openId === notice.id && (
+												<div className={styles.divider}></div>
+											)}
+											{openId === notice.id && notice.content}
 										</div>
-									)}
+									</div>
 								</li>
 							))}
 						</ul>
