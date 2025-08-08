@@ -6,12 +6,16 @@ import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline' // 즐
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid' // 즐겨찾기(채움)
 import { ArrowLeftIcon } from '@heroicons/react/24/solid' // 뒤로가기
 import { getRelativeTime } from '../../utils/getRelativeTime' // 작성 시간 변환
+import axios from 'axios'
 
 export const JobPostDetailView = () => {
 	const navigate = useNavigate()
 	const [region, setRegion] = useState('domestic') // 국내/해외 탭
 	const [starred, setStarred] = useState(false) // 즐겨찾기 상태
 	const [jobPost, setJobPost] = useState(null) // 공고 데이터
+	const [authorUser, setAuthorUser] = useState(null) // 사용자 상세 정보
+	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT // API 주소
+	const userId = jobPost?.user_id // 상세 공고의 작성자 ID
 
 	// 계약 타입 한글 변환
 	const getContractTypeDisplay = (type) => {
@@ -114,6 +118,26 @@ export const JobPostDetailView = () => {
 			}
 		}
 	}, [])
+	console.log('채용공고:', jobPost)
+
+	// 모든 플레이어 맵 받아와서 authorUser 설정
+	useEffect(() => {
+		if (!userId) return
+
+		const fetchPlayers = async () => {
+			try {
+				const { data } = await axios.get(`${API_ENDPOINT}/users/player`)
+				// 배열에서 id가 userId인 객체 찾기
+				const user = data.find((u) => u.id === userId)
+				setAuthorUser(user || null)
+			} catch (e) {
+				console.error('플레이어 정보 로딩 실패:', e)
+				setAuthorUser(null)
+			}
+		}
+		fetchPlayers()
+	}, [jobPost?.user_id])
+	console.log('작성자:', authorUser)
 
 	// 지역 탭 초기 설정
 	useEffect(() => {
@@ -388,7 +412,14 @@ export const JobPostDetailView = () => {
 
 			{/* 작성자 정보 */}
 			<div className={styles.sectionTitleBox}>작성자 정보</div>
-			<div className={styles.authorInfo}>김스포 / KLPGA / 스포이음 소속 / 신한금융그룹</div>
+			<div className={styles.authorInfo}>
+				{authorUser?.name}
+				{authorUser?.user_tour_pro?.tour_type && ` / ${authorUser.user_tour_pro.tour_type}`}
+				{authorUser?.user_tour_pro?.agency_name &&
+					` / ${authorUser.user_tour_pro.agency_name}`}
+				{authorUser?.user_tour_pro?.main_sponsor &&
+					` / ${authorUser.user_tour_pro.main_sponsor}`}
+			</div>
 		</div>
 	)
 }
