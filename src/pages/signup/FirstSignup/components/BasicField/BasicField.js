@@ -41,7 +41,7 @@ const BasicField = ({
 							className="fillin-input"
 							type={name === 'password' ? 'password' : 'text'}
 							placeholder={placeholder}
-							{...register(name, validation)}
+							{...registration}
 							onBlur={(e) => {
 								const val = e.target.value
 								if ((name === 'lastname' || name === 'firstname') && val) {
@@ -53,7 +53,7 @@ const BasicField = ({
 								}
 								registration.onBlur(e)
 							}}
-							value={value}
+							defaultValue={value}
 						/>
 					</div>
 				)}

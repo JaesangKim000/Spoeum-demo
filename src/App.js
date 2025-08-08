@@ -179,7 +179,7 @@ function APP() {
 						path="/myinfo/basicinfo"
 						element={
 							<RequireAuth>
-								<ProInfo />
+								<BasicInfo />
 							</RequireAuth>
 						}
 					/>

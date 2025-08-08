@@ -1,15 +1,29 @@
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, FormProvider } from 'react-hook-form'
 import './SelectField.scss'
 import BasicField from '../BasicField/BasicField'
 import Select from 'react-select'
+import { useEffect } from 'react'
+import { OverlayTrigger } from 'react-bootstrap'
 
 const SelectField = ({ name, label, optional, placeholder, validation, options, value = '' }) => {
-	const { control } = useFormContext()
+	const { trigger, control, setValue, getValues } = useFormContext()
 	// react-select용 옵션 리스트
 	const optionsList = options.map((opt) => ({ value: opt, label: opt }))
+	useEffect(() => {
+		//setValue(name, value)
+
+		console.log('value:', value)
+		trigger(name)
+		if (value === 'NEWBIE') {
+			setValue(name, optionsList[0])
+		}
+		console.log('options:', options)
+	}, [value])
+
 	return (
 		<Controller
 			name={name}
+			defaultValue={value}
 			control={control}
 			rules={validation}
 			render={({ field }) => (
@@ -21,15 +35,16 @@ const SelectField = ({ name, label, optional, placeholder, validation, options, 
 					validation={validation}
 					useChildrenWrapper={false}>
 					<Select
-						{...field}
+						defaultValue={options[0]}
+						onChange={(opt) => field.onChange(opt?.value ?? '')}
 						isSearchable={false}
 						options={options.map((opt) => {
 							//에이전시와 메인스폰서 가르는 로직
-							const isAgency = name.includes('에이전시') // 에이전시1, 에이전시2 면 이게 켜진다
-							const isSponsor = name.includes('스폰서') // 스폰서도 마찬가지
-							const isProCareer = name.includes('경력') // 경력또한 마찬가지
-							const isTop10 = name.includes('Top10')
-							const isCutThrough = name.includes('컷통과율')
+							const isAgency = name.includes('agency') // 에이전시1, 에이전시2 면 이게 켜진다
+							const isSponsor = name.includes('mainSponsor') // 스폰서도 마찬가지
+							const isProCareer = name.includes('proCareer') // 경력또한 마찬가지
+							const isTop10 = name.includes('top10Count')
+							const isCutThrough = name.includes('cutThroughRate')
 
 							let label = opt
 
@@ -47,7 +62,6 @@ const SelectField = ({ name, label, optional, placeholder, validation, options, 
 						placeholder={placeholder}
 						classNamePrefix="custom-select"
 						// field.value가 없을 때는 prop.value로 fallback
-						value={field.value ?? (optionsList.find((o) => o.value === value) || null)}
 					/>
 				</BasicField>
 			)}

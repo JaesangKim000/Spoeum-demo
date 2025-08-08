@@ -6,11 +6,13 @@ import axios from 'axios'
 import { SideOpenedField } from '../../components/fields/SideOpenedField/SideOpenedField'
 import BasicField from '../signup/FirstSignup/components/BasicField/BasicField'
 import { ProInfos } from './components/ProInfos'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import ValidationMap from '../signup/FirstSignup/components/BasicField/ValidationMap'
+import { useNavigate } from 'react-router-dom'
 
 export const ProInfo = () => {
 	const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
+	const navigate = useNavigate()
 	const [proData, setProData] = useState(null)
 	const token = JSON.parse(localStorage.getItem('token'))
 	const [emailCheckResult, setEmailCheckResult] = useState(null)
@@ -36,6 +38,30 @@ export const ProInfo = () => {
 		cutThroughRate: 'cut_through_rate',
 		// Add other mappings as needed
 	}
+	const requiredFields = ProInfos.filter(
+		(info) => ValidationMap[info.validationType]?.required,
+	).map((info) => info.name)
+
+	const watchedAll = useWatch({
+		control: methods.control,
+		name: requiredFields,
+	})
+
+	const onSave = async (data) => {
+		// 중복 확인 결과가 'available'이 아니면 에러 띄우고 중단
+		if (emailCheckResult !== 'available') {
+			methods.setError('email', {
+				type: 'manual',
+				message: '이메일 중복 확인이 필요합니다.',
+			})
+			setEmailCheckResult(false)
+			return
+		}
+
+		console.log('제출된 데이터:', data)
+		sessionStorage.setItem('SignupFirstData', JSON.stringify(data))
+		navigate('/signup/tour-pro/verification')
+	}
 
 	useEffect(() => {
 		const fetchProfile = async () => {
@@ -50,8 +76,13 @@ export const ProInfo = () => {
 				console.error(err)
 			}
 		}
+
 		fetchProfile()
 	}, [])
+
+	useEffect(() => {
+		console.log('proData:', proData)
+	}, [proData])
 	return (
 		<div className={styles.proInfoWrapper}>
 			<BackButton />
@@ -79,7 +110,7 @@ export const ProInfo = () => {
 				/>
 			</div>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit()}>
+				<form onSubmit={methods.handleSubmit(onSave)}>
 					<div className={styles.inputBox}>
 						{ProInfos.map((info) => {
 							const Component = info.component || BasicField
@@ -98,6 +129,15 @@ export const ProInfo = () => {
 							)
 						})}
 					</div>
+					<button
+						className={styles.nextButton}
+						type="submit"
+						style={{
+							backgroundColor: watchedAll.every(Boolean) ? '#1b1b1b' : '#e4e4e4',
+						}}
+						disabled={!watchedAll.every(Boolean)}>
+						다음
+					</button>
 				</form>
 			</FormProvider>
 		</div>
