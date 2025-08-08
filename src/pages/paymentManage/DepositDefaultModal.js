@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useAuthStatus } from '../../utils'
 
-const DepositDefaultModal = ({ item }) => {
+const DepositDefaultModal = ({ item, onClose }) => {
 	const [authStatus] = useAuthStatus()
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 	const [selectedBank, setSelectedBank] = useState('은행을 선택해주세요.')
@@ -15,6 +15,7 @@ const DepositDefaultModal = ({ item }) => {
 	const [depositAccountNumber, setDepositAccountNumber] = useState('-')
 	const [depositAmount, setDepositAmount] = useState('-')
 	const [bankSelected, setBankSelected] = useState(false)
+	const [pageIndex, setPageIndex] = useState(1)
 	const API_URL = process.env.REACT_APP_API_ENDPOINT
 
 	useEffect(() => {
@@ -64,7 +65,23 @@ const DepositDefaultModal = ({ item }) => {
 		setSelectedBank(bank.name)
 		setIsDropdownOpen(false)
 		setBankSelected(true)
-		createDepositAccountNumber()
+		// createDepositAccountNumber()
+	}
+
+	const handleGoBackButtonClick = () => {
+		setPageIndex(1)
+		setBankSelected(false)
+		setSelectedBank('은행을 선택해주세요.')
+	}
+
+	const handleNextButtonClick = async () => {
+		setPageIndex(2)
+		await createDepositAccountNumber()
+	}
+
+	const handleConfirmButtonClick = () => {
+		onClose()
+		console.log('handleConfirmButtonClick')
 	}
 
 	const bankList = [
@@ -87,51 +104,132 @@ const DepositDefaultModal = ({ item }) => {
 	return (
 		<div className={styles.depositDefaultModalOverlay}>
 			<div className={styles.depositDefaultModalContainer}>
-				<div className={styles.depositDefaultModalTitle}>입금하기</div>
-				<div className={styles.selectBankContainer}>
-					<div className={styles.selectBankTitle}>입금 은행</div>
-					<div
-						className={styles.bankDropdownContainer}
-						onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-						<div className={styles.selectedBankName}>{selectedBank}</div>
-						{!isDropdownOpen && <ChevronDownIcon className={styles.chevronDownIcon} />}
-						{isDropdownOpen && <ChevronUpIcon className={styles.chevronUpIcon} />}
-						{isDropdownOpen && (
-							<div className={styles.bankDropdownList}>
-								{bankList.map((bank) => (
-									<div
-										key={bank.code}
-										className={styles.bankDropdownItem}
-										onClick={() => handleItemClick(bank)}>
-										{bank.name}
+				{pageIndex === 1 && (
+					<>
+						<div className={styles.depositDefaultModalTitle}>입금하기</div>
+						<div className={styles.selectBankContainer}>
+							<div className={styles.selectBankTitle}>입금 은행</div>
+							<div
+								className={styles.bankDropdownContainer}
+								onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+								<div className={styles.selectedBankName}>{selectedBank}</div>
+								{!isDropdownOpen && (
+									<ChevronDownIcon className={styles.chevronDownIcon} />
+								)}
+								{isDropdownOpen && (
+									<ChevronUpIcon className={styles.chevronUpIcon} />
+								)}
+								{isDropdownOpen && (
+									<div className={styles.bankDropdownList}>
+										{bankList.map((bank) => (
+											<div
+												key={bank.code}
+												className={styles.bankDropdownItem}
+												onClick={() => handleItemClick(bank)}>
+												{bank.name}
+											</div>
+										))}
 									</div>
-								))}
+								)}
 							</div>
-						)}
-					</div>
-				</div>
-				<div className={styles.depositAccountNumber}>
-					<div className={styles.depositAccountNumberTitle}>입금 계좌</div>
-					<div className={styles.depositAccountNumberValue}>{depositAccountNumber}</div>
-				</div>
-				<div className={styles.depositDeadline}>
-					<div className={styles.depositDeadlineTitle}>입금 기한</div>
-					<div className={styles.depositDeadlineValue}>{depositDeadline}</div>
-				</div>
-				<div className={styles.depositAmount}>
-					<div className={styles.depositAmountTitle}>입금 금액</div>
-					<div className={styles.depositAmountValue}>{depositAmount}</div>
-				</div>
-				<div className={styles.depositDetail}>
-					위 기한 내에 입금이 완료되지 않으면 <br />
-					서비스 이용에 제한이 있을 수 있습니다.
-				</div>
-				<div
-					className={`${styles.depositButton} ${
-						!bankSelected ? styles.depositButtonDisabled : ''
-					}`}>
-					확인
-				</div>
+						</div>
+						{/* <div className={styles.depositAccountNumber}>
+							<div className={styles.depositAccountNumberTitle}>입금 계좌</div>
+							<div className={styles.depositAccountNumberValue}>
+								{depositAccountNumber}
+							</div>
+						</div>
+						<div className={styles.depositDeadline}>
+							<div className={styles.depositDeadlineTitle}>입금 기한</div>
+							<div className={styles.depositDeadlineValue}>{depositDeadline}</div>
+						</div>
+						<div className={styles.depositAmount}>
+							<div className={styles.depositAmountTitle}>입금 금액</div>
+							<div className={styles.depositAmountValue}>{depositAmount}</div>
+						</div> */}
+						{/* <div className={styles.depositDetail}>
+							위 기한 내에 입금이 완료되지 않으면 <br />
+							서비스 이용에 제한이 있을 수 있습니다.
+						</div> */}
+						<div className={styles.buttonContainer}>
+							<div className={styles.cancelButton} onClick={onClose}>
+								취소
+							</div>
+							<div
+								onClick={() => handleNextButtonClick()}
+								className={`${styles.depositButton} ${
+									!bankSelected ? styles.depositButtonDisabled : ''
+								}`}>
+								다음
+							</div>
+						</div>
+					</>
+				)}
+				{pageIndex === 2 && (
+					<>
+						<div className={styles.depositDefaultModalTitle}>입금하기</div>
+						{/* <div className={styles.selectBankContainer}>
+							<div className={styles.selectBankTitle}>입금 은행</div>
+							<div
+								className={styles.bankDropdownContainer}
+								onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+								<div className={styles.selectedBankName}>{selectedBank}</div>
+								{!isDropdownOpen && (
+									<ChevronDownIcon className={styles.chevronDownIcon} />
+								)}
+								{isDropdownOpen && (
+									<ChevronUpIcon className={styles.chevronUpIcon} />
+								)}
+								{isDropdownOpen && (
+									<div className={styles.bankDropdownList}>
+										{bankList.map((bank) => (
+											<div
+												key={bank.code}
+												className={styles.bankDropdownItem}
+												onClick={() => handleItemClick(bank)}>
+												{bank.name}
+											</div>
+										))}
+									</div>
+								)}
+							</div>
+						</div> */}
+						<div className={styles.depositAccountBank}>
+							<div className={styles.depositAccountBankTitle}>입금 은행</div>
+							<div className={styles.depositAccountBankValue}>{selectedBank}</div>
+						</div>
+						<div className={styles.depositAccountNumber}>
+							<div className={styles.depositAccountNumberTitle}>입금 계좌</div>
+							<div className={styles.depositAccountNumberValue}>
+								{depositAccountNumber}
+							</div>
+						</div>
+						<div className={styles.depositDeadline}>
+							<div className={styles.depositDeadlineTitle}>입금 기한</div>
+							<div className={styles.depositDeadlineValue}>{depositDeadline}</div>
+						</div>
+						<div className={styles.depositAmount}>
+							<div className={styles.depositAmountTitle}>입금 금액</div>
+							<div className={styles.depositAmountValue}>{depositAmount}</div>
+						</div>
+						<div className={styles.depositDetail}>
+							위 기한 내에 입금이 완료되지 않으면 <br />
+							서비스 이용에 제한이 있을 수 있습니다.
+						</div>
+						<div className={styles.buttonContainer}>
+							<div
+								className={styles.cancelButton}
+								onClick={() => handleGoBackButtonClick()}>
+								취소
+							</div>
+							<div
+								onClick={() => handleConfirmButtonClick()}
+								className={`${styles.depositButton}`}>
+								확인
+							</div>
+						</div>
+					</>
+				)}
 			</div>
 		</div>
 	)
