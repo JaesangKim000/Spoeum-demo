@@ -54,7 +54,12 @@ const PaymentManageDetailPage = () => {
 
 	return (
 		<div className={styles.paymentManageDetailPage}>
-			{isDepositDefaultModalOpen && <DepositDefaultModal item={item} />}
+			{isDepositDefaultModalOpen && (
+				<DepositDefaultModal
+					item={item}
+					onClose={() => setIsDepositDefaultModalOpen(false)}
+				/>
+			)}
 			<div className={styles.goBackWrapper}>
 				<div className={styles.goBackContainer} onClick={handleGoBack}>
 					<ArrowLeftIcon className={styles.goBackIcon} />
