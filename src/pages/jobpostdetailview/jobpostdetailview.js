@@ -2,16 +2,18 @@
 import React, { useEffect, useState } from 'react'
 import styles from './jobpostdetailview.module.scss'
 import { useNavigate } from 'react-router-dom'
-import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline'
-import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
-import { ArrowLeftIcon } from '@heroicons/react/24/solid'
-import { getRelativeTime } from '../../utils/getRelativeTime'
+import { StarIcon as StarIconOutline } from '@heroicons/react/24/outline' // 즐겨찾기(빈)
+import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid' // 즐겨찾기(채움)
+import { ArrowLeftIcon } from '@heroicons/react/24/solid' // 뒤로가기
+import { getRelativeTime } from '../../utils/getRelativeTime' // 작성 시간 변환
 
 export const JobPostDetailView = () => {
 	const navigate = useNavigate()
-	const [region, setRegion] = useState('domestic')
-	const [starred, setStarred] = useState(false)
-	const [jobPost, setJobPost] = useState(null)
+	const [region, setRegion] = useState('domestic') // 국내/해외 탭
+	const [starred, setStarred] = useState(false) // 즐겨찾기 상태
+	const [jobPost, setJobPost] = useState(null) // 공고 데이터
+
+	// 계약 타입 한글 변환
 	const getContractTypeDisplay = (type) => {
 		switch (type) {
 			case 'long_term':
@@ -25,6 +27,8 @@ export const JobPostDetailView = () => {
 				return '기타'
 		}
 	}
+
+	// 계약 정보 변수
 	const termContract = jobPost?.termContract
 	const isTerm =
 		['year_first_half', 'year_second_half'].includes(jobPost?.contract_type) || !!termContract
@@ -35,16 +39,15 @@ export const JobPostDetailView = () => {
 	const hasDomestic = !!domesticContract
 	const hasOverseas = !!overseasContract
 
-	// 현재 보여줄 계약 정보 (단일 or 탭 기반)
+	// 표시할 계약 정보 선택
 	const selectedContract = (() => {
 		if (isTerm && termContract) return termContract
-
 		if (hasDomestic && !hasOverseas) return domesticContract
 		if (!hasDomestic && hasOverseas) return overseasContract
 		return region === 'domestic' ? domesticContract : overseasContract
 	})()
 
-	// 공통 함수
+	// 공통 표시 함수
 	const getPayPeriodLabel = (cycle) => {
 		if (cycle === 'weekly') return '주급'
 		if (cycle === 'perGame') return '일시불'
@@ -66,24 +69,17 @@ export const JobPostDetailView = () => {
 		return `${year}-${month}-${day}`
 	}
 
+	// 인센티브 문구 변환
 	const getIncentiveParagraphs = (incentives) => {
 		if (!incentives || incentives.length === 0) return []
-
 		return incentives
 			.sort((a, b) => a.startRank - b.startRank)
 			.map(({ startRank, endRank, percentage }, i) => {
 				let label = ''
-
-				if (startRank === 1 && endRank === 1) {
-					label = '우승'
-				} else if (endRank === 0) {
-					label = `${startRank} ~ cut`
-				} else if (startRank === endRank) {
-					label = `${startRank}`
-				} else {
-					label = `${startRank} ~ ${endRank}`
-				}
-
+				if (startRank === 1 && endRank === 1) label = '우승'
+				else if (endRank === 0) label = `${startRank} ~ cut`
+				else if (startRank === endRank) label = `${startRank}`
+				else label = `${startRank} ~ ${endRank}`
 				return (
 					<p key={i}>
 						{label} : {percentage}%
@@ -92,7 +88,7 @@ export const JobPostDetailView = () => {
 			})
 	}
 
-	// 각각 가공
+	// 가공 데이터
 	const domesticPayPeriod = getPayPeriodLabel(domesticContract?.payrollCycles)
 	const overseasPayPeriod = getPayPeriodLabel(overseasContract?.payrollCycles)
 	const selectedPayPeriod = getPayPeriodLabel(selectedContract?.payrollCycles)
@@ -106,6 +102,7 @@ export const JobPostDetailView = () => {
 	const salaryTaxLabel = selectedContract?.isSalaryTaxIncluded ? '세후' : '세전'
 	const incentiveTaxLabel = selectedContract?.prizeType === 'displayed' ? '세전' : '세후'
 
+	// 세션에서 데이터 불러오기
 	useEffect(() => {
 		const jobPostString = sessionStorage.getItem('dataForDetail')
 		if (jobPostString) {
@@ -118,22 +115,23 @@ export const JobPostDetailView = () => {
 		}
 	}, [])
 
+	// 지역 탭 초기 설정
 	useEffect(() => {
 		if (hasDomestic && !hasOverseas) setRegion('domestic')
 		else if (!hasDomestic && hasOverseas) setRegion('international')
 	}, [hasDomestic, hasOverseas])
 
-	console.log(jobPost)
 	if (!jobPost) return
 
 	return (
 		<div className={styles.container}>
+			{/* 뒤로가기 버튼 */}
 			<button className={styles.backButton} onClick={() => navigate(-1)}>
 				<ArrowLeftIcon style={{ width: '14px', height: '14px', color: '#A0A0A0' }} />
 				<span className={styles.backText}>뒤로</span>
 			</button>
 
-			{/* 작성자 대표 이미지 + 이름 */}
+			{/* 작성자 정보 */}
 			<div className={styles.authorHeader}>
 				<div className={styles.avatarCircle}>
 					<img
@@ -190,7 +188,6 @@ export const JobPostDetailView = () => {
 							? domesticPayPeriod
 							: overseasPayPeriod}
 				</div>
-
 				<div className={`${styles.tagBox} ${styles.price}`}>
 					{isTerm
 						? `${Number(termContract?.salaryAmountForPeriod || 0).toLocaleString()} 원`
@@ -200,10 +197,9 @@ export const JobPostDetailView = () => {
 				</div>
 			</div>
 
-			{/* 컷통과 / 컷탈락 금액 */}
+			{/* 금액 박스 */}
 			<div className={styles.infoWrapper}>
 				{isTerm ? (
-					// 기간계약: 중앙 1개 박스
 					<div className={styles.infoBoxTerm}>
 						<div className={styles.statusBadgeTerm}>기간급여액</div>
 						<div className={styles.amountTerm}>
@@ -211,7 +207,6 @@ export const JobPostDetailView = () => {
 						</div>
 					</div>
 				) : (
-					// 기존: 컷통과/컷탈락 두 박스 유지
 					<>
 						<div className={styles.infoBox}>
 							<div className={styles.statusBadge}>컷통과</div>
@@ -229,9 +224,17 @@ export const JobPostDetailView = () => {
 
 			<div className={styles.divider} />
 
+			{/* 버튼 */}
 			<div className={styles.buttonWrapper}>
 				<button className={styles.primaryButton}>바로 제안하기</button>
-				<button className={styles.secondaryButton}>조건 재협상하기</button>
+				<button
+					className={styles.secondaryButton}
+					onClick={() => {
+						sessionStorage.setItem('dataForReNegotiation', JSON.stringify(jobPost))
+						navigate('/test/ReNegotiationView')
+					}}>
+					조건 재협상하기
+				</button>
 			</div>
 
 			{/* 공고 소개 */}
@@ -270,7 +273,6 @@ export const JobPostDetailView = () => {
 							const name = tour?.name ?? '이름 없음'
 							const start = formatDate(tour?.started_at)
 							const end = formatDate(tour?.ended_at)
-
 							return (
 								<p key={tour?.id ?? index}>
 									({index + 1}) {name}
@@ -291,22 +293,19 @@ export const JobPostDetailView = () => {
 					{jobPost.region === 'DOMESTIC' ? '해외대회 미포함' : '해외대회 포함'}
 				</div>
 			</div>
+
 			{/* 상세 계약정보 */}
 			<div className={styles.sectionTitleBox}>상세 계약정보</div>
 			<div className={styles.regionWrapper}>
 				{hasDomestic && hasOverseas ? (
 					<>
 						<button
-							className={`${styles.regionButton} ${
-								region === 'domestic' ? styles.active : styles.inactive
-							}`}
+							className={`${styles.regionButton} ${region === 'domestic' ? styles.active : styles.inactive}`}
 							onClick={() => setRegion('domestic')}>
 							국내
 						</button>
 						<button
-							className={`${styles.regionButton} ${
-								region === 'international' ? styles.active : styles.inactive
-							}`}
+							className={`${styles.regionButton} ${region === 'international' ? styles.active : styles.inactive}`}
 							onClick={() => setRegion('international')}>
 							해외
 						</button>
@@ -350,13 +349,11 @@ export const JobPostDetailView = () => {
 						</div>
 					</>
 				)}
-
 				<div className={styles.infoRow}>
 					<div className={styles.infoLabel}>인센티브 방식</div>
 					<div className={styles.infoValue}>{incentiveTaxLabel}</div>
 				</div>
 				<div className={styles.infoRow}>
-					<div className={styles.infoLabel}>인센티브 금액</div>
 					<div className={`${styles.infoValue} ${styles.incentiveText}`}>
 						{getIncentiveParagraphs(selectedContract?.incentives)}
 					</div>
@@ -379,7 +376,6 @@ export const JobPostDetailView = () => {
 						</div>
 					</div>
 				)}
-
 				{selectedContract && (
 					<div className={styles.infoRow}>
 						<div className={styles.infoLabel}>스폰서 모자 착용 여부</div>
@@ -389,9 +385,9 @@ export const JobPostDetailView = () => {
 					</div>
 				)}
 			</div>
+
 			{/* 작성자 정보 */}
 			<div className={styles.sectionTitleBox}>작성자 정보</div>
-			{/* 작성자 상세 텍스트 */}
 			<div className={styles.authorInfo}>김스포 / KLPGA / 스포이음 소속 / 신한금융그룹</div>
 		</div>
 	)
