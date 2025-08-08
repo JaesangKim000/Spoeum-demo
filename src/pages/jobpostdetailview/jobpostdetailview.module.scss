@@ -1,4 +1,5 @@
 /* src/pages/jobpostdetailview/jobpostdetailview.module.scss */
+@import '../../../public/styles/fonts';
 .container {
 	display: flex;
 	flex-direction: column;
@@ -170,6 +171,55 @@
 	color: #000;
 	position: relative; /* 자식 절대위치 기준으로 */
 	overflow: visible;
+}
+
+.infoBoxTerm {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	width: 100%;
+	background-color: #fbfbfb;
+	border: 1px solid #ececec;
+	width: 520px;
+	height: 60px;
+	border-radius: 4px;
+	top: 198px;
+	left: 38px;
+	border-width: 1px;
+}
+
+.statusBadgeTerm {
+	justify-content: center;
+	font-family: Pretendard;
+	font-weight: 500;
+	font-size: 10px;
+	gap: 8px;
+	opacity: 1;
+	border-radius: 2px;
+	padding-top: 2px;
+	padding-right: 6px;
+	padding-bottom: 2px;
+	padding-left: 6px;
+	display: flex;
+	background-color: #007bff24;
+	color: #007bff;
+}
+
+.amountTerm {
+	display: flex;
+	font-family: Pretendard;
+	font-weight: 600;
+	font-size: 16px;
+	color: #000000;
+}
+
+.unitTerm {
+	display: flex;
+	font-family: Pretendard;
+	font-weight: 600;
+	font-size: 16px;
+	color: #000000;
 }
 
 /* 왼쪽 상단 작은 배지 */

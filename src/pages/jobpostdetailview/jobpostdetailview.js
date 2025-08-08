@@ -25,6 +25,9 @@ export const JobPostDetailView = () => {
 				return '기타'
 		}
 	}
+	const termContract = jobPost?.termContract
+	const isTerm =
+		['year_first_half', 'year_second_half'].includes(jobPost?.contract_type) || !!termContract
 
 	const domesticContract = jobPost?.domesticContract
 	const overseasContract = jobPost?.overseasContract
@@ -34,6 +37,8 @@ export const JobPostDetailView = () => {
 
 	// 현재 보여줄 계약 정보 (단일 or 탭 기반)
 	const selectedContract = (() => {
+		if (isTerm && termContract) return termContract
+
 		if (hasDomestic && !hasOverseas) return domesticContract
 		if (!hasDomestic && hasOverseas) return overseasContract
 		return region === 'domestic' ? domesticContract : overseasContract
@@ -179,26 +184,47 @@ export const JobPostDetailView = () => {
 					{getContractTypeDisplay(jobPost.contract_type)}
 				</div>
 				<div className={`${styles.tagBox} ${styles.secondary}`}>
-					{domesticContract ? domesticPayPeriod : overseasPayPeriod}
+					{isTerm
+						? getPayPeriodLabel(termContract?.payrollCycles)
+						: domesticContract
+							? domesticPayPeriod
+							: overseasPayPeriod}
 				</div>
 
 				<div className={`${styles.tagBox} ${styles.price}`}>
-					{domesticContract ? domesticPayroll.formatted : overseasPayroll.formatted}
+					{isTerm
+						? `${Number(termContract?.salaryAmountForPeriod || 0).toLocaleString()} 원`
+						: domesticContract
+							? domesticPayroll.formatted
+							: overseasPayroll.formatted}
 				</div>
 			</div>
 
 			{/* 컷통과 / 컷탈락 금액 */}
 			<div className={styles.infoWrapper}>
-				<div className={styles.infoBox}>
-					<div className={styles.statusBadge}>컷통과</div>
-					<div className={styles.amount}>{cutPass.toLocaleString()}</div>
-					<div className={styles.unit}>원</div>
-				</div>
-				<div className={styles.infoBox}>
-					<div className={styles.statusBadgeRight}>컷탈락</div>
-					<div className={styles.amount}>{cutFail.toLocaleString()}</div>
-					<div className={styles.unit}>원</div>
-				</div>
+				{isTerm ? (
+					// 기간계약: 중앙 1개 박스
+					<div className={styles.infoBoxTerm}>
+						<div className={styles.statusBadgeTerm}>기간급여액</div>
+						<div className={styles.amountTerm}>
+							{Number(termContract?.salaryAmountForPeriod || 0).toLocaleString()} 원
+						</div>
+					</div>
+				) : (
+					// 기존: 컷통과/컷탈락 두 박스 유지
+					<>
+						<div className={styles.infoBox}>
+							<div className={styles.statusBadge}>컷통과</div>
+							<div className={styles.amount}>{cutPass.toLocaleString()}</div>
+							<div className={styles.unit}>원</div>
+						</div>
+						<div className={styles.infoBox}>
+							<div className={styles.statusBadgeRight}>컷탈락</div>
+							<div className={styles.amount}>{cutFail.toLocaleString()}</div>
+							<div className={styles.unit}>원</div>
+						</div>
+					</>
+				)}
 			</div>
 
 			<div className={styles.divider} />
@@ -301,18 +327,30 @@ export const JobPostDetailView = () => {
 					<div className={styles.infoLabel}>임금 지급 주기</div>
 					<div className={styles.infoValue}>{selectedPayPeriod}</div>
 				</div>
-				<div className={styles.infoRow}>
-					<div className={styles.infoLabel}>컷통과</div>
-					<div className={styles.infoValue}>
-						{selectedPayroll.cutPass.toLocaleString()} 원
+				{isTerm ? (
+					<div className={styles.infoRow}>
+						<div className={styles.infoLabel}>지급 금액</div>
+						<div className={styles.infoValue}>
+							{Number(termContract?.salaryAmountForPeriod || 0).toLocaleString()} 원
+						</div>
 					</div>
-				</div>
-				<div className={styles.infoRow}>
-					<div className={styles.infoLabel}>컷탈락</div>
-					<div className={styles.infoValue}>
-						{selectedPayroll.cutFail.toLocaleString()} 원
-					</div>
-				</div>
+				) : (
+					<>
+						<div className={styles.infoRow}>
+							<div className={styles.infoLabel}>컷통과</div>
+							<div className={styles.infoValue}>
+								{selectedPayroll.cutPass.toLocaleString()} 원
+							</div>
+						</div>
+						<div className={styles.infoRow}>
+							<div className={styles.infoLabel}>컷탈락</div>
+							<div className={styles.infoValue}>
+								{selectedPayroll.cutFail.toLocaleString()} 원
+							</div>
+						</div>
+					</>
+				)}
+
 				<div className={styles.infoRow}>
 					<div className={styles.infoLabel}>인센티브 방식</div>
 					<div className={styles.infoValue}>{incentiveTaxLabel}</div>
