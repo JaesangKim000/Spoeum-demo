@@ -88,7 +88,7 @@ const NotificationItem = ({ data, onDisabledChange }) => {
 					}
 					// 제안이 도착했지만 이미 협상상태가 지난 제안 or 제안서가 계약으로 넘어갔거나 취소된 경우 더 이상 클릭할 수 없도록 처리 + 자동 알림 읽음 처리
 					else if (
-						processedData.title.includes('제안이 도착') &&
+						processedData?.title?.includes('제안이 도착') &&
 						!(
 							response.data?.offer?.contract_status === 'PRE' ||
 							response.data?.offer?.contract_status === 'PROCEEDING'
