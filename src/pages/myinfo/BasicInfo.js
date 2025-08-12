@@ -470,10 +470,7 @@ export const BasicInfo = () => {
 								/>
 								<label htmlFor="message" className={styles.termsLabel}>
 									<div className={styles.labelShow}>
-										<small>
-											서비스 알림 수신 동의
-											<span className="choice"> (선택) </span>
-										</small>
+										<small>서비스 알림 수신 동의</small>
 										<div className={styles.comment}>
 											(계약 제안·승인 등 중요한 알림이 실시간으로 전달됩니다)
 										</div>

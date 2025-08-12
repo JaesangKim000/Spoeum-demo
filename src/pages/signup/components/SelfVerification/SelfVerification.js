@@ -22,7 +22,6 @@ const SelfVerification = ({
 	changeVerifiedStatus,
 	onVerificationSuccess, // 콜백함수 -> form 의 데이터 채우기
 	certification, // 나중에 백엔드 연동할 부분
-	onCertData = null,
 	noMarginTop = false,
 	noGap = false,
 }) => {
@@ -82,10 +81,7 @@ const SelfVerification = ({
 		try {
 			const returnURL = `${window.location.origin}/certify/complete`
 			console.log('시도중')
-			const { encData, tokenVersionId } = await certification(returnURL) // 나중에 백엔드 연동할 부분
-			console.log('초기 encData:', encData)
-			console.log('초기 tokenVersionId:', tokenVersionId)
-			onCertData({ encData, tokenVersionId }) // 받은 값을 부모로 전달, 비밀번호 재설정 위함
+			await certification(returnURL) // 나중에 백엔드 연동할 부분
 			// const result = await randomCheckVerification()
 
 			// if (result.success) {

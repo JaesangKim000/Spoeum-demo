@@ -33,12 +33,18 @@ const SignupInfos = [
 		validationType: 'english',
 	},
 	{
-		name: 'proCareer',
+		name: 'careerLevel',
 		label: '경력',
 		component: SelectField,
 		type: 'dropdown',
 		placeholder: '경력을 선택해주세요',
-		options: ['신입(1년 미만)', '1년 ~ 3년차', '4년 ~ 6년차', '10년 이상'],
+		options: [
+			{ label: '신입(1년 미만)', value: 'NEWBIE' },
+			{ label: '1년 ~ 3년차', value: 'ONE_TO_THREE' },
+			{ label: '4년 ~ 6년차', value: 'FOUR_TO_SIX' },
+			{ label: '7년 ~ 10년차', value: 'SEVEN_TO_TEN' },
+			{ label: '10년 이상', value: 'OVER_TEN' },
+		],
 	},
 	{
 		name: 'mainSponsor',
@@ -48,7 +54,12 @@ const SignupInfos = [
 		optional: true,
 		placeholder: '메인스폰서를 선택해주세요',
 		validationType: 'optional',
-		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
+		options: [
+			{ label: '스폰서1', value: 'SPONSOR1' },
+			{ label: '스폰서2', value: 'SPONSOR2' },
+			{ label: '스폰서3', value: 'SPONSOR3' },
+			{ label: '기타', value: 'OTHER' },
+		],
 	},
 	{
 		name: 'agency',
@@ -58,7 +69,12 @@ const SignupInfos = [
 		optional: true,
 		placeholder: '에이전시를 선택해주세요',
 		validationType: 'optional',
-		options: ['에이전시1', '에이전시2', '에이전시3', '기타'],
+		options: [
+			{ label: '에이전시1', value: 'AGENCY1' },
+			{ label: '에이전시2', value: 'AGENCY2' },
+			{ label: '에이전시3', value: 'AGENCY3' },
+			{ label: '기타', value: 'OTHER' },
+		],
 	},
 	{
 		name: 'businessLicense',

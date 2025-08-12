@@ -6,7 +6,7 @@ import axios from 'axios'
 import { SideOpenedField } from '../../components/fields/SideOpenedField/SideOpenedField'
 import BasicField from '../signup/FirstSignup/components/BasicField/BasicField'
 import { ProInfos } from './components/ProInfos'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import ValidationMap from '../signup/FirstSignup/components/BasicField/ValidationMap'
 import { useNavigate } from 'react-router-dom'
 
@@ -16,8 +16,9 @@ export const ProInfo = () => {
 	const [proData, setProData] = useState(null)
 	const token = JSON.parse(localStorage.getItem('token'))
 	const [emailCheckResult, setEmailCheckResult] = useState(null)
-	const methods = useForm()
-	const handleSave = (original) => {
+	const methods = useForm({ mode: 'onChange', reValidateMode: 'onChange' })
+
+	const handleWrap = (original) => {
 		// original 객체를 user_tour_pro라는 키로 감싸기
 		const wrapped = { user_tour_pro: original }
 		// wrapped 객체를 proData에 저장
@@ -34,35 +35,32 @@ export const ProInfo = () => {
 		businessLicense: 'business_license',
 		cancelCount: 'cancel_count',
 		tourType: 'tour_type',
-		top10Count: 'top10_count',
-		cutThroughRate: 'cut_through_rate',
 		// Add other mappings as needed
 	}
+
 	const requiredFields = ProInfos.filter(
 		(info) => ValidationMap[info.validationType]?.required,
 	).map((info) => info.name)
 
-	const watchedAll = useWatch({
-		control: methods.control,
-		name: requiredFields,
-	})
+	const toFormValues = (userTourPro) =>
+		ProInfos.reduce((acc, info) => {
+			const key = fieldKeyMap[info.name]
+			acc[key] = userTourPro?.[info.name]
+			return acc
+		}, {})
 
 	const onSave = async (data) => {
-		// 중복 확인 결과가 'available'이 아니면 에러 띄우고 중단
-		if (emailCheckResult !== 'available') {
-			methods.setError('email', {
-				type: 'manual',
-				message: '이메일 중복 확인이 필요합니다.',
-			})
-			setEmailCheckResult(false)
-			return
-		}
-
+		//이 데이터가 뭐지? onSave가 실행된다면 콘솔에 찍히겠군
 		console.log('제출된 데이터:', data)
-		sessionStorage.setItem('SignupFirstData', JSON.stringify(data))
-		navigate('/signup/tour-pro/verification')
+		//sessionStorage.setItem('SignupFirstData', JSON.stringify(data))
+		// ✅ 서버값을 폼에 주입 + 즉시 검증
+		const initialValues = await toFormValues(data)
+		methods.reset(initialValues, { keepDirty: false })
+		await methods.trigger(requiredFields)
+		navigate(-1)
 	}
 
+	//Todo
 	useEffect(() => {
 		const fetchProfile = async () => {
 			try {
@@ -70,19 +68,15 @@ export const ProInfo = () => {
 					headers: { Authorization: `Bearer ${token}` },
 				})
 				console.log('response:', response)
-				await handleSave(response.data)
+				await handleWrap(response.data)
 				console.log('proData:', proData)
 			} catch (err) {
 				console.error(err)
 			}
 		}
-
 		fetchProfile()
 	}, [])
 
-	useEffect(() => {
-		console.log('proData:', proData)
-	}, [proData])
 	return (
 		<div className={styles.proInfoWrapper}>
 			<BackButton />
@@ -110,7 +104,12 @@ export const ProInfo = () => {
 				/>
 			</div>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(onSave)}>
+				<form
+					noValidate
+					onSubmit={methods.handleSubmit(onSave, (errs) => {
+						console.log('submit invalid', errs)
+					})}>
+					{' '}
 					<div className={styles.inputBox}>
 						{ProInfos.map((info) => {
 							const Component = info.component || BasicField
@@ -123,7 +122,9 @@ export const ProInfo = () => {
 										validation={ValidationMap[info.validationType]}
 										emailCheckResult={emailCheckResult}
 										setEmailCheckResult={setEmailCheckResult}
-										value={proData?.user_tour_pro[fieldKeyMap[info.name]] ?? ''}
+										value={
+											proData?.user_tour_pro?.[fieldKeyMap[info.name]] ?? ''
+										} //이렇게 value로 전달하는거 말고 다른걸 할 수 있지 않을까? register로 FormState에 저장한다던지
 									/>
 								)
 							)
@@ -133,9 +134,9 @@ export const ProInfo = () => {
 						className={styles.nextButton}
 						type="submit"
 						style={{
-							backgroundColor: watchedAll.every(Boolean) ? '#1b1b1b' : '#e4e4e4',
+							backgroundColor: methods.formState.isValid ? '#1b1b1b' : '#e4e4e4',
 						}}
-						disabled={!watchedAll.every(Boolean)}>
+						disabled={!methods.formState.isValid}>
 						다음
 					</button>
 				</form>

@@ -90,7 +90,7 @@ export const Login = () => {
 
 			console.log('Login data submitted:', data)
 		} catch (err) {
-			if (err.status === '404') {
+			if (err.status === 404) {
 				setError('root.server', {
 					type: 'server',
 					message: '가입 대기 중인 상태에요.',

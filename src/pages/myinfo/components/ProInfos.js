@@ -1,7 +1,6 @@
-import EmailField from '../../signup/FirstSignup/components/EmailField/EmailField'
+import SelectionField from '../../../components/fields/SelectionField/SelectionField'
 import BusinessLicenseField from '../../signup/FirstSignup/components/FileUploadField/BusinessLicenseField'
-import SelectField from '../../signup/FirstSignup/components/SelectField/SelectField'
-
+//options의 value를 서버에 있는 value와 맞추기
 export const ProInfos = [
 	{
 		name: 'lastname',
@@ -18,30 +17,45 @@ export const ProInfos = [
 	{
 		name: 'proCareer',
 		label: '경력',
-		component: SelectField,
+		component: SelectionField,
 		type: 'dropdown',
 		placeholder: '경력을 선택해주세요',
-		options: ['신입(1년 미만)', '1년 ~ 3년차', '4년 ~ 6년차', '10년 이상'],
+		options: [
+			{ label: '신입(1년 미만)', value: 'NEWBIE' },
+			{ label: '1년 ~ 3년차', value: 'CAREER_1_3' },
+			{ label: '4년 ~ 6년차', value: 'CAREER_4_6' },
+			{ label: '10년 이상', value: 'CAREER_10_PLUS' },
+		],
 	},
 	{
 		name: 'mainSponsor',
 		label: '메인스폰서',
-		component: SelectField,
+		component: SelectionField,
 		type: 'dropdown',
 		optional: true,
 		placeholder: '메인스폰서를 선택해주세요',
 		validationType: 'optional',
-		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
+		options: [
+			{ label: '스폰서1', value: 'SPONSOR1' },
+			{ label: '스폰서2', value: 'SPONSOR2' },
+			{ label: '스폰서3', value: 'SPONSOR3' },
+			{ label: '기타', value: 'OTHER' },
+		],
 	},
 	{
 		name: 'agency',
 		label: '에이전시',
-		component: SelectField,
+		component: SelectionField,
 		type: 'dropdown',
 		optional: true,
 		placeholder: '에이전시를 선택해주세요',
 		validationType: 'optional',
-		options: ['에이전시1', '에이전시2', '에이전시3', '기타'],
+		options: [
+			{ label: '에이전시1', value: 'AGENCY1' },
+			{ label: '에이전시2', value: 'AGENCY2' },
+			{ label: '에이전시3', value: 'AGENCY3' },
+			{ label: '기타', value: 'OTHER' },
+		],
 	},
 	{
 		name: 'businessLicense',
@@ -51,25 +65,5 @@ export const ProInfos = [
 		optional: true,
 		placeholder: '파일을 업로드해주세요',
 		validationType: 'businessLicense',
-	},
-	{
-		name: 'top10Count',
-		label: 'TOP 10',
-		component: SelectField,
-		type: 'dropdown',
-		optional: true,
-		placeholder: 'TOP 10 횟수를 선택해주세요',
-		validationType: 'optional',
-		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
-	},
-	{
-		name: 'cutThroughRate',
-		label: '컷통과율',
-		component: SelectField,
-		type: 'dropdown',
-		optional: true,
-		placeholder: '컷통과율을 선택해주세요',
-		validationType: 'optional',
-		options: ['스폰서1', '스폰서2', '스폰서3', '기타'],
 	},
 ]

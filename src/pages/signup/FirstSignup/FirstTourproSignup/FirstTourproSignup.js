@@ -55,7 +55,7 @@ const FirstTourproSignup = () => {
 		(info) => ValidationMap[info.validationType]?.required,
 	).map((info) => info.name)
 
-	const allRequiredFields = [...requiredFields, 'protection', 'useTerms', 'cash']
+	const allRequiredFields = [...requiredFields, 'protection', 'useTerms', 'cash', 'message']
 
 	const watchedAll = useWatch({
 		control: methods.control,
@@ -227,10 +227,7 @@ const FirstTourproSignup = () => {
 								/>
 								<label htmlFor="message" className={styles.termsLabel}>
 									<div className={styles.labelShow}>
-										<small>
-											서비스 알림 수신 동의
-											<span className="choice"> (선택) </span>
-										</small>
+										<small>서비스 알림 수신 동의</small>
 										<button type="button" className={styles.showContent}>
 											내용보기{' '}
 											<ChevronRightIcon
@@ -254,6 +251,9 @@ const FirstTourproSignup = () => {
 										/>
 									</small>
 								</label>
+								<div className={styles.comment}>
+									(계약 제안·승인 등 중요한 알림이 실시간으로 전달됩니다)
+								</div>
 							</div>
 						</div>
 						{/*필수 폼이 모두 작성되지 않았으면 비활성화*/}

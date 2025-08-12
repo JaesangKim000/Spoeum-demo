@@ -27,11 +27,6 @@ export const FindCredentials = () => {
 		[setValue],
 	)
 
-	const handleCertData = useCallback(({ encData, tokenVersionId }) => {
-		setEncData(encData)
-		setTokenVersionId(tokenVersionId)
-	}, [])
-
 	const watchedAll = useWatch({
 		control: control,
 		name: ['name', 'phoneNumber'],
@@ -82,7 +77,6 @@ export const FindCredentials = () => {
 						changeVerifiedStatus={setVerifiedStatus}
 						onVerificationSuccess={handleVerificationSuccess}
 						certification={() => certificationNice(returnURL)}
-						onCertData={handleCertData}
 					/>
 				</form>
 				<button

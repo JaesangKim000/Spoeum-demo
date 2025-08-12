@@ -118,13 +118,15 @@ const SignupVerificationForm = () => {
 		const membershipNumberValue = verifiedStatus === 'verified' ? data.memberNumber : undefined
 		let career
 		if (dataFromPrev) {
-			if (dataFromPrev.proCareer.value === '신입(1년 미만)') {
+			if (dataFromPrev.careerLevel === 'NEWBIE') {
 				career = 'NEWBIE'
-			} else if (dataFromPrev.proCareer.value === '1년 ~ 3년차') {
+			} else if (dataFromPrev.careerLevel === 'ONE_TO_THREE') {
 				career = 'ONE_TO_THREE'
-			} else if (dataFromPrev.proCareer.value === '4년 ~ 6년차') {
+			} else if (dataFromPrev.careerLevel === 'FOUR_TO_SIX') {
 				career = 'FOUR_TO_SIX'
-			} else if (dataFromPrev.proCareer.value === '10년 이상') {
+			} else if (dataFromPrev.careerLevel === 'SEVEN_TO_TEN') {
+				career = 'SEVEN_TO_TEN'
+			} else if (dataFromPrev.careerLevel === 'OVER_TEN') {
 				career = 'OVER_TEN'
 			}
 		}
@@ -142,8 +144,8 @@ const SignupVerificationForm = () => {
 			profileType: 'unknown',
 			tourType: data.association,
 			fullMembershipNumber: membershipNumberValue,
-			mainSponser: dataFromPrev.mainSponser?.label ?? '',
-			agencyName: dataFromPrev.agency?.label ?? '',
+			mainSponser: dataFromPrev.mainSponser ?? '',
+			agencyName: dataFromPrev.agency ?? '',
 			businessLicense: businessLicenseValue,
 			careerLevel: career,
 		}
