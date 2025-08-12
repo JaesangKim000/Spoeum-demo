@@ -26,7 +26,8 @@ export const MainSidebar = ({ ...props }) => {
 	const [proUser, setProUser] = useState(null)
 	const [loading, setLoading] = useState(true)
 	const [caddieUser, setCaddieUser] = useState(null)
-
+	const [notifications, setNotifications] = useState(null)
+	const [unreadNotifications, setUnreadNotifications] = useState(null)
 	useEffect(() => {
 		if (!userName) return
 		console.log('auth : ', auth)
@@ -66,6 +67,29 @@ export const MainSidebar = ({ ...props }) => {
 		loadUserInfo()
 	}, [])
 
+	useEffect(() => {
+		if (notifications) {
+			const unreadNotifications = notifications.filter(
+				(notification) => notification.is_read === false,
+			)
+			console.log('unreadNotifications:', unreadNotifications)
+			setUnreadNotifications(unreadNotifications)
+		}
+	}, [notifications])
+
+	useEffect(() => {
+		const fetchNotification = async () => {
+			const response = await axios.get(`${API_ENDPOINT}/notifications`, {
+				headers: {
+					Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+				},
+			})
+			console.log('response:', response.data)
+			setNotifications(response.data.notifications)
+		}
+		fetchNotification()
+	}, [proUser, caddieUser, loading])
+
 	// if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
 	// 	return null
 	// }
@@ -101,7 +125,16 @@ export const MainSidebar = ({ ...props }) => {
 							<span>내정보</span>
 						</span>
 						<span className={styles.switchRight}>
-							<BellIcon style={{ width: '18px', height: '18px', color: '4B4A48' }} />
+							<div style={{ position: 'relative' }}>
+								<BellIcon
+									style={{ width: '18px', height: '18px', color: '4B4A48' }}
+								/>
+								{unreadNotifications?.length > 0 && (
+									<span className={styles.notificationCount}>
+										{unreadNotifications?.length}
+									</span>
+								)}
+							</div>
 							<span>알림</span>
 						</span>
 					</div>
@@ -211,7 +244,16 @@ export const MainSidebar = ({ ...props }) => {
 							<span>내정보</span>
 						</span>
 						<span className={styles.switchRight}>
-							<BellIcon style={{ width: '18px', height: '18px', color: '4B4A48' }} />
+							<div style={{ position: 'relative' }}>
+								<BellIcon
+									style={{ width: '18px', height: '18px', color: '4B4A48' }}
+								/>
+								{unreadNotifications?.length > 0 && (
+									<span className={styles.notificationCount}>
+										{unreadNotifications?.length}
+									</span>
+								)}
+							</div>
 							<span>알림</span>
 						</span>
 					</div>

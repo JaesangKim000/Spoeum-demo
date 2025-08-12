@@ -277,6 +277,7 @@
 	justify-content: center;
 	width: 100%;
 	gap: 6px;
+	position: relative;
 	&:hover {
 		cursor: pointer;
 	}
@@ -515,4 +516,21 @@
 
 .onlyPc {
 	max-width: 1454px !important;
+}
+.notificationCount {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 10px;
+	height: 10px;
+	background-color: #085e4b;
+	color: white;
+	position: absolute;
+	top: 0;
+	right: 0;
+	border-radius: 100%;
+	font-size: 10px;
+	font-weight: 600;
+	padding: 2px;
+	z-index: 1000;
 }
