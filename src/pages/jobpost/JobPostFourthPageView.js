@@ -168,7 +168,7 @@ const JobPostFourthPageView = () => {
 			contractType: contractType,
 			contractStartedAt: contractStartDate,
 			contractEndedAt: contractEndDate,
-			tourIds: dataFromThirdPage.selectedToursData.map((tour) => tour.id),
+			tourIds: dataFromThirdPage?.selectedToursData?.map((tour) => tour.id),
 			contract: {},
 		}
 		if (
