@@ -130,6 +130,7 @@ export const SuggestManagementDetailView = React.memo(() => {
 			if (!whichToLook) return
 
 			let profileDetail = profileDetailInfo
+			console.log('profileDetail:', profileDetail)
 			let tourCaddieInfo = null
 			let careerYear = null
 
@@ -159,7 +160,8 @@ export const SuggestManagementDetailView = React.memo(() => {
 					console.log('error:', error)
 				}
 			} else {
-				profileDetail += ` / ${whichToLook.name}`
+				profileDetail = '프로' + profileDetail
+				console.log('profileDetail2:', profileDetail)
 			}
 
 			setProfileDetail(profileDetail)
