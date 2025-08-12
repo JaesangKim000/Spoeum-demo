@@ -78,7 +78,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 					className={styles.menuOption}
 					onClick={() => {
 						if (auth.isAuthentication) {
-							navigate('/test/JobPostFirstPageView')
+							navigate('/test/postManageDefaultView')
 						} else {
 							navigate('/login')
 						}
@@ -89,7 +89,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 					className={styles.menuOption}
 					onClick={() => {
 						if (auth.isAuthentication) {
-							navigate('/search/talent')
+							navigate('/test/SuggestManagementDefaultView')
 						} else {
 							navigate('/login')
 						}
@@ -100,7 +100,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 					className={styles.menuOption}
 					onClick={() => {
 						if (auth.isAuthentication) {
-							navigate('/search/talent')
+							navigate('/test/ContractManagementListView')
 						} else {
 							navigate('/login')
 						}
@@ -111,7 +111,7 @@ export const LandingMenu = ({ userType, isLandingMenu }) => {
 					className={styles.menuOption}
 					onClick={() => {
 						if (auth.isAuthentication) {
-							navigate('/search/talent')
+							navigate('/test/PaymentManageDefaultPage')
 						} else {
 							navigate('/login')
 						}
