@@ -2111,7 +2111,7 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 											</div>
 										</div>
 									</Link>
-									<Link to={'/'}>
+									<Link to={'/search/talent'}>
 										<div>
 											<div>직접 캐디에게 제안하고 싶어요</div>
 											<div className="find_member">
