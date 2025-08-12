@@ -376,13 +376,13 @@ const PreviewModal = ({ isOpen, onClose, writtenData, data, timePassed }) => {
 							: data?.contractType === 'year_second_half'
 								? '하반기'
 								: ''}
-					{data?.contractType === 'single' ||
-						(data?.contractType === 'long_term' && data?.tours?.length > 0 && (
-							<>
-								{data?.tours[0]?.startedAt.slice(0, 10)} ~ <br />
-								{data?.tours[data?.tours.length - 1]?.endedAt.slice(0, 10)}
-							</>
-						))}
+					{(data?.contractType === 'single' ||
+						(data?.contractType === 'long_term' && data?.tours?.length > 0)) && (
+						<>
+							{data?.tours[0]?.startedAt.slice(0, 10)} ~ <br />
+							{data?.tours[data?.tours.length - 1]?.endedAt.slice(0, 10)}
+						</>
+					)}
 				</div>
 			</div>
 			<div className={styles.tourListContainer}>
