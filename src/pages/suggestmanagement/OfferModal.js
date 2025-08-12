@@ -653,7 +653,7 @@ const OfferModal = React.memo(({ isOpen, onClose, data }) => {
 										if (setting.percentage === null && setting.endRank === null)
 											return null
 										const displayRank =
-											setting.id === 1
+											setting.endRank === 1
 												? '우승 : '
 												: setting.startRank +
 													(setting.endRank !== null
