@@ -75,6 +75,37 @@ const SignupVerificationForm = () => {
 		},
 	})
 
+	const sendSignupMessage = async (data) => {
+		try {
+			console.log('sendSignupMessage data:', data)
+			console.log('REACT_APP_API_ENDPOINT:', process.env.REACT_APP_API_ENDPOINT)
+
+			// const requestData = {
+			// 	userName: data?.name,
+			// 	userPhone: data?.phoneNumber,
+			// }
+			// console.log('Request data:', requestData)
+
+			const url = `${process.env.REACT_APP_API_ENDPOINT}/auth/registerAnnounceMessage`
+			console.log('Request URL:', url)
+
+			const response = await axios.post(url, null, {
+				params: {
+					userName: data?.name,
+					userPhone: data?.phoneNumber,
+				},
+			})
+			console.log('sendSignupMessage response:', response)
+		} catch (error) {
+			console.error('sendSignupMessage error:', error)
+			console.error('Error details:', {
+				message: error.message,
+				response: error.response,
+				request: error.request,
+			})
+		}
+	}
+
 	// 멤버 넘버를 제외한 유효성 검사를 위한 커스텀 함수
 	const handleSubmitWithoutMemberNumber = useCallback(
 		(onSubmit) => {
@@ -176,6 +207,7 @@ const SignupVerificationForm = () => {
 					console.log(signInResponse.data.user)
 
 					onChangeAuth(JSON.stringify(signInResponse.data.user))
+					sendSignupMessage(data)
 					navigate('/onboarding/select-tournament')
 
 					/////
@@ -214,6 +246,8 @@ const SignupVerificationForm = () => {
 				}
 			} else if (typeNum === 2) {
 				console.log('랜딩페이지로')
+
+				sendSignupMessage(data)
 				navigate('/')
 			}
 		} catch (error) {
