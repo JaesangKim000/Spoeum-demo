@@ -22,12 +22,14 @@ export async function fetchCaddieList({
 		const filteredCaddies = await users.filter(
 			(caddie) =>
 				(keyword === '' || caddie?.name.includes(keyword)) &&
-				(!onlyTourCaddie || caddie?.user_type.includes('tourCaddie')) &&
-				(!isTourSelected ||
-					(selectedTourIds.length !== 0 &&
-						caddie?.selectedTournaments.some((tour) =>
-							selectedTourIds.includes(tour.tour_id),
-						))),
+				(!onlyTourCaddie || caddie?.user_type.includes('tourCaddie')),
+			// &&
+			// (!isTourSelected ||
+			// 	(selectedTourIds.length !== 0 &&
+			// 		caddie?.selectedTournaments.some((tour) =>
+			// 			selectedTourIds.includes(tour.tour_id),
+			// 		))
+			// 	),
 		) // includes괄호안에 프로가 선택한 대회id들어간다
 		console.log('filteredCaddies:', filteredCaddies)
 		return filteredCaddies
