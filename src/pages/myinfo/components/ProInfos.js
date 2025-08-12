@@ -24,6 +24,7 @@ export const ProInfos = [
 			{ label: '신입(1년 미만)', value: 'NEWBIE' },
 			{ label: '1년 ~ 3년차', value: 'CAREER_1_3' },
 			{ label: '4년 ~ 6년차', value: 'CAREER_4_6' },
+			{ label: '7년 ~ 10년차', value: 'CAREER_7_10' },
 			{ label: '10년 이상', value: 'CAREER_10_PLUS' },
 		],
 	},

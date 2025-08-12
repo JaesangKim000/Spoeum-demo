@@ -1,6 +1,35 @@
 import AWS from 'aws-sdk'
 import { isEmpty } from './form'
 
+export const fetchOriginalFileNameFromS3 = async (url) => {
+	if (isEmpty(url)) return ''
+	try {
+		const res = await fetch(url, { method: 'HEAD' })
+		// try custom metadata first
+		let orig = res.headers.get('x-amz-meta-original-filename') || ''
+		console.log('orig:', orig)
+		// then try Content-Disposition
+		if (!orig) {
+			const cd =
+				res.headers.get('Content-Disposition') ||
+				res.headers.get('content-disposition') ||
+				''
+			const m1 = cd.match(/filename\*=(?:UTF-8''|)([^;]+)/i)
+			const m2 = cd.match(/filename="?([^";]+)"?/i)
+			orig = m1 ? decodeURIComponent(m1[1]) : m2 ? m2[1] : ''
+		}
+
+		// final fallback: last path segment
+		if (!orig) {
+			const { pathname } = new URL(url)
+			orig = decodeURIComponent(pathname.split('/').pop() || '')
+		}
+		return orig
+	} catch (e) {
+		return ''
+	}
+}
+
 export const convertURLtoFile = async (url) => {
 	if (isEmpty(url)) return
 
@@ -38,6 +67,8 @@ export const uploadS3 = async (userId, type, file) => {
 			Bucket: 'spoeum',
 			Key: `${type}/${userId}${fileExt}`,
 			Body: file,
+			Metadata: { 'original-filename': encodeURIComponent(file.name) },
+			ContentDisposition: `inline; filename="${encodeURIComponent(file.name)}"`,
 		},
 	})
 

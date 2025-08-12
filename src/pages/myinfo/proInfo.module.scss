@@ -5,7 +5,7 @@
 	flex-direction: column;
 	font-family: Pretendard-Bold;
 	font-style: bold;
-	width: 600px;
+	width: 552px;
 	margin: 48px auto 390px auto;
 	padding: 24px 16px;
 	gap: 40px;
@@ -29,4 +29,30 @@
 	font-size: 13px;
 	margin-left: 8px;
 	color: #7d7d7d;
+}
+.nextButton {
+	display: flex;
+	align-items: center; // 안에 들어있는걸 수직 정렬
+	justify-content: center; // 수평 정렬
+	max-height: 28px;
+	border-radius: 4px;
+	padding: 12px 16px 12px 16px;
+	border: none;
+	font-family: Pretendard-Regular;
+	font-weight: 600;
+	// "SemiBold"는 CSS에서 인식 못할 수 있음
+	font-size: 12px;
+	color: white;
+	line-height: 100%;
+	margin-left: auto;
+	width: fit-content;
+	white-space: nowrap; // ✅ 줄바꿈 방지
+	line-height: 1.1;
+	margin-top: 16px;
+}
+
+.inputBox {
+	display: flex; // 또는 display: grid;
+	flex-direction: column; // 세로 배치면
+	gap: 16px;
 }

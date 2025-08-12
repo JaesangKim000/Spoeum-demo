@@ -6,8 +6,10 @@ import '../BasicField/BasicField.scss'
 import GraphemeSplitter from 'grapheme-splitter'
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import { uploadS3 } from '../../../../../utils'
+import { fetchOriginalFileNameFromS3 } from '../../../../../utils'
+import { isEmpty } from '../../../../../utils/form'
 
-const BusinessLicenseField = ({ name, label, optional, placeholder, validation }) => {
+const BusinessLicenseField = ({ name, label, optional, placeholder, validation, value = '' }) => {
 	const {
 		register,
 		setValue,
@@ -15,9 +17,21 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 		clearErrors,
 		formState: { errors },
 	} = useFormContext()
-	const [fileName, setFileName] = React.useState('')
 	const fileInputRef = React.useRef(null) //입력된 파일의 ref
 	//파일 업로드 버튼 클릭시 파일 입력 요소에 대해 클릭하는 이벤트 발생
+
+	const extractFileNameFromURL = (url) => {
+		if (isEmpty(url)) return ''
+		try {
+			const { pathname } = new URL(url)
+			console.log('pathname:', pathname)
+			const last = pathname.split('/').pop() || ''
+			console.log('last:', last)
+			return decodeURIComponent(last)
+		} catch (err) {
+			return ''
+		}
+	}
 
 	const handleButtonClick = () => {
 		fileInputRef.current.click()
@@ -35,6 +49,23 @@ const BusinessLicenseField = ({ name, label, optional, placeholder, validation }
 
 		return filename
 	}
+	const [fileName, setFileName] = React.useState('')
+
+	React.useEffect(() => {
+		let ignore = false
+		;(async () => {
+			if (isEmpty(value)) {
+				setFileName('')
+				return
+			}
+			const name = await fetchOriginalFileNameFromS3(value)
+			if (!ignore) setFileName(name)
+		})()
+		return () => {
+			ignore = true
+		}
+	}, [value])
+
 	return (
 		<BasicField
 			name={name}

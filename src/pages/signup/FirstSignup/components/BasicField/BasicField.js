@@ -1,6 +1,5 @@
 import './BasicField.scss'
 import { useFormContext } from 'react-hook-form'
-import ButtonWithInput from '../../../components/Button/ButtonWithInput'
 
 const BasicField = ({
 	name,
@@ -11,6 +10,7 @@ const BasicField = ({
 	children,
 	useChildrenWrapper = true,
 	value = '',
+	width = '',
 	showCheckButton,
 	onCheck,
 }) => {
@@ -21,7 +21,7 @@ const BasicField = ({
 	} = useFormContext()
 	const registration = register(name, validation)
 	return (
-		<div className="info-box">
+		<div className="info-box" style={{ width: width }}>
 			<span>
 				{label}
 				{optional && <span className="choice"> (선택) </span>}

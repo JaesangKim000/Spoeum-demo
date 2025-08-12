@@ -56,7 +56,14 @@ export const ProInfo = () => {
 		// ✅ 서버값을 폼에 주입 + 즉시 검증
 		const initialValues = await toFormValues(data)
 		methods.reset(initialValues, { keepDirty: false })
-		await methods.trigger(requiredFields)
+		console.log('initialValues:', initialValues)
+		const okay = await methods.trigger(requiredFields)
+		if (okay) {
+			try {
+			} catch (err) {
+				console.error(err)
+			}
+		}
 		navigate(-1)
 	}
 
@@ -113,6 +120,10 @@ export const ProInfo = () => {
 					<div className={styles.inputBox}>
 						{ProInfos.map((info) => {
 							const Component = info.component || BasicField
+							methods.setValue(
+								info.name,
+								proData?.user_tour_pro?.[fieldKeyMap[info.name]],
+							)
 							return (
 								methods.register && (
 									<Component
@@ -125,6 +136,7 @@ export const ProInfo = () => {
 										value={
 											proData?.user_tour_pro?.[fieldKeyMap[info.name]] ?? ''
 										} //이렇게 value로 전달하는거 말고 다른걸 할 수 있지 않을까? register로 FormState에 저장한다던지
+										width="520px"
 									/>
 								)
 							)
@@ -137,7 +149,7 @@ export const ProInfo = () => {
 							backgroundColor: methods.formState.isValid ? '#1b1b1b' : '#e4e4e4',
 						}}
 						disabled={!methods.formState.isValid}>
-						다음
+						저장
 					</button>
 				</form>
 			</FormProvider>

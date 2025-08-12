@@ -13,6 +13,7 @@ const SelectionField = ({
 	validation,
 	options,
 	value = '',
+	width = '',
 }) => {
 	const { trigger, control, setValue, getValues } = useFormContext()
 	// react-select용 옵션 리스트
@@ -41,7 +42,8 @@ const SelectionField = ({
 					placeholder={placeholder}
 					optional={optional}
 					validation={validation}
-					useChildrenWrapper={false}>
+					useChildrenWrapper={false}
+					width={width}>
 					<Select
 						onChange={(opt) => {
 							field.onChange(opt?.value ?? '')

@@ -85,10 +85,10 @@ export const MainSidebar = ({ ...props }) => {
 						<UserCircleIcon style={{ width: '40px', height: '40px', color: 'green' }} />
 						<span className={styles.user}>
 							<div className={styles.userType}>
-								{proUser.user_type === 'tourPro' ? '투어프로' : ''} /{' '}
-								{proUser.user_tour_pro.tour_type}
+								{proUser?.user_type === 'tourPro' ? '투어프로' : ''} /{' '}
+								{proUser?.user_tour_pro.tour_type}
 							</div>
-							<div className={styles.userName}>{proUser.name}</div>
+							<div className={styles.userName}>{proUser?.name}</div>
 						</span>
 					</div>
 					<div className={styles.switchBox}>
