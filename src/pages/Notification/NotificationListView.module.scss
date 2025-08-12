@@ -1,0 +1,40 @@
+.notificationListViewContainer {
+	display: flex;
+	flex-direction: column;
+	margin-top: 48px;
+	margin-left: auto;
+	margin-right: auto;
+	width: 520px;
+	margin-bottom: 48px;
+}
+
+.notificationListViewHeader {
+	display: flex;
+	width: 100%;
+	height: 24px;
+	align-items: flex-end;
+	margin-bottom: 48px;
+}
+
+.mainTitle {
+	font-size: 24px;
+	line-height: 100%;
+	font-weight: 600;
+	color: #1b1b1b;
+	margin-right: 12px;
+}
+
+.subTitle {
+	font-size: 13px;
+	line-height: 100%;
+	font-weight: 500;
+	color: #7d7d7d;
+}
+
+.notificationListContainer {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: fit-content;
+	gap: 8px;
+}

@@ -102,6 +102,7 @@ import OfferCaddieDefaultPage from './pages/offerCaddie/OfferCaddieDefaultPage'
 import { OfferCaddieSecondPage } from './pages/offerCaddie/OfferCaddieSecondPage'
 import OfferCaddieThirdPage from './pages/offerCaddie/OfferCaddieThirdPage'
 import OfferCaddieFourthPage from './pages/offerCaddie/OfferCaddieFourthPage'
+import NotificationListView from './pages/Notification/NotificationListView'
 const API_ENDPOINT = process.env.REACT_APP_API_ENDPOINT
 const CDN_ENDPOINT = process.env.REACT_APP_CDN_ENDPOINT
 const PROFILE_BUCKET = process.env.REACT_APP_S3_PROFILE_BUCKET
@@ -132,6 +133,7 @@ function APP() {
 						path="signup/tour-caddie/verification"
 						element={<SignupTourCaddieVerfication />}
 					/>
+					<Route path="/notification" element={<NotificationListView />} />
 					{/* 온보딩 내 계약정보 입력 페이지 경로 예시 */}
 					<Route
 						path="/onboarding/caddie-domestic"

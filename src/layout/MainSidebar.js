@@ -88,7 +88,7 @@ export const MainSidebar = ({ ...props }) => {
 			setNotifications(response.data.notifications)
 		}
 		fetchNotification()
-	}, [proUser, caddieUser, loading])
+	}, [proUser, caddieUser, loading, pathname])
 
 	// if (auth.user?.userType !== 'tourPro' || pathname === `/`) {
 	// 	return null
@@ -124,7 +124,9 @@ export const MainSidebar = ({ ...props }) => {
 							/>
 							<span>내정보</span>
 						</span>
-						<span className={styles.switchRight}>
+						<span
+							className={styles.switchRight}
+							onClick={() => navigate('/notification')}>
 							<div style={{ position: 'relative' }}>
 								<BellIcon
 									style={{ width: '18px', height: '18px', color: '4B4A48' }}
@@ -243,7 +245,9 @@ export const MainSidebar = ({ ...props }) => {
 							/>
 							<span>내정보</span>
 						</span>
-						<span className={styles.switchRight}>
+						<span
+							className={styles.switchRight}
+							onClick={() => navigate('/notification')}>
 							<div style={{ position: 'relative' }}>
 								<BellIcon
 									style={{ width: '18px', height: '18px', color: '4B4A48' }}

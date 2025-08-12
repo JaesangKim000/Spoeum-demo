@@ -57,6 +57,10 @@ export const OfferContractSelect = ({
 	const [isPeriodContractDisabled, setIsPeriodContractDisabled] = useState(false)
 
 	useEffect(() => {
+		console.log('isCaddieView:', isCaddieView)
+	}, [isCaddieView])
+
+	useEffect(() => {
 		if (defineCaddieAvailablePeriod === 'none') {
 			setIsPeriodContractDisabled(true)
 		} else {
@@ -231,18 +235,30 @@ export const OfferContractSelect = ({
 	}
 
 	const isNextButtonDisabled = useMemo(() => {
-		if (isLoadingData) return true
+		console.log('selectedContractType:', selectedContractType)
+		console.log('isLoadingData:', isLoadingData)
+		console.log('tourList:', tourList)
+		if (isLoadingData) {
+			console.log('isLoadingData')
+			return true
+		}
 
 		if (!selectedContractType) {
+			console.log('selectedContractType')
 			return true
 		}
 
 		if (selectedContractType === 'period') {
+			console.log('기간계약 선택')
 			return selectedPeriodTypes.length === 0
 		} else {
 			return selectedTourIds.length === 0
 		}
 	}, [selectedContractType, selectedPeriodTypes, selectedTourIds, isLoadingData])
+
+	useEffect(() => {
+		console.log('isNextButtonDisabled:', isNextButtonDisabled)
+	}, [isNextButtonDisabled])
 
 	if (isLoadingData) {
 		return <div>데이터를 불러오는 중입니다. 잠시만 기다려 주세요...</div>
