@@ -1130,49 +1130,105 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												</div>
 												<div className="contract-item-body">
 													<div>
-														{item.user?.profile_type && (
-															<img
-																src={item.user.profile_type}
-																alt={`${item.user.name} 프로필`}
-																style={{
-																	width: '48px',
-																	height: '48px',
-																	borderRadius: '50%',
-																	objectFit: 'cover',
-																}}
-															/>
-														)}
-														{!item.user?.profile_type && (
-															<div
-																style={{
-																	width: '48px',
-																	height: '48px',
-																	borderRadius: '15px',
-																	backgroundColor: '#eee',
-																	display: 'flex',
-																	alignItems: 'center',
-																	justifyContent: 'center',
-																	fontSize: '12px',
-																	color: '#666',
-																}}>
-																<img
-																	src="/images/Onboard-default-image.png"
-																	style={{
-																		width: '48px',
-																		height: '48px',
-																		objectFit: 'cover',
-																	}}
-																/>
-															</div>
+														{item.offer.contract_status ===
+														'CONTRACT_PROPOSED' ? (
+															<>
+																{item.targetUser?.profile_type && (
+																	<img
+																		src={
+																			item.targetUser
+																				.profile_type
+																		}
+																		alt={`${item.targetUser.name} 프로필`}
+																		style={{
+																			width: '48px',
+																			height: '48px',
+																			borderRadius: '50%',
+																			objectFit: 'cover',
+																		}}
+																	/>
+																)}
+																{!item.targetUser?.profile_type && (
+																	<div
+																		style={{
+																			width: '48px',
+																			height: '48px',
+																			borderRadius: '15px',
+																			backgroundColor: '#eee',
+																			display: 'flex',
+																			alignItems: 'center',
+																			justifyContent:
+																				'center',
+																			fontSize: '12px',
+																			color: '#666',
+																		}}>
+																		<img
+																			src="/images/Onboard-default-image.png"
+																			style={{
+																				width: '48px',
+																				height: '48px',
+																				objectFit: 'cover',
+																			}}
+																		/>
+																	</div>
+																)}
+															</>
+														) : (
+															<>
+																{item.user?.profile_type && (
+																	<img
+																		src={item.user.profile_type}
+																		alt={`${item.user.name} 프로필`}
+																		style={{
+																			width: '48px',
+																			height: '48px',
+																			borderRadius: '50%',
+																			objectFit: 'cover',
+																		}}
+																	/>
+																)}
+																{!item.user?.profile_type && (
+																	<div
+																		style={{
+																			width: '48px',
+																			height: '48px',
+																			borderRadius: '15px',
+																			backgroundColor: '#eee',
+																			display: 'flex',
+																			alignItems: 'center',
+																			justifyContent:
+																				'center',
+																			fontSize: '12px',
+																			color: '#666',
+																		}}>
+																		<img
+																			src="/images/Onboard-default-image.png"
+																			style={{
+																				width: '48px',
+																				height: '48px',
+																				objectFit: 'cover',
+																			}}
+																		/>
+																	</div>
+																)}
+															</>
 														)}
 													</div>
 													<div>
-														{(item.user?.user_type === 'tourCaddie' ||
-															item.user?.user_type ===
-																'houseCaddie') && (
+														{item.offer.contract_status ===
+														'CONTRACT_PROPOSED' ? (
 															<div className="suggester_information">
-																캐디 / {item.user?.name}
+																프로 / {item.targetUser?.name}
 															</div>
+														) : (
+															(item.user?.user_type ===
+																'tourCaddie' ||
+																item.user?.user_type ===
+																	'houseCaddie') && (
+																<div className="suggester_information">
+																	캐디 / {item.user?.name}
+																</div>
+															)
 														)}
 														<div className="tour-information">
 															<div>
