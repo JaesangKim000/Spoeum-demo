@@ -1221,14 +1221,22 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 																프로 / {item.targetUser?.name}
 															</div>
 														) : (
-															(item.user?.user_type ===
-																'tourCaddie' ||
-																item.user?.user_type ===
-																	'houseCaddie') && (
-																<div className="suggester_information">
-																	캐디 / {item.user?.name}
-																</div>
-															)
+															<>
+																{(item.user?.user_type ===
+																	'tourCaddie' ||
+																	item.user?.user_type ===
+																		'houseCaddie') && (
+																	<div className="suggester_information">
+																		캐디 / {item.user?.name}
+																	</div>
+																)}
+																{item.user?.user_type ===
+																	'tourPro' && (
+																	<div className="suggester_information">
+																		프로 / {item.user?.name}
+																	</div>
+																)}
+															</>
 														)}
 														<div className="tour-information">
 															<div>
@@ -1594,6 +1602,11 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 															'houseCaddie') && (
 														<div className="suggester_information">
 															캐디 / {item.targetUser?.name}
+														</div>
+													)}
+													{item.targetUser?.user_type === 'tourPro' && (
+														<div className="suggester_information">
+															프로 / {item.targetUser?.name}
 														</div>
 													)}
 													<div className="tour-information">
@@ -1992,14 +2005,14 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 												<div>
 													<div className="suggester_information">
 														{selectedTab === 'received' &&
-															`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`}
+															`${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type === 'tourPro' ? '프로' : item.user?.user_type} / ${item.user?.name}`}
 														{selectedTab === 'sent' &&
-															`${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
+															`${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type === 'tourPro' ? '프로' : item.targetUser?.user_type} / ${item.targetUser?.name}`}{' '}
 														{selectedTab === 'past' &&
 															(item.offer.target_user_id ===
 															auth.user.id
-																? `${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type} / ${item.user?.name}`
-																: `${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
+																? `${item.user?.user_type === 'houseCaddie' || item.user?.user_type === 'tourCaddie' ? '캐디' : item.user?.user_type === 'tourPro' ? '프로' : item.user?.user_type} / ${item.user?.name}`
+																: `${item.targetUser?.user_type === 'houseCaddie' || item.targetUser?.user_type === 'tourCaddie' ? '캐디' : item.targetUser?.user_type === 'tourPro' ? '프로' : item.targetUser?.user_type} / ${item.targetUser?.name}`)}{' '}
 													</div>
 													<div className="tour-information">
 														<div>
