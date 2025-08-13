@@ -237,10 +237,16 @@ export const OfferContractSelect = ({
 	}
 
 	const isNextButtonDisabled = useMemo(() => {
-		if (isLoadingData) return true
+		console.log('isLoadingData at memo:', isLoadingData)
+		// if (isLoadingData) return true
+		console.log('selectedContractType at memo:', selectedContractType)
 
 		if (!selectedContractType) {
 			return true
+		}
+
+		if (isCaddieView && (selectedContractType === 'short' || selectedContractType === 'long')) {
+			return tourList.length === 0
 		}
 
 		if (selectedContractType === 'period') {
