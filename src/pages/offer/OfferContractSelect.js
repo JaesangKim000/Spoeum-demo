@@ -123,6 +123,9 @@ export const OfferContractSelect = ({
 			)
 
 			const filterProGenderTourList = () => {
+				if (isCaddieView) {
+					return tourList
+				}
 				if (selectedGender === Gender.MALE) {
 					console.log('male')
 					return tourList.filter((tour) => tour.type === 'KPGA')
@@ -158,6 +161,9 @@ export const OfferContractSelect = ({
 	}, [API_ENDPOINT, auth.user?.id])
 
 	const filteredTourList = useMemo(() => {
+		if (isCaddieView) {
+			return tourList
+		}
 		return tourList.filter((tour) => {
 			const tourYear = new Date(tour.startedAt).getFullYear()
 			if (tourYear !== currentYear) return false
