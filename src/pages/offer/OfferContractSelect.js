@@ -46,7 +46,6 @@ export const OfferContractSelect = ({
 	const [tourList, setTourList] = useState([])
 	const [selectedTourIds, setSelectedTourIds] = useState([])
 	const [selectedGender, setSelectedGender] = useState(null)
-	const [proGenderTourList, setProGenderTourList] = useState([])
 	const [proGender, setProGender] = useState(null)
 
 	const [selectedContractType, setSelectedContractType] = useState(null)
@@ -55,6 +54,18 @@ export const OfferContractSelect = ({
 	const [isLoadingData, setIsLoadingData] = useState(true)
 
 	const [isPeriodContractDisabled, setIsPeriodContractDisabled] = useState(false)
+
+	const proGenderTourList = useMemo(() => {
+		if (isCaddieView) {
+			return tourList
+		}
+		if (selectedGender === Gender.MALE) {
+			return tourList.filter((tour) => tour.type === 'KPGA')
+		} else if (selectedGender === Gender.FEMALE) {
+			return tourList.filter((tour) => tour.type === 'KLPGA')
+		}
+		return []
+	}, [tourList, selectedGender, isCaddieView])
 
 	useEffect(() => {
 		if (defineCaddieAvailablePeriod === 'none') {
@@ -73,8 +84,8 @@ export const OfferContractSelect = ({
 					userId: auth.user?.id,
 				},
 			})
-			console.log(response)
-			if (response.data.playerType === 'KLPGA') {
+			console.log('sendPlayerType response : ', response)
+			if (response.data?.playerType === 'KLPGA') {
 				setSelectedGender(Gender.FEMALE)
 			} else {
 				setSelectedGender(Gender.MALE)
@@ -113,31 +124,19 @@ export const OfferContractSelect = ({
 	}, [defineCaddieAvailablePeriod])
 
 	useEffect(() => {
-		if (isCaddieView) {
-			console.log('caddieView')
-			prodata?.user_tour_pro?.tour_type === 'KPGA'
-				? setProGender(Gender.MALE)
-				: setProGender(Gender.FEMALE)
-			setSelectedGender(
-				prodata?.user_tour_pro?.tour_type === 'KPGA' ? Gender.MALE : Gender.FEMALE,
-			)
+		console.log('selectedGender : ', selectedGender)
+	}, [selectedGender])
 
-			const filterProGenderTourList = () => {
-				if (isCaddieView) {
-					return tourList
-				}
-				if (selectedGender === Gender.MALE) {
-					console.log('male')
-					return tourList.filter((tour) => tour.type === 'KPGA')
-				} else if (selectedGender === Gender.FEMALE) {
-					console.log('female')
-					return tourList.filter((tour) => tour.type === 'KLPGA')
-				}
-			}
-			setProGenderTourList(filterProGenderTourList())
-			console.log('proGenderTourList:', proGenderTourList)
+	useEffect(() => {
+		if (isCaddieView && prodata?.user_tour_pro?.tour_type) {
+			console.log('caddieView')
+			const tourType = prodata.user_tour_pro.tour_type
+			const gender = tourType === 'KPGA' ? Gender.MALE : Gender.FEMALE
+
+			setProGender(gender)
+			setSelectedGender(gender)
 		}
-	}, [isCaddieView])
+	}, [isCaddieView, prodata?.user_tour_pro?.tour_type])
 
 	useEffect(() => {
 		const fetchDataAndInitialize = async () => {
@@ -310,8 +309,9 @@ export const OfferContractSelect = ({
 					</Link>
 				</div>
 			)}
-			{(!isCaddieView && filteredTourList.length === 0) ||
-				(isCaddieView && proGenderTourList?.length === 0 && (
+			{
+				// (!isCaddieView && filteredTourList.length === 0) ||
+				!isCaddieView && proGenderTourList?.length === 0 && (
 					<div className={styles.emptyWarningMessage}>
 						<svg
 							width="14"
@@ -330,7 +330,8 @@ export const OfferContractSelect = ({
 							현재 참여 가능한 대회 일정이 공개되지 않았어요. 기간계약만 가능해요!
 						</div>
 					</div>
-				))}
+				)
+			}
 
 			<div className={styles.contractTypeMessage}>계약 유형</div>
 			<div className={styles.contractType}>
