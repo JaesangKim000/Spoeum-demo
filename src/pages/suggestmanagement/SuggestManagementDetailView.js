@@ -457,6 +457,29 @@ export const SuggestManagementDetailView = React.memo(() => {
 		console.log('authStatus:', authStatus)
 	}, [authStatus])
 
+	const handleCaddieAccept = async () => {
+		try {
+			const response = await axios.post(
+				`${API_ENDPOINT}/contract/offer/accept/${suggestManagementDetail.offer.id}`,
+				{},
+				{
+					headers: {
+						Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('token')),
+					},
+				},
+			)
+			console.log('response:', response.data)
+			if (response.status >= 200 && response.status < 300) {
+				console.log('제안 수락 성공')
+				navigate(-1)
+			} else {
+				console.log('제안 수락 실패')
+			}
+		} catch (error) {
+			console.error('제안 수락 실패:', error)
+		}
+	}
+
 	const handleRefuse = async () => {
 		console.log('handleRefuse')
 		try {
@@ -689,7 +712,11 @@ export const SuggestManagementDetailView = React.memo(() => {
 								}
 								onClick={() => {
 									setTabStatus('offerContract')
-									setOfferModalOpen(true)
+									if (authStatus?.user?.userType === 'tourPro') {
+										setOfferModalOpen(true)
+									} else {
+										handleCaddieAccept()
+									}
 								}}>
 								{authStatus?.user?.userType === 'tourPro'
 									? '계약 제안하기'

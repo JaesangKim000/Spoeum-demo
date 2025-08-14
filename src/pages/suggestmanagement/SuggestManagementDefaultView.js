@@ -392,6 +392,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 			for (const item of receivedFiltered) {
 				if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+					if (auth?.user?.userType !== 'tourCaddie') {
+						continue
+					}
 					if (item.offer.contract_id === null) {
 						continue
 					}
@@ -627,6 +630,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 					// CONTRACT_PROPOSED 상태는 API 호출로 확인
 					if (item.offer.contract_status === 'CONTRACT_PROPOSED') {
+						if (auth?.user?.userType !== 'tourCaddie') {
+							continue
+						}
 						if (item.offer?.contract_id === null) {
 							continue
 						}
@@ -965,6 +971,9 @@ export const SuggestManagementDefaultView = ({ ...props }) => {
 
 				{currentItems.length > 0 ? (
 					currentItems.map((item) => {
+						if (auth?.user?.userType !== 'tourCaddie') {
+							return null
+						}
 						if (
 							item.offer.contract_status === 'CONTRACT_PROPOSED' &&
 							selectedTab !== 'received'
